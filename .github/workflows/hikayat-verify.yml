@@ -1,0 +1,42 @@
+name: Verify Hikayat consent
+on:
+  push:
+    paths: ['.github/workflows/hikayat-verify.yml','ops/hikayat-retry.txt']
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/hikayat-mobile-consent-1130'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify selected channel and store isolated credential
+        env:
+          CALLBACK: ${{ secrets.HIKAYAT_CALLBACK }}
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          YT_OAUTH_JSON: ${{ secrets.YT_OAUTH_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          umask 077
+          if [ -z "$CALLBACK" ]; then echo "HIKAYAT_CALLBACK is missing"; exit 2; fi
+          gh release download hikayat-consent-1130 -p '*.enc' -D /tmp/ss
+          bash tools/unseal.sh /tmp/ss /tmp/session >/dev/null
+          python3 - <<'PY'
+          import os,sys,json,urllib.request
+          from pathlib import Path
+          sys.path.insert(0,'tools')
+          import yt_oauth_cloud as o
+          code,state,error=o.parse_code(os.environ['CALLBACK'])
+          session=json.loads(Path('/tmp/session/session.json').read_text())
+          if error or not code or state!=session['state']:sys.exit('Invalid callback or state')
+          cid,secret=o.client()
+          token=o._post(o.TOKEN,dict(code=code,state=state,client_id=cid,client_secret=secret,redirect_uri=o.REDIRECT,grant_type='authorization_code',code_verifier=session['verifier']))
+          request=urllib.request.Request(o.CHANNELS,headers={'Authorization':'Bearer '+token['access_token']})
+          ids=[i['id'] for i in json.load(urllib.request.urlopen(request))['items']]
+          if ids!=['UC7owFa1Z0P8vv5tSzhRYfPw']:sys.exit('Selected channel does not match Hikayat')
+          Path('/tmp/tok').mkdir()
+          Path('/tmp/tok/yt_oauth.json').write_text(json.dumps(dict(client_id=cid,client_secret=secret,refresh_token=token['refresh_token'])))
+          PY
+          bash tools/seal.sh /tmp/tok /tmp/result
+          gh release create hikayat-upload-auth-1130 /tmp/result/*.enc --draft --title "Verified Hikayat upload credential" --notes "Channel UC7owFa1Z0P8vv5tSzhRYfPw" --target "$GITHUB_SHA"
