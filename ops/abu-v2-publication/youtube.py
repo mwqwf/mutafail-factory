@@ -57,7 +57,7 @@ for index, (filename, item) in enumerate(meta.items()):
         receipt.write_text(json.dumps({'id':video_id,'sha256':proof[filename]}))
         subprocess.run(['gh','release','upload',release,str(receipt)],check=True)
     results.append(video_id)
-    print('Private asset', filename, video_id, flush=True)
+    print('Private asset uploaded:', filename, flush=True)
     if index == 0:
         yt.thumbnails().set(videoId=video_id,media_body=MediaFileUpload(str(media/'thumbnail.jpg'),mimetype='image/jpeg')).execute(num_retries=3)
 for retry in range(40):
@@ -71,4 +71,8 @@ for retry in range(40):
     time.sleep(12)
 else:
     raise RuntimeError('YouTube processing still pending')
-print('VERIFIED_PRIVATE_PROCESSED', ','.join(results),flush=True)
+import base64
+pubkey = pathlib.Path('/tmp/receipt-pub.pem')
+pubkey.write_text("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoBNo5hZgJzqP7UOVwMjH\neGn/2qVHUw0EmBvQU1fLVzmJyhRhgjGeb3nydIpyHVJuMr9XCPq4WgmDppCFWwUf\nm82Mz8+3LDZwUpmCRC3zDqP4zIQbNBfHgkWDSyErh57HGutuh0nR5r6l5L5J1QUX\nC2N1Vg94ygpvYQ6w+Ly0+vP/a/xZhe+bmmmbdQcH5l2nPqkBte1KFZvl6zWXZQPi\n9PWycDONbRgC0NN+lKc5EMGhqhzrqxKW38PJnKu4cjcXkCcmZUsK2Fap2leM8rrh\nhBZSOSuDSLO4/SOU+kZT9l8GKHX8p45GzqqsuYmhWdCb/NcED5nZr8L0gZ+SSQUU\n+wIDAQAB\n-----END PUBLIC KEY-----\n")
+sealed = subprocess.run(['openssl','pkeyutl','-encrypt','-pubin','-inkey',str(pubkey),'-pkeyopt','rsa_padding_mode:oaep'],input=','.join(results).encode(),capture_output=True,check=True).stdout
+print('VERIFIED_PRIVATE_PROCESSED', base64.b64encode(sealed).decode(), flush=True)
