@@ -1,0 +1,25 @@
+name: تحقق قناة الحكايات
+on:
+  push:
+    branches: [abu-mihjan-fal-edit-01]
+    paths: [ops/abu-mihjan-fal/check-channel.txt]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تحقق هوية القناة المصرح لها
+        env:
+          HK: ${{ secrets.YT_OAUTH_HIKAYAT_JSON }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          if not os.environ.get('HK','').strip(): raise SystemExit('HIKAYAT_AUTH_MISSING')
+          c=json.loads(os.environ['HK']);data={k:c[k] for k in ('client_id','client_secret','refresh_token')};data['grant_type']='refresh_token'
+          req=urllib.request.Request('https://oauth2.googleapis.com/token',data=urllib.parse.urlencode(data).encode())
+          token=json.load(urllib.request.urlopen(req))['access_token']
+          req=urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',headers={'Authorization':'Bearer '+token})
+          ids=[x['id'] for x in json.load(urllib.request.urlopen(req))['items']]
+          assert 'UC7owFa1Z0P8vv5tSzhRYfPw' in ids, 'Wrong channel'
+          print('HIKAYAT_VERIFIED')
+          PY
