@@ -1,0 +1,27 @@
+name: Private Hikayat episode delivery
+on:
+  push:
+    paths: ['ops/hikayat-private-upload.py','.github/workflows/hikayat-private-upload.yml']
+permissions:
+  contents: write
+concurrency:
+  group: hikayat-private-abu-mihjan-upload
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/hikayat-mobile-consent-1130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install google-api-python-client google-auth requests
+      - name: Upload and verify four private videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: |
+          set -eu
+          umask 077
+          gh release download hikayat-upload-auth-1130 -p '*.enc' -D /tmp/auth
+          bash tools/unseal.sh /tmp/auth /tmp/tok
+          gh release download abu-mihjan-final-private-20261130 -p '*.mp4' -p '*.json' -p 'thumbnail.jpg' -D /tmp/media
+          python3 ops/hikayat-private-upload.py
