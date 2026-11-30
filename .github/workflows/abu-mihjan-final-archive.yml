@@ -1,0 +1,52 @@
+name: أرشفة النسخة النهائية الخاصة لفيلم أبي محجن وريلزاته
+on:
+  push:
+    branches: [abu-mihjan-fal-edit-01]
+    paths: [ops/abu-mihjan-export/prepare.txt]
+permissions: {contents: write}
+concurrency: abu-mihjan-final-archive
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: فتح ملفات الإخراج واسترجاع نتائج فال المكتملة
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          bash tools/unseal.sh ops/abu-mihjan-fal project
+          bash tools/unseal.sh ops/abu-mihjan-export final
+          cp -r project final/project
+          cp ops/abu-mihjan-export/download.py final/download.py
+          cd final
+          mkdir -p clips edits renders out
+          for suffix in work-01 work-02 19-recovery; do
+            gh release download "abu-mihjan-fal-$suffix" -p fal-receipts.enc --clobber
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:project/return.key -in fal-receipts.enc -out "state-$suffix.json"
+          done
+      - name: إخراج النسخ الأفقية والعمودية والأرشفة الخاصة
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-noto-core zip >/dev/null
+          python -m pip -q install Pillow
+          cd final
+          python download.py state-work-01.json state-work-02.json state-19-recovery.json
+          test "$(find clips -name '*.mp4' | wc -l)" -eq 89
+          ffmpeg -y -loglevel error -i master.flac master.wav
+          python render.py
+          python reels.py
+          for f in out/*.mp4; do ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of json "$f"; done
+          (cd clips && zip -q -0 ../out/animation-originals.zip *.mp4)
+          cp publish.json out/
+          (cd out && sha256sum *.mp4 *.srt *.jpg *.zip > SHA256SUMS)
+          rel=abu-mihjan-final-private-20261130
+          if ! gh release view "$rel" >/dev/null 2>&1; then
+            gh release create "$rel" --draft --title 'أبو محجن الثقفي | الفيلم وثلاثة ريلز' --notes 'نسخ المونتاج الخاصة ومصادر التحريك. لا نشر عام.' --target "$GITHUB_SHA"
+          fi
+          test "$(gh release view "$rel" --json isDraft --jq .isDraft)" = true
+          gh release upload "$rel" out/*.mp4 out/*.srt out/*.jpg out/*.zip out/publish.json out/SHA256SUMS --clobber
