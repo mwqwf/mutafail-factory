@@ -1,0 +1,25 @@
+name: نقل نسخة الحكاية إلى مسودة خاصة
+on:
+  push:
+    paths: ['ops/abu-v2-xfer/job.json']
+permissions:
+  contents: write
+concurrency:
+  group: hikayat-v2-drop
+  cancel-in-progress: false
+jobs:
+  transfer:
+    if: github.ref == 'refs/heads/hikayat-v2-transfer-1130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secure transfer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: |
+          set -eu
+          python3 -m pip --quiet install cryptography requests
+          python3 ops/abu-v2-xfer/remote.py
