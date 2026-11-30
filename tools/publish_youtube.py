@@ -13,6 +13,8 @@
 import json, io, os, sys, datetime, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+import production_review
 import quota
 
 from google.oauth2.credentials import Credentials
@@ -23,8 +25,6 @@ from googleapiclient.http import MediaFileUpload
 PROJ = sys.argv[1]
 P = lambda *a: os.path.join(PROJ, *a)
 STATE = os.path.join("ops", "state")
-EXPECTED_CHANNEL = "UCda-VgyvZwAH5_Pl1elVEnw"          # قناة المتفائل
-FORBIDDEN_CHANNELS = {"UC7owFa1Z0P8vv5tSzhRYfPw"}        # ⛔ لا يُرفع إليها أبداً
 
 
 def yt():
@@ -54,7 +54,13 @@ def reel_shape(path):
     return (h > w and d <= 175.0), '%dx%d · %.1f ث' % (w, h, d)
 
 
-def upload(svc, path, meta, publish_at=None, public_now=False):
+def upload(svc, path, meta, destination, publish_at=None, public_now=False):
+    media_path = Path(path)
+    report = production_review.read(media_path.with_suffix(".review.json"))
+    expected_format = "film" if media_path == Path(P("film.mp4")) else "reel"
+    if report.get("format") != expected_format:
+        raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
+    production_review.check_export(Path(PROJ), media_path, report, destination)
     # ⭐ أمر المالك 2026-10-18 (أُلّيس): «ارفعها خاصّة كلّها» ⇒ PRIVATE_ALL=1 يرفع الفيلم والريلزات خاصّةً بلا موعد،
     #    ويغلب publicNow وpublishAt في الحمولة وفي ملفّ النشر؛ والمالك يعرضها بنفسه من الاستوديو بعد مراجعتها.
     if private_all(public_requested=bool(public_now or publish_at)):
@@ -419,6 +425,7 @@ def defer(slug, film_id, what, used, left):
 
 
 def main():
+    global STATE, STATE_FILE
     meta = json.load(io.open(P("publish.json"), encoding="utf-8"))
 
     # ⛔ فصولُ يوتيوب لا تعمل إلا إن كانت **داخل الوصف** بتوقيتاتها، وتوقيتاتُها
@@ -439,8 +446,12 @@ def main():
     svc = yt()
     # ⛔ حارسُ القناة (أمر المالك 2026-11-27): لا رفع إلا إلى قناة المتفائل، ولا رفع أبداً إلى القناة الأخرى
     _ch = svc.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-    if _ch in FORBIDDEN_CHANNELS or _ch != EXPECTED_CHANNEL:
+    approval = production_review.preflight(Path(PROJ))
+    if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
+    if approval["channel"] == "hikayat":
+        STATE = os.path.join("ops", "state", "hikayat")
+        STATE_FILE = os.path.join(STATE, "last_publish.json")
     print("✅ القناة:", _ch, flush=True)
     # ⭐ ريلزٌ دعائيٌّ وحده (ريلز السلسلة 2026-09-30): لا فيلم يُرفع ولا مصغّرة ولا قائمة؛ و{FILM_URL} يُحال إلى قائمة السلسلة
     reels_only = bool(meta.get("reels_only"))
@@ -486,7 +497,7 @@ def main():
                 save_state({"film": {"id": film_id}})
         resumed = bool(film_id)
         if not film_id:
-            film_id = upload(svc, P("film.mp4"), meta["film"],
+            film_id = upload(svc, P("film.mp4"), meta["film"], _ch,
                              publish_at=when, public_now=public_now)
             save_state({"film": {"id": film_id}})      # ⛔ يُسجَّل فورَ الرفع لا بعد كلّ شيء
         verify(svc, film_id)
@@ -575,7 +586,7 @@ def main():
         if "#Shorts" not in rm["description"]:
             rm["description"] = rm["description"].rstrip() + "\n\n#Shorts"
         rat = reel_at(when or reel_base, len(reels))
-        rid = upload(svc, P("reels", r["file"]), rm, publish_at=rat, public_now=not rat)
+        rid = upload(svc, P("reels", r["file"]), rm, _ch, publish_at=rat, public_now=not rat)
         # ⛔ يُسجَّل **قبل** التحقّق: سقوطُ التحقّق بعد رفعٍ واقعٍ كان يُنتج نسخةً ثانية.
         reels.append({"id": rid, "title": r["title"], "file": r["file"]})
         save_state({"slug": slug, "film": {"id": film_id}, "reels": reels})

@@ -49,6 +49,7 @@ HARAKAT = re.compile(r'[\u064b-\u0652\u0670\u0640]')
 # الحدث ⇒ (صنف المكتبة، النوع، المستوى الافتراضيّ تحت الكلام dB نسبةً للصوت)
 # spot = نقطة قصيرة لحظة الفعل · bed = فرشُ مكانٍ متّصل بتلاشٍ طويل · silence = إسكاتُ كلّ المؤثّرات
 EVENTS = {
+    'drum_hit': ('drum', 'spot', -20),  # ضربة حدث مفردة من ملف CC0 مفحوص
     'hooves': ('hooves', 'spot', -20), 'gallop': ('horses', 'bed', -22), 'horse_snort': ('horsesnort', 'spot', -20),
     'sword_clash': ('swords', 'spot', -19), 'battle': ('battle', 'bed', -22), 'sword_draw': ('sworddraw', 'spot', -19),
     'arrows': ('arrows', 'spot', -20), 'wind': ('wind', 'bed', -24), 'crowd': ('crowd', 'bed', -23),

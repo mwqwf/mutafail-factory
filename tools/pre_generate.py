@@ -16,6 +16,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import text_gate  # noqa: E402
+import production_review
 import thrill_gate  # noqa: E402
 from pathlib import Path
 
@@ -39,10 +40,15 @@ def run(proj: str) -> int:
     proj = os.path.abspath(proj)
     if not is_production(proj):
         return 0
+    try:
+        production_review.preflight(Path(proj))
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print("⛔ إجازة الإنتاج غير مكتملة:", error)
+        return 1
     rc = text_gate.check_proj(proj, require_tashkeel=True)
     # بوّابة التشويق تحتاج blocks+publish على الأقل
     if os.path.exists(os.path.join(proj, "blocks.json")):
-        errs, warns = thrill_gate.check(Path(proj), None)
+        errs, warns = thrill_gate.check(Path(proj), Path(proj) / "thumbs.json")
         for w in warns:
             print("⚠️", w)
         for e in errs:

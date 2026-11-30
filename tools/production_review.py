@@ -1,0 +1,88 @@
+"""أدلة إجازة النسخة قبل التوليد وفحص كل تصدير عند الرفع."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from fractions import Fraction
+
+SOURCES = ("script.md", "blocks.json", "publish.json", "choice.md", "meta.md",
+           "production_plan.md", "thumbs.json", "studio_choice.md", "studio_script.md",
+           "editor_review.md")
+CHANNELS = {"history":"UCda-VgyvZwAH5_Pl1elVEnw","hikayat":"UC7owFa1Z0P8vv5tSzhRYfPw"}
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1048576), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def preflight(root):
+    review = read(root / "production_review.json")
+    if review["decision"] != "approved" or review["channel"] not in CHANNELS:
+        raise ValueError("إجازة التحرير أو هوية القناة ناقصة")
+    if review["channel_id"] != CHANNELS[review["channel"]]:
+        raise ValueError("معرّف القناة غير صالح")
+    for name in (*SOURCES, "reels.json", "shotlist.json"):
+        path = root / name
+        if name not in SOURCES and not path.exists() and name not in review["sha256"]:
+            continue
+        if not path.read_bytes().strip() or digest(path) != review["sha256"].get(name):
+            raise ValueError("مادة ناقصة أو تغيّرت بعد الإجازة: " + name)
+    if len(read(root / "thumbs.json").get("thumbs", [])) < 2:
+        raise ValueError("يلزم تصوران للمصغّرة قبل الإنتاج")
+    return review
+
+def check_export(root, media, report, destination):
+    approval = preflight(root)
+    if destination != approval["channel_id"] or report["sha256"] != digest(media):
+        raise ValueError("وجهة الرفع أو بصمة التصدير تخالف النسخة المفحوصة")
+    probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+        "-count_frames", "-show_entries", "stream=nb_read_frames,duration", "-of", "json", str(media)])
+    stream = json.loads(probe)["streams"][0]
+    frames = int(stream["nb_read_frames"])
+    duration = Fraction(stream["duration"])
+    if report["format"] not in {"film", "reel"} or frames <= 0:
+        raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
+    if report["format"] == "film":
+        if (approval["channel"] == "hikayat" and duration > 420) or (approval["channel"] == "history" and duration >= 660):
+            raise ValueError("تجاوز سقف مدة القناة")
+    end = paid = 0
+    for shot in report["motion"]:
+        stop = shot["end_frame"]
+        if type(stop) is not int or shot["start_frame"] != end or not end < stop <= frames:
+            raise ValueError("فجوة أو تداخل في سجل الحركة")
+        if shot["kind"] == "paid" and str(shot.get("generation_id") or "").strip():
+            paid += stop - end
+        elif shot["kind"] != "free":
+            raise ValueError("نوع الحركة أو مرجع التوليد المدفوع غير صالح")
+        end = stop
+    if end != frames or paid * 4 < frames * 3:
+        raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
+    for field in ("sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
+        if not isinstance(report.get(field), str) or not report[field].strip():
+            raise ValueError("غياب دليل المعاينة: " + field)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path)
+    parser.add_argument("--export", type=Path)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--destination")
+    args = parser.parse_args()
+    try:
+        if args.export or args.report or args.destination:
+            if not all((args.export, args.report, args.destination)):
+                parser.error("يلزم ملف التصدير وتقريره ومعرّف قناة الرفع")
+            check_export(args.project, args.export, read(args.report), args.destination)
+        else:
+            preflight(args.project)
+    except (OSError, ValueError, TypeError, KeyError, IndexError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"توقّف الفحص: {error}\n")
+
+if __name__ == "__main__":
+    main()

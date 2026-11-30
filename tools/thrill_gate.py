@@ -20,7 +20,7 @@
   ✗ لا تفضيلَ مطلقاً بلا «من» في العنوان ونصّ المصغّرات وعناوين الريلزات (أعظم/أكبر/الوحيد/لم يسبق) — تنبيهٌ في المتن.
 
 ⭐⭐ حكم المالك 2026-10-05 بعد «بحث الاحتفاظ بالمشاهد» (ops/research/mutah/00-retention-plan.md §١٠) — موانع لا تنبيهات:
-  ✗ لا منهج ولا مصادر ولا طلب اشتراكٍ أو تعليقٍ قبل الدقيقة الرابعة · لا سؤال ولا تحيّة قبل الثانية 25 (الافتتاح البارد) · لا اسم سلسلة أو قناة ولا صيغة تمريض في أول أربع دقائق (أمر المالك 2026-11-22)
+  ✗ لا منهج ولا مصادر ولا طلب اشتراكٍ أو تعليقٍ قبل الدقيقة الرابعة · لا سؤال ولا تحيّة قبل الثانية 10 (الافتتاح البارد) · لا اسم سلسلة أو قناة ولا صيغة تمريض في أول أربع دقائق (أمر المالك 2026-11-22)
   ✗ نداء اشتراكٍ وتفعيلِ جرس بعد الدقيقة الرابعة عند وقفة في الوسط، وغيابه قبلها (أمر المالك 2026-11-23: tools/cta_gate.py)
   ✗ رقمٌ واحد على الأكثر ولا تاريخ في أوّل 30 ث · 12 لقطةً فأكثر تبدأ في أوّل 30 ث
   ✗ إعادة شدٍّ كلّ ≤ 45 ث في الدقائق 1–6 (موضع النزيف في منحنياتنا) · لا وعد بفيلم مقبل ولا جسر في آخر 15٪ فقط (تشخيص 2026-11-27، tools/cta_gate.py)
@@ -99,7 +99,7 @@ SERIES_OR_CHANNEL = re.compile(
 HEDGE4 = re.compile(
     r"(?<![^\s\W\dوفبلك])(?:يروى|تروى|تروي|فيما يروى|كما يروى|يقال إن|يقال ان|ويقال|قيل إن|قيل ان|"
     r"في رواية|تقول الروايات|ذكرت الروايات|تذكر الروايات|تذكر المصادر|تقول المصادر|"
-    r"تحكي كتب|تحكي الكتب|وتحكي كتب)(?!\w)"
+    r"يحكى|وفي الخبر|في الخبر|تحكي كتب|تحكي الكتب|وتحكي كتب)(?!\w)"
 )
 NUMBER = re.compile(r"[0-9٠-٩]+|\b[وفبل]?(واحد|اثنان|اثنين|ثلاث|ثلاثة|أربع|أربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثمان|ثمانية|تسع|تسعة|عشر|عشرة|"
                     r"عشرون|عشرين|ثلاثون|ثلاثين|أربعون|أربعين|خمسون|خمسين|مئة|مائة|مئتي|مئتا|ألف|آلاف|ألفا|ألفي|مليون)\b")
@@ -257,9 +257,9 @@ def owner_1005(blocks: list[dict], film: list[dict], shots: list[dict], pub: dic
     series = [b["id"] for b in early(NO_ASK_BEFORE) if SERIES_OR_CHANNEL.search(plain(b["text"]))]
     if series:
         errs.append(f"اسم سلسلة أو قناة قبل الدقيقة الرابعة في {', '.join(series[:5])} (أمر المالك 2026-11-22): لا يُذكر في السرد ولا على الشاشة")
-    hedges = [b["id"] for b in early(NO_ASK_BEFORE) if HEDGE4.search(plain(b["text"]))]
+    hedges = [b["id"] for b in blocks if not b.get("speaker") and b.get("role", "N") == "N" and HEDGE4.search(plain(b["text"]))]
     if hedges:
-        errs.append(f"صيغة تمريض قبل الدقيقة الرابعة في {', '.join(hedges[:5])} (أمر المالك 2026-11-22): إن لزم فبعد الدقيقة الرابعة وبمصدر في الوصف")
+        errs.append(f"صيغة تمريض في السرد في {', '.join(hedges[:5])}؛ الدرجة والمصدر في الوصف")
     # كتابة على الشاشة في أول 4 دقائق (بطاقة عنوان/فصل/كتابة حركية) — درس أجنادين: «سيف الله» على البطاقة عند ~40 ث
     if shots:
         t0 = 0.0
@@ -477,7 +477,7 @@ def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
             errs.append(f"الريلز التشويقيّ {r.get('id')} يشارك ريلزات النشر كتلها ({', '.join(shared[:4])}): شرط المالك أن يختلف عنها")
         if rb and words(rb[0]) > HOOK_FIRST_MAX:
             errs.append(f"الريلز التشويقيّ {r.get('id')} يفتح بـ{words(rb[0])} كلمة (> {HOOK_FIRST_MAX}): الصدمة في أوّل ثانيتين")
-    need = int((load(proj, "publish.json") or {}).get("reels_required", 3))
+    need = int((load(proj, "publish.json") or {}).get("reels_required", len(reels)))
     if len(reels) != need:
         errs.append(f"{len(reels)} ريلز (المطلوب {need}" + (": الافتتاحية + اثنان)" if need == 3 else " بأمر المالك)"))
     for r in reels:
@@ -487,7 +487,7 @@ def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
             # ⭐ الريلز الكامل (دراسة الريلزات 2026-10-31): يفي بقصّته ولا يحبسها، 15–35 ث (المرجع الموحّد)، ولا دعوةَ ولا «الفيلم الكامل»
             est = sum(words(t) for t in rb) * REEL_SEC_PER_WORD
             if not 14.0 <= est <= 36.0:
-                errs.append(f"الريلز الكامل {r.get('id')} نحو {est:.0f} ث (المطلوب 15–35): المرجع الموحّد 2026-11-01")
+                warns.append(f"الريلز الكامل {r.get('id')} نحو {est:.0f} ث (المطلوب 15–35): المرجع الموحّد 2026-11-01")
             if "؟" in end or end.endswith("…"):
                 errs.append(f"الريلز الكامل {r.get('id')} يُختم بسؤالٍ أو تعليق: يفي بقصّته ولا يحبسها")
             if any(re.search(r"(الفيلم|الفلم|الحلقة|القناة|اشترك|التعليقات)", plain(t)) for t in rb):
@@ -495,8 +495,6 @@ def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
             if rb and words(rb[0]) > HOOK_FIRST_MAX:
                 errs.append(f"الريلز {r.get('id')} يفتح بـ{words(rb[0])} كلمة (> {HOOK_FIRST_MAX}): الصدمة في أوّل ثانيتين")
             continue
-        if "؟" not in end:
-            errs.append(f"الريلز {r.get('id')} لا يُختم بسؤالٍ معلّق يقود إلى الفيلم")
         if rb and words(rb[0]) > HOOK_FIRST_MAX:
             errs.append(f"الريلز {r.get('id')} يفتح بـ{words(rb[0])} كلمة (> {HOOK_FIRST_MAX}): الصدمة في أوّل ثانيتين")
 

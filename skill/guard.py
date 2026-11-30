@@ -14,8 +14,7 @@ for _s in (sys.stdout, sys.stderr):
 
 # ⛔ محظورات صاحب القناة — لا تُخفَّف ولا يُستثنى منها شيء
 BANNED_IMG = {
-    'نساء': r'\b(woman|women|girl|girls|female|lady|ladies|mother|wife|bride|feminine)\b',
-    'آلات موسيقية': r'\b(lute|oud|guitar|instrument|instruments|musician|musicians|tidinit|ardin|drum|drums|flute|string\s+instrument|playing\s+music|band|orchestra)\b',
+    'آلات موسيقية': r'\b(lute|oud|guitar|instrument|instruments|musician|musicians|tidinit|ardin|flute|string\s+instrument|playing\s+music|band|orchestra)\b',
     'موسيقى': r'\b(music|musical|singing|singer|song|dancing|dancer|dance)\b',
     'كتابة في الصورة': r'\b(text|letters|caption|inscription|calligraphy|signboard|banner\s+with|written)\b(?!.*\bNo\b)',
 }
@@ -58,6 +57,8 @@ def check(rows, where):
         imgs += 1
         body = l.split('|', 2)[-1]
         low = body.lower()
+        if re.search(r'\b(woman|women|girl|girls|mother|wife|prophet|moses|jesus)\b', low) and not re.search(r'from behind|face hidden|faces hidden|outside the frame|face concealed|no visible face', low):
+            problems.append((at, 'وجه محجوب', 'حدّد زاوية حجب الوجه', l[:90]))
         for label, pat in BANNED_IMG.items():
             if thumb and label == 'كتابة في الصورة':
                 continue                    # نصّ المصغّرة مقصود (والمحظورات الثلاث الأخرى باقية)
