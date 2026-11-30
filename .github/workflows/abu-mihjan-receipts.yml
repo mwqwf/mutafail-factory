@@ -1,0 +1,17 @@
+name: قراءة إيصالات دفعة فال الحالية
+on:
+  push:
+    branches: [abu-mihjan-fal-edit-01]
+    paths: [ops/abu-mihjan-fal/read-state.txt]
+permissions: {contents: write}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - name: نسخ الإيصال المشفر للتحقق
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download abu-mihjan-fal-work-01 -p fal-receipts.enc
+          python3 -c "import base64,json; print(json.dumps(dict(content=base64.b64encode(open('fal-receipts.enc','rb').read()).decode(),encoding='base64')))" | gh api repos/$GH_REPO/git/blobs --input - --jq .sha
