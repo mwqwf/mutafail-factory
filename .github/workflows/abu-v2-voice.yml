@@ -1,0 +1,35 @@
+name: Abu Mihjan action pickups
+on:
+  push:
+    paths: ['ops/abu-v2-voice/blocks.json']
+permissions: { contents: write }
+jobs:
+  voice:
+    if: github.ref_name == 'abu-mihjan-action-voice-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate two narrator pickups on standard quota
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/voice-keys.json
+          mkdir -p /tmp/voice
+          cp ops/abu-v2-voice/blocks.json /tmp/voice/blocks.json
+          node tools/gen25.js /tmp/voice 2 --keys /tmp/voice-keys.json --model gemini-3.8-flash-tts
+          cd /tmp/voice/audio
+          tar -czf /tmp/audio.tar.gz quote.wav action.wav
+          openssl rand -hex 32 > /tmp/audio.aes
+          cd "$GITHUB_WORKSPACE"/ops/abu-v2-voice
+          openssl pkeyutl -encrypt -pubin -inkey return.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/audio.aes -out key.enc
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass file:/tmp/audio.aes -in /tmp/audio.tar.gz -out audio.enc
+          split -b 48K -d audio.enc audio-
+          rm audio.enc
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add key.enc audio-*
+          git commit -m "Save encrypted narrator pickups"
+          git push
