@@ -1,0 +1,26 @@
+name: تحريك أبي محجن عبر فال
+on:
+  push:
+    branches: [abu-mihjan-fal-edit-01]
+    paths: [ops/abu-mihjan-fal/enable.txt]
+permissions:
+  contents: write
+concurrency: abu-mihjan-fal-once
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: فتح صور الحلقة
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: bash tools/unseal.sh ops/abu-mihjan-fal project
+      - name: تحريك اللقطات وتتبع الطلبات
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python -m pip -q install Pillow requests
+          python ops/abu-mihjan-fal/animate.py
