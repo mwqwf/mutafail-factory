@@ -1,0 +1,24 @@
+name: تحريك ذرى القادسية
+on:
+  push:
+    branches: [hikayat-action-repair-1130]
+    paths: [ops/revision-action/ready.txt]
+permissions:
+  contents: write
+concurrency: hikayat-action-repair-1130-fixed-batch
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - name: فتح إطارات الإنتاج
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: bash tools/unseal.sh ops/revision-action input
+      - name: تحريك ثماني لقطات بسقف ثابت
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python ops/revision-action/animate.py
