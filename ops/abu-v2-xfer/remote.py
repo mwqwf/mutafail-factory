@@ -24,7 +24,7 @@ if spec['mode'] in ['prepare','expand']:
  if spec['mode']=='expand': assert info['isDraft']
  hdr={'Authorization':'Key '+os.environ['FAL_KEY'].lstrip('\ufeff').strip(),'X-Fal-Object-Lifecycle-Preference':json.dumps({'expiration_duration_seconds':86400})}
  slots=json.loads(unseal(base64.b64decode(info['body'].strip()),b'slots')) if info else {}
- for k in names:
+ for k in names+['film-part-%02d'%i for i in range(12)]:
   if k in slots and k not in spec.get('renew',[]):continue
   r=requests.post('https://rest.fal.ai/storage/upload/initiate?storage_type=gcs',headers=hdr,json={'file_name':secrets.token_hex(16)+'.enc','content_type':'application/octet-stream'},timeout=60)
   r.raise_for_status()
@@ -39,13 +39,21 @@ else:
  slots=json.loads(unseal(base64.b64decode(info['body'].strip()),b'slots'))
  for name,sha in spec['files'].items():
   assert name in names
+  parts=sha.get('parts') if isinstance(sha,dict) else None
+  if parts:
+   assert name=='abu-mihjan.mp4' and parts==['film-part-%02d'%i for i in range(len(parts))] and 0<len(parts)<=12
+   sha=sha['sha256']
   present=next((x for x in info['assets'] if x['name']==name),None)
   if present and present.get('digest')=='sha256:'+sha:continue
-  r=requests.get(slots[name]['file_url'],timeout=240)
-  if not r.ok:raise RuntimeError('Storage read status '+str(r.status_code))
-  plaintext=unseal(r.content,name.encode())
-  assert hashlib.sha256(plaintext).hexdigest()==sha
-  target=Path('/tmp')/name;target.write_bytes(plaintext)
+  target=Path('/tmp')/name
+  hasher=hashlib.sha256()
+  with target.open('wb') as f:
+   for part in parts or [name]:
+    r=requests.get(slots[part]['file_url'],timeout=240)
+    if not r.ok:raise RuntimeError('Storage read status '+str(r.status_code))
+    plaintext=unseal(r.content,part.encode())
+    hasher.update(plaintext); f.write(plaintext)
+  assert hasher.hexdigest()==sha
   subprocess.run(['gh','release','upload',tag,str(target),'--clobber'],check=True)
   target.unlink()
   print(name,sha)
