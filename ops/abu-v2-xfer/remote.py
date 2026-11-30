@@ -25,7 +25,7 @@ if spec['mode'] in ['prepare','expand']:
  hdr={'Authorization':'Key '+os.environ['FAL_KEY'].lstrip('\ufeff').strip(),'X-Fal-Object-Lifecycle-Preference':json.dumps({'expiration_duration_seconds':86400})}
  slots=json.loads(unseal(base64.b64decode(info['body'].strip()),b'slots')) if info else {}
  for k in names:
-  if k in slots:continue
+  if k in slots and k not in spec.get('renew',[]):continue
   r=requests.post('https://rest.fal.ai/storage/upload/initiate?storage_type=gcs',headers=hdr,json={'file_name':secrets.token_hex(16)+'.enc','content_type':'application/octet-stream'},timeout=60)
   r.raise_for_status()
   slots[k]={a:r.json()[a] for a in ['upload_url','file_url']}
