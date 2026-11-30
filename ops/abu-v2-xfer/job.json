@@ -1,1 +1,6 @@
-{"mode":"expand","renew":["thumbnail.jpg"]}
+{
+  "mode": "ingest",
+  "files": {
+    "thumbnail.jpg": "21bc36de5d212ead9af1ce447ae3253259d642dde2b4094de24dea6882729ea2"
+  }
+}
