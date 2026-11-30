@@ -17,6 +17,7 @@ import hashlib, io, json, os, re, subprocess as sp, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import work_start
 import envpaths
 from PIL import Image
 
@@ -85,6 +86,9 @@ def _run():
             manifest = load_branding_manifest()
             approved = manifest.get("assets", {}).get("assets/logo.png", {}).get("sha256")
             retired = manifest.get("retiredLogos") or {}
+            relative = os.path.relpath(path, ROOT).replace(os.sep, "/")
+            if relative in work_start.HIKAYAT:
+                approved = work_start.HIKAYAT[relative]
             sha = file_sha256(path)
             ident = check_logo_identity(sha, approved, retired)
             if ident:

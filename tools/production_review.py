@@ -1,4 +1,5 @@
 """أدلة إجازة النسخة قبل التوليد وفحص كل تصدير عند الرفع."""
+import work_start
 import argparse
 import hashlib
 import json
@@ -27,6 +28,7 @@ def preflight(root):
         raise ValueError("إجازة التحرير أو هوية القناة ناقصة")
     if review["channel_id"] != CHANNELS[review["channel"]]:
         raise ValueError("معرّف القناة غير صالح")
+    work_start.check(root, review["channel"])
     for name in (*SOURCES, "reels.json", "shotlist.json"):
         path = root / name
         if name not in SOURCES and not path.exists() and name not in review["sha256"]:
@@ -68,7 +70,7 @@ def check_export(root, media, report, destination):
         end = stop
     if end != frames or paid * 4 < frames * 3:
         raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
-    for field in ("sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
+    for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)
 

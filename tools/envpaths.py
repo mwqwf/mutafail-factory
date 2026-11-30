@@ -6,6 +6,8 @@
 مرّةً واحدةً للجميع: يُفضَّل مسارُ وندوز إن وُجد، وإلا أُخذ من `PATH`.
 """
 import os
+import sys
+import json
 import shutil
 
 _WINBIN = os.path.expanduser(
@@ -50,6 +52,29 @@ def logo(required=True):
     والريلزُ بلا هويّة ولا يعلم أحد. ⇒ الغيابُ صار **سقوطاً صريحاً** لا صمتاً،
     و`required=False` لا تُستعمل إلا في فحصٍ يريد معرفةَ الوجود لا الرسم.
     """
+    project = os.environ.get("MUTAFAIL_PROJECT") or (sys.argv[1] if len(sys.argv) > 1 else "")
+    review = os.path.join(project, "production_review.json")
+    channel = None
+    if project and os.path.isfile(review):
+        with open(review, encoding="utf-8") as fh:
+            channel = json.load(fh)["channel"]
+    elif project and os.path.isdir(os.path.join(project, "work-start")):
+        from pathlib import Path
+        channels = {json.loads(f.read_text(encoding="utf-8"))["channel"]
+                    for f in (Path(project) / "work-start").glob("*.json")}
+        if len(channels) != 1:
+            raise ValueError("عيّن قناة واحدة في سجل بدء الحلقة")
+        channel = channels.pop()
+    if channel is not None:
+        if channel == "hikayat":
+            target = os.path.join(_REPO, "ops/branding/2026-11-27-v2/hikayat/hikayat_youtube_icon_800x800.png")
+            if os.path.isfile(target):
+                return target
+            if required:
+                raise SystemExit("أصل شعار الحكايات غير موجود")
+            return None
+        if channel != "history":
+            raise ValueError("قناة غير معروفة")
     # الأصل المعتمد في المستودع يسبق النسخ التاريخية على جهاز المالك.
     for c in (os.path.join(_REPO, "assets", "logo.png"),
               os.path.join(os.path.expanduser("~"), "Desktop", "claude-media", "muw", "logo.png")):

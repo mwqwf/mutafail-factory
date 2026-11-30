@@ -1,5 +1,7 @@
 # AGENTS.md — `mutafail-factory` · مصنع المتفائل (يوتيوب @Al-Mutafail)
 
+> عند أي تكليف إنتاج أو إصلاح أو تسليم، ابدأ من [بطاقة استلام الحراس](.agents/skills/mutafail-factory/references/work-start.md) قبل إنشاء مواد الحلقة. نفّذ أمر البدء من مستودع المصنع.
+
 > **المصدر الوحيد لتعليمات الوكلاء** (Codex · Cursor · Copilot · Gemini · Grok Bot · Claude عبر `CLAUDE.md` = `@AGENTS.md`).
 > مولَّد بقالب [mwqwf/agent-skills](https://github.com/mwqwf/agent-skills) — عدّل هذا الملف هنا بحرّية، وأبقِه < 100 سطر.
 
