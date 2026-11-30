@@ -1,0 +1,32 @@
+name: Correct historical quote pronunciation
+on:
+  push:
+    paths: ['ops/abu-v2-voice/fix.json']
+permissions: { contents: write }
+jobs:
+  fix:
+    if: github.ref_name == 'abu-mihjan-action-voice-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          set -eu
+          umask 077
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/vkeys
+          mkdir /tmp/s
+          cp ops/abu-v2-voice/fix.json /tmp/s/blocks.json
+          node tools/gen25.js /tmp/s 1 --keys /tmp/vkeys --model gemini-3.8-flash-tts
+          cp /tmp/s/audio/quote.wav /tmp/quote.wav
+          python3 ops/abu-v2-voice/fixreview.py
+          cd ops/abu-v2-voice
+          openssl rand -hex 32 > /tmp/pass
+          openssl pkeyutl -encrypt -pubin -inkey return.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/pass -out fixkey.enc
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass file:/tmp/pass -in /tmp/quote.wav -out fix.enc
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add fix.enc fixkey.enc
+          git commit -m "Save authenticated pronunciation pickup"
+          git push
