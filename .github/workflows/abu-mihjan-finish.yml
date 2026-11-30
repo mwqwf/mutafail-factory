@@ -1,0 +1,24 @@
+name: ضبط مدة تسجيل أبي محجن
+on:
+  push:
+    branches: [abu-mihjan-voice-20261130]
+    paths: [ops/voice-finish/abu-mihjan.txt]
+permissions:
+  contents: write
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: ضبط التسجيل وحفظ نسخة التسليم
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          gh release download abu-mihjan-20261130-voice -p '*-narration.mp3'
+          ffmpeg -v error -i abu-mihjan-20261130-voice-narration.mp3 -af atempo=1.25 -c:a libmp3lame -b:a 128k abu-mihjan-final.mp3
+          ffprobe -v error -show_entries format=duration -of csv=p=0 abu-mihjan-final.mp3
+          gh release upload abu-mihjan-20261130-voice abu-mihjan-final.mp3 --clobber
+          python3 -c "import json,base64; print(json.dumps(dict(content=base64.b64encode(open('abu-mihjan-final.mp3','rb').read()).decode(),encoding='base64')))" | gh api repos/$GH_REPO/git/blobs --input - --jq .sha
