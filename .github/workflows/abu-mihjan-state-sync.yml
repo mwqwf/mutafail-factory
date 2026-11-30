@@ -1,0 +1,33 @@
+name: تسليم إيصالات المقاطع المكتملة للمونتاج
+on:
+  push:
+    branches: [abu-mihjan-fal-edit-01]
+    paths: [ops/abu-mihjan-fal/sync-state.txt]
+permissions: {contents: write, actions: read}
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: إرسال نسخ مشفرة عند تغير الإيصال
+        run: |
+          set -euo pipefail
+          ref=abu-mihjan-fal-receipts-01
+          gh api -X POST "repos/$GH_REPO/git/refs" -f "ref=refs/heads/$ref" -f "sha=$GITHUB_SHA" >/dev/null
+          last=''
+          for tick in $(seq 1 150); do
+            gh release download abu-mihjan-fal-work-02 -p fal-receipts.enc --clobber
+            sha=$(git hash-object fal-receipts.enc)
+            if [ "$sha" != "$last" ]; then
+              args=()
+              if [ -n "$last" ]; then args=(-f "sha=$last"); fi
+              gh api -X PUT "repos/$GH_REPO/contents/ops/abu-mihjan-fal/progress.enc" -f "message=تسليم تقدم التحريك [skip ci]" -f "branch=$ref" -f "content=$(base64 -w0 fal-receipts.enc)" "${args[@]}" >/dev/null
+              last="$sha"
+            fi
+            status=$(gh api repos/$GH_REPO/actions/runs/46377704934 --jq .status)
+            [ "$status" != completed ] || break
+            sleep 30
+          done
