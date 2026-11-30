@@ -3,6 +3,10 @@
 > القناة `UC7owFa1Z0P8vv5tSzhRYfPw` (@Al-Mutafail-Hikayat). **الأصل هو `ops/NEW_FILM_PIPELINE.md` و`ops/PRODUCTION_QUALITY_2026-11-27.md` بكل خطوة وبوّابة**؛ هذا الملف يذكر الفروق فقط. ما لم يُذكر هنا فهو كما في التاريخ.
 > سبب الملف: «الأخدود» صُنع بخطّ موازٍ محلّي فخرج بلا تحريك ولا شعار ولا مؤثّرات (`LESSONS_UKHDUD_2026-11-27.md`).
 
+## إخراج الحكاية قبل الرفع الخاص
+
+طبّق [قاعدة الذروة المرئية والتغليف](../../../.agents/skills/mutafail-factory/references/visible-climax.md) و[مرجع الحكايات والقصص](../../../.agents/skills/mutafail-factory/references/hikayat-direction.md). سجّل توقيت الفعل وردّ الفعل بعد مشاهدة التصدير بالصوت وبدونه، وراجع صدق المصغّرتين على الفيلم نفسه.
+
 ## ⛔ ممنوعات بعد الدرس
 - لا مونتاج للفيلم الطويل خارج `tools/mont_hybrid.py` (عبر `tools/hk_run.py`). لا `zoompan`/Ken Burns محلّي، ولا مجلّد عمل خاصّ بأدواته (`/workspace/hikayat-factory/tools_local`).
 - لا لقطة `live` تُصيَّر kb3d صامتاً: المقطع يُولَّد، أو يُسجَّل في `proj/live_waivers.json` بسببه.
