@@ -42,15 +42,20 @@ def check_export(root, media, report, destination):
     if destination != approval["channel_id"] or report["sha256"] != digest(media):
         raise ValueError("وجهة الرفع أو بصمة التصدير تخالف النسخة المفحوصة")
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-count_frames", "-show_entries", "stream=nb_read_frames,duration", "-of", "json", str(media)])
-    stream = json.loads(probe)["streams"][0]
+        "-count_frames", "-show_entries", "stream=nb_read_frames,duration:format=duration", "-of", "json", str(media)])
+    metadata = json.loads(probe)
+    stream = metadata["streams"][0]
     frames = int(stream["nb_read_frames"])
-    duration = Fraction(stream["duration"])
+    duration = max(Fraction(stream["duration"]), Fraction(metadata["format"]["duration"]))
     if report["format"] not in {"film", "reel"} or frames <= 0:
         raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
     if report["format"] == "film":
-        if (approval["channel"] == "hikayat" and duration > 420) or (approval["channel"] == "history" and duration >= 660):
+        if (approval["channel"] == "hikayat" and duration > 420) or (approval["channel"] == "history" and duration > 600):
             raise ValueError("تجاوز سقف مدة القناة")
+        if approval["channel"] == "history":
+            tv = report.get("tv_review")
+            if not isinstance(tv, dict) or not all(isinstance(tv.get(key), str) and tv[key].strip() for key in ("thumbnail", "scene")):
+                raise ValueError("يلزم فحص التلفاز للمصغّرة والمشاهد من التصدير")
     end = paid = 0
     for shot in report["motion"]:
         stop = shot["end_frame"]
