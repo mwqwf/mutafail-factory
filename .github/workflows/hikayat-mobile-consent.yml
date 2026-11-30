@@ -1,0 +1,27 @@
+name: Hikayat mobile consent
+on: [push]
+permissions:
+  contents: write
+jobs:
+  consent:
+    if: github.ref == 'refs/heads/hikayat-mobile-consent-1130'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare stories channel session
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_OAUTH_JSON: ${{ secrets.YT_OAUTH_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY' > /tmp/link
+          import sys
+          sys.path.insert(0,'tools')
+          import yt_oauth_cloud as oauth
+          oauth.SCOPES = ['https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.readonly']
+          print(oauth.make_url('/tmp/session'))
+          PY
+          bash tools/seal.sh /tmp/session /tmp/hikayat
+          gh release create hikayat-consent-1130 /tmp/hikayat/key.enc /tmp/hikayat/payload.enc --target "$GITHUB_SHA" --draft --title "Hikayat mobile consent" --notes-file /tmp/link
