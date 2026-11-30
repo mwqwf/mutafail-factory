@@ -1,0 +1,28 @@
+name: Hikayat private second cut
+on:
+  push:
+    paths: ['ops/abu-v2-publication/request.json']
+permissions:
+  contents: write
+concurrency:
+  group: abu-mihjan-second-cut-delivery
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/hikayat-private-film-v2-1130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install google-api-python-client google-auth
+      - name: Check channel, deliver, verify processing and privacy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          gh release download hikayat-upload-auth-1130 -p '*.enc' -D /tmp/auth
+          bash tools/unseal.sh /tmp/auth /tmp/tok
+          gh release download abu-mihjan-v2-private-1130 -p '*.mp4' -p '*.jpg' -p '*.json' -D /tmp/media
+          python3 ops/abu-v2-publication/youtube.py
