@@ -17,15 +17,5 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-          gh release download abu-mihjan-clean-voice -p '*-narration.mp3'
-          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 abu-mihjan-clean-voice-narration.mp3)
-          ratio=$(python3 -c "d=float('$dur'); print(round(d/355,7) if d<300 or d>390 else 1)")
-          echo "audio_seconds=$dur tempo=$ratio"
-          if [ "$ratio" = 1 ]; then
-            cp abu-mihjan-clean-voice-narration.mp3 abu-mihjan-final.mp3
-          else
-            ffmpeg -v error -i abu-mihjan-clean-voice-narration.mp3 -af "atempo=$ratio" -c:a libmp3lame -b:a 128k abu-mihjan-final.mp3
-          fi
-          ffprobe -v error -show_entries format=duration -of csv=p=0 abu-mihjan-final.mp3
-          gh release upload abu-mihjan-clean-voice abu-mihjan-final.mp3 --clobber
-          python3 -c "import json,base64; print(json.dumps(dict(content=base64.b64encode(open('abu-mihjan-final.mp3','rb').read()).decode(),encoding='base64')))" | gh api repos/$GH_REPO/git/blobs --input - --jq .sha
+          gh release download abu-mihjan-verse-review-voice -p '*-narration.mp3'
+          python3 -c "import json,base64; print(json.dumps(dict(content=base64.b64encode(open('abu-mihjan-verse-review-voice-narration.mp3','rb').read()).decode(),encoding='base64')))" | gh api repos/$GH_REPO/git/blobs --input - --jq .sha
