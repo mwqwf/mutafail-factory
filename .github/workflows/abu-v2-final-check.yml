@@ -1,0 +1,21 @@
+name: Verify final historical readings
+on:
+  push:
+    paths: ['ops/abu-v2-voice/final-review.py']
+permissions: { contents: read }
+jobs:
+  review:
+    if: github.ref_name == 'abu-mihjan-action-voice-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          set -eu
+          umask 077
+          printf '%s' "$GEMINI_KEYS_JSON" >/tmp/vkeys
+          bash tools/unseal.sh ops/abu-v2-voice/final-audits /tmp/clips
+          python3 ops/abu-v2-voice/final-review.py
