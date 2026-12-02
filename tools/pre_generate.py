@@ -58,6 +58,17 @@ def run(proj: str) -> int:
             rc = 1
         else:
             print("✅ بوّابة التشويق: تجتاز (ومنها اسم السلسلة/القناة والتحوّط ونداء الاشتراك في أول 4 دقائق وبعدها)")
+    # حارس التكافؤ: المشغّل الموحّد يكتب إيصال كل بوّابة (ريلزات الحكايات وبطاقات المصادر والوصف تُفحص كما في المعارك)
+    import channel_gates
+    try:
+        results = channel_gates.run_pre(Path(proj))
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print("⛔ channel_gates:", error)
+        results, rc = {}, 1
+    for gate, errors in results.items():
+        if errors:
+            rc = 1
+            print("✗ [%s] %s" % (gate, "؛ ".join(errors[:4])))
     if rc:
         print("⛔ pre_generate: لا توليد حتى تُصلح الموانع")
     else:

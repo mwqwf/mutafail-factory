@@ -447,6 +447,8 @@ def main():
     # ⛔ حارسُ القناة (أمر المالك 2026-11-27): لا رفع إلا إلى قناة المتفائل، ولا رفع أبداً إلى القناة الأخرى
     _ch = svc.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     approval = production_review.preflight(Path(PROJ))
+    import channel_parity_guard
+    channel_parity_guard.assert_pre(Path(PROJ))
     if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
     if approval["channel"] == "hikayat":

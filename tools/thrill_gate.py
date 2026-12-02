@@ -401,9 +401,29 @@ def load(p: Path, name: str):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
+def reels_with_blocks(proj: Path, blocks: list[dict]) -> list[dict]:
+    """ريلزات المجلدات الفرعية (reels/<id>/blocks.json وحقل reel_blocks، كما في الحكايات) تدخل بكتلٍ reel_only
+    بمعرّف «<ريل>:<كتلة>» فتُفحص بقواعد الريلز نفسها بدل أن تُترك بلا كتل (حقل blocks فارغ ⇒ لا فحص). يُلحق الكتل بالقائمة المعطاة."""
+    out = []
+    for r in load(proj, "reels.json") or []:
+        r = dict(r)
+        sub = proj / (r.get("dir") or "") / "blocks.json" if r.get("dir") else None
+        if not r.get("blocks") and r.get("reel_blocks") and sub and sub.exists():
+            have = {b["id"]: b for b in json.loads(sub.read_text(encoding="utf-8"))}
+            ids = []
+            for i in r["reel_blocks"]:
+                if i in have:
+                    blocks.append({**have[i], "id": f"{r['id']}:{i}", "reel_only": True})
+                    ids.append(f"{r['id']}:{i}")
+            r["blocks"] = ids
+        out.append(r)
+    return out
+
+
 def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
     errs, warns = [], []
     blocks = load(proj, "blocks.json") or []
+    reels_all = reels_with_blocks(proj, blocks)
     by_id = {b["id"]: b for b in blocks}
     film = [b for b in blocks if not b.get("reel_only")]
     if not film:
@@ -465,7 +485,7 @@ def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
     # ٣. الريلزات: ثلاثة، ولكلٍّ سؤالٌ معلّق — إلا ما أمر به المالك لفيلمٍ بعينه (publish.json: reels_required؛
     #    الأرك 2026-10-04: «الريلزات يكفي اثنان فقط لهذا الفيلم فاخترهما بعناية»)
     # ريلز «قريباً» (teaser) خارج العدد، وله شرطا المالك (2026-10-05): «يوحي بأنّ الفلم قادم فانتظروه، ويكون مختلفاً عن ريلز النشر»
-    allr = load(proj, "reels.json") or []
+    allr = reels_all
     reels = [r for r in allr if not r.get("teaser")]
     pub_blocks = {b for r in reels for b in r.get("blocks", [])}
     for r in (r for r in allr if r.get("teaser")):
