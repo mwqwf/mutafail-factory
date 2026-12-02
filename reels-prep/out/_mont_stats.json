@@ -1,0 +1,32 @@
+[
+  {
+    "name": "r1-ukaydir",
+    "final": "/workspace/reels-prep/out/r1-ukaydir.mp4",
+    "duration": 61.1,
+    "planned_live": 60.556,
+    "planned_freeze": 0.5559999999999974,
+    "baseline": "/workspace/reels-prep/r1-ukaydir/_mont/baseline.mp4",
+    "trans": "/workspace/reels-prep/r1-ukaydir/_mont/reel_layer.png",
+    "logo": "/workspace/reels-prep/r1-ukaydir/_mont/logo_round.png"
+  },
+  {
+    "name": "r2-salasil",
+    "final": "/workspace/reels-prep/out/r2-salasil.mp4",
+    "duration": 70.3,
+    "planned_live": 69.973333,
+    "planned_freeze": 0.34666700000000183,
+    "baseline": "/workspace/reels-prep/r2-salasil/_mont/baseline.mp4",
+    "trans": "/workspace/reels-prep/r2-salasil/_mont/reel_layer.png",
+    "logo": "/workspace/reels-prep/r2-salasil/_mont/logo_round.png"
+  },
+  {
+    "name": "r3-mafaza",
+    "final": "/workspace/reels-prep/out/r3-mafaza.mp4",
+    "duration": 71.9,
+    "planned_live": 71.731333,
+    "planned_freeze": 0.19666699999999793,
+    "baseline": "/workspace/reels-prep/r3-mafaza/_mont/baseline.mp4",
+    "trans": "/workspace/reels-prep/r3-mafaza/_mont/reel_layer.png",
+    "logo": "/workspace/reels-prep/r3-mafaza/_mont/logo_round.png"
+  }
+]

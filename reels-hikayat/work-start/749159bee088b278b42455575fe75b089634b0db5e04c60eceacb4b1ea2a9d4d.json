@@ -1,0 +1,23 @@
+{
+  "worker": "منفّذ ريلز أبي محجن",
+  "stage": "مطابقة المصادر وكتابة السيناريو",
+  "risk": "خلط علامة الحكايات بعلامة المعارك، أو تصوير امرأة أو وجه صحابي، أو نسبة اسم سلمى أو سبب ترك الخمر بلفظ موحّد لم تثبته كل الطرق",
+  "prevention": "أصول فانوس الحكايات بعد التحقق من بصمتها؛ لا امرأة في الصور؛ الصحابة من الظهر أو اليد أو القيد؛ الزوايا مصحّحة على المصنّفين والاستيعاب والإصابة قبل الإنتاج",
+  "channel": "hikayat",
+  "revision": {
+    ".agents/skills/mutafail-factory/SKILL.md": "2d8fbf55c0bcdf906f98eb1d1274679d2624ebda2091d85a8ef11822aa2f740c",
+    ".agents/skills/mutafail-factory/references/work-start.md": "0a286e04c62ba113814836755cb5a4fe7106127e2bda8ad50c99108fc7e08d8d",
+    ".agents/skills/mutafail-factory/references/hikayat-direction.md": "cb68ff1c7ae040ee8f40e77bbe7a744ed331d54295ce5a70b74f9d7123b26026",
+    "tools/work_start.py": "c15de730239e78308a8c5f1fc1f6555a6bce45b6e14d6490fa8b3f6e9c4fbd89",
+    "tools/thrill_gate.py": "f953d6c38488016fafa52296a42e7a644db7bb326f3049fba90f3dbceef180b7",
+    "tools/pre_generate.py": "6ec025227e73a1c5fb3336f60114b96b3fa64beeeb8e727881c1e297f30051e1",
+    "tools/image_prompts.py": "b656a185f4f0d900f997dbf6910ab601d82deb01877ab9e7e95088297f891215",
+    "tools/logocheck.py": "7fb94136db862ec4fafb6953d7d33ad9789dd1839a5e0d21ca4ec2e78a5c5423",
+    "tools/sfx_cues.py": "1f946f1828bbca87a2db77daad63e15b542ecf90622ec5851acdd14920fd5fb2",
+    "tools/production_review.py": "c71caa928da5cc94c77d5db4c582ab0cabe4b475de6d288bcda1f96418f9be35",
+    "tools/envpaths.py": "9ce276abadecc4d89c7568de039b40bae8ce5003b83daab6845aba13d4184c3e",
+    "ops/branding/2026-11-27-v2/hikayat/hikayat_watermark_150x150.png": "7fe2e64595a49139f29b08ae287b99bdaff54c1c09d24d09d4a4e2a4e7ab91ca",
+    "ops/branding/2026-11-27-v2/hikayat/hikayat_banner_2560x1440.jpg": "d10dc180c4d6c65606d7729ab66d6c536c0692cd0369772540dabc55bd448232",
+    "ops/branding/2026-11-27-v2/hikayat/hikayat_youtube_icon_800x800.png": "91f0f0a0dbaa6bd423dde416ce5fd8ca92dd86772ce4391cd0d3c832716f3f04"
+  }
+}
