@@ -39,18 +39,27 @@ def preflight(root):
         raise ValueError("يلزم تصوران للمصغّرة قبل الإنتاج")
     return review
 
+
+FILM_SIZE = (3840, 2160)
+
+def check_film_resolution(kind, width, height):
+    """الأفلام الطويلة فقط: ffprobe يجب أن يقيس 3840×2160. الريلات العمودية مستثناة."""
+    if kind == "film" and (int(width), int(height)) != FILM_SIZE:
+        raise ValueError("فيلم طويل بلا قياس 3840×2160 (ffprobe)")
+
 def check_export(root, media, report, destination):
     approval = preflight(root)
     if destination != approval["channel_id"] or report["sha256"] != digest(media):
         raise ValueError("وجهة الرفع أو بصمة التصدير تخالف النسخة المفحوصة")
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-count_frames", "-show_entries", "stream=nb_read_frames,duration:format=duration", "-of", "json", str(media)])
+        "-count_frames", "-show_entries", "stream=nb_read_frames,duration,width,height:format=duration", "-of", "json", str(media)])
     metadata = json.loads(probe)
     stream = metadata["streams"][0]
     frames = int(stream["nb_read_frames"])
     duration = max(Fraction(stream["duration"]), Fraction(metadata["format"]["duration"]))
     if report["format"] not in {"film", "reel"} or frames <= 0:
         raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
+    check_film_resolution(report["format"], stream["width"], stream["height"])
     if report["format"] == "film":
         if (approval["channel"] == "hikayat" and duration > 420) or (approval["channel"] == "history" and duration > 600):
             raise ValueError("تجاوز سقف مدة القناة")
