@@ -3,6 +3,7 @@ import work_start
 import lexical_guard
 import visual_guard
 import av_sync_guard
+import media4k_guard
 import argparse
 import hashlib
 import json
@@ -104,6 +105,8 @@ def check_export(root, media, report, destination):
         errs += av_sync_guard.check(root)
     if errs:
         raise ValueError("الحارس البصري/التزامن رفض التصدير (%d): %s" % (len(errs), " | ".join(errs[:6])))
+    # أمر المالك 2026-12-03: حراس 4K الشاملة (الفيديو والصوت والتزامن، والصور المصدرية، والتلفاز)
+    media4k_guard.require(root, media, report["format"])
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

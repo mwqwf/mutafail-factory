@@ -19,7 +19,8 @@ _BASE = ("work_start", "thrill_gate", "pre_generate", "image_prompts", "logochec
          "sfx_cues", "production_review", "envpaths", "guard_registry")
 _REG = json.loads((ROOT / "ops/guards/registry.json").read_text(encoding="utf-8"))["guards"]
 GUARDS = tuple(dict.fromkeys(_BASE + tuple(g.get("module", g["name"]) for g in _REG)))
-DATA = ("ops/guards/registry.json", "tools/data/lexical_rules.json")
+DATA = ("ops/guards/registry.json", "ops/guards/ack_quiz.json", "tools/data/lexical_rules.json",
+        "tools/data/media4k_rules.json", "assets/youtube/safezone_horizontal_1920x1080.png", "ops/studio/steps.json")
 
 def assets(channel):
     if channel == "history":
@@ -40,6 +41,13 @@ def snapshot(channel):
             raise ValueError("أصل الهوية غير مطابق: " + p)
     return docs, result
 
+def require_production(project):
+    """أمر المالك 2026-12-03: لا إنتاج بلا إقرار مختبَر بقراءة المتطلبات ولا بلا إيصال بوابة ما قبل الإنتاج."""
+    import factory_ack
+    import preproduction_gate
+    factory_ack.require(Path(project))
+    preproduction_gate.require(Path(project))
+
 def check(project, channel):
     _, current = snapshot(channel)
     worker = os.environ.get("MUTAFAIL_WORKER", "").strip()
@@ -50,6 +58,7 @@ def check(project, channel):
                 and (not worker or record.get("worker") == worker)
                 and (not stage or record.get("stage") == stage)
                 and all(str(record.get(k) or "").strip() for k in ("worker", "stage", "risk", "prevention"))):
+            require_production(project)
             return
     raise ValueError("يلزم استلام الحراس الحاليين: python tools/work_start.py PROJECT " + channel)
 
