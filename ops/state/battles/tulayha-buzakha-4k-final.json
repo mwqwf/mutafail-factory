@@ -7,7 +7,7 @@
  "premiere": false,
  "film": {
   "id": "ox5Azpj_ERw",
-  "title": "انتظر خالد بن الوليد ثلاثة أيام… فسقط «نبيّ» بسؤال",
+  "title": "قائد فرسانه يسأله أمام خالد… فانكشف مدّعي النبوة",
   "title_variant": "A",
   "thumb_default": "A",
   "file": "film_4k_final.mp4",
@@ -16,7 +16,8 @@
   "privacyStatus": "private",
   "publishAt": null,
   "url": "https://youtu.be/ox5Azpj_ERw",
-  "playlist": "PLS5otvdDseFI"
+  "playlist": "PLS5otvdDseFI",
+  "title_rejected_by_owner": "انتظر خالد بن الوليد ثلاثة أيام… فسقط «نبيّ» بسؤال"
  },
  "reels": [
   {
@@ -50,13 +51,13 @@
  "titles_ready_for_test_and_compare": {
   "B": {
    "thumb": "thumb-b.jpg",
-   "title": "لماذا انفضّ الناس عن طُليحة بعد ثلاثة أيام؟",
-   "title_chars": 43
+   "title": "700 فارس تركوا طُليحة وحيدًا… أمام خالد بن الوليد",
+   "title_chars": 49
   },
   "C": {
    "thumb": "thumb-c.jpg",
-   "title": "معركة بُزاخة: ثلاثة أيام ثم سقط مدّعي النبوة",
-   "title_chars": 44
+   "title": "لماذا أخّر خالد بن الوليد قتال المتنبّئ الكذّاب؟",
+   "title_chars": 48
   }
  },
  "applied_on_youtube": {
@@ -90,5 +91,21 @@
   "reels_uploaded_and_film_title_A": "2026-12-03 10:32",
   "reels_official_titles": "2026-12-03 10:35"
  },
- "privacy_verification": "PRIVATE_ALL=1 بلا publishAt. الريلات الثلاثة: videos.list الحالة=private وpublishAt=None. الفيلم رُفع بالمسار نفسه، وواجهة oembed أعادت HTTP 403 للمقاطع الأربعة (ليست علنية)."
+ "privacy_verification": "PRIVATE_ALL=1 بلا publishAt. الريلات الثلاثة: videos.list الحالة=private وpublishAt=None. الفيلم رُفع بالمسار نفسه، وواجهة oembed أعادت HTTP 403 للمقاطع الأربعة (ليست علنية).",
+ "مسارات_ما_بعد_الرفع_2026-12-03": {
+  "الآلي": {
+   "الشوط": "https://github.com/mwqwf/mutafail-factory/actions/runs/47083980374",
+   "ما_تم": "عُدّل عنوان الفيلم إلى أ الجديد، واستُبدل سطر الوصف الأول («نبيّ» بُزاخة) بـ«طُليحة بن خويلد مدّعي النبوة»، واستُبدل اسم الفيلم القديم في وصف الريلات الثلاثة. snippet فقط؛ بقي الجميع خاصًا بلا موعد."
+  },
+  "الاستوديو": {
+   "الحالة": "ينتظر التنفيذ من متصفح جهاز البوت",
+   "المطلوب": [
+    "جدولة الفيلم عرضًا أول 2026-12-03 18:00 بتوقيت الجزائر (17:00 UTC)",
+    "البطاقات الخمس وشاشة النهاية",
+    "اختبار العنوان والمصغّرة أ/ب/ج بعد انتهاء العرض الأول (يوتيوب لا يتيح الاختبار للعرض الأول قبل انتهائه)"
+   ],
+   "لا_يُدّعى": "لا شيء مما سبق تم بعد"
+  },
+  "غير_متاح_API": "العرض الأول (Premiere) والبطاقات وشاشة النهاية واختبار العنوان والمصغّرة لا تتيحها YouTube Data API."
+ }
 }
