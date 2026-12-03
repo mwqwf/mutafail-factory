@@ -1,5 +1,11 @@
 {
  "release_tag": "tulayha-buzakha-4k-final-payload",
  "private_all": true,
- "attempt": 2
+ "attempt": 3,
+ "film_video_id": "ox5Azpj_ERw",
+ "reels_for_film": true,
+ "reels_redo": ["r1.mp4", "r2.mp4", "r3.mp4"],
+ "retitle": {
+  "ox5Azpj_ERw": "انتظر خالد بن الوليد ثلاثة أيام… فسقط «نبيّ» بسؤال"
+ }
 }
