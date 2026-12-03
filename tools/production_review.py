@@ -1,6 +1,8 @@
 """أدلة إجازة النسخة قبل التوليد وفحص كل تصدير عند الرفع."""
 import work_start
 import lexical_guard
+import visual_guard
+import av_sync_guard
 import argparse
 import hashlib
 import json
@@ -85,11 +87,23 @@ def check_export(root, media, report, destination):
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)
+    # أمر المالك 2026-12-03: حارس المصغّرة وحارس توافق العنوان للأفلام الطويلة
     import thumbnail_guard
     thumbnail_guard.check_project(root)
     if report["format"] == "film":
         import title_thumb_match_guard
         title_thumb_match_guard.check_project(root, kind="film")
+    # أمر المالك 2026-12-02: الحارسان البصري والتزامن إلزاميان قبل التصدير والرفع (فيلمًا وريلًا)
+    errs = visual_guard.check(root)
+    if report["format"] == "reel":
+        rid = str(report.get("reel_id") or "").strip()
+        if not rid:
+            raise ValueError("تقرير الريل يحتاج reel_id لحارس التزامن")
+        errs += av_sync_guard.check(root, "av_timeline_%s.json" % rid, "av_sync_review_%s.json" % rid)
+    else:
+        errs += av_sync_guard.check(root)
+    if errs:
+        raise ValueError("الحارس البصري/التزامن رفض التصدير (%d): %s" % (len(errs), " | ".join(errs[:6])))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,5 +1,7 @@
 # AGENTS.md — `mutafail-factory` · مصنع المتفائل (يوتيوب @Al-Mutafail)
 
+> ⛔⛔ **أمر المالك 2026-12-03 — لا تصنع بأدواتك الخاصة:** كل فيلم أو ريل أو نشر في القناتين يمرّ بأدوات هذا المستودع وحراسه على master: `tools/work_start.py` ← `ops/research/<slug>` ← `tools/pre_generate.py` ← `tools/production_review.py --export` ← `sealed-publish.yml`. لا أداة ولا حارس في مجلد محلي؛ الناقص يُضاف هنا بطلب دمج. `python tools/guard_registry.py check` يفشل عند حارس غير مسجَّل أو غير مستدعى، و`tools/lexical_guard.py` يرفض اللفظ الموهم. ما لا يتيحه الرفع الآلي يُنفَّذ من الاستوديو بطلب المالك الصريح بعد الرفع الخاص فقط (`.agents/skills/mutafail-factory/references/studio-stage.md`).
+
 > عند أي تكليف إنتاج أو إصلاح أو تسليم، ابدأ من [بطاقة استلام الحراس](.agents/skills/mutafail-factory/references/work-start.md) قبل إنشاء مواد الحلقة. نفّذ أمر البدء من مستودع المصنع.
 
 > **المصدر الوحيد لتعليمات الوكلاء** (Codex · Cursor · Copilot · Gemini · Grok Bot · Claude عبر `CLAUDE.md` = `@AGENTS.md`).
