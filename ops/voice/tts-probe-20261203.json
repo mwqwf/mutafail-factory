@@ -1,0 +1,13 @@
+{
+ "slug": "tts-probe-20261203",
+ "variants": {
+  "p": [
+   {
+    "id": "d_001",
+    "voice": "Charon",
+    "text": "هَذَا اخْتِبَارُ صَوْتٍ.",
+    "director": "# AUDIO PROFILE: an Arabic historical storyteller with a warm, grave, clear voice (Charon).\n## THE SCENE: a vertical Short for an Islamic stories channel about Abu Mihjan al-Thaqafi at the Battle of al-Qadisiyyah.\n### DIRECTOR'S NOTES\nStyle: grave, intimate, and clear; a storyteller not a battle herald; full but not shouted; no women's voice.\nPace: natural, never slow to a crawl, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled, and every sentence ending in a silent final consonant exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ]
+ }
+}
