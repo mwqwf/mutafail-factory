@@ -85,6 +85,11 @@ def check_export(root, media, report, destination):
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)
+    import thumbnail_guard
+    thumbnail_guard.check_project(root)
+    if report["format"] == "film":
+        import title_thumb_match_guard
+        title_thumb_match_guard.check_project(root, kind="film")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -15,7 +15,7 @@ HIKAYAT = {
 }
 DIRECTIONS = {"history": "battles-direction.md", "hikayat": "hikayat-direction.md"}
 GUARDS = ("work_start", "thrill_gate", "pre_generate", "image_prompts", "logocheck",
-          "sfx_cues", "production_review", "envpaths")
+          "sfx_cues", "production_review", "envpaths", "thumbnail_guard", "title_thumb_match_guard")
 
 def assets(channel):
     if channel == "history":
