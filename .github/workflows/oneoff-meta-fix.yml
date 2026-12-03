@@ -1,0 +1,38 @@
+name: تعديل لمرة واحدة — عنوان فيلم طُليحة الخاص ووصفه (snippet فقط)
+
+# فرع ops/recent-views-2026-12-03 وحده. لا مساس بالخصوصية ولا الموعد ولا المصغّرة. التقرير إلى الإصدار المسوّد الخاص.
+on:
+  push:
+    branches: ["ops/recent-views-2026-12-03"]
+    paths: ["ops/oneoff_meta_fix_2026-12-03.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mutafail-sealed-publish
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً)
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client
+      - name: التعديل والتحقق
+        env:
+          YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
+        run: python tools/oneoff_meta_fix.py ops/oneoff_meta_fix_2026-12-03.json
+      - name: رفع التقرير إلى الإصدار المسوّد الخاص
+        if: always()
+        run: '[ -f out/meta_fix_report.json ] && gh release upload channel-stats out/meta_fix_report.json --clobber || true'
