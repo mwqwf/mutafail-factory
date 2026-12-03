@@ -3,5 +3,6 @@
  "reels_for_film": true,
  "film_video_id": "ubwBqs0JybI",
  "publish_at": "now",
- "reel_offsets": "0,120,240"
+ "reel_offsets": "0,120,240",
+ "_retry": "1"
 }

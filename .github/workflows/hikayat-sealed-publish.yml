@@ -182,7 +182,7 @@ jobs:
       - name: النشر (الفيلم ثم المصغّرة ثم القائمة ثم الريلزان)
         env:
           YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON }}
-        run: python tools/publish_youtube.py proj
+        run: python ops/hikayat-reels-publish.py proj
 
       - name: تصحيحُ عناوين منشورة ("retitle" في ops/hikayat-publish/<slug>.json)
         env:
