@@ -1,11 +1,12 @@
 {
  "release_tag": "tulayha-buzakha-4k-final-payload",
  "private_all": true,
- "attempt": 3,
+ "attempt": 4,
  "film_video_id": "ox5Azpj_ERw",
  "reels_for_film": true,
- "reels_redo": ["r1.mp4", "r2.mp4", "r3.mp4"],
  "retitle": {
-  "ox5Azpj_ERw": "انتظر خالد بن الوليد ثلاثة أيام… فسقط «نبيّ» بسؤال"
+  "HtxsE_ULw40": "«هل جاءك جبريل بعد؟» سؤال أمام جيش خالد بن الوليد",
+  "NU0ovMClGB8": "فارسان قتلهما طُليحة قبل أن تبدأ بُزاخة",
+  "FNAD411Tt0Q": "عُيينة يكرّ على طُليحة ثلاث مرات في بُزاخة"
  }
 }
