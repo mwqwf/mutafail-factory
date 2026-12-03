@@ -3,7 +3,7 @@
 
 يفشل عند: دقة دون 1920×1080، أو سطوع/تباين/حدّة دون عتبات وصفة الناجحات،
 أو نص أكثر من أربع كلمات، أو عنوان أطول من 50 حرفًا، أو غياب الفحص البصري
-المسجّل أو رسوبه، أو ملف أكبر من 2 ميغابايت.
+المسجّل أو رسوبه، أو ظهور وجه خصم خائف بملامح مسلم وقور، أو ملف أكبر من 2 ميغابايت.
 
 الاستعمال:
   python tools/thumbnail_guard.py PROJECT
@@ -136,6 +136,13 @@ def _check_visual_item(row, label):
             raise ValueError(f"الفحص البصري لـ{label} لم يثبت {flag}")
     if not str(row.get("hook") or "").strip() or not str(row.get("notes") or "").strip():
         raise ValueError(f"الفحص البصري لـ{label} بلا وصف للعنصر المشوق أو للملاحظات")
+    if "shows_opponent_face" not in row or not isinstance(row.get("shows_opponent_face"), bool):
+        raise ValueError(f"الفحص البصري لـ{label} ينقصه الحقل shows_opponent_face")
+    if row.get("shows_opponent_face") is True:
+        if row.get("opponent_face_not_dignified_muslim") is not True:
+            raise ValueError(
+                f"الفحص البصري لـ{label} لم يثبت أن وجه الخصم لا يبدو بملامح مسلم وقور"
+            )
 
 
 def check_project(root):

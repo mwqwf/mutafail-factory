@@ -59,6 +59,7 @@ def item(file, passed=True, **extra):
         "hook": "عنصر مشوق واضح في الاختبار",
         "prohibitions_ok": True,
         "no_logo": True,
+        "shows_opponent_face": False,
         "notes": "فحص اختبار",
     }
     row.update(extra)
@@ -174,6 +175,50 @@ class ThumbnailGuardTest(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             tg.check_project(self.root)
         self.assertIn("50", str(ctx.exception))
+
+
+    def test_opponent_face_without_dignity_check_fails(self):
+        contrast_bars(self.root / "a.jpg")
+        contrast_bars(self.root / "b.jpg")
+        self.write_project(
+            [("a.jpg", None), ("b.jpg", None)],
+            [["جاء مقيدا"], ["ردوه"]],
+            items=[
+                item("a.jpg"),
+                item("b.jpg", shows_opponent_face=True),
+            ],
+        )
+        with self.assertRaises(ValueError) as ctx:
+            tg.check_project(self.root)
+        self.assertIn("مسلم وقور", str(ctx.exception))
+
+    def test_opponent_face_looking_dignified_muslim_fails(self):
+        contrast_bars(self.root / "a.jpg")
+        contrast_bars(self.root / "b.jpg")
+        self.write_project(
+            [("a.jpg", None), ("b.jpg", None)],
+            [["جاء مقيدا"], ["ردوه"]],
+            items=[
+                item("a.jpg"),
+                item("b.jpg", shows_opponent_face=True, opponent_face_not_dignified_muslim=False),
+            ],
+        )
+        with self.assertRaises(ValueError) as ctx:
+            tg.check_project(self.root)
+        self.assertIn("مسلم وقور", str(ctx.exception))
+
+    def test_opponent_face_cleared_passes(self):
+        contrast_bars(self.root / "a.jpg")
+        contrast_bars(self.root / "b.jpg")
+        self.write_project(
+            [("a.jpg", None), ("b.jpg", None)],
+            [["جاء مقيدا"], ["ردوه"]],
+            items=[
+                item("a.jpg"),
+                item("b.jpg", shows_opponent_face=True, opponent_face_not_dignified_muslim=True),
+            ],
+        )
+        tg.check_project(self.root)
 
 
 if __name__ == "__main__":
