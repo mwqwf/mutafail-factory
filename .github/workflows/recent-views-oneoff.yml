@@ -1,0 +1,38 @@
+name: قراءة لمرة واحدة — مشاهدات آخر الأيام لأفلام المعارك (خاص)
+
+# فرع ops/recent-views-2026-12-03 وحده. قراءة فقط من YouTube Data/Analytics، لا كتابة على يوتيوب.
+# التقرير يُرفع إلى الإصدار المسوّد الخاص channel-stats باسم recent_views.json، ولا يطبع السجلّ أرقامه.
+on:
+  push:
+    branches: ["ops/recent-views-2026-12-03"]
+    paths: ["ops/stats/recent_views_request.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recent-views-oneoff
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً)
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client
+      - name: قراءة المشاهدات اليومية
+        env:
+          YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
+        run: python tools/recent_views.py out/recent_views.json
+      - name: رفع التقرير إلى الإصدار المسوّد الخاص
+        run: gh release upload channel-stats out/recent_views.json --clobber
