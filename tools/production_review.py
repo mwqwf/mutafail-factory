@@ -1,5 +1,6 @@
 """أدلة إجازة النسخة قبل التوليد وفحص كل تصدير عند الرفع."""
 import work_start
+import lexical_guard
 import argparse
 import hashlib
 import json
@@ -37,6 +38,8 @@ def preflight(root):
             raise ValueError("مادة ناقصة أو تغيّرت بعد الإجازة: " + name)
     if len(read(root / "thumbs.json").get("thumbs", [])) < 2:
         raise ValueError("يلزم تصوران للمصغّرة قبل الإنتاج")
+    # الحارس اللفظي الملزم (أمر المالك 2026-12-03): قبل التوليد وقبل كل تصدير ورفع، للقناتين.
+    lexical_guard.require_clean(root)
     return review
 
 def check_export(root, media, report, destination):
