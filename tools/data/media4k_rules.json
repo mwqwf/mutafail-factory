@@ -1,0 +1,226 @@
+{
+  "version": "2026-12-03",
+  "order": "أمر المالك 2026-12-03: حراس 4K شاملة للفيديو والصور المصدرية والمشاهدة على التلفاز، ولكل قيمة مصدرها",
+  "sources": {
+    "yt_encoding": "YouTube Help: Recommended upload encoding settings — https://support.google.com/youtube/answer/1722171 (اطُّلع عليها 2026-12-03)",
+    "yt_resolution": "YouTube Help: Video resolution & aspect ratios — https://support.google.com/youtube/answer/6375112 (اطُّلع عليها 2026-12-03)",
+    "yt_end_screen": "YouTube Help: Add end screens to videos — https://support.google.com/youtube/answer/6388789 (اطُّلع عليها 2026-12-03)",
+    "yt_safe_zones": "Google Ads Help: About video ad specs › Universal safe zones for video ads on YouTube — https://support.google.com/google-ads/answer/13547298 وقناع الشاشة الأفقية الرسمي https://services.google.com/fh/files/misc/youtubesafezoneoverlay_horizontal_final.png (مخصص لطبقات الإعلانات وأزرارها على التلفاز وغيره؛ نُسخ إلى assets/youtube/safezone_horizontal_1920x1080.png)",
+    "factory": "سياسة المصنع (ليست قيمة رسمية من يوتيوب): معايَرة على تصدير فيلم طُليحة 2026-12-03 وصوره، وتُعدَّل بقرار مسجَّل فقط"
+  },
+  "video": {
+    "film_size": {
+      "value": [
+        3840,
+        2160
+      ],
+      "source": "yt_resolution"
+    },
+    "container": {
+      "value": "mp4",
+      "source": "yt_encoding"
+    },
+    "video_codec": {
+      "value": "h264",
+      "source": "yt_encoding"
+    },
+    "h264_profile": {
+      "value": "High",
+      "source": "yt_encoding"
+    },
+    "progressive": {
+      "value": true,
+      "source": "yt_encoding"
+    },
+    "chroma": {
+      "value": "yuv420p",
+      "source": "yt_encoding",
+      "note": "Chroma subsampling 4:2:0"
+    },
+    "b_frames": {
+      "value": 2,
+      "source": "yt_encoding",
+      "note": "2 consecutive B frames؛ يُقبل has_b_frames ≥ 1"
+    },
+    "gop": {
+      "value": "half_frame_rate",
+      "source": "yt_encoding",
+      "note": "Closed GOP. GOP of half the frame rate؛ يُقاس أطول فاصل بين إطارين مفتاحيين بالإطارات ≤ ceil(fps/2)"
+    },
+    "frame_rates": {
+      "value": [
+        24,
+        25,
+        30,
+        48,
+        50,
+        60
+      ],
+      "source": "yt_encoding",
+      "note": "Common frame rates؛ ويُشترط معدل ثابت r_frame_rate = avg_frame_rate (سياسة المصنع)"
+    },
+    "min_bitrate_mbps": {
+      "value": {
+        "2160": [
+          35,
+          53
+        ],
+        "1440": [
+          16,
+          24
+        ],
+        "1080": [
+          8,
+          12
+        ],
+        "720": [
+          5,
+          7.5
+        ]
+      },
+      "source": "yt_encoding",
+      "note": "SDR: [معدل قياسي 24/25/30، معدل عالٍ 48/50/60]؛ يُفرض الحد الأدنى فقط لأن VBR بلا سقف"
+    },
+    "color": {
+      "value": {
+        "primaries": [
+          "bt709"
+        ],
+        "transfer": [
+          "bt709"
+        ],
+        "matrix": [
+          "bt709"
+        ],
+        "allow_unspecified": true
+      },
+      "source": "yt_encoding",
+      "note": "BT.709 للـSDR؛ غير المحدد يُفترض BT.709"
+    },
+    "color_range": {
+      "value": "tv",
+      "source": "yt_encoding",
+      "note": "YouTube converts full color range to limited color range؛ فنصدّر limited (tv) مباشرة"
+    },
+    "no_bars": {
+      "value": true,
+      "source": "yt_resolution",
+      "note": "avoid adding padding or black bars directly to your video"
+    }
+  },
+  "audio": {
+    "codecs": {
+      "value": [
+        "aac",
+        "opus"
+      ],
+      "source": "yt_encoding",
+      "note": "AAC-LC or Opus"
+    },
+    "aac_profile": {
+      "value": "LC",
+      "source": "yt_encoding"
+    },
+    "min_bitrate_kbps": {
+      "value": {
+        "1": 128,
+        "2": 384,
+        "6": 512
+      },
+      "source": "yt_encoding",
+      "note": "Mono 128، Stereo 384، 5.1 512"
+    },
+    "sample_rates": {
+      "value": [
+        48000,
+        96000
+      ],
+      "source": "factory"
+    },
+    "loudness_lufs": {
+      "value": [
+        -18,
+        -11
+      ],
+      "source": "factory",
+      "note": "صوت غير خافت على التلفاز؛ وثائق يوتيوب المطّلع عليها لا تذكر قيمة رسمية؛ تصدير طُليحة −14.4"
+    },
+    "max_lra_lu": {
+      "value": 12,
+      "source": "factory",
+      "note": "تصدير طُليحة 5.0"
+    }
+  },
+  "sync": {
+    "max_av_duration_diff_s": {
+      "value": 0.1,
+      "source": "factory"
+    },
+    "max_start_offset_s": {
+      "value": 0.05,
+      "source": "factory"
+    }
+  },
+  "tv": {
+    "safe_zone_mask": {
+      "value": "assets/youtube/safezone_horizontal_1920x1080.png",
+      "sha256": "d64b98e3e8e30415f8b14a3dc80863fdeb3b0e650105a05edffe5f74428a835b",
+      "source": "yt_safe_zones",
+      "note": "كل نص أو بطاقة أو شعار أو علامة مائية يقع كله في المنطقة الشفافة من القناع بعد تكبيره إلى 3840×2160"
+    },
+    "min_text_height_px_2160": {
+      "value": 86,
+      "source": "factory",
+      "note": "4% من الارتفاع لقراءة النص من بعد"
+    },
+    "end_screen_seconds": {
+      "value": [
+        5,
+        20
+      ],
+      "source": "yt_end_screen",
+      "note": "End screens can be added to the last 5–20 seconds"
+    },
+    "median_luma": {
+      "value": 0.3,
+      "source": "factory",
+      "note": "عينة كل 1000 إطار؛ طُليحة 0.42"
+    },
+    "median_rms_contrast": {
+      "value": 0.18,
+      "source": "factory",
+      "note": "طُليحة 0.25"
+    },
+    "max_dark_share": {
+      "value": 0.2,
+      "dark_luma": 0.15,
+      "source": "factory"
+    },
+    "banding": {
+      "value": "bitrate_and_420_8bit_bt709",
+      "source": "yt_encoding",
+      "note": "YouTube converts ... BT.2020 to BT.709 (8-bit) to avoid banding؛ فلا BT.2020 ولا معدل دون الحد"
+    }
+  },
+  "images": {
+    "min_long_edge_px": {
+      "value": 1920,
+      "source": "factory",
+      "note": "تكبير إلى 4K لا يتجاوز الضعف؛ صور طُليحة 1280×720 (3 أضعاف)"
+    },
+    "min_laplacian_var_at_1920": {
+      "value": 60,
+      "source": "factory",
+      "note": "حدّة دنيا؛ وسيط صور طُليحة 153 وأدناها 21.8"
+    },
+    "clip_min_short_edge_px": {
+      "value": 1080,
+      "source": "factory"
+    }
+  },
+  "export_preset": {
+    "value": "-c:v libx264 -profile:v high -pix_fmt yuv420p -bf 2 -g {GOP} -keyint_min {GOP} -sc_threshold 0 -flags +cgop -coder 1 -b:v 40M -minrate 35M -maxrate 45M -bufsize 80M -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -color_range tv -c:a aac -profile:a aac_low -b:a 384k -ac 2 -ar 96000 -movflags +faststart",
+    "source": "yt_encoding",
+    "note": "{GOP} = نصف معدل الإطارات (13 لـ25 إطارًا). للمعدل العالي: -b:v 60M -minrate 53M -maxrate 68M؛ -ar 96000 لأن مرمّز AAC المدمج في ffmpeg لا يبلغ 384 kbps استريو عند 48000 (قيس 2026-12-03: 243 kbps)، و-x264-params لأن أعلام -color_primaries لم تُكتب في الملف"
+  }
+}

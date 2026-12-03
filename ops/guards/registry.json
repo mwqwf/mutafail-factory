@@ -1,0 +1,269 @@
+{
+  "order": "أمر المالك 2026-12-03: كل حارس في المصنع يُستدعى من المسار نفسه؛ لا يصنع بوت فيلمًا أو ريلًا بأدواته الخاصة",
+  "note": "مصدر واحد لقائمة الحراس. يفحصه tools/guard_registry.py في الاختبارات وفي بوابة النشر المختوم، ويأخذ منه work_start بصمات الحراس. حارس جديد في tools/ بلا سطر هنا يُفشل الفحص، وحارس مسجَّل لا يجد مستدعيه يُفشله.",
+  "guards": [
+    {
+      "name": "work_start",
+      "stage": "استلام العمل وهوية القناة",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "work_start.check("
+        ]
+      ]
+    },
+    {
+      "name": "production_review",
+      "stage": "الإجازة قبل التوليد وفحص كل تصدير",
+      "callers": [
+        [
+          "tools/pre_generate.py",
+          "production_review.preflight("
+        ],
+        [
+          "tools/publish_youtube.py",
+          "production_review.check_export("
+        ]
+      ]
+    },
+    {
+      "name": "factory_ack",
+      "stage": "إقرار مختبَر بقراءة المهارة والحراس وقواعد المالك قبل أي إنتاج",
+      "callers": [
+        [
+          "tools/work_start.py",
+          "factory_ack.require(Path(project))"
+        ]
+      ]
+    },
+    {
+      "name": "preproduction_gate",
+      "stage": "السيناريو وتغليفه يجتازان كل الحراس النصية قبل أي توليد أو مونتاج",
+      "callers": [
+        [
+          "tools/work_start.py",
+          "preproduction_gate.require(Path(project))"
+        ],
+        [
+          "tools/envpaths.py",
+          "work_start.require_production(project)"
+        ],
+        [
+          ".github/workflows/sealed-publish.yml",
+          "python tools/preproduction_gate.py --require proj"
+        ]
+      ]
+    },
+    {
+      "name": "media4k_guard",
+      "stage": "4K الشاملة: الترميز والصوت والتزامن، والصور المصدرية، والتلفاز",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "media4k_guard.require(root, media, report[\"format\"])"
+        ]
+      ]
+    },
+    {
+      "name": "lexical_guard",
+      "stage": "الألفاظ الموهمة واتجاه الأفعال (نص، عناوين، أوصاف، بطاقات، مصغّرات)",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "lexical_guard.require_clean(root)"
+        ],
+        [
+          ".github/workflows/sealed-publish.yml",
+          "python tools/lexical_guard.py proj"
+        ]
+      ]
+    },
+    {
+      "name": "visual_guard",
+      "stage": "العيوب البصرية في كل صورة ومقطع وريل",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "visual_guard.check(root)"
+        ]
+      ]
+    },
+    {
+      "name": "av_sync_guard",
+      "stage": "توافق الصوت والصورة والمؤثرات",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "av_sync_guard.check(root"
+        ]
+      ]
+    },
+    {
+      "name": "thumbnail_guard",
+      "stage": "المصغّرة النهائية",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "thumbnail_guard.check_project(root)"
+        ]
+      ]
+    },
+    {
+      "name": "title_thumb_match_guard",
+      "stage": "عنوان مستقل لكل مصغّرة",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "title_thumb_match_guard.check_project(root"
+        ]
+      ]
+    },
+    {
+      "name": "text_gate",
+      "stage": "الإملاء والتشكيل",
+      "callers": [
+        [
+          "tools/pre_generate.py",
+          "text_gate.check_proj("
+        ]
+      ]
+    },
+    {
+      "name": "thrill_gate",
+      "stage": "التشويق والافتتاح",
+      "callers": [
+        [
+          "tools/pre_generate.py",
+          "thrill_gate.check("
+        ]
+      ]
+    },
+    {
+      "name": "cta_gate",
+      "stage": "نداء الاشتراك",
+      "callers": [
+        [
+          "tools/thrill_gate.py",
+          "cta_gate"
+        ]
+      ]
+    },
+    {
+      "name": "meta_gate",
+      "stage": "البيانات والمواعيد",
+      "callers": [
+        [
+          "tools/precheck.py",
+          "meta_gate"
+        ]
+      ]
+    },
+    {
+      "name": "policy_gate",
+      "stage": "سياسات يوتيوب نصًا وصورة",
+      "callers": [
+        [
+          ".github/workflows/sealed-publish.yml",
+          "python tools/policy_gate.py text proj"
+        ],
+        [
+          ".github/workflows/sealed-publish.yml",
+          "python tools/policy_gate.py media proj"
+        ]
+      ]
+    },
+    {
+      "name": "opening_gate",
+      "stage": "الافتتاحية",
+      "callers": [
+        [
+          ".github/workflows/sealed-publish.yml",
+          "python tools/opening_gate.py proj"
+        ]
+      ]
+    },
+    {
+      "name": "guard_registry",
+      "stage": "فحص أن الحراس كلهم مستدعون",
+      "callers": [
+        [
+          ".github/workflows/sealed-publish.yml",
+          "python tools/guard_registry.py check"
+        ]
+      ]
+    },
+    {
+      "name": "listen_gate",
+      "stage": "الاستماع الآلي لمسار Actions القديم",
+      "callers": [
+        [
+          ".github/workflows/film.yml",
+          "listen_gate"
+        ]
+      ]
+    },
+    {
+      "name": "sfx_gate",
+      "stage": "المؤثرات في مسار Actions الأسبوعي",
+      "callers": [
+        [
+          ".github/workflows/weekly-film.yml",
+          "sfx_gate"
+        ]
+      ]
+    },
+    {
+      "name": "shot_image_gate",
+      "stage": "صور اللقطات في المونتاج",
+      "callers": [
+        [
+          "tools/mont_hybrid.py",
+          "shot_image_gate"
+        ]
+      ]
+    },
+    {
+      "name": "tonal_gate",
+      "stage": "النبرة في المونتاج",
+      "callers": [
+        [
+          "tools/mont_hybrid.py",
+          "tonal_gate"
+        ]
+      ]
+    },
+    {
+      "name": "guard",
+      "stage": "حارس الأوصاف المرئية في الأوامر",
+      "callers": [
+        [
+          "tools/image_prompts.py",
+          "guard"
+        ]
+      ]
+    },
+    {
+      "name": "check_film_resolution",
+      "module": "production_review",
+      "stage": "قياس 4K للأفلام الطويلة",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "check_film_resolution(report[\"format\"]"
+        ]
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "name": "channel_parity_guard",
+      "branch": "factory/channel-parity-2026-12-02",
+      "note": "إيصالات التكافؤ بين القناتين؛ ينتظر دمج الفرع (لا طلب دمج له بعد). إن ظهر الملف في tools/ دون نقله إلى guards فشل الفحص."
+    },
+    {
+      "name": "channel_gates",
+      "branch": "factory/channel-parity-2026-12-02",
+      "note": "مشغّل بوابات القناة وإيصالاتها؛ مع الفرع نفسه."
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 """أدلة إجازة النسخة قبل التوليد وفحص كل تصدير عند الرفع."""
 import work_start
+import lexical_guard
+import visual_guard
+import av_sync_guard
+import media4k_guard
 import argparse
 import hashlib
 import json
@@ -37,20 +41,31 @@ def preflight(root):
             raise ValueError("مادة ناقصة أو تغيّرت بعد الإجازة: " + name)
     if len(read(root / "thumbs.json").get("thumbs", [])) < 2:
         raise ValueError("يلزم تصوران للمصغّرة قبل الإنتاج")
+    # الحارس اللفظي الملزم (أمر المالك 2026-12-03): قبل التوليد وقبل كل تصدير ورفع، للقناتين.
+    lexical_guard.require_clean(root)
     return review
+
+
+FILM_SIZE = (3840, 2160)
+
+def check_film_resolution(kind, width, height):
+    """الأفلام الطويلة فقط: ffprobe يجب أن يقيس 3840×2160. الريلات العمودية مستثناة."""
+    if kind == "film" and (int(width), int(height)) != FILM_SIZE:
+        raise ValueError("فيلم طويل بلا قياس 3840×2160 (ffprobe)")
 
 def check_export(root, media, report, destination):
     approval = preflight(root)
     if destination != approval["channel_id"] or report["sha256"] != digest(media):
         raise ValueError("وجهة الرفع أو بصمة التصدير تخالف النسخة المفحوصة")
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-count_frames", "-show_entries", "stream=nb_read_frames,duration:format=duration", "-of", "json", str(media)])
+        "-count_frames", "-show_entries", "stream=nb_read_frames,duration,width,height:format=duration", "-of", "json", str(media)])
     metadata = json.loads(probe)
     stream = metadata["streams"][0]
     frames = int(stream["nb_read_frames"])
     duration = max(Fraction(stream["duration"]), Fraction(metadata["format"]["duration"]))
     if report["format"] not in {"film", "reel"} or frames <= 0:
         raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
+    check_film_resolution(report["format"], stream["width"], stream["height"])
     if report["format"] == "film":
         if (approval["channel"] == "hikayat" and duration > 420) or (approval["channel"] == "history" and duration > 600):
             raise ValueError("تجاوز سقف مدة القناة")
@@ -73,6 +88,25 @@ def check_export(root, media, report, destination):
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)
+    # أمر المالك 2026-12-03: حارس المصغّرة وحارس توافق العنوان للأفلام الطويلة
+    import thumbnail_guard
+    thumbnail_guard.check_project(root)
+    if report["format"] == "film":
+        import title_thumb_match_guard
+        title_thumb_match_guard.check_project(root, kind="film")
+    # أمر المالك 2026-12-02: الحارسان البصري والتزامن إلزاميان قبل التصدير والرفع (فيلمًا وريلًا)
+    errs = visual_guard.check(root)
+    if report["format"] == "reel":
+        rid = str(report.get("reel_id") or "").strip()
+        if not rid:
+            raise ValueError("تقرير الريل يحتاج reel_id لحارس التزامن")
+        errs += av_sync_guard.check(root, "av_timeline_%s.json" % rid, "av_sync_review_%s.json" % rid)
+    else:
+        errs += av_sync_guard.check(root)
+    if errs:
+        raise ValueError("الحارس البصري/التزامن رفض التصدير (%d): %s" % (len(errs), " | ".join(errs[:6])))
+    # أمر المالك 2026-12-03: حراس 4K الشاملة (الفيديو والصوت والتزامن، والصور المصدرية، والتلفاز)
+    media4k_guard.require(root, media, report["format"])
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

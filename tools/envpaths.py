@@ -58,6 +58,10 @@ def logo(required=True):
     if project and os.path.isfile(review):
         with open(review, encoding="utf-8") as fh:
             channel = json.load(fh)["channel"]
+        # أمر المالك 2026-12-03: أدوات الرسم والمونتاج لا تعمل لحلقة بلا إقرار وبلا إيصال ما قبل الإنتاج
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import work_start
+        work_start.require_production(project)
     elif project and os.path.isdir(os.path.join(project, "work-start")):
         from pathlib import Path
         channels = {json.loads(f.read_text(encoding="utf-8"))["channel"]

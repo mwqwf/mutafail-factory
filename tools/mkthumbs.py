@@ -44,12 +44,13 @@ for name, t in zip("abcdef", thumbs):
         title = value(t, ("title",))
         if title:
             l1, l2 = split_title(title)
-    if not l1 or not l2:
+    lines = [ln for ln in (l1, l2) if ln and ln.strip() and ln.strip() != " "]
+    if not lines:
         safe_keys = ",".join(sorted(str(k) for k in t))
         raise SystemExit("⛔ نص المصغّرة ناقص؛ الحقول الموجودة: " + safe_keys)
-    out = os.path.join(PROJ, "thumb-%s.jpg" % name)
-    cmd = [sys.executable, os.path.join(HERE, "mkthumb.py"), bg, out, l1, l2]
     if t.get("badge"):
-        cmd.append(t["badge"])
+        raise SystemExit("⛔ الشارة والشعار على المصغّرة ممنوعان (حارس المصغّرات 2026-12-03)")
+    out = os.path.join(PROJ, "thumb-%s.jpg" % name)
+    cmd = [sys.executable, os.path.join(HERE, "mkthumb.py"), bg, out, *lines]
     sp.run(cmd, check=True)
     print("✅ %s" % out, flush=True)

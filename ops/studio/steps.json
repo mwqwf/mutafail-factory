@@ -1,0 +1,20 @@
+{
+  "order": "أمر المالك 2026-12-03: ما لا تتيحه أدوات الرفع الآلي يُنفَّذ من يوتيوب ستوديو عبر متصفح جهاز البوت، ولا يُنفَّذ إلا بطلب المالك الصريح بعد رفع الفيلم أو الريل خاصًا؛ فإن طلبه نُفّذ الباقي عبر المتصفح، وإن لم يطلبه لا يُنفَّذ",
+  "api": [
+    {"step": "upload_private", "label": "رفع الفيلم والريلز خاصة", "tool": "tools/publish_youtube.py عبر sealed-publish.yml"},
+    {"step": "title_description", "label": "العنوان والوصف والفصول وتصحيحها", "tool": "tools/publish_youtube.py و tools/retitle.py"},
+    {"step": "single_thumbnail", "label": "مصغّرة واحدة للفيديو", "tool": "tools/publish_youtube.py و tools/set_thumbs.py"},
+    {"step": "playlist", "label": "إضافة إلى قائمة التشغيل", "tool": "tools/publish_youtube.py و tools/video_admin.py"},
+    {"step": "privacy_schedule", "label": "تغيير الخصوصية أو جدولة نشر عادي (publishAt)", "tool": "tools/set_privacy.py و tools/video_admin.py (بأمر المالك)"}
+  ],
+  "studio": [
+    {"step": "premiere", "label": "العرض الأول (Premiere) بموعده"},
+    {"step": "title_thumb_test", "label": "اختبار العنوان والمصغّرة A/B/C (Test & compare) بأزواج titles.json"},
+    {"step": "related_video", "label": "ربط الريل بالفيلم عبر «الفيديو المرتبط»"},
+    {"step": "pin_comment", "label": "نشر التعليق وتثبيته بعد أن يصير الفيديو علنيًا"},
+    {"step": "cards", "label": "البطاقات عند موضع ذكر كل فيلم"},
+    {"step": "end_screen", "label": "شاشة النهاية"},
+    {"step": "other_studio", "label": "أي ضبط آخر لا يتيحه المسار الآلي (يُسمّى في الحقل note)"}
+  ],
+  "record": "ops/research/<slug>/studio_actions.json، ونسخة مختصرة في ops/state/<قناة>/<slug>.json بعد التنفيذ"
+}
