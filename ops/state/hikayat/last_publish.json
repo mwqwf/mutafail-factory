@@ -1,0 +1,33 @@
+{
+ "slug": "am-reels-20261203",
+ "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+ "film": {
+  "id": "ubwBqs0JybI",
+  "publishAt": null
+ },
+ "reels": [
+  {
+   "id": "yQL6zGyUz7Q",
+   "title": "ما العهد الذي قطعه أسيرٌ قبل أن يُفتح بابه؟",
+   "file": "r1.mp4",
+   "privacyStatus": "public",
+   "publishAt": null
+  },
+  {
+   "id": "11LXJXZgZlw",
+   "title": "سعدٌ جريح فوق البيت… ويرى فرسه في الميدان",
+   "file": "r2.mp4",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-03T09:43:30Z"
+  },
+  {
+   "id": "nwheYvXblko",
+   "title": "ماذا قال سعد حين علم من كان الفارس؟",
+   "file": "r3.mp4",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-03T11:43:30Z"
+  }
+ ],
+ "published_at_utc": "2026-12-03T07:43:30Z",
+ "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع. التعليق المثبت يحتاج نطاقًا غير ممنوح لهذا التفويض فلم يُنشر آليًا."
+}
