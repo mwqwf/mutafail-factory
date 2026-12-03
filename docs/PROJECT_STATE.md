@@ -68,3 +68,5 @@
 - 2026-11-23 — أُزيل جدول `x.yml` و`policy-watch.yml` (صارا روتينات Grok Bot)، وأُزيل محفّز المسائل من `owner-dispatch.yml` و`cancel-run.yml`.
 - 2026-11-22 — قواعد مراجعة القناة.
 - 2026-11-23 — إضافة الفهرس الحيّ (`PROJECT_INDEX.md` + سير `project-index`) وتوحيد `AGENTS.md` ومزامنة المهارات من [mwqwf/agent-skills](https://github.com/mwqwf/agent-skills).
+
+- 2026-12-03 — أمر المالك: جروك أولاً لتوليد الصور، وعند غيابه ChatGPT؛ الحراس والقيود السابقة باقية. وثّق في `AGENTS.md` و`docs/agents/REPO_RULES.md`.
