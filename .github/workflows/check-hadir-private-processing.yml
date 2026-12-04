@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export YT_OAUTH_JSON="${YT_OAUTH_JSON:-$YT_OAUTH_FALLBACK}"
+          export YT_OAUTH_JSON="${YT_OAUTH_SEALED_JSON:-$YT_OAUTH_FALLBACK}"
           python - <<'PY'
           import json, sys
           sys.path.insert(0,"tools")
