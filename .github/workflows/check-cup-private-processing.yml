@@ -1,0 +1,62 @@
+name: Read only — Cup Shorts processing
+on:
+  push:
+    branches: [factory/verify-cup-private-2026-12-04]
+    paths: [ops/verify/cup-2026-12-04.json]
+permissions:
+  # The existing Factory action needs draft-release asset access to read the sealed OAuth credential.
+  contents: write
+jobs:
+  check:
+    timeout-minutes: 7
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client
+      - name: Read existing video's status and processing
+        env:
+          YT_OAUTH_FALLBACK: ${{ secrets.YT_OAUTH_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export YT_OAUTH_JSON="${YT_OAUTH_SEALED_JSON:?Factory sealed OAuth is required for this check}"
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0,"tools")
+          sys.argv.append(".")
+          from publish_youtube import yt, HttpError
+          cfg = json.load(open("ops/verify/cup-2026-12-04.json"))
+          import re
+          video_id = cfg["video_id"]
+          assert re.fullmatch(r"[a-zA-Z0-9_-]{11}",video_id)
+          assert cfg == {"video_id": video_id, "read_only": True}
+          fields = "items(id,snippet(channelId,title,description),status(privacyStatus,publishAt,uploadStatus),contentDetails(duration)"
+          svc = yt()
+          try:
+              rows = svc.videos().list(part="snippet,status,contentDetails,processingDetails", id=video_id, fields=fields + ",processingDetails(processingStatus))").execute()["items"]
+          except HttpError as error:
+              if error.resp.status != 403:
+                  raise
+              rows = svc.videos().list(part="snippet,status,contentDetails", id=video_id, fields=fields + ")").execute()["items"]
+          assert len(rows) == 1
+          row = rows[0]
+          sn, st = row["snippet"], row["status"]
+          assert row["id"] == video_id and sn["channelId"] == "UCda-VgyvZwAH5_Pl1elVEnw"
+          assert st["privacyStatus"] == "private" and not st.get("publishAt")
+          assert sn["title"] == "صلاح الدين: قصة الكأس التي لم تُنقذ أرناط"
+          output = {
+            "id": video_id, "channelId": sn["channelId"], "title": sn["title"],
+            "privacyStatus": st["privacyStatus"], "publishAt": st.get("publishAt"),
+            "uploadStatus": st.get("uploadStatus"),
+            "processingStatus": row.get("processingDetails", {}).get("processingStatus"),
+            "duration": row.get("contentDetails", {}).get("duration"),
+            "original_link_in_description": "epWqFbFtPy0" in sn.get("description", "")
+          }
+          print(json.dumps(output, ensure_ascii=False))
+          PY
