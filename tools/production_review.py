@@ -46,6 +46,51 @@ def preflight(root):
     return review
 
 
+# Owner approved free hybrid work for these two scripts only (2026-12-04).
+# The script digests keep this narrow exception from following reused slugs.
+HYBRID_SCOPE = {
+    "short-arnat-cup-2026-12-04": ("cup-arnat", "epWqFbFtPy0",
+        "e355030de10c9b5bde7fd40f8af31e29934d9e474ab80d1616ac5cad0219b9ea"),
+    "short-khalid-hadir-2026-12-04": ("hadir-mercy", "7n_bLN8Bkmk",
+        "5bbf8798a3f0710d058dfd7a5af79c38bf457e56ceec4294c3d95cad1c0c5fc2"),
+}
+HYBRID_EXCEPTION = "battles-private-hybrid-2026-12-04"
+
+def hybrid_scope(meta, approval):
+    scope = HYBRID_SCOPE.get(meta.get("slug"))
+    if (scope and approval["channel"] == "history"
+            and approval["channel_id"] == CHANNELS["history"]
+            and approval["sha256"].get("script.md") == scope[2]):
+        return scope
+    return None
+
+def hybrid_motion_allowed(meta, approval, report, media_name):
+    scope = hybrid_scope(meta, approval)
+    if report.get("motion_exception") != HYBRID_EXCEPTION or scope is None:
+        return False
+    rid, film, _ = scope
+    reels = meta.get("reels") or []
+    return (report.get("format") == "reel" and report.get("reel_id") == rid
+            and media_name == rid + ".mp4" and len(reels) == 1
+            and reels[0].get("file") == media_name
+            and reels[0].get("privacy") == "private"
+            and "https://youtu.be/" + film in reels[0].get("description", "")
+            and not any(meta.get(k) or reels[0].get(k) for k in ("publicNow", "publishAt")))
+
+def check_motion(frames, motion, allow_hybrid=False):
+    end = paid = 0
+    for shot in motion:
+        stop = shot["end_frame"]
+        if type(stop) is not int or shot["start_frame"] != end or not end < stop <= frames:
+            raise ValueError("فجوة أو تداخل في سجل الحركة")
+        if shot["kind"] == "paid" and str(shot.get("generation_id") or "").strip():
+            paid += stop - end
+        elif shot["kind"] != "free":
+            raise ValueError("نوع الحركة أو مرجع التوليد المدفوع غير صالح")
+        end = stop
+    if end != frames or (not allow_hybrid and paid * 4 < frames * 3):
+        raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
+
 FILM_SIZE = (3840, 2160)
 
 def check_film_resolution(kind, width, height):
@@ -73,18 +118,10 @@ def check_export(root, media, report, destination):
             tv = report.get("tv_review")
             if not isinstance(tv, dict) or not all(isinstance(tv.get(key), str) and tv[key].strip() for key in ("thumbnail", "scene")):
                 raise ValueError("يلزم فحص التلفاز للمصغّرة والمشاهد من التصدير")
-    end = paid = 0
-    for shot in report["motion"]:
-        stop = shot["end_frame"]
-        if type(stop) is not int or shot["start_frame"] != end or not end < stop <= frames:
-            raise ValueError("فجوة أو تداخل في سجل الحركة")
-        if shot["kind"] == "paid" and str(shot.get("generation_id") or "").strip():
-            paid += stop - end
-        elif shot["kind"] != "free":
-            raise ValueError("نوع الحركة أو مرجع التوليد المدفوع غير صالح")
-        end = stop
-    if end != frames or paid * 4 < frames * 3:
-        raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
+    allowed = hybrid_motion_allowed(read(root / "publish.json"), approval, report, media.name)
+    if report.get("motion_exception") and not allowed:
+        raise ValueError("استثناء التحريك لا ينطبق على هذا الريل")
+    check_motion(frames, report["motion"], allowed)
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)

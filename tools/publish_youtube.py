@@ -460,6 +460,11 @@ def main():
     reels_for_film = os.environ.get("FILM_VIDEO_ID", "").strip() if os.environ.get("REELS_FOR_FILM") == "1" else ""
     if reels_for_film:
         reels_only = True
+    scope = production_review.hybrid_scope(meta, approval)
+    if scope and (reels_for_film != scope[1] or os.environ.get("PRIVATE_ALL") != "1"
+                  or any(os.environ.get(key) for key in ("PUBLISH_AT", "REEL_OFFSETS", "PUBLIC",
+                                                        "PLAYLIST_ID", "REELS_REDO", "REEL_TITLES"))):
+        raise SystemExit("⛔ الريل المخصوص لا يُرفع إلا خاصًا بلا جدولة أو عمليات جانبية")
     when = None; film_id = None; env_at = os.environ.get("PUBLISH_AT", "").strip()
     # ⭐ الأرك r1 (2026-10-07، أمر المالك «انشرها الآن الجدولة لغد»): ريلزاتٌ لفيلمٍ منشور على موعدٍ مطلق.
     #    PUBLISH_AT أساسُ مواعيدها، ومعه REEL_OFFSETS دقائق. والفيلم لا يُمسّ، وموعده في السجلّ يبقى فارغاً.
