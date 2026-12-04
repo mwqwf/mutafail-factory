@@ -1,0 +1,60 @@
+name: One-off HIKAYAT Abu Jandal batch 2 private upload
+on:
+  push:
+    branches: [ "oneoff/aj-hikayat-batch2-private-20261204" ]
+    paths: [ ".github/workflows/aj-hikayat-batch2-private-20261204.yml" ]
+permissions:
+  contents: write
+concurrency:
+  group: aj-hikayat-batch2-private-20261204
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.repository == 'mwqwf/mutafail-factory' && github.ref == 'refs/heads/oneoff/aj-hikayat-batch2-private-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Verify first-party prerequisites and pinned encrypted media
+        run: |
+          set -euo pipefail
+          command -v ffprobe >/dev/null || { sudo rm -f /etc/apt/sources.list.d/microsoft*; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          cd "ops/oneoff/aj-hikayat-batch2-private-20261204/payload"
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = "3d1051deb687c5adfd480e341ee2d03cb5311eb44deb247ab93d3161e90ec463"
+          sha256sum --check --status SHA256SUMS
+      - name: API dependencies
+        run: python -m pip install --quiet --disable-pip-version-check google-auth google-api-python-client
+      - name: Existing sealed HIKAYAT upload-only and read-only grant
+        uses: ./.github/actions/yt-oauth-hikayat
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ github.token }}
+      - name: Verify destination, upload privately, and verify exact receipts
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          t="$(mktemp -d)"
+          trap 'rm -rf -- "$t"' EXIT
+          mkdir "$t/enc" "$t/proj"
+          cp "ops/oneoff/aj-hikayat-batch2-private-20261204/payload/key.enc" "$t/enc/"
+          cat "ops/oneoff/aj-hikayat-batch2-private-20261204/payload/"part_* > "$t/enc/payload.enc"
+          bash tools/unseal.sh "$t/enc" "$t/proj" >/dev/null
+          python "ops/oneoff/aj-hikayat-batch2-private-20261204/upload.py" "$t/proj" "$t/receipt.json" --preflight-only
+          rc=0
+          python "ops/oneoff/aj-hikayat-batch2-private-20261204/upload.py" "$t/proj" "$t/receipt.json" 2>"$t/errors" || rc=$?
+          if [ -s "$t/receipt.json" ]; then
+            tag=aj-hikayat-batch2-private-20261204-receipt
+            if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --title "Private HIKAYAT batch 2 verification record" >/dev/null
+            fi
+            gh release upload "$tag" "$t/receipt.json" -R "$GITHUB_REPOSITORY" --clobber >/dev/null
+          fi
+          if [ "$rc" != 0 ]; then
+            echo "Private upload or verification stopped; no automatic retry."
+            exit "$rc"
+          fi
