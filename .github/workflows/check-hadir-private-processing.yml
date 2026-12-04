@@ -4,7 +4,8 @@ on:
     branches: [factory/verify-hadir-private-2026-12-04]
     paths: [ops/verify/hadir-2026-12-04.json]
 permissions:
-  contents: read
+  # The existing Factory action needs draft-release asset access to read the sealed OAuth credential.
+  contents: write
 jobs:
   check:
     timeout-minutes: 7
@@ -24,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export YT_OAUTH_JSON="${YT_OAUTH_SEALED_JSON:-$YT_OAUTH_FALLBACK}"
+          export YT_OAUTH_JSON="${YT_OAUTH_SEALED_JSON:?Factory sealed OAuth is required for this check}"
           python - <<'PY'
           import json, sys
           sys.path.insert(0,"tools")
