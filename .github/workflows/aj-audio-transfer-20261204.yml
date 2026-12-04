@@ -1,0 +1,48 @@
+name: One-off sealed narration retrieval
+on:
+  push:
+    branches: [ "oneoff/aj-audio-transfer-20261204" ]
+    paths: [ ".github/workflows/aj-audio-transfer-20261204.yml" ]
+permissions:
+  contents: write
+jobs:
+  seal:
+    if: github.repository == 'mwqwf/mutafail-factory' && github.ref == 'refs/heads/oneoff/aj-audio-transfer-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticated retrieval and encryption
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/829857042" > "$tmp/plain"
+          test "$(stat -c%s "$tmp/plain")" = 3000749
+          printf '%s  %s\n' 2f56bdd51d57196395af3851d99be8f9744cb8f96d0604eaace3560a9f83dcc6 "$tmp/plain" | sha256sum --check --status
+          cat > "$tmp/pub" <<'PUBKEY'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAopQEpngpVTzF97bN+8Gg
+          oFbTLDm9bkadFTySfoz2lbCLuIxHq5yHl2L9lGTQp35gC3f+uQG5WP1ebEz3aPHL
+          LIP+2OF6U0hNjOyH0QaNjhQJ2uVYr1whU3NiJ+3evd8sJjsJHPfxej2XD9d5gpr6
+          8c3RHD6WsiTt9TfKcSjNdjEK5xp2P5TgI8SIiFdJDSTieGFv+AN20ygclIDag9bq
+          6YK6JH042MRnwxfu6DnDK69/x5OgaOPOQaKtOUV85ZAWTutFymhk9M0pHy0bjLKV
+          rZRvbgqhqAvQc8w4CaqHIiTUSVGRrZIyLEwzCpWMPGTX3e26HDQE2jm47bx8sn15
+          VtP8rLGGpSB5U2wRG2YT+l7vY4eSf1dT1nNFdJhe1TBgWCltKN698UoerpD+rkr9
+          wHBlV4XIhF9eInzOjPRIkYgwUGiz26srLGAYAYw98LvOpdqINXj0FhvIL522bcmv
+          cfmxbZvumd+BVJ7Y34JTF4Hw3Zs4HiNLh5cQADnpOC8BAgMBAAE=
+          -----END PUBLIC KEY-----
+          PUBKEY
+          out=ops/sealed/aj-retrieval-20261204
+          mkdir -p "$out"
+          openssl rand -hex 32 > "$tmp/encryption"
+          openssl rand -hex 32 > "$tmp/mac"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 300000 -in "$tmp/plain" -out "$out/content.enc" -pass "file:$tmp/encryption"
+          openssl dgst -sha256 -mac HMAC -macopt "hexkey:$(cat "$tmp/mac")" -binary -out "$out/content.hmac" "$out/content.enc"
+          cat "$tmp/encryption" "$tmp/mac" | openssl pkeyutl -encrypt -pubin -inkey "$tmp/pub" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out "$out/session.enc"
+          git add -- "$out/content.enc" "$out/content.hmac" "$out/session.enc"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save only the encrypted one-off narration transfer'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
