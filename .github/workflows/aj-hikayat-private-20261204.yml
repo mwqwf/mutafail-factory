@@ -47,20 +47,7 @@ jobs:
           rc=0
           python "ops/oneoff/aj-hikayat-private-20261204/upload.py" "$t/proj" "$t/receipt.json" 2>"$t/errors" || rc=$?
           if [ -s "$t/receipt.json" ]; then
-            cat > "$t/receipt.pub" <<'PUBLIC'
-            -----BEGIN PUBLIC KEY-----
-            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwIRYrLCL7efUxS0G9Es2
-            rqIZ8FL1oIv1PVbudgnoKq1HujP+eLwQqDXDyUYUVKNznhl3yuJU4xuJW6hlpczF
-            TJvUxYaK3MdhaHwdC8MX7PS6JBM2ZO6J96QsuTtRgJknz+egUKlEsxbgZ3toMlGt
-            dZzgBj63V2xhqu51KM8l7oSwq9MNuLopm2vuXZkj8YOOHWQSlT7fVWvZQRLze9JU
-            V0e/h7zTvVMLzlNy6fhhdqU1aeUUP4hi7mE92maXjAqUmdBDqkJIpGtEeqiylf2w
-            6sGzoVi/SXt/JWbGlBAbRh1cSoE+kaWMvnTElvdznLFXtqLQHE92caXqjEnbmrlM
-            ewx3ESkFR0WM/hqXZXVzCO9WyCH857fPocYcjL92rxhI/FnBS4PNiIobgwdseBQd
-            PmfgOUC/3xdq/ujtKbai65QrpZq7RuH+K7ij42AMajKTfx0gwbpnaDlHyg8i2ffM
-            Fl1PsMsqkdgT284pu5DQ8N9/bh84VEOvCgFxODVcApJrAgMBAAE=
-            -----END PUBLIC KEY-----
-            PUBLIC
-            output="$(openssl pkeyutl -encrypt -pubin -inkey "$t/receipt.pub" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$t/receipt.json" | base64 -w0)"
+            output="$(openssl pkeyutl -encrypt -pubin -inkey "ops/oneoff/aj-hikayat-private-20261204/receipt.pub" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$t/receipt.json" | base64 -w0)"
             printf 'AJ_PRIVATE_RECEIPT_V1 %s\n' "$output"
             tag=aj-hikayat-private-20261204-receipt
             if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then

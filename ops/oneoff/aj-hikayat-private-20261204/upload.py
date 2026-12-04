@@ -4,6 +4,18 @@ from pathlib import Path
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+from googleapiclient.errors import HttpError
+
+def safe_error(kind,err,tb):
+ if isinstance(err,HttpError):
+  code=getattr(err.resp,"status",None)
+  try:
+   content=json.loads(err.content); reasons=[x.get("reason") for x in content.get("error",{}).get("errors",[])]
+  except Exception: reasons=[]
+  allow={"quotaExceeded","uploadLimitExceeded","dailyLimitExceeded","forbidden","insufficientPermissions","invalidCategoryId","invalidTitle","invalidDescription","invalidTags","invalidPrivacyStatus","videoNotFound","channelNotFound","uploadNotAllowed","rateLimitExceeded","backendError","invalidParameter","mediaBodyRequired"}
+  print("YouTube error status="+str(code)+" reason="+",".join(x for x in reasons if x in allow),flush=True)
+ else: print("Private process error: "+kind.__name__,flush=True)
+sys.excepthook=safe_error
 chan="UC7owFa1Z0P8vv5tSzhRYfPw"
 proj=Path(sys.argv[1]); out=Path(sys.argv[2])
 audited={"father":28.2,"mikraz":24.4,"appeal":21.6}
