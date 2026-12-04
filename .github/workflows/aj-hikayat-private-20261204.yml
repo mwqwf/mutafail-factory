@@ -1,4 +1,4 @@
-name: One-off owner-authorized private HIKAYAT reels
+name: One-off HIKAYAT private reconciliation
 on:
   push:
     branches: [ "oneoff/aj-hikayat-private-20261204" ]

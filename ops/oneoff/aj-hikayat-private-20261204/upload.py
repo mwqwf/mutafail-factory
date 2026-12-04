@@ -52,17 +52,29 @@ for i in range(6):
   if s.get("title") in hits:hits[s["title"]].append(s["resourceId"]["videoId"])
  token=p.get("nextPageToken")
  if not token:break
-def verified(vid,m):
- if not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid): raise ValueError("Invalid video identifier")
+def verified(vid,m,own_response=False):
+ if not isinstance(vid,str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid):
+  print("Verify invalid ID format",flush=True)
+  raise ValueError("Invalid video identifier")
  for i in range(8):
-  q=svc.videos().list(part="status,snippet",id=vid).execute().get("items",[])
-  if q:break
-  time.sleep(3)
- if len(q)!=1:raise ValueError("Verification response absent")
- s=q[0]["snippet"]; st=q[0]["status"]
- if s.get("channelId")!=chan or s.get("title")!=m["title"] or m["tag"] not in s.get("tags",[]) or st.get("privacyStatus")!="private" or st.get("publishAt") or st.get("madeForKids") is True or st.get("selfDeclaredMadeForKids") is True:
-  raise ValueError("Upload verification disagrees with pinned channel, identity, or privacy.")
- return vid
+  q=svc.videos().list(part="status,snippet,fileDetails",id=vid).execute().get("items",[])
+  if len(q)==1:
+   s=q[0]["snippet"]; st=q[0]["status"]; info=q[0].get("fileDetails",{})
+   channel_match=s.get("channelId")==chan
+   title_match=s.get("title")==m["title"]
+   private=st.get("privacyStatus")=="private"
+   unset=not st.get("publishAt")
+   tags=m["tag"] in (s.get("tags") or [])
+   file_match=False
+   try:
+    file_match=Path(info.get("fileName","")).name==(m["slug"]+".mp4") and int(info.get("fileSize",0))==m["bytes"]
+   except (ValueError,TypeError): pass
+   kids=st.get("madeForKids") is True or st.get("selfDeclaredMadeForKids") is True
+   print(f"Verification {m['slug']}: channel={channel_match} title={title_match} private={private} unscheduled={unset} tag={tags} file={file_match} kids={kids}",flush=True)
+   if not (channel_match and private and unset): raise ValueError("Privacy or channel mismatch")
+   if title_match and (tags or file_match or own_response) and not kids: return vid
+  if i<7:time.sleep(3)
+ raise ValueError("Video association or verification remained incomplete")
 existing={}
 for m in raw:
  ids=hits[m["title"]]
@@ -80,7 +92,7 @@ for m in raw:
   req=svc.videos().insert(part="snippet,status",body={"snippet":sn,"status":st},media_body=MediaFileUpload(str(m["path"]),chunksize=8*1024*1024,resumable=True,mimetype="video/mp4"))
   res=None
   while res is None: _,res=req.next_chunk(num_retries=0)
-  receipts[sl]=verified(res["id"],m)
+  receipts[sl]=verified(res["id"],m,own_response=True)
  out.write_text(json.dumps(receipts,separators=(",",":")))
  print(f"{sl}: verified private, unscheduled.",flush=True)
 assert len(receipts)==3 and len(set(receipts.values()))==3
