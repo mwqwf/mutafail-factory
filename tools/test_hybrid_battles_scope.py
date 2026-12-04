@@ -32,6 +32,15 @@ class HybridScopeTest(unittest.TestCase):
         approval = dict(self.approval, sha256={"script.md": "different"})
         self.assertFalse(gate.hybrid_motion_allowed(self.meta, approval, self.report, self.file))
 
+    def test_exact_narrator_revision_does_not_extend_to_the_other_reel(self):
+        approval = dict(self.approval, sha256={"script.md": "32afd3a71515e5aa137719c4eafd215b9867a12430e287a6546199ab95f307c4"})
+        self.assertTrue(gate.hybrid_motion_allowed(self.meta, approval, self.report, self.file))
+        wrong = dict(self.meta, slug="short-khalid-hadir-2026-12-04")
+        self.assertIsNone(gate.hybrid_scope(wrong, approval))
+        public = deepcopy(self.meta)
+        public["reels"][0]["privacy"] = "public"
+        self.assertFalse(gate.hybrid_motion_allowed(public, approval, self.report, self.file))
+
     def test_motion_path_and_normal_threshold_still_checked(self):
         with self.assertRaises(ValueError):
             gate.check_motion(100, self.all_free)
