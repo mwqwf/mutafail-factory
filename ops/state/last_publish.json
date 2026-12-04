@@ -1,94 +1,18 @@
 {
- "slug": "tulayha-buzakha",
- "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
- "channel_name": "معارك الإسلام وأبطاله",
- "private_all": true,
- "publicNow": false,
- "premiere": false,
+ "slug": "short-khalid-hadir-2026-12-04",
  "film": {
-  "id": "ox5Azpj_ERw",
-  "title": "انتظر خالد بن الوليد ثلاثة أيام… فسقط «نبيّ» بسؤال",
-  "title_variant": "A",
-  "thumb_default": "A",
-  "file": "film_4k_final.mp4",
-  "resolution": "3840x2160",
-  "sha256": "1747820f8a050f242f45ff66e703e89955bdfc57456cc59637585e901258225f",
-  "privacyStatus": "private",
-  "publishAt": null,
-  "url": "https://youtu.be/ox5Azpj_ERw",
-  "playlist": "PLS5otvdDseFI"
+  "id": "7n_bLN8Bkmk",
+  "title": "قالوا لخالد بن الوليد: لم نُرِدْ حربك…",
+  "publishAt": null
  },
  "reels": [
   {
-   "id": "HtxsE_ULw40",
-   "title": "«هل جاءك جبريل بعد؟» سؤال أمام جيش خالد بن الوليد",
-   "file": "r1.mp4",
-   "source_file": "r1_upload.mp4",
+   "id": "yl7OllONB8o",
+   "title": "قالوا لخالد بن الوليد: لم نُرِدْ حربك…",
+   "file": "hadir-mercy.mp4",
    "privacyStatus": "private",
-   "publishAt": null,
-   "url": "https://youtu.be/HtxsE_ULw40"
-  },
-  {
-   "id": "NU0ovMClGB8",
-   "title": "فارسان قتلهما طُليحة قبل أن تبدأ بُزاخة",
-   "file": "r2.mp4",
-   "source_file": "r2.mp4",
-   "privacyStatus": "private",
-   "publishAt": null,
-   "url": "https://youtu.be/NU0ovMClGB8"
-  },
-  {
-   "id": "FNAD411Tt0Q",
-   "title": "عُيينة يكرّ على طُليحة ثلاث مرات في بُزاخة",
-   "file": "r3.mp4",
-   "source_file": "r3_final.mp4",
-   "privacyStatus": "private",
-   "publishAt": null,
-   "url": "https://youtu.be/FNAD411Tt0Q"
+   "publishAt": null
   }
  ],
- "titles_ready_for_test_and_compare": {
-  "B": {
-   "thumb": "thumb-b.jpg",
-   "title": "لماذا انفضّ الناس عن طُليحة بعد ثلاثة أيام؟",
-   "title_chars": 43
-  },
-  "C": {
-   "thumb": "thumb-c.jpg",
-   "title": "معركة بُزاخة: ثلاثة أيام ثم سقط مدّعي النبوة",
-   "title_chars": 44
-  }
- },
- "applied_on_youtube": {
-  "title": "A",
-  "thumb": "A",
-  "privacy": "private",
-  "test_and_compare": false
- },
- "old_private_untouched": {
-  "note": "لم يُحذف شيء على يوتيوب",
-  "film": "kibrUep7F9A",
-  "reels": [
-   "eLTOq32kTUc",
-   "5LK7elRcEOw",
-   "QqogGazL3bc"
-  ]
- },
- "studio": {
-  "related_video": "لم يُربَط من الاستوديو لأن الفيلم ما زال خاصًا، وقد لا يتيسر حقل الفيديو المرتبط قبل النشر العلني",
-  "pinned_comment": "لم يُطلب في أمر الرفع الخاص"
- },
- "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع.",
- "channel_id_note": "نص التفويض ذكر قناة المعارك مع المعرّف UC7owFa1Z0P8vv5tSzhRYfPw وهو معرّف قناة الحكايات (محظور في publish_youtube.py). الرفع على قناة المعارك UCda-VgyvZwAH5_Pl1elVEnw.",
- "runs": {
-  "film_upload": "https://github.com/mwqwf/mutafail-factory/actions/runs/47072890491",
-  "reels_upload_and_film_retitle": "https://github.com/mwqwf/mutafail-factory/actions/runs/47076717993",
-  "reels_retitle": "https://github.com/mwqwf/mutafail-factory/actions/runs/47077284613"
- },
- "times_africa_algiers": {
-  "film_uploaded": "2026-12-03 10:17",
-  "reels_uploaded_and_film_title_A": "2026-12-03 10:32",
-  "reels_official_titles": "2026-12-03 10:35"
- },
- "privacy_verification": "PRIVATE_ALL=1 بلا publishAt. الريلات الثلاثة: videos.list الحالة=private وpublishAt=None. الفيلم رُفع بالمسار نفسه، وواجهة oembed أعادت HTTP 403 للمقاطع الأربعة (ليست علنية)."
+ "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع."
 }
