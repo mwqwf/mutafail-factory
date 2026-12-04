@@ -54,13 +54,17 @@ HYBRID_SCOPE = {
     "short-khalid-hadir-2026-12-04": ("hadir-mercy", "7n_bLN8Bkmk",
         "5bbf8798a3f0710d058dfd7a5af79c38bf457e56ceec4294c3d95cad1c0c5fc2"),
 }
+# Narrator-only "the king" revision of the same account. The direct quote is unchanged.
+HYBRID_SCRIPT_VARIANTS = {
+    "short-arnat-cup-2026-12-04": frozenset({"32afd3a71515e5aa137719c4eafd215b9867a12430e287a6546199ab95f307c4"}),
+}
 HYBRID_EXCEPTION = "battles-private-hybrid-2026-12-04"
 
 def hybrid_scope(meta, approval):
     scope = HYBRID_SCOPE.get(meta.get("slug"))
     if (scope and approval["channel"] == "history"
             and approval["channel_id"] == CHANNELS["history"]
-            and approval["sha256"].get("script.md") == scope[2]):
+            and approval["sha256"].get("script.md") in ({scope[2]} | HYBRID_SCRIPT_VARIANTS.get(meta["slug"], set()))):
         return scope
     return None
 
