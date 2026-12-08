@@ -1,0 +1,16 @@
+{
+  "worker": "cursor-badr",
+  "revision": "fe64c3642a021a64ecbfc8f553c7e8ff9d20d3a78fc315dd2ef0c8e0c41cf1a3",
+  "questions": [
+    "women",
+    "own_tools",
+    "title_len",
+    "studio_when",
+    "preprod",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-08T11:57:54+00:00",
+  "channel": "history"
+}
