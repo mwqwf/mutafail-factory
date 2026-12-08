@@ -5,10 +5,21 @@
       "title": "معركة الخندق: نعيم يتسلل في الليل؟",
       "at": "2026-12-08T17:25:58+01:00",
       "utc": "2026-12-08T16:25:58Z",
-      "privacyStatus": "private",
+      "privacyStatus": "public",
+      "public_at": "2026-12-08T17:27:00+01:00",
       "publishAt": null,
       "sha256": "8f92927fa4ad01dfbcd9862420715ea9c7b48da1bdda253ea88b6450967646ab",
       "url": "https://youtube.com/shorts/xPDy9gQMSBg"
+    },
+    "r2": {
+      "id": "QlHmRncw_uY",
+      "title": "معركة الخندق: نعيم عند قريظة؟",
+      "at": "2026-12-08T18:49:42+01:00",
+      "utc": "2026-12-08T17:49:42Z",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "sha256": "4a2f9411a06c471fd8e5dd1b7b63010e0b23818499420b5f7eea05207ef89137",
+      "url": "https://youtube.com/shorts/QlHmRncw_uY"
     }
   },
   "actions": [
@@ -18,6 +29,6 @@
     {"step": "pin_comment", "video": "r1", "status": "not_requested"},
     {"step": "cards", "video": "r1", "status": "not_requested"},
     {"step": "end_screen", "video": "r1", "status": "not_requested"},
-    {"step": "other_studio", "video": "r1", "status": "not_requested", "note": "العلن بيد المالك من الاستوديو"}
+    {"step": "other_studio", "video": "r1", "status": "done", "owner_request": {"text": "الحلقة الأولى صارت عامّة، ابدأ الثانية", "at": "2026-12-08T17:27:00+01:00"}, "done_at": "2026-12-08T17:27:00+01:00", "evidence": "xPDy9gQMSBg ظاهر للعامة على يوتيوب", "note": "العلن نفّذه المالك من الاستوديو", "texts": []}
   ]
 }

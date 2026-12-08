@@ -1,0 +1,159 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, a cloaked man steps into a campfire circle at night, seen from behind, face hidden, silhouette"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, Qurayza adversary men look toward a cloaked arrival, their faces visible, the man only a back view with face hidden",
+  "permitted_visible_subject": "Qurayza adversary"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, he sits among them with his back to the fire, face hidden"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, their faces lit by flame, his back toward camera, face hidden",
+  "permitted_visible_subject": "Qurayza adversary"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, his hand extended into the firelight, face not in frame"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, one silhouette against their fire, face hidden"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, he gestures while seated, back view, Qurayza adversary faces listening",
+  "permitted_visible_subject": "Qurayza adversary"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, his open empty hand meaning a pledge, face not in frame, their faces visible",
+  "permitted_visible_subject": "Qurayza adversary"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, Qurayza adversary men nod by the fire, faces visible, the speaker only a shoulder from behind",
+  "permitted_visible_subject": "Qurayza adversary"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, he stands and hides one hand in the cloak, back view, face hidden"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, he leaves the circle and does not turn, back view, face hidden"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, a distant second campfire, Abu Sufyan seated unaware, his face visible, no one else close",
+  "permitted_visible_subject": "Abu Sufyan"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, Abu Sufyan face visible beside his fire, unaware, night",
+  "permitted_visible_subject": "Abu Sufyan"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, the cloaked man walks toward that distant fire, back view, face hidden"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, silhouette approaching the second fire, face hidden, about to arrive"
+ }
+]

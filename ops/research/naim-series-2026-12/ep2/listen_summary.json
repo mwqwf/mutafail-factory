@@ -1,0 +1,8 @@
+{
+  "flags": 0,
+  "speech_seconds": 53.39,
+  "runs": [
+    {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48107195010", "result": "13 بلا راية، وسطران بلا رد صالح"},
+    {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48109115109", "blocks": "d_001 وd_008", "result": "بلا راية"}
+  ]
+}

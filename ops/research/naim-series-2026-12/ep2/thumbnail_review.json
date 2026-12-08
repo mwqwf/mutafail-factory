@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة نعيم 2)",
+ "inspected_at": "2026-12-08",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل واحد من الخلف أمام نار كبيرة عند حصن بني قريظة تحت قمر ساطع",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «نار قريظة» مقروء، مشهد مضيء صافٍ، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل من الخلف بعباءة يشير بذراعه نحو معسكر قريش الأبيض الواسع عند حصن",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «طلب الرهون» مقروء، لا وجه لأحد (ظهر نعيم فقط)، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "يد ممدودة نحو نار كبيرة وظهر عباءة عند حصن قريظة",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «نديم الليل» مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  }
+ ]
+}
