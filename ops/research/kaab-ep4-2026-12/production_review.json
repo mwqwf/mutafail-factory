@@ -3,8 +3,8 @@
  "channel": "hikayat",
  "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
  "sha256": {
-  "script.md": "8c31d2ce6b4dcef863e08f0f0ef993a6aaf4e8740e631658b7ed568a3ad7eece",
-  "blocks.json": "d57f3013ece1c64d695f069c4e59afeae9d057390b5908211bf813b3f4bb2464",
+  "script.md": "e923ed4b6ef37fd9897a9f340e558806af08f59e75c0399268db1e885f97ae8d",
+  "blocks.json": "9625f361dcda257c85b7bd4a2eee4ae9f7e3bf685aae3f3fd94ee1ea6c0c4647",
   "publish.json": "53a9154633ac47d8bd274db0248eeac3c925d15dda17390eee328f03f7d1a884",
   "choice.md": "aaa54a1baefa4671abda213a2526b6bec76843886fdf6e8aa337537618ded352",
   "meta.md": "d4c3e09313019ddfd7076af926636ba449efd5f9cbcb86d50c51981c86669587",
