@@ -1,0 +1,43 @@
+{
+  "channel": "المتفائل | معارك الإسلام وأبطاله",
+  "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
+  "long_film_id": "6TtZIMi_WUY",
+  "long_film_url": "https://youtu.be/6TtZIMi_WUY",
+  "long_film_note": "فيلم بدر الطويل المنشور على القناة، مدته في قائمة القناة 1668 ثانية، وعنوانه الإنجليزي المترجم: The Battle of Badr: Three hundred men set out for a caravan… and found the entire Quraish army",
+  "previous_short_id": "va3xXi7RJJI",
+  "previous_short_title": "صلاح الدين: قصة الكأس التي لم تُنقذ أرناط",
+  "voice_model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "fallback": false,
+  "listen_model": "gemini-3.5-flash",
+  "listen_flags": [],
+  "reels": [
+    {
+      "file": "badr-reel-1.mp4",
+      "angle": "ليلة الدعاء بعد كأس أرناط",
+      "sha256": "3f281f302c3c2e13dabf4259e50fd1d19b4d489dae561670b1ab770b9d39a0cb",
+      "duration_s": 41.0,
+      "lufs": -15.22,
+      "true_peak_dbtp": -1.75,
+      "title": "بعد الكأس… ماذا جرى ليلة بدر؟"
+    },
+    {
+      "file": "badr-reel-2.mp4",
+      "angle": "اللقاء عند البئر",
+      "sha256": "fac6bf919452f99c918623e7fe3e18bdef1c238d54d9f1efe4abb7ab14a5eeee",
+      "duration_s": 39.7,
+      "lufs": -15.52,
+      "true_peak_dbtp": -1.71,
+      "title": "غزوة بدر: أي الصفين ثبت؟"
+    },
+    {
+      "file": "badr-reel-3.mp4",
+      "angle": "البئر بعد الغبار",
+      "sha256": "79b7a4634bee71a210e0cf62e70b268936e356531dd928aa7bfb9f2bcde237d9",
+      "duration_s": 41.0,
+      "lufs": -14.63,
+      "true_peak_dbtp": -1.69,
+      "title": "بئر بدر بعد الغبار… كيف بدأت؟"
+    }
+  ]
+}
