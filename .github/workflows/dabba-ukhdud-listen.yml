@@ -1,0 +1,70 @@
+name: إصغاء ريل الدابّة والأخدود
+
+# فحص التشكيل الموثّق (tools/listen.js، النموذج الافتراضي gemini-3.5-flash)
+# على الملف المجمّع بعد تقطيعه بمدد الكتل. المفاتيح من السرّ ولا تُطبع.
+on:
+  push:
+    paths: [".github/workflows/dabba-ukhdud-listen.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: تقطيع الملف المجمّع
+        run: |
+          python3 - << 'PY'
+          import json, os, subprocess
+          slug = "dabba-ukhdud-20261208"
+          src = json.load(open(f"ops/voice/{slug}.json", encoding="utf-8"))
+          blocks = src["variants"]["r1"]
+          durs = {}
+          for line in open(f"ops/voice/out/{slug}/durations.txt", encoding="utf-8"):
+              line = line.strip()
+              if not line:
+                  continue
+              left, rest = line.split(":", 1)
+              durs[left.split("/", 1)[1]] = float(rest.replace("ث", "").strip())
+          proj = "/tmp/listen-proj"
+          os.makedirs(proj + "/audio", exist_ok=True)
+          json.dump(
+              [{"id": b["id"], "text": b["text"], "voice": b["voice"]} for b in blocks],
+              open(proj + "/blocks.json", "w", encoding="utf-8"),
+              ensure_ascii=False,
+          )
+          mp3 = f"ops/voice/out/{slug}/{slug}-voice-r1.mp3"
+          start = 0.0
+          for b in blocks:
+              dur = durs[b["id"]]
+              wav = f"{proj}/audio/{b['id']}.wav"
+              subprocess.check_call([
+                  "ffmpeg", "-loglevel", "error", "-y", "-i", mp3,
+                  "-ss", f"{start:.3f}", "-t", f"{dur:.3f}",
+                  "-ar", "24000", "-ac", "1", wav,
+              ])
+              print(f"{b['id']}: {start:.3f}+{dur:.3f}")
+              start += dur + 0.6
+          print(f"next={start:.3f}")
+          PY
+      - name: الإصغاء
+        run: node tools/listen.js /tmp/listen-proj 2 --keys /tmp/keys.json --model gemini-3.5-flash
+      - name: رفع نتيجة الإصغاء
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: listen-results
+          path: /tmp/listen-proj/listen_results.json
+          if-no-files-found: warn
