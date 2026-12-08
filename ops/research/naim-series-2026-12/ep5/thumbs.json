@@ -1,0 +1,25 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "رجع الرسل"
+   ]
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "لا رجل"
+   ]
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "بين النارين"
+   ]
+  }
+ ]
+}

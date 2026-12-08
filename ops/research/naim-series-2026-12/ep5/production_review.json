@@ -1,0 +1,19 @@
+{
+  "decision": "approved",
+  "channel": "history",
+  "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
+  "sha256": {
+    "script.md": "5561bf8bb2d4912d76fe40499ee3c0e437ce14a768109680ed0cbf90a62741ef",
+    "blocks.json": "9ee87851ea6fdb7f7fd0b4d01b34572943dbc61564dbce281a220ce1932fa23c",
+    "publish.json": "c0e0cbad30bc99cd603243cc7b4e2996c26dad1bbf21879f3bf0cc0180f27532",
+    "choice.md": "48b4052ca06b28e4b5bf897c65d54a5d2b6a8965d8051249313898369a51b8a2",
+    "meta.md": "a121cf75d67115594333f7bce78d3a195953652c71328c475787e17ac3eb7919",
+    "production_plan.md": "cbba275872ef59c9ed32a29744dc33eddda0581a085e9ae93673c784e643a0fd",
+    "thumbs.json": "ca559097402bc3e82ff55d1b96a12302f0eabf690957e8366e36c54ca1926c22",
+    "studio_choice.md": "ece4b386a0213a71937d51d8a567693248591569b78c13b396b7e5b9e872ac8f",
+    "studio_script.md": "7287f6d0c04a5c3a7695c1f77d4d99793db2cd46f1be409fb2a438aedf86b0ae",
+    "editor_review.md": "64ff58f6741d5b6c4e9dd9f843a9b054660edd8c4cc0269a2e22d0f7f3201b3d",
+    "reels.json": "6a13e5f321f6f5126b5ecd9b550a94be925d74562b560f1f90f74ca6f896d21b",
+    "shotlist.json": "b7a5d2b5b1ae1ed3120bb7f9f5ed976d00a141984a6ff8f78dc0d25e6597e1cc"
+  }
+}
