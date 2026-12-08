@@ -1,0 +1,20 @@
+{
+ "slug": "naim-ep3-fix",
+ "keep_wavs": true,
+ "variants": {
+  "r1": [
+   {
+    "id": "d_001",
+    "voice": "Charon",
+    "text": "نُعَيْمُ يَبْلُغُ نَارَ أَبِي سُفْيَانَ وَلَوْ كُشِفَ انْقَطَعَ.",
+    "director": "# AUDIO PROFILE: Charon, clear classical Arabic male storyteller.\n## THE SCENE: bright firelight, one man speaking. No woman.\n### DIRECTOR'S NOTES\nPace: brisk. Full voice.\nPronounce the damma on the meem of نعيم as a clear short u linking to the next verb: nu-ay-mu yablugh. Do not drop it to a silent meem.\nRead ONLY the transcript. Do not read these notes."
+   },
+   {
+    "id": "d_009",
+    "voice": "Charon",
+    "text": "فَيَقُولُ أَبُو سُفْيَانَ اكْتُمْ عَلَيْنَا.",
+    "director": "# AUDIO PROFILE: Charon, clear classical Arabic male storyteller.\n## THE SCENE: bright firelight, one man speaking. No woman.\n### DIRECTOR'S NOTES\nPace: brisk. Full voice.\nسفيان ends with a clear fatha on the noon: suf-ya-na, then the next word. Do not silence that noon.\nRead ONLY the transcript. Do not read these notes."
+   }
+  ]
+ }
+}
