@@ -1,0 +1,41 @@
+{
+  "slug": "badr-reels-2026-12-08",
+  "channel": "history",
+  "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
+  "film_video_id": "6TtZIMi_WUY",
+  "status": "uploaded_private",
+  "release_tag": "badr-reels-private-20261208",
+  "run": "https://github.com/mwqwf/mutafail-factory/actions/runs/48083132565",
+  "made_for_kids": false,
+  "contains_synthetic_media_sent": true,
+  "publishAt": null,
+  "reels": [
+    {
+      "file": "r1.mp4",
+      "id": "HPwgK0THXHM",
+      "title": "بعد الكأس… ماذا جرى ليلة بدر؟",
+      "sha256": "ecbc6d7b2c71f11175c47d6be5efeadc434be39d7859567bddfa711c1159bac4",
+      "uploaded_at_utc": "2026-12-08T14:39:49Z",
+      "privacyStatus": "private",
+      "publishAt": null
+    },
+    {
+      "file": "r2.mp4",
+      "id": "cbLoC0oUpYk",
+      "title": "غزوة بدر: أي الصفين ثبت عند البئر؟",
+      "sha256": "678351386123df586f548b14ea00801df9261f53a9b882edd1864b9b0ce92de8",
+      "uploaded_at_utc": "2026-12-08T14:40:04Z",
+      "privacyStatus": "private",
+      "publishAt": null
+    },
+    {
+      "file": "r3.mp4",
+      "id": "E_NYB4pg58k",
+      "title": "بئر بدر بعد الغبار… كيف بدأت؟",
+      "sha256": "ca9f0cd866e463cfa871f21b7b569c45bf20982cd02eba2dd06d813742996030",
+      "uploaded_at_utc": "2026-12-08T14:40:18Z",
+      "privacyStatus": "private",
+      "publishAt": null
+    }
+  ]
+}

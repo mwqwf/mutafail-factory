@@ -1,0 +1,39 @@
+{
+  "uploaded_private": {
+    "r1": {
+      "id": "HPwgK0THXHM",
+      "title": "بعد الكأس… ماذا جرى ليلة بدر؟",
+      "at": "2026-12-08T15:39:49+01:00",
+      "utc": "2026-12-08T14:39:49Z",
+      "privacyStatus": "private",
+      "publishAt": null
+    },
+    "r2": {
+      "id": "cbLoC0oUpYk",
+      "title": "غزوة بدر: أي الصفين ثبت عند البئر؟",
+      "at": "2026-12-08T15:40:04+01:00",
+      "utc": "2026-12-08T14:40:04Z",
+      "privacyStatus": "private",
+      "publishAt": null
+    },
+    "r3": {
+      "id": "E_NYB4pg58k",
+      "title": "بئر بدر بعد الغبار… كيف بدأت؟",
+      "at": "2026-12-08T15:40:18+01:00",
+      "utc": "2026-12-08T14:40:18Z",
+      "privacyStatus": "private",
+      "publishAt": null
+    }
+  },
+  "actions": [
+    {"step": "premiere", "video": "r1", "status": "not_requested"},
+    {"step": "title_thumb_test", "video": "r1", "status": "not_requested"},
+    {"step": "related_video", "video": "r1", "status": "not_requested"},
+    {"step": "related_video", "video": "r2", "status": "not_requested"},
+    {"step": "related_video", "video": "r3", "status": "not_requested"},
+    {"step": "pin_comment", "video": "r1", "status": "not_requested"},
+    {"step": "cards", "video": "r1", "status": "not_requested"},
+    {"step": "end_screen", "video": "r1", "status": "not_requested"},
+    {"step": "other_studio", "video": "r1", "status": "not_requested"}
+  ]
+}
