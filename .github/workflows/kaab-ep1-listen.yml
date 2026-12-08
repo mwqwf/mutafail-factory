@@ -2,6 +2,9 @@ name: إصغاء حلقة كعب الأولى
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ops/research/kaab-series-2026-12/listen.request
 
 permissions:
   contents: write
