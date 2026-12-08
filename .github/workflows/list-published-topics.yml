@@ -5,6 +5,9 @@ run-name: جرد مواضيع القناتين
 # أمر المالك 2026-12-08: جرد كل فيديو على القناتين قبل اقتراح سلسلة ريلز. لا نشر.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ops/research/series-2026-12/request.json
 
 permissions:
   contents: read
