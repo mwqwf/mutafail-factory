@@ -2,7 +2,7 @@
   "inputs": {
     "script.md": "02aa94187ffd98ed71d37a80956797819b27ffb33c4779dd871e5f81dcc7a08e",
     "blocks.json": "107adb3dc13552c4639a6a7671b1dd860450b7cb8a7fa915ba7ce92ea1495eea",
-    "publish.json": "abea3edefd46a832512c0de4b2697ad3066b38c0a32e2b2e1e5ec178b4737cfd",
+    "publish.json": "fbd0424109586dda7fc905c63eaea625022acdf80c0907860921ea0c58883633",
     "thumbs.json": "5ffa0e521a4815b0ffc5a560995c886103c4e213cd02cb99b4fc307a253f203e",
     "titles.json": "6ff2e786fdfb93d9ac3108f7a0372932f46495bd48553101ccf0d0753ab0bd48",
     "reels.json": "2b6117b1b3ed736d1ec8ac1ea02840c680197b2a8849b8b4aa173a3efd111c1d",
@@ -36,5 +36,5 @@
     "sources_not_in_film": true,
     "sources_in_description": true
   },
-  "at": "2026-12-08T18:32:26+00:00"
+  "at": "2026-12-08T19:59:57+00:00"
 }
