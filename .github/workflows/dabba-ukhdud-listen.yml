@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 - << 'PY'
           import json, os, subprocess
-          slug = "dabba-ukhdud-20261208"
+          slug = "dabba-ukhdud-20261208-fix"
           src = json.load(open(f"ops/voice/{slug}.json", encoding="utf-8"))
           blocks = src["variants"]["r1"]
           durs = {}
