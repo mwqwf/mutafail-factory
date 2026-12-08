@@ -1,0 +1,156 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright high-key firelight fills the frame, a cloaked man arrives at a vivid campfire, seen from behind, face hidden, readable cloth"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Quraysh men with visible faces greet a known guest, the guest only a back view, face hidden",
+  "permitted_visible_subject": "Quraysh adversary"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright flames fill the frame, he sits with his back to the fire, face hidden, vivid warm light"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, well-lit readable Quraysh faces in clear firelight, his back toward camera, face hidden",
+  "permitted_visible_subject": "Quraysh adversary"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight on his hands and cloak as he speaks, back view, face hidden"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright high-key campfire, the man from behind, face hidden, vivid readable scene"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, he gestures the warning, back view, Quraysh faces visible and readable",
+  "permitted_visible_subject": "Quraysh adversary"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright close view of his open hand in vivid flame light, face not in frame"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Abu Sufyan face visible as he leans in to listen, the speaker only a shoulder from behind",
+  "permitted_visible_subject": "Abu Sufyan"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright flames, he stands and hides one hand in the cloak, back view, face hidden"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelit path, he leaves the council and does not turn, back view, face hidden"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, a second campfire glowing bright in the distance, vivid warm light, Ghatafan men small and readable"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright distant fire, Ghatafan camp clearly lit and readable"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelit ground, the cloaked man walks toward that second fire, back view, face hidden"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright high-key approach to the second fire, he is about to arrive, back view, face hidden"
+ }
+]

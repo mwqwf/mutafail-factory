@@ -1,0 +1,16 @@
+{
+  "worker": "cursor-naim-ep3",
+  "revision": "05dbe666602a7d9254bf7cb0b3e37478c576b3f8f7c9a1e006f3100759712645",
+  "questions": [
+    "paid_motion",
+    "title_len",
+    "registry",
+    "studio_when",
+    "film_size",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-08T17:55:13+00:00",
+  "channel": "history"
+}

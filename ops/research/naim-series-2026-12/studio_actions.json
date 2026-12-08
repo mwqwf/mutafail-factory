@@ -16,16 +16,27 @@
       "title": "معركة الخندق: نعيم عند قريظة؟",
       "at": "2026-12-08T18:49:42+01:00",
       "utc": "2026-12-08T17:49:42Z",
-      "privacyStatus": "private",
+      "privacyStatus": "public",
+      "public_at": "2026-12-08T18:53:00+01:00",
       "publishAt": null,
       "sha256": "4a2f9411a06c471fd8e5dd1b7b63010e0b23818499420b5f7eea05207ef89137",
       "url": "https://youtube.com/shorts/QlHmRncw_uY"
+    },
+    "r3": {
+      "id": "7pOAvAQfNKU",
+      "title": "معركة الخندق: نعيم عند أبي سفيان؟",
+      "at": "2026-12-08T20:54:32+01:00",
+      "utc": "2026-12-08T19:54:32Z",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "sha256": "d363e24c1d22799bd394bd59998dcefa1eaae9f5fb2da2be4a1d86c00ceabcaa",
+      "url": "https://youtube.com/shorts/7pOAvAQfNKU"
     }
   },
   "actions": [
     {"step": "premiere", "video": "r1", "status": "not_requested"},
     {"step": "title_thumb_test", "video": "r1", "status": "not_requested"},
-    {"step": "related_video", "video": "r1", "status": "not_requested"},
+    {"step": "related_video", "video": "r1", "status": "done", "owner_request": {"text": "اربط فيديو الحلقة الأولى المرتبط بالحلقة الثانية", "at": "2026-12-08T18:53:00+01:00"}, "done_at": "2026-12-08T18:53:00+01:00", "evidence": "حقل الفيديو المرتبط في xPDy9gQMSBg صار QlHmRncw_uY", "note": "الربط نفّذه المالك من الاستوديو", "texts": []},
     {"step": "pin_comment", "video": "r1", "status": "not_requested"},
     {"step": "cards", "video": "r1", "status": "not_requested"},
     {"step": "end_screen", "video": "r1", "status": "not_requested"},
