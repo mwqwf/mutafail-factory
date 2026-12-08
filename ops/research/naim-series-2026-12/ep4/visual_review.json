@@ -1,0 +1,591 @@
+{
+ "reviewer": "Grok Bot (منفّذ حلقة نعيم 4) — معاينة إطارات بالعين",
+ "date": "2026-12-08",
+ "shots": {
+  "s_001": {
+   "kind": "clip",
+   "asset": "clips/s_001.mp4",
+   "asset_sha256": "d663e0ee8d13c474c49edf85c86ae9f077036c285c04b87e31df02d4c654ed69",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجل واحد بعباءة صوف بنية بقلنسوة من الخلف يمشي نحو نار كبيرة في معسكر غطفان بخيام سوداء وجمال وخيل، تحت قمر ساطع وسماء زرقاء؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 4.8 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_002": {
+   "kind": "clip",
+   "asset": "clips/s_002.mp4",
+   "asset_sha256": "e6795896d98e59f5ec13d2371d93c7b95b1c3dab0c71857272e479dce3f66b97",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجال غطفان بعمائم وأثواب بنية فاتحة جالسون حول النار بوجوه ظاهرة مبتسمة يعرفون الضيف، وظهر الرجل ذي العباءة في مقدمة الإطار؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.92 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_003": {
+   "kind": "clip",
+   "asset": "clips/s_003.mp4",
+   "asset_sha256": "e2c7f9065009b38ba497ed100e81a3a3eb6055e5177722f22fbf839282e1e3b0",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف جالس وظهره إلى الكاميرا أمام نار كبيرة، وحوله حلقة رجال غطفان بوجوه ظاهرة وخيام سوداء تحت قمر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.24 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_004": {
+   "kind": "clip",
+   "asset": "clips/s_004.mp4",
+   "asset_sha256": "ad6b14aafbb9433a2340f194e227c9ba09441da5f00bdf75ef958d4bb3ffdf31",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "أربعة من رجال غطفان جالسون كتفًا إلى كتف عند النار بوجوه ظاهرة مضاءة بالنار، وطرف عباءة الرجل عند الحافة؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.8 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_005": {
+   "kind": "clip",
+   "asset": "clips/s_005.mp4",
+   "asset_sha256": "b2311030fee3173e03cc26fd2dc8029443a7254a6ec56ff047e5c67596339170",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "من خلف الرجل ذي العباءة: يداه مفتوحتان في إيماءة كلام، ورجال غطفان بوجوه ظاهرة جالسون حول النار عند جدار حجري؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.88 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_006": {
+   "kind": "clip",
+   "asset": "clips/s_006.mp4",
+   "asset_sha256": "ff40ac5ea01d728cc7f886cc52363453c44df456128b987d65a5cfcfd8f8cd34",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف جالس قرب نار كبيرة ينظر نحو حصن بعيد على الأفق وخيام سوداء، تحت قمر ساطع وسماء زرقاء؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.44 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_007": {
+   "kind": "clip",
+   "asset": "clips/s_007.mp4",
+   "asset_sha256": "31b07bb32a427ccf855d6191b3891b2a8c24fa4c1f46ff1ba2d881920eb9af7c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "من خلف الرجل: يده مرفوعة بالتحذير وثلاثة من رجال غطفان واقفون قبالته بوجوه ظاهرة مذعورة عند النار وجدار حجري؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.48 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_008": {
+   "kind": "clip",
+   "asset": "clips/s_008.mp4",
+   "asset_sha256": "b6be7bd71ddbb8c87577419193e54b7a813d3794591b36dbd63f1cacc70fa852",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "ثلاثة من رجال غطفان بوجوه ظاهرة يميلون ويومئون بالموافقة، وأحدهم يضع إصبعه قرب فمه كالكتمان، وكتف العباءة من الخلف في المقدمة؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.24 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_009": {
+   "kind": "clip",
+   "asset": "clips/s_009.mp4",
+   "asset_sha256": "f08d280e1a72b1bd6a8fd39409e28ba2223d4a223ad5e1b05db6fa9faa2b5c21",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف واقف بجانب نار عند جدار حجري ويده داخل عباءته، وجمال وخيام سوداء خلفه، لا يلتفت؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.92 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_010": {
+   "kind": "clip",
+   "asset": "clips/s_010.mp4",
+   "asset_sha256": "922487b93c0d7123fa6539ae619f0441688c9aeb21d0654fbede4a3a3132f3af",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي مبتعدًا على درب رملي بين خيام سوداء ونيران صغيرة تحت قمر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.32 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_011": {
+   "kind": "clip",
+   "asset": "clips/s_011.mp4",
+   "asset_sha256": "d87c76040ca26f84316bacc4226c65a4933071c54a86608be42a36fd10d5a057",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "أول الفجر الساطع: الرجل من الخلف بين معسكرين، خيام بيضاء ونار يسارًا وخيام سوداء ونار يمينًا، والشمس تطلع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.88 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_012": {
+   "kind": "clip",
+   "asset": "clips/s_012.mp4",
+   "asset_sha256": "10d0b5be2663b915a96ed2e9139828f3addabe0e516e3585a960d88aa1ab709c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "منظر عالٍ لمعسكرين مضاءين بنارين متباعدتين وبينهما شريط رمل يمشي فيه رجل صغير من الخلف؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.84 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_013": {
+   "kind": "clip",
+   "asset": "clips/s_013.mp4",
+   "asset_sha256": "a97051d309379b2ee416790aecae393baef4a0ef6fccdf84bb924bc63f23b8e5",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف واقف في الوسط بين نارين يسارًا ويمينًا وخيام خلف كل منهما، تحت قمر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.68 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_014": {
+   "kind": "clip",
+   "asset": "clips/s_014.mp4",
+   "asset_sha256": "934525f61d5d48b2b02d25b9790c8df8810b4904098b351979aacd6526b7a975",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف واقف على كثيب ينتظر أمام شروق ذهبي ساطع ومعسكرين صغيرين بعيدين؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.08 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "reel:r1": {
+   "kind": "clip",
+   "asset": "reels/r1.mp4",
+   "asset_sha256": "d9fdcd177f7f5dc0b9de6cd5bfe428da9ca6f6e39c3ad6c6e400ed256a10483b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 23.26,
+     "seen": true
+    },
+    "end": {
+     "t": 46.22,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوين الإطار الأول (غلاف) وإطارات عند الجمل والنهاية: العنوان أعلى، الترجمة المشكولة بخط Noto Naskh مقروءة من اليمين بلا حروف مقطّعة، نداء الاشتراك آخر 3 ث، الشعار أسفل"
+  }
+ }
+}

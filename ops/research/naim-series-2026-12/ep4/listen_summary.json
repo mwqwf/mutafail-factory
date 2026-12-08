@@ -1,0 +1,11 @@
+{
+ "flags": 0,
+ "speech_seconds": 44.93,
+ "runs": [
+  {
+   "url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48150179940",
+   "result": "14 بلا راية",
+   "models": "gemini-3.5-flash ثم gemini-flash-latest"
+  }
+ ]
+}

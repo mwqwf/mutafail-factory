@@ -1,0 +1,100 @@
+[
+ {
+  "start_frame": 0,
+  "end_frame": 120,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:d663e0ee8d13c474c49edf85c86ae9f077036c285c04b87e31df02d4c654ed69",
+  "shot": "s_001"
+ },
+ {
+  "start_frame": 120,
+  "end_frame": 193,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:e6795896d98e59f5ec13d2371d93c7b95b1c3dab0c71857272e479dce3f66b97",
+  "shot": "s_002"
+ },
+ {
+  "start_frame": 193,
+  "end_frame": 274,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:e2c7f9065009b38ba497ed100e81a3a3eb6055e5177722f22fbf839282e1e3b0",
+  "shot": "s_003"
+ },
+ {
+  "start_frame": 274,
+  "end_frame": 369,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:ad6b14aafbb9433a2340f194e227c9ba09441da5f00bdf75ef958d4bb3ffdf31",
+  "shot": "s_004"
+ },
+ {
+  "start_frame": 369,
+  "end_frame": 441,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:b2311030fee3173e03cc26fd2dc8029443a7254a6ec56ff047e5c67596339170",
+  "shot": "s_005"
+ },
+ {
+  "start_frame": 441,
+  "end_frame": 527,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:ff40ac5ea01d728cc7f886cc52363453c44df456128b987d65a5cfcfd8f8cd34",
+  "shot": "s_006"
+ },
+ {
+  "start_frame": 527,
+  "end_frame": 614,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:31b07bb32a427ccf855d6191b3891b2a8c24fa4c1f46ff1ba2d881920eb9af7c",
+  "shot": "s_007"
+ },
+ {
+  "start_frame": 614,
+  "end_frame": 695,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:b6be7bd71ddbb8c87577419193e54b7a813d3794591b36dbd63f1cacc70fa852",
+  "shot": "s_008"
+ },
+ {
+  "start_frame": 695,
+  "end_frame": 768,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:f08d280e1a72b1bd6a8fd39409e28ba2223d4a223ad5e1b05db6fa9faa2b5c21",
+  "shot": "s_009"
+ },
+ {
+  "start_frame": 768,
+  "end_frame": 826,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:922487b93c0d7123fa6539ae619f0441688c9aeb21d0654fbede4a3a3132f3af",
+  "shot": "s_010"
+ },
+ {
+  "start_frame": 826,
+  "end_frame": 898,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:d87c76040ca26f84316bacc4226c65a4933071c54a86608be42a36fd10d5a057",
+  "shot": "s_011"
+ },
+ {
+  "start_frame": 898,
+  "end_frame": 994,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:10d0b5be2663b915a96ed2e9139828f3addabe0e516e3585a960d88aa1ab709c",
+  "shot": "s_012"
+ },
+ {
+  "start_frame": 994,
+  "end_frame": 1086,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:a97051d309379b2ee416790aecae393baef4a0ef6fccdf84bb924bc63f23b8e5",
+  "shot": "s_013"
+ },
+ {
+  "start_frame": 1086,
+  "end_frame": 1163,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:934525f61d5d48b2b02d25b9790c8df8810b4904098b351979aacd6526b7a975",
+  "shot": "s_014"
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة نعيم 4)",
+ "inspected_at": "2026-12-08",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل واحد من الخلف أمام نار كبيرة في معسكر غطفان بخيام سوداء وجمال تحت قمر ساطع",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «نار غطفان» مقروء، مشهد مضيء، لا وجه لأحد، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل من غطفان من الخلف يضع إصبعه عند لثامه كالكتمان أمام نار وخيام سوداء",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «نكتم الخبر» مقروء، لا وجه ظاهر (الرأس من الخلف)، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل بعباءة من الخلف بين معسكرين ونارين عند شروق ذهبي",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «أول الصبح» مقروء، لا وجه لأحد، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  }
+ ]
+}
