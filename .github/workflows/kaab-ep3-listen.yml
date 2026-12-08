@@ -1,0 +1,103 @@
+name: إصغاء حلقة كعب الثالثة
+
+on:
+  push:
+    paths:
+      - ops/research/kaab-ep3-2026-12/listen.request
+
+permissions:
+  contents: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: التوليد والإصغاء
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LISTEN_DRIP_MIN: "28"
+          LISTEN_REST_MIN: "6"
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          tar -C ops/research/kaab-ep3-2026-12 -czf /tmp/kaab-ep3-editorial.tgz \
+            script.md blocks.json publish.json prompts.json shotlist.json shots.json \
+            style_bible.json titles.json thumbs.json reels.json meta.md claims.md \
+            sources.md outline.md production_plan.md choice.md
+          if ! gh release view kaab-ep3-2026-12-08 >/dev/null 2>&1; then
+            gh release create kaab-ep3-2026-12-08 /tmp/kaab-ep3-editorial.tgz --prerelease \
+              --title "كعب — الحلقة 3 — 2026-12-08" \
+              --notes "ما قبل إنتاج المقاطعة: سيناريو ووصف وأوامر صور. الصوت يُرفع بعد التوليد. بلا رفع يوتيوب."
+          else
+            gh release upload kaab-ep3-2026-12-08 /tmp/kaab-ep3-editorial.tgz --clobber
+          fi
+          mkdir -p proj/audio out/wav
+          python3 -c 'import json,pathlib; d=json.load(open("ops/voice/kaab-ep3.json",encoding="utf-8")); pathlib.Path("proj/blocks.json").write_text(json.dumps(d["variants"]["A"],ensure_ascii=False,indent=1),encoding="utf-8")'
+          mkdir -p /tmp/prev
+          gh release download kaab-ep3-2026-12-08 -p 'd_*.wav' -D /tmp/prev --clobber || true
+          find /tmp/prev -name 'd_*.wav' -exec cp {} proj/audio/ \;
+          if [ ! -f proj/audio/d_001.wav ]; then
+            node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || node tools/gen25.js proj 4 --keys /tmp/keys.json
+          fi
+          test -f proj/audio/d_001.wav
+          python3 - << 'PY'
+          import json, subprocess, pathlib
+          rows=[]; t=0.0
+          for b in json.load(open("proj/blocks.json", encoding="utf-8")):
+              dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0", f"proj/audio/{b['id']}.wav"], text=True).strip())
+              rows.append({"id": b["id"], "start": round(t,3), "duration": round(dur,3)})
+              t += dur
+          pathlib.Path("out/times.json").write_text(json.dumps({"total": round(t,3), "stage": "before_loudnorm", "blocks": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("raw_total", round(t,3))
+          PY
+          cp proj/audio/d_*.wav out/wav/
+          if ! gh release view kaab-ep3-2026-12-08 >/dev/null 2>&1; then
+            gh release create kaab-ep3-2026-12-08 --prerelease --title "كعب — الحلقة 3 — 2026-12-08" --notes "ما قبل إنتاج المقاطعة. بلا رفع يوتيوب."
+          fi
+          gh release upload kaab-ep3-2026-12-08 out/wav/*.wav out/times.json --clobber
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1 || true
+          python3 - << 'PY'
+          import json, subprocess, pathlib, shutil
+          d=json.load(open("proj/listen_results.json", encoding="utf-8"))
+          bad=[i for i,v in d.items() if not isinstance(v, dict) or v.get("ok") is not True]
+          print("checked", len(d), "flags", len(bad))
+          if any(isinstance(v, dict) and v.get("why")=="nokeys" for v in d.values()) or len(d)<15:
+              raise SystemExit("nokeys أو فحص ناقص — أعد لاحقاً")
+          if bad:
+              raise SystemExit("رايات: " + ",".join(bad))
+          rows=[]
+          t=0.0
+          for b in json.load(open("proj/blocks.json", encoding="utf-8")):
+              src=f"proj/audio/{b['id']}.wav"
+              dst=f"out/wav/{b['id']}.wav"
+              subprocess.check_call(["ffmpeg","-y","-loglevel","error","-i",src,"-af","loudnorm=I=-14:TP=-1.5:LRA=11","-ar","24000","-ac","1",dst])
+              dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",dst], text=True).strip())
+              rows.append({"id": b["id"], "start": round(t,3), "duration": round(dur,3)})
+              t += dur
+          pathlib.Path("out/times.json").write_text(json.dumps({"total": round(t,3), "lufs_target": -14, "blocks": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+          shutil.copy("proj/listen_results.json", "out/listen_results.json")
+          print("speech_total", round(t,3))
+          PY
+          ffmpeg -y -loglevel error -f concat -safe 0 -i <(for f in out/wav/d_*.wav; do echo "file '$f'"; done) -c copy out/kaab-ep3-voice.wav || true
+          ffmpeg -y -loglevel error -i out/kaab-ep3-voice.wav -af ebur128=framelog=verbose -f null - 2> /tmp/lufs.txt || true
+          python3 - << 'PY'
+          import pathlib, re
+          t=pathlib.Path("/tmp/lufs.txt").read_text(errors="ignore")
+          m=re.findall(r"I:\s+(-?\d+\.?\d*) LUFS", t)
+          print("lufs_samples", m[-3:])
+          PY
+          ls -la out out/wav
+      - name: إصدار ما قبل النشر
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload kaab-ep3-2026-12-08 out/wav/*.wav out/times.json out/listen_results.json out/kaab-ep3-voice.wav --clobber
