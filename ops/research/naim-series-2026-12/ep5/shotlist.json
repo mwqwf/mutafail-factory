@@ -1,0 +1,147 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable, he watches messengers return across bright ground"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright dawn and firelight, messengers with visible faces walk back, the watcher only a brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable",
+  "permitted_visible_subject": "confederate adversary"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, open hands reach toward vivid flames, the cloaked man stays behind"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable, he stands between two bright fires and listens"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, he looks toward two readable adversary faces, only his brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable is seen",
+  "permitted_visible_subject": "confederate adversary"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright high-key camp, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable, the answer is about to be spoken"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Quraysh and Ghatafan faces visible and readable as they refuse, the listener only a brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable",
+  "permitted_visible_subject": "confederate adversary"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright dawn light, a messenger turns away, vivid readable scene, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable at the edge"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Qurayza men with visible faces answer, the cloaked watcher stays behind",
+  "permitted_visible_subject": "confederate adversary"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright well-lit council, they hold their condition, adversary faces readable, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable behind them"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, two bright fires, each camp clearly lit, suspicion in readable faces, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable between them",
+  "permitted_visible_subject": "confederate adversary"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable, he sees the split and stays silent, face hidden"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright open sky at dawn, fires still vivid, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright high-key dawn and firelight, he waits, brown wool cloak, seen from behind, face hidden, bright high-key dawn light and firelight filling the frame, well lit, vivid and readable, face hidden"
+ }
+]

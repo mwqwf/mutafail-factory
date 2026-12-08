@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة نعيم 5)",
+ "inspected_at": "2026-12-08",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل بعباءة من الخلف جالس عند نار صغيرة يرقب رسلًا على جمال بعيدين عند فجر ساطع",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «رجع الرسل» مقروء، مشهد مضيء، الرسل ظلال صغيرة بلا وجوه، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "أكف مرفوعة بالرفض أمام نار وخيمة في ضوء الصباح",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «لا رجل» مقروء، أيدٍ وأكمام فقط بلا وجوه، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل بعباءة من الخلف بين معسكرين ونارين متباعدين تحت سماء فجر واسعة",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «بين النارين» مقروء، لا وجه لأحد، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  }
+ ]
+}

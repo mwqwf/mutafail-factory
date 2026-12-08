@@ -1,0 +1,16 @@
+{
+  "gate": "media_qa",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "r1.mp4": "db0078f37080473a08f47abced252ed8752ae0ea395de4e051fbac1a50d9f27e",
+    "report": "eddab7bb92ac866a81fda6b7dad7196e5c41ff49cb6c710cda51f9a55cba3175"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T22:56:23+0000",
+  "note": ""
+}

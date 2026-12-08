@@ -1,0 +1,133 @@
+{
+ "format": "reel",
+ "reel_id": "r1",
+ "file": "naim-ep5.mp4",
+ "sha256": "db0078f37080473a08f47abced252ed8752ae0ea395de4e051fbac1a50d9f27e",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 105,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:4dd0f879fb6d739ef3fdbc1e6b24512e796877950fda1081ca45e903c496ff2d",
+   "shot": "s_001"
+  },
+  {
+   "start_frame": 105,
+   "end_frame": 193,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:17573fe417dc47cead1daf3559f952c9bff88098286636b420c8efad70e95e15",
+   "shot": "s_002"
+  },
+  {
+   "start_frame": 193,
+   "end_frame": 270,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:8d1ae007a74ecc2ddd7613d73e26ca71468c9e525c33f33e7d59b2a5b71d8b8c",
+   "shot": "s_003"
+  },
+  {
+   "start_frame": 270,
+   "end_frame": 354,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:cfc722fb36df3297ff959ac5e5faaace8aa219e04807ad11448abcf3a45be7c5",
+   "shot": "s_004"
+  },
+  {
+   "start_frame": 354,
+   "end_frame": 424,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:aac3da6fd74faf81d5b0f60b8ddacf5a0bb4342ec3ef3e6fe6673aff1ead36b1",
+   "shot": "s_005"
+  },
+  {
+   "start_frame": 424,
+   "end_frame": 487,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:a3b3fd63de8d9e6eb03df07c1589b5285b934a9446d4c50f2920174547dea778",
+   "shot": "s_006"
+  },
+  {
+   "start_frame": 487,
+   "end_frame": 572,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:a76859bbc5bce6710737f40dd70c69b88c6cdee6c4dd355578d05cb78ee2ff86",
+   "shot": "s_007"
+  },
+  {
+   "start_frame": 572,
+   "end_frame": 645,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:b5930446767d9038f043e474e1b2dce81ff759328eabd9f8d9932509e796621e",
+   "shot": "s_008"
+  },
+  {
+   "start_frame": 645,
+   "end_frame": 706,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:35674022f05edda7e40be8bb65d42262000e0fa99145a6fdb9664849f95238b2",
+   "shot": "s_009"
+  },
+  {
+   "start_frame": 706,
+   "end_frame": 788,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:c31fcc27a27705cf0833e9d36b64b687b78d5723ad4f5b9642077eb385bd20ad",
+   "shot": "s_010"
+  },
+  {
+   "start_frame": 788,
+   "end_frame": 865,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:bcbaf080bd5edad6bdf86605d1adb96f0d235ddebcc9d83ecabdd844daccba9d",
+   "shot": "s_011"
+  },
+  {
+   "start_frame": 865,
+   "end_frame": 944,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:2b5e2d0dc625b6db4b223b32325871b688b39ac970b10caaff6a820bafe99929",
+   "shot": "s_012"
+  },
+  {
+   "start_frame": 944,
+   "end_frame": 994,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:9868f7f081d14daa273ef20dd332d6fcba7563c77c32ff046bbcbc462f7d74e0",
+   "shot": "s_013"
+  },
+  {
+   "start_frame": 994,
+   "end_frame": 1052,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:695cd5157a02e91dc7633ce156f2cffb14d5ae9f9b485bb7fe8bb2f3b3803bbb",
+   "shot": "s_014"
+  }
+ ],
+ "branding_review": "الشعار المعتمد assets/logo.png أسفل الوسط طوال الريل، وعنوان الريل أعلى بخط المصنع، ونداء «اشترك في القناة / والحلقة التالية في السلسلة» في آخر 3 ث (سلسلة ريلز بلا فيلم، فلا وعد بفيلم)؛ عوين في الإطار الأول والأخير",
+ "sfx_review": "لا موسيقى ولا آلات ولا طبل. ورقة إشارات sfx/r1/sfx_cues.json بتوقيت قص الريل: نار الترقب، خطوات الرسل العائدين، الأيدي الممدودة إلى النار، النار بين الزعيمين، دخان المعسكرين المتباعدين، ووقوفه بين النارين؛ بين −26 و−27 dB تحت الكلام، وصمت تام فوق الجمل المفتاحية d_007 وd_008 وd_010 (لا رجل منا، فاخرجوا، لا نخرج حتى تأتي الرهون). صُيِّر بـsfx_cues.py render واجتاز sfx_cues.py gate. صوت مقاطع جروك محذوف كليًا (-an).",
+ "mix_review": "الصوت الرسمي gemini-3.8-flash-tts بصوت Charon كما هو (إصغاء الحلقة: 14 كتلة بلا راية، run 48170907398)، atempo 1.05 وصمت 0.28 ث بين الجمل (mkreel3d)، الكلام الخام −15.6 LUFS (ذروة −1.0 dBTP) رُفع بحلقة الجهارة إلى −14.1 LUFS والذروة الحقيقية −2.1 dBTP بعد AAC أحادي 192k",
+ "face_review": "نعيم من الخلف أو ظلًا أو كتفًا في كل لقطة؛ وجهه لا يظهر قط؛ الوجوه الظاهرة وجوه رسل قريش وزعماء غطفان ورجال قريظة فقط؛ لا تصوير للنبي ﷺ ولا لأحد من الصحابة؛ لا نساء",
+ "climax_review": "ذروة الريل 19–31 ث: «فَيَقُولُونَ لَا رَجُلَ مِنَّا» ثم «وَإِنْ أَرَدْتُمُ الْقِتَالَ فَاخْرُجُوا»، وقريظة ترد الشرط نفسه «لَا نَخْرُجُ حَتَّى تَأْتِيَ الرُّهُونُ»، ثم كل حي يتهم صاحبه، ونعيم يرى الفرقة ويسكت، وسؤال الختام المعلّق عن الريح",
+ "opening_review": "الثانية 0: رجل واحد من الخلف عند نار يرقب ثلاثة رسل على جمال عند فجر ساطع مع عنوان «معركة الخندق: رفض الرهائن؟» وأول جملة «نعيم يرقب الرسل ولو كُشف انقطع» تبدأ فورًا؛ حركة ظاهرة من الإطار الأول",
+ "thumbnail_review": "الغلاف هو الإطار الأول للريل (عوين بالعين)، والمصغّرات الثلاث thumb-a/b/c اجتازت thumbnail_guard وفحص 160 بكسل في thumbnail_review.json",
+ "on_screen_text": [
+  "معركة الخندق: رفض الرهائن؟",
+  "نُعَيْمُ يَرْقُبُ الرُّسُلَ وَلَوْ كُشِفَ انْقَطَعَ.",
+  "يَرْجِعُونَ مِنْ بَنِي قُرَيْظَةَ فِي الضَّوْءِ.",
+  "يَمُدُّونَ أَيْدِيَهُمْ نَحْوَ النَّارِ.",
+  "يَقِفُ نُعَيْمٌ وَيَسْمَعُ الرَّدَّ.",
+  "يَنْظُرُ إِلَى الْوَجْهَيْنِ مَعًا.",
+  "فَمَاذَا يَرُدُّونَ عَلَى طَلَبِ الرَّهْنِ؟",
+  "فَيَقُولُونَ لَا رَجُلَ مِنَّا.",
+  "وَإِنْ أَرَدْتُمُ الْقِتَالَ فَاخْرُجُوا.",
+  "فَتَرُدُّ قُرَيْظَةُ الشَّرْطَ نَفْسَهُ.",
+  "لَا نَخْرُجُ حَتَّى تَأْتِيَ الرُّهُونُ.",
+  "وَكُلُّ حَيٍّ يَتَّهِمُ صَاحِبَهُ.",
+  "يَرَى نُعَيْمٌ الْفُرْقَةَ وَيَسْكُتُ.",
+  "لَيْسَتِ الرِّيحُ مِنْ صُنْعِهِ.",
+  "فَمَاذَا تَفْعَلُ الرِّيحُ إِذَا جَاءَتْ؟",
+  "اشترك في القناة",
+  "والحلقة التالية في السلسلة"
+ ],
+ "on_screen_review": "عوينت الشاشة عند 1 و7 و13 و19 و25 و31 و37 و41.3 و41.6 ث وعند منتصف كل جملة: العنوان أعلى، ترجمة الجملة المنطوقة فقط، نداء الاشتراك آخر 3 ث مع «والحلقة التالية في السلسلة»، الشعار؛ لا مصدر ولا اسم كتاب على الشاشة"
+}
