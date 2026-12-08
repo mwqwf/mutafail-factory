@@ -6,8 +6,8 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "golden",
-  "subject": "vertical 9:16 frame, a lone man in a plain wool cloak walking away down a sun-dried mudbrick lane at dusk, silhouette, face hidden"
+  "light": "day",
+  "subject": "vertical 9:16 frame, a lone man in a plain wool cloak walking away down a sunlit Medina lane in bright daylight, seen from behind, face hidden"
  },
  {
   "id": "s_002",
@@ -16,8 +16,8 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, the cloaked man from behind while two distant townsmen pass and do not stop, all backs turned, faces hidden"
+  "light": "golden",
+  "subject": "vertical 9:16 frame, the man from behind on a bright Medina street while two distant townsmen pass in clear daylight, all backs turned, faces hidden"
  },
  {
   "id": "s_003",
@@ -26,8 +26,8 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "golden",
-  "subject": "vertical 9:16 frame, one man walks past him without turning, both seen from behind, faces hidden"
+  "light": "day",
+  "subject": "vertical 9:16 frame, one man walks past him in bright daylight without turning, both seen from behind, faces hidden"
  },
  {
   "id": "s_004",
@@ -36,8 +36,8 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "day",
-  "subject": "vertical 9:16 frame, the man stands in a shaded courtyard of palm trunks, seen from behind, face hidden"
+  "light": "golden",
+  "subject": "vertical 9:16 frame, the man stands in a bright palm courtyard under a clear sky, seen from behind, face hidden"
  },
  {
   "id": "s_005",
@@ -47,7 +47,7 @@
   "size": "wide",
   "angle": "over",
   "light": "day",
-  "subject": "vertical 9:16 frame, two Arabian camels with simple leather saddles wait at a wooden door, the man beside them from behind, face hidden"
+  "subject": "vertical 9:16 frame, two Arabian camels with simple leather saddles wait at a wooden door in bright daylight, the man beside them from behind, face hidden, clear desert sky"
  },
  {
   "id": "s_006",
@@ -56,8 +56,8 @@
   ],
   "size": "detail",
   "angle": "over",
-  "light": "day",
-  "subject": "vertical 9:16 frame, deep palm shade and clusters of dates, no people"
+  "light": "golden",
+  "subject": "vertical 9:16 frame, sunlit date palms and bright clusters of dates under a clear sky, no people, vivid and readable"
  },
  {
   "id": "s_007",
@@ -67,17 +67,17 @@
   "size": "medium",
   "angle": "over",
   "light": "day",
-  "subject": "vertical 9:16 frame, he lifts a leather saddle then sets it down and walks back to the house, seen from behind, face hidden"
+  "subject": "vertical 9:16 frame, he lifts a leather saddle in bright daylight then sets it down and walks back, seen from behind, face hidden"
  },
  {
   "id": "s_008",
   "blocks": [
    "d_008"
   ],
-  "size": "close",
+  "size": "medium",
   "angle": "over",
-  "light": "interior",
-  "subject": "vertical 9:16 frame, he pauses with a hand on an unpacked leather bag, back view, face hidden"
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he pauses in a bright doorway with a hand on a leather bag, back view, face hidden, well-lit readable details"
  },
  {
   "id": "s_009",
@@ -87,7 +87,7 @@
   "size": "wide",
   "angle": "over",
   "light": "day",
-  "subject": "vertical 9:16 frame, heat haze over an empty track, the man small in the foreground from behind, face hidden"
+  "subject": "vertical 9:16 frame, a bright empty desert track under a clear blue sky, the man small in the foreground from behind, face hidden"
  },
  {
   "id": "s_010",
@@ -96,8 +96,8 @@
   ],
   "size": "wide",
   "angle": "over",
-  "light": "dawn",
-  "subject": "vertical 9:16 frame, a dawn road toward distant hills and far dust, he watches from behind, face hidden"
+  "light": "golden",
+  "subject": "vertical 9:16 frame, a bright morning road toward distant hills under a clear sky, he watches from behind, face hidden, golden-hour light"
  },
  {
   "id": "s_011",
@@ -106,8 +106,8 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "dawn",
-  "subject": "vertical 9:16 frame, he looks down the empty morning road, back view, face hidden"
+  "light": "day",
+  "subject": "vertical 9:16 frame, he looks down a bright empty morning road, back view, face hidden, clear sky"
  },
  {
   "id": "s_012",
@@ -116,8 +116,8 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "day",
-  "subject": "vertical 9:16 frame, he returns through the courtyard gate, the saddle still on the ground, back view, face hidden"
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he returns through a sunlit courtyard gate, the saddle on the ground, back view, face hidden, bright daylight"
  },
  {
   "id": "s_013",
@@ -127,7 +127,7 @@
   "size": "medium",
   "angle": "over",
   "light": "day",
-  "subject": "vertical 9:16 frame, the two camels still stand at the door and he does not mount, back view, face hidden"
+  "subject": "vertical 9:16 frame, the two camels stand at the door in bright daylight and he does not mount, back view, face hidden, clear sky"
  },
  {
   "id": "s_014",
@@ -137,7 +137,7 @@
   "size": "medium",
   "angle": "over",
   "light": "golden",
-  "subject": "vertical 9:16 frame, the lane is empty and the man stands still, seen from behind, face hidden"
+  "subject": "vertical 9:16 frame, a bright empty Medina lane and the man standing still, seen from behind, face hidden, vivid daylight"
  },
  {
   "id": "s_015",
@@ -146,7 +146,7 @@
   ],
   "size": "medium",
   "angle": "over",
-  "light": "interior",
-  "subject": "vertical 9:16 frame, he stops at the outer doorway of a palm-trunk courtyard, back view, face hidden, any interior people only as distant silhouettes with faces hidden"
+  "light": "day",
+  "subject": "vertical 9:16 frame, he stops at the bright outer doorway of a palm-trunk mosque courtyard in clear daylight, back view, face hidden, well-lit readable interior, any people only as distant backs with faces hidden"
  }
 ]
