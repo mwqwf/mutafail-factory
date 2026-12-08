@@ -27,9 +27,26 @@ jobs:
           printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
           mkdir -p proj/audio out/wav
           python3 -c 'import json,pathlib; d=json.load(open("ops/voice/kaab-ep2.json",encoding="utf-8")); pathlib.Path("proj/blocks.json").write_text(json.dumps(d["variants"]["A"],ensure_ascii=False,indent=1),encoding="utf-8")'
-          node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || node tools/gen25.js proj 4 --keys /tmp/keys.json
+          mkdir -p /tmp/prev
+          gh release download kaab-ep2-2026-12-08 -p 'd_*.wav' -D /tmp/prev --clobber || true
+          find /tmp/prev -name 'd_*.wav' -exec cp {} proj/audio/ \;
+          if [ ! -f proj/audio/d_001.wav ]; then
+            node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || node tools/gen25.js proj 4 --keys /tmp/keys.json
+          fi
           test -f proj/audio/d_001.wav
-          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
+          python3 - << 'PY'
+          import json, subprocess, pathlib
+          rows=[]; t=0.0
+          for b in json.load(open("proj/blocks.json", encoding="utf-8")):
+              dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0", f"proj/audio/{b['id']}.wav"], text=True).strip())
+              rows.append({"id": b["id"], "start": round(t,3), "duration": round(dur,3)})
+              t += dur
+          pathlib.Path("out/times.json").write_text(json.dumps({"total": round(t,3), "stage": "before_loudnorm", "blocks": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("raw_total", round(t,3))
+          PY
+          cp proj/audio/d_*.wav out/wav/
+          gh release upload kaab-ep2-2026-12-08 out/wav/*.wav out/times.json --clobber
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1 || true
           python3 - << 'PY'
           import json, subprocess, pathlib, shutil
           d=json.load(open("proj/listen_results.json", encoding="utf-8"))
