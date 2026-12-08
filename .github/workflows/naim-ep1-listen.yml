@@ -24,7 +24,16 @@ jobs:
           set -euo pipefail
           printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
           mkdir -p proj/audio
-          cp ops/research/naim-series-2026-12/blocks.json proj/blocks.json
+          python3 - << 'PY'
+          import json, shutil, pathlib
+          req=json.load(open("ops/research/naim-series-2026-12/listen.request"))
+          blocks=json.load(open("ops/research/naim-series-2026-12/blocks.json"))
+          only=set(req.get("only") or [])
+          if only:
+              blocks=[b for b in blocks if b["id"] in only]
+          pathlib.Path("proj/blocks.json").write_text(json.dumps(blocks, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("blocks", [b["id"] for b in blocks])
+          PY
           gh release download naim-ep1-20261208-voice -D /tmp/voice --clobber
           cp /tmp/voice/d_*.wav proj/audio/
       - name: الإصغاء
