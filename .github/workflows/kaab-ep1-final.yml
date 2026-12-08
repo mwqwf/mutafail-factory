@@ -97,13 +97,15 @@ jobs:
           cp /tmp/rel/kaab-ep1.mp4 /tmp/payload/reels/r1.mp4
           echo "6380e200f4935243435bf0fb1bb73fadc1ac6fc86dec640c3093fce42b13d660  /tmp/payload/reels/r1.mp4" | sha256sum -c -
           bash tools/seal.sh /tmp/payload /tmp/sealed
-          cd /tmp/sealed
-          split -b 90m -d payload.enc part_
-          rm payload.enc
-          sha256sum part_* key.enc > SHA256SUMS
-          gh release view kaab-ep1-private-20261208 >/dev/null 2>&1 || \
-            gh release create kaab-ep1-private-20261208 --draft --title "حمولة حلقة كعب الأولى — رفع خاص" --notes "الملف 6380e200 بلا إعادة تصدير. القناة الحكايات. خاص بلا موعد."
-          gh release upload kaab-ep1-private-20261208 part_* key.enc SHA256SUMS --clobber
+          (
+            cd /tmp/sealed
+            split -b 90m -d payload.enc part_
+            rm payload.enc
+            sha256sum part_* key.enc > SHA256SUMS
+          )
+          gh release view kaab-ep1-private-20261208 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create kaab-ep1-private-20261208 -R "$GITHUB_REPOSITORY" --draft --title "حمولة حلقة كعب الأولى — رفع خاص" --notes "الملف 6380e200 بلا إعادة تصدير. القناة الحكايات. خاص بلا موعد."
+          gh release upload kaab-ep1-private-20261208 -R "$GITHUB_REPOSITORY" /tmp/sealed/part_* /tmp/sealed/key.enc /tmp/sealed/SHA256SUMS --clobber
       - name: حفظ الإيصالات
         run: |
           set -euo pipefail
