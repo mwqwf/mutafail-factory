@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "script.md": "7aa1db7545d9ab414c25e0c193bbebd626a0f3262568cd1849d2c7793bb2d8af",
+    "blocks.json": "28b9f47041e91dd09aae891216cd69a2520b06d5670a0d0978b9973a74806aa1",
+    "publish.json": "bc375d20c1db24720e2837c9f5dd8fee42fed8fcb1e19a6cc185da48384312bc",
+    "thumbs.json": "11648034b8fa274629a3516224c5582a2400c974a9c0ab98f755099d6e80b8ee",
+    "titles.json": "ab0f669acc4d2364227b261db3641d228f45f3b6d5b317eef21ada522455c409",
+    "reels.json": "07d20abeedc7600c9bd628dd9184e73b3788d2b569eb5b1b7088725a3c7a518b",
+    "meta.md": "e909be9b8d575e4329a25ec3dfe8026030fe798ab2e274874b3c74dfd618cd6a",
+    "sections.json": "ad6a040125f82df2ceaa980775cdf2699bcf884783dffd74843f9f1265389edf"
+  },
+  "tools": {
+    "preproduction_gate.py": "8dceae11910b0e23009ebe77403e5741dca1e781173493444c0dca20114b2d07",
+    "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
+    "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
+    "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
+    "data/text_gate_mistakes.json": "8e3dcec3c9071a9bc0924d68e8a685abd5c32a3baa9750bb72bff67bdce9e802",
+    "lint.py": "6807e5491bb4da7cb4a6303daea7f139a5ddb3430e96f6a65f73a708067647f9",
+    "thrill_gate.py": "f953d6c38488016fafa52296a42e7a644db7bb326f3049fba90f3dbceef180b7",
+    "cta_gate.py": "0621dcc0363908bf50e16e2c8f07ba20a6fad11749fcb5f791316990bc5d6a69",
+    "meta_gate.py": "ccf67170ddc06b26896ebefdc27e5a49298d51ff5c779f4f6f43c8a5b1762cf6",
+    "policy_gate.py": "09deb32fe146df77cbd51dd6850d389d9d37aa7e6004696cc458dcafad4dbc99",
+    "title_thumb_match_guard.py": "288dfeeba78189922a4aeb0f8b365a30d759bd45655a27f96209ba5e23a22d05"
+  },
+  "passed": true,
+  "checks": {
+    "lexical_guard": true,
+    "text_gate": true,
+    "lint:script.md": true,
+    "thrill_gate": true,
+    "cta_gate": true,
+    "meta_gate": true,
+    "policy_gate_text": true,
+    "title_thumb_match_guard": true,
+    "sources_not_in_film": true,
+    "sources_in_description": true
+  },
+  "at": "2026-12-08T17:55:08+00:00"
+}
