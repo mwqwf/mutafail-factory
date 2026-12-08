@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة نعيم 1)",
+ "inspected_at": "2026-12-08",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "خندق محفور ونيران جيش الأحزاب ورجل واحد من الخلف على حافته",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «ليل الخندق» مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل بقلنسوة من الخلف يمشي نحو نار عند جدار حصن ونخيل",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «نار ثانية» مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل واحد بقلنسوة من الخلف أمام نار وحيدة في صحراء الليل",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «رجل واحد» مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  }
+ ]
+}

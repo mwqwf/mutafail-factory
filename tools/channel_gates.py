@@ -127,6 +127,21 @@ def run_export(project, media, report_path):
     if report.get("format") == "film" and float(probe["format"]["duration"]) > cap:
         errs.append(f"مدة الفيلم {float(probe['format']['duration']):.1f} ث تتجاوز سقف القناة {cap} ث")
     record("duration_cap", errs)
+    # إيصالات الحارسين الشرطيين تُكتب من المشغّل نفسه، لا بسكربت جانبي
+    if (ROOT / "tools" / "visual_guard.py").is_file():
+        import visual_guard
+        record("visual_guard", visual_guard.check(project))
+    if (ROOT / "tools" / "av_sync_guard.py").is_file():
+        import av_sync_guard
+        if report.get("format") == "reel":
+            rid = str(report.get("reel_id") or "").strip()
+            if not rid:
+                record("av_sync_guard", ["تقرير الريل يحتاج reel_id لحارس التزامن"])
+            else:
+                record("av_sync_guard", av_sync_guard.check(
+                    project, "av_timeline_%s.json" % rid, "av_sync_review_%s.json" % rid))
+        else:
+            record("av_sync_guard", av_sync_guard.check(project))
     return results, sha
 
 

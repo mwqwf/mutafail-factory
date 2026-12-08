@@ -135,7 +135,10 @@ dc.rounded_rectangle([_bx + 8, _by + 10, _bx + _bw + 8, _by + _bh + 10],
 dc.rounded_rectangle([_bx, _by, _bx + _bw, _by + _bh], radius=44, fill=(200, 32, 34, 245))
 dc.text(((W - _tw) / 2, _by + 38), _t, font=fc, fill=(255, 255, 255, 255))
 _f2 = envpaths.arfont(52, path=FB)
-_s = ar("والفيلم كاملًا في الوصف")
+_pub = os.path.join(PROJ, "publish.json")
+_ro = os.path.exists(_pub) and bool(json.load(open(_pub, encoding="utf-8")).get("reels_only"))
+# سلسلة ريلز بلا فيلم (reels_only): لا وعدَ بفيلمٍ غير موجود، بل إحالةٌ إلى الحلقة التالية
+_s = ar("والحلقة التالية في السلسلة" if _ro else "والفيلم كاملًا في الوصف")
 _sw = dc.textlength(_s, font=_f2)
 for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
     dc.text(((W - _sw) / 2 + dx, _by + _bh + 26 + dy), _s, font=_f2, fill=(0, 0, 0, 255))
