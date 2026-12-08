@@ -41,6 +41,19 @@ jobs:
             node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || node tools/gen25.js proj 4 --keys /tmp/keys.json
           fi
           test -f proj/audio/d_001.wav
+          python3 - << 'PY'
+          import json, subprocess, pathlib
+          rows=[]
+          t=0.0
+          for b in json.load(open("proj/blocks.json", encoding="utf-8")):
+              dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0", f"proj/audio/{b['id']}.wav"], text=True).strip())
+              rows.append({"id": b["id"], "start": round(t, 3), "duration": round(dur, 3)})
+              t += dur
+          pathlib.Path("out/times.json").write_text(json.dumps({"total": round(t, 3), "blocks": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("speech_total", round(t, 3))
+          PY
+          cp proj/audio/d_*.wav out/
+          gh release upload kaab-ep1-2026-12-08 out/* --clobber
           node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
           python3 - << 'PY'
           import json, subprocess, pathlib
@@ -49,17 +62,10 @@ jobs:
           print("checked", len(d), "flags", len(bad))
           if bad:
               raise SystemExit("رايات: " + ",".join(bad))
-          rows=[]
-          t=0.0
-          for b in json.load(open("proj/blocks.json", encoding="utf-8")):
-              dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0", f"proj/audio/{b['id']}.wav"], text=True).strip())
-              rows.append({"id": b["id"], "start": round(t, 3), "duration": round(dur, 3)})
-              t += dur
-          pathlib.Path("out/times.json").write_text(json.dumps({"total": round(t, 3), "blocks": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
-          print("total", round(t, 3))
+          print("listen_done")
           PY
           cp proj/listen_results.json out/listen_results.json
-          cp proj/audio/d_*.wav out/
+          gh release upload kaab-ep1-2026-12-08 out/listen_results.json --clobber
           ls -la out
       - name: إصدار ما قبل النشر
         if: success()
