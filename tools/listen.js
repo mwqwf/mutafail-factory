@@ -6,10 +6,28 @@
 const { spawnSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2);
-const proj = argv.find(a => !a.startsWith('--'));
+let proj = argv.find(a => !a.startsWith('--'));
+// وضع كعب الثانية (فرع cursor/listen-fix-kaab-ep2 وحده): يُصغي إلى كتل إصدار kaab-ep2-2026-12-08 الخام
+// دون أن يلمس الإصدار، ويطبع النتائج في السجلّ (سطر KAAB_RESULTS_JSON). مشروع نعيم لا يُفحص في هذا الوضع.
+const KAAB = 'ops/listen-fix/kaab-ep2.blocks.json';
+const kaabMode = fs.existsSync(KAAB);
+if (kaabMode) {
+  const kp = '/tmp/kaab-ep2-proj';
+  fs.mkdirSync(kp + '/audio', { recursive: true });
+  const kb = JSON.parse(fs.readFileSync(KAAB, 'utf8'));
+  fs.writeFileSync(kp + '/blocks.json', JSON.stringify(kb, null, 1));
+  for (const b of kb) {
+    const url = `https://github.com/mwqwf/mutafail-factory/releases/download/kaab-ep2-2026-12-08/${b.id}.wav`;
+    const r = spawnSync('curl', ['-sfL', '--retry', '4', '-o', `${kp}/audio/${b.id}.wav`, url]);
+    if (r.status !== 0) { console.error('⛔ تعذّر تنزيل ' + b.id); process.exit(1); }
+  }
+  const sha = spawnSync('sha256sum', kb.map(b => `${kp}/audio/${b.id}.wav`), { encoding: 'utf8' }).stdout;
+  console.log('KAAB_WAV_SHA256:\n' + sha);
+  proj = kp;
+}
 const mi = argv.indexOf('--model');
 const first = mi >= 0 ? argv[mi + 1] : 'gemini-3.5-flash';
-const base = argv.filter((a, i) => !(a === '--model' || (mi >= 0 && i === mi + 1)));
+const base = argv.filter((a, i) => !(a === '--model' || (mi >= 0 && i === mi + 1))).map(a => (kaabMode && a === argv.find(x => !x.startsWith('--'))) ? proj : a);
 const CHAIN = [first, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite',
   'gemini-flash-lite-latest', 'gemini-3.5-pro', 'gemini-pro-latest'].filter((m, i, a) => a.indexOf(m) === i);
 const END = Date.now() + (+(process.env.LISTEN_DRIP_MIN || 28)) * 60000;
@@ -43,4 +61,5 @@ while (true) {
 }
 const res = read();
 for (const b of blocks) { const v = res[b.id] || {}; console.log(`  ${b.id} ok=${v.ok} model=${v.model || ''} ${v.ok === true ? '' : 'why=' + (v.why || '')}`); }
+if (kaabMode) { console.log('KAAB_RESULTS_JSON: ' + JSON.stringify(res)); console.log('⚠ وضع كعب: مشروع نعيم لم يُفحص في هذا الشوط عمداً (فسقوط الخطوة التالية متوقّع).'); }
 process.exit(pending().length ? 1 : 0);
