@@ -95,7 +95,12 @@ jobs:
           shutil.copy("proj/listen_results.json", "out/listen_results.json")
           print("speech_total", round(t,3))
           PY
-          ffmpeg -y -loglevel error -f concat -safe 0 -i <(for f in out/wav/d_*.wav; do echo "file '$f'"; done) -c copy out/kaab-ep3-voice.wav || true
+          python3 - << 'PY'
+          from pathlib import Path
+          files=sorted(Path("out/wav").glob("d_*.wav"))
+          Path("/tmp/concat.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in files), encoding="utf-8")
+          PY
+          ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/concat.txt -c copy out/kaab-ep3-voice.wav || true
           ffmpeg -y -loglevel error -i out/kaab-ep3-voice.wav -af ebur128=framelog=verbose -f null - 2> /tmp/lufs.txt || true
           python3 - << 'PY'
           import pathlib, re
@@ -110,4 +115,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release upload kaab-ep3-2026-12-08 out/wav/*.wav out/times.json out/listen_results.json out/kaab-ep3-voice.wav --clobber
+          shopt -s nullglob
+          gh release upload kaab-ep3-2026-12-08 out/wav/*.wav out/times.json out/listen_results.json --clobber
+          if [ -f out/kaab-ep3-voice.wav ]; then
+            gh release upload kaab-ep3-2026-12-08 out/kaab-ep3-voice.wav --clobber
+          fi
