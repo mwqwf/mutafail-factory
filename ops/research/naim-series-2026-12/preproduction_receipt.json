@@ -1,12 +1,12 @@
 {
   "inputs": {
-    "script.md": "99f061be23963001e0e0ce9e9fa7661bbe7a3d3a22dab31a2e4f9b5e742b64b4",
-    "blocks.json": "4e04fb5f04e58a7f9d5e2b753003b5f52df3b14c74d07123cd8300840a1a8102",
-    "publish.json": "22bcdb00bea60239cdcefc9cf4e4bffbe54216790219083c7908ede27c2b5119",
+    "script.md": "9164cf4402a1b8a3f0012d12d5b1748b76d3a0ac1eff397d33695e0c95ccb55e",
+    "blocks.json": "e1ec8eeadb6401fe5a12870879ec516c03a09b1c6d2792f73cddcc6383b9e224",
+    "publish.json": "4cae044a5318f8734bc404d852f6f3b1e8937d7945e5ff7f033b94d732f60ee8",
     "thumbs.json": "2e92a4358c6b8566b69600e2011c951a39d99030db5b24d73181e3c3415eed31",
     "titles.json": "9083213091b567413d0a5585bf580c6b15b6e4975819c4163bc7ad055edfe3fe",
-    "reels.json": "7bc7dce45fb35ab5755880353c3919e47c46e85417f5a8db962173cc135d4b34",
-    "sections.json": "7e7021389bfa3491a16c991b4af365f4732934669f7212ba2e047338f330402a"
+    "reels.json": "bf9cbc0aacbcb9c39d523c8ed0a495f193c1df3e8e30acf365540b68e06b2c14",
+    "sections.json": "66c7fba6d9f058a41ebdde920a53840f470b09cdbbc1da657683eae5dfa90ad9"
   },
   "tools": {
     "preproduction_gate.py": "8dceae11910b0e23009ebe77403e5741dca1e781173493444c0dca20114b2d07",
@@ -34,5 +34,5 @@
     "sources_not_in_film": true,
     "sources_in_description": true
   },
-  "at": "2026-12-08T15:07:02+00:00"
+  "at": "2026-12-08T15:09:46+00:00"
 }

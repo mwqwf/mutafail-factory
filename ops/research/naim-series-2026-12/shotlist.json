@@ -7,7 +7,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, a lone man in a dark wool cloak walking away from camera across open sand at night, silhouette, face hidden"
+  "subject": "vertical 9:16 frame, a lone man in a dark wool cloak walking away from camera at night, silhouette, face hidden"
  },
  {
   "id": "s_002",
@@ -17,7 +17,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, a deep defensive ditch cutting the plain, three distant campfires, no people close, night"
+  "subject": "vertical 9:16 frame, the cloaked man freezes in shadow beside a ditch, seen from behind, face hidden"
  },
  {
   "id": "s_003",
@@ -27,7 +27,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, three separate campfires far apart around a ditch, tiny distant figures only as silhouettes"
+  "subject": "vertical 9:16 frame, a deep defensive ditch and distant campfires, no close people"
  },
  {
   "id": "s_004",
@@ -37,7 +37,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, a cloaked man freezes in shadow beside a ditch, seen from behind, face hidden"
+  "subject": "vertical 9:16 frame, he stops at the lip of the ditch, back view, face hidden"
  },
  {
   "id": "s_005",
@@ -47,7 +47,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, distant glint of straight swords and round shields by a far fire, no close faces"
+  "subject": "vertical 9:16 frame, his hands pull the cloak over his head, back view, face hidden"
  },
  {
   "id": "s_006",
@@ -57,7 +57,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, the cloaked man stops at the lip of the ditch, seen from behind, face hidden"
+  "subject": "vertical 9:16 frame, he steps between a warm fire and deep shadow, silhouette, face hidden"
  },
  {
   "id": "s_007",
@@ -67,7 +67,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, his hands pull the cloak over his head, back view, face hidden"
+  "subject": "vertical 9:16 frame, he slips into the camp from the rear, back view, face hidden"
  },
  {
   "id": "s_008",
@@ -77,7 +77,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, he steps between a warm fire and deep shadow, silhouette, face hidden"
+  "subject": "vertical 9:16 frame, one silhouette against a single campfire, face hidden"
  },
  {
   "id": "s_009",
@@ -87,7 +87,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, only the backs of standing men in wool robes and turbans, faces hidden"
+  "subject": "vertical 9:16 frame, the man bows his head while speaking, seen from behind, face hidden, no second figure"
  },
  {
   "id": "s_010",
@@ -97,7 +97,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, a sentry walks past without turning, both men seen from behind, faces hidden"
+  "subject": "vertical 9:16 frame, he listens with head lowered toward empty darkness, no person opposite, face hidden"
  },
  {
   "id": "s_011",
@@ -107,7 +107,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, he slips into the camp from the rear between tents, back view, face hidden"
+  "subject": "vertical 9:16 frame, his hand closes once at his side, cloak, face not in frame"
  },
  {
   "id": "s_012",
@@ -117,7 +117,7 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, one silhouette against a single campfire, shoulders tense, face hidden"
+  "subject": "vertical 9:16 frame, he turns his back fully to the fire, silhouette"
  },
  {
   "id": "s_013",
@@ -127,17 +127,18 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, the man bows his head while speaking, seen from behind, face hidden, no second figure"
+  "subject": "vertical 9:16 frame, he walks toward a second campfire, back view, face hidden"
  },
  {
   "id": "s_014",
   "blocks": [
    "d_014"
   ],
-  "size": "medium",
+  "size": "wide",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, he listens with head lowered, an empty dark space before him, no person opposite, face hidden"
+  "subject": "vertical 9:16 frame, Qurayza adversary men seated by their own fire, their faces visible, the approaching man only a distant silhouette with face hidden",
+  "permitted_visible_subject": "Qurayza adversary"
  },
  {
   "id": "s_015",
@@ -147,87 +148,6 @@
   "size": "medium",
   "angle": "over",
   "light": "night",
-  "subject": "vertical 9:16 frame, his hand closes once at his side, cloak, face hidden, back view"
- },
- {
-  "id": "s_016",
-  "blocks": [
-   "d_016"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, he hides one hand inside the cloak, close on the hand and wool, face not in frame"
- },
- {
-  "id": "s_017",
-  "blocks": [
-   "d_017"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, he stands and turns his back fully to the fire, silhouette"
- },
- {
-  "id": "s_018",
-  "blocks": [
-   "d_018"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, he walks away and does not look back, back view, face hidden"
- },
- {
-  "id": "s_019",
-  "blocks": [
-   "d_019"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, his steps leave the ditch behind, wide night path, silhouette"
- },
- {
-  "id": "s_020",
-  "blocks": [
-   "d_020"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, wind lifts dust along the ditch, the man small in the distance, silhouette"
- },
- {
-  "id": "s_021",
-  "blocks": [
-   "d_021"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, he walks toward a second campfire, back view, face hidden"
- },
- {
-  "id": "s_022",
-  "blocks": [
-   "d_022"
-  ],
-  "size": "wide",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, Qurayza adversary men seated by their own fire, their faces visible, the approaching man only a distant silhouette with face hidden",
-  "permitted_visible_subject": "Qurayza adversary"
- },
- {
-  "id": "s_023",
-  "blocks": [
-   "d_023"
-  ],
-  "size": "medium",
-  "angle": "over",
-  "light": "night",
-  "subject": "vertical 9:16 frame, the silhouette reaches the edge of that second fire, about to step in, face hidden"
+  "subject": "vertical 9:16 frame, the silhouette reaches the edge of that second fire, face hidden"
  }
 ]
