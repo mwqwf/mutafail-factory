@@ -37,13 +37,8 @@ jobs:
           gh release download kaab-ep1-voice -D /tmp/voice --clobber || true
           find /tmp/voice -name 'd_*.wav' -exec cp {} proj/audio/ \;
           if [ ! -f proj/audio/d_001.wav ]; then
-            python3 - << 'PY'
-            import json, pathlib
-            d=json.load(open("ops/voice/kaab-ep1.json", encoding="utf-8"))
-            pathlib.Path("proj/blocks.json").write_text(json.dumps(d["variants"]["A"], ensure_ascii=False, indent=1), encoding="utf-8")
-            PY
-            node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || \
-              node tools/gen25.js proj 4 --keys /tmp/keys.json
+            python3 -c 'import json,pathlib; d=json.load(open("ops/voice/kaab-ep1.json",encoding="utf-8")); pathlib.Path("proj/blocks.json").write_text(json.dumps(d["variants"]["A"],ensure_ascii=False,indent=1),encoding="utf-8")'
+            node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || node tools/gen25.js proj 4 --keys /tmp/keys.json
           fi
           test -f proj/audio/d_001.wav
           node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
