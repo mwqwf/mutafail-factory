@@ -1,0 +1,14 @@
+{
+ "slug": "naim-ep1-fix",
+ "keep_wavs": true,
+ "variants": {
+  "r1": [
+   {
+    "id": "d_001",
+    "voice": "Charon",
+    "text": "نُعَيْمُ بْنُ مَسْعُودْ يَمْشِي وَحْدَهْ.",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, grave, clear male voice (Charon).\n## THE SCENE: night, one man walking. No woman speaks.\n### DIRECTOR'S NOTES\nStyle: suspenseful and clear; full voice.\nPace: brisk.\nLanguage: the name ends مسعود with a silent sukun on the dal, not a tanwin. Then يمشي وحده with a silent ha.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ]
+ }
+}

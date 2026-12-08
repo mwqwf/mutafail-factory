@@ -1,0 +1,77 @@
+{
+ "d_002": {
+  "id": "d_002",
+  "ok": true,
+  "input_sha256": "78f2c2ea96c9289853b8ca24bfba1ef7d71d7776e69209c7544f0194e8904e5f"
+ },
+ "d_001": {
+  "id": "d_001",
+  "ok": true,
+  "input_sha256": "b7bc9cbb0ea5aae1210b6295c4146e27f56b4a7bb32007b00ab01863c46d3976"
+ },
+ "d_003": {
+  "id": "d_003",
+  "ok": true,
+  "input_sha256": "b80771e10ce1878ac29d0e4a28a3e430eb00810a04fb9008d8bc7d05a124554f"
+ },
+ "d_004": {
+  "id": "d_004",
+  "ok": true,
+  "input_sha256": "aabc44550ab59a0fa5466021a10cc49c2d315d83da074761db24c9694bd66a38"
+ },
+ "d_005": {
+  "id": "d_005",
+  "ok": true,
+  "input_sha256": "29c2ba92318f732c2681a632e4b9f82f7bbe579ff46db11ce41c4412ef3cfa96"
+ },
+ "d_006": {
+  "id": "d_006",
+  "ok": true,
+  "input_sha256": "fe949f9bd5e9137c73804e583e64cf846c710d44d64554f46d0f58e62a8c5571"
+ },
+ "d_008": {
+  "id": "d_008",
+  "ok": true,
+  "input_sha256": "dff6bc30aff4796232b4bdc51801399fc8b274f64e1af329757c1223b375f88c"
+ },
+ "d_009": {
+  "id": "d_009",
+  "ok": true,
+  "input_sha256": "0ba7eb03b42e7840bfee10e37ac4eecfc6293c9dd7a78480525a15f10c784424"
+ },
+ "d_007": {
+  "id": "d_007",
+  "ok": true,
+  "input_sha256": "eba974af6f105ffd0deeb5ad535bc372825d1788654018d263d4be7559bdea35"
+ },
+ "d_011": {
+  "id": "d_011",
+  "ok": true,
+  "input_sha256": "5a7d912542e50c0bed654ef3c0a567c9bab7eb1ec06ed4fb238a8f0cfc28605f"
+ },
+ "d_012": {
+  "id": "d_012",
+  "ok": true,
+  "input_sha256": "afeba8f5c163eeb4cd07fd586ae975fc4e84939ac8a10060ebb5e9d5e01219a5"
+ },
+ "d_013": {
+  "id": "d_013",
+  "ok": true,
+  "input_sha256": "e05c20ab19f0201228b049304e84f9f277b56b0a697857c34689bae995f3fb73"
+ },
+ "d_014": {
+  "id": "d_014",
+  "ok": true,
+  "input_sha256": "733b410f4e2486b298b520e7c1084746cec70d356e3f5d18588e3526e5934820"
+ },
+ "d_015": {
+  "id": "d_015",
+  "ok": true,
+  "input_sha256": "d628afe59f21bfdb19e84ece7a872f92af610a659338f0edf93aa90f607ad2fe"
+ },
+ "d_010": {
+  "id": "d_010",
+  "ok": true,
+  "input_sha256": "8d3c90ceac8a2eff4df732083bd84dfe1aba26ca8fd778303458f10f710a2d4f"
+ }
+}

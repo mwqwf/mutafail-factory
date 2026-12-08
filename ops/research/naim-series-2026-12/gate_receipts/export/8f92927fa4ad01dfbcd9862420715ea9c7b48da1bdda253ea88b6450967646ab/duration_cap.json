@@ -1,0 +1,16 @@
+{
+  "gate": "duration_cap",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "r1.mp4": "8f92927fa4ad01dfbcd9862420715ea9c7b48da1bdda253ea88b6450967646ab",
+    "report": "8a5739c7475ef90cd563f3770536454ddc4906b363888dd416c5b699421b2500"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T16:20:48+0000",
+  "note": ""
+}

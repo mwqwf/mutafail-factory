@@ -1,0 +1,55 @@
+name: إصغاء حلقة نعيم الأولى
+
+on:
+  push:
+    paths:
+      - ops/research/naim-series-2026-12/listen.request
+
+permissions:
+  contents: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: المفاتيح والصوت
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          mkdir -p proj/audio
+          python3 - << 'PY'
+          import json, shutil, pathlib
+          req=json.load(open("ops/research/naim-series-2026-12/listen.request"))
+          blocks=json.load(open("ops/research/naim-series-2026-12/blocks.json"))
+          only=set(req.get("only") or [])
+          if only:
+              blocks=[b for b in blocks if b["id"] in only]
+          pathlib.Path("proj/blocks.json").write_text(json.dumps(blocks, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("blocks", [b["id"] for b in blocks])
+          PY
+          gh release download naim-ep1-fix-voice -D /tmp/voice --clobber
+          cp /tmp/voice/d_*.wav proj/audio/
+      - name: الإصغاء
+        run: |
+          set -euo pipefail
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
+          python3 - << 'PY'
+          import json
+          d=json.load(open("proj/listen_results.json", encoding="utf-8"))
+          bad=[i for i,v in d.items() if not isinstance(v, dict) or v.get("ok") is not True]
+          print("checked", len(d), "flags", len(bad))
+          if bad:
+              raise SystemExit("رايات: " + ",".join(bad))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naim-ep1-listen
+          path: proj/listen_results.json
