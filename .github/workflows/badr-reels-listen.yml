@@ -1,0 +1,74 @@
+name: إصغاء ريلز بدر
+
+# tools/listen.js بالنموذج gemini-3.5-flash على ملفات الريلز الثلاثة بعد تقطيعها بمدد الكتل.
+on:
+  push:
+    paths: [".github/workflows/badr-reels-listen.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: تقطيع الملفات الثلاثة
+        run: |
+          python3 - << 'PY'
+          import json, subprocess
+          from pathlib import Path
+          base = Path("ops/voice/out/badr-reels-20261208")
+          j1 = json.loads(Path("ops/voice/badr-reels-20261208.json").read_text(encoding="utf-8"))
+          j2 = json.loads(Path("ops/voice/badr-reels-20261208-ext.json").read_text(encoding="utf-8"))
+          texts = {b["id"]: b["text"] for b in j1["variants"]["r1"]}
+          for items in j2["variants"].values():
+              for b in items:
+                  texts[b["id"]] = b["text"]
+          mp3 = {
+              "r1": base / "badr-reels-20261208-voice-r1.mp3",
+              "r2": base / "badr-reels-20261208-ext-voice-r2.mp3",
+              "r3": base / "badr-reels-20261208-ext-voice-r3.mp3",
+          }
+          proj = Path("/tmp/listen-proj")
+          (proj / "audio").mkdir(parents=True)
+          start = {"r1": 0.0, "r2": 0.0, "r3": 0.0}
+          blocks = []
+          for line in (base / "durations.txt").read_text(encoding="utf-8").splitlines():
+              line = line.strip()
+              if not line:
+                  continue
+              left, rest = line.split(":", 1)
+              variant, bid = left.split("/", 1)
+              dur = float(rest.replace("ث", "").strip())
+              wav = proj / "audio" / f"{bid}.wav"
+              subprocess.check_call([
+                  "ffmpeg", "-loglevel", "error", "-y", "-i", str(mp3[variant]),
+                  "-ss", f"{start[variant]:.3f}", "-t", f"{dur:.3f}",
+                  "-ar", "24000", "-ac", "1", str(wav),
+              ])
+              print(f"{variant}/{bid}: {start[variant]:.3f}+{dur:.3f}")
+              start[variant] += dur + 0.6
+              blocks.append({"id": bid, "text": texts[bid], "voice": "Charon"})
+          (proj / "blocks.json").write_text(json.dumps(blocks, ensure_ascii=False), encoding="utf-8")
+          print("blocks", len(blocks))
+          PY
+      - name: الإصغاء
+        run: node tools/listen.js /tmp/listen-proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+      - name: رفع نتيجة الإصغاء
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: listen-results
+          path: /tmp/listen-proj/listen_results.json
+          if-no-files-found: warn
