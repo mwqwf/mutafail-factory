@@ -1,0 +1,116 @@
+### python3 tools/production_review.py ops/research/badr-reels-2026-12-08 --export ops/research/badr-reels-2026-12-08/reels/r1.mp4 --report ops/research/badr-reels-2026-12-08/reels/r1.review.json --destination UCda-VgyvZwAH5_Pl1elVEnw
+rc=0
+### python3 tools/production_review.py ops/research/badr-reels-2026-12-08 --export ops/research/badr-reels-2026-12-08/reels/r2.mp4 --report ops/research/badr-reels-2026-12-08/reels/r2.review.json --destination UCda-VgyvZwAH5_Pl1elVEnw
+rc=0
+### python3 tools/production_review.py ops/research/badr-reels-2026-12-08 --export ops/research/badr-reels-2026-12-08/reels/r3.mp4 --report ops/research/badr-reels-2026-12-08/reels/r3.review.json --destination UCda-VgyvZwAH5_Pl1elVEnw
+rc=0
+### python3 tools/production_review.py ops/research/badr-reels-2026-12-08
+rc=0
+### python3 tools/media4k_guard.py ops/research/badr-reels-2026-12-08/reels/r1.mp4 --kind reel --project ops/research/badr-reels-2026-12-08
+✅ حراس 4K: التصدير يطابق التوصيات
+rc=0
+### python3 tools/media4k_guard.py ops/research/badr-reels-2026-12-08/reels/r2.mp4 --kind reel --project ops/research/badr-reels-2026-12-08
+✅ حراس 4K: التصدير يطابق التوصيات
+rc=0
+### python3 tools/media4k_guard.py ops/research/badr-reels-2026-12-08/reels/r3.mp4 --kind reel --project ops/research/badr-reels-2026-12-08
+✅ حراس 4K: التصدير يطابق التوصيات
+rc=0
+### python3 tools/visual_guard.py ops/research/badr-reels-2026-12-08
+✅ الحارس البصري: كل اللقطات (15) فُحصت بالإطارات الثلاثة وبلا عيب
+rc=0
+### python3 -c import sys;sys.path.insert(0,'tools');import av_sync_guard as a;e=a.check('ops/research/badr-reels-2026-12-08','av_timeline_r1.json','av_sync_review_r1.json');print(e or '✅ av_sync r1');sys.exit(1 if e else 0)
+✅ av_sync r1
+rc=0
+### python3 -c import sys;sys.path.insert(0,'tools');import av_sync_guard as a;e=a.check('ops/research/badr-reels-2026-12-08','av_timeline_r2.json','av_sync_review_r2.json');print(e or '✅ av_sync r2');sys.exit(1 if e else 0)
+✅ av_sync r2
+rc=0
+### python3 -c import sys;sys.path.insert(0,'tools');import av_sync_guard as a;e=a.check('ops/research/badr-reels-2026-12-08','av_timeline_r3.json','av_sync_review_r3.json');print(e or '✅ av_sync r3');sys.exit(1 if e else 0)
+✅ av_sync r3
+rc=0
+### python3 tools/shot_image_gate.py /workspace/badr-final/project/gate-shot_image/r1 ops/research/badr-reels-2026-12-08/reels/r1.mp4
+✅ صورة كلّ لقطةٍ في كتلتها (4 لقطة)
+rc=0
+### python3 tools/shot_image_gate.py /workspace/badr-final/project/gate-shot_image/r2 ops/research/badr-reels-2026-12-08/reels/r2.mp4
+✅ صورة كلّ لقطةٍ في كتلتها (4 لقطة)
+rc=0
+### python3 tools/shot_image_gate.py /workspace/badr-final/project/gate-shot_image/r3 ops/research/badr-reels-2026-12-08/reels/r3.mp4
+✅ صورة كلّ لقطةٍ في كتلتها (4 لقطة)
+rc=0
+### python3 tools/sfx_cues.py gate ops/research/badr-reels-2026-12-08/sfx/r1 ops/research/badr-reels-2026-12-08/reelwork/r1/v.wav ops/research/badr-reels-2026-12-08/reelwork/r1/sfx_stem.wav
+✓ ورقة الإشارات والمسار سليمة: 4 إشارة
+rc=0
+### python3 tools/tonal_gate.py ops/research/badr-reels-2026-12-08/reelwork/r1/sfx_stem.wav
+sfx_stem.wav: لا شبهة لحن (نغمي 0 من 0)
+rc=0
+### python3 tools/sfx_cues.py gate ops/research/badr-reels-2026-12-08/sfx/r2 ops/research/badr-reels-2026-12-08/reelwork/r2/v.wav ops/research/badr-reels-2026-12-08/reelwork/r2/sfx_stem.wav
+✓ ورقة الإشارات والمسار سليمة: 4 إشارة
+rc=0
+### python3 tools/tonal_gate.py ops/research/badr-reels-2026-12-08/reelwork/r2/sfx_stem.wav
+sfx_stem.wav: لا شبهة لحن (نغمي 0 من 0)
+rc=0
+### python3 tools/sfx_cues.py gate ops/research/badr-reels-2026-12-08/sfx/r3 ops/research/badr-reels-2026-12-08/reelwork/r3/v.wav ops/research/badr-reels-2026-12-08/reelwork/r3/sfx_stem.wav
+✓ ورقة الإشارات والمسار سليمة: 3 إشارة
+rc=0
+### python3 tools/tonal_gate.py ops/research/badr-reels-2026-12-08/reelwork/r3/sfx_stem.wav
+sfx_stem.wav: لا شبهة لحن (نغمي 0 من 0)
+rc=0
+### python3 tools/media_qa.py ops/research/badr-reels-2026-12-08/reels/r1.mp4 ops/research/badr-reels-2026-12-08/reels/r2.mp4 ops/research/badr-reels-2026-12-08/reels/r3.mp4 --reel
+✅ ops/research/badr-reels-2026-12-08/reels/r1.mp4 · {"مدّة": 40.98, "أبعاد": "1080x1920", "إطارات/ث": "25/1", "LUFS": -14.2, "ذروة": "-1.9", "تجمّد": [], "سواد": [], "صمت": []}
+✅ ops/research/badr-reels-2026-12-08/reels/r2.mp4 · {"مدّة": 39.66, "أبعاد": "1080x1920", "إطارات/ث": "25/1", "LUFS": -14.2, "ذروة": "-1.2", "تجمّد": [], "سواد": [], "صمت": []}
+✅ ops/research/badr-reels-2026-12-08/reels/r3.mp4 · {"مدّة": 40.96, "أبعاد": "1080x1920", "إطارات/ث": "25/1", "LUFS": -14.2, "ذروة": "-1.5", "تجمّد": [], "سواد": [], "صمت": []}
+rc=0
+### python3 tools/lexical_guard.py ops/research/badr-reels-2026-12-08
+✅ الحارس اللفظي: لا لفظ موهم ولا اتجاه فعل غير مراجَع
+rc=0
+### python3 tools/thumbnail_guard.py ops/research/badr-reels-2026-12-08
+نجح حارس المصغّرات: ops/research/badr-reels-2026-12-08
+rc=0
+### python3 tools/title_thumb_match_guard.py ops/research/badr-reels-2026-12-08
+نجح حارس توافق العنوان والمصغّرة: ops/research/badr-reels-2026-12-08
+rc=0
+### python3 tools/preproduction_gate.py ops/research/badr-reels-2026-12-08
+✅ lexical_guard
+✅ text_gate
+✅ lint:script.md
+✅ thrill_gate
+✅ cta_gate
+✅ meta_gate
+✅ policy_gate_text
+✅ title_thumb_match_guard
+✅ sources_not_in_film
+✅ sources_in_description
+✅ بوابة ما قبل الإنتاج: يجوز بدء الإنتاج
+rc=0
+### python3 tools/text_gate.py ops/research/badr-reels-2026-12-08
+⚠️ hunspell-ar غير متاح في هذه البيئة — أُنجزت الفحوص الأخرى
+📋 مراجعة يدوية إلزامية قبل التوليد: اقرأ السيناريو المشكول كاملاً، وتحقق من همزات الأعلام، ومن أن التشكيل يطابق المعنى (لا وجهين في كلمة ملتبسة)، ومن أن العناوين والبطاقات والمصغّرات مطابقة حرفاً لحرف لما في السيناريو، بلا مصدر ولا اسم سلسلة في أول أربع دقائق.
+✅ بوّابة النصّ: لا موانع (158 بنداً)
+rc=0
+### python3 tools/thrill_gate.py ops/research/badr-reels-2026-12-08
+⚠️ لا وعدَ صريحاً في الدقيقة الأولى بالقصّة («سترى كيف…»)، ولا يكون وعداً بكشفٍ أو تصحيح
+⚠️ راجع أسماء الأعلام في أوّل 30 ث بالعين: اسم البطل وحده (لا تكشفه الآلة)
+✅ تجتاز بوّابة التشويق
+rc=0
+### python3 tools/cta_gate.py ops/research/badr-reels-2026-12-08
+✅ بوّابة نداء الاشتراك: تجتاز (الحضور والموضع، وبلا وعد بفيلم في الخاتمة)
+rc=0
+### python3 tools/meta_gate.py ops/research/badr-reels-2026-12-08
+✅ بوّابة البيانات والمواعيد: تجتاز
+rc=0
+### python3 tools/guard_registry.py check
+⚠ حارس معلَّق لم يُدمج في master بعد: channel_parity_guard (factory/channel-parity-2026-12-02)
+⚠ حارس معلَّق لم يُدمج في master بعد: channel_gates (factory/channel-parity-2026-12-02)
+✅ سجل الحراس: 23 حارسًا مسجَّلًا وكلها مستدعاة من المسار
+rc=0
+### python3 tools/policy_gate.py text ops/research/badr-reels-2026-12-08
+بوّابة المخالفات (نصّ): فُحص 12 عنصراً
+✅ لا مخالفة نصّية
+rc=0
+### python3 tools/guard.py ops/research/badr-reels-2026-12-08/script.md
+فُحص 0 وصف صورة في script.md
+✅ لا مخالفات — يجوز التوليد
+rc=0
+### python3 tools/bidicheck.py
+ترابطُ الحبر بالمرجع: 0.690 · بمقلوبه: -0.123
+✅ اتّجاهُ العربية سليمٌ في أدوات البطاقات
+rc=0

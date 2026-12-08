@@ -1,0 +1,43 @@
+{
+ "format": "reel",
+ "reel_id": "r2",
+ "file": "badr-reel-2.mp4",
+ "sha256": "678351386123df586f548b14ea00801df9261f53a9b882edd1864b9b0ce92de8",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 249,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:2e2992aec157730ff96da003334df876b55d9897f26ac5453a095fd2d9b19dd6",
+   "shot": "r2a"
+  },
+  {
+   "start_frame": 249,
+   "end_frame": 566,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:750fb41ffb9b7c75aabceb3bf32024133d9d776d43785535fc6649a0f0294ecb",
+   "shot": "r2b"
+  },
+  {
+   "start_frame": 566,
+   "end_frame": 715,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:b92441db523509feb05c8dcaae43c871795fa8005733b4f0c3b4a3a21c9d9bbd",
+   "shot": "r2c"
+  },
+  {
+   "start_frame": 715,
+   "end_frame": 991,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:560586517a2e52ae3ff1771ccb4e3d004680c4341f251298f33bef655dd00033",
+   "shot": "r2d"
+  }
+ ],
+ "branding_review": "الشعار المعتمد assets/logo.png أسفل الوسط طوال الريل، وعنوان الريل أعلى بخط المصنع، ونداء «اشترك في القناة / والفيلم كاملًا في الوصف» في آخر 3 ث؛ عوين في الإطار الأول والأخير",
+ "sfx_review": "لا موسيقى ولا آلات ولا طبل. ورقة إشارات sfx/r2/sfx_cues.json بتوقيت قص الريل: فرش من مكتبة assets/sfx (CC0): ريح الغبار بين الصفين، وخفقان الراية، واشتداد الريح عند «الغبار»، وريح الغروب؛ بين −24 و−28 dB تحت الكلام، وصمت تام فوق الجمل المفتاحية (لا جمل مفتاحية). صُيِّر بـsfx_cues.py render واجتاز sfx_cues.py gate على المسار الفعلي. صوت مقاطع جروك محذوف كليًا (-an).",
+ "mix_review": "الصوت الرسمي gemini-3.8-flash-tts بصوت Charon كما هو بلا إعادة توليد (كتل الإصغاء نفسها، 0 رايات)، atempo 1.05 وصمت 0.28 ث بين الجمل (mkreel3d)، الجهارة −14.2 LUFS والذروة الحقيقية ≤ −1.2 dBTP بعد AAC أحادي 192k",
+ "face_review": "لا وجوه: الرجال من الخلف دائمًا (r1a وr2a وr3c)، والأشخاص في r2d نقاط بعيدة؛ لا نساء؛ لا تصوير للنبي ﷺ (العريش فارغ والقليب بلا أشخاص)؛ لا وجوه صحابة",
+ "climax_review": "ذروة الريل 18–29 ث: الراية تخفق ثم يبتلعها الغبار مع «اشتد الغبار حول الماء»، ثم الدروع المطروحة مع «انكسر الجمع الكثير» والراية الساقطة مع «أبو جهل يسقط»",
+ "opening_review": "الثانية 0: صفّان متقابلان عند البئر والغبار يتحرك، وأول جملة «الصفان التقيا عند البئر»",
+ "thumbnail_review": "الغلاف هو الإطار الأول للريل (عوين بالعين)، والمصغّرات الثلاث thumb-a/b/c اجتازت thumbnail_guard وفحص 160 بكسل في thumbnail_review.json"
+}

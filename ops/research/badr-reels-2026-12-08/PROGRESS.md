@@ -1,0 +1,12 @@
+# Badr reels — progress (2026-12-08)
+- Images r1a..r3d regenerated clean (Grok image, ref = old reel frames) -> project/images, repo img/.
+- 12 Grok i2v clips 1080p in project/clips (r2c,r3a regenerated once; attempt1 in project/rejected). All passed visual review.
+- tools/mkreel3d.py patched: clip mode (reel_shots.json), libass Noto Naskh captions, media4k encode (mono AAC 192k), loudness correction loop w/ alimiter, sfx cue-sheet mixing (sfx/<rid>/sfx_cues.json).
+- tools/sfx_cues.py patched: trim cue past end of voice (overflow bug).
+- Review files in repo project: shotlist.json, visual_review.json, av_timeline_rN/av_sync_review_rN, thumbnail_review.json, thumb-a/b/c.jpg, reels/rN.review.json; production_review.json sha256 += shotlist.json.
+- production_review passed earlier (pink-noise version). NOW: rebuilding with cue-sheet SFX, then refresh hashes + rerun all guards.
+- Rebuild with cue-sheet SFX done: r1 -14.2/-1.9, r2 -14.2/-1.2, r3 -14.2/-1.5. Next: refresh hashes + guards.
+- Reverted sfx_cues.py (it is in work_start fingerprint); shortened last cues instead.
+- ALL guards pass (guards.log). Next: copy deliverables + report.
+- Deliverables copied to /workspace/badr-final/badr-reel-{1,2,3}.mp4; repo files in project/repo-files; tools.patch. DONE except report.
+- METADATA.md written. Task complete.

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "r1a",
+  "reel": "r1",
+  "img": "img/r1a.jpg",
+  "clip": "clips/r1a.mp4",
+  "blocks": [
+   "d_123",
+   "d_124",
+   "d_125"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:068619de1310c60337a37a77f99a6cec00d5538250a7278d433100b6058db842",
+  "hook": true,
+  "desc": "عمود رجال بعباءات داكنة وعمائم يمشون مبتعدين في طريق صحراوي ليلًا، ظهورهم للكاميرا والرماح على الأكتاف، وإبل بعيدة في المقدمة، والغبار يثور تحت أقدامهم"
+ },
+ {
+  "id": "r1b",
+  "reel": "r1",
+  "img": "img/r1b.jpg",
+  "clip": "clips/r1b.mp4",
+  "blocks": [
+   "d_126",
+   "d_127",
+   "d_128",
+   "d_129"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:09cda08801a173f7f49fa21231150f6f8b0631bf883e96c1f0c93e0aa4e88eef",
+  "hook": false,
+  "desc": "خيمة شعر سوداء على رمل مبلل تحت مطر غزير ليلًا، القماش يرتجف، وبرق في السحب، ودوائر المطر في البرك؛ لا أشخاص"
+ },
+ {
+  "id": "r1c",
+  "reel": "r1",
+  "img": "img/r1c.jpg",
+  "clip": "clips/r1c.mp4",
+  "blocks": [
+   "d_130",
+   "d_131",
+   "d_132"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:74bd4fde196be3421219b3c044be4ff5e40df6e30d221aa95d6a5666688bb5f7",
+  "hook": false,
+  "desc": "عريش من جذوع النخل وسعفه على ربوة تحت المطر ليلًا، الماء يقطر من حافة السقف، ومصباح زيت يتوهج في داخله، ونيران المعسكر بعيدة؛ لا أشخاص"
+ },
+ {
+  "id": "r1d",
+  "reel": "r1",
+  "img": "img/r1d.jpg",
+  "clip": "clips/r1d.mp4",
+  "blocks": [
+   "d_133",
+   "d_134"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:a63c2b6a29c071880760ec40d5c48f8c4e7b54f212dfe1e4283b6fd62396e02a",
+  "hook": false,
+  "desc": "قطرات المطر تسقط في بئر حجرية مظلمة فتتسع دوائرها ويرتجف انعكاس القمر، والكاميرا تنزل نحو الماء؛ لا أشخاص"
+ },
+ {
+  "id": "r2a",
+  "reel": "r2",
+  "img": "img/r2a.jpg",
+  "clip": "clips/r2a.mp4",
+  "blocks": [
+   "d_135",
+   "d_136",
+   "d_137"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:2e2992aec157730ff96da003334df876b55d9897f26ac5453a095fd2d9b19dd6",
+  "hook": true,
+  "desc": "صف صغير من رجال بعباءات بنية من الخلف يقبضون على رماحهم أمام بئر حجرية، وصف طويل كثيف من المحاربين في الغبار وراء البئر؛ الكاميرا تتقدم فوق أكتافهم"
+ },
+ {
+  "id": "r2b",
+  "reel": "r2",
+  "img": "img/r2b.jpg",
+  "clip": "clips/r2b.mp4",
+  "blocks": [
+   "d_138",
+   "d_139",
+   "d_140",
+   "d_141"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:750fb41ffb9b7c75aabceb3bf32024133d9d776d43785535fc6649a0f0294ecb",
+  "hook": false,
+  "desc": "راية سوداء ممزقة بلا كتابة على عمود بجانب البئر تخفق بعنف، والغبار يشتد ويلتف حول البئر حتى تختفي التلال؛ لا أشخاص"
+ },
+ {
+  "id": "r2c",
+  "reel": "r2",
+  "img": "img/r2c.jpg",
+  "clip": "clips/r2c.mp4",
+  "blocks": [
+   "d_142",
+   "d_143"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:b92441db523509feb05c8dcaae43c871795fa8005733b4f0c3b4a3a21c9d9bbd",
+  "hook": false,
+  "desc": "عاصفة غبار تمر فوق بئر فيها ماء ودروع مستديرة مطروحة على الرمل، والرمل يزحف على حوافها والماء يرتجف؛ لا أشخاص ولا دم"
+ },
+ {
+  "id": "r2d",
+  "reel": "r2",
+  "img": "img/r2d.jpg",
+  "clip": "clips/r2d.mp4",
+  "blocks": [
+   "d_144",
+   "d_155",
+   "d_156"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:560586517a2e52ae3ff1771ccb4e3d004680c4341f251298f33bef655dd00033",
+  "hook": false,
+  "desc": "راية سوداء ساقطة على الرمل تحرّكها الريح بجانب درع، وأشخاص صغار بعيدون يبتعدون نحو الأفق عند الغروب؛ لا وجوه ولا دم"
+ },
+ {
+  "id": "r3a",
+  "reel": "r3",
+  "img": "img/r3a.jpg",
+  "clip": "clips/r3a.mp4",
+  "blocks": [
+   "d_145",
+   "d_146",
+   "d_147"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:ea9262673b03a54d3a8d5136d7b99fc6e8058095d182ee1f2a1a60a75d32584c",
+  "hook": true,
+  "desc": "بئر حجرية مهجورة بجانبها إطار خشبي وحبل يتأرجح، والغبار يهدأ والضوء يخبو، والكاميرا تقترب من فوهتها؛ لا أشخاص"
+ },
+ {
+  "id": "r3d",
+  "reel": "r3",
+  "img": "img/r3d.jpg",
+  "clip": "clips/r3d.mp4",
+  "blocks": [
+   "d_148",
+   "d_149",
+   "d_150"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:a5c1a30930906ecd0cea778f7367fd83764e971634deeacf0396356b6e03e7ef",
+  "hook": false,
+  "desc": "منظر من قعر البئر إلى فوهتها المستديرة وسماء الشفق، وخيط رمل يتساقط من الحافة، ثم ترتفع الكاميرا نحو الفوهة؛ لا أشخاص"
+ },
+ {
+  "id": "r3b",
+  "reel": "r3",
+  "img": "img/r3b.jpg",
+  "clip": "clips/r3b.mp4",
+  "blocks": [
+   "d_151",
+   "d_152",
+   "d_153",
+   "d_154"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:78e4dbb19f17c743790913ca0816b1225995888ec663b56563b8a951fb3a06df",
+  "hook": false,
+  "desc": "دروع مستديرة مهجورة على الرمل قرب حافة البئر في ضوء المساء والرمل يجري فوقها؛ لا أشخاص ولا دم"
+ },
+ {
+  "id": "r3c",
+  "reel": "r3",
+  "img": "img/r3c.jpg",
+  "clip": "clips/r3c.mp4",
+  "blocks": [
+   "d_157",
+   "d_158"
+  ],
+  "motion": "paid",
+  "generation_id": "grok-imagine-i2v:ad9aa0322654475f5be35d30c232bb07d17c54d519d969b1b39b97c6e33174bc",
+  "hook": false,
+  "desc": "ثلاثة رجال بعباءات داكنة يمشون مبتعدين نحو الشمس الغاربة، ظهورهم للكاميرا وظلالهم طويلة؛ لا وجوه"
+ }
+]

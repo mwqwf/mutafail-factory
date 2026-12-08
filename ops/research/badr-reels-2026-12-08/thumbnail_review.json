@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ ريلز بدر)",
+ "inspected_at": "2026-12-08",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "قافلة إبل محمّلة على كثيب وثلاثة فرسان من الخلف يرقبونها",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "عريش من سعف النخل تحت مطر الفجر الذهبي",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "بئر حجرية كبيرة ودروع مطروحة في غبار ذهبي",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر مقروء، عنصر واحد كبير، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  }
+ ]
+}

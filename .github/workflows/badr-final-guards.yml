@@ -1,0 +1,148 @@
+name: حراس ريلز بدر النهائية
+
+# حراس تحتاج مفاتيح جيميناي على ملفات الإصدار badr-reels-final-2026-12-08 بعينها.
+# لا رفع إلى يوتيوب، ولا طباعة أسرار.
+on:
+  push:
+    paths: [".github/workflows/badr-final-guards.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q pillow
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: تنزيل الملفات النهائية والتحقق من البصمة
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/final
+          gh release download badr-reels-final-2026-12-08 --repo mwqwf/mutafail-factory --dir /tmp/final --clobber \
+            --pattern 'badr-reel-*.mp4'
+          cd /tmp/final
+          sha256sum -c << 'EOF'
+          ecbc6d7b2c71f11175c47d6be5efeadc434be39d7859567bddfa711c1159bac4  badr-reel-1.mp4
+          678351386123df586f548b14ea00801df9261f53a9b882edd1864b9b0ce92de8  badr-reel-2.mp4
+          ca9f0cd866e463cfa871f21b7b569c45bf20982cd02eba2dd06d813742996030  badr-reel-3.mp4
+          EOF
+          cp -f badr-reel-1.mp4 badr-reel-2.mp4 badr-reel-3.mp4 "$GITHUB_WORKSPACE/ops/research/badr-reels-2026-12-08/deliver/"
+      - name: الإصغاء على صوت الملف النهائي
+        id: listen
+        run: |
+          set +e
+          python3 - << 'PY'
+          import json, subprocess
+          from pathlib import Path
+          root = Path("ops/research/badr-reels-2026-12-08")
+          blocks = {b["id"]: b for b in json.loads((root/"blocks.json").read_text(encoding="utf-8"))}
+          for n, rid in ((1, "r1"), (2, "r2"), (3, "r3")):
+              times = json.loads((root/"sfx"/rid/"times.json").read_text(encoding="utf-8"))
+              proj = Path(f"/tmp/listen-{rid}")
+              (proj/"audio").mkdir(parents=True, exist_ok=True)
+              out = []
+              src = root/"deliver"/f"badr-reel-{n}.mp4"
+              for bid, span in times.items():
+                  a, b = span
+                  wav = proj/"audio"/f"{bid}.wav"
+                  subprocess.check_call(["ffmpeg","-y","-loglevel","error","-ss",str(a),"-to",str(b),"-i",str(src),"-vn","-ar","24000","-ac","1",str(wav)])
+                  out.append({"id": bid, "text": blocks[bid]["text"], "voice": "Charon"})
+              (proj/"blocks.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+              print(f"split {rid}: {len(out)}", flush=True)
+          PY
+          ec=0
+          for rid in r1 r2 r3; do
+            echo "===== listen $rid ====="
+            node tools/listen.js /tmp/listen-$rid 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+            st=$?
+            echo "LISTEN_$rid=$st"
+            if [ $st -ne 0 ]; then ec=1; fi
+          done
+          echo "listen_ec=$ec" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: بوابة الافتتاحية على كل ريل
+        id: opening
+        run: |
+          set +e
+          ec=0
+          for n in 1 2 3; do
+            d=/tmp/og$n
+            mkdir -p "$d"
+            cp "ops/research/badr-reels-2026-12-08/deliver/badr-reel-$n.mp4" "$d/film.mp4"
+            cp ops/research/badr-reels-2026-12-08/publish.json "$d/"
+            echo "===== opening r$n ====="
+            python3 tools/opening_gate.py "$d" --keys /tmp/keys.json --out "/tmp/opening-r$n.json"
+            st=$?
+            echo "OPENING_r$n=$st"
+            if [ $st -ne 0 ]; then ec=1; fi
+          done
+          echo "opening_ec=$ec" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: بوابة المخالفات البصرية
+        id: policy
+        run: |
+          set +e
+          d=/tmp/policy-proj
+          mkdir -p "$d/reels"
+          cp ops/research/badr-reels-2026-12-08/deliver/badr-reel-1.mp4 "$d/reels/r1.mp4"
+          cp ops/research/badr-reels-2026-12-08/deliver/badr-reel-2.mp4 "$d/reels/r2.mp4"
+          cp ops/research/badr-reels-2026-12-08/deliver/badr-reel-3.mp4 "$d/reels/r3.mp4"
+          cp ops/research/badr-reels-2026-12-08/thumb-a.jpg ops/research/badr-reels-2026-12-08/thumb-b.jpg ops/research/badr-reels-2026-12-08/thumb-c.jpg "$d/"
+          python3 tools/policy_gate.py media "$d" --keys /tmp/keys.json --out /tmp/policy-media.json --every 2
+          st=$?
+          echo "POLICY=$st"
+          echo "policy_ec=$st" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: حارس التكافؤ من فرعه
+        id: parity
+        run: |
+          set +e
+          git fetch --depth 1 origin factory/channel-parity-2026-12-02
+          git checkout FETCH_HEAD -- tools/channel_parity_guard.py tools/gate_receipts.py tools/channel_gates.py ops/channels/parity.json
+          ec=0
+          for n in 1 2 3; do
+            echo "===== parity r$n ====="
+            python3 tools/channel_parity_guard.py ops/research/badr-reels-2026-12-08 --export "ops/research/badr-reels-2026-12-08/deliver/badr-reel-$n.mp4"
+            st=$?
+            echo "PARITY_r$n=$st"
+            if [ $st -ne 0 ]; then ec=1; fi
+          done
+          echo "parity_ec=$ec" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: رفع النتائج
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badr-final-guards
+          path: |
+            /tmp/opening-r1.json
+            /tmp/opening-r2.json
+            /tmp/opening-r3.json
+            /tmp/policy-media.json
+            /tmp/listen-r1/listen_results.json
+            /tmp/listen-r2/listen_results.json
+            /tmp/listen-r3/listen_results.json
+          if-no-files-found: warn
+      - name: الحكم
+        if: always()
+        run: |
+          echo "listen=${{ steps.listen.outputs.listen_ec }} opening=${{ steps.opening.outputs.opening_ec }} policy=${{ steps.policy.outputs.policy_ec }} parity=${{ steps.parity.outputs.parity_ec }}"
+          test "${{ steps.listen.outputs.listen_ec }}" = "0"
+          test "${{ steps.opening.outputs.opening_ec }}" = "0"
+          test "${{ steps.policy.outputs.policy_ec }}" = "0"

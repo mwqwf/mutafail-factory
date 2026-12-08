@@ -1,0 +1,30 @@
+[
+ {
+  "start_frame": 0,
+  "end_frame": 235,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:068619de1310c60337a37a77f99a6cec00d5538250a7278d433100b6058db842",
+  "shot": "r1a"
+ },
+ {
+  "start_frame": 235,
+  "end_frame": 556,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:09cda08801a173f7f49fa21231150f6f8b0631bf883e96c1f0c93e0aa4e88eef",
+  "shot": "r1b"
+ },
+ {
+  "start_frame": 556,
+  "end_frame": 875,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:74bd4fde196be3421219b3c044be4ff5e40df6e30d221aa95d6a5666688bb5f7",
+  "shot": "r1c"
+ },
+ {
+  "start_frame": 875,
+  "end_frame": 1024,
+  "kind": "paid",
+  "generation_id": "grok-imagine-i2v:a63c2b6a29c071880760ec40d5c48f8c4e7b54f212dfe1e4283b6fd62396e02a",
+  "shot": "r1d"
+ }
+]

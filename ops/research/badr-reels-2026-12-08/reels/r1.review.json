@@ -1,0 +1,43 @@
+{
+ "format": "reel",
+ "reel_id": "r1",
+ "file": "badr-reel-1.mp4",
+ "sha256": "ecbc6d7b2c71f11175c47d6be5efeadc434be39d7859567bddfa711c1159bac4",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 235,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:068619de1310c60337a37a77f99a6cec00d5538250a7278d433100b6058db842",
+   "shot": "r1a"
+  },
+  {
+   "start_frame": 235,
+   "end_frame": 556,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:09cda08801a173f7f49fa21231150f6f8b0631bf883e96c1f0c93e0aa4e88eef",
+   "shot": "r1b"
+  },
+  {
+   "start_frame": 556,
+   "end_frame": 875,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:74bd4fde196be3421219b3c044be4ff5e40df6e30d221aa95d6a5666688bb5f7",
+   "shot": "r1c"
+  },
+  {
+   "start_frame": 875,
+   "end_frame": 1024,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:a63c2b6a29c071880760ec40d5c48f8c4e7b54f212dfe1e4283b6fd62396e02a",
+   "shot": "r1d"
+  }
+ ],
+ "branding_review": "الشعار المعتمد assets/logo.png أسفل الوسط طوال الريل، وعنوان الريل أعلى بخط المصنع، ونداء «اشترك في القناة / والفيلم كاملًا في الوصف» في آخر 3 ث؛ عوين في الإطار الأول والأخير",
+ "sfx_review": "لا موسيقى ولا آلات ولا طبل. ورقة إشارات sfx/r1/sfx_cues.json بتوقيت قص الريل: فرش من مكتبة assets/sfx (CC0): ريح (طريق الليل) وخفقان قماش الخيمة وطبقة ليل، وريح فوق البئر؛ بين −24 و−28 dB تحت الكلام، وصمت تام فوق الجمل المفتاحية d_131، d_132. صُيِّر بـsfx_cues.py render واجتاز sfx_cues.py gate على المسار الفعلي. صوت مقاطع جروك محذوف كليًا (-an).",
+ "mix_review": "الصوت الرسمي gemini-3.8-flash-tts بصوت Charon كما هو بلا إعادة توليد (كتل الإصغاء نفسها، 0 رايات)، atempo 1.05 وصمت 0.28 ث بين الجمل (mkreel3d)، الجهارة −14.2 LUFS والذروة الحقيقية ≤ −1.2 dBTP بعد AAC أحادي 192k",
+ "face_review": "لا وجوه: الرجال من الخلف دائمًا (r1a وr2a وr3c)، والأشخاص في r2d نقاط بعيدة؛ لا نساء؛ لا تصوير للنبي ﷺ (العريش فارغ والقليب بلا أشخاص)؛ لا وجوه صحابة",
+ "climax_review": "ذروة الريل 22–35 ث: العريش تحت المطر ومصباحه يرتجف مع «يسأل النبي ﷺ ربه النصر» و«حسبك»، ثم المطر في البئر وسؤال الختام",
+ "opening_review": "الثانية 0: عمود رجال يمشون ليلًا من الخلف مع عنوان «بعد الكأس… ماذا جرى ليلة بدر؟» وأول جملة «وبعد الكأس… قصة أقدم» تبدأ فورًا؛ حركة ظاهرة من الإطار الأول",
+ "thumbnail_review": "الغلاف هو الإطار الأول للريل (عوين بالعين)، والمصغّرات الثلاث thumb-a/b/c اجتازت thumbnail_guard وفحص 160 بكسل في thumbnail_review.json"
+}

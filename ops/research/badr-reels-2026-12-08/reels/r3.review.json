@@ -1,0 +1,43 @@
+{
+ "format": "reel",
+ "reel_id": "r3",
+ "file": "badr-reel-3.mp4",
+ "sha256": "ca9f0cd866e463cfa871f21b7b569c45bf20982cd02eba2dd06d813742996030",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 224,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:ea9262673b03a54d3a8d5136d7b99fc6e8058095d182ee1f2a1a60a75d32584c",
+   "shot": "r3a"
+  },
+  {
+   "start_frame": 224,
+   "end_frame": 524,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:a5c1a30930906ecd0cea778f7367fd83764e971634deeacf0396356b6e03e7ef",
+   "shot": "r3d"
+  },
+  {
+   "start_frame": 524,
+   "end_frame": 870,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:78e4dbb19f17c743790913ca0816b1225995888ec663b56563b8a951fb3a06df",
+   "shot": "r3b"
+  },
+  {
+   "start_frame": 870,
+   "end_frame": 1024,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:ad9aa0322654475f5be35d30c232bb07d17c54d519d969b1b39b97c6e33174bc",
+   "shot": "r3c"
+  }
+ ],
+ "branding_review": "الشعار المعتمد assets/logo.png أسفل الوسط طوال الريل، وعنوان الريل أعلى بخط المصنع، ونداء «اشترك في القناة / والفيلم كاملًا في الوصف» في آخر 3 ث؛ عوين في الإطار الأول والأخير",
+ "sfx_review": "لا موسيقى ولا آلات ولا طبل. ورقة إشارات sfx/r3/sfx_cues.json بتوقيت قص الريل: فرش من مكتبة assets/sfx (CC0): ريح خفيفة فوق البئر الصامتة، وعلى الدروع، وخلف العائدين؛ بين −24 و−28 dB تحت الكلام، وصمت تام فوق الجمل المفتاحية d_149، d_150، d_151، d_152. صُيِّر بـsfx_cues.py render واجتاز sfx_cues.py gate على المسار الفعلي. صوت مقاطع جروك محذوف كليًا (-an).",
+ "mix_review": "الصوت الرسمي gemini-3.8-flash-tts بصوت Charon كما هو بلا إعادة توليد (كتل الإصغاء نفسها، 0 رايات)، atempo 1.05 وصمت 0.28 ث بين الجمل (mkreel3d)، الجهارة −14.2 LUFS والذروة الحقيقية ≤ −1.2 dBTP بعد AAC أحادي 192k",
+ "face_review": "لا وجوه: الرجال من الخلف دائمًا (r1a وr2a وr3c)، والأشخاص في r2d نقاط بعيدة؛ لا نساء؛ لا تصوير للنبي ﷺ (العريش فارغ والقليب بلا أشخاص)؛ لا وجوه صحابة",
+ "climax_review": "ذروة الريل 9–21 ث: من قعر القليب إلى فوهته مع «نادى أهل القليب بأسمائهم» و«هل وجدوا الوعد حقًا؟»",
+ "opening_review": "الثانية 0: بئر صامتة والغبار يهدأ، وأول جملة «البئر صامتة بعد الغبار»",
+ "thumbnail_review": "الغلاف هو الإطار الأول للريل (عوين بالعين)، والمصغّرات الثلاث thumb-a/b/c اجتازت thumbnail_guard وفحص 160 بكسل في thumbnail_review.json"
+}
