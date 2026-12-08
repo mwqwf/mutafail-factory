@@ -15,7 +15,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 70
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -40,7 +40,10 @@ jobs:
           for V in $(python3 -c "import json,sys;print(' '.join(json.load(open(sys.argv[1]))['variants']))" "$F"); do
             mkdir -p "p_$V"
             python3 -c "import json,sys;d=json.load(open(sys.argv[1]));json.dump(d['variants'][sys.argv[2]],open(sys.argv[3],'w'),ensure_ascii=False)" "$F" "$V" "p_$V/blocks.json"
-            for i in 1 2 3; do node tools/gen25.js "p_$V" 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || true; done
+            # استراحة حدّ اليوم 20 دقيقة داخل gen25، فلا تُقطع قبل أن تعود الحصة (تشخيص 2026-10-06).
+          # استدعاء واحد بمهلة 60 دقيقة: التكرار داخل الأداة، فلا تتراكم ثلاث مهل فوق حدّ الشوط.
+          export GEN_MAX_MIN=60
+          node tools/gen25.js "p_$V" 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || true
             : > "p_$V/list.txt"
             for id in $(python3 -c "import json,sys;print(' '.join(b['id'] for b in json.load(open(sys.argv[1]))))" "p_$V/blocks.json"); do
               [ -f "p_$V/audio/$id.wav" ] || { echo "::error::لم يُولَّد $V/$id"; exit 1; }
