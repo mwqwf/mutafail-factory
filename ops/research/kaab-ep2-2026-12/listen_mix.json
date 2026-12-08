@@ -1,0 +1,92 @@
+{
+ "d_005": {
+  "id": "d_005",
+  "ok": true,
+  "input_sha256": "af975766e0400e514abfd6224a9e22a5e0b3490e716aafbae8ade1a634765c36",
+  "model": "gemini-3.5-flash"
+ },
+ "d_006": {
+  "id": "d_006",
+  "ok": true,
+  "input_sha256": "fea10a035c83bfa98f0b22f67ff0c8cc1469325b11a5bedc73c9ce581be700a1",
+  "model": "gemini-3.5-flash"
+ },
+ "d_007": {
+  "id": "d_007",
+  "ok": true,
+  "input_sha256": "d0b48520beacd8160d96abd486a83c3bcdd2e46a337837a861fb438d38849056",
+  "model": "gemini-3.5-flash"
+ },
+ "d_008": {
+  "id": "d_008",
+  "ok": true,
+  "input_sha256": "7dd492c12241f9471bc0f2464310bee65612b53678cfc71202d2110ba30dba6b",
+  "model": "gemini-3.5-flash"
+ },
+ "d_001": {
+  "id": "d_001",
+  "ok": true,
+  "input_sha256": "948be621a9fa2ad97badaf7c25e93d410ea8a17c596fbb666bbc69903855822c",
+  "model": "gemini-3.5-flash"
+ },
+ "d_002": {
+  "id": "d_002",
+  "ok": true,
+  "input_sha256": "8226cbd35efb004ad5f5460c43f22521a6c822f2ac446ce1f481dc9adc3a81a7",
+  "model": "gemini-3.5-flash"
+ },
+ "d_003": {
+  "id": "d_003",
+  "ok": true,
+  "input_sha256": "3beffbd815e6cbea6ae7b396210e359db2cdf6064baf8030d399f9f6055aa6f3",
+  "model": "gemini-3.5-flash"
+ },
+ "d_004": {
+  "id": "d_004",
+  "ok": true,
+  "input_sha256": "77ede1d8f6f6bd23ad7280bec1ae46ab1a27009cc3e9774583388e6943417145",
+  "model": "gemini-3.5-flash"
+ },
+ "d_013": {
+  "id": "d_013",
+  "ok": true,
+  "input_sha256": "fb1697cfe643402553e7725aeadb6fff6a28bc33b50c349ef990f64776d61e22",
+  "model": "gemini-3.5-flash"
+ },
+ "d_014": {
+  "id": "d_014",
+  "ok": true,
+  "input_sha256": "c0c37d62b250807e144e604ddd48c539b91facb5f05dc6b40e82fb66285fe115",
+  "model": "gemini-3.5-flash"
+ },
+ "d_015": {
+  "id": "d_015",
+  "ok": true,
+  "input_sha256": "7c60846137d9a60255df7c427ee51ea6d5b3a81efb981e70c16b1fda65af4718",
+  "model": "gemini-3.5-flash"
+ },
+ "d_009": {
+  "id": "d_009",
+  "ok": true,
+  "input_sha256": "758710cf27e14b5a655bb42912704312ae6f0172f40135934cf6077865646e91",
+  "model": "gemini-3.5-flash"
+ },
+ "d_010": {
+  "id": "d_010",
+  "ok": true,
+  "input_sha256": "019c682a3567b86b7121ac11a17cbd06692c40fb3fbc67169ac50736d6a965a5",
+  "model": "gemini-3.5-flash"
+ },
+ "d_011": {
+  "id": "d_011",
+  "ok": true,
+  "input_sha256": "43f02496c07191a1a283f8b53cb61e61d75b89c1722635454c32b2a87d5b35ad",
+  "model": "gemini-3.5-flash"
+ },
+ "d_012": {
+  "id": "d_012",
+  "ok": true,
+  "input_sha256": "57f6c01d73361da5570b2cc287b9b777751d0fdb54ecc5298a35fe489fcb6d2f",
+  "model": "gemini-3.5-flash"
+ }
+}
