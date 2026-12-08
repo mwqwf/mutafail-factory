@@ -1,0 +1,25 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "ليل بلا سلام"
+   ]
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "راحلتان"
+   ]
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "باب المسجد"
+   ]
+  }
+ ]
+}

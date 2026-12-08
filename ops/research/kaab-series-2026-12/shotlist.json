@@ -1,0 +1,152 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, a lone man in a plain wool cloak walking away down a sun-dried mudbrick lane at dusk, silhouette, face hidden"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, the cloaked man from behind while two distant townsmen pass and do not stop, all backs turned, faces hidden"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, one man walks past him without turning, both seen from behind, faces hidden"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, the man stands in a shaded courtyard of palm trunks, seen from behind, face hidden"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, two Arabian camels with simple leather saddles wait at a wooden door, the man beside them from behind, face hidden"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "detail",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, deep palm shade and clusters of dates, no people"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he lifts a leather saddle then sets it down and walks back to the house, seen from behind, face hidden"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "close",
+  "angle": "over",
+  "light": "interior",
+  "subject": "vertical 9:16 frame, he pauses with a hand on an unpacked leather bag, back view, face hidden"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, heat haze over an empty track, the man small in the foreground from behind, face hidden"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn",
+  "subject": "vertical 9:16 frame, a dawn road toward distant hills and far dust, he watches from behind, face hidden"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "dawn",
+  "subject": "vertical 9:16 frame, he looks down the empty morning road, back view, face hidden"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he returns through the courtyard gate, the saddle still on the ground, back view, face hidden"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, the two camels still stand at the door and he does not mount, back view, face hidden"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, the lane is empty and the man stands still, seen from behind, face hidden"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "interior",
+  "subject": "vertical 9:16 frame, he stops at the outer doorway of a palm-trunk courtyard, back view, face hidden, any interior people only as distant silhouettes with faces hidden"
+ }
+]
