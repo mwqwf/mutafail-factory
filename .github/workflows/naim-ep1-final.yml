@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: naim-ep1-final
+  cancel-in-progress: false
+
 jobs:
   final:
     runs-on: ubuntu-latest
