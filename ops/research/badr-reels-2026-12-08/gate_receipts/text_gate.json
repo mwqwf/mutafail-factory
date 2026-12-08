@@ -5,7 +5,7 @@
   "errors": [],
   "inputs": {
     "blocks.json": "bf4de643dcfd4591af9d2ff44526d1fda966e10c45c6906f28c03d5f65cd3b44",
-    "publish.json": "85740ac947a52fb9207c31f5baf97264e8b2db53ac63a3140f7295e203452fa8",
+    "publish.json": "20c22899fd9551a1cfefdbe4c68a9bc480e24c08db10177dabf53b1916dfed02",
     "thumbs.json": "fe0d450f4cb70be0938e428ab17a8647cfe3cdd8fbd28436799fbd665439e1b3",
     "reels.json": "cc8de8ea9f8d9647c836e52450907f004a281e25e99b65fc2bf5e3ed8bc01de1",
     "shotlist.json": "376184e59b76045aaa39d3b974a6f12ff8273339c3e3f02f2a31dfb441a38f72",
@@ -13,12 +13,12 @@
     "script.md": "2c4af83933cbcc121398df78d0dc96a8b958bbf6fd2d88d8b302f4bddb9f3555",
     "meta.md": "f2a5111385abf1a8937abfceed029a848c515a9ddabdfd1c64b0025206d94676",
     "production_plan.md": "00e99d35c3c8341efc5d1542fb659f0cbe4b6a1d676260b8a28d8a88b555753e",
-    "production_review.json": "8ed7ac301cd0afce1597e037e57f807a46bcf2c17799d84e972fc0cbaee4eea9"
+    "production_review.json": "1f98117218cffd8c8d9b5bc46879f8eec11b31165c4b36f72a7289213c690f57"
   },
   "tool_sha256": {
     "channel_gates.py": "db7cfd1a7b89f816be23d4fc9a589b064bcf6f460eb796133b0aeb8e0802215f",
     "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
   },
-  "at": "2026-12-08T14:07:46+0000",
+  "at": "2026-12-08T14:12:15+0000",
   "note": ""
 }
