@@ -27,7 +27,8 @@
       "title": "معركة الخندق: نعيم عند أبي سفيان؟",
       "at": "2026-12-08T20:54:32+01:00",
       "utc": "2026-12-08T19:54:32Z",
-      "privacyStatus": "private",
+      "privacyStatus": "public",
+      "public_at": "2026-12-08T21:03:00+01:00",
       "publishAt": null,
       "sha256": "d363e24c1d22799bd394bd59998dcefa1eaae9f5fb2da2be4a1d86c00ceabcaa",
       "url": "https://youtube.com/shorts/7pOAvAQfNKU"
@@ -37,6 +38,7 @@
     {"step": "premiere", "video": "r1", "status": "not_requested"},
     {"step": "title_thumb_test", "video": "r1", "status": "not_requested"},
     {"step": "related_video", "video": "r1", "status": "done", "owner_request": {"text": "اربط فيديو الحلقة الأولى المرتبط بالحلقة الثانية", "at": "2026-12-08T18:53:00+01:00"}, "done_at": "2026-12-08T18:53:00+01:00", "evidence": "حقل الفيديو المرتبط في xPDy9gQMSBg صار QlHmRncw_uY", "note": "الربط نفّذه المالك من الاستوديو", "texts": []},
+    {"step": "related_video", "video": "r2", "status": "done", "owner_request": {"text": "الفيديو ذو الصلة للحلقة الثانية صار الحلقة الثالثة", "at": "2026-12-08T21:03:00+01:00"}, "done_at": "2026-12-08T21:03:00+01:00", "evidence": "حقل الفيديو المرتبط في QlHmRncw_uY صار 7pOAvAQfNKU", "note": "الربط نفّذه المالك من الاستوديو", "texts": []},
     {"step": "pin_comment", "video": "r1", "status": "not_requested"},
     {"step": "cards", "video": "r1", "status": "not_requested"},
     {"step": "end_screen", "video": "r1", "status": "not_requested"},

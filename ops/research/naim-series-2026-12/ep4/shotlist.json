@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable, he arrives at a second campfire"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Ghatafan men with visible faces know the guest, the guest only a back view in a brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable",
+  "permitted_visible_subject": "Ghatafan adversary"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable, he sits with his back to vivid flames"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, well-lit readable Ghatafan faces in clear firelight, his brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable",
+  "permitted_visible_subject": "Ghatafan adversary"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight on his hands and brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable as he speaks"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable, bright high-key campfire, he is about to give the warning"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, he gestures the warning, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable, Ghatafan faces visible and readable",
+  "permitted_visible_subject": "Ghatafan adversary"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Ghatafan men lean in and agree, faces visible, the speaker only a shoulder in a brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable",
+  "permitted_visible_subject": "Ghatafan adversary"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright flames, he stands and hides one hand in the brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelit path, he leaves and does not turn, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright dawn light beginning, two campfires still vivid, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable between them"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight on two separate camps, each clearly lit and readable, he is a small brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable between them"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable, he stands between two bright fires"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright high-key dawn and firelight, he waits, brown wool cloak, seen from behind, face hidden, bright high-key firelight filling the frame, well lit, vivid and readable, face hidden"
+ }
+]

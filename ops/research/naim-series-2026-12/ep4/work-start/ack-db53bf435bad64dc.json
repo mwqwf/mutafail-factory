@@ -1,0 +1,16 @@
+{
+  "worker": "cursor-naim-ep4",
+  "revision": "05dbe666602a7d9254bf7cb0b3e37478c576b3f8f7c9a1e006f3100759712645",
+  "questions": [
+    "paid_motion",
+    "film_size",
+    "own_tools",
+    "death_word",
+    "music",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-08T20:06:29+00:00",
+  "channel": "history"
+}
