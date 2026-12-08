@@ -1,0 +1,15 @@
+{
+  "gate": "visual_guard",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "badr-reel-3.mp4": "ca9f0cd866e463cfa871f21b7b569c45bf20982cd02eba2dd06d813742996030"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "db7cfd1a7b89f816be23d4fc9a589b064bcf6f460eb796133b0aeb8e0802215f",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T14:02:55+0000",
+  "note": "visual_guard.check على visual_review.json: كل اللقطات بلا عيب"
+}

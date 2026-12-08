@@ -1,0 +1,15 @@
+{
+  "gate": "av_sync_guard",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "badr-reel-2.mp4": "678351386123df586f548b14ea00801df9261f53a9b882edd1864b9b0ce92de8"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "db7cfd1a7b89f816be23d4fc9a589b064bcf6f460eb796133b0aeb8e0802215f",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T14:02:55+0000",
+  "note": "av_sync_guard.check على reels/r2.av_timeline.json و av_sync_review_r2.json"
+}

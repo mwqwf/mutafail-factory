@@ -1,0 +1,63 @@
+name: إصغاء بقية الريل الثالث
+
+# الكتل التي توقفت بـ nokeys فقط، على صوت الملف النهائي المتحقق من بصمته.
+on:
+  push:
+    paths: [".github/workflows/badr-r3-listen.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: تنزيل الملف والتحقق
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/final
+          gh release download badr-reels-final-2026-12-08 --repo mwqwf/mutafail-factory --dir /tmp/final --pattern 'badr-reel-3.mp4' --clobber
+          echo 'ca9f0cd866e463cfa871f21b7b569c45bf20982cd02eba2dd06d813742996030  badr-reel-3.mp4' | (cd /tmp/final && sha256sum -c)
+      - name: إصغاء الكتل الثماني
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import json, subprocess
+          from pathlib import Path
+          root = Path("ops/research/badr-reels-2026-12-08")
+          blocks = {b["id"]: b for b in json.loads((root/"blocks.json").read_text(encoding="utf-8"))}
+          times = json.loads((root/"sfx/r3/times.json").read_text(encoding="utf-8"))
+          want = ["d_149","d_150","d_151","d_152","d_153","d_154","d_157","d_158"]
+          proj = Path("/tmp/listen-r3-rest")
+          (proj/"audio").mkdir(parents=True)
+          out = []
+          src = Path("/tmp/final/badr-reel-3.mp4")
+          for bid in want:
+              a, b = times[bid]
+              wav = proj/"audio"/f"{bid}.wav"
+              subprocess.check_call(["ffmpeg","-y","-loglevel","error","-ss",str(a),"-to",str(b),"-i",str(src),"-vn","-ar","24000","-ac","1",str(wav)])
+              out.append({"id": bid, "text": blocks[bid]["text"], "voice": "Charon"})
+          (proj/"blocks.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+          print("split", len(out), flush=True)
+          PY
+          node tools/listen.js /tmp/listen-r3-rest 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+      - name: رفع النتيجة
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: listen-r3-rest
+          path: /tmp/listen-r3-rest/listen_results.json
+          if-no-files-found: warn

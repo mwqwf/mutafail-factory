@@ -1,0 +1,16 @@
+{
+  "gate": "on_screen_sources",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "badr-reel-1.mp4": "ecbc6d7b2c71f11175c47d6be5efeadc434be39d7859567bddfa711c1159bac4",
+    "report": "6fa0cb5988864e091fe11d03d7b761212a476734d4d841b3421fbc5d1b5fa726"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "db7cfd1a7b89f816be23d4fc9a589b064bcf6f460eb796133b0aeb8e0802215f",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T14:03:39+0000",
+  "note": ""
+}
