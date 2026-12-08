@@ -26,13 +26,16 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import editorial_quality
+
 HERE = Path(__file__).resolve().parent
 RECEIPT = "preproduction_receipt.json"
 INPUTS = ("script.md", "script_lines.txt", "blocks.json", "publish.json", "thumbs.json", "titles.json",
-          "reels.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json")
+          "reels.json", "editorial_review.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json")
 TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json", "text_gate.py",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
-         "policy_gate.py", "title_thumb_match_guard.py")
+         "policy_gate.py", "title_thumb_match_guard.py",
+         "editorial_quality.py", "editorial_story.py", "editorial_selection.py")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -82,6 +85,14 @@ def _sources_in_description(root: Path) -> tuple[bool, str]:
     return ok, "المصادر في وصف الفيلم" if ok else "وصف الفيلم بلا قسم «المصادر» ودرجاتها"
 
 
+def _editorial(root: Path) -> tuple[bool, str]:
+    try:
+        editorial_quality.require_pre(root)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, StopIteration) as exc:
+        return False, str(exc)
+    return True, "إيصالات التحرير مطابقة"
+
+
 def checks(root: Path) -> list[tuple[str, bool, str]]:
     root = Path(root).resolve()
     if not any((root / n).exists() for n in ("script.md", "script_lines.txt", "blocks.json")):
@@ -103,6 +114,7 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("title_thumb_match_guard", *_run([HERE / "title_thumb_match_guard.py", root, "--kind", "film"])))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
+    out.append(("editorial_quality", *_editorial(root)))
     return out
 
 
@@ -112,7 +124,9 @@ def run(root) -> int:
     for name, ok, log in results:
         print(("✅ " if ok else "✗ ") + name + ("" if ok else "\n    " + log.replace("\n", "\n    ")))
     passed = all(ok for _, ok, _ in results)
-    receipt = dict(fingerprint(root), passed=passed, checks={n: ok for n, ok, _ in results},
+    marks = {n: ok for n, ok, _ in results}
+    evidence = editorial_quality.require_pre(root) if marks.get("editorial_quality") is True else {}
+    receipt = dict(fingerprint(root), passed=passed, checks=marks, editorial_inputs=evidence,
                    at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     (root / RECEIPT).write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
     print("✅ بوابة ما قبل الإنتاج: يجوز بدء الإنتاج" if passed else
@@ -134,6 +148,10 @@ def require(root) -> None:
         raise ValueError("تغيّر نص الحلقة بعد بوابة ما قبل الإنتاج: " + "، ".join(sorted({k for k, _ in changed})))
     if rec.get("tools") != now["tools"]:
         raise ValueError("إيصال بوابة ما قبل الإنتاج صدر من أدوات غير أدوات هذه النسخة من المصنع؛ أعد تشغيلها")
+    if rec.get("checks", {}).get("editorial_quality") is not True:
+        raise ValueError("الإيصال بلا فحص تحريري؛ أعد تشغيل بوابة ما قبل الإنتاج")
+    if rec.get("editorial_inputs") != editorial_quality.require_pre(root):
+        raise ValueError("تغيّرت ملفات الإيصال التحريري بعد الفحص")
 
 
 def main(argv=None) -> int:

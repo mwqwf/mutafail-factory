@@ -60,7 +60,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
     expected_format = "film" if media_path == Path(P("film.mp4")) else "reel"
     if report.get("format") != expected_format:
         raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
-    production_review.check_export(Path(PROJ), media_path, report, destination)
+    production_review.check_export(Path(PROJ), media_path, report, destination, actual_title=meta.get("title"))
     # ⭐ أمر المالك 2026-10-18 (أُلّيس): «ارفعها خاصّة كلّها» ⇒ PRIVATE_ALL=1 يرفع الفيلم والريلزات خاصّةً بلا موعد،
     #    ويغلب publicNow وpublishAt في الحمولة وفي ملفّ النشر؛ والمالك يعرضها بنفسه من الاستوديو بعد مراجعتها.
     if private_all(public_requested=bool(public_now or publish_at)):

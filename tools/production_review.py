@@ -4,6 +4,7 @@ import lexical_guard
 import visual_guard
 import av_sync_guard
 import media4k_guard
+import editorial_quality
 import argparse
 import hashlib
 import json
@@ -102,7 +103,7 @@ def check_film_resolution(kind, width, height):
     if kind == "film" and (int(width), int(height)) != FILM_SIZE:
         raise ValueError("فيلم طويل بلا قياس 3840×2160 (ffprobe)")
 
-def check_export(root, media, report, destination):
+def check_export(root, media, report, destination, *, actual_title=None):
     approval = preflight(root)
     if destination != approval["channel_id"] or report["sha256"] != digest(media):
         raise ValueError("وجهة الرفع أو بصمة التصدير تخالف النسخة المفحوصة")
@@ -148,6 +149,8 @@ def check_export(root, media, report, destination):
         raise ValueError("الحارس البصري/التزامن رفض التصدير (%d): %s" % (len(errs), " | ".join(errs[:6])))
     # أمر المالك 2026-12-03: حراس 4K الشاملة (الفيديو والصوت والتزامن، والصور المصدرية، والتلفاز)
     media4k_guard.require(root, media, report["format"])
+    editorial_quality.require_export(root, media, report, kind=report["format"],
+        reel_id=report.get("reel_id"), actual_title=actual_title, duration_ms=round(duration * 1000))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

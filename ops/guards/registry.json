@@ -252,6 +252,24 @@
           "check_film_resolution(report[\"format\"]"
         ]
       ]
+    },
+    {
+      "name": "editorial_quality",
+      "stage": "إجازة الطلب والتحرير والتغليف قبل الإنتاج وعلى ملف التصدير",
+      "callers": [
+        ["tools/preproduction_gate.py", "editorial_quality.require_pre("],
+        ["tools/production_review.py", "editorial_quality.require_export("]
+      ]
+    },
+    {
+      "name": "editorial_story",
+      "stage": "الصراع والافتتاح والوفاء بالوعد والإيقاع والاشتراك",
+      "callers": [["tools/editorial_quality.py", "editorial_story.check_story("]]
+    },
+    {
+      "name": "editorial_selection",
+      "stage": "الطلب والتغليف وشاشة النهاية والريلز منفصلة",
+      "callers": [["tools/editorial_quality.py", "editorial_selection.check_selection("]]
     }
   ],
   "pending": [

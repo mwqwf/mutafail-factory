@@ -25,7 +25,7 @@ def project(line="فَلَمّا تُوُفِّيَ رَسُولُ اللهِ �
     return d
 
 
-ALL_OK = [("lexical_guard", True, ""), ("text_gate", True, "")]
+ALL_OK = [("lexical_guard", True, ""), ("text_gate", True, ""), ("editorial_quality", True, "")]
 
 
 class Gate(unittest.TestCase):
@@ -48,16 +48,18 @@ class Gate(unittest.TestCase):
 
     def test_passed_receipt_then_script_change_fails(self):
         d = project()
-        with mock.patch.object(pg, "checks", return_value=ALL_OK):
+        with (mock.patch.object(pg, "checks", return_value=ALL_OK),
+              mock.patch.object(pg.editorial_quality, "require_pre", return_value={"editorial_review.json": "mock"})):
             self.assertEqual(pg.run(d), 0)
-        pg.require(d)
+            pg.require(d)
         (d / "script.md").write_text("d_001|N|نص آخر\n", encoding="utf-8")
         with self.assertRaises(ValueError):
             pg.require(d)
 
     def test_receipt_from_other_tools_fails(self):
         d = project()
-        with mock.patch.object(pg, "checks", return_value=ALL_OK):
+        with (mock.patch.object(pg, "checks", return_value=ALL_OK),
+              mock.patch.object(pg.editorial_quality, "require_pre", return_value={"editorial_review.json": "mock"})):
             pg.run(d)
         rec = json.loads((d / pg.RECEIPT).read_text(encoding="utf-8"))
         rec["tools"]["lexical_guard.py"] = "0" * 64
