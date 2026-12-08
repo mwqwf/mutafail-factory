@@ -1,0 +1,27 @@
+[
+ {
+  "id": "d_001",
+  "title": "البئر",
+  "phase": "setup"
+ },
+ {
+  "id": "d_017",
+  "title": "الخروج",
+  "phase": "setup"
+ },
+ {
+  "id": "d_024",
+  "title": "الليل",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_033",
+  "title": "اللقاء",
+  "phase": "battle"
+ },
+ {
+  "id": "d_114",
+  "title": "القليب",
+  "phase": "aftermath"
+ }
+]
