@@ -30,7 +30,7 @@ jobs:
       - name: الإصغاء
         run: |
           set -euo pipefail
-          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
           python3 - << 'PY'
           import json
           d=json.load(open("proj/listen_results.json", encoding="utf-8"))
