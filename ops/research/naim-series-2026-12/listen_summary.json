@@ -1,0 +1,9 @@
+{
+  "flags": 0,
+  "speech_seconds": 43.86,
+  "runs": [
+    {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48090525327", "blocks": "d_005–d_015", "result": "11/11 بلا راية"},
+    {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48093110581", "blocks": "d_002–d_004", "result": "بلا راية"},
+    {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48093716946", "blocks": "d_001 بعد سكون الدال", "result": "بلا راية"}
+  ]
+}
