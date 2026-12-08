@@ -43,10 +43,20 @@ jobs:
           mkdir -p /tmp/prev
           gh release download kaab-ep3-2026-12-08 -p 'd_*.wav' -D /tmp/prev --clobber || true
           find /tmp/prev -name 'd_*.wav' -exec cp {} proj/audio/ \;
-          if [ ! -f proj/audio/d_001.wav ]; then
+          if ! python3 - << 'PY'
+          import json, pathlib
+          ids=[b["id"] for b in json.load(open("proj/blocks.json", encoding="utf-8"))]
+          raise SystemExit(0 if all((pathlib.Path("proj/audio")/f"{i}.wav").is_file() for i in ids) else 1)
+          PY
+          then
             node tools/gen25.js proj 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || node tools/gen25.js proj 4 --keys /tmp/keys.json
           fi
-          test -f proj/audio/d_001.wav
+          python3 - << 'PY'
+          import json, pathlib, sys
+          missing=[b["id"] for b in json.load(open("proj/blocks.json", encoding="utf-8")) if not (pathlib.Path("proj/audio")/f"{b['id']}.wav").is_file()]
+          if missing:
+              sys.exit("ناقص: " + ",".join(missing))
+          PY
           python3 - << 'PY'
           import json, subprocess, pathlib
           rows=[]; t=0.0
