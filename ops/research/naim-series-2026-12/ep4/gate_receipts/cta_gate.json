@@ -1,0 +1,24 @@
+{
+  "gate": "cta_gate",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "blocks.json": "5d1eee5cd75bef247859f164b7acf2b7b5e17f6b4543ca8d0e84979ea49c22d3",
+    "publish.json": "8297cbb91c5de55e46058cc69d9c87f10d56b8091c132d5d8721ea1ea7399b06",
+    "thumbs.json": "1e07efa024fb890c975e33dfb3f554c4e65656e6791427307abb6cf47e3d8cec",
+    "reels.json": "8b00f1bb9c98b434f074ed2c977957f18590b44054ac1514002c34dbf45380d1",
+    "shotlist.json": "ea971481d1f167f39b3b223e4adc9e4ebc5649a3697dc66b53ec06d42e2fbb5b",
+    "script.md": "c84d089a751dbfe8938322785eb0558f337d9d03d86aae39f0158b033fa51567",
+    "sources.md": "9d73b6b105bd76dea25808eba93642a5355057c2f31eb81ce756fedf9acc065d",
+    "meta.md": "79cf531c9e787339ac66b5e6e001ecce42dd3bd5dd9b5c59b2b4e427b8d39ae5",
+    "production_plan.md": "ad8fc672293ac97bc70118445cdc7102f9f957c091cb6db0e5d680a8875def2a",
+    "production_review.json": "4466260da724772f6aa155eb210256fe0ce78a741ef7c4b1a61393ec0cabc8ea"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T21:48:47+0100",
+  "note": ""
+}
