@@ -1,29 +1,15 @@
 {
- "slug": "badr-reels-2026-12-08",
+ "slug": "naim-series-2026-12",
  "film": {
-  "id": "6TtZIMi_WUY",
-  "title": "غزوة بدر: خرجوا لقافلة… فوجدوا الجيش",
+  "id": null,
+  "title": "معركة الخندق: نعيم يتسلل في الليل؟",
   "publishAt": null
  },
  "reels": [
   {
-   "id": "HPwgK0THXHM",
-   "title": "بعد الكأس… ماذا جرى ليلة بدر؟",
+   "id": "xPDy9gQMSBg",
+   "title": "معركة الخندق: نعيم يتسلل في الليل؟",
    "file": "r1.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "cbLoC0oUpYk",
-   "title": "غزوة بدر: أي الصفين ثبت عند البئر؟",
-   "file": "r2.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "E_NYB4pg58k",
-   "title": "بئر بدر بعد الغبار… كيف بدأت؟",
-   "file": "r3.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
