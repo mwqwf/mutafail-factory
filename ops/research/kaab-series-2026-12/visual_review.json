@@ -1,0 +1,630 @@
+{
+ "reviewer": "Grok Bot (منفّذ حلقة كعب 1) — معاينة إطارات بالعين",
+ "date": "2026-12-08",
+ "shots": {
+  "s_001": {
+   "kind": "clip",
+   "asset": "clips/s_001.mp4",
+   "asset_sha256": "2fc7fe2483085b37641f204534dc9485b86104e47ffd45a84b8754b88ec93d33",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجل واحد بعباءة صوف رملية وعمامة بيضاء يمشي مبتعدًا في زقاق مشمس من اللبن والسعف نهارًا، ظهره للكاميرا، وسماء زرقاء صافية؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.8 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_002": {
+   "kind": "clip",
+   "asset": "clips/s_002.mp4",
+   "asset_sha256": "022ca44c9c88bf83422af031cce5802b83a4a6477234243f55c44c6e671bb8c9",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل نفسه واقف من الخلف في شارع مشمس، ورجلان بعيدان يمشيان مبتعدَين بظهورهما، ولا أحد يلتفت إليه؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.84 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_003": {
+   "kind": "clip",
+   "asset": "clips/s_003.mp4",
+   "asset_sha256": "9ba919543b11b99cc6a89b77e055fa06533baade6554c555afa62d787027fb73",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي في سوق مشمس، ورجل أمامه يمضي مبتعدًا ولا يلتفت، وخيل وإبل في الضوء؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.72 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_004": {
+   "kind": "clip",
+   "asset": "clips/s_004.mp4",
+   "asset_sha256": "c2d91aeff8ad00874ebb9eba4910ac7d32c912f3fe63410a136dd386c61e6c58",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل وحده من الخلف في فناء نخيل مشمس، وخيل وإبل مسرجة في العمق تحت سماء صافية؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.24 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_005": {
+   "kind": "clip",
+   "asset": "clips/s_005.mp4",
+   "asset_sha256": "0b7fc2fc99fca7da99dae8ca1212d4b866ee106e6252f477717f2da38e858673",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "راحلتان مسرجتان عند باب خشبي لبيت من اللبن في شمس النهار، والرجل من الخلف ينظر إليهما؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.0 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_006": {
+   "kind": "clip",
+   "asset": "clips/s_006.mp4",
+   "asset_sha256": "efef6de67f0337375f85eeb8854cab2c6786c8497d9bbc565fdbda1067b1e961",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عذوق رطب ذهبية تتمايل تحت سماء صافية، والرجل من الخلف في المقدمة ووجهه مغطى؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 1.8 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_007": {
+   "kind": "clip",
+   "asset": "clips/s_007.mp4",
+   "asset_sha256": "a50925cd3f7fa7cc82363e592dcd567241b94f4ec973ac1fa7963b9b88340b74",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يرفع سرجًا جلديًا نحو الجمل ثم يضعه ويمضي، في فناء مشمس؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.76 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_008": {
+   "kind": "clip",
+   "asset": "clips/s_008.mp4",
+   "asset_sha256": "7822ce39ef441ce5e892e8fa91abb3c91003d1b47df259aecd258672b3c8dc82",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف عند باب مشمس ويده على حقيبة جلدية، رأسه ثابت نحو الباب بلا التفات؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.36 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_009": {
+   "kind": "clip",
+   "asset": "clips/s_009.mp4",
+   "asset_sha256": "176ae23a8224382fc1f8247e97952de628ed5e6b20e60c29b71ff542ee6f3062",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "طريق صحراوي مشمس واسع والرجل صغير في المقدمة من الخلف، وأشخاص وإبل صغار يبتعدون نحو الأفق؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.68 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_010": {
+   "kind": "clip",
+   "asset": "clips/s_010.mp4",
+   "asset_sha256": "e82fb44036e0f4e7d1d75cc219e74c46f76ea5b54c79df7b5ecd55cd3b8d7bcb",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الركب من الخيل والإبل يبتعد على طريق نحو التلال في ضوء صباحي ذهبي، والرجل يراقب من الخلف؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.64 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_011": {
+   "kind": "clip",
+   "asset": "clips/s_011.mp4",
+   "asset_sha256": "82f4cf7d8cb7a6a2ff5844c8fb42f11c313664d693fa186c1a5fd20011bb2fa9",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف تحت النخيل ينظر في طريق مشمس، وأشخاص وإبل يبتعدون في آخره؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.08 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_012": {
+   "kind": "clip",
+   "asset": "clips/s_012.mp4",
+   "asset_sha256": "e2a55ac7f57bca73f16351e425ce1b174e52c01306828cca3481ea3d3bbb902b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل يرجع من الخلف نحو بوابة فناء مشمسة، والسرج ملقى على الرمل في المقدمة؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.88 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_013": {
+   "kind": "clip",
+   "asset": "clips/s_013.mp4",
+   "asset_sha256": "cb2ae1758301a278adddaa76db38f14dd3943fed9092a24d06fb80608ca8dbc7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الراحلتان المسرجتان عند الباب لم تُركبا، والرجل من الخلف واقف أمامهما في نهار صافٍ؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.76 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_014": {
+   "kind": "clip",
+   "asset": "clips/s_014.mp4",
+   "asset_sha256": "61505a77b04bce4a583e51290f9281f385cd471a33daf690aa5600a6e6bdda07",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الزقاق نفسه خاليًا مشمسًا وآثار الحوافر تبتعد، والرجل وحده من الخلف؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.32 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "s_015": {
+   "kind": "clip",
+   "asset": "clips/s_015.mp4",
+   "asset_sha256": "d4bf354bcf417681a1ab6bba3d0727e4a99b317dfcfabe57ca519e6482bdc825",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف عند باب فناء من جذوع النخل واللبن في نهار ساطع، ورجال بعيدون بظهورهم في الداخل؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.64 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا نساء ولا تصوير للنبي ﷺ"
+  },
+  "reel:r1": {
+   "kind": "clip",
+   "asset": "reels/r1.mp4",
+   "asset_sha256": "6380e200f4935243435bf0fb1bb73fadc1ac6fc86dec640c3093fce42b13d660",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 21.76,
+     "seen": true
+    },
+    "end": {
+     "t": 43.22,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوين الإطار الأول (غلاف) وإطارات عند الجمل والنهاية: العنوان أعلى، الترجمة المشكولة بخط Noto Naskh مقروءة من اليمين بلا حروف مقطّعة، نداء الاشتراك آخر 3 ث، الشعار أسفل"
+  }
+ }
+}

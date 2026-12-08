@@ -29,7 +29,7 @@ def kufi_black(size):
     path = os.path.join(root, "assets", "fonts", "NotoKufiArabic[wght].ttf")
     if not os.path.isfile(path):
         path = envpaths.font(bold=True)
-    font = ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.BASIC)
+    font = envpaths.arfont(size, path=path)  # bidicheck: لا استدعاء مباشر لـImageFont.truetype
     try:
         font.set_variation_by_axes([900])
     except OSError:

@@ -1,0 +1,46 @@
+name: تفويض يوتيوب — قناة الحكايات المختومة
+description: >
+  يفضّ الإصدار المسوّدة hikayat-upload-auth-1130 (رمز قناة الحكايات UC7ow) في العدّاء وحده،
+  ويصدّر YT_OAUTH_SEALED_JSON مقنّعاً. لا يرجع إلى إصدار yt-oauth ولا إلى سرّ YT_OAUTH_JSON
+  (رمز قناة التاريخ).
+inputs:
+  private_key:
+    description: CONTENT_PRIVATE_KEY
+    required: true
+  gh_token:
+    description: GITHUB_TOKEN
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CONTENT_PRIVATE_KEY: ${{ inputs.private_key }}
+        GH_TOKEN: ${{ inputs.gh_token }}
+      run: |
+        set -euo pipefail
+        d=$(mktemp -d)
+        if ! gh release download hikayat-upload-auth-1130 -p '*.enc' -D "$d" -R "$GITHUB_REPOSITORY"; then
+          echo "⛔ تعذّر جلب إصدار تفويض الحكايات hikayat-upload-auth-1130"
+          rm -rf "$d"
+          exit 1
+        fi
+        if [ ! -s "$d/payload.enc" ] || [ ! -s "$d/key.enc" ]; then
+          echo "⛔ إصدار تفويض الحكايات بلا payload.enc أو key.enc"
+          rm -rf "$d"
+          exit 1
+        fi
+        bash "$GITHUB_WORKSPACE/tools/unseal.sh" "$d" "$d/out" >/dev/null
+        if [ ! -s "$d/out/yt_oauth.json" ]; then
+          echo "⛔ فُضّ الختم بلا yt_oauth.json"
+          rm -rf "$d"
+          exit 1
+        fi
+        v=$(tr -d '\r\n' < "$d/out/yt_oauth.json")
+        echo "::add-mask::$v"
+        for k in refresh_token client_secret client_id; do
+          echo "::add-mask::$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$d/out/yt_oauth.json" "$k")"
+        done
+        echo "YT_OAUTH_SEALED_JSON=$v" >> "$GITHUB_ENV"
+        echo "🔑 تفويض يوتيوب: رمز قناة الحكايات المختوم (hikayat-upload-auth-1130)"
+        rm -rf "$d"

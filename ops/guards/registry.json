@@ -252,18 +252,27 @@
           "check_film_resolution(report[\"format\"]"
         ]
       ]
-    }
-  ],
-  "pending": [
-    {
-      "name": "channel_parity_guard",
-      "branch": "factory/channel-parity-2026-12-02",
-      "note": "إيصالات التكافؤ بين القناتين؛ ينتظر دمج الفرع (لا طلب دمج له بعد). إن ظهر الملف في tools/ دون نقله إلى guards فشل الفحص."
     },
     {
-      "name": "channel_gates",
-      "branch": "factory/channel-parity-2026-12-02",
-      "note": "مشغّل بوابات القناة وإيصالاتها؛ مع الفرع نفسه."
+      "name": "channel_parity_guard",
+      "stage": "إيصالات التكافؤ بين القناتين قبل الرفع",
+      "callers": [
+        [
+          "tools/production_review.py",
+          "channel_parity_guard.assert_export"
+        ]
+      ]
+    },
+    {
+      "name": "source_in_film_gate",
+      "stage": "المصادر في الوصف لا في الفيلم ولا على الشاشة",
+      "callers": [
+        [
+          "tools/channel_gates.py",
+          "source_in_film_gate"
+        ]
+      ]
     }
-  ]
+  ],
+  "pending": []
 }

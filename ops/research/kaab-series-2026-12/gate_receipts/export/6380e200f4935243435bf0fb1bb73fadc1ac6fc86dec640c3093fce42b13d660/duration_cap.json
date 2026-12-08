@@ -1,0 +1,16 @@
+{
+  "gate": "duration_cap",
+  "channel": "hikayat",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "r1.mp4": "6380e200f4935243435bf0fb1bb73fadc1ac6fc86dec640c3093fce42b13d660",
+    "report": "b5caae7dbce536d4cbd49746e5249bc1b43f3909ef4d0bdd465c7bae47ac8c0b"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T18:47:34+0100",
+  "note": ""
+}

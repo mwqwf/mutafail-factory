@@ -2,9 +2,9 @@
   "inputs": {
     "script.md": "b231fd6a5bb06cb5aba136129290f80cbdb7c89e58b5078c128eb51ba7c0020a",
     "blocks.json": "08c40659233c28990d098b517d589fa7cbd1d83415311b43c61d028a93c8b1a9",
-    "publish.json": "98c559befb94cc4db42871351c6da607a61c6e77adeecdde632e0c4b97a5e4d2",
-    "thumbs.json": "2bba4f4397e44bb8569cf36bd7df6deec8683bb23817d01dfff18e3faf5b198a",
-    "titles.json": "f46cb6a3c4ae86d3d9b98e78c4600370850b49668f3669c36743d6815c8bff4e",
+    "publish.json": "e48b52410de00fee434ef7a8ddf1338058416809995940cce645e0d381a72f77",
+    "thumbs.json": "6723b31cc09b83677f78416b27e7ea982252f12551cef77ce4a3c4d767ba59c1",
+    "titles.json": "fbfb9827077d48296ef03eac0999c1889e2e2fe65ccc4347bdcecee4cbdda9bf",
     "reels.json": "bc5ccafa5419a21f1c19fab486236ce6065e4e67b75859c65b51cdf9c3dba9a7",
     "lexical_review.json": "f38d4e907355f42d104461da20ee932363df27eb37aecaf31cafa19810be0817",
     "meta.md": "0cc818ac4affd3bf30094396fa7d8bff43b84fc3e9bb3b841ea9492f248c07b5",
@@ -36,5 +36,5 @@
     "sources_not_in_film": true,
     "sources_in_description": true
   },
-  "at": "2026-12-08T16:57:48+00:00"
+  "at": "2026-12-08T17:47:28+00:00"
 }

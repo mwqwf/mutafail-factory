@@ -1,0 +1,77 @@
+{
+ "d_002": {
+  "id": "d_002",
+  "ok": true,
+  "input_sha256": "e1d554a3fdf3937709d958c13f549ab8419e0351136693765a9fce7df0272666"
+ },
+ "d_003": {
+  "id": "d_003",
+  "ok": true,
+  "input_sha256": "8aed95aa220877ecb9d9869167b38833264744ecc63c352b94277bac8df73b91"
+ },
+ "d_001": {
+  "id": "d_001",
+  "ok": true,
+  "input_sha256": "bae667ff44a5c7f244ceca15223d9bd2c097d4ceefe432bcc0a8c6318bbbc899"
+ },
+ "d_004": {
+  "id": "d_004",
+  "ok": true,
+  "input_sha256": "57c8c90e9cefc173f0d7633b12d13b659a30cf0fa3ab3a2835e0779ee922d8c7"
+ },
+ "d_006": {
+  "id": "d_006",
+  "ok": true,
+  "input_sha256": "c2063b053d4f0ef3d1cecdd961d9ebe968fc468a78f23639784a5cb1468c33e2"
+ },
+ "d_005": {
+  "id": "d_005",
+  "ok": true,
+  "input_sha256": "6916a9fb80bf1db8bbcf857f1213bce4f40c1e286d1fd39035f05a856c4e3673"
+ },
+ "d_007": {
+  "id": "d_007",
+  "ok": true,
+  "input_sha256": "05928407143873ae79bb2011cfdb927eb87b6b0d43979c3bc94385653f588813"
+ },
+ "d_008": {
+  "id": "d_008",
+  "ok": true,
+  "input_sha256": "3e5598f71b60a584d892a3de0e81b2d4d99444e073537bc7f0f7e1c42ff2725f"
+ },
+ "d_009": {
+  "id": "d_009",
+  "ok": true,
+  "input_sha256": "8a109b442753c49fab5e23e111ec6e46f5c5f9c5f0e0bdc78033d8a6a8fe7842"
+ },
+ "d_010": {
+  "id": "d_010",
+  "ok": true,
+  "input_sha256": "004ba5eec01cb6dc96cfc4834554384fad6d07e9efe52d4669b383cbde227366"
+ },
+ "d_011": {
+  "id": "d_011",
+  "ok": true,
+  "input_sha256": "a237014a5e3e8519940901da9f14c2eeb000cd391e8d8145a1747f6a44e30a78"
+ },
+ "d_012": {
+  "id": "d_012",
+  "ok": true,
+  "input_sha256": "b0e37f1763dd302e783c765a2ec04525669cf608a74a185d1cdad6c8aeccb18e"
+ },
+ "d_013": {
+  "id": "d_013",
+  "ok": true,
+  "input_sha256": "4343b7a1b0052d95b785b0180d38563778a1e97b7d8b34ae9c819ccc65e72725"
+ },
+ "d_014": {
+  "id": "d_014",
+  "ok": true,
+  "input_sha256": "c3a4f6dd17ca37e6cd61425077e6655ea3d20245018636b6cd18753d8bfe7fab"
+ },
+ "d_015": {
+  "id": "d_015",
+  "ok": true,
+  "input_sha256": "6364a9fd5ab6a26597b9912cb048cd436ac2683fc4f1313b617b08cf3c326942"
+ }
+}
