@@ -1,0 +1,15 @@
+{
+  "worker": "grok-kaab-ep4",
+  "revision": "258f0ffeaea03ea6b4405bdca68b4fa1a2ccc210c2827174fa12c98f39d91b3b",
+  "questions": [
+    "death_word",
+    "registry",
+    "title_len",
+    "preprod",
+    "women",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-08T22:47:01+00:00"
+}
