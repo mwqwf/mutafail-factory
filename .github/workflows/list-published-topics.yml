@@ -10,7 +10,7 @@ on:
       - ops/research/series-2026-12/request.json
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   list:
