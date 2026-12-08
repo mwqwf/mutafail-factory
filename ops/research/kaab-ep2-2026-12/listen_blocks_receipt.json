@@ -1,0 +1,6 @@
+{"release":"kaab-ep2-2026-12-08","blocks":15,"checked":15,"flags":0,"unchecked":0,
+ "run":"https://github.com/mwqwf/mutafail-factory/actions/runs/48145841081",
+ "branch":"cursor/listen-fix-kaab-ep2",
+ "models":{"d_001-d_007":"gemini-3.5-flash","d_008-d_015":"gemini-flash-latest"},
+ "fix":"documented nokeys fix: listen model chain (weekly-film.yml step 2) + drip; tools/listen_core.js is the unchanged original",
+ "note":"results' input_sha256 match the release d_*.wav + blocks text; final-mix listen still required once kaab-ep2.mp4 exists"}
