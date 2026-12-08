@@ -1,0 +1,41 @@
+name: جرد مواضيع القناتين
+
+run-name: جرد مواضيع القناتين
+
+# أمر المالك 2026-12-08: جرد كل فيديو على القناتين قبل اقتراح سلسلة ريلز. لا نشر.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ops/research/series-2026-12/request.json
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: تفويض يوتيوب
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client
+      - name: الجرد
+        env:
+          YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
+        run: |
+          set -euo pipefail
+          [ -n "$YT_OAUTH_JSON" ] || { echo "سر النشر غير مضبوط"; exit 1; }
+          mkdir -p out
+          python tools/list_published_topics.py out/published_topics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published_topics
+          path: out/published_topics.json
+          retention-days: 5

@@ -60,6 +60,7 @@
 - 7 طلبات مفتوحة، منها [#49](https://github.com/mwqwf/mutafail-factory/pull/49) منع النشر المكرّر على X و[#48](https://github.com/mwqwf/mutafail-factory/pull/48) الكتابة المتحرّكة بأزمنة الكلمات.
 
 ## السجلّ (الأحدث أولاً، سطر لكل تغيير)
+- 2026-12-08 — جرد القناتين في `ops/research/series-2026-12/published_topics.json` (137 فيديو). الترشيح الأول لسلسلة الريلز: حديث الأبرص والأقرع والأعمى. بلا إنتاج.
 - 2026-12-08 — رُفعت ريلز بدر الثلاثة خاصّة بلا موعد: `HPwgK0THXHM` (15:39:49) و`cbLoC0oUpYk` (15:40:04) و`E_NYB4pg58k` (15:40:18) بتوقيت الجزائر. التشغيل [48083132565](https://github.com/mwqwf/mutafail-factory/actions/runs/48083132565). الربط والجدولة لم يُطلبا في هذا الرفع.
 - 2026-12-08 — ثلاثة ريلز لغزوة بدر على فرع `cursor/badr-reels-2c77` بلا رفع يوتيوب. الصوت `gemini-3.8-flash-tts` بلا احتياط، والإصغاء 36/36 بلا رايات. التصدير بـ`mkreel3d`. حارس الحركة المدفوعة 75٪ يرفض لأن التحريك مجاني وKling/fal مجمّد ولا توليد فيديو بجروك في الجلسة. الفيلم الطويل: `6TtZIMi_WUY`.
 - 2026-12-03 — بوابة ما قبل الإنتاج `tools/preproduction_gate.py` وإيصالها، والإقرار المختبَر `tools/factory_ack.py`، يشترطهما `work_start.check` وأدوات الرسم عبر `envpaths`؛ وحراس 4K والتلفاز `tools/media4k_guard.py` بقيم من توصيات يوتيوب الرسمية ومصادرها في `tools/data/media4k_rules.json`.
