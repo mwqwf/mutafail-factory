@@ -1,15 +1,29 @@
 {
- "slug": "short-arnat-cup-2026-12-04",
+ "slug": "badr-reels-2026-12-08",
  "film": {
-  "id": "epWqFbFtPy0",
-  "title": "صلاح الدين: قصة الكأس التي لم تُنقذ أرناط",
+  "id": "6TtZIMi_WUY",
+  "title": "غزوة بدر: خرجوا لقافلة… فوجدوا الجيش",
   "publishAt": null
  },
  "reels": [
   {
-   "id": "va3xXi7RJJI",
-   "title": "صلاح الدين: قصة الكأس التي لم تُنقذ أرناط",
-   "file": "cup-arnat.mp4",
+   "id": "HPwgK0THXHM",
+   "title": "بعد الكأس… ماذا جرى ليلة بدر؟",
+   "file": "r1.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "cbLoC0oUpYk",
+   "title": "غزوة بدر: أي الصفين ثبت عند البئر؟",
+   "file": "r2.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "E_NYB4pg58k",
+   "title": "بئر بدر بعد الغبار… كيف بدأت؟",
+   "file": "r3.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
