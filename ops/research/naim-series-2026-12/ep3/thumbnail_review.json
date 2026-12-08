@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة نعيم 3)",
+ "inspected_at": "2026-12-08",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل واحد من الخلف أمام نار كبيرة وسط خيام معسكر قريش تحت قمر ساطع",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «نار سفيان» مقروء، مشهد مضيء صافٍ، لا وجه لأحد، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل من الخلف بعباءة يشير بذراعه نحو حصن بني قريظة والنخيل ونار",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «ندم قريظة» مقروء، لا وجه لأحد (ظهر نعيم فقط)، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "زعيم قريش من الخلف بثوب مذهّب يرفع كفه بالإسكات أمام نار وخيمة",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 160 بكسل: النص الأصفر «اكتم علينا» مقروء، لا وجه ظاهر، لا نساء ولا وجوه صحابة ولا نص قرآني ولا دم ولا شعار؛ المشهد مضيء"
+  }
+ ]
+}
