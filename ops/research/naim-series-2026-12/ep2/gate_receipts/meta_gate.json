@@ -1,0 +1,24 @@
+{
+  "gate": "meta_gate",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "blocks.json": "95a4b3443a2ac78a95fdaa032d58205a22b5a48e3355236bcb2f9dffaeafe35a",
+    "publish.json": "d28a718b76ef14e94bb2a7465f1cd0f63de74808e7d5803ed489957e87d902cf",
+    "thumbs.json": "5061625f29208582b6472aac119941dc03f39ad18b880f25d75e351c2d32d15d",
+    "reels.json": "5e213bf9f2ed4a907de7391d9b8b45e54abeeb20f1fb711caee7644781533653",
+    "shotlist.json": "076f16533e0d7ac44a7067b7a7dabbba1ced346e90c886243c637f88cd659289",
+    "script.md": "4d9d95b68f23c045ba5fb6b1b82231e24dbebd1b725fc2d1de87bf8517b1fca6",
+    "sources.md": "f72d574fbbd5c2d8f92a13edef22a2e1fc23dce309f9dcd518b04bb14cb6e7ca",
+    "meta.md": "ad61bb520bae49c03de7f3af5180d27f480cd1685a8fb346016f5ee195aaaac9",
+    "production_plan.md": "34202ef22e2ce778dd2e100a5946a589c77c895498446485c9f13966c50c5bab",
+    "production_review.json": "892539ccb33f1aa9712af374c65d246b9e584c3fa3ffe02d64603f7c2dccbf08"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-08T18:27:49+0100",
+  "note": ""
+}
