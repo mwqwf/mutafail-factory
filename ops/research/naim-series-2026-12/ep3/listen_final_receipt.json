@@ -1,0 +1,12 @@
+{
+ "target": "naim-ep3.mp4",
+ "sha256": "d363e24c1d22799bd394bd59998dcefa1eaae9f5fb2da2be4a1d86c00ceabcaa",
+ "blocks": 15, "checked": 15, "flags": 0, "unchecked": 0,
+ "runs": [
+  {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48131099009", "blocks": "d_001-d_005", "model": "gemini-3.5-flash", "result": "ok"},
+  {"url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48140570894", "blocks": "d_006-d_013 gemini-3.5-flash; d_014-d_015 gemini-flash-latest", "result": "ok", "branch": "cursor/listen-fix-2026-12-08",
+   "fix": "documented nokeys fix: listen model chain (weekly-film.yml step 2) + drip after PerDay rest (tts_quota_diagnosis section 9); branch-local wrapper, tools/listen_core.js unchanged"}
+ ],
+ "export_parity_step": "success in run 48140570894 (artifact naim-ep3-final-gates)",
+ "local_crosscheck": "mix_vs_source envelope correlation 0.90-0.98, all 15 blocks speech inside window (no ASR)"
+}
