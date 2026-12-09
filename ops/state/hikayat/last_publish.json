@@ -1,29 +1,15 @@
 {
- "slug": "khandama-hikayat-2026-12",
+ "slug": "kaab-ep5-2026-12",
  "film": {
-  "id": "WkN56Db612M",
-  "title": "وقف عكرمة في طريق خالد بن الوليد يوم فتح مكة",
+  "id": null,
+  "title": "قصة كعب: اعتزل ولا تطلق؟",
   "publishAt": null
  },
  "reels": [
   {
-   "id": "0KNw3IlTtgY",
-   "title": "دخل خالد من أسفل مكة… ماذا بقي؟",
+   "id": "HVBEKSwVKsg",
+   "title": "قصة كعب: اعتزل ولا تطلق؟",
    "file": "r1.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "b7WTc4K_-5I",
-   "title": "انفرد رجلان عن خالد… ماذا جرى؟",
-   "file": "r2.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "-nL-TaH_McM",
-   "title": "كانا في صف واحد يوم أحد… فماذا الآن؟",
-   "file": "r3.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
