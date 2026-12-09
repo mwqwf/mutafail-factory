@@ -1,0 +1,49 @@
+name: إصغاء حلقة نعيم السابعة
+
+on:
+  push:
+    paths:
+      - ops/research/naim-series-2026-12/ep7/listen.request
+
+permissions:
+  contents: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الإصغاء
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LISTEN_DRIP_MIN: "28"
+          LISTEN_REST_MIN: "6"
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          mkdir -p proj/audio
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+          req=json.load(open("ops/research/naim-series-2026-12/ep7/listen.request"))
+          blocks=json.load(open("ops/research/naim-series-2026-12/ep7/blocks.json"))
+          only=set(req.get("only") or [])
+          if only:
+              blocks=[b for b in blocks if b["id"] in only]
+          Path("proj/blocks.json").write_text(json.dumps(blocks, ensure_ascii=False, indent=1), encoding="utf-8")
+          print([b["id"] for b in blocks])
+          PY
+          REL=$(python3 -c "import json; print(json.load(open('ops/research/naim-series-2026-12/ep7/listen.request')).get('release','naim-ep7-20261208-voice'))")
+          gh release download "$REL" -D /tmp/voice --clobber
+          cp /tmp/voice/d_*.wav proj/audio/
+          # غلاف tools/listen.js: سلسلة النماذج ثم استراحة بين الجولات. لا إعادة خارج هذا الشوط.
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naim-ep7-listen
+          path: proj/listen_results.json

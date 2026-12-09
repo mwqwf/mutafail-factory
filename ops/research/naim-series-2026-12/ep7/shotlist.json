@@ -1,0 +1,154 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable, he steps into a bright enemy camp"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright moonlight and leaning flames, the plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable walks in the wind"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright camp, the plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable is the one who moves"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, seated men stay still, the plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable stands apart, no face"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable, he passes behind them, features never shown"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Abu Sufyan face visible as he warms his back, the newcomer only a plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable",
+  "permitted_visible_subject": "Abu Sufyan"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright moon and a high fire fill the frame, readable camp, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable at the edge"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable, he listens beside the bright fire, face hidden"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, a pot rocks and a flame sinks, well lit and readable"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright firelight, Abu Sufyan face visible as he rises to leave, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable stays behind",
+  "permitted_visible_subject": "Abu Sufyan"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable, his hand stays hidden, he does not raise a bow"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable, he walks through bright cold air, face hidden"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, plain wool cloak, seen strictly from behind, no face, no features, bright high-key moonlight and firelight filling the frame, well lit, vivid and readable, he walks back out of the bright camp"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright moonlight, distant riders leave toward open sand, well lit"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "night",
+  "subject": "vertical 9:16 frame, bright empty campfires still readable, the camp is leaving"
+ }
+]
