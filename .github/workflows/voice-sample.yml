@@ -15,7 +15,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -61,3 +61,51 @@ jobs:
         run: |
           gh release view "$SLUG-voice" >/dev/null 2>&1 || gh release create "$SLUG-voice" --draft --title "$SLUG — عيّنة الصوت" --notes "قارن بالأذن ثم اختر"
           gh release upload "$SLUG-voice" out/*.mp3 out/durations.txt --clobber
+      - name: حفظ ملفات الصوت
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-wavs
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            p_*/audio
+            out
+      - name: الإصغاء
+        if: env.SLUG != ''
+        run: |
+          set -euo pipefail
+          rm -rf listen && mkdir -p listen/audio
+          python3 - << 'PY'
+          import json, os, shutil
+          from pathlib import Path
+          slug = os.environ["SLUG"]
+          d = json.load(open(f"ops/voice/{slug}.json", encoding="utf-8"))
+          blocks = d["variants"]["film"] if "film" in d["variants"] else next(iter(d["variants"].values()))
+          Path("listen/blocks.json").write_text(json.dumps(blocks, ensure_ascii=False), encoding="utf-8")
+          src = Path("p_film/audio") if Path("p_film/audio").is_dir() else next(Path(".").glob("p_*/audio"))
+          for w in src.glob("*.wav"):
+              shutil.copy(w, Path("listen/audio") / w.name)
+          print("wavs", len(list(Path("listen/audio").glob("*.wav"))))
+          PY
+          node tools/listen.js listen 4 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+          p = Path("listen/listen_results.json")
+          if not p.exists():
+              raise SystemExit("لا نتيجة إصغاء")
+          res = json.loads(p.read_text())
+          flags = [i for i,v in res.items() if isinstance(v, dict) and v.get("ok") is False]
+          skipped = [i for i,v in res.items() if not isinstance(v, dict) or not isinstance(v.get("ok"), bool)]
+          print("رايات", len(flags), "لم يُفحص", len(skipped))
+          if flags or skipped:
+              raise SystemExit(1)
+          PY
+      - name: حفظ نتيجة الإصغاء
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-listen
+          if-no-files-found: warn
+          path: listen/listen_results.json
