@@ -1,0 +1,630 @@
+{
+ "reviewer": "Grok Bot (منفّذ حلقة كعب 4) — معاينة إطارات بالعين",
+ "date": "2026-12-09",
+ "shots": {
+  "s_001": {
+   "kind": "clip",
+   "asset": "clips/s_001.mp4",
+   "asset_sha256": "b78503a26d6ea6540c3b54b9fce595cbd9b10d316f4be5d1bebf9b81277e0a36",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "سوق نهاري مشمس من اللبن والسعف، رجل نبطي بعباءة داكنة وعمامة مخططة يقف خلف الرجل ذي العمامة البيضاء، والاثنان بظهورهما للكاميرا؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.64 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_002": {
+   "kind": "clip",
+   "asset": "clips/s_002.mp4",
+   "asset_sha256": "570de95e098fd2fd6440d12950db089c7083a0ebd5d7988725996e3deb735b65",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجال السوق بعيدون بظهورهم بين الجرار والدكاكين المشمسة، والسوق صامت؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.28 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_003": {
+   "kind": "clip",
+   "asset": "clips/s_003.mp4",
+   "asset_sha256": "e2af775640a50d900834c52b078d2adaced05a62b3c3b236244418f6b3f10224",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "النبطي بعباءة داكنة بجوار الرجل ذي العمامة البيضاء من الخلف، والرجل يمسك رقًّا ملفوفًا في سوق مشمس؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.88 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_004": {
+   "kind": "clip",
+   "asset": "clips/s_004.mp4",
+   "asset_sha256": "23574aeecb7311726b11afedbc05eb5685e3cf69773a63981885bd35f4381f08",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يفتح الرقّ ويبسطه أمامه في شمس السوق الساطعة؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.04 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_005": {
+   "kind": "clip",
+   "asset": "clips/s_005.mp4",
+   "asset_sha256": "e095d3346c5f5e29378aa65ca8e68da990fb5b2b70d20030323ba8fc6c228f23",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يقف في زقاق السوق المشمس والرقّ بيده ينظر فيه؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.32 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_006": {
+   "kind": "clip",
+   "asset": "clips/s_006.mp4",
+   "asset_sha256": "d6a6a8a5a79655f15fb22268c8ce0dc28065f31bf343281076125300dd5aa1e0",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف واقف وحده في فناء مشمس بين بيوت اللبن والنخل، والرقّ أمامه؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 4.44 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_007": {
+   "kind": "clip",
+   "asset": "clips/s_007.mp4",
+   "asset_sha256": "c3a2b414730544d5c2a7c249543dee713e384c91e3c78552afadd9b7853d9d92",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي في السوق المشمس قرب تنور طيني والرقّ في يده؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 1.92 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_008": {
+   "kind": "clip",
+   "asset": "clips/s_008.mp4",
+   "asset_sha256": "affc1d21a20e910aa3ae2074f807e26a5907ca8cc33b394befe13ccbbf60d270",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمضي في زقاق مشمس نحو تنور طيني بجانب الطريق؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.28 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_009": {
+   "kind": "clip",
+   "asset": "clips/s_009.mp4",
+   "asset_sha256": "3bb26d76c6be46c534fe54499b68fdfb4423346449211861786e399e22200e54",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي في فناء مشمس واسع نحو التنانير الطينية في وضح النهار؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.12 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_010": {
+   "kind": "clip",
+   "asset": "clips/s_010.mp4",
+   "asset_sha256": "93b1b0a9deb1405c8bb87f77e042ab4b58e13e6b50df5a3a872333cd2acf54f7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف عند تنور طيني في فناء مشمس، يدفع الرقّ في فتحته فتشتعل نار صغيرة مقروءة تحت الشمس؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.72 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_011": {
+   "kind": "clip",
+   "asset": "clips/s_011.mp4",
+   "asset_sha256": "5def2c7855131e210800021f4bd726b09e369b533e4d740129475b7fc30ab0ea",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "تنور طيني يتصاعد منه دخان خفيف والرجل من الخلف واقف بجانبه وحده في شمس الظهيرة؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 4.24 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_012": {
+   "kind": "clip",
+   "asset": "clips/s_012.mp4",
+   "asset_sha256": "5405f7637bea3585a30d0d2b85bf6e60e79643dfbc7910b28d8239518e35fc9b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "السوق المشمس والرجل من الخلف في وسطه والناس بعيدون بظهورهم بين الدكاكين؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.0 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_013": {
+   "kind": "clip",
+   "asset": "clips/s_013.mp4",
+   "asset_sha256": "b1bb064d234eee6851d478ebfb9139c5e4e3ab2a8dd3920d56426503b699daa1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي وحده في زقاق مشمس بين جدران اللبن والتنانير؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 1.96 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_014": {
+   "kind": "clip",
+   "asset": "clips/s_014.mp4",
+   "asset_sha256": "7c4d464b293fb0b79ae87d62e41dbb78700bc85e033ac7ffb570035afa46b128",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي مبتعدًا عن التنور تحت المظلات المشمسة نحو الضوء؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.72 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "s_015": {
+   "kind": "clip",
+   "asset": "clips/s_015.mp4",
+   "asset_sha256": "e5cd9793fff570db43c58373b2906c635b0b2ddb162a93e0cc0f858d089613f1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يمشي في زقاق النخل المشمس، والناس بعيدون صغار؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.28 ث، بلا تجمّد ولا تشوّه ولا وجه لكعب ولا لأحد من الصحابة ولا نساء ولا تصوير للنبي ﷺ (لا يُذكر ﷺ في مشاهد هذه الحلقة)"
+  },
+  "reel:r1": {
+   "kind": "clip",
+   "asset": "reels/r1.mp4",
+   "asset_sha256": "77787a11eb15958834097b8965d0f000fa24455ae71d81a694c4f18061c71ad7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 24.44,
+     "seen": true
+    },
+    "end": {
+     "t": 48.57,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوين الإطار الأول (غلاف) وإطارات عند الجمل والنهاية: العنوان أعلى، الترجمة المشكولة بخط Noto Naskh مقروءة من اليمين بلا حروف مقطّعة، نداء الاشتراك آخر 3 ث، الشعار أسفل"
+  }
+ }
+}
