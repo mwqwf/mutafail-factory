@@ -1,0 +1,24 @@
+{
+  "gate": "sources_not_in_film",
+  "channel": "history",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "blocks.json": "4f2630fb7b313088b3a45fe8ba19c7788044aca6533ee2ba0fdfa7fb90f5a5d6",
+    "publish.json": "7744fe2f0146a5435b3a18c1eee1439adab2bcc754bdaae7eb41f616a1d4a54a",
+    "thumbs.json": "2727278ba8bb234f43f713de6a7bd0388e8c989332802f9eb26c62f9ef7edcfa",
+    "reels.json": "50a2bd7e6e0e9b334b2daed58da8ce1b691a0de00bca6b2abbd36b2f031ea5e8",
+    "shotlist.json": "9456871ae3ffd784f98774edf0573a371d969bd426e596f6e17d0b250e34de1f",
+    "script.md": "3858b87b0dbdb33905c81d8230011dc385856143bd9c0c6e26eae762780e9f78",
+    "sources.md": "9a3e7492be3eb3d2e8196135d287e762e956b5d648495500c93fda8ea77f3059",
+    "meta.md": "f3922011093ad2a91f39b1508d754660ceb054a98ce38330eb25d57e0259b006",
+    "production_plan.md": "158e5073a393e9866beb5951095bd3503a4c7374d28b2f7360b31e2f4023693d",
+    "production_review.json": "564c3bb4eb2bbe25db7cb3769c31fe4b4cdbed832e3cc5848518019c92daeacc"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-09T03:58:41+0100",
+  "note": ""
+}
