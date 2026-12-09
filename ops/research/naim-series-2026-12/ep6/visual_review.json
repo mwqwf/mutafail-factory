@@ -1,0 +1,513 @@
+{
+ "reviewer": "Grok Bot (منفّذ حلقة نعيم 6) — معاينة إطارات بالعين",
+ "date": "2026-12-08",
+ "shots": {
+  "s_001": {
+   "kind": "clip",
+   "asset": "clips/s_001.mp4",
+   "asset_sha256": "834110f65cd1c92a1c86c467b967011795ba3481619609617c7130a348382a29",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجل واحد بعباءة صوف بنية بقلنسوة من الخلف ينظر إلى نار كبيرة يميل لهبها في الريح، وخيام وجمال تحت قمر بدر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 4.32 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_002": {
+   "kind": "clip",
+   "asset": "clips/s_002.mp4",
+   "asset_sha256": "308a53cdbec1ac3e8ffb11ad370e39c12ee31cbcd6a465b3189d7255ff6cfcc3",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "قمر بدر ساطع وسحب تمر ونار كبيرة في المعسكر، وظهر العباءة في المقدمة، بلا وجوه؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 5.28 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_003": {
+   "kind": "clip",
+   "asset": "clips/s_003.mp4",
+   "asset_sha256": "2d2228d23d0ef305aa7a2df36a8a51d6663bcb3a995bff2505b0f9e1029f30a1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 4.02,
+     "seen": true
+    },
+    "end": {
+     "t": 7.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "نار عظيمة تنحني ألسنتها جانبًا والشرر يتطاير في الريح، ورجل بعمامة جالس من الخلف، تحت قمر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 7.12 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_004": {
+   "kind": "clip",
+   "asset": "clips/s_004.mp4",
+   "asset_sha256": "856f35c1953fed9c667240cf2c52b0fd7b7b9431dd285433d2907577674711f8",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف واقف ويداه داخل عباءته على خطوات من نار تميل، وخيام وفرس أبيض تحت قمر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 5.56 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_005": {
+   "kind": "clip",
+   "asset": "clips/s_005.mp4",
+   "asset_sha256": "e953ca9595b4af85c032a4fd7779dfc3539d96e43a6f0c61cc8f445708a75c12",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "نيران صغيرة في المعسكر تخبو جمرًا في الريح والرمل والخيام مضيئة بالقمر، ورجل جالس من الخلف؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.6 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_006": {
+   "kind": "clip",
+   "asset": "clips/s_006.mp4",
+   "asset_sha256": "c51b6d514e73c9b33071991f0c8e50a06239ff0b187c79d79a26bccd44015972",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "قدور فخار مقلوبة عند نار تميل في الريح، والرجل من الخلف واقف على خطوات لا يمسها، وفرسان بعيدون؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.76 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_007": {
+   "kind": "clip",
+   "asset": "clips/s_007.mp4",
+   "asset_sha256": "e3a00eb9ba03c9f592f31e84b0ef1c474a007d5b17e9640815b192e109ac0c05",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "خيام شعر سوداء تحت قمر بدر والريح تحرك الأطناب والرمل، ورجل بعمامة من الخلف في المقدمة؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.56 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_008": {
+   "kind": "clip",
+   "asset": "clips/s_008.mp4",
+   "asset_sha256": "9646efa990ce07d425093f30057e72b5fc2b46fe9039a66bb6ae2ec00e68c5e4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف يواجه الريح وعباءته ترفرف بين نارين تحت قمر بدر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.72 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_009": {
+   "kind": "clip",
+   "asset": "clips/s_009.mp4",
+   "asset_sha256": "8df91939414872722eca77193c054a7f0cbfe4b9be1f20b77d11a283d4810418",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف واقف ساكنًا عند طرف المعسكر المضاء بالسرج، ورجال جالسون بعيدًا؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.12 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_010": {
+   "kind": "clip",
+   "asset": "clips/s_010.mp4",
+   "asset_sha256": "2e5c04811aeb85b38656972b9b7949fb387eeb058f9d3837c99d1192c6838cc2",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرجل من الخلف ذراعاه داخل عباءته لا يمد يده، ونار تتمايل بجانبه وفرس وجمل تحت قمر ساطع؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.88 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_011": {
+   "kind": "clip",
+   "asset": "clips/s_011.mp4",
+   "asset_sha256": "d4b805f00547a4dbf16b3f67d96312ef87c642c56925a742c6a653b557c4d2f5",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الكاميرا ترتفع من المعسكر والنيران إلى سماء مقمرة خالية فيها القمر والنجوم فقط، والرجل صغير من الخلف؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 3.16 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "s_012": {
+   "kind": "clip",
+   "asset": "clips/s_012.mp4",
+   "asset_sha256": "8885c74296707f3579eed26b51e391a0d441409abe7e8b347a1aba32a8375404",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.02,
+     "seen": true
+    },
+    "end": {
+     "t": 5.84,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "أول ضوء الفجر يتسع فوق المعسكر والرجل من الخلف واقف على كثيب ينتظر؛ فُحصت خمسة إطارات (0–100%) بالعين، والمستعمل منه أول 2.96 ث، بلا تجمّد ولا تشوّه ولا وجه لنعيم ولا نساء"
+  },
+  "reel:r1": {
+   "kind": "clip",
+   "asset": "reels/r1.mp4",
+   "asset_sha256": "a2157cc403f769ae00923bfd944adb67b38fabc2eb37d234b0ac1bef0eadd9fa",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 24.03,
+     "seen": true
+    },
+    "end": {
+     "t": 47.76,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوين الإطار الأول (غلاف) وإطارات عند الجمل والنهاية: العنوان أعلى، الترجمة المشكولة بخط Noto Naskh مقروءة من اليمين بلا حروف مقطّعة، نداء الاشتراك آخر 3 ث، الشعار أسفل"
+  }
+ }
+}
