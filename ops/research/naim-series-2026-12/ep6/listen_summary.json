@@ -1,0 +1,15 @@
+{
+ "flags": 0,
+ "speech_seconds": 47.12,
+ "runs": [
+  {
+   "url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48190355861",
+   "result": "11 بلا راية، وراية تاء في صنعه"
+  },
+  {
+   "url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48194553659",
+   "blocks": "d_004 بعد الإعادة",
+   "result": "بلا راية"
+  }
+ ]
+}
