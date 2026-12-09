@@ -27,7 +27,7 @@
   "actions": [
     {"step": "premiere", "video": "r1", "status": "not_requested"},
     {"step": "title_thumb_test", "video": "r1", "status": "not_requested"},
-    {"step": "related_video", "video": "r1", "status": "not_requested", "note": "الربط بيد المالك من الاستوديو"},
+    {"step": "related_video", "video": "r1", "status": "done_by_owner", "note": "الفيديو ذو الصلة صار الحلقة 4: https://youtu.be/jGW1iC-hVcY"},
     {"step": "pin_comment", "video": "r1", "status": "not_requested"},
     {"step": "cards", "video": "r1", "status": "not_requested"},
     {"step": "end_screen", "video": "r1", "status": "not_requested"},
