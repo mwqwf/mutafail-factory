@@ -17,26 +17,9 @@
   "video_prompt": "Slow low-angle push-in over the sunlit desert wadi at dawn; the small distant mounted group drifts forward, light dust trails, warm sun. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
  },
  {
-  "id": "S002",
-  "blocks": [
-   "d_002"
-  ],
-  "framing": "medium rear",
-  "subject": "Follow a named rider in olive wool from behind as the group descends",
-  "beat": "Identify the protagonist without showing a face",
-  "state": "live",
-  "tag": "live",
-  "kind": "live",
-  "motion": "paid",
-  "generation_id": "grok-imagine:69ad03d8a313532aafdf5da003a8fbd2f0f648af78ff142639be9caf7706b13c",
-  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
-  "clip_file": "clips/S002.mp4",
-  "video_prompt": "Gentle follow from behind the rider in olive wool as his horse steps down the rocky slope; cloak sways, horse mane and tail move. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
- },
- {
   "id": "S003",
   "blocks": [
-   "d_003"
+   "d_002"
   ],
   "framing": "wide high",
   "subject": "Cut away from the wadi to the volcanic shoulder of al-Khandama",
@@ -53,7 +36,7 @@
  {
   "id": "S004",
   "blocks": [
-   "d_004"
+   "d_003"
   ],
   "framing": "medium rear",
   "subject": "An anonymous blue-gray rear silhouette is framed apart on the shoulder",
@@ -70,7 +53,7 @@
  {
   "id": "S006",
   "blocks": [
-   "d_005"
+   "d_004"
   ],
   "framing": "medium oblique",
   "subject": "Two back-facing figures appear in the same group, not apart as duelists",
@@ -87,7 +70,7 @@
  {
   "id": "S007",
   "blocks": [
-   "d_006"
+   "d_005"
   ],
   "framing": "wide overhead",
   "subject": "Stone roofs emerge below the foothill in balanced warm daylight",
@@ -104,7 +87,7 @@
  {
   "id": "S008",
   "blocks": [
-   "d_007"
+   "d_006"
   ],
   "framing": "wide overhead",
   "subject": "Unlabeled terrain illustration shows the branching terrain into the basin",
@@ -119,26 +102,9 @@
   "video_prompt": "Very slow overhead drift across the sculpted terrain relief; fine sand grains slide gently in the light; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
  },
  {
-  "id": "S009",
-  "blocks": [
-   "d_008"
-  ],
-  "framing": "wide lateral",
-  "subject": "Tracks across the early basin lead naturally in different directions",
-  "beat": "Make different approaches visually legible",
-  "state": "live",
-  "tag": "live",
-  "kind": "live",
-  "motion": "paid",
-  "generation_id": "grok-imagine:292123c81885f76375a9c71289946436d2196a9eff8d52e292e53adf1746d65d",
-  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
-  "clip_file": "clips/S009.mp4",
-  "video_prompt": "Slow forward glide along the branching tracks in the sunlit basin; light dust drifts over the paths; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
- },
- {
   "id": "S010",
   "blocks": [
-   "d_009"
+   "d_007"
   ],
   "framing": "wide side",
   "subject": "The descending file slows opposite the gathered silhouettes seen at a distance",
@@ -155,7 +121,7 @@
  {
   "id": "S011",
   "blocks": [
-   "d_010"
+   "d_008"
   ],
   "framing": "medium rear",
   "subject": "From just behind the descending file, the opposite crowd occupies the path",
@@ -172,7 +138,7 @@
  {
   "id": "S012",
   "blocks": [
-   "d_011"
+   "d_009"
   ],
   "framing": "wide profile",
   "subject": "Both distant groups remain in a single image with empty space between them",
@@ -189,7 +155,7 @@
  {
   "id": "S013",
   "blocks": [
-   "d_012"
+   "d_010"
   ],
   "framing": "medium rear",
   "subject": "Ikrima’s distinctive blue-gray back silhouette remains among the crowd",
@@ -206,7 +172,7 @@
  {
   "id": "S014",
   "blocks": [
-   "d_013"
+   "d_011"
   ],
   "framing": "wide high",
   "subject": "Sparse red Uhud foothill and a broad plain with no city geometry",
@@ -223,7 +189,7 @@
  {
   "id": "S017",
   "blocks": [
-   "d_014"
+   "d_012"
   ],
   "framing": "wide overhead",
   "subject": "Both colored markers remain on the same side of one plain",
@@ -240,7 +206,7 @@
  {
   "id": "S015",
   "blocks": [
-   "d_015"
+   "d_013"
   ],
   "framing": "detail lateral",
   "subject": "Olive cloth marker by the right wing on an unlabeled historically neutral diagram",
@@ -257,7 +223,7 @@
  {
   "id": "S016",
   "blocks": [
-   "d_016"
+   "d_014"
   ],
   "framing": "detail overhead",
   "subject": "Blue-gray marker on the other wing on the same diagram",
@@ -274,7 +240,7 @@
  {
   "id": "S018",
   "blocks": [
-   "d_017"
+   "d_015"
   ],
   "framing": "wide rear",
   "subject": "Match cut from the plain to the stone-textured lower Meccan passage",
@@ -291,7 +257,7 @@
  {
   "id": "S019",
   "blocks": [
-   "d_018"
+   "d_016"
   ],
   "framing": "medium rear",
   "subject": "A small mounted file follows the back-facing olive rider down the slope",
@@ -308,7 +274,7 @@
  {
   "id": "S020",
   "blocks": [
-   "d_019"
+   "d_017"
   ],
   "framing": "wide side",
   "subject": "Rank and sequence emerge in staggered silhouettes entering the basin",
@@ -325,7 +291,7 @@
  {
   "id": "S021",
   "blocks": [
-   "d_020"
+   "d_018"
   ],
   "framing": "medium rear",
   "subject": "Blue-gray figure stays with his group on an opposite high shadow line",
@@ -342,7 +308,7 @@
  {
   "id": "S023",
   "blocks": [
-   "d_021"
+   "d_019"
   ],
   "framing": "wide side",
   "subject": "Two separate groups in early Meccan landscape now face different ways",
@@ -359,7 +325,7 @@
  {
   "id": "S024",
   "blocks": [
-   "d_022"
+   "d_020"
   ],
   "framing": "wide overhead",
   "subject": "Three unmarked natural approaches into the same basin",
@@ -376,7 +342,7 @@
  {
   "id": "S026",
   "blocks": [
-   "d_023"
+   "d_021"
   ],
   "framing": "wide high",
   "subject": "Another distant back-facing group enters by a different descent",
@@ -393,7 +359,7 @@
  {
   "id": "S025",
   "blocks": [
-   "d_024"
+   "d_022"
   ],
   "framing": "medium rear",
   "subject": "Olive rider and his group continue into the lower passage",
@@ -410,7 +376,7 @@
  {
   "id": "S027",
   "blocks": [
-   "d_025"
+   "d_023"
   ],
   "framing": "wide low",
   "subject": "Foot-level silhouettes move along the rocky wadi bed with heads out of frame",
@@ -427,7 +393,7 @@
  {
   "id": "S028",
   "blocks": [
-   "d_026"
+   "d_024"
   ],
   "framing": "wide rear",
   "subject": "Straight descent from al-Layt, shown as plausible geography, no exact reconstruction",
@@ -444,7 +410,7 @@
  {
   "id": "S052",
   "blocks": [
-   "d_027"
+   "d_025"
   ],
   "framing": "wide high",
   "subject": "Distant residential roofs and doors replace the confrontation landscape",
@@ -454,7 +420,7 @@
  {
   "id": "S053",
   "blocks": [
-   "d_028"
+   "d_026"
   ],
   "framing": "wide high",
   "subject": "Stone rooftops seen from an unoccupied vantage; no depiction of the Prophet or implied human shadow",
@@ -471,7 +437,7 @@
  {
   "id": "S054",
   "blocks": [
-   "d_029"
+   "d_027"
   ],
   "framing": "wide low",
   "subject": "Unoccupied stone entrance receives a widening band of sun; no Prophet or implied human shadow",
@@ -488,7 +454,7 @@
  {
   "id": "S055",
   "blocks": [
-   "d_030"
+   "d_028"
   ],
   "framing": "medium exterior",
   "subject": "A wooden doorway closes, no actors showing their faces",
@@ -498,7 +464,7 @@
  {
   "id": "S056",
   "blocks": [
-   "d_031"
+   "d_029"
   ],
   "framing": "detail exterior",
   "subject": "Close focus on the Himas doorway's plain timber and rough stone",
@@ -515,7 +481,7 @@
  {
   "id": "S029",
   "blocks": [
-   "d_032"
+   "d_030"
   ],
   "framing": "wide high",
   "subject": "The gathered group is visible across the passage, not individual combat",
@@ -532,7 +498,7 @@
  {
   "id": "S030",
   "blocks": [
-   "d_033"
+   "d_031"
   ],
   "framing": "medium rear",
   "subject": "Three recurring silhouettes stand among the gathered men, never isolated or facing camera",
@@ -549,7 +515,7 @@
  {
   "id": "S031",
   "blocks": [
-   "d_034"
+   "d_032"
   ],
   "framing": "medium back",
   "subject": "Muted copper-cloaked man crossing the dim domestic threshold before leaving",
@@ -566,7 +532,7 @@
  {
   "id": "S032",
   "blocks": [
-   "d_035"
+   "d_033"
   ],
   "framing": "detail low",
   "subject": "A plain round leather shield alongside dark fabric on a timber bench, no handling details",
@@ -583,7 +549,7 @@
  {
   "id": "S033",
   "blocks": [
-   "d_036"
+   "d_034"
   ],
   "framing": "medium rear",
   "subject": "Copper wool recedes from the domestic lane into the distant group",
@@ -600,7 +566,7 @@
  {
   "id": "S035",
   "blocks": [
-   "d_037"
+   "d_035"
   ],
   "framing": "wide high",
   "subject": "Expanded width shows entire groups and no individual encounter",
@@ -617,7 +583,7 @@
  {
   "id": "S036",
   "blocks": [
-   "d_038"
+   "d_036"
   ],
   "framing": "wide rear",
   "subject": "Successive silhouettes enter the lower open area with their backs to camera",
@@ -634,7 +600,7 @@
  {
   "id": "S037",
   "blocks": [
-   "d_039"
+   "d_037"
   ],
   "framing": "detail low",
   "subject": "Loose gravel disturbed by passing feet, entirely framed below the knee",
@@ -651,7 +617,7 @@
  {
   "id": "S840",
   "blocks": [
-   "d_040"
+   "d_038"
   ],
   "file": "S024.jpg",
   "framing": "action",
@@ -671,7 +637,7 @@
  {
   "id": "S038",
   "blocks": [
-   "d_041"
+   "d_039"
   ],
   "framing": "wide lateral",
   "subject": "A fork separates two horses from a much larger distant group, never a fighting demonstration",
@@ -688,7 +654,7 @@
  {
   "id": "S040",
   "blocks": [
-   "d_042"
+   "d_040"
   ],
   "framing": "wide high",
   "subject": "The smaller path turns behind an outcrop and the large track vanishes",
@@ -705,7 +671,7 @@
  {
   "id": "S039",
   "blocks": [
-   "d_043"
+   "d_041"
   ],
   "framing": "medium rear",
   "subject": "Two recurring rear silhouettes in matching restrained colors travel within frame together",
@@ -722,7 +688,7 @@
  {
   "id": "S041",
   "blocks": [
-   "d_044"
+   "d_042"
   ],
   "framing": "detail still",
   "subject": "Natural dust hangs over a deliberately empty lane; no wounds, bodies or invented property",
@@ -739,7 +705,7 @@
  {
   "id": "S847",
   "blocks": [
-   "d_045"
+   "d_043"
   ],
   "file": "S034.jpg",
   "framing": "action",
@@ -759,7 +725,7 @@
  {
   "id": "S042",
   "blocks": [
-   "d_046"
+   "d_044"
   ],
   "framing": "wide still",
   "subject": "The previously paired positions now give way to an empty furrow opposite the rock",
@@ -776,7 +742,7 @@
  {
   "id": "S043",
   "blocks": [
-   "d_047"
+   "d_045"
   ],
   "framing": "wide high",
   "subject": "The wider basin and now empty fork share daylight with the main encounter",
@@ -793,7 +759,7 @@
  {
   "id": "S045",
   "blocks": [
-   "d_048"
+   "d_046"
   ],
   "framing": "wide lateral",
   "subject": "Distant silhouettes leave the shoulder on discontinuous paths",
@@ -810,7 +776,7 @@
  {
   "id": "S046",
   "blocks": [
-   "d_049"
+   "d_047"
   ],
   "framing": "wide low",
   "subject": "An emptied rock shelf that had held the gatherers",
@@ -827,7 +793,7 @@
  {
   "id": "S047",
   "blocks": [
-   "d_050"
+   "d_048"
   ],
   "framing": "medium rear",
   "subject": "Copper-robed Himas reaches the stone doorway seen earlier",
@@ -844,7 +810,7 @@
  {
   "id": "S851",
   "blocks": [
-   "d_051"
+   "d_049"
   ],
   "file": "S019.jpg",
   "framing": "action",
@@ -864,7 +830,7 @@
  {
   "id": "S048",
   "blocks": [
-   "d_052"
+   "d_050"
   ],
   "framing": "wide rear",
   "subject": "Blue-grey silhouette moves away from the basin; other silhouettes leave separately",
@@ -883,7 +849,7 @@
  {
   "id": "S852",
   "blocks": [
-   "d_053"
+   "d_051"
   ],
   "file": "S020.jpg",
   "framing": "action",
@@ -903,7 +869,7 @@
  {
   "id": "S049",
   "blocks": [
-   "d_054"
+   "d_052"
   ],
   "framing": "wide high",
   "subject": "Rock shoulder empty, stone town at distance",
@@ -920,7 +886,7 @@
  {
   "id": "S050",
   "blocks": [
-   "d_055"
+   "d_053"
   ],
   "framing": "medium rear",
   "subject": "Blue-gray traveller passes the edge of a sheltered lane alone, face entirely away",
@@ -937,7 +903,7 @@
  {
   "id": "S051",
   "blocks": [
-   "d_056"
+   "d_054"
   ],
   "framing": "wide high",
   "subject": "Empty rocky road reaching the southern horizon, no map of the route",
@@ -954,7 +920,7 @@
  {
   "id": "S059",
   "blocks": [
-   "d_057"
+   "d_055"
   ],
   "framing": "wide maritime",
   "subject": "A plain wooden sail vessel rides an open horizon; no port, chart, modern deck fittings or faces",
@@ -964,7 +930,7 @@
  {
   "id": "S060",
   "blocks": [
-   "d_058"
+   "d_056"
   ],
   "framing": "wide deck",
   "subject": "Rough water rises beyond the deck; people remain tiny and face away",
@@ -981,7 +947,7 @@
  {
   "id": "S061",
   "blocks": [
-   "d_059"
+   "d_057"
   ],
   "framing": "medium rear",
   "subject": "From behind, passengers turn toward the unsettled water, no expressions, cultic objects, or ritual reenactment",
@@ -991,7 +957,7 @@
  {
   "id": "S062",
   "blocks": [
-   "d_060"
+   "d_058"
   ],
   "framing": "medium rear",
   "subject": "Blue-gray silhouette alone is framed from behind beside the vessel's edge",
@@ -1001,7 +967,7 @@
  {
   "id": "S063",
   "blocks": [
-   "d_061"
+   "d_059"
   ],
   "framing": "detail water",
   "subject": "View below the wooden edge: water crossing the edge of the frame, no invented damage",
@@ -1011,7 +977,7 @@
  {
   "id": "S064",
   "blocks": [
-   "d_062"
+   "d_060"
   ],
   "framing": "wide maritime",
   "subject": "The horizon opens wider beside the wake; no port, wreck, or illusion of a falling person",
@@ -1021,7 +987,7 @@
  {
   "id": "S066",
   "blocks": [
-   "d_063"
+   "d_061"
   ],
   "framing": "wide maritime",
   "subject": "Exterior sea horizon reduced to vessel and low light, with no signs, prophets, or on-screen quotations",
@@ -1031,7 +997,7 @@
  {
   "id": "S065",
   "blocks": [
-   "d_064"
+   "d_062"
   ],
   "framing": "medium rear",
   "subject": "Ikrima behind a plain, wet board; windswept loose cloth, no danger reenactment",
@@ -1048,7 +1014,7 @@
  {
   "id": "S859",
   "blocks": [
-   "d_065"
+   "d_063"
   ],
   "file": "S048.jpg",
   "framing": "wide",
@@ -1068,7 +1034,7 @@
  {
   "id": "S067",
   "blocks": [
-   "d_066"
+   "d_064"
   ],
   "framing": "wide comparison",
   "subject": "Match the current coastline silhouette to the distinctive profile of the previously empty Meccan rock shoulder, not claimed as real geography",
@@ -1078,7 +1044,7 @@
  {
   "id": "S057",
   "blocks": [
-   "d_067"
+   "d_065"
   ],
   "framing": "wide edge",
   "subject": "One blue-gray back figure leaves the stone settlement while shutters across a separate lane close",
@@ -1088,7 +1054,7 @@
  {
   "id": "S058",
   "blocks": [
-   "d_068"
+   "d_066"
   ],
   "framing": "medium rear",
   "subject": "The blue-gray figure walks past an empty stone threshold without entering it",
@@ -1098,7 +1064,7 @@
  {
   "id": "S068",
   "blocks": [
-   "d_069"
+   "d_067"
   ],
   "framing": "wide threshold",
   "subject": "Blank stone threshold and door notch, no human or staging of the Prophet",
@@ -1108,7 +1074,7 @@
  {
   "id": "S069",
   "blocks": [
-   "d_070"
+   "d_068"
   ],
   "framing": "wide landscape",
   "subject": "Distant empty road and open entrance, no woman, escort scene, or saints depicted",
@@ -1125,7 +1091,7 @@
  {
   "id": "S044",
   "blocks": [
-   "d_071"
+   "d_069"
   ],
   "framing": "medium still",
   "subject": "Three bands of rock, wide route, narrow route, and empty ground; no people",
@@ -1142,7 +1108,7 @@
  {
   "id": "S034",
   "blocks": [
-   "d_072"
+   "d_070"
   ],
   "framing": "wide lateral",
   "subject": "The early house disappears behind a volcanic alley wall",
@@ -1159,7 +1125,7 @@
  {
   "id": "S070",
   "blocks": [
-   "d_073"
+   "d_071"
   ],
   "framing": "medium rear",
   "subject": "Returning blue-gray silhouette enters plain urban stone street, back never turns",
@@ -1176,7 +1142,7 @@
  {
   "id": "S073",
   "blocks": [
-   "d_074"
+   "d_072"
   ],
   "framing": "medium rear",
   "subject": "Figure in blue-gray moving calmly toward a stone street, then exits the shot without revealing a face",
@@ -1193,7 +1159,7 @@
  {
   "id": "S860",
   "blocks": [
-   "d_075"
+   "d_073"
   ],
   "file": "S003.jpg",
   "framing": "wide",
@@ -1213,7 +1179,7 @@
  {
   "id": "S071",
   "blocks": [
-   "d_076"
+   "d_074"
   ],
   "framing": "wide overhead",
   "subject": "Link back to the abstract Uhud graphic briefly, both colored markers on one side",
@@ -1223,7 +1189,7 @@
  {
   "id": "S072",
   "blocks": [
-   "d_077"
+   "d_075"
   ],
   "framing": "wide high",
   "subject": "Use the distinctive al-Khandama rock shoulder empty",
@@ -1240,7 +1206,7 @@
  {
   "id": "S074",
   "blocks": [
-   "d_078"
+   "d_076"
   ],
   "framing": "wide landscape",
   "subject": "Quiet basin at late light, no distinct modern architecture and no actors",

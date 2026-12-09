@@ -1,0 +1,3087 @@
+{
+ "reviewer": "Grok Bot (منفّذ إعادة بناء الخندمة — الحكايات) — معاينة إطارات بالعين",
+ "date": "2026-12-09",
+ "shots": {
+  "S001": {
+   "kind": "clip",
+   "asset": "clips/S001.mp4",
+   "asset_sha256": "92772ee93d3a01d714c5da4602a2885b5b5c98514fd213dedd77b9f79fe140c3",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.24,
+     "seen": true
+    },
+    "end": {
+     "t": 4.38,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 0.00–4.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: Broad dawn view of the lower wadi; a mounted group appears in its opening؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S003": {
+   "kind": "clip",
+   "asset": "clips/S003.mp4",
+   "asset_sha256": "c40a08847bac50cf2faaab5b25dfcea4b7cfd58fc64942bd6d0d0eb475a4d840",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.54,
+     "seen": true
+    },
+    "end": {
+     "t": 0.98,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 4.48–5.56 ث) من film.mp4 النهائي في أوراق vr/sheet*: Cut away from the wadi to the volcanic shoulder of al-Khandama؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S004": {
+   "kind": "clip",
+   "asset": "clips/S004.mp4",
+   "asset_sha256": "01eadc50da580652b7b3f08db11f3dea754ca9a92866184bd41639a7213fa584",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.22,
+     "seen": true
+    },
+    "end": {
+     "t": 4.34,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 5.56–10.00 ث) من film.mp4 النهائي في أوراق vr/sheet*: An anonymous blue-gray rear silhouette is framed apart on the shoulder؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S006": {
+   "kind": "clip",
+   "asset": "clips/S006.mp4",
+   "asset_sha256": "f6663f1f25c5d683cab3ce3ef0156591945d9c1af5a4703a45c75c040036a910",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.12,
+     "seen": true
+    },
+    "end": {
+     "t": 4.14,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 10.00–14.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: Two back-facing figures appear in the same group, not apart as duelists؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S007": {
+   "kind": "clip",
+   "asset": "clips/S007.mp4",
+   "asset_sha256": "ad5293399ff6e86afb46be8b978edfc93e16556366432793c7c65a448b8c79c8",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.38,
+     "seen": true
+    },
+    "end": {
+     "t": 2.66,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 14.24–17.00 ث) من film.mp4 النهائي في أوراق vr/sheet*: Stone roofs emerge below the foothill in balanced warm daylight؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S008": {
+   "kind": "clip",
+   "asset": "clips/S008.mp4",
+   "asset_sha256": "a7a6e4cca3f1a593fb4fad04f18423718bd1f1d7245ecf7125e504d524af3ed2",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.48,
+     "seen": true
+    },
+    "end": {
+     "t": 2.86,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 17.00–19.96 ث) من film.mp4 النهائي في أوراق vr/sheet*: Unlabeled terrain illustration shows the branching terrain into the basin؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S010": {
+   "kind": "clip",
+   "asset": "clips/S010.mp4",
+   "asset_sha256": "c2785e8b2564dce38a7e8f176dae6d1f961b581df78edae7a0a9386c91d0be10",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.68,
+     "seen": true
+    },
+    "end": {
+     "t": 3.26,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 19.96–23.32 ث) من film.mp4 النهائي في أوراق vr/sheet*: The descending file slows opposite the gathered silhouettes seen at a distance؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S011": {
+   "kind": "clip",
+   "asset": "clips/S011.mp4",
+   "asset_sha256": "032877c778901a5e017cf5e819c946791b5220e09934775dc6994222bd24ed31",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.18,
+     "seen": true
+    },
+    "end": {
+     "t": 2.26,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 23.32–25.68 ث) من film.mp4 النهائي في أوراق vr/sheet*: From just behind the descending file, the opposite crowd occupies the path؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S012": {
+   "kind": "clip",
+   "asset": "clips/S012.mp4",
+   "asset_sha256": "1583fc0fa633f6a45896d02b9faf0041ef874557d02b2d1276cb78b5b43a8f6a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.34,
+     "seen": true
+    },
+    "end": {
+     "t": 2.58,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 25.68–28.36 ث) من film.mp4 النهائي في أوراق vr/sheet*: Both distant groups remain in a single image with empty space between them؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S013": {
+   "kind": "clip",
+   "asset": "clips/S013.mp4",
+   "asset_sha256": "f60e0176202907f1f40daa7fe8207728db6acaebcb8adba71614bdbe2af6282d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.84,
+     "seen": true
+    },
+    "end": {
+     "t": 5.58,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 28.36–34.04 ث) من film.mp4 النهائي في أوراق vr/sheet*: Ikrima’s distinctive blue-gray back silhouette remains among the crowd؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S014": {
+   "kind": "clip",
+   "asset": "clips/S014.mp4",
+   "asset_sha256": "79520a2e8d815ada7c43d49a52b9ffe3a475a0fa030fe92b678b141734c9191e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.98,
+     "seen": true
+    },
+    "end": {
+     "t": 1.86,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 34.04–36.00 ث) من film.mp4 النهائي في أوراق vr/sheet*: Sparse red Uhud foothill and a broad plain with no city geometry؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S017": {
+   "kind": "clip",
+   "asset": "clips/S017.mp4",
+   "asset_sha256": "d6a0d910c4bcdd67b6aecca8ff28aa3910443ccae9bb4d3fd104351d8cd60335",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.32,
+     "seen": true
+    },
+    "end": {
+     "t": 2.54,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 36.00–38.64 ث) من film.mp4 النهائي في أوراق vr/sheet*: Both colored markers remain on the same side of one plain؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S015": {
+   "kind": "clip",
+   "asset": "clips/S015.mp4",
+   "asset_sha256": "603b0e38c77ba1a690689be671c2072facd8afa2ed7fa497a5d4ab53534e9c4c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.58,
+     "seen": true
+    },
+    "end": {
+     "t": 3.06,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 38.64–41.80 ث) من film.mp4 النهائي في أوراق vr/sheet*: Olive cloth marker by the right wing on an unlabeled historically neutral diagram؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S016": {
+   "kind": "clip",
+   "asset": "clips/S016.mp4",
+   "asset_sha256": "c1a0857d2b2cad5cbf8f78a0b59bf98439f4883b0b15476aa59a690dc3ed6c6c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.46,
+     "seen": true
+    },
+    "end": {
+     "t": 2.82,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 41.80–44.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Blue-gray marker on the other wing on the same diagram؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S018": {
+   "kind": "clip",
+   "asset": "clips/S018.mp4",
+   "asset_sha256": "04812dd6963cbe6a0d040e307eb16c8f464cb3c7263a4a5ec38ba8e4dc164e0f",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.74,
+     "seen": true
+    },
+    "end": {
+     "t": 1.38,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 44.72–46.20 ث) من film.mp4 النهائي في أوراق vr/sheet*: Match cut from the plain to the stone-textured lower Meccan passage؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S019": {
+   "kind": "clip",
+   "asset": "clips/S019.mp4",
+   "asset_sha256": "3ccbf448f797d176f0ca0b2504b8582ff4ca671cb7c328c317caa015d5bc1144",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.16,
+     "seen": true
+    },
+    "end": {
+     "t": 2.22,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 46.20–48.52 ث) من film.mp4 النهائي في أوراق vr/sheet*: A small mounted file follows the back-facing olive rider down the slope؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S020": {
+   "kind": "clip",
+   "asset": "clips/S020.mp4",
+   "asset_sha256": "ef6a7d1aa590f34829707b3df7dc9c30453b51d230d633329ebdea9d7c1e8fc4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.86,
+     "seen": true
+    },
+    "end": {
+     "t": 3.62,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 48.52–52.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: Rank and sequence emerge in staggered silhouettes entering the basin؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S021": {
+   "kind": "clip",
+   "asset": "clips/S021.mp4",
+   "asset_sha256": "473e5dd73dab550079e402532b2cb355237533d8d2f8ec1746886284d1584f42",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.46,
+     "seen": true
+    },
+    "end": {
+     "t": 2.82,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 52.24–55.16 ث) من film.mp4 النهائي في أوراق vr/sheet*: Blue-gray figure stays with his group on an opposite high shadow line؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S023": {
+   "kind": "clip",
+   "asset": "clips/S023.mp4",
+   "asset_sha256": "a389adcf286a8a10fc2571904a8662defd98a936bd4eb5d2a7397c006ab9a847",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.58,
+     "seen": true
+    },
+    "end": {
+     "t": 3.06,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 55.16–58.32 ث) من film.mp4 النهائي في أوراق vr/sheet*: Two separate groups in early Meccan landscape now face different ways؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S024": {
+   "kind": "clip",
+   "asset": "clips/S024.mp4",
+   "asset_sha256": "1b161a818214dc737af7af9ba456bbf4b7b7468192a14d9a78aaa5ff42e4888e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.44,
+     "seen": true
+    },
+    "end": {
+     "t": 2.78,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 58.32–61.20 ث) من film.mp4 النهائي في أوراق vr/sheet*: Three unmarked natural approaches into the same basin؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S026": {
+   "kind": "clip",
+   "asset": "clips/S026.mp4",
+   "asset_sha256": "327bcf3c6d1d8598f8a4386e791e818fc71011c15ddfd374e3d15091608c18a4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.7,
+     "seen": true
+    },
+    "end": {
+     "t": 5.3,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 61.20–66.60 ث) من film.mp4 النهائي في أوراق vr/sheet*: Another distant back-facing group enters by a different descent؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S025": {
+   "kind": "clip",
+   "asset": "clips/S025.mp4",
+   "asset_sha256": "1ea22c4f7496de2a1358d458998ff79029ee6169c1bbbe81eb856d794f7bbcea",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.72,
+     "seen": true
+    },
+    "end": {
+     "t": 3.34,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 66.60–70.04 ث) من film.mp4 النهائي في أوراق vr/sheet*: Olive rider and his group continue into the lower passage؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S027": {
+   "kind": "clip",
+   "asset": "clips/S027.mp4",
+   "asset_sha256": "4dbd2267a38a4abc518e7cc376aeb32e320bb1939cb47abb7a183d7c31eef09e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.94,
+     "seen": true
+    },
+    "end": {
+     "t": 3.78,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 70.04–73.92 ث) من film.mp4 النهائي في أوراق vr/sheet*: Foot-level silhouettes move along the rocky wadi bed with heads out of frame؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S028": {
+   "kind": "clip",
+   "asset": "clips/S028.mp4",
+   "asset_sha256": "95aed52d41bebbd8f7a8550572277b437fb9910d5b11dbecf3b21e65dc49f2be",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.14,
+     "seen": true
+    },
+    "end": {
+     "t": 4.18,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 73.92–78.20 ث) من film.mp4 النهائي في أوراق vr/sheet*: Straight descent from al-Layt, shown as plausible geography, no exact reconstruction؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S052": {
+   "kind": "still",
+   "asset": "images/S052.jpg",
+   "asset_sha256": "b5ea55bc21dbecf416f26ddc82c430d9198ae805bf9100131f83913bca654673",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.74,
+     "seen": true
+    },
+    "end": {
+     "t": 7.38,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 78.20–85.68 ث) من film.mp4 النهائي في أوراق vr/sheet*: Distant residential roofs and doors replace the confrontation landscape؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S053": {
+   "kind": "clip",
+   "asset": "clips/S053.mp4",
+   "asset_sha256": "bb3094a85d2b459afe5869dafed4ac6b250e58155dc7f989704a4bf605cbfe07",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.6,
+     "seen": true
+    },
+    "end": {
+     "t": 5.1,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 85.68–90.88 ث) من film.mp4 النهائي في أوراق vr/sheet*: Stone rooftops seen from an unoccupied vantage; no depiction of the Prophet or implied human shadow؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S054": {
+   "kind": "clip",
+   "asset": "clips/S054.mp4",
+   "asset_sha256": "a2ed089f187b7c18decdc52abc4060c6b0e18732392f67860c754ba7cdd16ad1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.6,
+     "seen": true
+    },
+    "end": {
+     "t": 3.1,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 90.88–94.08 ث) من film.mp4 النهائي في أوراق vr/sheet*: Unoccupied stone entrance receives a widening band of sun; no Prophet or implied human shadow؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S055": {
+   "kind": "still",
+   "asset": "images/S055.jpg",
+   "asset_sha256": "6828777e93337ce36985eb0c41b0294838c52ba1835d02dd0d63fde658d9641b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.84,
+     "seen": true
+    },
+    "end": {
+     "t": 3.58,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 94.08–97.76 ث) من film.mp4 النهائي في أوراق vr/sheet*: A wooden doorway closes, no actors showing their faces؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S056": {
+   "kind": "clip",
+   "asset": "clips/S056.mp4",
+   "asset_sha256": "5572227b2f07ccf7229a25d26ef7a5b26694f7bcccfd25d8d0a1efe2bb68ae0e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.98,
+     "seen": true
+    },
+    "end": {
+     "t": 1.86,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 97.76–99.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Close focus on the Himas doorway's plain timber and rough stone؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S029": {
+   "kind": "clip",
+   "asset": "clips/S029.mp4",
+   "asset_sha256": "14bf896c45182d0675ca553a919c4cbdd38cfb72e1fcec21f06b29c30fa0549c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.92,
+     "seen": true
+    },
+    "end": {
+     "t": 3.74,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 99.72–103.56 ث) من film.mp4 النهائي في أوراق vr/sheet*: The gathered group is visible across the passage, not individual combat؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S030": {
+   "kind": "clip",
+   "asset": "clips/S030.mp4",
+   "asset_sha256": "bd965666464ffe822e44834b4dba7a64a4f35fa8e7395a3858cf4fc270f14f9a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.34,
+     "seen": true
+    },
+    "end": {
+     "t": 2.58,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 103.56–106.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: Three recurring silhouettes stand among the gathered men, never isolated or facing camera؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S031": {
+   "kind": "clip",
+   "asset": "clips/S031.mp4",
+   "asset_sha256": "cf1c168c0b0be3c716b98205bc2b3b5d903b3e9dc5589bf2b684d4ae15ef660a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.98,
+     "seen": true
+    },
+    "end": {
+     "t": 5.86,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 106.24–112.20 ث) من film.mp4 النهائي في أوراق vr/sheet*: Muted copper-cloaked man crossing the dim domestic threshold before leaving؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S032": {
+   "kind": "clip",
+   "asset": "clips/S032.mp4",
+   "asset_sha256": "93808340cb31ff90ec31b7b4abaa1c2b1e6591849abfdc8d4fb76d2cadcf6cf1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.58,
+     "seen": true
+    },
+    "end": {
+     "t": 3.06,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 112.20–115.36 ث) من film.mp4 النهائي في أوراق vr/sheet*: A plain round leather shield alongside dark fabric on a timber bench, no handling details؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S033": {
+   "kind": "clip",
+   "asset": "clips/S033.mp4",
+   "asset_sha256": "22ee47330ffc7a34a1809261faa43ee5e347f4636e30aeb1f6053700b74f314c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.76,
+     "seen": true
+    },
+    "end": {
+     "t": 3.42,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 115.36–118.88 ث) من film.mp4 النهائي في أوراق vr/sheet*: Copper wool recedes from the domestic lane into the distant group؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S035": {
+   "kind": "clip",
+   "asset": "clips/S035.mp4",
+   "asset_sha256": "26fbb7f4e8c4fb848bb07effc8ffa5eee134712fa85b31f44dba7b502f4fac0d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.28,
+     "seen": true
+    },
+    "end": {
+     "t": 4.46,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 118.88–123.44 ث) من film.mp4 النهائي في أوراق vr/sheet*: Expanded width shows entire groups and no individual encounter؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S036": {
+   "kind": "clip",
+   "asset": "clips/S036.mp4",
+   "asset_sha256": "f099f833446996e56c7dd16a62d4301623ccaf36e4ced5555e5c95bdcf136d1c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.6,
+     "seen": true
+    },
+    "end": {
+     "t": 3.1,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 123.44–126.64 ث) من film.mp4 النهائي في أوراق vr/sheet*: Successive silhouettes enter the lower open area with their backs to camera؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S037": {
+   "kind": "clip",
+   "asset": "clips/S037.mp4",
+   "asset_sha256": "a5d7a9d62348437383fa20e428792fd558d85fbaad9364ea5c91adbfc35a12c7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.12,
+     "seen": true
+    },
+    "end": {
+     "t": 2.14,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 126.64–128.88 ث) من film.mp4 النهائي في أوراق vr/sheet*: Loose gravel disturbed by passing feet, entirely framed below the knee؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S840": {
+   "kind": "clip",
+   "asset": "clips/S840.mp4",
+   "asset_sha256": "fa5fbbf64222414414a5634ae17e5dbcec889b229fbd2d93d6aa6c55c3a1b055",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.88,
+     "seen": true
+    },
+    "end": {
+     "t": 3.66,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 128.88–132.64 ث) من film.mp4 النهائي في أوراق vr/sheet*: Same still, second move on the clash already shown؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S038": {
+   "kind": "clip",
+   "asset": "clips/S038.mp4",
+   "asset_sha256": "3b8f8b43069b44dcee4d01d09b843c6791baf2ef2033a242eccc81c9776267fd",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.04,
+     "seen": true
+    },
+    "end": {
+     "t": 3.98,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 132.64–136.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: A fork separates two horses from a much larger distant group, never a fighting demonstration؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S040": {
+   "kind": "clip",
+   "asset": "clips/S040.mp4",
+   "asset_sha256": "0be90ac8923c8684babe84c3de02ba4c3a177b9b3f12628ac38b244d51ddb74d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.88,
+     "seen": true
+    },
+    "end": {
+     "t": 3.66,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 136.72–140.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: The smaller path turns behind an outcrop and the large track vanishes؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S039": {
+   "kind": "clip",
+   "asset": "clips/S039.mp4",
+   "asset_sha256": "0c8a430e207362097dbb92fa371ef7436f0fcdb5533b8131a3a5ea01c35ee0d6",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.96,
+     "seen": true
+    },
+    "end": {
+     "t": 3.82,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 140.48–144.40 ث) من film.mp4 النهائي في أوراق vr/sheet*: Two recurring rear silhouettes in matching restrained colors travel within frame together؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S041": {
+   "kind": "clip",
+   "asset": "clips/S041.mp4",
+   "asset_sha256": "c07b7a3b50871ad2b37d11af96fe00fba4b6b06e6f95acff7723953f9843e1ba",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.24,
+     "seen": true
+    },
+    "end": {
+     "t": 2.38,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 144.40–146.88 ث) من film.mp4 النهائي في أوراق vr/sheet*: Natural dust hangs over a deliberately empty lane; no wounds, bodies or invented property؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S847": {
+   "kind": "clip",
+   "asset": "clips/S847.mp4",
+   "asset_sha256": "a78dbad004086565a14e27e0fda9252ed18e18a7900f0124abf2251fa2ae63f6",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.36,
+     "seen": true
+    },
+    "end": {
+     "t": 2.62,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 146.88–149.60 ث) من film.mp4 النهائي في أوراق vr/sheet*: Same still, second move on the clash already shown؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S042": {
+   "kind": "clip",
+   "asset": "clips/S042.mp4",
+   "asset_sha256": "e23ed377ba433067a4b6e352220935c1a1041fee68432611c3db7da9b9270763",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.94,
+     "seen": true
+    },
+    "end": {
+     "t": 1.78,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 149.60–151.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: The previously paired positions now give way to an empty furrow opposite the rock؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S043": {
+   "kind": "clip",
+   "asset": "clips/S043.mp4",
+   "asset_sha256": "27eb8d7becce5b7cad88c24524fe906ac0a926724a34b6557ba527934ff18cca",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.0,
+     "seen": true
+    },
+    "end": {
+     "t": 1.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 151.48–153.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: The wider basin and now empty fork share daylight with the main encounter؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S045": {
+   "kind": "clip",
+   "asset": "clips/S045.mp4",
+   "asset_sha256": "dfdd21f038217126d15fb69a6a116829757dd60da4db15d4df08198a4a82f13b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.48,
+     "seen": true
+    },
+    "end": {
+     "t": 2.86,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 153.48–156.44 ث) من film.mp4 النهائي في أوراق vr/sheet*: Distant silhouettes leave the shoulder on discontinuous paths؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S046": {
+   "kind": "clip",
+   "asset": "clips/S046.mp4",
+   "asset_sha256": "16bb98c35a968f30c64caee80361019bf6d8bed14945f93b38ec427467293c2e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.16,
+     "seen": true
+    },
+    "end": {
+     "t": 2.22,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 156.44–158.76 ث) من film.mp4 النهائي في أوراق vr/sheet*: An emptied rock shelf that had held the gatherers؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S047": {
+   "kind": "clip",
+   "asset": "clips/S047.mp4",
+   "asset_sha256": "e5a1418b756314118a7b68b4ff65129facd3c1079fbb6cb79da4713999509946",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.64,
+     "seen": true
+    },
+    "end": {
+     "t": 3.18,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 158.76–162.04 ث) من film.mp4 النهائي في أوراق vr/sheet*: Copper-robed Himas reaches the stone doorway seen earlier؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S851": {
+   "kind": "clip",
+   "asset": "clips/S851.mp4",
+   "asset_sha256": "0be107c00d6be6012569d693bb7ce717d3df7fed16f49e0b1668e233143b257d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.66,
+     "seen": true
+    },
+    "end": {
+     "t": 3.22,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 162.04–165.36 ث) من film.mp4 النهائي في أوراق vr/sheet*: Same still, second move on the clash already shown؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S048": {
+   "kind": "clip",
+   "asset": "clips/S048.mp4",
+   "asset_sha256": "1291ca006b00813d1a7e709073e7195cef8729e800def2d6c96b1aa7f6c9a1be",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.86,
+     "seen": true
+    },
+    "end": {
+     "t": 3.62,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 165.36–169.08 ث) من film.mp4 النهائي في أوراق vr/sheet*: Blue-grey silhouette moves away from the basin; other silhouettes leave separately؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S852": {
+   "kind": "clip",
+   "asset": "clips/S852.mp4",
+   "asset_sha256": "78d3b411609a3c0ee743ce995fd4edb0c92a5f6a8bd117528401826a143fbbd3",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.82,
+     "seen": true
+    },
+    "end": {
+     "t": 3.54,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 169.08–172.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Same still, second move on the clash already shown؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S049": {
+   "kind": "clip",
+   "asset": "clips/S049.mp4",
+   "asset_sha256": "5ffaa2be88b2dfd8199e22397e845967dfd07d7223886186dfe75eb71e1a63a0",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.42,
+     "seen": true
+    },
+    "end": {
+     "t": 4.74,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 172.72–177.56 ث) من film.mp4 النهائي في أوراق vr/sheet*: Rock shoulder empty, stone town at distance؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S050": {
+   "kind": "clip",
+   "asset": "clips/S050.mp4",
+   "asset_sha256": "f1e0bf5ec0aeff136b97b9e6406a8ef02c0dfc4f85710edf611ad453f837f1dd",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.96,
+     "seen": true
+    },
+    "end": {
+     "t": 3.82,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 177.56–181.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: Blue-gray traveller passes the edge of a sheltered lane alone, face entirely away؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S051": {
+   "kind": "clip",
+   "asset": "clips/S051.mp4",
+   "asset_sha256": "6c54840c7e2d847c5044f429ade0ad4350a56111ba736fa5c7e33b595f5ce436",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.38,
+     "seen": true
+    },
+    "end": {
+     "t": 2.66,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 181.48–184.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: Empty rocky road reaching the southern horizon, no map of the route؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S059": {
+   "kind": "still",
+   "asset": "images/S059.jpg",
+   "asset_sha256": "2552152ceec1d6f7cc158848ce42f483f355da5f1f5e52519ddaa097e43a5d69",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.0,
+     "seen": true
+    },
+    "end": {
+     "t": 1.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 184.24–186.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: A plain wooden sail vessel rides an open horizon; no port, chart, modern deck fittings or faces؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S060": {
+   "kind": "clip",
+   "asset": "clips/S060.mp4",
+   "asset_sha256": "6a67511194091d5535a6e51eaf1f5cd44efe948b67ec3539380d08745626ba29",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.1,
+     "seen": true
+    },
+    "end": {
+     "t": 4.1,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 186.24–190.44 ث) من film.mp4 النهائي في أوراق vr/sheet*: Rough water rises beyond the deck; people remain tiny and face away؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S061": {
+   "kind": "still",
+   "asset": "images/S061.jpg",
+   "asset_sha256": "5103617ad52ba1ac1c2988509dadca574fea340f48fe7623239837f9d77258e6",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.9,
+     "seen": true
+    },
+    "end": {
+     "t": 3.7,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 190.44–194.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: From behind, passengers turn toward the unsettled water, no expressions, cultic objects, or ritual reenactment؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S062": {
+   "kind": "still",
+   "asset": "images/S062.jpg",
+   "asset_sha256": "9aa810ffa631d8c989c6e0835d955cfd9695a6c8273f97f33cfce7c7b0bc2964",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.56,
+     "seen": true
+    },
+    "end": {
+     "t": 5.02,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 194.24–199.36 ث) من film.mp4 النهائي في أوراق vr/sheet*: Blue-gray silhouette alone is framed from behind beside the vessel's edge؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S063": {
+   "kind": "still",
+   "asset": "images/S063.jpg",
+   "asset_sha256": "95cb6dd8406aa83d69acd751b593fc1a945a1d7944190d1634faed4d9ea25de5",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.84,
+     "seen": true
+    },
+    "end": {
+     "t": 1.58,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 199.36–201.04 ث) من film.mp4 النهائي في أوراق vr/sheet*: View below the wooden edge: water crossing the edge of the frame, no invented damage؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S064": {
+   "kind": "still",
+   "asset": "images/S064.jpg",
+   "asset_sha256": "9fe20909c24e567cfb315f36376cc3b9169ee855afc9ce5976ab5965b0e047f4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.22,
+     "seen": true
+    },
+    "end": {
+     "t": 4.34,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 201.04–205.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: The horizon opens wider beside the wake; no port, wreck, or illusion of a falling person؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S066": {
+   "kind": "still",
+   "asset": "images/S066.jpg",
+   "asset_sha256": "08ee12b86c18a936bb6c8632418ca62b298fc15bf6f392aed28580f8b8faea7c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.4,
+     "seen": true
+    },
+    "end": {
+     "t": 2.7,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 205.48–208.28 ث) من film.mp4 النهائي في أوراق vr/sheet*: Exterior sea horizon reduced to vessel and low light, with no signs, prophets, or on-screen quotations؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S065": {
+   "kind": "clip",
+   "asset": "clips/S065.mp4",
+   "asset_sha256": "379da7048728e10cc16261dc5ee62dac1c7560a940c54db37c514bfc81ad7012",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.98,
+     "seen": true
+    },
+    "end": {
+     "t": 3.86,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 208.28–212.24 ث) من film.mp4 النهائي في أوراق vr/sheet*: Ikrima behind a plain, wet board; windswept loose cloth, no danger reenactment؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S859": {
+   "kind": "clip",
+   "asset": "clips/S859.mp4",
+   "asset_sha256": "8fa0a4bb6d31298ec35d87426f891ea76dbe9770cc26165ecc62965a1ee6cd3e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.74,
+     "seen": true
+    },
+    "end": {
+     "t": 5.38,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 212.24–217.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Sea path after the pass؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S067": {
+   "kind": "still",
+   "asset": "images/S067.jpg",
+   "asset_sha256": "eb88461cf1cac6074189f63c1842231608c071a08252d664269b91e94a69d69b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.06,
+     "seen": true
+    },
+    "end": {
+     "t": 2.02,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 217.72–219.84 ث) من film.mp4 النهائي في أوراق vr/sheet*: Match the current coastline silhouette to the distinctive profile of the previously empty Meccan rock shoulder, not clai؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S057": {
+   "kind": "still",
+   "asset": "images/S057.jpg",
+   "asset_sha256": "e917951d39e8186c68ce2a31f643c4b18d809f3b94d0ab2c7cf443a2031cbca2",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.78,
+     "seen": true
+    },
+    "end": {
+     "t": 3.46,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 219.84–223.40 ث) من film.mp4 النهائي في أوراق vr/sheet*: One blue-gray back figure leaves the stone settlement while shutters across a separate lane close؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S058": {
+   "kind": "still",
+   "asset": "images/S058.jpg",
+   "asset_sha256": "ddd32921bcdd2822f8434d1b8bfc109f5cc11072d63234f86ae9af62533686e3",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.02,
+     "seen": true
+    },
+    "end": {
+     "t": 1.94,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 223.40–225.44 ث) من film.mp4 النهائي في أوراق vr/sheet*: The blue-gray figure walks past an empty stone threshold without entering it؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S068": {
+   "kind": "still",
+   "asset": "images/S068.jpg",
+   "asset_sha256": "be0a857e5c97f1e32fcba5622e8c8a0b788f2916ea38978acf3a0db4e15af722",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.5,
+     "seen": true
+    },
+    "end": {
+     "t": 2.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 225.44–228.44 ث) من film.mp4 النهائي في أوراق vr/sheet*: Blank stone threshold and door notch, no human or staging of the Prophet؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S069": {
+   "kind": "clip",
+   "asset": "clips/S069.mp4",
+   "asset_sha256": "4a4edbfc6adb940e1acbbef1d02c764410f0b1737254e9cb6cde0d81bbbd3de6",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.26,
+     "seen": true
+    },
+    "end": {
+     "t": 6.42,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 228.44–234.96 ث) من film.mp4 النهائي في أوراق vr/sheet*: Distant empty road and open entrance, no woman, escort scene, or saints depicted؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S044": {
+   "kind": "clip",
+   "asset": "clips/S044.mp4",
+   "asset_sha256": "e0c9625e529d0d5cb1f00575d65b09fdd3fea958769785aaa377fff2041c14c9",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 0.76,
+     "seen": true
+    },
+    "end": {
+     "t": 1.42,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 234.96–236.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: Three bands of rock, wide route, narrow route, and empty ground; no people؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S034": {
+   "kind": "clip",
+   "asset": "clips/S034.mp4",
+   "asset_sha256": "3bc23b9fcaa78c5b9cef16d2dcdd7e0e6e490719f5263c5cbf05cf013163c359",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.08,
+     "seen": true
+    },
+    "end": {
+     "t": 2.06,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 236.48–238.64 ث) من film.mp4 النهائي في أوراق vr/sheet*: The early house disappears behind a volcanic alley wall؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S070": {
+   "kind": "clip",
+   "asset": "clips/S070.mp4",
+   "asset_sha256": "bf6c5c26d848b39a5029831b951f849017253fd2fbc1e588fca0cb72bcc2fbb1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.7,
+     "seen": true
+    },
+    "end": {
+     "t": 3.3,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 238.64–242.04 ث) من film.mp4 النهائي في أوراق vr/sheet*: Returning blue-gray silhouette enters plain urban stone street, back never turns؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S073": {
+   "kind": "clip",
+   "asset": "clips/S073.mp4",
+   "asset_sha256": "78e9edfb78614d7de78aa05b443932a696b3f3eaecf6805e2b649dcdb72d7f08",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.84,
+     "seen": true
+    },
+    "end": {
+     "t": 5.58,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 242.04–247.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Figure in blue-gray moving calmly toward a stone street, then exits the shot without revealing a face؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S860": {
+   "kind": "clip",
+   "asset": "clips/S860.mp4",
+   "asset_sha256": "f4a16b4d359ba667459ce58435ed48f2ec40baa1d3659fae020b7b1280ef3088",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 1.2,
+     "seen": true
+    },
+    "end": {
+     "t": 2.3,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 247.72–250.12 ث) من film.mp4 النهائي في أوراق vr/sheet*: Return to the pass؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S071": {
+   "kind": "still",
+   "asset": "images/S071.jpg",
+   "asset_sha256": "ec9cbf76b7687f07608884116c143ab38eb6e03177cd13efcb787b4169f0884f",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.3,
+     "seen": true
+    },
+    "end": {
+     "t": 4.5,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 250.12–254.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Link back to the abstract Uhud graphic briefly, both colored markers on one side؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S072": {
+   "kind": "clip",
+   "asset": "clips/S072.mp4",
+   "asset_sha256": "a7979d12112ed71da2022f89b8d9d1617ad6d685b23e364d8333d8200c4105d7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.38,
+     "seen": true
+    },
+    "end": {
+     "t": 4.66,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 254.72–259.48 ث) من film.mp4 النهائي في أوراق vr/sheet*: Use the distinctive al-Khandama rock shoulder empty؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "S074": {
+   "kind": "clip",
+   "asset": "clips/S074.mp4",
+   "asset_sha256": "59e6f482891208c9cfd9ecd4031e04f7f821eb6e7dd9df8089964799dc955030",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.62,
+     "seen": true
+    },
+    "end": {
+     "t": 5.14,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت 3 إطارات (بداية/وسط/نهاية نافذة اللقطة 259.48–264.72 ث) من film.mp4 النهائي في أوراق vr/sheet*: Quiet basin at late light, no distinct modern architecture and no actors؛ لا وجوه صحابة ولا نساء ولا دم ولا نص؛ ما يظهر في إطار النهاية من تراكب هو انتقال الذوبان إلى اللقطة التالية"
+  },
+  "reel:r1": {
+   "kind": "clip",
+   "asset": "reels/r1.mp4",
+   "asset_sha256": "65be9c0d1267edefd3f0fb8d2d01cf0de87ea945afd99eac3d331d7e32867d15",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 15.37,
+     "seen": true
+    },
+    "end": {
+     "t": 30.44,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "9:16 1080×1920: الإطار الأول غلاف بعنوان الريل أعلى، ترجمة الجملة وسطًا، شعار الحكايات أسفل الوسط طوال الريل، ونداء «اشترك في القناة» و«والفيلم كاملًا في الوصف» آخره؛ عوين وسط كل جملة بالعين؛ لا اقتصاص يقطع فارسًا أو يدًا"
+  },
+  "reel:r2": {
+   "kind": "clip",
+   "asset": "reels/r2.mp4",
+   "asset_sha256": "dacc64a4ed75fc4c413a5f39ba0c8bb14319141649ed27cf32421cc17fc06e82",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 24.32,
+     "seen": true
+    },
+    "end": {
+     "t": 48.34,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "9:16 1080×1920: الإطار الأول غلاف بعنوان الريل أعلى، ترجمة الجملة وسطًا، شعار الحكايات أسفل الوسط طوال الريل، ونداء «اشترك في القناة» و«والفيلم كاملًا في الوصف» آخره؛ عوين وسط كل جملة بالعين؛ لا اقتصاص يقطع فارسًا أو يدًا"
+  },
+  "reel:r3": {
+   "kind": "clip",
+   "asset": "reels/r3.mp4",
+   "asset_sha256": "7b608ddf31c68425491b08d942ef805d10674d7158e51c269f322f80f7da112c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.04,
+     "seen": true
+    },
+    "mid": {
+     "t": 16.3,
+     "seen": true
+    },
+    "end": {
+     "t": 32.3,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "9:16 1080×1920: الإطار الأول غلاف بعنوان الريل أعلى، ترجمة الجملة وسطًا، شعار الحكايات أسفل الوسط طوال الريل، ونداء «اشترك في القناة» و«والفيلم كاملًا في الوصف» آخره؛ عوين وسط كل جملة بالعين؛ لا اقتصاص يقطع فارسًا أو يدًا"
+  }
+ }
+}

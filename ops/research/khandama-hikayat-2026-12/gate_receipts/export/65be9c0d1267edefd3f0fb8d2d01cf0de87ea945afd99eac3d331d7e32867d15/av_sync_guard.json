@@ -1,0 +1,16 @@
+{
+  "gate": "av_sync_guard",
+  "channel": "hikayat",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "r1.mp4": "65be9c0d1267edefd3f0fb8d2d01cf0de87ea945afd99eac3d331d7e32867d15",
+    "report": "f51cc3b8fa5b34953cdb3d8bd4b3a950f1f58c8a76e75893191839ca9d19e32a"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-09T19:08:30+0100",
+  "note": ""
+}

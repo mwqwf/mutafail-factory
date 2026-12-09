@@ -1,0 +1,239 @@
+{
+ "r1": [
+  {
+   "img": "S001r",
+   "blocks": [
+    "d_001"
+   ],
+   "generation_id": "grok-imagine:2bf71ca46a29cc7d0d735f6ff992432495a6f67f0f5598f0b347f5c4790950d6"
+  },
+  {
+   "img": "S003",
+   "blocks": [
+    "d_002"
+   ],
+   "generation_id": "grok-imagine:24ea532e25e11a12b354b82c2e83aa699388175f318ab200ffd43e6ea6fcc793"
+  },
+  {
+   "img": "S004r",
+   "blocks": [
+    "d_003"
+   ],
+   "generation_id": "grok-imagine:47705b8d5fb4b22037a2beb3ee6041f0273694e1d12360865f6a15883a7513f9"
+  },
+  {
+   "img": "S006r",
+   "blocks": [
+    "d_004"
+   ],
+   "generation_id": "grok-imagine:af83bd7659cd40a96e65191a1f64e22f6f218d44837aba09076e3164aff093fc"
+  },
+  {
+   "img": "S007r",
+   "blocks": [
+    "d_005"
+   ],
+   "generation_id": "grok-imagine:b4504489c53482e94aab01023d4bade31a7fbb27d899fdedfa1cdd4dde16f4ec"
+  },
+  {
+   "img": "S008r",
+   "blocks": [
+    "d_006"
+   ],
+   "generation_id": "grok-imagine:e9376013b69070cb2d07e017baf2c55a8548ee7f896c06a58c5c8a51eddedd61"
+  },
+  {
+   "img": "S010",
+   "blocks": [
+    "d_007"
+   ],
+   "generation_id": "grok-imagine:cb66064f9fb4121d631f37e5dd5ddc9d414c9ad119d918c36b1013306f08f8ce"
+  },
+  {
+   "img": "S011",
+   "blocks": [
+    "d_008"
+   ],
+   "generation_id": "grok-imagine:17bb4045ca6a77f269851112cda9e2c96f31b40e1cc3d67efa81e7dcd8ee97df"
+  },
+  {
+   "img": "S012r",
+   "blocks": [
+    "d_009"
+   ],
+   "generation_id": "grok-imagine:c3ec10401a41837b812b281de61a585a17aae06cae543a77ac0e6530cb7e1117"
+  }
+ ],
+ "r2": [
+  {
+   "img": "S038",
+   "blocks": [
+    "d_039"
+   ],
+   "generation_id": "grok-imagine:869a03c81a39c507ed4500fe930c481c360c137c8df885d7eac8d1e797372fd1"
+  },
+  {
+   "img": "S040",
+   "blocks": [
+    "d_040"
+   ],
+   "generation_id": "grok-imagine:4d0a81a4d7d181f8930024f7200e89421845e82e0ec7be534ac82c37788c2732"
+  },
+  {
+   "img": "S039",
+   "blocks": [
+    "d_041"
+   ],
+   "generation_id": "grok-imagine:278cb065f57c7f07822ff168ace80296d695e3f8578845f76d9ad172e440101a"
+  },
+  {
+   "img": "S041",
+   "blocks": [
+    "d_042"
+   ],
+   "generation_id": "grok-imagine:8fe9a790fed3f61ebca9d3f4699421cf01c4019a0149db5f6f27f7674d556e1c"
+  },
+  {
+   "img": "S847",
+   "blocks": [
+    "d_043"
+   ],
+   "generation_id": "grok-imagine:9f5d13f814cf212c4e893572980e2d2dd9215c9435ed10808ecc88a5213e2d49"
+  },
+  {
+   "img": "S042",
+   "blocks": [
+    "d_044"
+   ],
+   "generation_id": "grok-imagine:8bedd386c1a63a1dcf46bf9ba654146eeeaecc9a76b56e48cfc6b56b439a8ed0"
+  },
+  {
+   "img": "S043",
+   "blocks": [
+    "d_045"
+   ],
+   "generation_id": "grok-imagine:8f698677a6cb5cc492224ebe531ddb061712359119bbb3b4c3d13d6b80c8d586"
+  },
+  {
+   "img": "S045",
+   "blocks": [
+    "d_046"
+   ],
+   "generation_id": "grok-imagine:e88c572d01d1762d6725d000cbec02fbda7c2e81dbc1be16cd039ce84f8cc1f5"
+  },
+  {
+   "img": "S046",
+   "blocks": [
+    "d_047"
+   ],
+   "generation_id": "grok-imagine:0ec84020b4c6537c06876d68663a858ee695a60c535daecf07470d4d92a40ec0"
+  },
+  {
+   "img": "S047",
+   "blocks": [
+    "d_048"
+   ],
+   "generation_id": "grok-imagine:4dfe692bc3d3f19d29f010d9cca2ddca51505ee0030e58c2b9ac43d79089575a"
+  },
+  {
+   "img": "S851",
+   "blocks": [
+    "d_049"
+   ],
+   "generation_id": "grok-imagine:052affe46d820ff79006894afe8579b328f8e7035488fe0db517dc41f742cb68"
+  },
+  {
+   "img": "S048",
+   "blocks": [
+    "d_050"
+   ],
+   "generation_id": "grok-imagine:78185d35ae69b25ab3f506c81ea46b1a88a084ce41516eb57c2610d34e91b447"
+  },
+  {
+   "img": "S852r",
+   "blocks": [
+    "d_051"
+   ],
+   "generation_id": "grok-imagine:0971979696c2e58606acb8aa128e64c69becf39de28e1ea126ea2e6336a61adb"
+  },
+  {
+   "img": "S049r",
+   "blocks": [
+    "d_052"
+   ],
+   "generation_id": "grok-imagine:404787dc641a6e784ab0b93d36847e216916306c799af35e4b5eede95edb9a2e"
+  }
+ ],
+ "r3": [
+  {
+   "img": "S013r",
+   "blocks": [
+    "d_010"
+   ],
+   "generation_id": "grok-imagine:21068c5844d19ff3652ec01c1cfec7f41a28474ff5f3b848cbcdf3a07a62fb5a"
+  },
+  {
+   "img": "S014",
+   "blocks": [
+    "d_011"
+   ],
+   "generation_id": "grok-imagine:02d6661fb8349bff201abab5e54cef7d574668d1821873e538a1dcaf01976e08"
+  },
+  {
+   "img": "S017",
+   "blocks": [
+    "d_012"
+   ],
+   "generation_id": "grok-imagine:737671d61678cc447526f092d6df3f05750e2eadd2affec328e9c65ca1ea7183"
+  },
+  {
+   "img": "S015r",
+   "blocks": [
+    "d_013"
+   ],
+   "generation_id": "grok-imagine:5087a80b326136d90bb132b1de218e7c53fefe3cff27f7d1f59974d5fda12032"
+  },
+  {
+   "img": "S016",
+   "blocks": [
+    "d_014"
+   ],
+   "generation_id": "grok-imagine:94fecafe241fd920253fe384b572d1acd75e699033482e2fc0af1a3000d7746d"
+  },
+  {
+   "img": "S018",
+   "blocks": [
+    "d_015"
+   ],
+   "generation_id": "grok-imagine:65bbc845ae78e0371dd0bb31839403e7dd051e087830ab3b1b194a5dbb25373d"
+  },
+  {
+   "img": "S019",
+   "blocks": [
+    "d_016"
+   ],
+   "generation_id": "grok-imagine:052affe46d820ff79006894afe8579b328f8e7035488fe0db517dc41f742cb68"
+  },
+  {
+   "img": "S020",
+   "blocks": [
+    "d_017"
+   ],
+   "generation_id": "grok-imagine:0971979696c2e58606acb8aa128e64c69becf39de28e1ea126ea2e6336a61adb"
+  },
+  {
+   "img": "S021",
+   "blocks": [
+    "d_018"
+   ],
+   "generation_id": "grok-imagine:5a65f7eb6f906d45de8adcab6993f3770781cb9679515859192507731764625c"
+  },
+  {
+   "img": "S023",
+   "blocks": [
+    "d_019"
+   ],
+   "generation_id": "grok-imagine:93e8e567c8e65c6aeca3541e9ca013d729905ecf3fc9d2065ee026cbbf61d5d5"
+  }
+ ]
+}

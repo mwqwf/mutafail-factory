@@ -1,0 +1,618 @@
+{
+ "format": "film",
+ "file": "film.mp4",
+ "sha256": "8eb76f6bcbf2f15017527c7922df2e621b9365cf0022cc327809a71d2a86e498",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 87,
+   "kind": "paid",
+   "generation_id": "grok-imagine:2bf71ca46a29cc7d0d735f6ff992432495a6f67f0f5598f0b347f5c4790950d6",
+   "shot": "S001"
+  },
+  {
+   "start_frame": 87,
+   "end_frame": 112,
+   "kind": "free",
+   "shot": "S001",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 112,
+   "end_frame": 139,
+   "kind": "paid",
+   "generation_id": "grok-imagine:24ea532e25e11a12b354b82c2e83aa699388175f318ab200ffd43e6ea6fcc793",
+   "shot": "S003"
+  },
+  {
+   "start_frame": 139,
+   "end_frame": 226,
+   "kind": "paid",
+   "generation_id": "grok-imagine:47705b8d5fb4b22037a2beb3ee6041f0273694e1d12360865f6a15883a7513f9",
+   "shot": "S004"
+  },
+  {
+   "start_frame": 226,
+   "end_frame": 250,
+   "kind": "free",
+   "shot": "S004",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 250,
+   "end_frame": 356,
+   "kind": "paid",
+   "generation_id": "grok-imagine:af83bd7659cd40a96e65191a1f64e22f6f218d44837aba09076e3164aff093fc",
+   "shot": "S006"
+  },
+  {
+   "start_frame": 356,
+   "end_frame": 425,
+   "kind": "paid",
+   "generation_id": "grok-imagine:b4504489c53482e94aab01023d4bade31a7fbb27d899fdedfa1cdd4dde16f4ec",
+   "shot": "S007"
+  },
+  {
+   "start_frame": 425,
+   "end_frame": 499,
+   "kind": "paid",
+   "generation_id": "grok-imagine:e9376013b69070cb2d07e017baf2c55a8548ee7f896c06a58c5c8a51eddedd61",
+   "shot": "S008"
+  },
+  {
+   "start_frame": 499,
+   "end_frame": 583,
+   "kind": "paid",
+   "generation_id": "grok-imagine:cb66064f9fb4121d631f37e5dd5ddc9d414c9ad119d918c36b1013306f08f8ce",
+   "shot": "S010"
+  },
+  {
+   "start_frame": 583,
+   "end_frame": 642,
+   "kind": "paid",
+   "generation_id": "grok-imagine:17bb4045ca6a77f269851112cda9e2c96f31b40e1cc3d67efa81e7dcd8ee97df",
+   "shot": "S011"
+  },
+  {
+   "start_frame": 642,
+   "end_frame": 709,
+   "kind": "paid",
+   "generation_id": "grok-imagine:c3ec10401a41837b812b281de61a585a17aae06cae543a77ac0e6530cb7e1117",
+   "shot": "S012"
+  },
+  {
+   "start_frame": 709,
+   "end_frame": 825,
+   "kind": "paid",
+   "generation_id": "grok-imagine:21068c5844d19ff3652ec01c1cfec7f41a28474ff5f3b848cbcdf3a07a62fb5a",
+   "shot": "S013"
+  },
+  {
+   "start_frame": 825,
+   "end_frame": 851,
+   "kind": "free",
+   "shot": "S013",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 851,
+   "end_frame": 900,
+   "kind": "paid",
+   "generation_id": "grok-imagine:02d6661fb8349bff201abab5e54cef7d574668d1821873e538a1dcaf01976e08",
+   "shot": "S014"
+  },
+  {
+   "start_frame": 900,
+   "end_frame": 966,
+   "kind": "paid",
+   "generation_id": "grok-imagine:737671d61678cc447526f092d6df3f05750e2eadd2affec328e9c65ca1ea7183",
+   "shot": "S017"
+  },
+  {
+   "start_frame": 966,
+   "end_frame": 1045,
+   "kind": "paid",
+   "generation_id": "grok-imagine:5087a80b326136d90bb132b1de218e7c53fefe3cff27f7d1f59974d5fda12032",
+   "shot": "S015"
+  },
+  {
+   "start_frame": 1045,
+   "end_frame": 1118,
+   "kind": "paid",
+   "generation_id": "grok-imagine:94fecafe241fd920253fe384b572d1acd75e699033482e2fc0af1a3000d7746d",
+   "shot": "S016"
+  },
+  {
+   "start_frame": 1118,
+   "end_frame": 1155,
+   "kind": "paid",
+   "generation_id": "grok-imagine:65bbc845ae78e0371dd0bb31839403e7dd051e087830ab3b1b194a5dbb25373d",
+   "shot": "S018"
+  },
+  {
+   "start_frame": 1155,
+   "end_frame": 1213,
+   "kind": "paid",
+   "generation_id": "grok-imagine:052affe46d820ff79006894afe8579b328f8e7035488fe0db517dc41f742cb68",
+   "shot": "S019"
+  },
+  {
+   "start_frame": 1213,
+   "end_frame": 1306,
+   "kind": "paid",
+   "generation_id": "grok-imagine:0971979696c2e58606acb8aa128e64c69becf39de28e1ea126ea2e6336a61adb",
+   "shot": "S020"
+  },
+  {
+   "start_frame": 1306,
+   "end_frame": 1379,
+   "kind": "paid",
+   "generation_id": "grok-imagine:5a65f7eb6f906d45de8adcab6993f3770781cb9679515859192507731764625c",
+   "shot": "S021"
+  },
+  {
+   "start_frame": 1379,
+   "end_frame": 1458,
+   "kind": "paid",
+   "generation_id": "grok-imagine:93e8e567c8e65c6aeca3541e9ca013d729905ecf3fc9d2065ee026cbbf61d5d5",
+   "shot": "S023"
+  },
+  {
+   "start_frame": 1458,
+   "end_frame": 1530,
+   "kind": "paid",
+   "generation_id": "grok-imagine:90ea43dc96f6b8692f51011f69311a28b8985527e7b3cfca3b8ae1b06a432d2b",
+   "shot": "S024"
+  },
+  {
+   "start_frame": 1530,
+   "end_frame": 1665,
+   "kind": "paid",
+   "generation_id": "grok-imagine:bf11ff27eb499aa181f0e801b2e94cc1e80d6973ed95a83c33c9486796dea5a4",
+   "shot": "S026"
+  },
+  {
+   "start_frame": 1665,
+   "end_frame": 1751,
+   "kind": "paid",
+   "generation_id": "grok-imagine:7fbced562df5298c9a53305ac97a078c83a3c5be2ffbfdfae7073b2efdd326bc",
+   "shot": "S025"
+  },
+  {
+   "start_frame": 1751,
+   "end_frame": 1848,
+   "kind": "paid",
+   "generation_id": "grok-imagine:44ebeb7d6771cb2432719a4d7cc49030ca2d4af17fc28472a05266f8d3c64e4b",
+   "shot": "S027"
+  },
+  {
+   "start_frame": 1848,
+   "end_frame": 1955,
+   "kind": "paid",
+   "generation_id": "grok-imagine:98e6693effebc92ad204720c426d7bb01f577de6cceae3cd7908fef96bd6d990",
+   "shot": "S028"
+  },
+  {
+   "start_frame": 1955,
+   "end_frame": 2142,
+   "kind": "free",
+   "shot": "S052",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 2142,
+   "end_frame": 2272,
+   "kind": "paid",
+   "generation_id": "grok-imagine:0a751227ba9c73ee83f6f67815b4177a8434287e1fd3637d2651bdad392ae9b4",
+   "shot": "S053"
+  },
+  {
+   "start_frame": 2272,
+   "end_frame": 2352,
+   "kind": "paid",
+   "generation_id": "grok-imagine:1ee77bc2fe4da7b8cf44c7443f7c163e549b8eda7ce61b23ceece49417b0e672",
+   "shot": "S054"
+  },
+  {
+   "start_frame": 2352,
+   "end_frame": 2444,
+   "kind": "free",
+   "shot": "S055",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 2444,
+   "end_frame": 2493,
+   "kind": "paid",
+   "generation_id": "grok-imagine:fa6fc10c790d23374b6a2ee304fbfdf5c6314f734e9ac4fd46f2a2b3f3dd652e",
+   "shot": "S056"
+  },
+  {
+   "start_frame": 2493,
+   "end_frame": 2589,
+   "kind": "paid",
+   "generation_id": "grok-imagine:5d7abc880ca458338d3edabebfc9729fb277439637fc985ba7182c7317787230",
+   "shot": "S029"
+  },
+  {
+   "start_frame": 2589,
+   "end_frame": 2656,
+   "kind": "paid",
+   "generation_id": "grok-imagine:7c03f5d4bc58f74c6755c5318d4a2413d56b6c404c65f489a2ea2b1511fdfeec",
+   "shot": "S030"
+  },
+  {
+   "start_frame": 2656,
+   "end_frame": 2801,
+   "kind": "paid",
+   "generation_id": "grok-imagine:97a142bd041c4bb03103cf7075cf958cc50143c007cc78072d3aae85c64c33a8",
+   "shot": "S031"
+  },
+  {
+   "start_frame": 2801,
+   "end_frame": 2805,
+   "kind": "free",
+   "shot": "S031",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 2805,
+   "end_frame": 2884,
+   "kind": "paid",
+   "generation_id": "grok-imagine:59cd9a5feeeba59bb4ab648b89237e52852aa01030f247169043642d9d64f438",
+   "shot": "S032"
+  },
+  {
+   "start_frame": 2884,
+   "end_frame": 2972,
+   "kind": "paid",
+   "generation_id": "grok-imagine:f7a97e620746f1e0a27148d62a844b1308c907f32102943d0072f4237631e9d9",
+   "shot": "S033"
+  },
+  {
+   "start_frame": 2972,
+   "end_frame": 3086,
+   "kind": "paid",
+   "generation_id": "grok-imagine:cd16336597db35db65745493c5a1e72a111e3d57505358ec5ba43ccc4df2f1b1",
+   "shot": "S035"
+  },
+  {
+   "start_frame": 3086,
+   "end_frame": 3166,
+   "kind": "paid",
+   "generation_id": "grok-imagine:50728783d6b71a72396f12fa5a665420379ebcdecb0690932d8098d4aa792199",
+   "shot": "S036"
+  },
+  {
+   "start_frame": 3166,
+   "end_frame": 3222,
+   "kind": "paid",
+   "generation_id": "grok-imagine:522c4f1976f15de4486add4f0766990fe59a112758dd8f142e9756d1279f6750",
+   "shot": "S037"
+  },
+  {
+   "start_frame": 3222,
+   "end_frame": 3316,
+   "kind": "paid",
+   "generation_id": "grok-imagine:90ea43dc96f6b8692f51011f69311a28b8985527e7b3cfca3b8ae1b06a432d2b",
+   "shot": "S840"
+  },
+  {
+   "start_frame": 3316,
+   "end_frame": 3418,
+   "kind": "paid",
+   "generation_id": "grok-imagine:869a03c81a39c507ed4500fe930c481c360c137c8df885d7eac8d1e797372fd1",
+   "shot": "S038"
+  },
+  {
+   "start_frame": 3418,
+   "end_frame": 3512,
+   "kind": "paid",
+   "generation_id": "grok-imagine:4d0a81a4d7d181f8930024f7200e89421845e82e0ec7be534ac82c37788c2732",
+   "shot": "S040"
+  },
+  {
+   "start_frame": 3512,
+   "end_frame": 3610,
+   "kind": "paid",
+   "generation_id": "grok-imagine:278cb065f57c7f07822ff168ace80296d695e3f8578845f76d9ad172e440101a",
+   "shot": "S039"
+  },
+  {
+   "start_frame": 3610,
+   "end_frame": 3672,
+   "kind": "paid",
+   "generation_id": "grok-imagine:8fe9a790fed3f61ebca9d3f4699421cf01c4019a0149db5f6f27f7674d556e1c",
+   "shot": "S041"
+  },
+  {
+   "start_frame": 3672,
+   "end_frame": 3740,
+   "kind": "paid",
+   "generation_id": "grok-imagine:9f5d13f814cf212c4e893572980e2d2dd9215c9435ed10808ecc88a5213e2d49",
+   "shot": "S847"
+  },
+  {
+   "start_frame": 3740,
+   "end_frame": 3787,
+   "kind": "paid",
+   "generation_id": "grok-imagine:8bedd386c1a63a1dcf46bf9ba654146eeeaecc9a76b56e48cfc6b56b439a8ed0",
+   "shot": "S042"
+  },
+  {
+   "start_frame": 3787,
+   "end_frame": 3837,
+   "kind": "paid",
+   "generation_id": "grok-imagine:8f698677a6cb5cc492224ebe531ddb061712359119bbb3b4c3d13d6b80c8d586",
+   "shot": "S043"
+  },
+  {
+   "start_frame": 3837,
+   "end_frame": 3911,
+   "kind": "paid",
+   "generation_id": "grok-imagine:e88c572d01d1762d6725d000cbec02fbda7c2e81dbc1be16cd039ce84f8cc1f5",
+   "shot": "S045"
+  },
+  {
+   "start_frame": 3911,
+   "end_frame": 3969,
+   "kind": "paid",
+   "generation_id": "grok-imagine:0ec84020b4c6537c06876d68663a858ee695a60c535daecf07470d4d92a40ec0",
+   "shot": "S046"
+  },
+  {
+   "start_frame": 3969,
+   "end_frame": 4051,
+   "kind": "paid",
+   "generation_id": "grok-imagine:4dfe692bc3d3f19d29f010d9cca2ddca51505ee0030e58c2b9ac43d79089575a",
+   "shot": "S047"
+  },
+  {
+   "start_frame": 4051,
+   "end_frame": 4134,
+   "kind": "paid",
+   "generation_id": "grok-imagine:052affe46d820ff79006894afe8579b328f8e7035488fe0db517dc41f742cb68",
+   "shot": "S851"
+  },
+  {
+   "start_frame": 4134,
+   "end_frame": 4227,
+   "kind": "paid",
+   "generation_id": "grok-imagine:78185d35ae69b25ab3f506c81ea46b1a88a084ce41516eb57c2610d34e91b447",
+   "shot": "S048"
+  },
+  {
+   "start_frame": 4227,
+   "end_frame": 4318,
+   "kind": "paid",
+   "generation_id": "grok-imagine:0971979696c2e58606acb8aa128e64c69becf39de28e1ea126ea2e6336a61adb",
+   "shot": "S852"
+  },
+  {
+   "start_frame": 4318,
+   "end_frame": 4434,
+   "kind": "paid",
+   "generation_id": "grok-imagine:404787dc641a6e784ab0b93d36847e216916306c799af35e4b5eede95edb9a2e",
+   "shot": "S049"
+  },
+  {
+   "start_frame": 4434,
+   "end_frame": 4439,
+   "kind": "free",
+   "shot": "S049",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 4439,
+   "end_frame": 4537,
+   "kind": "paid",
+   "generation_id": "grok-imagine:55605fbdd7a55df970c9c907e1b6ed2ad243f9dd051aa5fc753b7549f2f1ea38",
+   "shot": "S050"
+  },
+  {
+   "start_frame": 4537,
+   "end_frame": 4606,
+   "kind": "paid",
+   "generation_id": "grok-imagine:c837f778b3c3ad75bddf6534958e3928ea8c33477448fa6449a8ab771a77f78a",
+   "shot": "S051"
+  },
+  {
+   "start_frame": 4606,
+   "end_frame": 4656,
+   "kind": "free",
+   "shot": "S059",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 4656,
+   "end_frame": 4743,
+   "kind": "paid",
+   "generation_id": "grok-imagine:a77087476e2b77b081110bd728b51a180b8a21e9f4064aff46f834836e021f0e",
+   "shot": "S060"
+  },
+  {
+   "start_frame": 4743,
+   "end_frame": 4761,
+   "kind": "free",
+   "shot": "S060",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 4761,
+   "end_frame": 4856,
+   "kind": "free",
+   "shot": "S061",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 4856,
+   "end_frame": 4984,
+   "kind": "free",
+   "shot": "S062",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 4984,
+   "end_frame": 5026,
+   "kind": "free",
+   "shot": "S063",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5026,
+   "end_frame": 5137,
+   "kind": "free",
+   "shot": "S064",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5137,
+   "end_frame": 5207,
+   "kind": "free",
+   "shot": "S066",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5207,
+   "end_frame": 5306,
+   "kind": "paid",
+   "generation_id": "grok-imagine:64cebbc32e6e7385590fba37918c32e6a4620d2c383c4cedec7c270a8dc5ffa9",
+   "shot": "S065"
+  },
+  {
+   "start_frame": 5306,
+   "end_frame": 5443,
+   "kind": "paid",
+   "generation_id": "grok-imagine:78185d35ae69b25ab3f506c81ea46b1a88a084ce41516eb57c2610d34e91b447",
+   "shot": "S859"
+  },
+  {
+   "start_frame": 5443,
+   "end_frame": 5496,
+   "kind": "free",
+   "shot": "S067",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5496,
+   "end_frame": 5585,
+   "kind": "free",
+   "shot": "S057",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5585,
+   "end_frame": 5636,
+   "kind": "free",
+   "shot": "S058",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5636,
+   "end_frame": 5711,
+   "kind": "free",
+   "shot": "S068",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 5711,
+   "end_frame": 5856,
+   "kind": "paid",
+   "generation_id": "grok-imagine:188ab73fb4bbbc40ac194310aef04d199876fb21eb3352e17a1262aabed79e41",
+   "shot": "S069"
+  },
+  {
+   "start_frame": 5856,
+   "end_frame": 5874,
+   "kind": "free",
+   "shot": "S069",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 5874,
+   "end_frame": 5912,
+   "kind": "paid",
+   "generation_id": "grok-imagine:d873b94ce8a212f1c954da5ed9ac2389b7e6bf969091d5a3dfc780d148a41f14",
+   "shot": "S044"
+  },
+  {
+   "start_frame": 5912,
+   "end_frame": 5966,
+   "kind": "paid",
+   "generation_id": "grok-imagine:9f5d13f814cf212c4e893572980e2d2dd9215c9435ed10808ecc88a5213e2d49",
+   "shot": "S034"
+  },
+  {
+   "start_frame": 5966,
+   "end_frame": 6051,
+   "kind": "paid",
+   "generation_id": "grok-imagine:d04b8dc7a7b1e3b7be33b19026fa2822dc76e0473054a7c663d8726effdc731b",
+   "shot": "S070"
+  },
+  {
+   "start_frame": 6051,
+   "end_frame": 6138,
+   "kind": "paid",
+   "generation_id": "grok-imagine:aeb9d298ba860c4282b390fcf38ce087a30f857ceec9f3e2517c5fd04e60c7b8",
+   "shot": "S073"
+  },
+  {
+   "start_frame": 6138,
+   "end_frame": 6193,
+   "kind": "free",
+   "shot": "S073",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 6193,
+   "end_frame": 6253,
+   "kind": "paid",
+   "generation_id": "grok-imagine:24ea532e25e11a12b354b82c2e83aa699388175f318ab200ffd43e6ea6fcc793",
+   "shot": "S860"
+  },
+  {
+   "start_frame": 6253,
+   "end_frame": 6368,
+   "kind": "free",
+   "shot": "S071",
+   "note": "لقطة ثابتة بحركة كاميرا kb3d (لا مقطع مدفوع)"
+  },
+  {
+   "start_frame": 6368,
+   "end_frame": 6455,
+   "kind": "paid",
+   "generation_id": "grok-imagine:fb9a726a8891946ff079cbcdc5ef6f244811f3f12098d1b8502f1af823ef503b",
+   "shot": "S072"
+  },
+  {
+   "start_frame": 6455,
+   "end_frame": 6487,
+   "kind": "free",
+   "shot": "S072",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  },
+  {
+   "start_frame": 6487,
+   "end_frame": 6603,
+   "kind": "paid",
+   "generation_id": "grok-imagine:eb5cb2f1cf0eba2fdc0418d9ae6656e7e898570d5ab160f43d827d10b9452632",
+   "shot": "S074"
+  },
+  {
+   "start_frame": 6603,
+   "end_frame": 6617,
+   "kind": "free",
+   "shot": "S074",
+   "note": "تكملة kb3d بعد المقطع المبطّأ ×1.15"
+  }
+ ],
+ "branding_review": "شعار الحكايات المعتمد (ops/branding/2026-11-27-v2/hikayat/hikayat_youtube_icon_800x800.png: فانوس فوق كتاب مفتوح على خلفية خضراء) دائري 240×240 عند (3292,272) داخل المنطقة الآمنة للتلفاز طوال الفيلم؛ قورن إطار مقصوص من الفيلم بأيقونتي القناتين فطابق الحكايات لا المعارك (سيفان ودرع)؛ لا اسم قناة مكتوب ولا بطاقة نهاية مرسومة في الفيلم (شاشة النهاية من الاستوديو آخر 10 ث)",
+ "sfx_review": "لا موسيقى. ورقة sfx_cues.json بثماني إشارات بعد المعاينة على الإطار النهائي: c01 خيل 1.8 ث «بخيله»، c02 ريح 4.5 ث «الخندمة»، c03 مشي 21.3 ث «ينحدرون»، c07 جلد 112.8 ث «سلاحه»، c09 حوافر 134.4 ث «خيل»، c11 خطى 160.1 ث «مسرعا»، c12 بحر 185.6 ث «البحر»، c13 ريح 189.0 ث «ريح». حُذفت c04 c05 c06 c10 (الفعل غير مرئي في لقطته) وc08 (حدّة). لا مؤثر فوق كتل الأمان d_026–d_028 ولا النذر d_059–d_065 ولا الإسلام d_072–d_073؛ اجتاز lint وmix_gate والفحص النغمي",
+ "mix_review": "صوت Algenib بنموذج gemini-3.8-flash-tts (شوط 48353365243، إصغاء 41/41 بلا راية)، atempo 1.05، المزيج −14.5 LUFS متكاملة وذروة −4.5 dBFS، AAC-LC 384k 96 كيلوهرتز ستيريو",
+ "climax_review": "الذروة 196–222 ث: ركوب عكرمة البحر والريح العاصفة ثم نذره بالإسلام وعودته، بلا مؤثر فوق النذر",
+ "opening_review": "الثانية 0: وادٍ فجرًا وخيل خالد تتقدّم مع «دخل خالد بن الوليد بخيله من أسفل مكة» فورًا، ثم الخندمة والرجال المجتمعون في أول 30 ث",
+ "face_review": "كل الرجال من الخلف أو بعيدون صغار بلا ملامح؛ لا وجه لخالد ولا لعكرمة ولا لأي صحابي؛ لا تصوير للنبي ﷺ؛ لا نساء؛ الخصوم بلا تعظيم",
+ "thumbnail_review": "المصغّرات الثلاث thumb-a/b/c كما هي دون تغيير (سطوع 147/147/113 ≥ 100)، مقروءة بعرض 160 بكسل، بلا شعار قناة؛ thumbnail_review.json واجتازت thumbnail_guard",
+ "on_screen_text": [],
+ "on_screen_review": "عوينت 228 إطارًا (بداية/وسط/نهاية كل لقطة من 76) و34 إطارًا عند الجمل المفصلية والمؤثرات: لا نص على الشاشة (بطاقات الفصول غائبة فتُخطّيت)، والشعار وحده"
+}

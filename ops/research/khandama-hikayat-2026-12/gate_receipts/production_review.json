@@ -1,0 +1,24 @@
+{
+  "gate": "production_review",
+  "channel": "hikayat",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "blocks.json": "4630c097b0796b832733b544c4e9f1c4af24ac11c5fa89ae6234433b56921101",
+    "publish.json": "762b51ae31b30f60453c1c0dd5d83026fafd282eeb3767b4ffac7b58e7c61e96",
+    "thumbs.json": "4f3120410472527de681a19b17c999ccde7518bbb24335bb1e5d583067ce4d82",
+    "reels.json": "4c4d4939c1e38a3a76a79865feb2e9f71924a3a46ad2fc560380f223ab78746c",
+    "shotlist.json": "b98cae0ebd148786f66a4eeb4cf689eb674d671d90c907b5908aeae54e9c1072",
+    "shots.json": "595233dcc41b8507d7c89564f0dc5e92d5653720363e1de7d0afddcb37b444be",
+    "script.md": "c852cb5aeaa25892fc5b37c7b96cfe46999caed64ae115f4365512767d01141c",
+    "meta.md": "69f561d3111b1995d1b24d84eae46641920efbf744b68018943419adbfede7be",
+    "production_plan.md": "851817bd305b8e331ef04ecab6ef86489e1d852fbd316b6e95a521a24a97b6e9",
+    "production_review.json": "62c97692a51f6561a55ffd2e1b51aa426835976c349e14f9ea47e5744d261913"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-09T18:59:34+0100",
+  "note": ""
+}

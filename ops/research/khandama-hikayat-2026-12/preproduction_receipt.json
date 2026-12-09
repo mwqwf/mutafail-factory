@@ -1,14 +1,14 @@
 {
   "inputs": {
-    "script.md": "09fcd1f76c0c13bb139532ee73c9b46e425e53923e26c8e1b5654d3ed3f8b94f",
-    "blocks.json": "41c3d0a18c3194d2f28ab3c2ac62960fde073632744d557346b8e3fe0a9ecda8",
-    "publish.json": "6562726a8f0dbd2de3ef687c6b5e4407d0a663b35485b51b4f08797ba90c1f7f",
+    "script.md": "c852cb5aeaa25892fc5b37c7b96cfe46999caed64ae115f4365512767d01141c",
+    "blocks.json": "4630c097b0796b832733b544c4e9f1c4af24ac11c5fa89ae6234433b56921101",
+    "publish.json": "762b51ae31b30f60453c1c0dd5d83026fafd282eeb3767b4ffac7b58e7c61e96",
     "thumbs.json": "4f3120410472527de681a19b17c999ccde7518bbb24335bb1e5d583067ce4d82",
     "titles.json": "78d5cfd69cd01574db3217855f40b222c8bd385aa3ebd514ff41151e22cb02cf",
-    "reels.json": "0ab7b85d5397178058744f91ee5dcddb0c66e509b0eeaea4a605f6f2f6f1b934",
+    "reels.json": "4c4d4939c1e38a3a76a79865feb2e9f71924a3a46ad2fc560380f223ab78746c",
     "lexical_review.json": "a411a24a0fbffbe4a03777bb876d4f869d4551e0c0849b63a8626f33c3e7eca8",
     "meta.md": "69f561d3111b1995d1b24d84eae46641920efbf744b68018943419adbfede7be",
-    "sections.json": "ddcd26d97dc9bd70d124697652743d2abe7eeb491b2fb5c7390055d91c3d1797"
+    "sections.json": "5f31bd41b46643e3c1f31a89edcecc7614db18c1a2bcdcc942eca9bf96752550"
   },
   "tools": {
     "preproduction_gate.py": "8dceae11910b0e23009ebe77403e5741dca1e781173493444c0dca20114b2d07",
@@ -36,5 +36,5 @@
     "sources_not_in_film": true,
     "sources_in_description": true
   },
-  "at": "2026-12-09T15:19:42+00:00"
+  "at": "2026-12-09T16:53:37+00:00"
 }
