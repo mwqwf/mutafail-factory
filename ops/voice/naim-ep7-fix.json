@@ -1,0 +1,14 @@
+{
+ "slug": "naim-ep7-fix",
+ "keep_wavs": true,
+ "variants": {
+  "r1": [
+   {
+    "id": "d_011",
+    "voice": "Charon",
+    "text": "يَكْتُمُ حُذَيْفَةُ يَدَهُ وَلَا يَرْمِي.",
+    "director": "# AUDIO PROFILE: Charon, clear classical Arabic.\n## THE SCENE: bright fire, one man from behind. No woman.\n### DIRECTOR'S NOTES\nيده ends with a clear damma that links to the next word: ya-du-hu wa-la.\nDo not silence that ha.\nRead ONLY the transcript."
+   }
+  ]
+ }
+}

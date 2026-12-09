@@ -1,0 +1,16 @@
+IMAGE LUMA after owner brightness rule (target mean>=100, crushed<20 under ~5%). Brighter generations preferred (8 starry versions needing gamma ~0.5 were replaced by brighter day-for-night generations); gamma lift only if raw<100
+s_001.jpg raw 120.3 (crushed 3.7%) gamma 1.00 shadow_lift 0.00 final 120.3 crushed<20: 3.7%
+s_002.jpg raw 134.3 (crushed 0.7%) gamma 1.00 shadow_lift 0.00 final 134.3 crushed<20: 0.7%
+s_003.jpg raw 124.3 (crushed 3.1%) gamma 1.00 shadow_lift 0.00 final 124.3 crushed<20: 3.1%
+s_004.jpg raw 113.1 (crushed 2.4%) gamma 1.00 shadow_lift 0.00 final 113.1 crushed<20: 2.4%
+s_005.jpg raw 96.0 (crushed 1.3%) gamma 0.90 shadow_lift 0.00 final 104.4 crushed<20: 0.7%
+s_006.jpg REGENERATED (face fix) raw 112.4 (crushed 9.7%) gamma 1.00 shadow_lift 0.05 final 116.5 crushed<20: 4.6%  [old face-visible: raw 79.6 gamma 0.72 final 104.7]
+s_007.jpg raw 125.1 (crushed 1.5%) gamma 1.00 shadow_lift 0.00 final 125.1 crushed<20: 1.5%
+s_008.jpg raw 101.9 (crushed 1.9%) gamma 1.00 shadow_lift 0.00 final 101.9 crushed<20: 1.9%
+s_009.jpg raw 92.0 (crushed 6.1%) gamma 0.84 shadow_lift 0.00 final 105.3 crushed<20: 2.9%
+s_010.jpg REGENERATED (face fix) raw 101.1 (crushed 6.7%) gamma 1.00 shadow_lift 0.04 final 104.4 crushed<20: 3.3%  [old face-visible: raw 102.6 final 102.6]
+s_011.jpg raw 103.9 (crushed 3.0%) gamma 1.00 shadow_lift 0.00 final 103.9 crushed<20: 3.0%
+s_012.jpg raw 131.8 (crushed 0.9%) gamma 1.00 shadow_lift 0.00 final 131.8 crushed<20: 0.9%
+s_013.jpg raw 124.2 (crushed 2.8%) gamma 1.00 shadow_lift 0.00 final 124.2 crushed<20: 2.8%
+s_014.jpg raw 129.9 (crushed 1.1%) gamma 1.00 shadow_lift 0.00 final 129.9 crushed<20: 1.1%
+s_015.jpg raw 97.7 (crushed 4.5%) gamma 0.92 shadow_lift 0.00 final 104.1 crushed<20: 3.2%

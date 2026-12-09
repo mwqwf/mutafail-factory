@@ -1,0 +1,89 @@
+name: إصغاء مزج نعيم السابعة
+
+on:
+  push:
+    paths:
+      - ops/research/naim-series-2026-12/ep7/final.request
+
+permissions:
+  contents: write
+
+concurrency:
+  group: naim-ep7-final
+  cancel-in-progress: false
+
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pillow
+      - name: ffmpeg
+        run: command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: الملف النهائي
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download naim-ep7-2026-12-08 -p naim-ep7.mp4 -D /tmp/rel
+          echo "844ae8fe252db9992c2d33e064a66d60f224454991966d2f092773d22806084c  /tmp/rel/naim-ep7.mp4" | sha256sum -c -
+          P=ops/research/naim-series-2026-12/ep7
+          mkdir -p "$P/reels"
+          cp /tmp/rel/naim-ep7.mp4 "$P/reels/r1.mp4"
+          mkdir -p proj/audio
+          python3 - << 'PY'
+          import json, subprocess
+          from pathlib import Path
+          P = Path("ops/research/naim-series-2026-12/ep7")
+          req = json.loads((P / "final.request").read_text())
+          times = json.loads((P / "sfx/r1/times.json").read_text())
+          blocks = json.loads((P / "blocks.json").read_text())
+          only = set(req.get("only") or [])
+          if only:
+              blocks = [b for b in blocks if b["id"] in only]
+          Path("proj/blocks.json").write_text(json.dumps(blocks, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("listen", [b["id"] for b in blocks])
+          for b in blocks:
+              a, z = times[b["id"]]
+              subprocess.check_call(["ffmpeg","-y","-loglevel","error","-ss",str(a),"-to",str(z),
+                  "-i",str(P/"reels/r1.mp4"),"-vn","-ac","1","-ar","24000", f"proj/audio/{b['id']}.wav"])
+          print("segments", len(blocks))
+          PY
+      - name: الإصغاء على المزج
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+          LISTEN_DRIP_MIN: "28"
+          LISTEN_REST_MIN: "6"
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          # الغلاف يستدعي listen_core ويبدّل النموذج، ويستريح بين الجولات. لا إعادة خارج هذا الشوط.
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
+          python3 - << 'PY'
+          import json
+          d=json.load(open("proj/listen_results.json", encoding="utf-8"))
+          bad=[i for i,v in d.items() if not isinstance(v, dict) or v.get("ok") is not True]
+          print("checked", len(d), "not_ok", bad)
+          if bad:
+              raise SystemExit(1)
+          PY
+      - name: إيصالات التصدير والتكافؤ
+        run: |
+          set -euo pipefail
+          P=ops/research/naim-series-2026-12/ep7
+          python3 tools/channel_gates.py export "$P" --export "$P/reels/r1.mp4" --report "$P/reels/r1.review.json"
+          python3 tools/channel_parity_guard.py "$P" --export "$P/reels/r1.mp4"
+          mkdir -p out
+          cp -a "$P/gate_receipts" out/gate_receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naim-ep7-final-gates
+          path: |
+            proj/listen_results.json
+            out/gate_receipts
