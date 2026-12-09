@@ -1,15 +1,29 @@
 {
- "slug": "naim-series-2026-12",
+ "slug": "khandama-2026-12-09",
  "film": {
-  "id": null,
-  "title": "معركة الخندق: نعيم يتسلل في الليل؟",
+  "id": "scMjKouTZ9A",
+  "title": "وقف عكرمة في طريق خالد بن الوليد يوم فتح مكة",
   "publishAt": null
  },
  "reels": [
   {
-   "id": "xPDy9gQMSBg",
-   "title": "معركة الخندق: نعيم يتسلل في الليل؟",
+   "id": "Yz0HvtLaOy4",
+   "title": "دخل خالد من أسفل مكة… ماذا بقي؟",
    "file": "r1.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "LZtlHYtzRZA",
+   "title": "خرج عكرمة في جمع… ماذا جرى؟",
+   "file": "r2.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "BN41P1SnltQ",
+   "title": "ركب عكرمة البحر… كيف يعود؟",
+   "file": "r3.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
