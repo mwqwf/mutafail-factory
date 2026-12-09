@@ -1,0 +1,19 @@
+{
+ "flags": 0,
+ "speech_seconds": 41.39,
+ "runs": [
+  {
+   "url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48210028936",
+   "result": "12 بلا راية، وثلاث رايات"
+  },
+  {
+   "url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48211755827",
+   "result": "d_005 وd_006 بلا راية، وd_011 بقيت"
+  },
+  {
+   "url": "https://github.com/mwqwf/mutafail-factory/actions/runs/48212264033",
+   "blocks": "d_011 بعد الإعادة",
+   "result": "بلا راية"
+  }
+ ]
+}
