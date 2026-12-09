@@ -33,10 +33,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p p_film/audio
-          gh run download 48277470192 --repo "$GITHUB_REPOSITORY" -n voice-wavs -D /tmp/prev || true
+          gh run download 48280975007 --repo "$GITHUB_REPOSITORY" -n voice-wavs -D /tmp/prev || true
           find /tmp/prev -name '*.wav' -exec cp -n {} p_film/audio/ \; || true
           # نص «أحد» سُمع «أُحد»؛ تُعاد هاتان الكتلتان فقط
-          rm -f p_film/audio/d_013.wav p_film/audio/d_812.wav
+          rm -f p_film/audio/d_010.wav p_film/audio/d_808.wav p_film/audio/d_809.wav
           echo "wavs kept: $(ls p_film/audio | wc -l)"
       - name: التوليد والتجميع
         run: |
@@ -97,7 +97,8 @@ jobs:
               shutil.copy(w, Path("listen/audio") / w.name)
           print("wavs", len(list(Path("listen/audio").glob("*.wav"))))
           PY
-          node tools/listen.js listen 4 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+          if [ -f ops/voice/khandama-listen-seed.json ]; then cp ops/voice/khandama-listen-seed.json listen/listen_results.json; fi
+          node tools/listen.js listen 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 1
           python3 - << 'PY'
           import json
           from pathlib import Path
