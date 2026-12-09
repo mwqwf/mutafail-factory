@@ -1,0 +1,16 @@
+{
+  "worker": "Grok Bot (kaab-ep5 montage)",
+  "revision": "258f0ffeaea03ea6b4405bdca68b4fa1a2ccc210c2827174fa12c98f39d91b3b",
+  "questions": [
+    "claimant",
+    "studio_when",
+    "film_size",
+    "paid_motion",
+    "music",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-09T20:57:48+00:00",
+  "channel": "hikayat"
+}
