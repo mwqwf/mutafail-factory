@@ -1,0 +1,14 @@
+{
+ "slug": "naim-ep6-fix",
+ "keep_wavs": true,
+ "variants": {
+  "r1": [
+   {
+    "id": "d_004",
+    "voice": "Charon",
+    "text": "وَكَانَ اللَّهُ بِمَا تَعْمَلُونَ بَصِيرًا وَلَيْسَتْ صُنْعَهُ.",
+    "director": "# AUDIO PROFILE: Charon, clear classical Arabic.\n## THE SCENE: bright wind, one man from behind. No woman.\n### DIRECTOR'S NOTES\nRead the Quranic words exactly, then: wa-laysat sun-ahu.\nصُنْعَهُ is sad, nun, ayn, ha. Do not add a ta. Not sun-atuhu.\nRead ONLY the transcript."
+   }
+  ]
+ }
+}
