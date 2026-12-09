@@ -1,0 +1,1257 @@
+[
+ {
+  "id": "S001",
+  "blocks": [
+   "d_001"
+  ],
+  "framing": "wide low",
+  "subject": "Broad dawn view of the lower wadi; a mounted group appears in its opening",
+  "beat": "Locate Khalid's approach",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:2bf71ca46a29cc7d0d735f6ff992432495a6f67f0f5598f0b347f5c4790950d6",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S001.mp4",
+  "video_prompt": "Slow low-angle push-in over the sunlit desert wadi at dawn; the small distant mounted group drifts forward, light dust trails, warm sun. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S002",
+  "blocks": [
+   "d_002"
+  ],
+  "framing": "medium rear",
+  "subject": "Follow a named rider in olive wool from behind as the group descends",
+  "beat": "Identify the protagonist without showing a face",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:69ad03d8a313532aafdf5da003a8fbd2f0f648af78ff142639be9caf7706b13c",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S002.mp4",
+  "video_prompt": "Gentle follow from behind the rider in olive wool as his horse steps down the rocky slope; cloak sways, horse mane and tail move. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S003",
+  "blocks": [
+   "d_003"
+  ],
+  "framing": "wide high",
+  "subject": "Cut away from the wadi to the volcanic shoulder of al-Khandama",
+  "beat": "Establish the opposing location",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:24ea532e25e11a12b354b82c2e83aa699388175f318ab200ffd43e6ea6fcc793",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S003.mp4",
+  "video_prompt": "Slow aerial drift toward the volcanic rock shoulder; heat haze shimmers, a little dust blows across the slope; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S004",
+  "blocks": [
+   "d_004"
+  ],
+  "framing": "medium rear",
+  "subject": "An anonymous blue-gray rear silhouette is framed apart on the shoulder",
+  "beat": "Identify Ikrima via narration and silhouette",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:47705b8d5fb4b22037a2beb3ee6041f0273694e1d12360865f6a15883a7513f9",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S004.mp4",
+  "video_prompt": "Slow push toward the cloaked man seen only from behind on the rocky shoulder; his blue-gray cloak and turban tail stir in the wind; distant figures stay still. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S006",
+  "blocks": [
+   "d_005"
+  ],
+  "framing": "medium oblique",
+  "subject": "Two back-facing figures appear in the same group, not apart as duelists",
+  "beat": "Show the companions named in the voice",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:af83bd7659cd40a96e65191a1f64e22f6f218d44837aba09076e3164aff093fc",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S006.mp4",
+  "video_prompt": "Gentle push between the cloaked men seen from behind; wool cloaks and turban tails stir in the breeze, slight shifting of weight. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S007",
+  "blocks": [
+   "d_006"
+  ],
+  "framing": "wide overhead",
+  "subject": "Stone roofs emerge below the foothill in balanced warm daylight",
+  "beat": "Orient the viewer to Mecca without modern landmarks",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:b4504489c53482e94aab01023d4bade31a7fbb27d899fdedfa1cdd4dde16f4ec",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S007.mp4",
+  "video_prompt": "Slow crane down over the sunlit stone and mudbrick roofs; faint dust in the warm air; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S008",
+  "blocks": [
+   "d_007"
+  ],
+  "framing": "wide overhead",
+  "subject": "Unlabeled terrain illustration shows the branching terrain into the basin",
+  "beat": "Supply geography, not exact troop map",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:e9376013b69070cb2d07e017baf2c55a8548ee7f896c06a58c5c8a51eddedd61",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S008.mp4",
+  "video_prompt": "Very slow overhead drift across the sculpted terrain relief; fine sand grains slide gently in the light; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S009",
+  "blocks": [
+   "d_008"
+  ],
+  "framing": "wide lateral",
+  "subject": "Tracks across the early basin lead naturally in different directions",
+  "beat": "Make different approaches visually legible",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:292123c81885f76375a9c71289946436d2196a9eff8d52e292e53adf1746d65d",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S009.mp4",
+  "video_prompt": "Slow forward glide along the branching tracks in the sunlit basin; light dust drifts over the paths; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S010",
+  "blocks": [
+   "d_009"
+  ],
+  "framing": "wide side",
+  "subject": "The descending file slows opposite the gathered silhouettes seen at a distance",
+  "beat": "Deliver the confrontation promised by the title",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:cb66064f9fb4121d631f37e5dd5ddc9d414c9ad119d918c36b1013306f08f8ce",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S010.mp4",
+  "video_prompt": "Slow push toward the horizon as the distant line of riders advances slowly along the ridge; heat shimmer over the valley. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S011",
+  "blocks": [
+   "d_010"
+  ],
+  "framing": "medium rear",
+  "subject": "From just behind the descending file, the opposite crowd occupies the path",
+  "beat": "Make the obstacle concrete",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:17bb4045ca6a77f269851112cda9e2c96f31b40e1cc3d67efa81e7dcd8ee97df",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S011.mp4",
+  "video_prompt": "Gentle forward move behind the riders seen from behind; horses step forward, cloaks sway, the far crowd waits on the path. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S012",
+  "blocks": [
+   "d_011"
+  ],
+  "framing": "wide profile",
+  "subject": "Both distant groups remain in a single image with empty space between them",
+  "beat": "Hold the unanswered consequence, never promise a duel",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:c3ec10401a41837b812b281de61a585a17aae06cae543a77ac0e6530cb7e1117",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S012.mp4",
+  "video_prompt": "Slow lateral pan across the open plain; both small distant groups stand apart, cloaks stirring, dust drifting between them. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S013",
+  "blocks": [
+   "d_012"
+  ],
+  "framing": "medium rear",
+  "subject": "Ikrima’s distinctive blue-gray back silhouette remains among the crowd",
+  "beat": "Shift the audience's attention to his unfinished story",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:21068c5844d19ff3652ec01c1cfec7f41a28474ff5f3b848cbcdf3a07a62fb5a",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S013.mp4",
+  "video_prompt": "Slow push past the blue-gray cloaked man seen from behind toward the crowd beyond; cloak and turban tail flutter in the wind. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S014",
+  "blocks": [
+   "d_013"
+  ],
+  "framing": "wide high",
+  "subject": "Sparse red Uhud foothill and a broad plain with no city geometry",
+  "beat": "Mark the brief historical contrast distinctly",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:02d6661fb8349bff201abab5e54cef7d574668d1821873e538a1dcaf01976e08",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S014.mp4",
+  "video_prompt": "Slow wide pan across the red foothill and bright plain under a clear blue sky; clouds drift; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S017",
+  "blocks": [
+   "d_014"
+  ],
+  "framing": "wide overhead",
+  "subject": "Both colored markers remain on the same side of one plain",
+  "beat": "Resolve the old alignment",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:737671d61678cc447526f092d6df3f05750e2eadd2affec328e9c65ca1ea7183",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S017.mp4",
+  "video_prompt": "Very slow top-down drift over the two cloth markers on the sand; their edges stir faintly in a breeze, fine sand shifts; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S015",
+  "blocks": [
+   "d_015"
+  ],
+  "framing": "detail lateral",
+  "subject": "Olive cloth marker by the right wing on an unlabeled historically neutral diagram",
+  "beat": "Indicate which wing Khalid led in Uhud ",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:5087a80b326136d90bb132b1de218e7c53fefe3cff27f7d1f59974d5fda12032",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S015.mp4",
+  "video_prompt": "Very slow top-down drift over the cloth marker on the sand; the cloth edges lift slightly in the breeze, sand grains move; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S016",
+  "blocks": [
+   "d_016"
+  ],
+  "framing": "detail overhead",
+  "subject": "Blue-gray marker on the other wing on the same diagram",
+  "beat": "Indicate the other wing in the same army",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:94fecafe241fd920253fe384b572d1acd75e699033482e2fc0af1a3000d7746d",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S016.mp4",
+  "video_prompt": "Very slow top-down push over the folded blue-gray cloth on the sand board; fabric edges ripple faintly, sand grains shift; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S018",
+  "blocks": [
+   "d_017"
+  ],
+  "framing": "wide rear",
+  "subject": "Match cut from the plain to the stone-textured lower Meccan passage",
+  "beat": "Return immediately to opening story",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:65bbc845ae78e0371dd0bb31839403e7dd051e087830ab3b1b194a5dbb25373d",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S018.mp4",
+  "video_prompt": "Slow forward dolly through the sunlit rocky passage between stone walls; dust motes float in the light; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S019",
+  "blocks": [
+   "d_018"
+  ],
+  "framing": "medium rear",
+  "subject": "A small mounted file follows the back-facing olive rider down the slope",
+  "beat": "Show Khalid's changed role",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:052affe46d820ff79006894afe8579b328f8e7035488fe0db517dc41f742cb68",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S019.mp4",
+  "video_prompt": "Gentle follow behind the small mounted file descending the slope; horses walk, cloaks sway, the olive-wool rider leads, all seen from behind. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S020",
+  "blocks": [
+   "d_019"
+  ],
+  "framing": "wide side",
+  "subject": "Rank and sequence emerge in staggered silhouettes entering the basin",
+  "beat": "Place the new army's movement in one image",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:0971979696c2e58606acb8aa128e64c69becf39de28e1ea126ea2e6336a61adb",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S020.mp4",
+  "video_prompt": "Slow push over the slope as the long distant file of figures keeps moving into the basin; dust rises softly along the line. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S021",
+  "blocks": [
+   "d_020"
+  ],
+  "framing": "medium rear",
+  "subject": "Blue-gray figure stays with his group on an opposite high shadow line",
+  "beat": "Contrast Ikrima’s continuity with Khalid’s change",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:5a65f7eb6f906d45de8adcab6993f3770781cb9679515859192507731764625c",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S021.mp4",
+  "video_prompt": "Slow push past the blue-gray cloaked man seen from behind on the high rock toward his distant group; cloak stirs in the wind. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S023",
+  "blocks": [
+   "d_021"
+  ],
+  "framing": "wide side",
+  "subject": "Two separate groups in early Meccan landscape now face different ways",
+  "beat": "Show the new opposition",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:93e8e567c8e65c6aeca3541e9ca013d729905ecf3fc9d2065ee026cbbf61d5d5",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S023.mp4",
+  "video_prompt": "Slow push as the column of riders seen from behind advances across the plain; horses walk, dust rises, distant figures shift. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S024",
+  "blocks": [
+   "d_022"
+  ],
+  "framing": "wide overhead",
+  "subject": "Three unmarked natural approaches into the same basin",
+  "beat": "Contrast the different entrances",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:90ea43dc96f6b8692f51011f69311a28b8985527e7b3cfca3b8ae1b06a432d2b",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S024.mp4",
+  "video_prompt": "Very slow overhead drift across the branching sandy channels of the basin; sand slides gently along the paths; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S026",
+  "blocks": [
+   "d_023"
+  ],
+  "framing": "wide high",
+  "subject": "Another distant back-facing group enters by a different descent",
+  "beat": "Keep the companion's entrance distinct",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:bf11ff27eb499aa181f0e801b2e94cc1e80d6973ed95a83c33c9486796dea5a4",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S026.mp4",
+  "video_prompt": "Slow push along the sunlit valley as the distant group seen from behind descends the far path; dust lifts softly. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S025",
+  "blocks": [
+   "d_024"
+  ],
+  "framing": "medium rear",
+  "subject": "Olive rider and his group continue into the lower passage",
+  "beat": "Anchor the protagonist's assignment without dramatizing the Prophet",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:7fbced562df5298c9a53305ac97a078c83a3c5be2ffbfdfae7073b2efdd326bc",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S025.mp4",
+  "video_prompt": "Gentle follow behind the olive-cloaked rider on horseback moving into the passage; mane and cloak move, distant group walks ahead. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S027",
+  "blocks": [
+   "d_025"
+  ],
+  "framing": "wide low",
+  "subject": "Foot-level silhouettes move along the rocky wadi bed with heads out of frame",
+  "beat": "Place Abu Ubayda's route without a portrait",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:44ebeb7d6771cb2432719a4d7cc49030ca2d4af17fc28472a05266f8d3c64e4b",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S027.mp4",
+  "video_prompt": "Low tracking shot at foot level: sandaled feet and robe hems step forward over the gravel, small stones and dust kicked up; heads stay out of frame. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S028",
+  "blocks": [
+   "d_026"
+  ],
+  "framing": "wide rear",
+  "subject": "Straight descent from al-Layt, shown as plausible geography, no exact reconstruction",
+  "beat": "Return to Khalid’s path",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:98e6693effebc92ad204720c426d7bb01f577de6cceae3cd7908fef96bd6d990",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S028.mp4",
+  "video_prompt": "Slow forward drone glide down the straight descending valley in bright daylight; clouds drift; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S052",
+  "blocks": [
+   "d_027"
+  ],
+  "framing": "wide high",
+  "subject": "Distant residential roofs and doors replace the confrontation landscape",
+  "beat": "Contrast conditions for the city with the flight narrative",
+  "state": "unrendered"
+ },
+ {
+  "id": "S053",
+  "blocks": [
+   "d_028"
+  ],
+  "framing": "wide high",
+  "subject": "Stone rooftops seen from an unoccupied vantage; no depiction of the Prophet or implied human shadow",
+  "beat": "Let narration explain the appeal without staging a meeting",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:0a751227ba9c73ee83f6f67815b4177a8434287e1fd3637d2651bdad392ae9b4",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S053.mp4",
+  "video_prompt": "Slow push over the sunlit stone rooftops and lanes toward the bright mountains; faint haze; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S054",
+  "blocks": [
+   "d_029"
+  ],
+  "framing": "wide low",
+  "subject": "Unoccupied stone entrance receives a widening band of sun; no Prophet or implied human shadow",
+  "beat": "Preserve the protection announcement without a dramatized quotation",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:1ee77bc2fe4da7b8cf44c7443f7c163e549b8eda7ce61b23ceece49417b0e672",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S054.mp4",
+  "video_prompt": "Slow push toward the empty stone entrance as a band of sunlight slowly widens across the ground; dust motes float; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S055",
+  "blocks": [
+   "d_030"
+  ],
+  "framing": "medium exterior",
+  "subject": "A wooden doorway closes, no actors showing their faces",
+  "beat": "Render closed doors without pretending one is certified Abu Sufyan's",
+  "state": "unrendered"
+ },
+ {
+  "id": "S056",
+  "blocks": [
+   "d_031"
+  ],
+  "framing": "detail exterior",
+  "subject": "Close focus on the Himas doorway's plain timber and rough stone",
+  "beat": "Pivot back from the door motif to Ikrima’s return",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:fa6fc10c790d23374b6a2ee304fbfdf5c6314f734e9ac4fd46f2a2b3f3dd652e",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S056.mp4",
+  "video_prompt": "Very slow push along the plain timber door and rough stone; warm light shifts gently across the textures; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S029",
+  "blocks": [
+   "d_032"
+  ],
+  "framing": "wide high",
+  "subject": "The gathered group is visible across the passage, not individual combat",
+  "beat": "The story becomes the encounter again",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:5d7abc880ca458338d3edabebfc9729fb277439637fc985ba7182c7317787230",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S029.mp4",
+  "video_prompt": "Slow pan across the passage toward the gathered men in the distance; cloaks stir in the wind, dust drifts, men shift as one group. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S030",
+  "blocks": [
+   "d_033"
+  ],
+  "framing": "medium rear",
+  "subject": "Three recurring silhouettes stand among the gathered men, never isolated or facing camera",
+  "beat": "Show the shared gathering",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:7c03f5d4bc58f74c6755c5318d4a2413d56b6c404c65f489a2ea2b1511fdfeec",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S030.mp4",
+  "video_prompt": "Gentle push behind the cloaked men seen from behind among the gathered crowd; cloaks and turbans stir, crowd shifts restlessly. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S031",
+  "blocks": [
+   "d_034"
+  ],
+  "framing": "medium back",
+  "subject": "Muted copper-cloaked man crossing the dim domestic threshold before leaving",
+  "beat": "Introduce Himas through a verifiable home/field contrast",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:97a142bd041c4bb03103cf7075cf958cc50143c007cc78072d3aae85c64c33a8",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S031.mp4",
+  "video_prompt": "Slow push toward the doorway as the copper-cloaked man seen from behind steps out into the bright light; robe sways. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S032",
+  "blocks": [
+   "d_035"
+  ],
+  "framing": "detail low",
+  "subject": "A plain round leather shield alongside dark fabric on a timber bench, no handling details",
+  "beat": "Represent Himas preparing without depicting instructions",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:59cd9a5feeeba59bb4ab648b89237e52852aa01030f247169043642d9d64f438",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S032.mp4",
+  "video_prompt": "Very slow push toward the round leather shield and folded fabric on the timber bench; light shifts slightly, dust motes float; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S033",
+  "blocks": [
+   "d_036"
+  ],
+  "framing": "medium rear",
+  "subject": "Copper wool recedes from the domestic lane into the distant group",
+  "beat": "Show Himas committing to the gathering",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:f7a97e620746f1e0a27148d62a844b1308c907f32102943d0072f4237631e9d9",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S033.mp4",
+  "video_prompt": "Gentle follow behind the copper-robed man walking away down the sunlit lane; robe hem swings, dust rises at his feet. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S035",
+  "blocks": [
+   "d_037"
+  ],
+  "framing": "wide high",
+  "subject": "Expanded width shows entire groups and no individual encounter",
+  "beat": "Avoid suggesting a fictional duel",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:cd16336597db35db65745493c5a1e72a111e3d57505358ec5ba43ccc4df2f1b1",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S035.mp4",
+  "video_prompt": "Slow cinematic push-in across the sunlit desert valley; a line of distant riders and men in wool cloaks advances along the path, dust rising softly behind them, cloaks stirring in the wind. Faithful to the still image, subtle natural motion only. All figures stay small, distant or seen from behind; no faces visible, no women, no text, no new people. Bright, well-lit, clear daylight, vivid high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S036",
+  "blocks": [
+   "d_038"
+  ],
+  "framing": "wide rear",
+  "subject": "Successive silhouettes enter the lower open area with their backs to camera",
+  "beat": "Make the incoming group's direction visually clear",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:50728783d6b71a72396f12fa5a665420379ebcdecb0690932d8098d4aa792199",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S036.mp4",
+  "video_prompt": "Slow follow behind the line of cloaked men walking down the rocky path into the open area; cloaks sway, dust kicked up. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S037",
+  "blocks": [
+   "d_039"
+  ],
+  "framing": "detail low",
+  "subject": "Loose gravel disturbed by passing feet, entirely framed below the knee",
+  "beat": "Signal that the stand-off has broken without sexualized or violent imagery",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:522c4f1976f15de4486add4f0766990fe59a112758dd8f142e9756d1279f6750",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S037.mp4",
+  "video_prompt": "Low tracking shot at foot level: sandaled feet stride over loose gravel, stones scatter and dust puffs; heads stay out of frame. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S840",
+  "blocks": [
+   "d_040"
+  ],
+  "file": "S024.jpg",
+  "framing": "action",
+  "subject": "Same still, second move on the clash already shown",
+  "beat": "Unpack the same fight",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:90ea43dc96f6b8692f51011f69311a28b8985527e7b3cfca3b8ae1b06a432d2b",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S024.mp4",
+  "video_prompt": "Very slow overhead drift across the branching sandy channels of the basin; sand slides gently along the paths; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S024",
+  "clip_ss": 2.46
+ },
+ {
+  "id": "S038",
+  "blocks": [
+   "d_041"
+  ],
+  "framing": "wide lateral",
+  "subject": "A fork separates two horses from a much larger distant group, never a fighting demonstration",
+  "beat": "Introduce the recorded separation",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:869a03c81a39c507ed4500fe930c481c360c137c8df885d7eac8d1e797372fd1",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S038.mp4",
+  "video_prompt": "Slow wide push over the forked valley; tiny distant horses and groups move along separate paths, dust drifts in the bright sun. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S040",
+  "blocks": [
+   "d_042"
+  ],
+  "framing": "wide high",
+  "subject": "The smaller path turns behind an outcrop and the large track vanishes",
+  "beat": "Show spatial separation without tactical framing",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:4d0a81a4d7d181f8930024f7200e89421845e82e0ec7be534ac82c37788c2732",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S040.mp4",
+  "video_prompt": "Slow forward glide along the narrowing path behind the rock outcrop in bright daylight; dust drifts; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S039",
+  "blocks": [
+   "d_043"
+  ],
+  "framing": "medium rear",
+  "subject": "Two recurring rear silhouettes in matching restrained colors travel within frame together",
+  "beat": "Give the two companions screen identity",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:278cb065f57c7f07822ff168ace80296d695e3f8578845f76d9ad172e440101a",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S039.mp4",
+  "video_prompt": "Gentle follow behind the two riders seen from behind on the narrow path; horses walk, cloaks sway, tails swish. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S041",
+  "blocks": [
+   "d_044"
+  ],
+  "framing": "detail still",
+  "subject": "Natural dust hangs over a deliberately empty lane; no wounds, bodies or invented property",
+  "beat": "Express the first loss through absence",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:8fe9a790fed3f61ebca9d3f4699421cf01c4019a0149db5f6f27f7674d556e1c",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S041.mp4",
+  "video_prompt": "Slow push into the empty lane where dust hangs and drifts in the sunlight; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S847",
+  "blocks": [
+   "d_045"
+  ],
+  "file": "S034.jpg",
+  "framing": "action",
+  "subject": "Same still, second move on the clash already shown",
+  "beat": "Unpack the same fight",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:9f5d13f814cf212c4e893572980e2d2dd9215c9435ed10808ecc88a5213e2d49",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S034.mp4",
+  "video_prompt": "Slow lateral dolly past the volcanic stone wall and palm-roofed house in bright sun; palm fronds stir; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S034",
+  "clip_ss": 5.19
+ },
+ {
+  "id": "S042",
+  "blocks": [
+   "d_046"
+  ],
+  "framing": "wide still",
+  "subject": "The previously paired positions now give way to an empty furrow opposite the rock",
+  "beat": "Express the second loss and loss of companionship without showing combat",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:8bedd386c1a63a1dcf46bf9ba654146eeeaecc9a76b56e48cfc6b56b439a8ed0",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S042.mp4",
+  "video_prompt": "Slow low dolly past the large rock beside the empty furrowed ground; dust swirls gently in the bright light; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S043",
+  "blocks": [
+   "d_047"
+  ],
+  "framing": "wide high",
+  "subject": "The wider basin and now empty fork share daylight with the main encounter",
+  "beat": "Set the local loss within the whole encounter",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:8f698677a6cb5cc492224ebe531ddb061712359119bbb3b4c3d13d6b80c8d586",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S043.mp4",
+  "video_prompt": "Slow wide pan over the bright basin and empty fork; heat shimmer and drifting dust; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S045",
+  "blocks": [
+   "d_048"
+  ],
+  "framing": "wide lateral",
+  "subject": "Distant silhouettes leave the shoulder on discontinuous paths",
+  "beat": "The opposition visibly breaks up",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:e88c572d01d1762d6725d000cbec02fbda7c2e81dbc1be16cd039ce84f8cc1f5",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S045.mp4",
+  "video_prompt": "Slow push over the rocky shoulder as small distant figures seen from behind leave along separate paths; dust trails behind them. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S046",
+  "blocks": [
+   "d_049"
+  ],
+  "framing": "wide low",
+  "subject": "An emptied rock shelf that had held the gatherers",
+  "beat": "Give the turn a brief readable image",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:0ec84020b4c6537c06876d68663a858ee695a60c535daecf07470d4d92a40ec0",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S046.mp4",
+  "video_prompt": "Slow push across the empty rock shelf in bright sun; a little dust blows off the stone; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S047",
+  "blocks": [
+   "d_050"
+  ],
+  "framing": "medium rear",
+  "subject": "Copper-robed Himas reaches the stone doorway seen earlier",
+  "beat": "Fulfil the return planted in preparation",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:4dfe692bc3d3f19d29f010d9cca2ddca51505ee0030e58c2b9ac43d79089575a",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S047.mp4",
+  "video_prompt": "Slow push behind the copper-robed man seen from behind as he reaches the stone doorway; robe sways, he pauses at the threshold. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S851",
+  "blocks": [
+   "d_051"
+  ],
+  "file": "S019.jpg",
+  "framing": "action",
+  "subject": "Same still, second move on the clash already shown",
+  "beat": "Unpack the same fight",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:052affe46d820ff79006894afe8579b328f8e7035488fe0db517dc41f742cb68",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S019.mp4",
+  "video_prompt": "Gentle follow behind the small mounted file descending the slope; horses walk, cloaks sway, the olive-wool rider leads, all seen from behind. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S019",
+  "clip_ss": 2.28
+ },
+ {
+  "id": "S048",
+  "blocks": [
+   "d_052"
+  ],
+  "framing": "wide rear",
+  "subject": "Blue-grey silhouette moves away from the basin; other silhouettes leave separately",
+  "beat": "Show retreat without inventing a joint escape route",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:78185d35ae69b25ab3f506c81ea46b1a88a084ce41516eb57c2610d34e91b447",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S048.mp4",
+  "video_prompt": "Slow push as the blue-gray cloaked figure seen from behind walks away across the rocky basin; dust swirls lightly at his feet. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S048",
+  "clip_ss": 2.1
+ },
+ {
+  "id": "S852",
+  "blocks": [
+   "d_053"
+  ],
+  "file": "S020.jpg",
+  "framing": "action",
+  "subject": "Same still, second move on the clash already shown",
+  "beat": "Unpack the same fight",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:0971979696c2e58606acb8aa128e64c69becf39de28e1ea126ea2e6336a61adb",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S020.mp4",
+  "video_prompt": "Slow push over the slope as the long distant file of figures keeps moving into the basin; dust rises softly along the line. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S020",
+  "clip_ss": 2.46
+ },
+ {
+  "id": "S049",
+  "blocks": [
+   "d_054"
+  ],
+  "framing": "wide high",
+  "subject": "Rock shoulder empty, stone town at distance",
+  "beat": "Close the battle beat before the new question",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:404787dc641a6e784ab0b93d36847e216916306c799af35e4b5eede95edb9a2e",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S049.mp4",
+  "video_prompt": "Slow push over the empty rock shoulder toward the distant stone town; heat haze and drifting dust; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S050",
+  "blocks": [
+   "d_055"
+  ],
+  "framing": "medium rear",
+  "subject": "Blue-gray traveller passes the edge of a sheltered lane alone, face entirely away",
+  "beat": "Reveal departure rather than a capture",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:55605fbdd7a55df970c9c907e1b6ed2ad243f9dd051aa5fc753b7549f2f1ea38",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S050.mp4",
+  "video_prompt": "Gentle follow behind the blue-gray cloaked traveller walking alone along the stone-walled lane; cloak sways; his face never turns. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S051",
+  "blocks": [
+   "d_056"
+  ],
+  "framing": "wide high",
+  "subject": "Empty rocky road reaching the southern horizon, no map of the route",
+  "beat": "Transition out of Mecca without an invented port",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:c837f778b3c3ad75bddf6534958e3928ea8c33477448fa6449a8ab771a77f78a",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S051.mp4",
+  "video_prompt": "Slow forward glide down the empty rocky road toward the bright southern horizon; dust drifts; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S059",
+  "blocks": [
+   "d_057"
+  ],
+  "framing": "wide maritime",
+  "subject": "A plain wooden sail vessel rides an open horizon; no port, chart, modern deck fittings or faces",
+  "beat": "Make the move from land to sea unmistakable",
+  "state": "unrendered"
+ },
+ {
+  "id": "S060",
+  "blocks": [
+   "d_058"
+  ],
+  "framing": "wide deck",
+  "subject": "Rough water rises beyond the deck; people remain tiny and face away",
+  "beat": "The direct, recorded danger of the squall",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:a77087476e2b77b081110bd728b51a180b8a21e9f4064aff46f834836e021f0e",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S060.mp4",
+  "video_prompt": "Slow forward move over the wooden deck rail toward the rough sea; waves roll and spray lifts under a bright overcast sky. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S061",
+  "blocks": [
+   "d_059"
+  ],
+  "framing": "medium rear",
+  "subject": "From behind, passengers turn toward the unsettled water, no expressions, cultic objects, or ritual reenactment",
+  "beat": "Bring the crew's words forward in the narration",
+  "state": "unrendered"
+ },
+ {
+  "id": "S062",
+  "blocks": [
+   "d_060"
+  ],
+  "framing": "medium rear",
+  "subject": "Blue-gray silhouette alone is framed from behind beside the vessel's edge",
+  "beat": "Give the realization a distinct subject",
+  "state": "unrendered"
+ },
+ {
+  "id": "S063",
+  "blocks": [
+   "d_061"
+  ],
+  "framing": "detail water",
+  "subject": "View below the wooden edge: water crossing the edge of the frame, no invented damage",
+  "beat": "Carry the sea/land comparison without stating a new event",
+  "state": "unrendered"
+ },
+ {
+  "id": "S064",
+  "blocks": [
+   "d_062"
+  ],
+  "framing": "wide maritime",
+  "subject": "The horizon opens wider beside the wake; no port, wreck, or illusion of a falling person",
+  "beat": "Let the internal question play with restrained image",
+  "state": "unrendered"
+ },
+ {
+  "id": "S066",
+  "blocks": [
+   "d_063"
+  ],
+  "framing": "wide maritime",
+  "subject": "Exterior sea horizon reduced to vessel and low light, with no signs, prophets, or on-screen quotations",
+  "beat": "Make hope of an eventual reception a quieter beat",
+  "state": "unrendered"
+ },
+ {
+  "id": "S065",
+  "blocks": [
+   "d_064"
+  ],
+  "framing": "medium rear",
+  "subject": "Ikrima behind a plain, wet board; windswept loose cloth, no danger reenactment",
+  "beat": "Leave space for the oath in narration, not an invented gesture",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:64cebbc32e6e7385590fba37918c32e6a4620d2c383c4cedec7c270a8dc5ffa9",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S065.mp4",
+  "video_prompt": "Slow push toward the cloaked man seen from behind standing at the ship's wet rail; cloak and turban tail whip in the sea wind, waves roll. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S859",
+  "blocks": [
+   "d_065"
+  ],
+  "file": "S048.jpg",
+  "framing": "wide",
+  "subject": "Sea path after the pass",
+  "beat": "Plant the voyage",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:78185d35ae69b25ab3f506c81ea46b1a88a084ce41516eb57c2610d34e91b447",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S048.mp4",
+  "video_prompt": "Slow push as the blue-gray cloaked figure seen from behind walks away across the rocky basin; dust swirls lightly at his feet. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S048",
+  "clip_ss": 0.0
+ },
+ {
+  "id": "S067",
+  "blocks": [
+   "d_066"
+  ],
+  "framing": "wide comparison",
+  "subject": "Match the current coastline silhouette to the distinctive profile of the previously empty Meccan rock shoulder, not claimed as real geography",
+  "beat": "Contrast departure with the decision to return",
+  "state": "unrendered"
+ },
+ {
+  "id": "S057",
+  "blocks": [
+   "d_067"
+  ],
+  "framing": "wide edge",
+  "subject": "One blue-gray back figure leaves the stone settlement while shutters across a separate lane close",
+  "beat": "Contrast the general protection with Ikrima's personal position",
+  "state": "unrendered"
+ },
+ {
+  "id": "S058",
+  "blocks": [
+   "d_068"
+  ],
+  "framing": "medium rear",
+  "subject": "The blue-gray figure walks past an empty stone threshold without entering it",
+  "beat": "Make clear why he has not used the same refuge as Himas",
+  "state": "unrendered"
+ },
+ {
+  "id": "S068",
+  "blocks": [
+   "d_069"
+  ],
+  "framing": "wide threshold",
+  "subject": "Blank stone threshold and door notch, no human or staging of the Prophet",
+  "beat": "Ask how an excluded person may return safely",
+  "state": "unrendered"
+ },
+ {
+  "id": "S069",
+  "blocks": [
+   "d_070"
+  ],
+  "framing": "wide landscape",
+  "subject": "Distant empty road and open entrance, no woman, escort scene, or saints depicted",
+  "beat": "Report Umm Hakim’s act through narration alone",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:188ab73fb4bbbc40ac194310aef04d199876fb21eb3352e17a1262aabed79e41",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S069.mp4",
+  "video_prompt": "Slow push along the empty road toward the open entrance in warm golden light; tree leaves stir, dust drifts; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S044",
+  "blocks": [
+   "d_071"
+  ],
+  "framing": "medium still",
+  "subject": "Three bands of rock, wide route, narrow route, and empty ground; no people",
+  "beat": "Let narration acknowledge human cost",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:d873b94ce8a212f1c954da5ed9ac2389b7e6bf969091d5a3dfc780d148a41f14",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S044.mp4",
+  "video_prompt": "Slow aerial drift over the bands of rock, wide and narrow routes and empty ground; clouds drift; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S034",
+  "blocks": [
+   "d_072"
+  ],
+  "framing": "wide lateral",
+  "subject": "The early house disappears behind a volcanic alley wall",
+  "beat": "Plant the later return to the same doorway",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:9f5d13f814cf212c4e893572980e2d2dd9215c9435ed10808ecc88a5213e2d49",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S034.mp4",
+  "video_prompt": "Slow lateral dolly past the volcanic stone wall and palm-roofed house in bright sun; palm fronds stir; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S070",
+  "blocks": [
+   "d_073"
+  ],
+  "framing": "medium rear",
+  "subject": "Returning blue-gray silhouette enters plain urban stone street, back never turns",
+  "beat": "Fulfil the return promise without staging the conversion itself",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:d04b8dc7a7b1e3b7be33b19026fa2822dc76e0473054a7c663d8726effdc731b",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S070.mp4",
+  "video_prompt": "Gentle follow behind the blue-gray cloaked man walking into the stone street; cloak sways; he never turns his face. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S073",
+  "blocks": [
+   "d_074"
+  ],
+  "framing": "medium rear",
+  "subject": "Figure in blue-gray moving calmly toward a stone street, then exits the shot without revealing a face",
+  "beat": "Resolve the changed allegiance without staging the conversion",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:aeb9d298ba860c4282b390fcf38ce087a30f857ceec9f3e2517c5fd04e60c7b8",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S073.mp4",
+  "video_prompt": "Slow push down the stone passage as the distant blue-gray figure walks calmly away and out of sight; light dust drifts. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S860",
+  "blocks": [
+   "d_075"
+  ],
+  "file": "S003.jpg",
+  "framing": "wide",
+  "subject": "Return to the pass",
+  "beat": "Back to the clash",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:24ea532e25e11a12b354b82c2e83aa699388175f318ab200ffd43e6ea6fcc793",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S003.mp4",
+  "video_prompt": "Slow aerial drift toward the volcanic rock shoulder; heat haze shimmers, a little dust blows across the slope; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake.",
+  "clip": "S003",
+  "clip_ss": 1.09
+ },
+ {
+  "id": "S071",
+  "blocks": [
+   "d_076"
+  ],
+  "framing": "wide overhead",
+  "subject": "Link back to the abstract Uhud graphic briefly, both colored markers on one side",
+  "beat": "Recall the original relationship by motif instead of repeating action",
+  "state": "unrendered"
+ },
+ {
+  "id": "S072",
+  "blocks": [
+   "d_077"
+  ],
+  "framing": "wide high",
+  "subject": "Use the distinctive al-Khandama rock shoulder empty",
+  "beat": "Return to the site without reliving the confrontation",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:fb9a726a8891946ff079cbcdc5ef6f244811f3f12098d1b8502f1af823ef503b",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S072.mp4",
+  "video_prompt": "Slow aerial drift over the empty volcanic rock shoulder in bright sun; clouds drift; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ },
+ {
+  "id": "S074",
+  "blocks": [
+   "d_078"
+  ],
+  "framing": "wide landscape",
+  "subject": "Quiet basin at late light, no distinct modern architecture and no actors",
+  "beat": "Close on a changed city without fabricating details",
+  "state": "live",
+  "tag": "live",
+  "kind": "live",
+  "motion": "paid",
+  "generation_id": "grok-imagine:eb5cb2f1cf0eba2fdc0418d9ae6656e7e898570d5ab160f43d827d10b9452632",
+  "motion_source": "grok-imagine GenerateVideo image-to-video 720p (bot machine)",
+  "clip_file": "clips/S074.mp4",
+  "video_prompt": "Slow wide pan over the quiet basin in bright golden late light; haze glows; no people appear. Faithful to the still image, subtle cinematic natural motion only. Any people stay seen from behind or far away; no faces visible, no women, no new characters, no text or letters. Bright, well-lit, clear, vivid, high-key lighting, readable details, not dark. Steady camera, no shake."
+ }
+]

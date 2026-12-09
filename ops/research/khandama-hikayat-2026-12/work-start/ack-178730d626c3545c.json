@@ -1,0 +1,15 @@
+{
+  "worker": "executor-khandama",
+  "revision": "258f0ffeaea03ea6b4405bdca68b4fa1a2ccc210c2827174fa12c98f39d91b3b",
+  "questions": [
+    "preprod",
+    "sources_where",
+    "registry",
+    "women",
+    "death_word",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-09T15:20:15+00:00"
+}
