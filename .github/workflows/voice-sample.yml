@@ -29,6 +29,15 @@ jobs:
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: استئناف الصوت السابق
+        run: |
+          set -euo pipefail
+          mkdir -p p_film/audio
+          gh run download 48277470192 --repo "$GITHUB_REPOSITORY" -n voice-wavs -D /tmp/prev || true
+          find /tmp/prev -name '*.wav' -exec cp -n {} p_film/audio/ \; || true
+          # نص «أحد» سُمع «أُحد»؛ تُعاد هاتان الكتلتان فقط
+          rm -f p_film/audio/d_013.wav p_film/audio/d_812.wav
+          echo "wavs kept: $(ls p_film/audio | wc -l)"
       - name: التوليد والتجميع
         run: |
           set -euo pipefail
