@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة كعب 7)",
+ "inspected_at": "2026-12-10",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "كعب من الخلف في فناء المسجد المضيء",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "النص الأصفر «نجاني الصدق» مقروء، نهار ساطع، الوجه مخفي"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "يدان تتصافحان",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "النص الأصفر «خير يوم» مقروء، يدان فقط"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "قمر مضيء فوق المدينة",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "النص الأصفر «قطعة قمر» مقروء، لا أشخاص"
+  }
+ ]
+}
