@@ -1,16 +1,16 @@
 {
- "slug": "kaab-ep5-2026-12",
+ "slug": "kaab-ep6-2026-12",
  "film": {
   "id": null,
-  "title": "قصة كعب: اعتزل ولا تطلق؟",
+  "title": "قصة كعب: من نادى فوق سلع؟",
   "publishAt": null
  },
  "reels": [
   {
-   "id": "HVBEKSwVKsg",
-   "title": "قصة كعب: اعتزل ولا تطلق؟",
+   "id": "906k-TemQEw",
+   "title": "قصة كعب: من نادى فوق سلع؟",
    "file": "r1.mp4",
-   "privacyStatus": "private",
+   "privacyStatus": "public",
    "publishAt": null
   }
  ],
