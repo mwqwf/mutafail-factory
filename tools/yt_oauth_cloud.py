@@ -31,7 +31,7 @@ import urllib.request
 
 AUTH = 'https://accounts.google.com/o/oauth2/auth'
 TOKEN = 'https://oauth2.googleapis.com/token'
-CHANNELS = 'https://www.googleapis.com/youtube/v3/channels?part=id&mine=true'
+CHANNELS = 'https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true'
 SCOPES = ['https://www.googleapis.com/auth/youtube', 'https://www.googleapis.com/auth/yt-analytics.readonly']
 REDIRECT = 'http://localhost:8822/'
 
@@ -80,6 +80,32 @@ def _post(url: str, data: dict) -> dict:
         raise SystemExit('⛔ تعذّر تبادل الرمز (%d): %s' % (e.code, str(body)[:200]))
 
 
+def _self_upload(out: str) -> None:
+    """في Actions: يختم الرمز ويرفعه إلى yt-oauth بإعادة المحاولة (5 مرات) عند أخطاء GitHub العابرة (500)،
+    ثم يحذف ملف الرمز المحلي فتتوقف خطوات الختم/الرفع التالية دون إفساد الزوج المرفوع."""
+    import shutil, subprocess, time
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return
+    d = os.path.dirname(os.path.abspath(out))
+    sd = '/tmp/sealed_tok_retry'
+    shutil.rmtree(sd, ignore_errors=True)
+    subprocess.run(['bash', 'tools/seal.sh', d, sd], check=True, stdout=subprocess.DEVNULL)
+    os.replace(sd + '/payload.enc', sd + '/token.payload.enc')
+    os.replace(sd + '/key.enc', sd + '/token.key.enc')
+    for i in range(5):
+        r = subprocess.run(['gh', 'release', 'upload', 'yt-oauth', sd + '/token.payload.enc', sd + '/token.key.enc', '--clobber'],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if r.returncode == 0:
+            print('UPLOAD_OK try=%d' % (i + 1))
+            os.remove(out)
+            for a in ('session.payload.enc', 'session.key.enc'):
+                subprocess.run(['gh', 'release', 'delete-asset', 'yt-oauth', a, '-y'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return
+        print('UPLOAD_RETRY %d: %s' % (i + 1, r.stderr.strip()[:80]))
+        time.sleep(3 * 2 ** i)
+    raise SystemExit('⛔ فشل رفع الرمز المختوم بعد 5 محاولات')
+
+
 def exchange(raw: str, sess_dir: str, out: str) -> dict:
     code, state, err = parse_code(raw)
     if err:
@@ -97,13 +123,16 @@ def exchange(raw: str, sess_dir: str, out: str) -> dict:
         raise SystemExit('⛔ لا رمز تجديدٍ في الردّ')
     req = urllib.request.Request(CHANNELS, headers={'Authorization': 'Bearer ' + tok['access_token']})
     with urllib.request.urlopen(req, timeout=60) as r:
-        if not json.load(r).get('items'):
+        items = json.load(r).get('items')
+        if not items:
             raise SystemExit('⛔ الحساب المأذون بلا قناة — يُختار حساب القناة عند الإذن')
+    print('CHANNEL_ID=%s TITLE=%s' % (items[0].get('id'), (items[0].get('snippet') or {}).get('title')))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with io.open(out, 'w', encoding='utf-8') as f:
         f.write(json.dumps({'client_id': cid, 'client_secret': csec, 'refresh_token': tok['refresh_token']}))
     info = {'analytics': 'yt-analytics' in tok.get('scope', ''),
             'expires_days': round(tok['refresh_token_expires_in'] / 86400, 1) if tok.get('refresh_token_expires_in') else None}
+    _self_upload(out)
     print('✅ رمز تجديدٍ جديد يعمل على القناة · التحليلات: %s' % ('معه' if info['analytics'] else '⚠️ لم تُمنح'))
     if info['expires_days']:
         print('⚠️ ينتهي الرمز بعد %s يوماً: تطبيق الإذن في «وضع الاختبار» — يُنقل إلى «الإنتاج» في وحدة تحكّم جوجل '
