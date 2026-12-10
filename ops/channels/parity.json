@@ -1,0 +1,41 @@
+{
+  "_doc": "ملف الإعداد الوحيد للفروق بين القناتين. البوّابات والحدّ الأدنى واحدة للقناتين في common؛ كل اختلاف يُكتب هنا صراحةً مع سببه، ولا يُكتب في كود أي بوّابة. يقرؤه tools/channel_gates.py وtools/channel_parity_guard.py. لا أرقام استوديو هنا (المستودع عامّ).",
+  "common": {
+    "pre_receipts": ["work_start", "production_review", "text_gate", "thrill_gate", "cta_gate", "meta_gate", "policy_text", "sources_not_in_film", "sources_in_description"],
+    "export_receipts": ["media_qa", "on_screen_sources", "duration_cap"],
+    "conditional_receipts": {
+      "visual_guard": "tools/visual_guard.py",
+      "av_sync_guard": "tools/av_sync_guard.py"
+    },
+    "min_paid_motion_share": 0.75,
+    "full_motion_coverage": 1.0,
+    "min_thumbs_film": 3,
+    "sources_in_film": "forbidden",
+    "sources_in_description": "required_with_grade",
+    "reel_subprojects": "reels/*/blocks.json",
+    "gate_checks_reels": true,
+    "grade_terms": ["صحيح", "حسن", "ضعيف", "شاهد", "شرح", "موضوع", "مشهور", "إسناده", "مرسل", "غير مدرّج", "بلا درجة", "تاريخي", "تجميع"],
+    "owner_exceptions": []
+  },
+  "channels": {
+    "history": {
+      "id": "UCda-VgyvZwAH5_Pl1elVEnw",
+      "handle": "@Al-Mutafail",
+      "max_film_seconds": 600,
+      "tv_review_required": true,
+      "direction": "battles-direction.md"
+    },
+    "hikayat": {
+      "id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+      "handle": "@Al-Mutafail-Hikayat",
+      "max_film_seconds": 420,
+      "tv_review_required": false,
+      "direction": "hikayat-direction.md"
+    }
+  },
+  "_why_differences": {
+    "max_film_seconds": "السقف مدة القناة في SKILL.md §1 (7:00 للحكايات، 10:00 للمعارك).",
+    "tv_review_required": "SKILL.md §5: فحص التلفاز لفيلم التاريخ؛ الهاتف إلزامي للقناتين (thumbnail_review).",
+    "sources_in_film": "أمر المالك 2026-10-03 ثم تأكيده 2026-12-02: المصادر والدرجة في الوصف وحده للقناتين، وليست على الشاشة ولا في كلام الراوي ولا في بطاقة ولا في مصغّرة."
+  }
+}

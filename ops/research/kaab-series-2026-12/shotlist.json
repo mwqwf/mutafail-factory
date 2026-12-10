@@ -1,0 +1,152 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a lone man in a plain wool cloak walking away down a sunlit Medina lane in bright daylight, seen from behind, face hidden"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, the man from behind on a bright Medina street while two distant townsmen pass in clear daylight, all backs turned, faces hidden"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, one man walks past him in bright daylight without turning, both seen from behind, faces hidden"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, the man stands in a bright palm courtyard under a clear sky, seen from behind, face hidden"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, two Arabian camels with simple leather saddles wait at a wooden door in bright daylight, the man beside them from behind, face hidden, clear desert sky"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "detail",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, sunlit date palms and bright clusters of dates under a clear sky, no people, vivid and readable"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he lifts a leather saddle in bright daylight then sets it down and walks back, seen from behind, face hidden"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he pauses in a bright doorway with a hand on a leather bag, back view, face hidden, well-lit readable details"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a bright empty desert track under a clear blue sky, the man small in the foreground from behind, face hidden"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "wide",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, a bright morning road toward distant hills under a clear sky, he watches from behind, face hidden, golden-hour light"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he looks down a bright empty morning road, back view, face hidden, clear sky"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he returns through a sunlit courtyard gate, the saddle on the ground, back view, face hidden, bright daylight"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, the two camels stand at the door in bright daylight and he does not mount, back view, face hidden, clear sky"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, a bright empty Medina lane and the man standing still, seen from behind, face hidden, vivid daylight"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he stops at the bright outer doorway of a palm-trunk mosque courtyard in clear daylight, back view, face hidden, well-lit readable interior, any people only as distant backs with faces hidden"
+ }
+]

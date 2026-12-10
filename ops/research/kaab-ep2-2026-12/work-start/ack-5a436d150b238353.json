@@ -1,0 +1,16 @@
+{
+  "worker": "grok-kaab-ep2",
+  "revision": "258f0ffeaea03ea6b4405bdca68b4fa1a2ccc210c2827174fa12c98f39d91b3b",
+  "questions": [
+    "title_len",
+    "death_word",
+    "own_tools",
+    "music",
+    "film_size",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-08T18:32:26+00:00",
+  "channel": "hikayat"
+}

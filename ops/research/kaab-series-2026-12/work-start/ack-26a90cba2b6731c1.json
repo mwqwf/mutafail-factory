@@ -1,0 +1,16 @@
+{
+  "worker": "grok-kaab",
+  "revision": "fe64c3642a021a64ecbfc8f553c7e8ff9d20d3a78fc315dd2ef0c8e0c41cf1a3",
+  "questions": [
+    "film_size",
+    "preprod",
+    "claimant",
+    "women",
+    "registry",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-08T16:38:38+00:00",
+  "channel": "hikayat"
+}

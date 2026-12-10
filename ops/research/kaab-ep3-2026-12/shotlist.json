@@ -1,0 +1,152 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a man in a plain wool cloak walking away down a bright Medina market lane in clear daylight, seen from behind, face hidden"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, two distant men walking away in a bright sunlit lane, backs turned, faces hidden, clear blue sky"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a quiet bright market street at midday, the man small and alone from behind, face hidden, vivid sun"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he walks between sunlit stalls, seen from behind, face hidden, bright high-key daylight, no one facing camera"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, shopkeepers turned away from him, all backs, faces hidden, bright readable market, clear sky"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he pauses in bright sun looking toward a mudbrick house, back view, face hidden"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he climbs a sunlit mudbrick wall from behind, face hidden, bright daylight, clear sky"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, a man inside the courtyard turns his back, the visitor outside from behind, both faces hidden, bright open yard"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, the visitor stands at the bright wall and the other man stays turned away, faces hidden, vivid daylight"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he steps down from the sunlit wall, back view, face hidden, clear sky"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a bright empty lane that feels unfamiliar, he walks away, face hidden, high-key sun"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, people in the bright market turn their backs as he passes, faces hidden, clear daylight"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a distant figure in the bright market asks directions, backs only, faces hidden, vivid sun, no minaret, no dome"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he walks away from the bright market into open golden-hour sun, seen from behind, face hidden, clear sky, palm trunks and mudbrick, no minaret, no dome"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he continues down a bright golden-hour lane, back view, face hidden, vivid sun, clear sky, palm trunks, no minaret, no dome"
+ }
+]

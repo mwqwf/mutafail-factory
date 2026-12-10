@@ -1,0 +1,181 @@
+{
+ "format": "reel",
+ "reel_id": "r1",
+ "file": "kaab-ep6.mp4",
+ "sha256": "ea4ce32dcdbfb4a54823c2db7034e7e16bd834926b282b4da67f93cbeb33f454",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 60,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:0d2f51204b8cd8c1a0307b3d460ae46594ac75c47b62f04d342ffec4210870ef",
+   "shot": "s_001"
+  },
+  {
+   "start_frame": 60,
+   "end_frame": 141,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:2b0acc6dbf409f15f23a093c99e63014728a39b36ba2fb22117e76d0476efe1a",
+   "shot": "s_002"
+  },
+  {
+   "start_frame": 141,
+   "end_frame": 221,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:29ef441a2e27cbc85e4ff0b9aaf9f849c596d67adc09f50c38215f381d5aa808",
+   "shot": "s_003"
+  },
+  {
+   "start_frame": 221,
+   "end_frame": 287,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:bbb009cbd300d94571a4be62393d58a4a263b6f8b79b69192c1cf084e5110cd6",
+   "shot": "s_004"
+  },
+  {
+   "start_frame": 287,
+   "end_frame": 348,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:f1f88b4678ed96bc61d180174e9c77d72a4c03b00a89a5108c1d9b549ad851cc",
+   "shot": "s_005"
+  },
+  {
+   "start_frame": 348,
+   "end_frame": 438,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:c3936d23378d938a6c15e4cd576f40071c4c590955d32d58547e411ce9068eae",
+   "shot": "s_006"
+  },
+  {
+   "start_frame": 438,
+   "end_frame": 532,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:bda06da27bdf1dbcc06c340afcd654a4a98c3edb21864ea9438982163110de38",
+   "shot": "s_007"
+  },
+  {
+   "start_frame": 532,
+   "end_frame": 589,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:fc1d5480dd378a0125fde5fd20b82140dd681e175ffc559105a11a70ebbc5db4",
+   "shot": "s_008"
+  },
+  {
+   "start_frame": 589,
+   "end_frame": 645,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:76f256a1f9e6a1e1a1cc635422fe84b7064dff52951d0a72cf5b0c801f32b9d7",
+   "shot": "s_009"
+  },
+  {
+   "start_frame": 645,
+   "end_frame": 794,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:2e9439ae29458b4bb98a49108643056ddd9bcccad30bae6095648898dea43140",
+   "shot": "s_010"
+  },
+  {
+   "start_frame": 794,
+   "end_frame": 855,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:45551d921435583d81efbf1d2174b9d7db19b0f5790a4e35003accdeb2ec7f87",
+   "shot": "s_011"
+  },
+  {
+   "start_frame": 855,
+   "end_frame": 922,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:8adc196632d5ec76e26a1b4f677bba833819887c87e7edb500bf08b8ea6f3ef1",
+   "shot": "s_012"
+  },
+  {
+   "start_frame": 922,
+   "end_frame": 996,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:98d2397a0023d027be87b21c3c699a523e5e82d3f6b8253e1b98bf7f122a4284",
+   "shot": "s_013"
+  },
+  {
+   "start_frame": 996,
+   "end_frame": 1075,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:711fb6d0d1c21481189603f70b82ed52aea6561d0bbb2a6370098e20f9915b5f",
+   "shot": "s_014"
+  },
+  {
+   "start_frame": 1075,
+   "end_frame": 1141,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:c25689ee87109e9d140b427ef67b33addda0a6b5c7c8b3c0458a2244bf20a5e2",
+   "shot": "s_015"
+  },
+  {
+   "start_frame": 1141,
+   "end_frame": 1213,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:8183d556a6b48aadbede9ef9a4d3e662ce7a4d49386857622d8f28d5d221fcad",
+   "shot": "s_016"
+  },
+  {
+   "start_frame": 1213,
+   "end_frame": 1294,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:34938bfa5ca8d8a1e00febb39c6307323ee501aed73c2cfc8fad23dc4fe310f4",
+   "shot": "s_017"
+  },
+  {
+   "start_frame": 1294,
+   "end_frame": 1371,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:a5fd77afe58108d90edd56809e3276119df52b362d228bf697b516d7ac7b001a",
+   "shot": "s_018"
+  },
+  {
+   "start_frame": 1371,
+   "end_frame": 1427,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:3e7be53cea96375bd94eed5d9c606f54882b805b58fa3fe819c87d21b3daa280",
+   "shot": "s_019"
+  },
+  {
+   "start_frame": 1427,
+   "end_frame": 1499,
+   "kind": "paid",
+   "generation_id": "grok-imagine-i2v:56786646c075c388a0f02f1bc43d06d11157218375efb6e44726cb4cef6ab80f",
+   "shot": "s_020"
+  }
+ ],
+ "branding_review": "الشعار المعتمد assets/logo.png أسفل الوسط طوال الريل، وعنوان الريل أعلى بخط المصنع، ونداء «اشترك في القناة / والحلقة التالية في السلسلة» في آخر 3 ث (سلسلة ريلز بلا فيلم، فلا وعد بفيلم)؛ عوين في الإطار الأول والأخير",
+ "sfx_review": "لا موسيقى ولا آلات ولا طبل. ورقة إشارات sfx/r1/sfx_cues.json بتوقيت قص الريل، كل مؤثر بدافع من السرد: ريح خفيفة على قمة سلع مع الصرخة (d_002، −30)، عدو الفرس (d_012، −27)، خطى الساعي على الجبل (d_013، −27)، خطى البشير إلى الباب (d_015، −27)؛ وصمت تام فوق الجمل المفتاحية d_001 (يا كعب بن مالك أبشر) وd_008 (فخر كعب ساجدًا) وd_019. صُيِّر بـsfx_cues.py render واجتاز sfx_cues.py gate. صوت مقاطع جروك محذوف كليًا (-an).",
+ "mix_review": "الصوت الرسمي gemini-3.8-flash-tts بصوت Charon (20 كتلة، 57.37 ث كلام، إصغاء 20/20 بلا راية في listen_results.json، الشوط 48631468804)، atempo 1.05 وصمت 0.28 ث بين الجمل (mkreel3d)، والمزيج سُوِّي إلى −14.2 LUFS.",
+ "face_review": "كعب من الخلف في كل لقطة ووجهه مخفي. الصارخ على سلع والفارس والساعي والبشير صحابة فصُوِّروا من الخلف أو صغارًا بعيدين، ولقطتا الثوبين يدان فقط بلا رأس (s_016، s_017). رُفضت صورتان أوليان (s_008 وs_013 في project/rejected) لاحتمال ظهور ملامح. لا نساء، ولا تصوير للنبي ﷺ: فناء المسجد برجال بعيدين من الخلف بلا شخص مركزي.",
+ "climax_review": "ذروة الريل 0–25 ث: النداء «يا كعب بن مالك أبشر» من الثانية الأولى بصمت تام، ثم الضيق على السطح، ثم الصارخ على الجبل، ثم «فخر كعب ساجدًا» بصمت والشمس تشرق؛ ثم الفارس والساعي والصوت أسرع من الفرس، ثم الثوبان في اليدين، ثم سؤال «فمن يقوم إليه في المسجد؟»",
+ "opening_review": "الثانية 0: رجل واحد من الخلف على سطح مشمس أمامه جبل سلع وعلى قمته المنادي، مع عنوان «قصة كعب: من نادى فوق سلع؟» وأول جملة النداء نفسه «يا كعب بن مالك أبشر» (4 كلمات) تبدأ فورًا؛ حركة ظاهرة من الإطار الأول",
+ "thumbnail_review": "الغلاف هو الإطار الأول للريل (عوين بالعين)، والمصغّرات الثلاث thumb-a/b/c مضيئة (خلفياتها 144/148/165، وبعد النص 140/145/160 من 255) وتُفحص بـthumbnail_guard",
+ "on_screen_text": [
+  "قصة كعب: من نادى فوق سلع؟",
+  "يَا كَعْبَ بْنَ مَالِكٍ، أَبْشِرْ!",
+  "صَرْخَةٌ مِنْ فَوْقِ جَبَلِ سَلْعٍ فِي الصَّبَاحْ.",
+  "صَلَّى كَعْبٌ الْفَجْرَ صَبَاحَ اللَّيْلَةِ الْخَمْسِينْ.",
+  "عَلَى ظَهْرِ بَيْتٍ مِنْ بُيُوتِهِمْ.",
+  "وَقَدْ ضَاقَتْ عَلَيْهِ نَفْسُهْ.",
+  "وَضَاقَتْ عَلَيْهِ الْأَرْضُ بِمَا رَحُبَتْ.",
+  "فَسَمِعَ صَارِخًا أَوْفَى عَلَى الْجَبَلِ بِأَعْلَى صَوْتِهْ.",
+  "فَخَرَّ كَعْبٌ سَاجِدًا.",
+  "وَعَرَفَ أَنْ قَدْ جَاءَ الْفَرَجْ.",
+  "وَآذَنَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ بِتَوْبَةِ اللهِ عَلَيْهِمْ.",
+  "فَذَهَبَ النَّاسُ يُبَشِّرُونَهُمْ.",
+  "رَكَضَ إِلَيْهِ رَجُلٌ فَرَسًا.",
+  "وَسَعَى سَاعٍ مِنْ أَسْلَمَ إِلَى الْجَبَلْ.",
+  "وَكَانَ الصَّوْتُ أَسْرَعَ مِنَ الْفَرَسْ.",
+  "فَلَمَّا جَاءَهُ الَّذِي سَمِعَ صَوْتَهْ.",
+  "نَزَعَ لَهُ ثَوْبَيْهِ فَكَسَاهُ إِيَّاهُمَا.",
+  "وَمَا كَانَ يَمْلِكُ يَوْمَئِذٍ غَيْرَهُمَا.",
+  "فَاسْتَعَارَ ثَوْبَيْنِ، وَمَضَى إِلَى الْمَسْجِدْ.",
+  "فَمَنْ يَقُومُ إِلَيْهِ فِي الْمَسْجِدْ؟",
+  "وَالْحَلْقَةُ التَّالِيَةُ فِي السِّلْسِلَةِ.",
+  "اشترك في القناة",
+  "والحلقة التالية في السلسلة"
+ ],
+ "on_screen_review": "عوينت الشاشة عند 0.04 ث وعند 1، 4، 8، 12، 16، 20، 24، 28، 32، 36، 40، 44، 48، 53، 58 ث: العنوان أعلى، ترجمة الجملة المنطوقة فقط بخط مشكول، نداء الاشتراك «والحلقة التالية في السلسلة» آخر 3 ث، الشعار أسفل؛ لا مصدر ولا اسم كتاب على الشاشة"
+}

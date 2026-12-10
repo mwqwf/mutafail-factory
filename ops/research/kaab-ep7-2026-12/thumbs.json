@@ -1,0 +1,25 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "نجاني الصدق"
+   ]
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "خير يوم"
+   ]
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "قطعة قمر"
+   ]
+  }
+ ]
+}

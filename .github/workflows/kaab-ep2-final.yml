@@ -1,0 +1,113 @@
+name: إصغاء مزج كعب الثانية وإيصالاته
+
+on:
+  push:
+    paths:
+      - ops/research/kaab-ep2-2026-12/final.request
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaab-ep2-final
+  cancel-in-progress: false
+
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pillow
+      - name: ffmpeg
+        run: command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: الملف النهائي
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test ! -e ops/listen-fix/kaab-ep2.blocks.json
+          gh release download kaab-ep2-2026-12-08 -p kaab-ep2.mp4 -D /tmp/rel
+          echo "e9b9e6981b4521b8e167e6c45be4ce22653775474640ed20cba0910ab7c9be66  /tmp/rel/kaab-ep2.mp4" | sha256sum -c -
+          P=ops/research/kaab-ep2-2026-12
+          mkdir -p "$P/reels" proj/audio
+          cp /tmp/rel/kaab-ep2.mp4 "$P/reels/r1.mp4"
+          cp "$P/blocks.json" proj/blocks.json
+          python3 - << 'PY'
+          import json, subprocess
+          from pathlib import Path
+          P = Path("ops/research/kaab-ep2-2026-12")
+          times = json.loads((P / "sfx/r1/times.json").read_text())
+          blocks = json.loads((P / "blocks.json").read_text())
+          for b in blocks:
+              a, z = times[b["id"]]
+              subprocess.check_call(["ffmpeg","-y","-loglevel","error","-ss",str(a),"-to",str(z),
+                  "-i",str(P/"reels/r1.mp4"),"-vn","-ac","1","-ar","24000", f"proj/audio/{b['id']}.wav"])
+          print("segments", len(blocks))
+          PY
+      - name: الإصغاء على المزج
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+          LISTEN_DRIP_MIN: "22"
+          LISTEN_REST_MIN: "6"
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          node tools/listen.js proj 2 --keys /tmp/keys.json --model gemini-3.5-flash
+          python3 - << 'PY'
+          import json
+          d=json.load(open("proj/listen_results.json", encoding="utf-8"))
+          bad=[i for i,v in d.items() if not isinstance(v, dict) or v.get("ok") is not True]
+          print("checked", len(d), "not_ok", bad)
+          if bad or len(d) < 15:
+              raise SystemExit(1)
+          PY
+          cp proj/listen_results.json ops/research/kaab-ep2-2026-12/listen_mix.json
+      - name: إيصالات التصدير والتكافؤ
+        run: |
+          set -euo pipefail
+          P=ops/research/kaab-ep2-2026-12
+          python3 tools/channel_gates.py export "$P" --export "$P/reels/r1.mp4" --report "$P/reels/r1.review.json"
+          python3 tools/channel_parity_guard.py "$P" --export "$P/reels/r1.mp4"
+          python3 - << 'PY'
+          import hashlib, json
+          from pathlib import Path
+          sha = hashlib.sha256(Path("ops/research/kaab-ep2-2026-12/reels/r1.mp4").read_bytes()).hexdigest()
+          assert sha == "e9b9e6981b4521b8e167e6c45be4ce22653775474640ed20cba0910ab7c9be66", sha
+          ticket = json.loads(Path(f"ops/research/kaab-ep2-2026-12/gate_receipts/export/{sha}/upload_ticket.json").read_text())
+          assert ticket["inputs"]["r1.mp4"] == sha and ticket["status"] == "pass" and ticket["channel"] == "hikayat"
+          print("ticket", sha)
+          PY
+      - name: ختم الحمولة
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          P=ops/research/kaab-ep2-2026-12
+          rm -f "$P/reels/r1.mp4"
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          cp -a "$P/." /tmp/payload/
+          mkdir -p /tmp/payload/reels
+          cp /tmp/rel/kaab-ep2.mp4 /tmp/payload/reels/r1.mp4
+          echo "e9b9e6981b4521b8e167e6c45be4ce22653775474640ed20cba0910ab7c9be66  /tmp/payload/reels/r1.mp4" | sha256sum -c -
+          bash tools/seal.sh /tmp/payload /tmp/sealed
+          ( cd /tmp/sealed && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS )
+          gh release view kaab-ep2-private-20261208 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create kaab-ep2-private-20261208 -R "$GITHUB_REPOSITORY" --draft --title "حمولة حلقة كعب الثانية — رفع خاص" --notes "الملف e9b9e698 بلا إعادة تصدير. قناة الحكايات. خاص بلا موعد."
+          gh release upload kaab-ep2-private-20261208 -R "$GITHUB_REPOSITORY" /tmp/sealed/part_* /tmp/sealed/key.enc /tmp/sealed/SHA256SUMS --clobber
+      - name: حفظ الإيصالات
+        run: |
+          set -euo pipefail
+          git config user.name "مصنع المتفائل"
+          git config user.email "factory@mutafail.local"
+          git add ops/research/kaab-ep2-2026-12/gate_receipts ops/research/kaab-ep2-2026-12/listen_mix.json
+          git diff --cached --quiet && exit 0
+          git commit -m "إيصالات مزج كعب الثانية مربوطة ببصمة e9b9e698"
+          git push origin HEAD:cursor/kaab-series

@@ -1,0 +1,11 @@
+{
+ "look": "bright vivid historical documentary still, photoreal, high-key lighting, clear readable details, vivid sand and sky blue with warm gold, crisp micro-detail",
+ "light": {
+  "day": "bright high-key desert daylight, clear blue sky, even readable illumination, vivid warm sun",
+  "golden": "bright golden-hour light, clear sky, vivid warm highlights, well-lit readable details",
+  "dawn": "bright clear morning light, pale blue sky, vivid and readable",
+  "night": "bright open daylight, clearly readable details, vivid warm sun",
+  "interior": "bright open courtyard daylight, well-lit readable details, vivid and clear"
+ },
+ "era": "7th-century Medina: sun-dried mudbrick, palm-trunk pillars and palm-frond roofs, woven awnings, plain wool and linen robes, turbans, clay jars, no minaret, no dome"
+}

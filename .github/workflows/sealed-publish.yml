@@ -53,11 +53,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
-      - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً)
-        uses: ./.github/actions/yt-oauth
-        with:
-          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
-          gh_token: ${{ secrets.GITHUB_TOKEN }}
       - name: وسمُ الإصدار
         env:
           IN_TAG: ${{ inputs.release_tag }}
@@ -89,6 +84,9 @@ jobs:
               assert fv, 'reels_for_film يحتاج film_video_id'; print('REELS_FOR_FILM=1')
           if d.get('private_all'):
               print('PRIVATE_ALL=1')   # أمر المالك 2026-10-18: الفيلم والريلزات خاصّةً بلا موعد
+          ch = d.get('channel') or 'history'
+          assert ch in ('history', 'hikayat')
+          print('OAUTH_CHANNEL=' + ch)
           # أبرهة 2026-10-25: قائمةُ تشغيلٍ صريحة (playlist_id) تغلب السلسلةَ الجارية عند إعادة الرفع
           pl = d.get('playlist_id', '')
           if pl:
@@ -105,6 +103,20 @@ jobs:
               print('REEL_TITLES=' + json.dumps(rt, ensure_ascii=False))
           PY
           fi
+          grep -q '^OAUTH_CHANNEL=' "$GITHUB_ENV" || echo 'OAUTH_CHANNEL=history' >> "$GITHUB_ENV"
+          echo "تفويض القناة: $(grep '^OAUTH_CHANNEL=' "$GITHUB_ENV" | tail -1)"
+      - name: 🔑 تفويض قناة المعارك
+        if: env.OAUTH_CHANNEL != 'hikayat'
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: 🔑 تفويض قناة الحكايات
+        if: env.OAUTH_CHANNEL == 'hikayat'
+        uses: ./.github/actions/yt-oauth-hikayat
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       # الحارس البصري للتصدير يحتاج NumPy وPillow حتى يعمل قبل طلب الرفع.

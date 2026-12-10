@@ -148,6 +148,9 @@ def check_export(root, media, report, destination):
         raise ValueError("الحارس البصري/التزامن رفض التصدير (%d): %s" % (len(errs), " | ".join(errs[:6])))
     # أمر المالك 2026-12-03: حراس 4K الشاملة (الفيديو والصوت والتزامن، والصور المصدرية، والتلفاز)
     media4k_guard.require(root, media, report["format"])
+    # إيصالات كل البوّابات الإلزامية قبل أي رفع؛ لا فرق بين القناتين
+    import channel_parity_guard
+    channel_parity_guard.assert_export(root, media)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

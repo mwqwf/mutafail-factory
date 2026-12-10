@@ -1,0 +1,91 @@
+{
+ "total": 54.01,
+ "lufs_target": -14,
+ "blocks": [
+  {
+   "id": "d_001",
+   "start": 0.0,
+   "duration": 3.35
+  },
+  {
+   "id": "d_002",
+   "start": 3.35,
+   "duration": 2.59
+  },
+  {
+   "id": "d_003",
+   "start": 5.94,
+   "duration": 2.5
+  },
+  {
+   "id": "d_004",
+   "start": 8.44,
+   "duration": 1.97
+  },
+  {
+   "id": "d_005",
+   "start": 10.41,
+   "duration": 3.92
+  },
+  {
+   "id": "d_006",
+   "start": 14.33,
+   "duration": 2.74
+  },
+  {
+   "id": "d_007",
+   "start": 17.07,
+   "duration": 3.05
+  },
+  {
+   "id": "d_008",
+   "start": 20.12,
+   "duration": 1.97
+  },
+  {
+   "id": "d_009",
+   "start": 22.09,
+   "duration": 5.17
+  },
+  {
+   "id": "d_010",
+   "start": 27.26,
+   "duration": 3.44
+  },
+  {
+   "id": "d_011",
+   "start": 30.7,
+   "duration": 1.95
+  },
+  {
+   "id": "d_012",
+   "start": 32.65,
+   "duration": 2.5
+  },
+  {
+   "id": "d_013",
+   "start": 35.15,
+   "duration": 2.51
+  },
+  {
+   "id": "d_014",
+   "start": 37.66,
+   "duration": 5.32
+  },
+  {
+   "id": "d_015",
+   "start": 42.98,
+   "duration": 3.71
+  },
+  {
+   "id": "d_016",
+   "start": 46.69,
+   "duration": 3.95
+  },
+  {
+   "id": "d_017",
+   "start": 50.64,
+   "duration": 3.37
+  }
+ ]
+}

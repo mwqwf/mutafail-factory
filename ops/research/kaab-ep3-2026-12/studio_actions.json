@@ -1,0 +1,36 @@
+{
+  "uploaded_private": {
+    "r1": {
+      "id": "_U9EJn1sG9I",
+      "title": "قصة كعب: خمسون ليلة بلا كلام؟",
+      "utc": "2026-12-08T22:35:55Z",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "sha256": "027e93124e861cb5d8a13bbb4ef152e72071ceae49ffb3ce5bae41eb98a780f8",
+      "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+      "url": "https://youtube.com/shorts/_U9EJn1sG9I",
+      "links_episode_2": "https://youtube.com/shorts/Xoc59T0B-eM",
+      "links_episode_1": "https://youtube.com/shorts/2gi0u491wR0"
+    }
+  },
+  "made_public": {
+    "r1": {
+      "id": "_U9EJn1sG9I",
+      "title": "قصة كعب: خمسون ليلة بلا كلام؟",
+      "privacyStatus": "public",
+      "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+      "url": "https://youtube.com/shorts/_U9EJn1sG9I",
+      "utc": "2026-12-08T22:44:00Z",
+      "note": "أعلنها المالك على قناة الحكايات"
+    }
+  },
+  "actions": [
+    {"step": "premiere", "video": "r1", "status": "not_requested"},
+    {"step": "title_thumb_test", "video": "r1", "status": "not_requested"},
+    {"step": "related_video", "video": "r1", "status": "done_by_owner", "note": "الفيديو ذو الصلة صار الحلقة 4: https://youtu.be/jGW1iC-hVcY"},
+    {"step": "pin_comment", "video": "r1", "status": "not_requested"},
+    {"step": "cards", "video": "r1", "status": "not_requested"},
+    {"step": "end_screen", "video": "r1", "status": "not_requested"},
+    {"step": "other_studio", "video": "r1", "status": "done_by_owner", "note": "صارت عامة على قناة الحكايات بيد المالك"}
+  ]
+}

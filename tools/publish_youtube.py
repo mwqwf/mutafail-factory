@@ -29,14 +29,17 @@ STATE = os.path.join("ops", "state")
 
 def yt():
     c = json.loads(os.environ["YT_OAUTH_JSON"])
-    creds = Credentials(
-        None,
-        refresh_token=c["refresh_token"],
-        client_id=c["client_id"],
-        client_secret=c["client_secret"],
-        token_uri="https://oauth2.googleapis.com/token",
-        scopes=["https://www.googleapis.com/auth/youtube"],
-    )
+    kwargs = {
+        "refresh_token": c["refresh_token"],
+        "client_id": c["client_id"],
+        "client_secret": c["client_secret"],
+        "token_uri": "https://oauth2.googleapis.com/token",
+    }
+    # قناة الحكايات مُنحت youtube.upload وyoutube.readonly فقط.
+    # فرض نطاق youtube الكامل يسقط التجديد بـ invalid_scope قبل أي رفع (2026-12-03).
+    if os.environ.get("OAUTH_CHANNEL") != "hikayat":
+        kwargs["scopes"] = ["https://www.googleapis.com/auth/youtube"]
+    creds = Credentials(None, **kwargs)
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
@@ -105,8 +108,13 @@ def verify(svc, vid):
        ناجحاً (‏سقط شوطُ جزيرة الفصح بعد رفعٍ صحيح، والوسمُ ثابتٌ في الاستوديو).
     ⇒ يُتحقَّق ممّا يُقرأ فعلاً، ويُسجَّل ما لا يُقرأ بوصفه غيرَ قابلٍ للقراءة لا فاشلاً.
     """
-    r = svc.videos().list(part="status", id=vid).execute()
-    st = r["items"][0]["status"]
+    r = svc.videos().list(part="status,snippet", id=vid).execute()
+    item = r["items"][0]
+    st = item["status"]
+    expected = os.environ.get("EXPECT_CHANNEL_ID", "").strip()
+    got = item.get("snippet", {}).get("channelId")
+    if expected and got != expected:
+        raise SystemExit("⛔ رُفع إلى قناة غير المطلوبة: " + str(got))
     # ⭐ **درسٌ مقيسٌ 2026-09-14:** `madeForKids` **لا يُحسب فورَ الرفع** فيغيب من الردّ،
     #    والحاضرُ هو `selfDeclaredMadeForKids` — وهو ما أرسلناه نحن. فهو الفيصل،
     #    واشتراطُ الأوّل يُسقط رفعاً صحيحاً (‏أسقط ريلزَ جزيرة الفصح بعد رفعه).
@@ -444,11 +452,13 @@ def main():
     if os.environ.get("PLAYLIST_ID", "").strip():
         meta["playlistId"] = os.environ["PLAYLIST_ID"].strip()
     svc = yt()
-    # ⛔ حارسُ القناة (أمر المالك 2026-11-27): لا رفع إلا إلى قناة المتفائل، ولا رفع أبداً إلى القناة الأخرى
-    _ch = svc.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     approval = production_review.preflight(Path(PROJ))
-    if _ch != approval["channel_id"]:
-        raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
+    listed = svc.channels().list(part="id", mine=True).execute().get("items") or []
+    ids = [it["id"] for it in listed]
+    if approval["channel_id"] not in ids:
+        raise SystemExit("⛔ تفويض يوتيوب لا يشمل قناة الحلقة %s (المتاح: %s) — لا رفع" % (approval["channel_id"], ",".join(ids)))
+    _ch = approval["channel_id"]
+    os.environ["EXPECT_CHANNEL_ID"] = _ch
     if approval["channel"] == "hikayat":
         STATE = os.path.join("ops", "state", "hikayat")
         STATE_FILE = os.path.join(STATE, "last_publish.json")

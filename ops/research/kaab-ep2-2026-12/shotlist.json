@@ -1,0 +1,152 @@
+[
+ {
+  "id": "s_001",
+  "blocks": [
+   "d_001"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a man in a plain wool cloak walking into a bright palm-trunk courtyard in clear daylight, seen from behind, face hidden"
+ },
+ {
+  "id": "s_002",
+  "blocks": [
+   "d_002"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, several men standing in a bright mosque courtyard with their backs turned, faces hidden, clear blue sky"
+ },
+ {
+  "id": "s_003",
+  "blocks": [
+   "d_003"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, the same man stands still among them in bright daylight, seen from behind, face hidden"
+ },
+ {
+  "id": "s_004",
+  "blocks": [
+   "d_004"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he faces the bright open courtyard from behind, face hidden, vivid sun on mudbrick and palm trunks"
+ },
+ {
+  "id": "s_005",
+  "blocks": [
+   "d_005"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, his hands open at his sides in bright daylight, back view, face hidden, well-lit readable cloth"
+ },
+ {
+  "id": "s_006",
+  "blocks": [
+   "d_006"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he waits in a bright shaft of sun inside the palm courtyard, back view, face hidden, clear sky beyond the door"
+ },
+ {
+  "id": "s_007",
+  "blocks": [
+   "d_007"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he lowers his head slightly in bright daylight, seen from behind, face hidden, no one facing the camera"
+ },
+ {
+  "id": "s_008",
+  "blocks": [
+   "d_008"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he rises to his feet in a bright courtyard, back view, face hidden, golden-hour light, clear sky"
+ },
+ {
+  "id": "s_009",
+  "blocks": [
+   "d_009"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a few men follow him across sunlit ground, all backs turned, faces hidden, bright daylight"
+ },
+ {
+  "id": "s_010",
+  "blocks": [
+   "d_010"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, the men gesture toward the bright door while he stands, all from behind, faces hidden"
+ },
+ {
+  "id": "s_011",
+  "blocks": [
+   "d_011"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he holds his hands together and does not turn back, back view, face hidden, bright readable daylight"
+ },
+ {
+  "id": "s_012",
+  "blocks": [
+   "d_012"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, two empty places in the bright courtyard, the man alone from behind, face hidden, clear sky"
+ },
+ {
+  "id": "s_013",
+  "blocks": [
+   "d_013"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, he looks toward the bright street beyond the door, back view, face hidden, vivid sun"
+ },
+ {
+  "id": "s_014",
+  "blocks": [
+   "d_014"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "golden",
+  "subject": "vertical 9:16 frame, he steps out of the courtyard into bright sun, seen from behind, face hidden, clear desert sky"
+ },
+ {
+  "id": "s_015",
+  "blocks": [
+   "d_015"
+  ],
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "subject": "vertical 9:16 frame, a bright Medina lane in golden-hour light, the man walking away, face hidden, clear sky"
+ }
+]

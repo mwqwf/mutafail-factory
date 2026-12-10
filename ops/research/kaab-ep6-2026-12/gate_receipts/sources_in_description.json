@@ -1,0 +1,25 @@
+{
+  "gate": "sources_in_description",
+  "channel": "hikayat",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "blocks.json": "db3ac32695ba1d7d45390b2144973b62c29a98ccf20cf97b9baa056ac73ae31e",
+    "publish.json": "37f42a7bf2a888b31a6a77eeb15cf752b379663a568a1f691b0c05febb5ca0fa",
+    "thumbs.json": "de5d330d99b509d79a7cf7b3e48cc17841b49c607af6f35650acbbddf3c913f0",
+    "reels.json": "e3bda8dd6212cd2fcfa0ea12c375e5446efece87d47e04f340a71419e0de933b",
+    "shotlist.json": "2003c82c461691f7147a710866db5df156bd3aad94fc0e1552e674b04f935cdd",
+    "shots.json": "2003c82c461691f7147a710866db5df156bd3aad94fc0e1552e674b04f935cdd",
+    "script.md": "cf16d7823b773c7748f2f5d339d97af68a7fd2f7a2b24454dedf820c9e554cc4",
+    "sources.md": "2c16023e0ad74d35b269f0e1aa2e6f915fa43edb92b92823c00bf52bda34e91f",
+    "meta.md": "25dc86fe400959fb5f0c1e62f18478d6742455a904bc13740a544f5030bfd4b6",
+    "production_plan.md": "e2ec8e044b368bb725f7b70e0f419d9d974b8f123f29d04f0171232a1843e49f",
+    "production_review.json": "c10a62f225a6b868fe19754f37752f67c8679e83cc69fef99696db62f9dae37c"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-10T20:59:49+0100",
+  "note": ""
+}

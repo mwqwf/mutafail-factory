@@ -1,0 +1,19 @@
+{
+ "decision": "approved",
+ "channel": "hikayat",
+ "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+ "sha256": {
+  "script.md": "9d304fe9991853dfe6e0345b6b4f80f1cbf6cc6bf4aa0243a9d8ccd0686e8041",
+  "blocks.json": "2a74aa4bd0a5670c7dcc6f23064752bb3b09bffe2fadda81fb73c685a0c7d9df",
+  "publish.json": "199f69b1be2082df42cfa930afd37c89c1cdf69cdf858399f29bc58f784835dd",
+  "choice.md": "aaa54a1baefa4671abda213a2526b6bec76843886fdf6e8aa337537618ded352",
+  "meta.md": "d4c3e09313019ddfd7076af926636ba449efd5f9cbcb86d50c51981c86669587",
+  "production_plan.md": "a5e01b50e29999bb654331ceb805808107e32016631bdb42663c182f9ddb4da4",
+  "thumbs.json": "04f8e53c36932f863c03f32cc71fa67a763b4d6111a6efc2173945000dd04984",
+  "studio_choice.md": "445a51510994d2c1b7771355e69b90b2ad01363a34438dbfe302406acffa3ed8",
+  "studio_script.md": "d0b557e8c667ebdd63afbfbc1a8f7844f17c15874c1f91810948edf843efe166",
+  "editor_review.md": "bba34bd0737df1db34c44b0f8a43c4975f4ba2843f101e1e0c274db8855c7a6a",
+  "reels.json": "cf766ea418578a369abf5f67b93c5f08c70d55d33b186cb67c6a6f458272c218",
+  "shotlist.json": "6d0b5f6f646b96e705589802d8b3d9308737c73b51d0ed8416b2adfd89628472"
+ }
+}

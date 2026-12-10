@@ -1,0 +1,77 @@
+{
+ "d_002": {
+  "id": "d_002",
+  "ok": true,
+  "input_sha256": "47180f3a8d451800a485c0e60df66b2e1da5bf196086bfc42341a3116fde3dec"
+ },
+ "d_003": {
+  "id": "d_003",
+  "ok": true,
+  "input_sha256": "fbad9930f3b7c1e0d70e99d6847195400e82d3ff2b059fafe3f06daca100f10b"
+ },
+ "d_004": {
+  "id": "d_004",
+  "ok": true,
+  "input_sha256": "09fa3116d6adb8c60785eb4553e585fe33e98d41663b0107a9727de0bde6bf3b"
+ },
+ "d_005": {
+  "id": "d_005",
+  "ok": true,
+  "input_sha256": "5b549d47a06dd8dd6a414be0afe0ec933c0e2ada0842347b898a0ce59f5308db"
+ },
+ "d_006": {
+  "id": "d_006",
+  "ok": true,
+  "input_sha256": "8347f10ab3e51b1eb96600a07ab71aca29cec74870239417563d3e4cc2fb0ea2"
+ },
+ "d_007": {
+  "id": "d_007",
+  "ok": true,
+  "input_sha256": "87e4f9702bd6120488da3bebd6b5db0d0a32cec05a82d0a5c233e65faac3832b"
+ },
+ "d_008": {
+  "id": "d_008",
+  "ok": true,
+  "input_sha256": "b885428cb0c8923e73f26950893554e678b1398b7df4a470e6cd91d7aee8456d"
+ },
+ "d_009": {
+  "id": "d_009",
+  "ok": true,
+  "input_sha256": "5fcedf994ef238664c32b3e64b4efd9283064e184d01749566c1c988ca7c2382"
+ },
+ "d_010": {
+  "id": "d_010",
+  "ok": true,
+  "input_sha256": "0137b704e3f019d68c982ae48c85a7dba7c791fb571de0006b2d87db93efe612"
+ },
+ "d_011": {
+  "id": "d_011",
+  "ok": true,
+  "input_sha256": "17d5f96d81aeccb56326fff4d5a3f39c600df162e87f30e2f16a9fee6d36978d"
+ },
+ "d_012": {
+  "id": "d_012",
+  "ok": true,
+  "input_sha256": "6558dca93e73ddaf1271eb5c569ac98463f89e9be5904896632c11db6cd52ad5"
+ },
+ "d_013": {
+  "id": "d_013",
+  "ok": true,
+  "input_sha256": "1a67c18309f0a1247f8ace01c11e981f8497001ea8e418663278788ff45efa03"
+ },
+ "d_014": {
+  "id": "d_014",
+  "ok": true,
+  "input_sha256": "5dcc68ab739d00e4dffdff89f9105acbe418307b4ec11408b4825d645d3ecb41"
+ },
+ "d_015": {
+  "id": "d_015",
+  "ok": true,
+  "input_sha256": "c90adc106e6ce672701ce4dd222070ea34ecca75e185247f4de2335d8e78f358"
+ },
+ "d_001": {
+  "id": "d_001",
+  "ok": true,
+  "input_sha256": "860adb75435927d8cc326802e48c9d3257dac6ff002ee5ed6252a37b1f96b545"
+ }
+}

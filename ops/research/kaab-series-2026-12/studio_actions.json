@@ -1,0 +1,34 @@
+{
+  "uploaded_private": {
+    "r1": {
+      "id": "2gi0u491wR0",
+      "title": "قصة كعب: تخلّف عن تبوك؟",
+      "at": "2026-12-08T18:25:24+00:00",
+      "utc": "2026-12-08T18:25:24Z",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "sha256": "6380e200f4935243435bf0fb1bb73fadc1ac6fc86dec640c3093fce42b13d660",
+      "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+      "url": "https://youtube.com/shorts/2gi0u491wR0"
+    }
+  },
+  "made_public": {
+    "r1": {
+      "id": "2gi0u491wR0",
+      "privacyStatus": "public",
+      "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+      "url": "https://youtube.com/shorts/2gi0u491wR0",
+      "utc": "2026-12-08T18:29:00Z",
+      "note": "أعلنها المالك على قناة الحكايات"
+    }
+  },
+  "actions": [
+    {"step": "premiere", "video": "r1", "status": "not_requested"},
+    {"step": "title_thumb_test", "video": "r1", "status": "not_requested"},
+    {"step": "related_video", "video": "r1", "status": "done_by_owner", "note": "الفيديو ذو الصلة صار الحلقة 2: https://youtube.com/shorts/Xoc59T0B-eM"},
+    {"step": "pin_comment", "video": "r1", "status": "not_requested"},
+    {"step": "cards", "video": "r1", "status": "not_requested"},
+    {"step": "end_screen", "video": "r1", "status": "not_requested"},
+    {"step": "other_studio", "video": "r1", "status": "done_by_owner", "note": "صارت عامة على قناة الحكايات بيد المالك"}
+  ]
+}
