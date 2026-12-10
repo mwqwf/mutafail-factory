@@ -1,0 +1,36 @@
+{
+ "inspector": "Grok Bot (منفّذ حلقة كعب 6)",
+ "inspected_at": "2026-12-10",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "كعب من الخلف على السطح وأمامه جبل سلع والمنادي على قمته",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "عوينت بعرض 480 بكسل: النص الأصفر «يا كعب أبشر» مقروء، نهار ساطع، الوجه مخفي"
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "فارس يعدو من الخلف نحو الجبل والساعي أمامه",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "النص الأصفر «أسرع من الفرس» مقروء، الفارس من الخلف، نهار ساطع"
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "يدان تحملان الثوبين المطويين",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": false,
+   "notes": "النص الأصفر «ثوباه للبشير» مقروء، يدان فقط بلا وجه، ضوء ساطع"
+  }
+ ]
+}

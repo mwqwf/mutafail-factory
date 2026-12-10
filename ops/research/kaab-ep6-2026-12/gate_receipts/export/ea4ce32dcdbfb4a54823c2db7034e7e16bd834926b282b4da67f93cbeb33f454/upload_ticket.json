@@ -1,0 +1,15 @@
+{
+  "gate": "upload_ticket",
+  "channel": "hikayat",
+  "status": "pass",
+  "errors": [],
+  "inputs": {
+    "r1.mp4": "ea4ce32dcdbfb4a54823c2db7034e7e16bd834926b282b4da67f93cbeb33f454"
+  },
+  "tool_sha256": {
+    "channel_gates.py": "e591263f88f8d02304e629219cbe7643b625d518e7a916be71faf0c3e1e4d83d",
+    "gate_receipts.py": "85d3315e0e07b3b55e428bfa3e4d0e8699432696746cdbe171e19282d7c8a421"
+  },
+  "at": "2026-12-10T21:00:22+0100",
+  "note": "مرّ حارس التكافؤ لهذه البصمة؛ هذه رخصة الرفع اليدوي"
+}
