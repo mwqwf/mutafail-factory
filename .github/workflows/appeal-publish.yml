@@ -53,8 +53,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p sealed && cd sealed
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          mkdir -p sealed
+          # الجلسة لا تنشئ إصدارات، فتدفع الأجزاء المختومة إلى ops/sealed/<tag> في فرعها (نمط weekly-film)، وإلا فمن الإصدار المسوّد
+          if [ -f "ops/sealed/$TAG/SHA256SUMS" ]; then cp "ops/sealed/$TAG"/* sealed/; cd sealed
+          else cd sealed && gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber; fi
           sed -i 's/ \*/  /' SHA256SUMS
           sha256sum -c SHA256SUMS
           cat $(awk '{print $2}' SHA256SUMS | grep '^part_' | sort) > payload.enc && rm part_*
