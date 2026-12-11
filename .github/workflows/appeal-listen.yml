@@ -77,9 +77,33 @@ jobs:
           pip install -q 'faster-whisper==1.2.1'
           python tools/asr_fill.py /tmp/listen-proj
           python tools/listen_report.py /tmp/listen-proj
+      - name: تحكيم الرايات بتفريغ ثانٍ أدقّ (faster-whisper large-v3) للكتل المسمّاة في ملف الزناد
+        env:
+          HF_HOME: /home/runner/.cache/huggingface
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/appeal_listen/.*\.json$' | head -1)
+          python - "$F" << 'PY'
+          import json, sys
+          ids = json.load(open(sys.argv[1], encoding="utf-8")).get("recheck") or []
+          if not ids:
+              print("لا كتل للتحكيم"); sys.exit(0)
+          from faster_whisper import WhisperModel
+          m = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
+          blocks = {b["id"]: b["text"] for b in json.load(open("/tmp/listen-proj/blocks.json", encoding="utf-8"))}
+          out = {}
+          for k in ids:
+              segs, _ = m.transcribe("/tmp/listen-proj/audio/%s.wav" % k, language="ar", beam_size=5,
+                                     condition_on_previous_text=False, temperature=0.0)
+              heard = " ".join(s.text.strip() for s in segs)
+              out[k] = {"text": blocks.get(k), "large_v3": heard}
+              print(k, "«%s»" % heard)
+          json.dump(out, open("/tmp/listen-proj/recheck.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
       - name: رفع النتيجة إلى الإصدار
         if: always()
         run: |
           cp /tmp/listen-proj/listen_results.json listen_results.json 2>/dev/null || exit 0
           cp /tmp/listen-proj/listen_report.json listen_report.json 2>/dev/null || true
-          gh release upload "$SLUG-voice" listen_results.json $(ls listen_report.json 2>/dev/null) --clobber
+          cp /tmp/listen-proj/recheck.json recheck.json 2>/dev/null || true
+          gh release upload "$SLUG-voice" listen_results.json $(ls listen_report.json recheck.json 2>/dev/null) --clobber
