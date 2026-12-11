@@ -479,22 +479,21 @@ def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
             errs.append(f"الريلز التشويقيّ {r.get('id')} يفتح بـ{words(rb[0])} كلمة (> {HOOK_FIRST_MAX}): الصدمة في أوّل ثانيتين")
     need = int((load(proj, "publish.json") or {}).get("reels_required", len(reels)))
     if len(reels) != need:
-        errs.append(f"{len(reels)} ريلز (المطلوب {need}" + (": الافتتاحية + اثنان)" if need == 3 else " بأمر المالك)"))
+        errs.append(f"{len(reels)} ريلز (المطلوب {need} بأمر المالك)")
     for r in reels:
         rb = [by_id[i]["text"] for i in r.get("blocks", []) if i in by_id]
         end = plain(rb[-1]) if rb else plain(r.get("end_q", ""))
-        if r.get("complete"):
-            # ⭐ الريلز الكامل (دراسة الريلزات 2026-10-31): يفي بقصّته ولا يحبسها، 15–35 ث (المرجع الموحّد)، ولا دعوةَ ولا «الفيلم الكامل»
-            est = sum(words(t) for t in rb) * REEL_SEC_PER_WORD
-            if not 14.0 <= est <= 36.0:
-                warns.append(f"الريلز الكامل {r.get('id')} نحو {est:.0f} ث (المطلوب 15–35): المرجع الموحّد 2026-11-01")
-            if "؟" in end or end.endswith("…"):
-                errs.append(f"الريلز الكامل {r.get('id')} يُختم بسؤالٍ أو تعليق: يفي بقصّته ولا يحبسها")
-            if any(re.search(r"(الفيلم|الفلم|الحلقة|القناة|اشترك|التعليقات)", plain(t)) for t in rb):
-                errs.append(f"الريلز الكامل {r.get('id')} يحيل إلى الفيلم أو يدعو: القالب بلا إحالة")
-            if rb and words(rb[0]) > HOOK_FIRST_MAX:
-                errs.append(f"الريلز {r.get('id')} يفتح بـ{words(rb[0])} كلمة (> {HOOK_FIRST_MAX}): الصدمة في أوّل ثانيتين")
-            continue
+        if r.get("complete") is False or str(r.get("end_q") or "").strip():
+            errs.append(f"الريلز {r.get('id')} بلا خاتمة (`complete: false` أو `end_q`): كل ريل قصة تامة (تصحيح المالك 2026-12-11)")
+        # ⭐ كل ريل كامل (دراسة الريلزات 2026-10-31، وصار الافتراض بتصحيح المالك 2026-12-11): يفي بقصّته ولا يحبسها،
+        #    15–35 ث (المرجع الموحّد)، ولا دعوةَ ولا «الفيلم الكامل»
+        est = sum(words(t) for t in rb) * REEL_SEC_PER_WORD
+        if rb and not 14.0 <= est <= 36.0:
+            warns.append(f"الريلز الكامل {r.get('id')} نحو {est:.0f} ث (المطلوب 15–35): المرجع الموحّد 2026-11-01")
+        if "؟" in end or end.endswith("…"):
+            errs.append(f"الريلز الكامل {r.get('id')} يُختم بسؤالٍ أو تعليق: يفي بقصّته ولا يحبسها")
+        if any(re.search(r"(الفيلم|الفلم|الحلقة|القناة|اشترك|التعليقات)", plain(t)) for t in rb):
+            errs.append(f"الريلز الكامل {r.get('id')} يحيل إلى الفيلم أو يدعو: القالب بلا إحالة")
         if rb and words(rb[0]) > HOOK_FIRST_MAX:
             errs.append(f"الريلز {r.get('id')} يفتح بـ{words(rb[0])} كلمة (> {HOOK_FIRST_MAX}): الصدمة في أوّل ثانيتين")
 

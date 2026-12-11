@@ -6,9 +6,9 @@
   ③ ترجمةٌ كلمةً بكلمة: الكلمة المنطوقة تضيء ذهبيّاً (karaoke)
   ④ شريطُ تقدّمٍ ذهبيٌّ أعلى الشاشة (يُبقي المشاهد إلى النهاية)
   ⑤ طبقةُ مؤثّراتٍ طبيعيّة تحت الصوت (assets/sfx/<sfx>_*.ogg) — ⛔ بلا موسيقى
-  ⑥ بطاقةُ ختام: سؤالٌ معلّق + «الجواب في الفيلم الكامل»
+  ⑥ بلا بطاقة ختام: الريل قصّة تامّة تختم بجوابها (تصحيح المالك 2026-12-11)
 الاستعمال: python mkreel_film.py <proj> <reelId>
-reels.json: {"id":"r1","title":"...","hook":"...","end_q":"...","sfx":"battle","blocks":["r_001",...],"shots":["F020",...]}
+reels.json: {"id":"r1","event":"...","title":"...","hook":"...","sfx":"battle","blocks":["r_001",...],"shots":["F020",...]}
 يحتاج film.mp4 وtimeline.json (mont_hybrid.py) وصوت الكتل في audio/."""
 import glob, json, math, os, re, sys, subprocess as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +47,7 @@ try:
 except (OSError, ValueError):
     VF = 'atempo=1.05,adeclick,dynaudnorm'
 run(['-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'a.txt'), '-filter:a', VF, '-ar', '48000', voice])
-VD = dur(voice) + (0.15 if R.get('complete', not R.get('end_q')) else 0.6)                              # نَفَسٌ قصير بعد آخر كلمة تحت بطاقة الختام
+VD = dur(voice) + 0.15                              # نَفَسٌ قصير بعد آخر كلمة، والريل تامّ بلا بطاقة ختام (تصحيح 2026-12-11)
 
 # ② الصورة: قطعٌ كلّ CUT ثانية يدور على اللقطات؛ وفي كلّ دورةٍ جزءٌ آخر من اللقطة نفسها (حركةٌ جديدة لا تكرار)
 n = max(1, math.ceil(VD / CUT)); per = VD / n; shots = R['shots']; segs = []
@@ -75,12 +75,9 @@ run(['-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'v.txt'), '-c', 'cop
 
 # ③ الطبقات الثابتة: العنوان أعلى والشعار أسفل، والخطّاف، وبطاقة الختام
 # ⛔ أمر المالك 2026-10-04: «حتى البطاقات المكتوبة اتركها لكوديكس» — العنوان والخطّاف والسؤال وعبارتا الختام
-#    بطاقاتٌ من كوديكس (tools/cards.py: rtitle · rhook · rend · rcta1 · rcta2) تُقصّ وتُحجَّم هنا فقط، والغائبة تُترك.
+#    بطاقاتٌ من كوديكس (tools/cards.py: rtitle · rhook) تُقصّ وتُحجَّم هنا فقط، والغائبة تُترك. لا بطاقة سؤال ولا دعوة (تصحيح 2026-12-11).
 import cards, kinetic  # noqa: E402
 RC = {k: kinetic.card(PROJ, c['key']) for k, c in cards.reel_cards(R).items()}
-COMPLETE = bool(R.get('complete', not R.get('end_q')))   # الأصل ريل تامّ (تصحيح 2026-12-11)   # ريلزٌ كامل: لا بطاقة ختامٍ ولا دعوة، والنهاية تدور إلى أوّله (دراسة 2026-10-31)
-for k in ('end', 'cta1', 'cta2'):
-    RC.setdefault(k, None)
 
 
 def put(canvas, im, cy, maxw, maxh):
@@ -105,11 +102,6 @@ if RC['hook'] is not None:
     hook.alpha_composite(hi, ((W - hi.width) // 2, (H - hi.height) // 2))
 hook.save(os.path.join(WORK, 'hook.png'))
 
-end = Image.new('RGBA', (W, H), (0, 0, 0, 150))
-y = put(end, RC['end'], 640, W - 100, 420)
-y = put(end, RC['cta1'], y + 50, W - 160, 150)
-put(end, RC['cta2'], y + 40, W - 240, 120)
-end.save(os.path.join(WORK, 'end.png'))
 
 # ④ الترجمة كلمةً بكلمة: ثلاث كلماتٍ في السطر، والكلمة المنطوقة ذهبيّة — صورٌ متتابعة بمُددها في مسارٍ واحد
 DIAC = re.compile('[ً-ْٰ]')
@@ -164,22 +156,20 @@ run(['-i', mix, '-af', LN + ',aresample=48000', '-c:a', 'pcm_s16le', norm])
 ain = ['-i', norm]
 amix = '[1:a]apad=whole_dur=%.3f[au]' % VD
 
-# ⑥ التجميع: خلفيةٌ مموّهة + الإطار المكبَّر + العنوان + الترجمة + شريط التقدّم + الخطّاف أوّلاً + بطاقة الختام آخراً
-HOOK_T, END_T = 1.6, (0.0 if COMPLETE else 3.2)
+# ⑥ التجميع: خلفيةٌ مموّهة + الإطار المكبَّر + العنوان + الترجمة + شريط التقدّم + الخطّاف أوّلاً، بلا بطاقة ختام (تصحيح 2026-12-11)
+HOOK_T = 1.6
 k0 = 2
 inp = ['-i', fg] + ain + ['-loop', '1', '-i', os.path.join(WORK, 'top.png'), '-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'caps.txt'),
-                          '-loop', '1', '-i', os.path.join(WORK, 'hook.png')] + ([] if COMPLETE else ['-loop', '1', '-i', os.path.join(WORK, 'end.png')])
-iT, iC, iH, iE = k0, k0 + 1, k0 + 2, k0 + 3
+                          '-loop', '1', '-i', os.path.join(WORK, 'hook.png')]
+iT, iC, iH = k0, k0 + 1, k0 + 2
 flt = ['[0:v]split[a][b]', '[a]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,boxblur=30:3,eq=brightness=-0.2[bg]' % (W, H, W, H),
        '[bg][b]overlay=0:%d:shortest=1[v0]' % FG_Y, '[v0][%d:v]overlay=0:0:shortest=1[v1]' % iT,
        '[%d:v]format=rgba[cap]' % iC, '[v1][cap]overlay=0:%d:eof_action=pass[v2]' % (FG_Y + FG_H - 200),
        "[v2]drawbox=x=0:y=0:w='iw*t/%.3f':h=12:color=0xF7C74A@1:t=fill[v3]" % VD,
        '[%d:v]format=rgba,fade=t=out:st=%.2f:d=0.25:alpha=1[hk]' % (iH, HOOK_T - 0.25),
        "[v3][hk]overlay=0:0:enable='lte(t,%.2f)'[v4]" % HOOK_T,
-       ('[%d:v]format=rgba,fade=t=in:st=%.2f:d=0.35:alpha=1[en]' % (iE, VD - END_T)) if not COMPLETE else None,
        "[v4]crop=w=iw-48:h=ih-48:x='24+if(lt(t,0.7),22*sin(70*t)*exp(-5*t),0)':y='24+if(lt(t,0.7),16*cos(85*t)*exp(-5*t),0)',scale=%d:%d[v4s]" % (W, H),
-       ("[v4s][en]overlay=0:0:enable='gte(t,%.2f)',fps=30,setsar=1,format=yuv420p[v]" % (VD - END_T)) if not COMPLETE
-       else '[v4s]fps=30,setsar=1,format=yuv420p[v]', amix]
+       '[v4s]fps=30,setsar=1,format=yuv420p[v]', amix]
 flt = [x for x in flt if x]
 out = P('reels', RID + '.mp4')
 run(inp + ['-filter_complex', ';'.join(flt), '-map', '[v]', '-map', '[au]', '-t', '%.3f' % VD,
