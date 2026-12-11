@@ -12,33 +12,39 @@ permissions:
 jobs:
   clips:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      IDS: "eiX_YWNXTOE al2AeXMgZ-Q W1UtJ-W3YqI ox5Azpj_ERw"
     steps:
       - uses: actions/checkout@v4
       - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      # يوتيوب يحجب التنزيل من العدّاء (طلب تأكيد أنّه ليس آلة)، فتُفضّ حمولةُ النشر المختومة لكلّ فيلمٍ منشور ويُقصّ منها.
+      - name: النوافذ من حمولات النشر
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-          python3 -m pip install -q -U yt-dlp
-      - name: النوافذ
-        run: |
-          set -uo pipefail
+          set -euo pipefail
           mkdir -p out
-          for id in $IDS; do
-            D=$(python3 -m yt_dlp --print duration "https://www.youtube.com/watch?v=$id" 2>err_$id.txt) || { echo "::warning::$id: $(tail -2 err_$id.txt)"; continue; }
-            echo "$id المدة $D"
+          for pair in eiX_YWNXTOE:yarmouk-payload al2AeXMgZ-Q:mutah-payload W1UtJ-W3YqI:salasil-payload ox5Azpj_ERw:tulayha-buzakha-4k-final-payload; do
+            id=${pair%%:*}; TAG=${pair#*:}
+            rm -rf sealed proj && mkdir -p sealed
+            ( cd sealed && gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber && sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c --quiet SHA256SUMS \
+              && cat $(awk '{print $2}' SHA256SUMS | grep '^part_' | sort) > payload.enc && rm -f part_* ) || { echo "::warning::$TAG تعذّر تنزيله"; continue; }
+            bash tools/unseal.sh sealed "$PWD/proj" >/dev/null && rm -rf sealed
+            M=$(ls -S proj/*.mp4 2>/dev/null | head -1 || true)
+            [ -n "$M" ] || { echo "::warning::$TAG لا فيلم فيه"; ls proj; continue; }
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$M")
+            echo "$id ← $TAG: $(basename "$M") المدة $D" | tee -a out/index.txt
             n=0
-            for f in 0.12 0.24 0.36 0.48 0.60 0.72 0.84; do
-              n=$((n+1)); S=$(python3 -c "print(round($D*$f,1))"); E=$(python3 -c "print(round($D*$f+9,1))")
-              python3 -m yt_dlp -q -f "bv*[height<=1080][ext=mp4]/bv*[height<=1080]" --download-sections "*$S-$E" \
-                --force-keyframes-at-cuts -o "raw_${id}_$n.%(ext)s" "https://www.youtube.com/watch?v=$id" || { echo "::warning::$id/$n فشل"; continue; }
-              R=$(ls raw_${id}_$n.* | head -1)
-              ffmpeg -loglevel error -y -i "$R" -an -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "out/$id-$n.mp4"
+            for f in 0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90; do
+              n=$((n+1)); S=$(python3 -c "print(round($D*$f,1))")
+              ffmpeg -loglevel error -y -ss "$S" -i "$M" -t 9 -an -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30" \
+                -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "out/$id-$n.mp4"
               ffmpeg -loglevel error -y -ss 4 -i "out/$id-$n.mp4" -frames:v 1 -vf scale=640:-2 "out/$id-$n.jpg"
-              echo "$id-$n من $S ث: $(ffprobe -v error -show_entries stream=width,height -of csv=p=0 out/$id-$n.mp4)" | tee -a out/index.txt
+              echo "$id-$n من $S ث" >> out/index.txt
             done
+            rm -rf proj
           done
           ls -la out
           [ -n "$(ls out/*.mp4 2>/dev/null)" ] || { echo "::error::لم يُقصّ أيّ مقطع"; exit 1; }
