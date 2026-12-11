@@ -1,0 +1,50 @@
+name: مقاطع فيديو طلب إعادة النظر — من أفلام القناة المنشورة
+
+# يقصّ نوافذ قصيرة (صورة بلا صوت) من أفلام القناة المنشورة نفسها، لتُعرض في فيديو طلب إعادة النظر.
+# المخرج: إصدار مسوّدة appeal-clips فيه <videoId>-<n>.mp4 وصورة مصغّرة لكلّ نافذة للاختيار بالعين.
+on:
+  push:
+    paths: [".github/workflows/appeal-clips.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      IDS: "eiX_YWNXTOE al2AeXMgZ-Q W1UtJ-W3YqI ox5Azpj_ERw"
+    steps:
+      - uses: actions/checkout@v4
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 -m pip install -q -U yt-dlp
+      - name: النوافذ
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          for id in $IDS; do
+            D=$(python3 -m yt_dlp --print duration "https://www.youtube.com/watch?v=$id" 2>err_$id.txt) || { echo "::warning::$id: $(tail -2 err_$id.txt)"; continue; }
+            echo "$id المدة $D"
+            n=0
+            for f in 0.12 0.24 0.36 0.48 0.60 0.72 0.84; do
+              n=$((n+1)); S=$(python3 -c "print(round($D*$f,1))"); E=$(python3 -c "print(round($D*$f+9,1))")
+              python3 -m yt_dlp -q -f "bv*[height<=1080][ext=mp4]/bv*[height<=1080]" --download-sections "*$S-$E" \
+                --force-keyframes-at-cuts -o "raw_${id}_$n.%(ext)s" "https://www.youtube.com/watch?v=$id" || { echo "::warning::$id/$n فشل"; continue; }
+              R=$(ls raw_${id}_$n.* | head -1)
+              ffmpeg -loglevel error -y -i "$R" -an -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p "out/$id-$n.mp4"
+              ffmpeg -loglevel error -y -ss 4 -i "out/$id-$n.mp4" -frames:v 1 -vf scale=640:-2 "out/$id-$n.jpg"
+              echo "$id-$n من $S ث: $(ffprobe -v error -show_entries stream=width,height -of csv=p=0 out/$id-$n.mp4)" | tee -a out/index.txt
+            done
+          done
+          ls -la out
+          [ -n "$(ls out/*.mp4 2>/dev/null)" ] || { echo "::error::لم يُقصّ أيّ مقطع"; exit 1; }
+      - name: إصدار مسوّدة
+        run: |
+          set -euo pipefail
+          TAG=appeal-clips
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --title "$TAG" --notes "نوافذ من أفلام القناة المنشورة لفيديو طلب إعادة النظر" --target "$GITHUB_SHA"
+          gh release upload "$TAG" out/* --clobber

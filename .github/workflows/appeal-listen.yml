@@ -1,0 +1,64 @@
+name: إصغاء صوت فيديو طلب إعادة النظر
+
+# tools/listen.js على كتل الصوت المولَّدة في إصدار <slug>-voice بعد تقطيعها بمددها، ثم يُرفع listen_results.json إلى الإصدار نفسه.
+on:
+  push:
+    paths: ["ops/appeal_listen/*.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: الصوت والتقطيع
+        run: |
+          set -euo pipefail
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/appeal_listen/.*\.json$' | head -1)
+          SLUG=$(python3 -c "import json,sys,re;s=json.load(open(sys.argv[1]))['slug'];assert re.fullmatch(r'appeal-[a-z0-9-]+',s);print(s)" "$F")
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          mkdir -p v && gh release download "$SLUG-voice" -D v -p '*.mp3' -p durations.txt --clobber
+          python3 - "$SLUG" << 'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          slug = sys.argv[1]
+          spec = json.loads(Path(f"ops/voice/{slug}.json").read_text(encoding="utf-8"))
+          texts = {b["id"]: b["text"] for items in spec["variants"].values() for b in items}
+          proj = Path("/tmp/listen-proj"); (proj / "audio").mkdir(parents=True)
+          start, blocks = {}, []
+          for line in Path("v/durations.txt").read_text(encoding="utf-8").splitlines():
+              if not line.strip():
+                  continue
+              left, rest = line.split(":", 1)
+              var, bid = left.strip().split("/", 1)
+              dur = float(rest.replace("ث", "").strip())
+              s = start.get(var, 0.0)
+              subprocess.check_call(["ffmpeg", "-loglevel", "error", "-y", "-i", f"v/{slug}-voice-{var}.mp3",
+                                     "-ss", f"{s:.3f}", "-t", f"{dur:.3f}", "-ar", "24000", "-ac", "1",
+                                     str(proj / "audio" / f"{bid}.wav")])
+              start[var] = s + dur + 0.6
+              blocks.append({"id": bid, "text": texts[bid], "voice": "Charon"})
+          (proj / "blocks.json").write_text(json.dumps(blocks, ensure_ascii=False), encoding="utf-8")
+          print("كتل", len(blocks))
+          PY
+      - name: الإصغاء
+        run: node tools/listen.js /tmp/listen-proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+      - name: رفع النتيجة إلى الإصدار
+        if: always()
+        run: |
+          cp /tmp/listen-proj/listen_results.json "listen_results.json" 2>/dev/null || exit 0
+          gh release upload "$SLUG-voice" listen_results.json --clobber
