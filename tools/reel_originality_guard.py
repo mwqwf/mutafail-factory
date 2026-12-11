@@ -185,6 +185,8 @@ def payoff(r: dict, pub: dict) -> list[str]:
     hits = sorted({m.group(0) for t in texts for m in SERIES.finditer(light(t))})
     if hits:
         errs.append("إحالة إلى حلقة أو سلسلة أو جزء تالٍ أو إلى الفيلم بدل الجواب: " + "، ".join(hits[:5]))
+    if r.get("from_film") or r.get("cut_into") is not None:
+        errs.append("ريل افتتاحية مقطوع من الفيلم (`from_film`) ينتهي بإحالة إلى الفيلم؛ اصنعه ريلاً تامّاً بقصّته")
     if r.get("previous") or (isinstance(pub, dict) and pub.get("previous")):
         errs.append("حقل `previous` يجعل الريل تتمة لريل سابق؛ كل ريل يُفهم وحده")
     return errs

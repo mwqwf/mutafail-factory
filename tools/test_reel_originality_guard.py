@@ -140,7 +140,38 @@ class Guard(unittest.TestCase):
     def test_reel_cards_default_to_complete(self):
         import cards
         self.assertEqual(set(cards.reel_cards({"title": "ماء بدر"})), {"title", "hook"})
-        self.assertIn("end", cards.reel_cards({"title": "ماء بدر", "end_q": "من سبق؟"}))
+        # حتى مع `end_q` القديم لا بطاقة سؤال معلّق ولا «الجواب في الفيلم الكامل» (تصحيح المالك 2026-12-11)
+        self.assertEqual(set(cards.reel_cards({"title": "ماء بدر", "end_q": "من سبق؟", "complete": False})),
+                         {"title", "hook"})
+        src = (HERE / "cards.py").read_text(encoding="utf-8")
+        self.assertNotIn("'الجواب في الفيلم الكامل'", src)
+        self.assertNotIn("rcta1", src)
+
+    def test_opening_reel_cut_from_film_fails(self):
+        p = self.proj("o", ("r1", "ماء بدر", "ماء بدر", GOOD_A, {"from_film": "TR1", "cut_into": 3.5}))
+        self.assertTrue(any("from_film" in e for e in g.check(p)))
+
+    def test_opening_reel_tool_refuses_without_touching_project(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(HERE / "mkreel_open.py"), d, "r1"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("موقوف", r.stderr)
+            self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_reel_builders_have_no_film_referral_or_end_card(self):
+        film = (HERE / "mkreel_film.py").read_text(encoding="utf-8")
+        for bad in ("end.png", "COMPLETE", "'cta1'", "END_T"):
+            self.assertNotIn(bad, film)
+        self.assertNotIn('ar("والفيلم', (HERE / "mkreel3d.py").read_text(encoding="utf-8"))
+        # الفيلم الطويل لا يتأثّر: رفض ريل يبقى غير مانع في خطوة الريلزات
+        wf = (HERE.parent / ".github" / "workflows" / "weekly-film.yml").read_text(encoding="utf-8")
+        self.assertIn('mkreel_open.py proj "$r" || echo', wf)
+
+    def test_no_fixed_reel_count_in_precheck(self):
+        src = (HERE / "precheck.py").read_text(encoding="utf-8")
+        self.assertNotIn("!= 2", src)
+        self.assertNotIn("ريلزان اثنان لا غير", src)
 
 
 if __name__ == "__main__":

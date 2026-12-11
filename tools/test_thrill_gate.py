@@ -26,7 +26,9 @@ def B(i, t, **k):
 GOOD = [B("d1", "سُفُنٌ تَمْشِي عَلَى ظُهُورِ الْإِبِلْ."), B("d2", "فَمَنْ صَاحِبُ الْفِكْرَةِ؟"), B("d3", "وَإِلَى أَيْنَ… سَنَكْشِفُ لَكُمْ"),
         B("d4", "ثُمَّ مَاذَا جَرَى؟"), B("d5", "فَصْلٌ ثَانٍ يَبْدَأُ قَصِيرًا"), B("d6", "وَلَكِنَّ الْمُفَاجَأَةَ لَمْ تَأْتِ بَعْدُ…")]
 REELS = [{"id": f"r{i}", "blocks": [f"x{i}a", f"x{i}b"]} for i in (1, 2, 3)]
-RB = [b for i in (1, 2, 3) for b in (B(f"x{i}a", "صَدْمَةٌ قَصِيرَةٌ.", reel_only=True), B(f"x{i}b", "فَمَنْ؟ الْجَوَابُ فِي الْفِيلْمْ.", reel_only=True))]
+RB = [b for i in (1, 2, 3) for b in (B(f"x{i}a", "صَدْمَةٌ قَصِيرَةٌ.", reel_only=True), B(f"x{i}b", "فَعَادَ الْجَيْشُ سَالِمًا.", reel_only=True))]
+# القالب القديم المرفوض (تصحيح المالك 2026-12-11): سؤال معلّق وإحالة إلى الفيلم
+OLD_RB = [B("o1a", "صَدْمَةٌ قَصِيرَةٌ.", reel_only=True), B("o1b", "فَمَنْ؟ الْجَوَابُ فِي الْفِيلْمْ.", reel_only=True)]
 SECS = [{"id": "d1", "title": "أ"}, {"id": "d5", "title": "ب"}]
 # ⭐ حكم المالك 2026-10-05: الافتتاح البارد مشهدٌ متّصل ≥ 25 ث بلا سؤال (4 × 14 كلمة × 0.46 ث ≈ 26 ث)
 COLD = [B(f"k{i}", " ".join(["سُيُوفٌ"] * 14) + ".") for i in range(1, 5)]
@@ -49,6 +51,13 @@ class ThrillGateTests(unittest.TestCase):
         self.assertIn("تحيّة", text)
         self.assertIn("بمعلّقة", text)
         self.assertIn("2 ريلز", text)
+
+    def test_every_reel_is_complete_no_hanging_question_or_film_referral(self):
+        errs, _ = g.check(proj(COLD + GOOD + OLD_RB, SECS_C, [{"id": "o1", "blocks": ["o1a", "o1b"]}]), None)
+        text = "\n".join(errs)
+        self.assertIn("يحيل إلى الفيلم", text)
+        errs, _ = g.check(proj(COLD + GOOD + RB, SECS_C, [dict(REELS[0], end_q="مَنْ سَبَقَ؟")]), None)
+        self.assertTrue(any("بلا خاتمة" in e for e in errs), errs)
 
     def test_no_fixed_reel_count_without_owner_order(self):
         errs, _ = g.check(proj(GOOD + RB, SECS, REELS[:2]), None)

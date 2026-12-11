@@ -59,9 +59,6 @@ STYLE = {
     'chapter': f'A chapter title in {GOLDC} Kufi-style Arabic display lettering with a thin ornamental gold line underneath it',
     'rtitle': f'A headline for the top of a vertical video, up to three centred lines in bold white {DISPLAY} with a thick black outline; the last line in golden yellow',
     'rhook': f'A shocking hook headline for the first second of a vertical video: bold white {DISPLAY} with a thick black outline on a bright red rounded strip, up to three centred lines',
-    'rend': f'A cliff-hanger question for the end of a vertical video: up to three centred lines in bold {GOLDC} {DISPLAY} with a thick dark outline',
-    'rcta1': f'Bold white {DISPLAY} text on a bright red rounded strip',
-    'rcta2': f'Bold white {DISPLAY} text with a thick black outline',
 }
 PARCHMENT = ('An empty sheet of aged parchment seen straight on, warm beige with darker brown edges and soft paper texture, '
              'slightly irregular torn borders, completely blank: no writing, no letters, no marks; the area outside the sheet fully transparent. '
@@ -196,20 +193,12 @@ def shot_cards(s: dict, texts: dict, chapter: str | None = None) -> list[dict]:
     return out
 
 
-CTA1, CTA2 = 'الجواب في الفيلم الكامل', 'اكتب جوابك في التعليقات'   # التفاعل السريع (أمر المالك 2026-10-04) بدل «اشترك وفعّل الجرس»
-
-
 def reel_cards(r: dict) -> dict[str, dict]:
     sq = [1024, 640]
-    # ⭐ الريلز «الكامل» (دراسة الريلزات 2026-10-31): قصّةٌ تفي بنفسها في 15–25 ث، بلا سؤالٍ يحبس الجواب ولا دعوةٍ إلى الفيلم
-    if r.get('complete', not r.get('end_q')):   # الأصل ريل تامّ (تصحيح 2026-12-11)
-        return {'title': _spec('rtitle', 'rtitle', plain(r['title']), sq),
-                'hook': _spec('rhook', 'rhook', plain(r.get('hook') or r['title']), sq)}
+    # ⭐ كل ريل قصة تامة (تصحيح المالك 2026-12-11): عنوان وخطّاف فقط، بلا بطاقة سؤال معلّق ولا «الجواب في الفيلم الكامل».
+    #    `end_q` لا يُصنع له بطاقة، ويرفضه `reel_originality_guard.py` قبل الإنتاج.
     return {'title': _spec('rtitle', 'rtitle', plain(r['title']), sq),
-            'hook': _spec('rhook', 'rhook', plain(r.get('hook') or r['title']), sq),
-            'end': _spec('rend', 'rend', plain(r.get('end_q') or 'ماذا حدث بعد ذلك؟'), sq),
-            'cta1': _spec('rcta1', 'rcta1', CTA1, [1024, 256]),
-            'cta2': _spec('rcta2', 'rcta2', CTA2, [1024, 256])}
+            'hook': _spec('rhook', 'rhook', plain(r.get('hook') or r['title']), sq)}
 
 
 def prompt(c: dict) -> str:

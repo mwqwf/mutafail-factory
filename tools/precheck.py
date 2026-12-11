@@ -98,8 +98,10 @@ if order != sorted(order):
 
 # ⑤ الريلزات
 reels = J("reels.json")
-if len(reels) != 2:
-    bad.append("ريلزان اثنان لا غير (أمر المالك) — وُجد %d" % len(reels))
+# لا عدد ثابت للريلزات (تصحيح المالك 2026-12-11): ريل لكل حدث، والعدد يُفرض فقط إذا سمّاه المالك في reels_required
+_need = (J("publish.json") or {}).get("reels_required")
+if _need is not None and len(reels) != int(_need):
+    bad.append("عدد الريلزات %d والمطلوب %d بأمر المالك (reels_required)" % (len(reels), int(_need)))
 used_reel_blocks = set()
 for r in reels:
     for b in r["blocks"]:
@@ -140,8 +142,8 @@ if "{CHAPTERS}" not in f.get("description", ""):
     bad.append("الوصفُ بلا موضعٍ للفصول {CHAPTERS} — فلا فصولَ على يوتيوب")
 if len(f.get("description", "")) > 5000:
     bad.append("الوصفُ أطولُ من خمسةِ آلافِ حرف")
-if len(pub.get("reels", [])) != 2:
-    bad.append("ملفُّ النشر: ريلزان اثنان لا غير")
+if pub.get("reels_required") is not None and len(pub.get("reels", [])) != int(pub["reels_required"]):
+    bad.append("ملفُّ النشر: %d ريلز والمطلوب %d بأمر المالك" % (len(pub.get("reels", [])), int(pub["reels_required"])))
 for r in pub.get("reels", []):
     if "{FILM_URL}" not in r.get("description", ""):
         bad.append("ريلز %s: وصفُه بلا رابطِ الفيلم" % r.get("file"))
