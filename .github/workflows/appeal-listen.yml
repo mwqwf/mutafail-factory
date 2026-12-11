@@ -56,9 +56,30 @@ jobs:
           print("كتل", len(blocks))
           PY
       - name: الإصغاء
+        id: listen
+        continue-on-error: true
         run: node tools/listen.js /tmp/listen-proj 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+      # أمر المالك 2026-11-22: إكمال الإصغاء بـfaster-whisper عند نفاد المفاتيح (tools/asr_fill.py).
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: استعادة نموذج faster-whisper
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/huggingface
+          key: faster-whisper-medium-int8-${{ runner.os }}-v1
+          restore-keys: |
+            faster-whisper-medium-int8-${{ runner.os }}-
+      - name: إكمال الإصغاء المحلي (faster-whisper medium int8)
+        env:
+          HF_HOME: /home/runner/.cache/huggingface
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          pip install -q 'faster-whisper==1.2.1'
+          python tools/asr_fill.py /tmp/listen-proj
+          python tools/listen_report.py /tmp/listen-proj
       - name: رفع النتيجة إلى الإصدار
         if: always()
         run: |
-          cp /tmp/listen-proj/listen_results.json "listen_results.json" 2>/dev/null || exit 0
-          gh release upload "$SLUG-voice" listen_results.json --clobber
+          cp /tmp/listen-proj/listen_results.json listen_results.json 2>/dev/null || exit 0
+          cp /tmp/listen-proj/listen_report.json listen_report.json 2>/dev/null || true
+          gh release upload "$SLUG-voice" listen_results.json $(ls listen_report.json 2>/dev/null) --clobber
