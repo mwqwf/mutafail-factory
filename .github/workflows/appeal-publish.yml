@@ -1,0 +1,110 @@
+name: مصنع المتفائل — رفع فيديو طلب إعادة النظر غير مدرج
+
+run-name: 📨 ${{ github.event.head_commit.message }}
+
+# ⭐ طلب المالك 2026-12-11 («طبّق 1»): فيديو طلب إعادة النظر في تعليق تحقيق الربح ليس فيلماً ولا ريلز،
+#    فلا تنطبق عليه شروط الأفلام في sealed-publish (4K، التحريك المولَّد، القائمة، المصغّرة، الافتتاحية).
+#    ويبقى عليه: سجل الحراس، والحارس اللفظي، وبوّابة المخالفات نصّاً وصورة، وبوّابة الاعتراض (المدّة ≤ 5 د،
+#    ورابط القناة في أوّل 30 ث، واللغة، وعدم الإدراج)، وحارس القناة. ويُرفع خاصّاً ثم يُجعل «غير مدرج»، ⛔ لا عامّ.
+# الزناد: دفعُ ops/appeal/<slug>.json = {"release_tag": "<slug>-payload"} — والحمولة مختومة بـtools/seal.sh
+#         في إصدارٍ مسوّد (part_* وkey.enc وSHA256SUMS) كما في sealed-publish.
+# المستودع عامّ ⇒ العدّاء القياسيّ مجّانيّ.
+on:
+  push:
+    paths: ["ops/appeal/*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mutafail-sealed-publish
+  cancel-in-progress: false
+
+jobs:
+  appeal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: ملف الطلب في هذا الإيداع
+        run: |
+          set -euo pipefail
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/appeal/[^/]*\.json$' | head -1 || true)
+          [ -n "$F" ] || { echo "::notice::لا ملفَّ اعتراضٍ في هذا الإيداع — لا رفع"; echo "GO=0" >> "$GITHUB_ENV"; exit 0; }
+          T=$(python3 -c "import json,sys,re;t=json.load(open(sys.argv[1],encoding='utf-8'))['release_tag'];assert re.fullmatch(r'appeal-[a-z0-9-]+',t);print(t)" "$F")
+          echo "TAG=$T" >> "$GITHUB_ENV"; echo "GO=1" >> "$GITHUB_ENV"
+      - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً)
+        if: env.GO == '1'
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        if: env.GO == '1'
+        with: { python-version: "3.11" }
+      - if: env.GO == '1'
+        run: pip install -q google-auth google-auth-oauthlib google-api-python-client numpy pillow
+      - if: env.GO == '1'
+        run: command -v ffprobe || { sudo rm -f /etc/apt/sources.list.d/microsoft*; sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg; }
+      - name: جلبُ الأجزاء والتحقّق من بصماتها
+        if: env.GO == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p sealed && cd sealed
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          sed -i 's/ \*/  /' SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat $(awk '{print $2}' SHA256SUMS | grep '^part_' | sort) > payload.enc && rm part_*
+      - name: فضُّ الختم
+        if: env.GO == '1'
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: bash tools/unseal.sh sealed "$PWD/proj" && rm -rf sealed && ls -la proj
+      - name: ⛔ إن غاب سرُّ النشر فلا شوطَ كاذب
+        if: env.GO == '1'
+        env:
+          YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
+        run: '[ -n "$YT_OAUTH_JSON" ] || { echo "⛔⛔ سرُّ YT_OAUTH_JSON غيرُ مضبوط"; exit 1; }'
+      - name: الحالة ودفتر الحصص من master
+        if: env.GO == '1'
+        run: git fetch -q origin master && rm -rf ops/state && git checkout origin/master -- ops/state/
+      - name: سجل الحراس والحارس اللفظي وبوّابة الاعتراض
+        if: env.GO == '1'
+        run: python tools/guard_registry.py check && python tools/lexical_guard.py proj && python tools/appeal_gate.py proj
+      - name: بوّابة المخالفات (نصّ)
+        if: env.GO == '1'
+        run: python tools/policy_gate.py text proj --out /tmp/policy_text.json && rm -f /tmp/policy_text.json
+      - name: بوّابة المخالفات (صور)
+        if: env.GO == '1'
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          rc=0; python tools/policy_gate.py media proj --keys /tmp/keys.json --out /tmp/policy_media.json || rc=$?
+          rm -f /tmp/keys.json /tmp/policy_media.json
+          exit $rc
+      - name: الرفع خاصّاً ثم «غير مدرج» (بلا قائمة ولا مصغّرة ولا جدولة)
+        if: env.GO == '1'
+        env:
+          YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
+        run: python tools/appeal_upload.py proj
+      - name: تسجيلُ الحالة في master
+        if: always() && env.GO == '1'
+        run: |
+          rm -rf proj
+          git config user.name  "مصنع المتفائل"
+          git config user.email "factory@mutafail.local"
+          [ -n "$(git status --porcelain ops/state)" ] || { echo "لا جديد"; exit 0; }
+          rm -rf /tmp/state_keep && mkdir -p /tmp/state_keep && cp -a ops/state/. /tmp/state_keep/
+          for i in 1 2 3 4; do
+            if git fetch -q origin master && git reset -q --hard origin/master; then
+              cp -a /tmp/state_keep/. ops/state/ && git add -A ops/state
+              if git diff --cached --quiet; then echo "لا جديد"; exit 0; fi
+              git commit -qm "📨 رُفع فيديو طلب إعادة النظر غير مدرج (${{ env.TAG }})" && git push -q origin HEAD:master && exit 0
+            fi
+            sleep $(( i * 3 ))
+          done
+          echo "⛔ تعذّر دفعُ الحالة"; exit 1

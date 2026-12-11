@@ -252,6 +252,20 @@
           "check_film_resolution(report[\"format\"]"
         ]
       ]
+    },
+    {
+      "name": "appeal_gate",
+      "stage": "فيديو طلب إعادة النظر: المدّة ≤ 5 د، ورابط القناة في أوّل 30 ث، واللغة، وغير مدرج بلا قائمة (طلب المالك 2026-12-11)",
+      "callers": [
+        [
+          "tools/appeal_upload.py",
+          "appeal_gate.check("
+        ],
+        [
+          ".github/workflows/appeal-publish.yml",
+          "python tools/appeal_gate.py proj"
+        ]
+      ]
     }
   ],
   "pending": [
