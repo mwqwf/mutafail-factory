@@ -27,6 +27,18 @@ ALLOWED = {'public', 'unlisted', 'private'}
 WAITS = (0, 5, 10, 20)                          # ثوانٍ بين قراءات التحقّق
 WHY = ('uploadStatus', 'failureReason', 'rejectionReason', 'publishAt', 'madeForKids', 'selfDeclaredMadeForKids')
 SLEEP = time.sleep
+APPEAL = os.path.join('ops', 'state', 'appeal')   # فيديوهات طلب إعادة النظر (tools/appeal_upload.py)
+
+
+def appeal_ids(folder: str = APPEAL) -> set:
+    """معرّفات فيديوهات الاعتراض المسجَّلة: غير مدرجة دائماً، ولا تُجعل عامّة من هنا (طلب المالك 2026-12-11)."""
+    out = set()
+    for f in glob.glob(os.path.join(folder, '*.json')):
+        with io.open(f, encoding='utf-8') as fh:
+            vid = json.load(fh).get('video_id')
+        if vid:
+            out.add(vid)
+    return out
 
 
 def plan(status: dict, req: dict) -> tuple[dict | None, str]:
@@ -34,6 +46,8 @@ def plan(status: dict, req: dict) -> tuple[dict | None, str]:
     want = req.get('privacy')
     if want not in ALLOWED:
         return None, 'خصوصيةٌ غير معروفة: %r' % want
+    if req.get('appeal') and want == 'public':
+        return None, 'فيديو طلب إعادة النظر لا يكون عامّاً (يبقى غير مدرج)'
     if req.get('store') and want == 'private':
         return None, 'فيديو صفحةٍ في المتجر لا يكون خاصّاً (سياسة Google Play: عامٌّ أو غير مدرج)'
     if status.get('privacyStatus') == want and (not req.get('store') or status.get('embeddable', True)):
@@ -51,6 +65,8 @@ def run(svc, quota=None) -> int:
     for f in sorted(glob.glob(os.path.join(PENDING, '*.json'))):
         vid = os.path.splitext(os.path.basename(f))[0]
         req = json.load(io.open(f, encoding='utf-8'))
+        if vid in appeal_ids():
+            req['appeal'] = True
         items = svc.videos().list(part='status,snippet', id=vid).execute().get('items', [])
         quota and quota.spend('read', vid)
         if not items:
