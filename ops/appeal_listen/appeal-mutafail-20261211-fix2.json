@@ -1,0 +1,9 @@
+{
+ "slug": "appeal-mutafail-20261211-fix2",
+ "note": "تفريغ النسخ الثلاث لجملة s5 الثانية بنموذج large-v3",
+ "recheck": [
+  "a_s5_2x",
+  "a_s5_2y",
+  "a_s5_2z"
+ ]
+}
