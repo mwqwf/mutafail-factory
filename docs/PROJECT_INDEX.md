@@ -8,20 +8,22 @@
 |---|---|
 | `"ops/` | 1 |
 | `.agents/` | 35 |
-| `.github/` | 46 |
+| `.github/` | 48 |
 | `assets/` | 61 |
 | `docs/` | 6 |
-| `ops/` | 872 |
+| `ops/` | 914 |
 | `payload/` | 9 |
 | `skill/` | 19 |
-| `tools/` | 207 |
+| `tools/` | 210 |
 
-## سير العمل (43)
+## سير العمل (45)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `admin.yml` | مصنع المتفائل — تعديلاتُ ما بعد النشر | push, workflow_dispatch | — | ubuntu |
+| `appeal-publish.yml` | مصنع المتفائل — رفع فيديو طلب إعادة النظر غير مدرج | push | — | ubuntu |
 | `artifact-roundtrip.yml` | تحقق تشفير المخرجات السحابية | workflow_dispatch | — | ubuntu |
 | `audit.yml` | مصنع المتفائل — تشريحُ الشوط بعد النشر | workflow_run | — | ubuntu |
+| `badr-reels-listen.yml` | إصغاء ريلز بدر | push, workflow_dispatch | — | ubuntu |
 | `cancel-run.yml` | مصنع المتفائل — إلغاء شوط خاطئ | workflow_dispatch, issues | — | ubuntu |
 | `cancel-stuck.yml` | إيقاف شوطٍ عالق | push | — | ubuntu |
 | `channel-branding.yml` | المتفائل — تطبيق الهوية المعتمدة | workflow_dispatch | — | ubuntu |
