@@ -6,7 +6,8 @@
 تشغّل البوابة بأدوات هذه النسخة من المصنع:
   lexical_guard (الألفاظ والدلالات واتجاه الأفعال)، text_gate (الإملاء والتشكيل)، lint (التنقص والتمريض)،
   thrill_gate (التشويق)، cta_gate (نداء الاشتراك)، meta_gate (البيانات)، policy_gate text (السياسات)،
-  title_thumb_match_guard (عنوان مستقل لكل مصغّرة)، sources_not_in_film (لا مصدر في كلام الراوي)،
+  title_thumb_match_guard (عنوان مستقل لكل مصغّرة)، reel_originality_guard (كل ريل قصة تامة غير مكرّرة)،
+  sources_not_in_film (لا مصدر في كلام الراوي)،
   sources_in_description (المصادر ودرجاتها في الوصف).
 وتكتب `preproduction_receipt.json` ببصمة كل مدخل نصي وكل أداة. يرفض `work_start.check`
 (ومنه pre_generate وproduction_review وبوابة النشر المختوم) وأدوات الرسم والمونتاج عبر envpaths
@@ -32,7 +33,8 @@ INPUTS = ("script.md", "script_lines.txt", "blocks.json", "publish.json", "thumb
           "reels.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json")
 TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json", "text_gate.py",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
-         "policy_gate.py", "title_thumb_match_guard.py")
+         "policy_gate.py", "title_thumb_match_guard.py", "reel_originality_guard.py",
+         "data/reel_originality_rules.json")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -101,6 +103,8 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     with tempfile.TemporaryDirectory() as tmp:
         out.append(("policy_gate_text", *_run([HERE / "policy_gate.py", "text", root, "--out", Path(tmp) / "p.json"])))
     out.append(("title_thumb_match_guard", *_run([HERE / "title_thumb_match_guard.py", root, "--kind", "film"])))
+    if (root / "reels.json").exists() or (root / "publish.json").exists():
+        out.append(("reel_originality_guard", *_run([HERE / "reel_originality_guard.py", root])))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
     return out

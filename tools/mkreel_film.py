@@ -47,7 +47,7 @@ try:
 except (OSError, ValueError):
     VF = 'atempo=1.05,adeclick,dynaudnorm'
 run(['-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'a.txt'), '-filter:a', VF, '-ar', '48000', voice])
-VD = dur(voice) + (0.15 if R.get('complete') else 0.6)                              # نَفَسٌ قصير بعد آخر كلمة تحت بطاقة الختام
+VD = dur(voice) + (0.15 if R.get('complete', not R.get('end_q')) else 0.6)                              # نَفَسٌ قصير بعد آخر كلمة تحت بطاقة الختام
 
 # ② الصورة: قطعٌ كلّ CUT ثانية يدور على اللقطات؛ وفي كلّ دورةٍ جزءٌ آخر من اللقطة نفسها (حركةٌ جديدة لا تكرار)
 n = max(1, math.ceil(VD / CUT)); per = VD / n; shots = R['shots']; segs = []
@@ -78,7 +78,7 @@ run(['-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'v.txt'), '-c', 'cop
 #    بطاقاتٌ من كوديكس (tools/cards.py: rtitle · rhook · rend · rcta1 · rcta2) تُقصّ وتُحجَّم هنا فقط، والغائبة تُترك.
 import cards, kinetic  # noqa: E402
 RC = {k: kinetic.card(PROJ, c['key']) for k, c in cards.reel_cards(R).items()}
-COMPLETE = bool(R.get('complete'))   # ريلزٌ كامل: لا بطاقة ختامٍ ولا دعوة، والنهاية تدور إلى أوّله (دراسة 2026-10-31)
+COMPLETE = bool(R.get('complete', not R.get('end_q')))   # الأصل ريل تامّ (تصحيح 2026-12-11)   # ريلزٌ كامل: لا بطاقة ختامٍ ولا دعوة، والنهاية تدور إلى أوّله (دراسة 2026-10-31)
 for k in ('end', 'cta1', 'cta2'):
     RC.setdefault(k, None)
 
