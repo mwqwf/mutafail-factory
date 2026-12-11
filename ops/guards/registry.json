@@ -266,6 +266,16 @@
           "python tools/appeal_gate.py proj"
         ]
       ]
+    },
+    {
+      "name": "reel_originality_guard",
+      "stage": "ما قبل الإنتاج: كل ريل قصة تامة بجوابها، وريل واحد لكل حدث، ولا قالب مكرّر مع ريلزات القناة (تعليق الربح 2026-12-11)",
+      "callers": [
+        [
+          "tools/preproduction_gate.py",
+          "HERE / \"reel_originality_guard.py\""
+        ]
+      ]
     }
   ],
   "pending": [
