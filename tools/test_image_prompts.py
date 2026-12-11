@@ -27,7 +27,7 @@ class Prompt(unittest.TestCase):
     def test_visible_face_and_unhidden_human_rejected(self):
         self.assertTrue(any('وجه' in e for e in ip.lint(ip.compose({'subject': 'push-in on the eyes of the commander'}, ip.bible(None)))))
         bare = 'A rider on a dune, wide shot, 35mm lens, sun, 7th-century. ' + ip.REQUIRED_TAIL
-        self.assertTrue(any('إخفاء وجه' in e for e in ip.lint(bare)))
+        self.assertTrue(any('حجب وجوه' in e for e in ip.lint(bare)))
 
     def test_negatives_are_not_counted_as_content(self):
         p = ip.compose({'subject': 'Empty prayer mat in a shaft of light'}, ip.bible(None))

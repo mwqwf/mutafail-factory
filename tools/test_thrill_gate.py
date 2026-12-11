@@ -40,11 +40,19 @@ class ThrillGateTests(unittest.TestCase):
 
     def test_greeting_first_flat_chapter_and_two_reels_fail(self):
         blocks = [B("d0", "السَّلَامُ عَلَيْكُمْ")] + GOOD[1:3] + [B("d4", "وَانْتَهَى الْفَصْلُ.")] + GOOD[4:] + RB
-        errs, _ = g.check(proj(blocks, SECS, REELS[:2]), None)
+        d = proj(blocks, SECS, REELS[:2])
+        # لا عدد ثابت للريلزات (تصحيح المالك 2026-12-11): العدد يُفرض فقط إذا سمّاه المالك في reels_required
+        pub = json.loads((d / "publish.json").read_text(encoding="utf-8")); pub["reels_required"] = 3
+        (d / "publish.json").write_text(json.dumps(pub, ensure_ascii=False), encoding="utf-8")
+        errs, _ = g.check(d, None)
         text = "\n".join(errs)
         self.assertIn("تحيّة", text)
         self.assertIn("بمعلّقة", text)
         self.assertIn("2 ريلز", text)
+
+    def test_no_fixed_reel_count_without_owner_order(self):
+        errs, _ = g.check(proj(GOOD + RB, SECS, REELS[:2]), None)
+        self.assertFalse(any("ريلز (المطلوب" in e for e in errs), errs)
 
     def test_narrator_greeting_anywhere_fails_but_quoted_greeting_passes(self):
         # حكم المالك 2026-10-06: لا تحيّة من الراوي في أيّ موضع، والتحيّة في قول صاحبٍ مسندٍ من القصّة
