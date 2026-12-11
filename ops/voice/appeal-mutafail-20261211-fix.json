@@ -1,0 +1,90 @@
+{
+ "slug": "appeal-mutafail-20261211-fix",
+ "note": "إعادة صوت المقطعين s5 وs6 لتصحيح «مختلفة» و«الأرمنية»؛ نسختان لكل مقطع",
+ "variants": {
+  "s5x": [
+   {
+    "id": "a_s5_1x",
+    "voice": "Charon",
+    "text": "ثانِيًا: الطّابَعُ النَّقْدِيّْ. فيلْمُ اليَرْموكِ لا يَكْتَفي بِسَرْدِ المَعْرَكَةْ. يَبْدَأُ بِوَرَقَةٍ كَتَبَها راهِبٌ سُرْيانِيٌّ، مَحْفوظَةٍ في المَكْتَبَةِ البَريطانِيَّةْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "a_s5_2x",
+    "voice": "Charon",
+    "text": "وَيُقارِنُ أَعْدادَ الجَيْشِ وَتاريخَ المَعْرَكَةِ بَيْنَ المَصادِرِ العَرَبِيَّةِ وَالسُّرْيانِيَّةِ وَالأَرْمَنِيَّةْ. وَيُبَيِّنُ أَنَّ أَشْهَرَ جُمْلَةٍ تُنْسَبُ إِلى خالِدٍ حينَ صارَ جُنْدِيًّا بَعْدَ القِيادَةِ لا أَصْلَ لَها، وَيَرُدُّ قِصَصًا مَشْهورَةً لَمْ تَقَعْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud.",
+    "style": "Read in clear, careful formal Arabic. Pronounce every letter exactly as vowelled; خ is a guttural kh, never h; أَرْمَنِيَّة has a short a after the r-m, no long ā"
+   },
+   {
+    "id": "a_s5_3x",
+    "voice": "Charon",
+    "text": "وَفي فيلْمِ بُزاخَةَ بَيَّنّا في الوَصْفِ دَرَجَةَ كُلِّ خَبَرٍ، في سَبْعَةَ عَشَرَ خَبَرًا.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ],
+  "s5y": [
+   {
+    "id": "a_s5_1y",
+    "voice": "Charon",
+    "text": "ثانِيًا: الطّابَعُ النَّقْدِيّْ. فيلْمُ اليَرْموكِ لا يَكْتَفي بِسَرْدِ المَعْرَكَةْ. يَبْدَأُ بِوَرَقَةٍ كَتَبَها راهِبٌ سُرْيانِيٌّ، مَحْفوظَةٍ في المَكْتَبَةِ البَريطانِيَّةْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "a_s5_2y",
+    "voice": "Charon",
+    "text": "وَيُقارِنُ أَعْدادَ الجَيْشِ وَتاريخَ المَعْرَكَةِ بَيْنَ المَصادِرِ العَرَبِيَّةِ وَالسُّرْيانِيَّةِ وَالأَرْمَنِيَّةْ. وَيُبَيِّنُ أَنَّ أَشْهَرَ جُمْلَةٍ تُنْسَبُ إِلى خالِدٍ حينَ صارَ جُنْدِيًّا بَعْدَ القِيادَةِ لا أَصْلَ لَها، وَيَرُدُّ قِصَصًا مَشْهورَةً لَمْ تَقَعْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud.",
+    "style": "اقرأ بفصحى واضحة متأنّية، وانطق كل حرف كما شُكّل: الخاء في «مُخْتَلِفَة» خاءٌ صريحة، والميم في «الأَرْمَنِيَّة» مفتوحة بلا مدّ"
+   },
+   {
+    "id": "a_s5_3y",
+    "voice": "Charon",
+    "text": "وَفي فيلْمِ بُزاخَةَ بَيَّنّا في الوَصْفِ دَرَجَةَ كُلِّ خَبَرٍ، في سَبْعَةَ عَشَرَ خَبَرًا.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ],
+  "s6x": [
+   {
+    "id": "a_s6_1x",
+    "voice": "Charon",
+    "text": "وَكُلُّ فيلْمٍ نَصْنَعُهُ بَعْدَ دِراسَةِ الَّذي قَبْلَهْ. لاحَظْتُ أَنَّ المُؤَثِّراتِ الصَّوْتِيَّةَ توضَعُ بِلا تَمْييزْ، فَراجَعْنا فيلْمَ أَجْنادَيْنْ، فَوَجَدْنا مُؤَثِّرًا عَلَى كُلِّ لَقْطَةٍ مِنْ مِئَةٍ وَسِتٍّ وَأَرْبَعينَ لَقْطَةْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "a_s6_2x",
+    "voice": "Charon",
+    "text": "وَالقاعِدَةُ الآنْ: لِكُلِّ مُؤَثِّرٍ مَكانُهُ المُناسِبْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "a_s6_3x",
+    "voice": "Charon",
+    "text": "وَفي أَفْلامِنا الأَخيرَةِ نَصْنَعُ لِكُلِّ فيلْمٍ ثَلاثَ صُوَرٍ مُصَغَّرَةٍ مُخْتَلِفَةْ، وَنُراجِعُ كُلَّ صورَةٍ في أَرْبَعَةَ عَشَرَ بَنْدًا قَبْلَ اعْتِمادِها، وَنَفْحَصُ كُلَّ لَقْطَةٍ في أَوَّلِها وَوَسَطِها وَآخِرِها.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud.",
+    "style": "Read in clear, careful formal Arabic. Pronounce every letter exactly as vowelled; خ is a guttural kh, never h; أَرْمَنِيَّة has a short a after the r-m, no long ā"
+   }
+  ],
+  "s6y": [
+   {
+    "id": "a_s6_1y",
+    "voice": "Charon",
+    "text": "وَكُلُّ فيلْمٍ نَصْنَعُهُ بَعْدَ دِراسَةِ الَّذي قَبْلَهْ. لاحَظْتُ أَنَّ المُؤَثِّراتِ الصَّوْتِيَّةَ توضَعُ بِلا تَمْييزْ، فَراجَعْنا فيلْمَ أَجْنادَيْنْ، فَوَجَدْنا مُؤَثِّرًا عَلَى كُلِّ لَقْطَةٍ مِنْ مِئَةٍ وَسِتٍّ وَأَرْبَعينَ لَقْطَةْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "a_s6_2y",
+    "voice": "Charon",
+    "text": "وَالقاعِدَةُ الآنْ: لِكُلِّ مُؤَثِّرٍ مَكانُهُ المُناسِبْ.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "a_s6_3y",
+    "voice": "Charon",
+    "text": "وَفي أَفْلامِنا الأَخيرَةِ نَصْنَعُ لِكُلِّ فيلْمٍ ثَلاثَ صُوَرٍ مُصَغَّرَةٍ مُخْتَلِفَةْ، وَنُراجِعُ كُلَّ صورَةٍ في أَرْبَعَةَ عَشَرَ بَنْدًا قَبْلَ اعْتِمادِها، وَنَفْحَصُ كُلَّ لَقْطَةٍ في أَوَّلِها وَوَسَطِها وَآخِرِها.",
+    "director": "# AUDIO PROFILE: a calm, sincere Arabic male voice (Charon), a channel owner explaining his work to a YouTube review team.\n## THE SCENE: a short reconsideration video for an Islamic history channel; the speaker explains, plainly and honestly, how the films are researched and made.\n### DIRECTOR'S NOTES\nStyle: sincere, measured, confident but humble; an explainer, not a storyteller and not a herald; no drama, no suspense; full voice, never whispered, never shouted.\nPace: natural conversational pace, clear pauses between sentences, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled; the English words 'YouTube dot com' are read as written in Arabic letters.\nRead ONLY the transcript below. Do not read these notes aloud.",
+    "style": "اقرأ بفصحى واضحة متأنّية، وانطق كل حرف كما شُكّل: الخاء في «مُخْتَلِفَة» خاءٌ صريحة، والميم في «الأَرْمَنِيَّة» مفتوحة بلا مدّ"
+   }
+  ]
+ }
+}
