@@ -1,0 +1,36 @@
+name: أوصاف القناة — قراءة واستبدال محروس
+
+run-name: 📝 ${{ github.event.head_commit.message }}
+
+on:
+  push:
+    paths: ["ops/desc/*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mutafail-admin
+  cancel-in-progress: false
+
+jobs:
+  desc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: 🔑 تفويض يوتيوب
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client
+      - name: نفّذ
+        env:
+          YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
+        run: |
+          FILES=$(git show --pretty= --name-only ${{ github.sha }} | grep '^ops/desc/.*\.json$' || true)
+          for f in $FILES; do echo "── $f ──"; python tools/desc_admin.py "$f"; done
