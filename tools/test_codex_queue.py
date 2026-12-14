@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "codex_queue.py"
 
 
-def png(path, w=3840, h=2160):
+def png(path, w=3344, h=1882):
     """صورةٌ حقيقية قابلة لفكّ البكسلات؛ الترويسة وحدها لا تكفي."""
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (w, h), (38, 75, 112)).save(path, format="PNG")
@@ -57,7 +57,7 @@ class CodexQueueTests(unittest.TestCase):
         self.assertEqual(run("write", self.tmp, "film", self.prompts).returncode, 0)
         job = json.loads((self.tmp / "film" / "codex_job.json").read_text(encoding="utf-8"))
         self.assertEqual([i["file"] for i in job["items"]], ["images/F001.jpg", "images/F002.jpg", "images/F003.jpg"])
-        self.assertEqual(job["items"][0]["size"], [3840, 2160])
+        self.assertEqual(job["items"][0]["size"], [3344, 1882])
         self.assertEqual(run("status", self.tmp, "film").returncode, 3)
         parts = [run("shard", self.tmp, "film", k, 2).stdout.split() for k in (1, 2)]
         self.assertEqual(sorted(parts[0] + parts[1]), ["images/F001.jpg", "images/F002.jpg", "images/F003.jpg"])
@@ -108,7 +108,7 @@ class CodexQueueTests(unittest.TestCase):
             png(images / f"{name}.jpg")
         (images / "F002.jpg").write_bytes(
             b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR"
-            + struct.pack(">II", 3840, 2160) + b"\x08\x02\x00\x00\x00")
+            + struct.pack(">II", 3344, 1882) + b"\x08\x02\x00\x00\x00")
         result = run("status", self.tmp, "film")
         self.assertEqual(result.returncode, 3)
         self.assertIn("2/3", result.stdout)
