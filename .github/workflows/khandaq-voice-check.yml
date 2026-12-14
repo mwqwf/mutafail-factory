@@ -5,6 +5,9 @@ on:
   push:
     paths: [".github/workflows/khandaq-voice-check.yml"]
 
+permissions:
+  contents: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
