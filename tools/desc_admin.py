@@ -52,6 +52,8 @@ elif CMD.get("mode") == "apply":
     for vid, it in CMD["items"].items():
         v = svc.videos().list(part="snippet", id=vid).execute()["items"][0]
         sn = v["snippet"]
+        if sn.get("description", "") == it["description"].strip():
+            print("⏭️ منشورٌ سلفاً:", vid, flush=True); continue
         if sha(sn.get("description", "")) != it["old_sha"]:
             bad.append(vid); print("⛔ تغيّر الوصف منذ قراءته، تُرك:", vid, flush=True); continue
         new = it["description"].strip()
@@ -74,6 +76,8 @@ elif CMD.get("mode") == "titles":
     for vid, it in CMD["items"].items():
         sn = svc.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
         new = it["title"].strip()
+        if sn["title"] == new:
+            print("⏭️ منشورٌ سلفاً:", vid, flush=True); continue
         if sn["title"] != it["old_title"]:
             bad.append(vid); print("⛔ تغيّر العنوان منذ قراءته، تُرك:", vid, flush=True); continue
         if not new or len(new) > 100 or "<" in new or ">" in new:
@@ -95,6 +99,8 @@ elif CMD.get("mode") == "channel":
     bs = item["brandingSettings"]
     cur = bs.get("channel", {}).get("description", "")
     new = CMD["description"].strip()
+    if cur == new:
+        print("⏭️ وصف القناة منشورٌ سلفاً", flush=True); raise SystemExit(0)
     if sha(cur) != CMD["old_sha"]:
         raise SystemExit("⛔ تغيّر وصف القناة منذ قراءته")
     if not new or len(new) > 1000 or "<" in new or ">" in new:
