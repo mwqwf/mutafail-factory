@@ -7,7 +7,10 @@ def norm(s):
     return re.sub(r'[^ء-ي ]',' ',s).split()
 ref=[w for x in json.load(open(blocks_path))[a:b] for w in norm(x['text'])]
 m=WhisperModel('large-v3',device='cpu',compute_type='int8',cpu_threads=4)
-segs,_=m.transcribe(mp3,language='ar',beam_size=5,vad_filter=False,condition_on_previous_text=False,temperature=0.0)
+import subprocess,numpy as np
+pcm=subprocess.run(['ffmpeg','-loglevel','error','-i',mp3,'-f','f32le','-ac','1','-ar','16000','-'],capture_output=True,check=True).stdout
+audio=np.frombuffer(pcm,np.float32)
+segs,_=m.transcribe(audio,language='ar',beam_size=5,vad_filter=False,condition_on_previous_text=False,temperature=0.0)
 hyp=[w for s in segs for w in norm(s.text)]
 sm=difflib.SequenceMatcher(None,ref,hyp,autojunk=False)
 print('ref',len(ref),'hyp',len(hyp),'ratio %.3f'%sm.ratio())
