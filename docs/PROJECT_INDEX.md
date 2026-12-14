@@ -8,16 +8,16 @@
 |---|---|
 | `"ops/` | 1 |
 | `.agents/` | 36 |
-| `.github/` | 44 |
+| `.github/` | 45 |
 | `assets/` | 61 |
 | `docs/` | 6 |
-| `ops/` | 921 |
+| `ops/` | 924 |
 | `payload/` | 9 |
 | `skill/` | 19 |
 | `thumbnails/` | 36 |
-| `tools/` | 214 |
+| `tools/` | 215 |
 
-## سير العمل (41)
+## سير العمل (42)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `admin.yml` | مصنع المتفائل — تعديلاتُ ما بعد النشر | push, workflow_dispatch | — | ubuntu |
@@ -30,6 +30,7 @@
 | `channel-branding.yml` | المتفائل — تطبيق الهوية المعتمدة | workflow_dispatch | — | ubuntu |
 | `channel-stats.yml` | إحصاءات القناة — أضعف الريلزات بالأرقام | push, schedule, workflow_dispatch | 17 7 * * * | ubuntu |
 | `daily-production.yml` | مصنع المتفائل — مشغّل الإنتاج اليومي | workflow_dispatch | — | ubuntu |
+| `desc-admin.yml` | أوصاف القناة — قراءة واستبدال محروس | push | — | ubuntu |
 | `export-amal4-prompts.yml` | Export amal-4 image prompts securely | push | — | ubuntu |
 | `film.yml` | مصنع المتفائل — إنتاج حلقة | push, workflow_dispatch | — | ubuntu |
 | `finalize-amal4.yml` | Finalize and dispatch amal-4 | push, workflow_dispatch | — | ubuntu |
