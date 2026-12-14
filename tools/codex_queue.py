@@ -45,7 +45,10 @@ def load_items(prompts: Path, size: list[int]) -> list[dict]:
     for it in data:
         if not it.get("file") or not it.get("prompt"):
             sys.exit(f"⛔ عنصرٌ بلا file أو prompt: {it}")
-        items.append({"file": it["file"], "prompt": it["prompt"], "size": it.get("size", size)})
+        item = {"file": it["file"], "prompt": it["prompt"], "size": it.get("size", size)}
+        if it.get("accept"):
+            item["accept"] = it["accept"]   # شرط القبول يصل كوديكس مع الأمر (أمر المالك 2026-12-14)
+        items.append(item)
     for it in items:   # المسارُ داخل مجلّد الفيلم وحده (تدقيق كوديكس MF-10)
         pp = PurePosixPath(it["file"])
         if pp.is_absolute() or ".." in pp.parts or "\\" in it["file"]:
@@ -110,6 +113,16 @@ def cmd_write(a) -> int:
     media, folder = Path(a.media), a.folder
     w, h = (int(x) for x in a.size.lower().split("x"))
     items = load_items(Path(a.prompts), [w, h])
+    # أمر المالك 2026-12-14: كل صورة بشرط قبول، والحلقة تجتاز حارس عقد الطابور قبل الدفع
+    bare = [it["file"] for it in items if not it.get("accept")]
+    if bare:
+        sys.exit(f"⛔ صور بلا شرط قبول (accept): {bare[:5]} — يُبنى queue_items.json ويجتاز tools/queue_contract_guard.py")
+    if a.proj:
+        from queue_contract_guard import Blocked, check_project
+        try:
+            check_project(a.proj)
+        except Blocked as e:
+            sys.exit(e.code)
     files = [it["file"] for it in items]
     dup = {f for f in files if files.count(f) > 1}
     if dup:
@@ -163,6 +176,7 @@ def main() -> int:
     w = sub.add_parser("write")
     w.add_argument("media"); w.add_argument("folder"); w.add_argument("prompts")
     w.add_argument("--rules"); w.add_argument("--size", default="1920x1080")
+    w.add_argument("--proj", help="مجلد الحلقة: يُشغَّل عليه tools/queue_contract_guard.py قبل الدفع")
     s = sub.add_parser("status"); s.add_argument("media"); s.add_argument("folder")
     h = sub.add_parser("shard"); h.add_argument("media"); h.add_argument("folder")
     h.add_argument("k", type=int); h.add_argument("n", type=int)
