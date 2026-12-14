@@ -119,8 +119,9 @@ class Rules(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 g.check_rights(str(p))
 
-    def test_plan_blocks_reels(self):
-        for meta in ({"reels": [{"file": "r1.mp4"}], "topic": "x"}, {"reels_only": True, "topic": "x"}):
+    def test_plan_reels_need_conditions(self):
+        g.YPP_REVIEW = Path(self.tmp.name) / "ypp.json"
+        for meta in ({"reels": [{"file": "r1.mp4", "title": "x"}], "topic": "x"}, {"reels_only": True, "topic": "x"}):
             with self.assertRaises(SystemExit):
                 g.plan(self.tmp.name, meta)
 
@@ -152,3 +153,92 @@ class Rules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+SCRIPT = ("حين وصل خبر الحصار إلى المدينة لم يكن في الحصن إلا مئة رجل، فأمر قائدهم بإشعال النيران على الأسوار كلها "
+          "ليظن العدو أن الجيش كبير. وفي الصباح رأى العدو الدخان يملأ الأفق فتراجع دون قتال، ونجا الحصن بحيلة واحدة.")
+
+
+def short(**kw):
+    d = {"script": SCRIPT, "written_for_short": True, "voiceover": True, "standalone": "حيلة النيران على الأسوار",
+         "structure": ["خطر", "حيلة", "نتيجة"], "text_only": False, "film_seconds": 5, "motion_seconds": 40,
+         "thumbnail_text": "حيلة النيران"}
+    d.update(kw)
+    return d
+
+
+class Shorts(unittest.TestCase):
+    """كل شرط من الشروط التسعة يُسقط النشر وحده."""
+    TODAY = dt.date(2027, 1, 20)
+    TITLE = "حيلة النيران التي أنقذت الحصن"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        g.YPP_REVIEW = Path(self.tmp.name) / "ypp.json"
+        g.YPP_REVIEW.write_text(json.dumps({"decision": "approved", "decided_at": "2027-01-14"}), encoding="utf-8")
+
+    def m(self, sh=None, title=None, film="", today=None):
+        g.check_short_manifest(short() if sh is None else sh, title or self.TITLE, film, today or self.TODAY)
+
+    def f(self, sh=None, hist=(), audio=True, frozen=0.0, d=60.0, now=None):
+        g.check_short_file_and_history("x.mp4", sh or short(), "UC1", now=now or NOW.replace(year=2027, month=1, day=20),
+                                       history=list(hist), measure=lambda p: (1080, 1920, d, audio, frozen))
+
+    def bad(self, code, fn, *a, **k):
+        with self.assertRaises(g.Blocked) as c:
+            fn(*a, **k)
+        self.assertIn(code, str(c.exception))
+
+    def test_pass(self):
+        self.m()
+        self.f()
+
+    def test_s1_date_and_decision(self):
+        self.bad("S1", self.m, today=dt.date(2027, 1, 9))
+        g.YPP_REVIEW.write_text(json.dumps({"decision": "pending", "decided_at": "2027-01-14"}), encoding="utf-8")
+        self.bad("S1", self.m)
+        g.YPP_REVIEW.unlink()
+        self.bad("S1", self.m)
+
+    def test_s2_narration(self):
+        self.bad("S2", self.m, sh=short(voiceover=False))
+        self.bad("S2", self.m, sh=short(written_for_short=False))
+        self.bad("S2", self.m, sh=short(script="«" + SCRIPT + "»"))
+        self.bad("S2", self.f, audio=False)
+
+    def test_s3_similar_to_previous(self):
+        newer = {"script": "قافلة تاهت في الصحراء ثم وجدت بئرا مهجورا فنجت من العطش بعد ثلاثة أيام من المسير.",
+                 "structure": ["ج", "د"]}
+        self.bad("S3", self.f, hist=[{"script": SCRIPT, "title": "قديم", "structure": ["أ", "ب"]}, newer])
+
+    def test_s4_repeat_opening_or_structure(self):
+        other = ("قصة أخرى تماما عن قافلة تاهت في الصحراء ثلاثة أيام ثم وجدت بئرا مهجورا فشربت ونجت من العطش. "
+                 "وكان دليلها شيخا يعرف النجوم، فقادها ليلا نحو الشمال حتى بلغت واحة صغيرة فيها نخل وماء عذب. "
+                 "ومكثت القافلة هناك أسبوعا تستريح وتصلح رحالها، ثم مضت إلى الشام تحمل التمر والملح والجلود.")
+        first = SCRIPT.split(".")[0]
+        self.bad("S4", self.f, hist=[{"script": first + ". " + other, "structure": ["أ", "ب"]}])
+        self.bad("S4", self.f, hist=[{"script": other, "structure": ["خطر", "حيلة", "نتيجة"]}])
+
+    def test_s5_film_share_and_retelling(self):
+        self.bad("S5", self.f, sh=short(film_seconds=30))
+        self.bad("S5", self.m, film=SCRIPT)
+        self.bad("S5", self.m, sh=short(standalone=""))
+
+    def test_s6_stills_or_text_only(self):
+        self.bad("S6", self.m, sh=short(text_only=True))
+        self.bad("S6", self.f, sh=short(motion_seconds=10))
+        self.bad("S6", self.f, frozen=40.0)
+
+    def test_s8_title_and_description(self):
+        self.bad("S8", self.m, title="أعظم سر لن تصدقه أبدا")
+        self.bad("S8", g.check_short_description, "وصف قصير")
+
+    def test_s9_weekly_cap(self):
+        now = NOW.replace(year=2027, month=1, day=20)
+        h = [{"script": "نص %d مختلف كليا عن غيره في موضوعه وألفاظه" % i, "structure": [str(i), "ب"],
+              "at": (now - dt.timedelta(days=i + 1)).isoformat()} for i in range(3)]
+        self.bad("S9", self.f, hist=h, now=now)
+
+    def test_no_shorts_guard_bypass(self):
+        src = (Path(__file__).parent / "yt_policy_guard.py").read_text(encoding="utf-8")
+        self.assertNotIn("environ.get(\"SHORTS", src)
