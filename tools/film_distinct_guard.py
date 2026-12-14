@@ -191,7 +191,7 @@ def record(proj, video_id: str, registry: Path = REGISTRY) -> None:
     plan = load_plan(proj)
     entry = {k: plan[k] for k in FIELDS}
     entry.update(slug=plan.get("slug") or Path(proj).resolve().name, video_id=video_id,
-                 thumbnails=[plan["thumbnail_concept"]], at=dt.datetime.now(dt.timezone.utc).isoformat())
+                 thumbnails=[plan["thumbnail_concept"]], published=True, at=dt.datetime.now(dt.timezone.utc).isoformat())
     data = json.loads(registry.read_text(encoding="utf-8")) if registry.exists() else {"films": []}
     data["films"] = [f for f in data["films"] if f.get("slug") != entry["slug"]] + [entry]
     registry.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
