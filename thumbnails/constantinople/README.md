@@ -10,8 +10,8 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة «فتح القسطنطينية: ثمانية قرون من الانتظار… وفتًى في الحادية والعشرين».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/constantinople/references/current-constantinople-thumbnail.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/constantinople/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/constantinople/references/current-constantinople-thumbnail.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/constantinople/references/channel-logo.png
 المشهد: سفن شراعية تُسحب ليلاً فوق تلّ على ألواح خشبية مدهونة نحو خليج القرن الذهبي، والأسوار الضخمة مضاءة بالمشاعل في الخلف. السلطان الشاب صغير في الصورة ويُرى من الخلف فقط.
 الألوان والأسلوب: أزرق ليلي عميق مع ضوء مشاعل برتقالي، أسلوب ملحمي واضح التباين.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:

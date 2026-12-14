@@ -14,9 +14,9 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة «هل أنزل الله على نبيّكم سيفاً من السماء؟… سؤالٌ غيّر مصير قائدٍ روميّ».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا ألوانها الصفراء والحمراء: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/jarjah/references/current-jarjah-thumbnail.png
-- مصغّرة فيلم اليرموك، ولا تشبهها (ليل أزرق ووادٍ ومشاعل): https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/jarjah/references/yarmouk-film-thumbnail-AVOID-STYLE.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/jarjah/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا ألوانها الصفراء والحمراء: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/jarjah/references/current-jarjah-thumbnail.png
+- مصغّرة فيلم اليرموك، ولا تشبهها (ليل أزرق ووادٍ ومشاعل): https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/jarjah/references/yarmouk-film-thumbnail-AVOID-STYLE.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/jarjah/references/channel-logo.png
 المشهد: ظهيرة ذهبية بين صفّين من الجيشين، وقائد روميّ على فرسه في الوسط يُرى من الجانب، ووجهه في ظلّ خوذته، ينظر إلى سماء ساطعة. الفارس المسلم المقابل يُرى من الخلف فقط.
 الألوان والأسلوب: ضوء نهار ذهبي دافئ وسماء بيضاء ساطعة، أسلوب لوحة زيتية هادئة بعناصر قليلة.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:

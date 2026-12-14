@@ -10,8 +10,8 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة ««إنك ستجده يصيد البقر»… أُكيدر ملك دومة الجندل».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/dumat-jandal/references/current-dumat-jandal-thumbnail.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/dumat-jandal/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/dumat-jandal/references/current-dumat-jandal-thumbnail.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/dumat-jandal/references/channel-logo.png
 المشهد: قطيع من بقر الوحش (المها) يحتكّ بباب حصن حجري في الصحراء تحت قمر كبير، وفارس صغير يخرج من الباب بحربة للصيد، كلّها ظلال سوداء (سيلويت) على سماء القمر.
 الألوان والأسلوب: ظلال سوداء صافية على سماء بنفسجية وفيروزية مع قمر أبيض كبير، أسلوب ملصق بسيط عالي التباين.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:

@@ -10,8 +10,8 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة «جيشٌ قيّد جنوده بالسلاسل كي لا يفرّوا… نهاوند فتح الفتوح».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/nahavand/references/current-nahavand-thumbnail.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/nahavand/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/nahavand/references/current-nahavand-thumbnail.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/nahavand/references/channel-logo.png
 المشهد: لقطة منخفضة لأقدام جنود فرس في دروع ثقيلة مربوطة ببعضها بسلاسل حديدية غليظة على أرض جبلية موحلة، والجبال المثلجة خلفهم تحت سماء عاصفة. لا وجوه واضحة ولا رايات بيضاء.
 الألوان والأسلوب: رمادي أخضر بارد وحديد داكن مع لمعة ضوء على السلاسل، أسلوب واقعي قاتم.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:

@@ -10,8 +10,8 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة «ألقى هشام بن العاص المغفر عن وجهه يوم أجنادين».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/ajnadayn/references/current-ajnadayn-thumbnail.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/ajnadayn/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/ajnadayn/references/current-ajnadayn-thumbnail.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/ajnadayn/references/channel-logo.png
 المشهد: خوذة حديدية (مِغفَر) ملقاة على تراب المعركة في المقدّمة بوضوح كبير، ويد في قفاز جلدي تفلتها، وخلفها غبار معركة بعيدة وصفوف رماح مموّهة. لا يظهر وجه أحد.
 الألوان والأسلوب: فولاذي أزرق رمادي بارد مع ضوء فجر ذهبي واحد على الخوذة، أسلوب لوحة واقعية سينمائية.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:

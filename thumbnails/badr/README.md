@@ -10,8 +10,8 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة «بدر الكبرى: ثلاثمئة رجل خرجوا لقافلة… فوجدوا جيش قريش كلّه».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/badr/references/current-badr-thumbnail.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/badr/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/badr/references/current-badr-thumbnail.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/badr/references/channel-logo.png
 المشهد: تركيب منقسم: في اليسار قافلة جمال صغيرة تبتعد في الأفق، وفي اليمين جيش كبير يطلّ من فوق الكثبان، وفي المقدّمة مجموعة صغيرة من الرجال يُرون من الخلف فقط عند آبار. مساحات فارغة واضحة.
 الألوان والأسلوب: صباح صحراوي بارد بألوان رملية وسماء زرقاء صافية، أسلوب بسيط نظيف بعناصر قليلة.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:

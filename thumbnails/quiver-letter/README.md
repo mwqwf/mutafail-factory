@@ -10,8 +10,8 @@
 ```
 اصنع صورة مصغّرة ليوتيوب بحجم 1280×720 بكسل (PNG) لحلقة «كتابٌ في كنانته لم يقرأه على أحد… حتى هُزم الروم في اليرموك».
 افتح المراجع أولاً:
-- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/quiver-letter/references/current-quiver-letter-thumbnail.png
-- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/master/thumbnails/quiver-letter/references/channel-logo.png
+- المصغّرة الحالية، ولا تكرّر أسلوبها ولا تركيبها: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/quiver-letter/references/current-quiver-letter-thumbnail.png
+- شعار القناة: https://raw.githubusercontent.com/mwqwf/mutafail-factory/thumbs/jarjah-handoff/thumbnails/quiver-letter/references/channel-logo.png
 المشهد: لقطة قريبة جداً لكنانة جلدية فيها سهام، وبين السهام رسالة مطويّة مختومة بشمع، وخلفها معركة بعيدة غير واضحة عند الغروب. لا وجوه.
 الألوان والأسلوب: ألوان ترابية دافئة (جلد، رقّ، عسلي) مع خلفية ضبابية، أسلوب صورة طبيعة صامتة قريبة.
 النص العربي، انسخه حرفياً بخط عربي عريض صحيح الحروف والتشكيل، وكل كلمة منفصلة عن جارتها، وكلّه داخل هامش 8% من كل حافة:
