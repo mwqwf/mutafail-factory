@@ -27,6 +27,7 @@ import appeal_gate  # noqa: E402
 import lexical_guard  # noqa: E402
 import quota  # noqa: E402
 import set_privacy  # noqa: E402
+import yt_policy_guard  # noqa: E402
 from production_review import CHANNELS  # noqa: E402
 
 STATE = Path("ops") / "state" / "appeal"
@@ -85,6 +86,11 @@ def upload_private(svc, media: Path, meta: dict) -> str:
         "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True},
     }
+    # ⛔⛔ أمر المالك 2026-12-14: حارس سياسة يوتيوب على كل رفع، ومنه رفع الاستئناف
+    ch_id = svc.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    topic = meta.get("topic") or film.get("topic", "")
+    yt_policy_guard.check_live_policies()
+    yt_policy_guard.before_upload(svc, ch_id, str(media), body, topic)
     media_body = MediaFileUpload(str(media), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = svc.videos().insert(part="snippet,status", body=body, media_body=media_body)
     res = None
@@ -92,6 +98,7 @@ def upload_private(svc, media: Path, meta: dict) -> str:
         prog, res = req.next_chunk()
         if prog:
             print("  رفع %d%%" % int(prog.progress() * 100), flush=True)
+    yt_policy_guard.after_upload(svc, ch_id, res["id"], film["title"][:100], topic)
     quota.spend("upload", "appeal " + meta["slug"])
     print("✅ رُفع خاصّاً:", res["id"], flush=True)
     return res["id"]

@@ -276,6 +276,24 @@
           "HERE / \"reel_originality_guard.py\""
         ]
       ]
+    },
+    {
+      "name": "yt_policy_guard",
+      "stage": "سياسة يوتيوب وتحقيق الربح قبل كل رفع (أمر المالك 2026-12-14): لا Shorts، الإفصاح، الوتيرة، الموضوع، العنوان، الوصف، الحقوق، إيصالات المخالفات، السياسات الحية",
+      "callers": [
+        [
+          "tools/publish_youtube.py",
+          "yt_policy_guard.plan("
+        ],
+        [
+          "tools/publish_youtube.py",
+          "yt_policy_guard.before_upload("
+        ],
+        [
+          "tools/appeal_upload.py",
+          "yt_policy_guard.before_upload("
+        ]
+      ]
     }
   ],
   "pending": [

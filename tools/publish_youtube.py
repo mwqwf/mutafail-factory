@@ -15,6 +15,7 @@ import json, io, os, sys, datetime, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 import production_review
+import yt_policy_guard
 import quota
 
 from google.oauth2.credentials import Credentials
@@ -54,6 +55,9 @@ def reel_shape(path):
     return (h > w and d <= 175.0), '%dx%d · %.1f ث' % (w, h, d)
 
 
+TOPIC = ""
+
+
 def upload(svc, path, meta, destination, publish_at=None, public_now=False):
     media_path = Path(path)
     report = production_review.read(media_path.with_suffix(".review.json"))
@@ -83,6 +87,8 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         },
         "status": status,
     }
+    # ⛔⛔ أمر المالك 2026-12-14: حارس سياسة يوتيوب وتحقيق الربح قبل كل رفع، بلا استثناء
+    yt_policy_guard.before_upload(svc, destination, path, body, TOPIC)
     media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = svc.videos().insert(part="snippet,status", body=body, media_body=media)
     res, prog = None, 0
@@ -91,6 +97,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         if prog:
             print("  رفع %d%%" % int(prog.progress() * 100), flush=True)
     vid = res["id"]
+    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], TOPIC)
     quota.spend("upload", meta["title"][:40])
     print("✅ رُفع:", vid, "·", meta["title"][:50],
           "| بقي من رفعات اليوم:", quota.remaining("upload"), flush=True)
@@ -449,6 +456,10 @@ def main():
     approval = production_review.preflight(Path(PROJ))
     if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
+    # ⛔⛔ أمر المالك 2026-12-14: لا Shorts، ولا نشر بلا موضوع وحقوق وإيصالات مخالفات وسياسات حية مراجَعة
+    global TOPIC
+    TOPIC = meta.get("topic") or meta.get("film", {}).get("topic", "")
+    yt_policy_guard.plan(PROJ, meta)
     if approval["channel"] == "hikayat":
         STATE = os.path.join("ops", "state", "hikayat")
         STATE_FILE = os.path.join(STATE, "last_publish.json")

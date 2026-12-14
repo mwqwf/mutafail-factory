@@ -1,6 +1,6 @@
 ---
 name: mutafail-factory
-description: "إنتاج أفلام وريلز المتفائل لقناتي معارك الإسلام وأبطاله وحكايات إسلامية بمصادرها. طبّقها من اختيار الموضوع ومراجعة مساعد يوتيوب إلى التوليد والمزج والرفع الخاص والتعلّم."
+description: "إنتاج أفلام المتفائل لقناتي معارك الإسلام وأبطاله وحكايات إسلامية بمصادرها. طبّقها من اختيار الموضوع ومراجعة مساعد يوتيوب إلى التوليد والمزج والرفع الخاص والتعلّم. YouTube films, upload, policy."
 ---
 
 # مهارة مصنع المتفائل الموحّدة للقناتين
@@ -133,11 +133,13 @@ description: "إنتاج أفلام وريلز المتفائل لقناتي م�
 1. **مجلد الحلقة** هو مجلد المصنع `ops/research/<slug>` في مستودع المصنع لكل قناة، لا مجلد محلي خارجه، ولا أدوات مونتاج أو بطاقات أو مصغّرات مكتوبة داخل `work/` بدل `tools/` (`mont_hybrid.py` و`cards.py` و`mkthumbs.py` و`motion_plan.py` و`casting.py` و`image_prompts.py`). غياب أداة لا يبرّر مسارًا موازيًا؛ يُطلب تعديل الأداة.
 2. **ريلزات الحكايات** تُفحص كالمعارك: كتلها في `blocks.json` بحقل `reel_only` وفي `reels.json › blocks`، أو في `reels/<id>/blocks.json` مع `reel_blocks` (يدمجها `thrill_gate.py` ويفحصها `channel_gates.py` لكل مجلد فرعي). ريل بلا كتل مفحوصة يفشل.
 3. **إيصالات التشغيل.** `pre_generate.py` يشغّل `tools/channel_gates.py pre PROJECT` فيكتب إيصالًا لكل بوّابة في `gate_receipts/`: `work_start, production_review, text_gate, thrill_gate, cta_gate, meta_gate, policy_text, sources_not_in_film, sources_in_description`. قبل الرفع شغّل `python tools/channel_gates.py export PROJECT --export F.mp4 --report F.review.json` لكل فيلم وريل، فيكتب `media_qa, on_screen_sources, duration_cap` ببصمة الملف، ويشترط تقرير التصدير `on_screen_text` (كل نص ظهر على الشاشة فعلًا، فارغ إن لم يظهر) و`on_screen_review` (التوقيتات).
-4. **حارس التكافؤ** (معلَّق في الفرع `factory/channel-parity-2026-12-02` حتى يُدمج؛ مسجَّل في `ops/guards/registry.json › pending`) `tools/channel_parity_guard.py` يفشل عند غياب إيصال بوّابة إلزامية لأي فيلم أو ريل في أي قناة، أو إيصال رافض، أو تغيّر مدخل بعد تشغيله، أو ملف لا يطابق بصمة إيصاله. يستدعيه `production_review.check_export` (ومنه `publish_youtube.py`) قبل أي رفع. وإن وُجد `tools/visual_guard.py` أو `tools/av_sync_guard.py` أو `tools/thumbnail_guard.py` أو `tools/title_thumb_match_guard.py` صارت إيصالاتها إلزامية. **الرفع اليدوي من الاستوديو** لا يمرّ بـ`publish_youtube.py`، فشغّل `python tools/channel_parity_guard.py PROJECT --export F.mp4` لكل ملف قبل رفعه؛ لا يُرفع ملف بلا `upload_ticket` ببصمته، ولا تُنشأ التذكرة إلا بنجاح الحارس.
+4. **حارس التكافؤ** (معلَّق في الفرع `factory/channel-parity-2026-12-02` حتى يُدمج؛ مسجَّل في `ops/guards/registry.json › pending`) `tools/channel_parity_guard.py` يفشل عند غياب إيصال بوّابة إلزامية لأي فيلم أو ريل في أي قناة، أو إيصال رافض، أو تغيّر مدخل بعد تشغيله، أو ملف لا يطابق بصمة إيصاله. يستدعيه `production_review.check_export` (ومنه `publish_youtube.py`) قبل أي رفع. وإن وُجد `tools/visual_guard.py` أو `tools/av_sync_guard.py` أو `tools/thumbnail_guard.py` أو `tools/title_thumb_match_guard.py` صارت إيصالاتها إلزامية. **الرفع اليدوي من الاستوديو أو المتصفح ممنوع** (أمر المالك 2026-12-14)؛ الرفع من `sealed-publish.yml` وحده عبر `tools/yt_policy_guard.py`.
 5. **استثناء المالك** لا يُفترض ولا يُستنتج من مساعد الاستوديو. يُكتب في `ops/channels/parity.json › common.owner_exceptions` بأمره ونصّه وحلقته؛ وجواب مساعد الاستوديو (مثل ترجيح بطاقة مصادر في الخاتمة) ينتهي عند أمر المالك الصريح ولا يلغيه.
 6. **قبل أي عمل** اقرأ هذا القسم مع بطاقة بدء العمل، وسجّل في `work_start` أن الحلقة تمرّ بالمشغّل لا بمسار مختصر.
 
 ## 10. قاعدة الريل الدائمة (أمر المالك 2026-12-08)
+
+**⛔ موقوفة كلها بأمر المالك 2026-12-14:** حُذفت Shorts القناتين، ولا يُنتج ريل ولا يُرفع حتى يأمر المالك نصًّا بغير ذلك، ويرفضه الحارس G1. القواعد أدناه للأرشيف.
 
 كل ريل في أي القناتين يُصنع بمسار المصنع وقواعده وحراسه كلها، بلا مسار مختصر ولا أداة محلية:
 
@@ -152,3 +154,7 @@ description: "إنتاج أفلام وريلز المتفائل لقناتي م�
 احتفظ داخل مجلد الحلقة الخاص بملفات `choice.md` (المرشحون والحكم)، `studio_choice.md` و`studio_script.md` (السؤال والجواب والقرار في كل جولة)، `editor_review.md` (مراجعة النص والتغليف المستقلة)، و`meta.md` (فهرس الروايات والوصف)، و`production_plan.md` (المدة والمشاهد والتحريك والكلفة والمؤثرات). بعد الإجازة اكتب `production_review.json` بحقول `decision: approved` و`channel: history|hikayat` و`channel_id` و`sha256`، وهو قاموس أسماء هذه الملفات و`script.md` و`blocks.json` و`publish.json` و`thumbs.json` وبصماتها، وأضف `reels.json` و`shotlist.json` عند وجودهما. اجعل تصوري العنوان والصورة في قائمة `thumbs`. احسب البصمات بعد مراجعة المحتوى الفعلي. شغّل `python tools/pre_generate.py PROJECT` قبل إرسال أي طلب توليد، بما فيه مسار جروك الخارجي.
 
 قبل الإجازة شغّل `python tools/lexical_guard.py PROJECT` (و`--template` لهيكل مراجعة الأفعال)، و`python tools/guard_registry.py check`. قبل كل رفع نفّذ `python tools/production_review.py PROJECT --export FILE.mp4 --report FILE.review.json --destination ACTUAL_CHANNEL_ID`. استخرج الوجهة من حساب الرفع. ضع في التقرير `format` بقيمة `film` أو `reel` وبصمة `sha256` للملف، وقائمة `motion` متتابعة من الإطار صفر بنهاية غير شاملة؛ لكل فترة `start_frame` و`end_frame` و`kind` بقيمة `paid` أو `free`، و`generation_id` للأصل المدفوع. شغّل `tools/thumbnail_guard.py PROJECT` على المصغّرات النهائية، و`tools/title_thumb_match_guard.py PROJECT` على أزواج العنوان والمصغّرة لكل فيلم طويل. سجّل نتائج المشاهدة والاستماع وتوقيتاتها في `sfx_review, mix_review, face_review, climax_review, opening_review, thumbnail_review`، وللريل عاين غلافه وإطاره الأول. شغّل فحص ورقة المؤثرات والمزج على المسارات الفعلية في كل نسخة. القيم العددية تُفحص آليًا؛ مطابقة المؤثر والفعل والهوية للمشهد تتطلب معاينة النسخة.
+
+## 11. حراس سياسة يوتيوب وتحقيق الربح (أمر المالك 2026-12-14)
+
+لا رفع في أي القناتين إلا بعد اجتياز `tools/yt_policy_guard.py` بلا استثناء: لا Shorts، والإفصاح عن المحتوى المولّد، ورفعة واحدة في اليوم وأربع في الأسبوع، و`topic` لا يتكرر 14 يومًا، وعنوان ووصف لا يشبهان المنشور ولا يتبعان قالبًا، ووصف بالمصادر والفصول، و`rights.json`، وإيصال فحص المخالفات، ومطابقة صفحات السياسة الحية لآخر مراجعة عند كل نشر. الثغرات والحارس لكل منها في [حراس السياسة](references/youtube-policy-guards.md)؛ افتحه قبل أي رفع أو عنوان أو وصف.
