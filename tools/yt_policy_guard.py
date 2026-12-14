@@ -365,6 +365,22 @@ def check_live_policies(fetch=None) -> None:
 
 
 # ---------- واجهة المسار ----------
+def check_film_distinct(proj: str, reels_only: bool) -> None:
+    """G11 — أمر المالك 2026-12-14: الفيلم مختلف جوهريًا عن كل أفلام القناتين، يعاد فحصه عند النشر."""
+    import film_distinct_guard as fdg
+    try:
+        registered = fdg.is_registered(proj)
+        if reels_only:
+            if not registered:
+                raise Blocked("G11", "ريلزات لفيلم غير مسجل في سجل الأفلام")
+            return
+        if registered:
+            raise Blocked("G11", "الفيلم مسجل منشورًا من قبل؛ لا إعادة رفع")
+        fdg.check_project(proj)
+    except fdg.Blocked as e:
+        raise Blocked("G11", str(e.code))
+
+
 def plan(proj: str, meta: dict) -> None:
     """في أول publish_youtube.main قبل أي طلب."""
     for k in ("PRIVATE_ALL_BYPASS", "SKIP_POLICY", "GUARD_OFF"):
@@ -380,6 +396,7 @@ def plan(proj: str, meta: dict) -> None:
         raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
     if not (meta.get("topic") or meta.get("film", {}).get("topic")):
         raise Blocked("G4", "publish.json بلا topic")
+    check_film_distinct(proj, bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")))
     check_rights(proj)
     check_policy_gates(proj)
     check_live_policies()
@@ -397,7 +414,8 @@ def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short
     print("✅ حارس سياسة يوتيوب: اجتاز%s" % (" (شروط الشورت التسعة)" if sh else ""), flush=True)
 
 
-def after_upload(svc, channel_id: str, vid: str, title: str, topic: str, short: dict | None = None) -> None:
+def after_upload(svc, channel_id: str, vid: str, title: str, topic: str, short: dict | None = None,
+                 proj: str | None = None) -> None:
     st = svc.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     if st.get("madeForKids") is True or st.get("selfDeclaredMadeForKids") is True:
         svc.videos().update(part="status", body={"id": vid, "status": {"privacyStatus": "private",
@@ -408,6 +426,9 @@ def after_upload(svc, channel_id: str, vid: str, title: str, topic: str, short: 
                                            "at": dt.datetime.now(dt.timezone.utc).isoformat()})
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text(json.dumps(led, ensure_ascii=False, indent=1), encoding="utf-8")
+    if proj and not short:
+        import film_distinct_guard
+        film_distinct_guard.record(proj, vid)
     if short:
         sl = load_shorts()
         sl.setdefault(channel_id, []).append({"id": vid, "title": title, "script": short.get("script", ""),
