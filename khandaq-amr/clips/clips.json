@@ -292,7 +292,11 @@
    "a1: ملامح عمرو هادئة متماسكة تبدو مهيبة لا قلقة، مع تبدّل الخلفية وظهور تكوينات صخرية جديدة",
    "a2: ملامح عمرو هادئة متماسكة تبدو مهيبة لا قلقة، مع ظهور تكوينات صخرية جديدة في الخلفية",
    "a3: ملامح عمرو في منتصف المقطع شامخة هادئة تبدو مهيبة لا قلقة، مع ظهور تكوينات صخرية جديدة في الخلفية"
-  ]
+  ],
+  "native_v2_size": {
+   "width": 1280,
+   "height": 720
+  }
  },
  "I26": {
   "source": "khandaq-amr/images/I26.jpg",
@@ -340,7 +344,11 @@
    "a1: تحوّل المشهد: عمرو يترجّل ويظهر الفرس منفصلاً بجانبه وتتبدّل الخلفية إلى طريق جديد",
    "a2: ظهور رأس فرس بجانب كتف عمرو ثم اختفاؤه (تحوّل في المشهد) واختفاء اليدين والعنان في آخر المقطع",
    "a3: ظهور رأس فرس بجانب عمرو ثم اختفاؤه وتبدّل وضعه (تحوّل في المشهد)"
-  ]
+  ],
+  "native_v2_size": {
+   "width": 1280,
+   "height": 720
+  }
  },
  "I30": {
   "source": "khandaq-amr/images/I30.jpg",
@@ -485,6 +493,17 @@
   "defects": [],
   "sha256": "f81a25c7cb548b3064338151ff83fb28e7c2fd6d512a52e6f7e0e0ee098f0c76"
  },
+ "I43": {
+  "source": "khandaq-amr/images/I43.jpg",
+  "prompt": "violent wind tears through the camp, tent cloth flaps hard, sparks blow flat, fires gutter. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: ظهور خطّ ضوء/شرر ناري جديد يمتدّ عبر المشهد ثم يختفي",
+   "a2: ظهور فتحة متوهجة في الخيمة وخطوط شرر ناري جديدة عبر المشهد",
+   "a3: ظهور خيمة جديدة على اليمين وجمر متوهج داخل الخندق (تحوّل المشهد)"
+  ]
+ },
  "I44": {
   "source": "khandaq-amr/images/I44.jpg",
   "prompt": "smoke curls from dead fires, distant horsemen ride away, dawn light grows. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
@@ -507,6 +526,17 @@
   "defects": [],
   "sha256": "d462afff07928b2f01829f9b1ac9209f9d05770362bd4a0748dbf1b0b0c875bf"
  },
+ "I46": {
+  "source": "khandaq-amr/images/I46.jpg",
+  "prompt": "the men stand still watching the plain, cloaks stir, the sun rises slowly. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: ظهور صفوف رجال جدد على اليسار لم تكن في الصورة واختفاء الرجل الأمامي",
+   "a2: استدارة رجال مرئيين من ظهورهم نحو الكاميرا وظهور وجوههم في آخر المقطع",
+   "a3: ظهور رجال جدد على اليسار وتبدّل الرجل الأمامي وتغيّر عدد الأشخاص"
+  ]
+ },
  "I47": {
   "source": "khandaq-amr/images/I47.jpg",
   "prompt": "dust settles in the gap, palm fronds stir in morning light. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
@@ -517,5 +547,93 @@
   "verdict": "pass",
   "defects": [],
   "sha256": "3c96cdca70d7dbb7bb3491a54451b4e67f71672d5fb3fccd562fd23c479157c5"
+ },
+ "I48": {
+  "source": "khandaq-amr/images/I48.jpg",
+  "prompt": "the men swing picks and lift baskets with their backs to the camera, breath vapour, earth falls. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: تبدّل مواضع الحفّارين وعددهم وظهور سلة معلّقة على جدار الخندق",
+   "a2: ظهور رجل إضافي متداخل مع الحفّار الأيمن ومعول طافٍ بلا يد في آخر المقطع",
+   "a3: ظهور حفّار جديد يحمل سلة في المقدّمة اليسرى وتبدّل مواضع الحفّارين وعددهم"
+  ]
+ },
+ "I49": {
+  "source": "khandaq-amr/images/I49.jpg",
+  "prompt": "mist drifts over the baskets, slow push in, no person appears. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: ظهور تكوينات صخرية/جبال جديدة في الخلفية واختفاء السلة اليسرى (تحوّل المشهد)",
+   "a2: ظهور تكوينات صخرية جديدة في الخلفية واختفاء السلال (تحوّل المشهد)",
+   "a3: ظهور تكوينات صخرية/جبلية جديدة في الخلفية اليسرى منتصف المقطع واختفاء السلة اليسرى (تحوّل المشهد)"
+  ]
+ },
+ "I50": {
+  "source": "khandaq-amr/images/I50.jpg",
+  "prompt": "sand crumbles from the shattered rock, fine dust lifts, slow push in, no person appears. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "attempts": 1,
+  "verdict": "pass",
+  "defects": [],
+  "sha256": "f31101ba082b829e2ec2da0710bab9c41ba705e92ac1abad65f7ed5c0bff7ab0"
+ },
+ "I51": {
+  "source": "khandaq-amr/images/I51.jpg",
+  "prompt": "arrows arc across the sky and fall short, the shields rise; no arrow hits anyone. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: سهم طويل يتقاطع مع أجساد المقاتلين على اليسار (كأنه يصيب أحدهم)، وتبدّل الفارس البعيد وفرسه وتقدّمه ثم استدارته جانبياً",
+   "a2: ظهور حصن/مبنى جديد على اليسار وتبدّل الخلفية آخر المقطع (تحوّل المشهد)",
+   "a3: ظهور سيف جديد بيد المقاتل الأيسر وحزمة سهام مغروسة ملاصقة لأجساد المقاتلين، وتقدّم الفارس البعيد واستدارته جانبياً"
+  ]
+ },
+ "I52": {
+  "source": "khandaq-amr/images/I52.jpg",
+  "prompt": "the arrow shafts quiver slightly, dust drifts, slow push in. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "attempts": 2,
+  "verdict": "pass",
+  "defects": [],
+  "sha256": "8a2c8994ee72d3a1033c77086914ea77c49ef2e9ec4b46663b0fdffe8a11ed3c"
+ },
+ "I53": {
+  "source": "khandaq-amr/images/I53.jpg",
+  "prompt": "his comrades help him down slowly from the bank; no blood, no wound visible. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: اختفاء الفارس من الخلفية آخر المقطع وتضاعف السيوف عند خصر الرجل الأيسر (تحوّل في الأشياء)",
+   "a2: ظهور خيول جديدة قريبة مسرجة من العدم واختفاء الفارس البعيد (تحوّل المشهد)",
+   "a3: استدارة الرجال وظهور وجوههم مقبلة نحو الكاميرا، وظهور رجل جديد بسيف في المقدّمة اليسرى"
+  ]
+ },
+ "I54": {
+  "source": "khandaq-amr/images/I54.jpg",
+  "prompt": "the sun sinks, shadows lengthen, the men stand guard still. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "attempts": 3,
+  "verdict": "fail",
+  "defects": [
+   "a1: ظهور رجال جدد ورمح طويل على الطرف الأيمن لم يكونوا في الصورة، والفارس يغيّر اتجاهه",
+   "a2: تقدّم الفارس حتى المقدّمة وتضخّمه واختفاء الرجال الأماميين (تحوّل المشهد)",
+   "a3: ظهور فارس جديد قريب داخل الخندق من العدم إلى جانب الفارس البعيد (عدد الفرسان يتغيّر)"
+  ]
+ },
+ "I55": {
+  "source": "khandaq-amr/images/I55.jpg",
+  "prompt": "banners and tents stir in the wind, smoke rises, the men stand still. Steady slow camera, no shake, no cuts. Keep every person, horse and object exactly as in the image: no morphing, no extra limbs or fingers, no new people appearing. Anyone seen from behind stays seen from behind and never turns toward the camera. Faces stay unchanged. No women. No blood, no wounds. No horse falls or is hurt. No text, letters, symbols or crosses appear. Realistic 7th-century Arabia.",
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "attempts": 1,
+  "verdict": "pass",
+  "defects": [],
+  "sha256": "a32ef4a0cb4e1923d3fbedad6311a8170a5bb4d79fca254c4f4c84a66634c240"
  }
 }
