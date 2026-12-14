@@ -21,7 +21,7 @@ CONCEPTS = ["وجه فارس قريش قريبا جدا يصرخ بالتحدي 
 
 def project(tmp: Path, **over) -> Path:
     data = {
-        "queue_items.json": [{"file": "images/A.jpg", "prompt": PROMPT, "size": [1920, 1080], "accept": ACC}],
+        "queue_items.json": [{"file": "images/A.jpg", "prompt": PROMPT, "size": [3840, 2160], "accept": ACC}],
         "shotlist.json": [{"id": "A", "subject": "a lone horseman"}],
         "shots.json": [{"id": "S1", "file": "A"}, {"id": "S2", "file": "M01"}],
         "routed_assets.json": {"M01": {"kind": "battle_map", "tool": "tools/battlemap.py"}},
@@ -58,18 +58,18 @@ class QueueContractTests(unittest.TestCase):
         self.check()
 
     def test_small_or_wrong_aspect_image_is_blocked(self):
-        for size in ([1280, 720], [1920, 1200]):
+        for size in ([1280, 720], [1920, 1080], [3840, 2400]):
             it = [{"file": "images/A.jpg", "prompt": PROMPT, "size": size, "accept": ACC}]
             self.blocked("Q1", **{"queue_items.json": it})
 
     def test_missing_acceptance_terms_are_blocked(self):
         for drop in ("must_show", "must_not", "review", "max_attempts", "min_sharpness"):
             acc = {k: v for k, v in ACC.items() if k != drop}
-            it = [{"file": "images/A.jpg", "prompt": PROMPT, "size": [1920, 1080], "accept": acc}]
+            it = [{"file": "images/A.jpg", "prompt": PROMPT, "size": [3840, 2160], "accept": acc}]
             self.blocked("Q1", **{"queue_items.json": it})
 
     def test_unlinted_prompt_is_blocked(self):
-        it = [{"file": "images/A.jpg", "prompt": "a man with a cross, blood", "size": [1920, 1080], "accept": ACC}]
+        it = [{"file": "images/A.jpg", "prompt": "a man with a cross, blood", "size": [3840, 2160], "accept": ACC}]
         self.blocked("Q1", **{"queue_items.json": it})
 
     def test_shot_without_image_or_orphan_image_is_blocked(self):

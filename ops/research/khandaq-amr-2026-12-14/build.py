@@ -373,14 +373,14 @@ queue = []
 for e in sl:
     face = bool(e.get("permitted_visible_subject"))
     queue.append({
-        "file": "images/%s.jpg" % e["id"], "prompt": compose(e, BB), "size": [1920, 1080],
+        "file": "images/%s.jpg" % e["id"], "prompt": compose(e, BB), "size": [3840, 2160],
         "accept": {
             "must_show": e["subject"].split(",")[0],
             "must_not": (["any face other than %s; every other figure from behind or in silhouette" % AMR] if face
                          else ["any visible human face; every figure from behind, in silhouette or at distance"]) + MUST_NOT_ALL,
             "review": list(REVIEW_KEYS), "max_attempts": 3, "min_sharpness": 120,
-            "quality": "generate at the highest native resolution the tool offers, deliver exactly 1920x1080 (16:9), never "
-                       "upscale more than 2x; no clipped highlights over 1% and no crushed shadows over 3%; key action "
+            "quality": "generate natively at exactly 3840x2160 (16:9 4K), never upscale: an image the tool returns "
+                       "smaller is a failed attempt; no clipped highlights over 1% and no crushed shadows over 3%; key action "
                        "inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
             "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"},
     })
