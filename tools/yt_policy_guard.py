@@ -5,7 +5,14 @@
 وShorts تعيد قصة فيلم طويل، وعناوين على قالب واحد. وأمر المالك: «حراس لا يمكن تحت أي ظرف أن تجتازهم».
 
 قواعد لا استثناء لها ولا راية تجاوز ولا متغير بيئة يعطلها:
-  G1  لا Shorts: لا يُرفع ملف عمودي أو مربع أو مدته ≤ 180 ث، ولا حمولة فيها ريلزات أو reels_only.
+  G1  الـShorts بشروط تسعة صارمة (أمر المالك 2026-12-14 بعد استشارة مساعد يوتيوب)، يسقط النشر بسقوط أي شرط:
+      S1 لا شورت قبل قرار مراجعة تحقيق الربح بعد 2027-01-10 (ops/state/ypp_review.json).
+      S2 رواية بصوت بنص كُتب للمقطع، لا مقتطف من مصدر (المقتبس ≤ 20٪) ولا قراءة نص غيرنا.
+      S3 تشابه النص مع أي شورت سابق ≤ 30٪.  S4 لا يتكرر الافتتاح أو الخاتمة أو الهيكل في مقطعين متتاليين.
+      S5 المأخوذ من الفيلم ≤ 30٪ من المدة، ومعلومة مستقلة، وتشابه النص مع نص الفيلم ≤ 30٪.
+      S6 ليس صورًا ثابتة متتابعة ولا نصًا متحركًا وحده (حركة ≥ 50٪، وفحص التجمّد بـffmpeg).
+      S7 الإفصاح عن المحتوى المولّد (G2).  S8 العنوان والمصغّرة من مضمون النص، والوصف بمصدرين.
+      S9 ≤ 3 شورت أسبوعيًا لكل قناة، مع الحدود العامة G3 وG4.
   G2  الإفصاح: containsSyntheticMedia=True وselfDeclaredMadeForKids=False في كل طلب رفع.
   G3  الوتيرة: رفعة واحدة على الأكثر لكل قناة في 24 ساعة، وأربع في 7 أيام (تُقرأ من القناة نفسها لا من ملف).
   G4  الموضوع: حقل topic إلزامي، ولا يتكرر الموضوع في القناة خلال 14 يومًا (سجل الرفعات + عناوين القناة).
@@ -37,6 +44,12 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "ops" / "state" / "upload_ledger.json"
 POLICY_DIR = ROOT / "ops" / "policy"
 SHORTS_MAX_SECONDS = 180.0
+SHORTS_LEDGER = ROOT / "ops" / "state" / "shorts_ledger.json"
+YPP_REVIEW = ROOT / "ops" / "state" / "ypp_review.json"
+SHORTS_FROM = dt.date(2027, 1, 10)
+SHORT_SIM = 0.30
+SHORT_REPEAT_SIM = 0.60
+SHORTS_WEEK_CAP = 3
 DAY_CAP, WEEK_CAP = 1, 4
 TOPIC_DAYS = 14
 TITLE_SIM, DESC_SIM = 0.55, 0.60
@@ -85,10 +98,114 @@ def shape(path: str) -> tuple[int, int, float]:
         raise Blocked("G1", "تعذّرت قراءة أبعاد الملف ومدته، والتعذّر ليس نجاحًا")
 
 
-def check_not_short(path: str) -> None:
+def is_short(path: str) -> bool:
     w, h, d = shape(path)
-    if h >= w or d <= SHORTS_MAX_SECONDS:
-        raise Blocked("G1", "الملف يُصنَّف Shorts (%dx%d · %.0f ث). الـShorts موقوفة بأمر المالك 2026-12-14" % (w, h, d))
+    return h >= w or d <= SHORTS_MAX_SECONDS
+
+
+def _sentences(t: str) -> list[str]:
+    return [x.strip() for x in re.split(r"[.!؟?\n]+", t or "") if len(norm(x)) >= 3]
+
+
+_STOP = {"الذي", "التي", "الذين", "هذا", "هذه", "ذلك", "كان", "كانت", "على", "الى", "إلى", "عن", "في", "من", "لم", "لن", "قد"}
+
+
+def _stem(w: str) -> str:
+    if len(w) > 4 and w[0] in "وفبلك":
+        w = w[1:]
+    if len(w) > 4 and w.startswith("ال"):
+        w = w[2:]
+    return w
+
+
+def _content_words(t: str) -> set:
+    return {_stem(w) for w in norm(t).split() if w not in _STOP and len(_stem(w)) >= 3}
+
+
+def check_short_manifest(sh: dict | None, title: str, film_script: str = "", today: dt.date | None = None) -> None:
+    """S1 S2 S5(نصًا) S6(تصريحًا) S8 — ما لا يحتاج الملف ولا القناة."""
+    today = today or dt.date.today()
+    if today < SHORTS_FROM:
+        raise Blocked("S1", "لا شورت قبل %s" % SHORTS_FROM)
+    try:
+        r = json.loads(YPP_REVIEW.read_text(encoding="utf-8"))
+        dec, at = r.get("decision"), dt.date.fromisoformat(r.get("decided_at", ""))
+    except Exception:
+        raise Blocked("S1", "لا قرار مسجّل لمراجعة تحقيق الربح في ops/state/ypp_review.json")
+    if dec not in ("approved", "rejected") or at < SHORTS_FROM:
+        raise Blocked("S1", "قرار مراجعة تحقيق الربح لم يصدر بعد %s" % SHORTS_FROM)
+    if not isinstance(sh, dict):
+        raise Blocked("S2", "الشورت بلا بيان short في ملف النشر")
+    script = sh.get("script", "")
+    if sh.get("written_for_short") is not True or sh.get("voiceover") is not True or len(norm(script)) < 120:
+        raise Blocked("S2", "الشورت ليس رواية بصوت بنص كُتب له (written_for_short وvoiceover ونص ≥ 120 حرفًا)")
+    quoted = sum(len(a or b) for a, b in re.findall(r"«([^»]*)»|\"([^\"]*)\"", script))
+    if quoted > 0.20 * len(script):
+        raise Blocked("S2", "المقتبس في نص الشورت أكثر من 20٪؛ النص مقتطف لا رواية")
+    if not norm(sh.get("standalone", "")):
+        raise Blocked("S5", "لا معلومة أو مشهد مستقل مسمّى في standalone")
+    if film_script and sim(script, film_script) > SHORT_SIM:
+        raise Blocked("S5", "نص الشورت يشبه نص الفيلم أكثر من 30٪؛ يعيد قصته")
+    if not isinstance(sh.get("structure"), list) or len(sh["structure"]) < 2:
+        raise Blocked("S4", "لا هيكل structure (قائمة مراحل) في بيان الشورت")
+    if sh.get("text_only") is not False:
+        raise Blocked("S6", "text_only يجب أن يكون false؛ النص المتحرك وحده ممنوع")
+    words = _content_words(script)
+    for label, t in (("العنوان", title), ("المصغّرة", sh.get("thumbnail_text", ""))):
+        cw = _content_words(t)
+        if cw and len(cw & words) < 0.5 * len(cw):
+            raise Blocked("S8", "%s لا يطابق مضمون نص الشورت" % label)
+
+
+def frozen_ratio(path: str) -> float:
+    o = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vf", "freezedetect=n=0.003:d=1", "-an", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return sum(float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", o.stderr))
+
+
+def has_audio(path: str) -> bool:
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    return bool(o.stdout.strip())
+
+
+def load_shorts() -> dict:
+    return json.loads(SHORTS_LEDGER.read_text(encoding="utf-8")) if SHORTS_LEDGER.exists() else {}
+
+
+def check_short_file_and_history(path: str, sh: dict, channel_id: str, now: dt.datetime | None = None,
+                                 history: list | None = None, measure=None) -> None:
+    """S2(صوت) S3 S4 S5(مدة) S6(قياس) S9."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    w, h, d, audio, frozen = measure(path) if measure else (*shape(path), has_audio(path), frozen_ratio(path))
+    if not audio:
+        raise Blocked("S2", "الشورت بلا مسار صوت؛ الرواية بصوت شرط")
+    if float(sh.get("film_seconds", 1e9)) > SHORT_SIM * d:
+        raise Blocked("S5", "المأخوذ من الفيلم أكثر من 30٪ من مدة الشورت")
+    if float(sh.get("motion_seconds", 0)) < 0.5 * d or frozen > 0.5 * d:
+        raise Blocked("S6", "الحركة أقل من نصف المدة أو التجمّد أكثر من نصفها؛ صور ثابتة متتابعة")
+    hist = history if history is not None else load_shorts().get(channel_id, [])
+    script = sh["script"]
+    if hist:
+        last, s = hist[-1], _sentences(script)
+        ls = _sentences(last.get("script", ""))
+        if s and ls and (sim(s[0], ls[0]) >= SHORT_REPEAT_SIM or sim(s[-1], ls[-1]) >= SHORT_REPEAT_SIM):
+            raise Blocked("S4", "الافتتاح أو الخاتمة يتكرر من الشورت السابق")
+        if [norm(x) for x in sh["structure"]] == [norm(x) for x in last.get("structure", [])]:
+            raise Blocked("S4", "الهيكل نفسه في الشورت السابق")
+    for e in hist:
+        if sim(script, e.get("script", "")) > SHORT_SIM:
+            raise Blocked("S3", "نص الشورت يشبه شورتًا سابقًا أكثر من 30٪: %s" % e.get("title", "")[:50])
+    if sum(1 for e in hist if (t := _ts(e.get("at", ""))) and now - t < dt.timedelta(days=7)) >= SHORTS_WEEK_CAP:
+        raise Blocked("S9", "بلغت القناة %d شورت في 7 أيام" % SHORTS_WEEK_CAP)
+
+
+def check_short_description(desc: str) -> None:
+    if len(desc or "") < 200:
+        raise Blocked("S8", "وصف الشورت أقصر من 200 حرف")
+    m = re.search(r"المصادر[^\n]*\n(.+)", desc, re.S)
+    if len([l for l in (m.group(1).splitlines() if m else []) if len(l.strip()) > 8]) < 2:
+        raise Blocked("S8", "لا قسم «المصادر» بمصدرين في وصف الشورت")
 
 
 # ---------- G2 ----------
@@ -130,7 +247,7 @@ def load_ledger() -> dict:
 
 # ---------- G3 G4 G5 G6 ----------
 def check_against_channel(uploads: list[dict], channel_id: str, title: str, desc: str, topic: str,
-                          now: dt.datetime | None = None) -> None:
+                          now: dt.datetime | None = None, short: bool = False) -> None:
     now = now or dt.datetime.now(dt.timezone.utc)
     times = [t for t in (_ts(u["at"]) for u in uploads) if t]
     if sum(1 for t in times if now - t < dt.timedelta(days=1)) >= DAY_CAP:
@@ -163,7 +280,7 @@ def check_against_channel(uploads: list[dict], channel_id: str, title: str, desc
            sum(1 for r in recent if len(r) >= 2 and " ".join(r[-2:]) == suf) >= 3:
             raise Blocked("G5", "العنوان على قالب متكرر في القناة (بادئة أو لاحقة مشتركة مع 3 عناوين حديثة)")
 
-    check_description(desc)
+    (check_short_description if short else check_description)(desc)
     body = strip_sources(desc)
     for u in uploads[:15]:
         if sim(strip_sources(u["description"]), body) >= DESC_SIM:
@@ -253,8 +370,14 @@ def plan(proj: str, meta: dict) -> None:
     for k in ("PRIVATE_ALL_BYPASS", "SKIP_POLICY", "GUARD_OFF"):
         if os.environ.get(k):
             raise Blocked("G0", "متغير تجاوز %s مرفوض" % k)
-    if meta.get("reels") or meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"):
-        raise Blocked("G1", "الحمولة فيها ريلزات؛ الـShorts موقوفة بأمر المالك 2026-12-14")
+    fs = ""
+    for name in ("script.txt", "script.md"):
+        if os.path.exists(os.path.join(proj, name)):
+            fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
+    for r in meta.get("reels", []) or []:
+        check_short_manifest(r.get("short"), r.get("title", ""), fs)
+    if (meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")) and not meta.get("reels"):
+        raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
     if not (meta.get("topic") or meta.get("film", {}).get("topic")):
         raise Blocked("G4", "publish.json بلا topic")
     check_rights(proj)
@@ -262,16 +385,19 @@ def plan(proj: str, meta: dict) -> None:
     check_live_policies()
 
 
-def before_upload(svc, channel_id: str, path: str, body: dict, topic: str) -> None:
-    """قبل كل videos().insert."""
+def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short: dict | None = None) -> None:
+    """قبل كل videos().insert. الشورت يمر بالشروط التسعة كلها، والفيلم بقواعده."""
     check_body(body)
-    check_not_short(path)
     sn = body.get("snippet", {})
-    check_against_channel(channel_uploads(svc), channel_id, sn.get("title", ""), sn.get("description", ""), topic)
-    print("✅ حارس سياسة يوتيوب G1–G6: اجتاز", flush=True)
+    sh = is_short(path)
+    if sh:
+        check_short_manifest(short, sn.get("title", ""))
+        check_short_file_and_history(path, short, channel_id)
+    check_against_channel(channel_uploads(svc), channel_id, sn.get("title", ""), sn.get("description", ""), topic, short=sh)
+    print("✅ حارس سياسة يوتيوب: اجتاز%s" % (" (شروط الشورت التسعة)" if sh else ""), flush=True)
 
 
-def after_upload(svc, channel_id: str, vid: str, title: str, topic: str) -> None:
+def after_upload(svc, channel_id: str, vid: str, title: str, topic: str, short: dict | None = None) -> None:
     st = svc.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     if st.get("madeForKids") is True or st.get("selfDeclaredMadeForKids") is True:
         svc.videos().update(part="status", body={"id": vid, "status": {"privacyStatus": "private",
@@ -282,6 +408,12 @@ def after_upload(svc, channel_id: str, vid: str, title: str, topic: str) -> None
                                            "at": dt.datetime.now(dt.timezone.utc).isoformat()})
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text(json.dumps(led, ensure_ascii=False, indent=1), encoding="utf-8")
+    if short:
+        sl = load_shorts()
+        sl.setdefault(channel_id, []).append({"id": vid, "title": title, "script": short.get("script", ""),
+                                              "structure": short.get("structure", []),
+                                              "at": dt.datetime.now(dt.timezone.utc).isoformat()})
+        SHORTS_LEDGER.write_text(json.dumps(sl, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
