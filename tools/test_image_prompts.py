@@ -47,10 +47,10 @@ class Gate(unittest.TestCase):
         rng = np.random.default_rng(0)
         self.good = []
         for i in range(5):
-            im = (rng.random((720, 1280, 3)) * 120 + 60).astype(np.uint8)
+            im = (rng.random((2160, 3840, 3)) * 120 + 60).astype(np.uint8)
             p = os.path.join(self.d.name, 'g%d.jpg' % i); cv2.imwrite(p, im); self.good.append(p)
         self.blur = os.path.join(self.d.name, 'blur.jpg')
-        cv2.imwrite(self.blur, cv2.GaussianBlur((rng.random((720, 1280, 3)) * 120 + 60).astype(np.uint8), (0, 0), 12))
+        cv2.imwrite(self.blur, cv2.GaussianBlur((rng.random((2160, 3840, 3)) * 120 + 60).astype(np.uint8), (0, 0), 12))
         self.square = os.path.join(self.d.name, 'sq.jpg')
         cv2.imwrite(self.square, (rng.random((1024, 1024, 3)) * 255).astype(np.uint8))
 

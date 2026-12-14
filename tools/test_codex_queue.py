@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "codex_queue.py"
 
 
-def png(path, w=1920, h=1080):
+def png(path, w=3840, h=2160):
     """صورةٌ حقيقية قابلة لفكّ البكسلات؛ الترويسة وحدها لا تكفي."""
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (w, h), (38, 75, 112)).save(path, format="PNG")
@@ -32,13 +32,20 @@ def run(*args, unfreeze=True):
     return subprocess.run([sys.executable, str(TOOL), *map(str, args)], capture_output=True, text=True, env=env)
 
 
+ACC = {"must_show": "x", "must_not": ["text"]}
+
+
+def items(*keys):
+    return [{"file": "images/%s.jpg" % k, "prompt": k, "accept": ACC} for k in keys]
+
+
 class CodexQueueTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.tmp = Path(directory.name)
         self.prompts = self.tmp / "prompts.json"
-        self.prompts.write_text(json.dumps({"F001": "a", "F002": "b", "F003": "c"}), encoding="utf-8")
+        self.prompts.write_text(json.dumps(items("F001", "F002", "F003")), encoding="utf-8")
 
     def test_write_is_frozen_unless_unfreeze_flag_is_set(self):
         r = run("write", self.tmp, "film", self.prompts, unfreeze=False)
@@ -50,7 +57,7 @@ class CodexQueueTests(unittest.TestCase):
         self.assertEqual(run("write", self.tmp, "film", self.prompts).returncode, 0)
         job = json.loads((self.tmp / "film" / "codex_job.json").read_text(encoding="utf-8"))
         self.assertEqual([i["file"] for i in job["items"]], ["images/F001.jpg", "images/F002.jpg", "images/F003.jpg"])
-        self.assertEqual(job["items"][0]["size"], [1920, 1080])
+        self.assertEqual(job["items"][0]["size"], [3840, 2160])
         self.assertEqual(run("status", self.tmp, "film").returncode, 3)
         parts = [run("shard", self.tmp, "film", k, 2).stdout.split() for k in (1, 2)]
         self.assertEqual(sorted(parts[0] + parts[1]), ["images/F001.jpg", "images/F002.jpg", "images/F003.jpg"])
@@ -68,7 +75,7 @@ class CodexQueueTests(unittest.TestCase):
         self.assertEqual(run("status", self.tmp, "film").returncode, 0)
 
     def test_shards_are_stable_when_parts_start_at_different_times(self):
-        self.prompts.write_text(json.dumps({k: k for k in ("A", "B", "C", "D")}), encoding="utf-8")
+        self.prompts.write_text(json.dumps(items("A", "B", "C", "D")), encoding="utf-8")
         run("write", self.tmp, "film", self.prompts)
         first = run("shard", self.tmp, "film", 1, 2).stdout.split()
         png(self.tmp / "film" / "images" / "A.jpg")            # الجزء الأوّل أنجز A قبل أن يبدأ الثاني
@@ -80,12 +87,18 @@ class CodexQueueTests(unittest.TestCase):
         self.prompts.write_text(json.dumps([{"file": "../other/x.jpg", "prompt": "p"}]), encoding="utf-8")
         self.assertNotEqual(run("write", self.tmp, "film", self.prompts).returncode, 0)
 
+    def test_write_refuses_items_without_acceptance_terms(self):
+        self.prompts.write_text(json.dumps([{"file": "images/A.jpg", "prompt": "p"}]), encoding="utf-8")
+        r = run("write", self.tmp, "film", self.prompts)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("accept", r.stderr + r.stdout)
+
     def test_list_form_keeps_custom_sizes_and_rejects_duplicates(self):
-        self.prompts.write_text(json.dumps([{"file": "thumbs/x-A.png", "prompt": "t", "size": [1280, 720]}]), encoding="utf-8")
+        self.prompts.write_text(json.dumps([{"file": "thumbs/x-A.png", "prompt": "t", "size": [1280, 720], "accept": ACC}]), encoding="utf-8")
         self.assertEqual(run("write", self.tmp, "film", self.prompts).returncode, 0)
         job = json.loads((self.tmp / "film" / "codex_job.json").read_text(encoding="utf-8"))
         self.assertEqual(job["items"][0]["size"], [1280, 720])
-        self.prompts.write_text(json.dumps([{"file": "a.jpg", "prompt": "1"}, {"file": "a.jpg", "prompt": "2"}]), encoding="utf-8")
+        self.prompts.write_text(json.dumps([{"file": "a.jpg", "prompt": "1", "accept": ACC}, {"file": "a.jpg", "prompt": "2", "accept": ACC}]), encoding="utf-8")
         self.assertNotEqual(run("write", self.tmp, "film", self.prompts).returncode, 0)
 
     def test_header_only_png_is_missing_in_status_and_its_original_shard(self):
@@ -95,7 +108,7 @@ class CodexQueueTests(unittest.TestCase):
             png(images / f"{name}.jpg")
         (images / "F002.jpg").write_bytes(
             b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR"
-            + struct.pack(">II", 1920, 1080) + b"\x08\x02\x00\x00\x00")
+            + struct.pack(">II", 3840, 2160) + b"\x08\x02\x00\x00\x00")
         result = run("status", self.tmp, "film")
         self.assertEqual(result.returncode, 3)
         self.assertIn("2/3", result.stdout)
