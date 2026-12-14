@@ -294,6 +294,20 @@
           "yt_policy_guard.before_upload("
         ]
       ]
+    },
+    {
+      "name": "film_distinct_guard",
+      "stage": "ما قبل الإنتاج وقبل الرفع: الفيلم الجديد مختلف جوهريًا عن كل أفلام القناتين في الصيغة والزاوية والسؤال والبنية والمدة والعنوان والمصغّرة ومطلع الوصف، وقبل 2027-01-10 صيغته تحقيق_روايات (أمر المالك 2026-12-14)",
+      "callers": [
+        [
+          "tools/preproduction_gate.py",
+          "HERE / \"film_distinct_guard.py\""
+        ],
+        [
+          "tools/yt_policy_guard.py",
+          "fdg.check_project("
+        ]
+      ]
     }
   ],
   "pending": [

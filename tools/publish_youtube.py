@@ -97,7 +97,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         if prog:
             print("  رفع %d%%" % int(prog.progress() * 100), flush=True)
     vid = res["id"]
-    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], TOPIC, meta.get("short") if yt_policy_guard.is_short(path) else None)
+    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], TOPIC, meta.get("short") if yt_policy_guard.is_short(path) else None, PROJ)
     quota.spend("upload", meta["title"][:40])
     print("✅ رُفع:", vid, "·", meta["title"][:50],
           "| بقي من رفعات اليوم:", quota.remaining("upload"), flush=True)
