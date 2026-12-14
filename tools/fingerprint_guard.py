@@ -8,7 +8,8 @@
 
 المدخل الإلزامي في الحلقة: `fingerprint.json`:
   runtime_s · kind (battle|story)
-  source_cards: [{at_s, dur_s, claim, book, volume, page, grade, asset}]  بطاقة صامتة أسفل الشاشة
+  source_cards: [{at_s, dur_s, claim, book, volume, page, grade, voice, asset}]  بطاقة أسفل الشاشة
+    voice: جملة حكم قصيرة يقولها الراوي داخل القصة لحظة البطاقة (≤8 كلمات، بلا اسم كتاب ولا «رواه»)
   weak_reports_kept: [نص الرواية الضعيفة المشهورة التي أُبقيت في السرد]
   comparisons: [{at_s, dur_s, reports:[أ، ب], preferred, why, asset}]
   myth_segment: {at_s, dur_s, myth, why_dropped} أو null
@@ -41,6 +42,14 @@ MYTH_MAX_S = 60.0
 MAPS_MAX_SHARE = 0.12
 SILENT_MAX_SHARE = 0.04      # كل البطاقات والمقارنات معًا ≤ 4٪ من الفيلم
 INVESTIGATION = "تحقيق_روايات"
+# F10 — تنبيه مساعد يوتيوب 2026-12-14: البطاقة الصامتة وحدها قد تُعدّ نصًا بلا تعليق.
+# فيقول الراوي حكم الرواية في جملة قصيرة من القصة، والبطاقة تعرض الكتاب والجزء والصفحة.
+# الحكم لا المصدر: ذكر المصادر بالصوت أطال بدر وشتّت (أمر 2026-10-03)، فيبقى ممنوعًا.
+VOICE_MAX_WORDS = 8
+VOICE_TOTAL_MAX = 30         # نحو 12 ثانية كلام في الفيلم كله
+VOICE_BANNED = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
+                "بسند", "الجزء", "صفحة", "الصفحة", "قيل", "يروى", "سنكشف", "سنحكي")
+SCRIPT_FILES = ("script.md", "script_lines.txt")
 NEGATIVE_TITLE = ("لم تقع", "لم يقع", "لم يحدث", "لم تحدث", "لم يثبت", "لا يصح", "لا صحة", "كذبة", "أكذوبة",
                   "خرافة", "أسطورة", "ليست حقيقية", "ليس حقيقيا", "المزيفة", "المكذوبة")
 HAREKAT = re.compile("[ً-ْٰـ]")
@@ -138,6 +147,24 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
         prev = at
         silent += d
 
+    # F10 — حكم البطاقة بصوت الراوي في جملة قصيرة
+    vwords = 0
+    for c in cards:
+        v = _n(c.get("voice"))
+        if not v:
+            raise Blocked("F10", "بطاقة عند %s ث بلا جملة حكم يقولها الراوي (voice)" % c.get("at_s"))
+        n = len(v.split())
+        if n > VOICE_MAX_WORDS:
+            raise Blocked("F10", "جملة الحكم %d كلمات؛ الحد %d حتى لا يطول الفيلم" % (n, VOICE_MAX_WORDS))
+        toks = set(v.split())
+        toks |= {t[1:] for t in toks if t[:1] in "وف" and len(t) > 3}
+        for w in VOICE_BANNED:
+            if _n(w) in toks:
+                raise Blocked("F10", "جملة الحكم فيها «%s»؛ الحكم يُقال والمصدر يُرى" % w)
+        vwords += n
+    if vwords > VOICE_TOTAL_MAX:
+        raise Blocked("F10", "جمل الحكم %d كلمة؛ الحد %d في الفيلم كله" % (vwords, VOICE_TOTAL_MAX))
+
     # F4 — كل رواية ضعيفة أُبقيت تُرى درجتها
     claims = [(_n(c.get("claim")), c.get("grade")) for c in cards]
     for w in fp.get("weak_reports_kept") or []:
@@ -207,6 +234,13 @@ def check_project(proj, video_s: float | None = None) -> list[str]:
     proj = Path(proj)
     plan = _json(proj / "film_plan.json") or {}
     title, desc = _publish_meta(proj)
+    fp = _json(proj / FILE)
+    script = " ".join(_n((proj / f).read_text(encoding="utf-8")) for f in SCRIPT_FILES if (proj / f).is_file())
+    if script and isinstance(fp, dict):
+        for c in fp.get("source_cards") or []:
+            v = _n(c.get("voice"))
+            if v and " ".join(v.split()) not in " ".join(script.split()):
+                raise Blocked("F10", "جملة الحكم «%s» ليست في السيناريو" % c.get("voice"))
     return check(_json(proj / FILE), plan.get("format", ""), title, desc, video_s,
                  proj if video_s is not None else None)
 
