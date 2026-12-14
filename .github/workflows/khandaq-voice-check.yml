@@ -20,7 +20,7 @@ jobs:
       - name: التفريغ والمطابقة
         run: |
           set -euo pipefail
-          B=ops/research/khandaq-amr-2026-12-14/proj/blocks.json
+          B=ops/voice-check/khandaq_blocks.json
           mkdir -p out
           for p in "1 0 37" "2 37 73" "3a 73 91" "3b 91 109"; do
             set -- $p
