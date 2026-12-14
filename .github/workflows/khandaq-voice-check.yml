@@ -1,6 +1,7 @@
 name: فحص صوت الخندق — تفريغ مستقل ومطابقة بالنص
 
 # أمر المالك 2026-12-14: «ولّد الصوت بالتوازي وتحقق من صحته». faster-whisper large-v3 على العدّاء المجاني، بلا جيميناي.
+# المدخل: ops/voice-check/khandaq_blocks.json وإصدارات khandaq-amr-p*-voice
 on:
   push:
     paths: [".github/workflows/khandaq-voice-check.yml"]
