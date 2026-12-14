@@ -19,6 +19,12 @@ PAGES = {
     'edsa': 'https://support.google.com/youtube/answer/6345162?hl=en',
     'policy-updates': 'https://support.google.com/youtube/answer/10008196?hl=en',
     'advertiser-friendly': 'https://support.google.com/youtube/answer/6162278?hl=en',
+    # أمر المالك 2026-12-14: قواعد تحقيق الربح والإفصاح والحقوق تُراجع عند كل نشر (tools/yt_policy_guard.py G9)
+    'ypp-monetization': 'https://support.google.com/youtube/answer/1311392?hl=en',
+    'genai-disclosure': 'https://support.google.com/youtube/answer/14328491?hl=en',
+    'genai-labels': 'https://support.google.com/youtube/answer/15447836?hl=en',
+    'copyright': 'https://support.google.com/youtube/answer/2797466?hl=en',
+    'fair-use': 'https://support.google.com/youtube/answer/9783148?hl=en',
 }
 OUT = os.path.join('ops', 'policy', 'snapshots')
 
