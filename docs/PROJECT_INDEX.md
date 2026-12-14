@@ -7,16 +7,16 @@
 | المجلد | الملفات |
 |---|---|
 | `"ops/` | 1 |
-| `.agents/` | 35 |
-| `.github/` | 48 |
+| `.agents/` | 36 |
+| `.github/` | 44 |
 | `assets/` | 61 |
 | `docs/` | 6 |
-| `ops/` | 915 |
+| `ops/` | 921 |
 | `payload/` | 9 |
 | `skill/` | 19 |
-| `tools/` | 213 |
+| `tools/` | 214 |
 
-## سير العمل (45)
+## سير العمل (41)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `admin.yml` | مصنع المتفائل — تعديلاتُ ما بعد النشر | push, workflow_dispatch | — | ubuntu |
@@ -44,10 +44,6 @@
 | `policy-watch.yml` | 📜 مراقبة سياسات يوتيوب | workflow_dispatch | — | ubuntu |
 | `prepublish-gates.yml` | بوّابات ما قبل النشر — فحصٌ بلا نشر | push | — | ubuntu |
 | `project-index.yml` | project-index | push, workflow_dispatch | — | ubuntu |
-| `publish-amal2-exception.yml` | مصنع المتفائل — نشر استثنائي amal-2 | push, workflow_dispatch | — | ubuntu |
-| `publish-amal3-exception.yml` | مصنع المتفائل — نشر استثنائي amal-3 | push, workflow_dispatch, workflow_run | — | ubuntu |
-| `publish-amal4-free.yml` | مصنع المتفائل — نشر amal-4 المجاني مرة واحدة | push | — | ubuntu |
-| `publish-repaired-promo.yml` | نشر ريلز السلسلة المصحح بعد المراجعة | workflow_dispatch | — | ubuntu |
 | `pulse.yml` | مصنع المتفائل — نبضةُ اليقظة | workflow_dispatch | — | ubuntu |
 | `quality-tests.yml` | اختبارات حراس الجودة والاستئناف | push, pull_request | — | ubuntu |
 | `quota-probe.yml` | فحص حصّة الصوت — بلا توليدٍ يُذكر | push, workflow_dispatch | — | ubuntu |
