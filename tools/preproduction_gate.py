@@ -31,11 +31,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RECEIPT = "preproduction_receipt.json"
 INPUTS = ("script.md", "script_lines.txt", "blocks.json", "publish.json", "thumbs.json", "titles.json",
-          "reels.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json", "film_plan.json")
+          "reels.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json", "film_plan.json",
+          "fingerprint.json")
 TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json", "text_gate.py",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
          "policy_gate.py", "title_thumb_match_guard.py", "reel_originality_guard.py",
-         "data/reel_originality_rules.json", "film_distinct_guard.py", "yt_policy_guard.py")
+         "data/reel_originality_rules.json", "film_distinct_guard.py", "yt_policy_guard.py",
+         "fingerprint_guard.py")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -107,6 +109,7 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     if (root / "reels.json").exists() or (root / "publish.json").exists():
         out.append(("reel_originality_guard", *_run([HERE / "reel_originality_guard.py", root])))
     out.append(("film_distinct_guard", *_run([HERE / "film_distinct_guard.py", root])))
+    out.append(("fingerprint_guard", *_run([HERE / "fingerprint_guard.py", root])))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
     return out

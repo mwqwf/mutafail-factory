@@ -1,0 +1,234 @@
+# -*- coding: utf-8 -*-
+"""حارس البصمة المرئية — أمر المالك 2026-12-14.
+
+مراجع يوتيوب لا يرى إلا ما على الشاشة، فبحث المالك وحكمه على الروايات يجب أن يظهر في كل فيلم
+طويل جديد في القناتين، بأخفّ صورة لا تُنفّر المشاهد. الصور الثقيلة جُرّبت وتُركت بالأدلة
+(`ops/VISIBLE_FINGERPRINT_2026-12-14.md`): ذكر المصادر بصوت الراوي، والمنهج والوعد بالكشف في
+الافتتاحية، وصيغ «قيل/يُروى»، والنفي في العنوان. فالحارس يفرض الصورة الخفيفة ويمنع الثقيلة.
+
+المدخل الإلزامي في الحلقة: `fingerprint.json`:
+  runtime_s · kind (battle|story)
+  source_cards: [{at_s, dur_s, claim, book, volume, page, grade, asset}]  بطاقة صامتة أسفل الشاشة
+  weak_reports_kept: [نص الرواية الضعيفة المشهورة التي أُبقيت في السرد]
+  comparisons: [{at_s, dur_s, reports:[أ، ب], preferred, why, asset}]
+  myth_segment: {at_s, dur_s, myth, why_dropped} أو null
+  maps: [{at_s, dur_s, battle, movement, asset}]
+
+يُستدعى من preproduction_gate (قبل أي صوت أو صورة)، ومن yt_policy_guard (قبل الرفع، مع مدة
+الملف الفعلية ووجود كل بطاقة). لا خيار ولا متغير بيئة يتجاوزه.
+
+الاستعمال: python tools/fingerprint_guard.py PROJECT [--publish VIDEO_SECONDS]
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FILE = "fingerprint.json"
+
+OPENING_S = 240              # لا منهج ولا مصدر قبل الدقيقة الرابعة (أمر 2026-10-05)
+CARD_MIN, CARD_MAX = 2.0, 4.0
+MIN_CARDS = 3
+CARD_SPACING_S = 60
+CARD_EVERY_S = 90            # بطاقة واحدة على الأكثر لكل 90 ث في المتوسط
+GRADES = ("ثابت", "حسن", "ضعيف مشهور")
+COMPARE_MAX_S = 10.0
+MYTH_FROM = 0.60
+MYTH_MAX_S = 60.0
+MAPS_MAX_SHARE = 0.12
+SILENT_MAX_SHARE = 0.04      # كل البطاقات والمقارنات معًا ≤ 4٪ من الفيلم
+INVESTIGATION = "تحقيق_روايات"
+NEGATIVE_TITLE = ("لم تقع", "لم يقع", "لم يحدث", "لم تحدث", "لم يثبت", "لا يصح", "لا صحة", "كذبة", "أكذوبة",
+                  "خرافة", "أسطورة", "ليست حقيقية", "ليس حقيقيا", "المزيفة", "المكذوبة")
+HAREKAT = re.compile("[ً-ْٰـ]")
+
+
+class Blocked(SystemExit):
+    def __init__(self, code: str, msg: str):
+        super().__init__("⛔ حارس البصمة المرئية [%s]: %s" % (code, msg))
+        self.code = code
+
+
+def _n(t) -> str:
+    return re.sub("[أإآٱ]", "ا", HAREKAT.sub("", str(t or ""))).strip()
+
+
+def _json(p: Path):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _span(e: dict, code: str, lo: float | None = None, hi: float | None = None) -> tuple[float, float]:
+    try:
+        at, d = float(e["at_s"]), float(e["dur_s"])
+    except Exception:
+        raise Blocked(code, "عنصر بلا at_s أو dur_s رقميين")
+    if at < 0 or d <= 0:
+        raise Blocked(code, "توقيت غير صالح عند %s" % at)
+    if lo is not None and d < lo:
+        raise Blocked(code, "عنصر عند %.0f ث أقصر من %.0f ث فلا يُقرأ" % (at, lo))
+    if hi is not None and d > hi:
+        raise Blocked(code, "عنصر عند %.0f ث أطول من %.0f ث فيقطع القصة" % (at, hi))
+    return at, d
+
+
+def _need(e: dict, keys: tuple, code: str) -> None:
+    miss = [k for k in keys if not str(e.get(k) or "").strip()]
+    if miss:
+        raise Blocked(code, "عنصر عند %s ث ينقصه: %s" % (e.get("at_s"), "، ".join(miss)))
+
+
+def _publish_meta(proj: Path) -> tuple[str, str]:
+    pub = _json(proj / "publish.json") or {}
+    film = pub.get("film", pub) if isinstance(pub, dict) else {}
+    plan = _json(proj / "film_plan.json") or {}
+    title = " ".join(str(x) for x in (film.get("title"), plan.get("title")) if x)
+    return title, str(film.get("description", ""))
+
+
+def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
+          video_s: float | None = None, assets_root: Path | None = None) -> list[str]:
+    """يرفع Blocked عند أول مخالفة، ويعيد ملخصًا عند النجاح."""
+    if not isinstance(fp, dict):
+        raise Blocked("F1", "fingerprint.json غائب أو تالف")
+    try:
+        runtime = float(fp["runtime_s"])
+    except Exception:
+        raise Blocked("F1", "runtime_s مفقود")
+    if runtime < 300:
+        raise Blocked("F1", "الحارس للأفلام الطويلة؛ المدة أقل من 5 دقائق")
+    kind = fp.get("kind")
+    if kind not in ("battle", "story"):
+        raise Blocked("F1", "kind يجب أن يكون battle أو story")
+    if video_s is not None:
+        if abs(video_s - runtime) > 0.15 * runtime:
+            raise Blocked("F9", "مدة الملف %.0f ث تخالف المخطط %.0f ث؛ حدّث fingerprint.json على المونتاج" % (video_s, runtime))
+        runtime = video_s
+    investigation = _n(fmt) == _n(INVESTIGATION)
+    silent = 0.0
+
+    # F2/F3 — بطاقة المصدر وحكمه في بطاقة صامتة واحدة
+    cards = fp.get("source_cards") or []
+    if len(cards) < MIN_CARDS:
+        raise Blocked("F3", "أقل من %d بطاقات مصدر؛ البصمة لا تُرى" % MIN_CARDS)
+    if len(cards) > max(MIN_CARDS, int(runtime // CARD_EVERY_S)):
+        raise Blocked("F3", "بطاقات المصدر أكثر من واحدة لكل %d ث؛ تكثر فتشتت" % CARD_EVERY_S)
+    desc = _n(description)
+    if "المصادر" not in desc:
+        raise Blocked("F3", "الوصف بلا قسم «المصادر»")
+    prev = None
+    for c in sorted(cards, key=lambda c: float(c.get("at_s", 0))):
+        at, d = _span(c, "F3", CARD_MIN, CARD_MAX)
+        _need(c, ("claim", "book", "volume", "page", "grade"), "F3")
+        if at < OPENING_S:
+            raise Blocked("F2", "بطاقة مصدر عند %.0f ث؛ لا مصدر قبل الدقيقة الرابعة" % at)
+        if at + d > runtime:
+            raise Blocked("F3", "بطاقة عند %.0f ث بعد نهاية الفيلم" % at)
+        if c["grade"] not in GRADES:
+            raise Blocked("F3", "درجة «%s» ليست من: %s" % (c["grade"], "، ".join(GRADES)))
+        if _n(c["book"]) not in desc:
+            raise Blocked("F3", "الكتاب «%s» ليس في مصادر الوصف" % c["book"])
+        if prev is not None and at - prev < CARD_SPACING_S:
+            raise Blocked("F3", "بطاقتان بينهما أقل من %d ث (عند %.0f)" % (CARD_SPACING_S, at))
+        prev = at
+        silent += d
+
+    # F4 — كل رواية ضعيفة أُبقيت تُرى درجتها
+    claims = [(_n(c.get("claim")), c.get("grade")) for c in cards]
+    for w in fp.get("weak_reports_kept") or []:
+        wn = _n(w)
+        if not any(g == "ضعيف مشهور" and (wn in cn or cn in wn) for cn, g in claims if cn):
+            raise Blocked("F4", "رواية ضعيفة أُبقيت بلا بطاقة «ضعيف مشهور»: %s" % str(w)[:60])
+
+    # F5 — مقارنة الروايات
+    comps = fp.get("comparisons") or []
+    cmax = 4 if investigation else 2
+    if investigation and not comps:
+        raise Blocked("F5", "صيغة التحقيق بلا مقارنة روايات")
+    if len(comps) > cmax:
+        raise Blocked("F5", "أكثر من %d مقارنات" % cmax)
+    for c in comps:
+        at, d = _span(c, "F5", 3.0, COMPARE_MAX_S)
+        _need(c, ("preferred", "why"), "F5")
+        if len([r for r in c.get("reports") or [] if str(r).strip()]) < 2:
+            raise Blocked("F5", "مقارنة عند %.0f ث بلا روايتين" % at)
+        if at < OPENING_S:
+            raise Blocked("F2", "مقارنة عند %.0f ث؛ لا منهج قبل الدقيقة الرابعة" % at)
+        silent += d
+
+    # F6 — ما شاع ولم يثبت: بعد ذروة القصة، ولا نفي في العنوان
+    myth = fp.get("myth_segment")
+    if investigation and not myth:
+        raise Blocked("F6", "صيغة التحقيق بلا فقرة «ما شاع ولم يثبت»")
+    if myth:
+        at, d = _span(myth, "F6", None, MYTH_MAX_S)
+        _need(myth, ("myth", "why_dropped"), "F6")
+        if at < MYTH_FROM * runtime:
+            raise Blocked("F6", "فقرة ما شاع عند %.0f ث؛ مكانها بعد %d٪ من الفيلم لا في أوله" % (at, MYTH_FROM * 100))
+    t = _n(title)
+    for w in NEGATIVE_TITLE:
+        if _n(w) in t:
+            raise Blocked("F6", "نفي في العنوان «%s»: يقلل النقر في أرقام القناة الخاصة" % w)
+
+    # F7 — خريطة خاصة بالمعركة
+    maps = fp.get("maps") or []
+    if kind == "battle" and not maps:
+        raise Blocked("F7", "فيلم معركة بلا خريطة خاصة بها")
+    mtot = 0.0
+    for m in maps:
+        _, d = _span(m, "F7")
+        _need(m, ("battle", "movement"), "F7")
+        mtot += d
+    if mtot > MAPS_MAX_SHARE * runtime:
+        raise Blocked("F7", "الخرائط %.0f ث أكثر من %d٪ من الفيلم" % (mtot, MAPS_MAX_SHARE * 100))
+
+    # F8 — خفّة المجموع
+    if silent > SILENT_MAX_SHARE * runtime:
+        raise Blocked("F8", "البطاقات والمقارنات %.0f ث أكثر من %d٪ من الفيلم" % (silent, SILENT_MAX_SHARE * 100))
+
+    # F9 — عند النشر: كل بطاقة صُنعت فعلًا
+    if assets_root is not None:
+        for e in [*cards, *comps, *maps]:
+            a = str(e.get("asset") or "").strip()
+            if not a or not (assets_root / a).is_file():
+                raise Blocked("F9", "عنصر عند %s ث بلا ملفه في الحلقة (asset)" % e.get("at_s"))
+
+    return ["بطاقات مصدر: %d" % len(cards), "مقارنات: %d" % len(comps),
+            "ما شاع: %s" % ("نعم" if myth else "لا"), "خرائط: %d" % len(maps),
+            "زمن البطاقات: %.0f ث من %.0f" % (silent, runtime)]
+
+
+def check_project(proj, video_s: float | None = None) -> list[str]:
+    proj = Path(proj)
+    plan = _json(proj / "film_plan.json") or {}
+    title, desc = _publish_meta(proj)
+    return check(_json(proj / FILE), plan.get("format", ""), title, desc, video_s,
+                 proj if video_s is not None else None)
+
+
+def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv:
+        print(__doc__)
+        return 2
+    video_s = None
+    if "--publish" in argv:
+        i = argv.index("--publish")
+        video_s = float(argv[i + 1])
+        del argv[i:i + 2]
+    try:
+        out = check_project(argv[0], video_s)
+    except Blocked as e:
+        print(e.code if isinstance(e.code, str) else e)
+        return 1
+    print("✅ البصمة المرئية: " + " · ".join(out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -88,7 +88,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         "status": status,
     }
     # ⛔⛔ أمر المالك 2026-12-14: حارس سياسة يوتيوب وتحقيق الربح قبل كل رفع، بلا استثناء
-    yt_policy_guard.before_upload(svc, destination, path, body, TOPIC, meta.get("short"))
+    yt_policy_guard.before_upload(svc, destination, path, body, TOPIC, meta.get("short"), PROJ)
     media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = svc.videos().insert(part="snippet,status", body=body, media_body=media)
     res, prog = None, 0

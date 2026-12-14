@@ -381,6 +381,15 @@ def check_film_distinct(proj: str, reels_only: bool) -> None:
         raise Blocked("G11", str(e.code))
 
 
+def check_fingerprint(proj: str, video_s: float | None = None) -> None:
+    """G12 — أمر المالك 2026-12-14: بصمة المالك ظاهرة على الشاشة بالصورة الخفيفة، قبل الإنتاج وعند الرفع."""
+    import fingerprint_guard as fg
+    try:
+        fg.check_project(proj, video_s)
+    except fg.Blocked as e:
+        raise Blocked("G12", str(e.code))
+
+
 def plan(proj: str, meta: dict) -> None:
     """في أول publish_youtube.main قبل أي طلب."""
     for k in ("PRIVATE_ALL_BYPASS", "SKIP_POLICY", "GUARD_OFF"):
@@ -396,13 +405,17 @@ def plan(proj: str, meta: dict) -> None:
         raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
     if not (meta.get("topic") or meta.get("film", {}).get("topic")):
         raise Blocked("G4", "publish.json بلا topic")
-    check_film_distinct(proj, bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")))
+    reels_only = bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"))
+    check_film_distinct(proj, reels_only)
+    if not reels_only:
+        check_fingerprint(proj)
     check_rights(proj)
     check_policy_gates(proj)
     check_live_policies()
 
 
-def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short: dict | None = None) -> None:
+def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short: dict | None = None,
+                  proj: str | None = None) -> None:
     """قبل كل videos().insert. الشورت يمر بالشروط التسعة كلها، والفيلم بقواعده."""
     check_body(body)
     sn = body.get("snippet", {})
@@ -410,6 +423,8 @@ def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short
     if sh:
         check_short_manifest(short, sn.get("title", ""))
         check_short_file_and_history(path, short, channel_id)
+    elif proj:
+        check_fingerprint(proj, shape(path)[2])
     check_against_channel(channel_uploads(svc), channel_id, sn.get("title", ""), sn.get("description", ""), topic, short=sh)
     print("✅ حارس سياسة يوتيوب: اجتاز%s" % (" (شروط الشورت التسعة)" if sh else ""), flush=True)
 
