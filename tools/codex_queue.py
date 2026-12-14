@@ -14,7 +14,7 @@
 وبروتوكولُه مكتوبٌ في `AGENTS.md` بجذر مستودع الصور، فيقرؤه كوديكس وحده. وإن أتاح كوديكس
 جدولةَ مهمّةٍ متكرّرة فهذا الأمر نفسُه يُجدوَل مرّةً واحدة، ولا يعود المالك إليه.
 
-    python3 tools/codex_queue.py write  <مستودع_الصور> <المجلد> <prompts.json> [--rules ملف] [--size 3840x2160]
+    python3 tools/codex_queue.py write  <مستودع_الصور> <المجلد> <prompts.json> [--rules ملف] [--size 3344x1882]
     python3 tools/codex_queue.py status <مستودع_الصور> <المجلد>     # خروج 0 = اكتمل · 3 = ناقص (غائب أو تالف أو بمقاسٍ آخر)
     python3 tools/codex_queue.py shard  <مستودع_الصور> <المجلد> <k> <n>   # ما يخصّ الجزء k من n (للفحص)
 
@@ -175,7 +175,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     w = sub.add_parser("write")
     w.add_argument("media"); w.add_argument("folder"); w.add_argument("prompts")
-    w.add_argument("--rules"); w.add_argument("--size", default="3840x2160")
+    w.add_argument("--rules"); w.add_argument("--size", default="3344x1882")
     w.add_argument("--proj", help="مجلد الحلقة: يُشغَّل عليه tools/queue_contract_guard.py قبل الدفع")
     s = sub.add_parser("status"); s.add_argument("media"); s.add_argument("folder")
     h = sub.add_parser("shard"); h.add_argument("media"); h.add_argument("folder")

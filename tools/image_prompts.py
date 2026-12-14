@@ -133,7 +133,12 @@ def prompts(proj: str) -> tuple[list, list]:
 
 
 # ── بوّابة الصور بعد التوليد ─────────────────────────────────────────────────────────────────────
-MIN_W, MIN_H = 3840, 2160           # 4K أصلية بلا تكبير (أمر المالك 2026-12-14 «ارفعه»)؛ gpt-image-2 يدعم ضلعًا حتى 3840 بمضاعفات 16
+MIN_W, MIN_H = 3200, 1800           # أدنى مقاس نهائي يدخل المونتاج (التصدير 3840×2160 بتكبير ≤ 1.2×)
+# أمر المالك 2026-12-14 «التكبير الذكي»: أداة كوديكس لا تُخرج أكبر من 1672×941، فيُقبل الأصل ≥ 1600×900
+# مكبّرًا ×2 بنموذج Real-ESRGAN وحده، مع سجل `upscale` في image_review.json. التمطيط العادي ممنوع.
+NATIVE_MIN_W, NATIVE_MIN_H = 1600, 900
+UPSCALERS = ('RealESRGAN_x2plus', 'RealESRGAN_x4plus')
+UPSCALE_MAX = 2.0
 ASPECT = 16 / 9
 SHARP_MIN = 60.0                    # تباين لابلاس على نسخة 960 — أقلّ منه ضبابية/لطخ
 HI_MAX = 0.03                       # حصّة البكسلات المحترقة (≥ 253)
@@ -186,6 +191,18 @@ def image_gate(paths: list[str], review: dict | None = None) -> list[str]:
             r = review.get(os.path.basename(p))
             if not r:
                 errs.append('%s: بلا مراجعة يدوية (image_review.json) — لا تدخل المونتاج' % os.path.basename(p)); continue
+            up = r.get('upscale')
+            im = st.get(p, {})
+            if up is not None and 'w' in im:
+                fw, fh = (list(up.get('from') or [0, 0]) + [0, 0])[:2]
+                if up.get('tool') not in UPSCALERS:
+                    errs.append('%s: مكبّر غير معتمد (%s) — Real-ESRGAN وحده، والتمطيط ممنوع' % (os.path.basename(p), up.get('tool')))
+                elif fw < NATIVE_MIN_W or fh < NATIVE_MIN_H:
+                    errs.append('%s: الأصل %sx%s أصغر من %dx%d' % (os.path.basename(p), fw, fh, NATIVE_MIN_W, NATIVE_MIN_H))
+                elif im['w'] / fw > UPSCALE_MAX + 0.05 or im['h'] / fh > UPSCALE_MAX + 0.05:
+                    errs.append('%s: تكبير %.2f× يتجاوز %.0f×' % (os.path.basename(p), im['w'] / fw, UPSCALE_MAX))
+                elif abs(im['w'] - 2 * fw) > 2 or abs(im['h'] - 2 * fh) > 2:
+                    errs.append('%s: %dx%d ليس ضعف الأصل %sx%s بالضبط' % (os.path.basename(p), im['w'], im['h'], fw, fh))
             bad = [k for k in REVIEW_KEYS if r.get(k) != 'pass' and not (k == 'protected_faces_hidden' and r.get('faces_hidden') == r.get('no_women') == 'pass')]
             if bad:
                 tries = int(r.get('attempts', 1))

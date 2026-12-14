@@ -69,6 +69,24 @@ class Gate(unittest.TestCase):
         rv[n]['attempts'] = 3
         self.assertIn('غيّر اللقطة', ' '.join(ip.image_gate([self.good[0]], rv)))
 
+    def test_upscale_record_allows_realesrgan_2x_only(self):
+        n = os.path.basename(self.good[0])
+        ok = {k: 'pass' for k in ip.REVIEW_KEYS}
+        self.assertEqual(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'RealESRGAN_x2plus', 'from': [1920, 1080]})}), [])
+        e = ' '.join(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'lanczos', 'from': [1920, 1080]})}))
+        self.assertIn('مكبّر غير معتمد', e)
+        e = ' '.join(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'RealESRGAN_x4plus', 'from': [960, 540]})}))
+        self.assertIn('أصغر من', e)
+        e = ' '.join(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'RealESRGAN_x4plus', 'from': [1600, 900]})}))
+        self.assertIn('يتجاوز', e)
+        e = ' '.join(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'RealESRGAN_x2plus', 'from': [2000, 1125]})}))
+        self.assertIn('ليس ضعف', e)
+
+    def test_native_codex_size_alone_is_rejected(self):
+        p = os.path.join(self.d.name, 'native.jpg')
+        self.cv2.imwrite(p, (np.random.default_rng(1).random((941, 1672, 3)) * 120 + 60).astype(np.uint8))
+        self.assertIn('أقلّ من 3200x1800', ' '.join(ip.image_gate([p])))
+
 
 if __name__ == '__main__':
     unittest.main()
