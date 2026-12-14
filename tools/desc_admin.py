@@ -50,7 +50,7 @@ elif CMD.get("mode") == "apply":
         if sha(sn.get("description", "")) != it["old_sha"]:
             bad.append(vid); print("⛔ تغيّر الوصف منذ قراءته، تُرك:", vid, flush=True); continue
         new = it["description"].strip()
-        if len(new.encode("utf-8")) > 5000 or "<" in new or ">" in new:
+        if len(new) > 5000 or "<" in new or ">" in new:
             bad.append(vid); print("⛔ وصفٌ غير صالح:", vid, flush=True); continue
         body = {"id": vid, "snippet": {k: sn[k] for k in ("title", "categoryId", "tags",
                 "defaultLanguage", "defaultAudioLanguage") if k in sn}}
