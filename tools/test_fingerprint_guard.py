@@ -16,11 +16,11 @@ FP = {
     "runtime_s": 840, "kind": "battle",
     "source_cards": [
         {"at_s": 260, "dur_s": 3, "claim": "جيش الروم مئتا ألف", "book": "تاريخ الطبري", "volume": "3",
-         "page": "570", "grade": "ضعيف مشهور", "asset": "cards/s1.png"},
+         "page": "570", "grade": "ضعيف مشهور", "voice": "وهذا العدد مشهور ولا يثبت", "asset": "cards/s1.png"},
         {"at_s": 420, "dur_s": 3, "claim": "انحياز خالد بالخيل", "book": "فتوح البلدان", "volume": "1",
-         "page": "160", "grade": "ثابت", "asset": "cards/s2.png"},
+         "page": "160", "grade": "ثابت", "voice": "وهذا ثابت عند أهل المغازي", "asset": "cards/s2.png"},
         {"at_s": 600, "dur_s": 3, "claim": "الواقوصة ابتلعت الروم", "book": "البداية والنهاية", "volume": "9",
-         "page": "570", "grade": "حسن", "asset": "cards/s3.png"},
+         "page": "570", "grade": "حسن", "voice": "وخبر الواقوصة حسن", "asset": "cards/s3.png"},
     ],
     "weak_reports_kept": ["جيش الروم مئتا ألف"],
     "comparisons": [{"at_s": 480, "dur_s": 8, "reports": ["مئتا ألف", "أقل من خمسين ألفًا"],
@@ -127,6 +127,36 @@ class T(unittest.TestCase):
             self.assertEqual(g.main([d]), 0)
             self.assertEqual(g.main([d, "--publish", "840"]), 1)
 
+
+    def test_f10_voice_required(self):
+        f = fp(); del f["source_cards"][0]["voice"]
+        with self.assertRaises(g.Blocked) as e:
+            g.check(f, "سرد_أحداث", TITLE, DESC)
+        self.assertEqual(e.exception.code, "F10")
+
+    def test_f10_voice_no_source_words(self):
+        f = fp(); f["source_cards"][1]["voice"] = "رواه البلاذري في الجزء الأول"
+        with self.assertRaises(g.Blocked) as e:
+            g.check(f, "سرد_أحداث", TITLE, DESC)
+        self.assertEqual(e.exception.code, "F10")
+
+    def test_f10_voice_short(self):
+        f = fp(); f["source_cards"][2]["voice"] = "وهذا خبر طويل جدا يشرح كل تفاصيل الإسناد والرجال"
+        with self.assertRaises(g.Blocked) as e:
+            g.check(f, "سرد_أحداث", TITLE, DESC)
+        self.assertEqual(e.exception.code, "F10")
+
+    def test_f10_voice_in_script(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "fingerprint.json").write_text(json.dumps(FP, ensure_ascii=False), encoding="utf-8")
+            (p / "publish.json").write_text(json.dumps({"film": {"title": TITLE, "description": DESC}}, ensure_ascii=False), encoding="utf-8")
+            (p / "script.md").write_text("قصة بلا جمل الحكم", encoding="utf-8")
+            with self.assertRaises(g.Blocked) as e:
+                g.check_project(p)
+            self.assertEqual(e.exception.code, "F10")
+            (p / "script.md").write_text("وهذا العدد مشهور ولا يثبت. ثم وهذا ثابت عند أهل المغازي. وخبر الواقوصة حسن.", encoding="utf-8")
+            g.check_project(p)
 
 if __name__ == "__main__":
     unittest.main()
