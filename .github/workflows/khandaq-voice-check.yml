@@ -1,0 +1,28 @@
+name: فحص صوت الخندق — تفريغ مستقل ومطابقة بالنص
+
+# أمر المالك 2026-12-14: «ولّد الصوت بالتوازي وتحقق من صحته». faster-whisper large-v3 على العدّاء المجاني، بلا جيميناي.
+on:
+  push:
+    paths: [".github/workflows/khandaq-voice-check.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && pip install -q faster-whisper
+      - name: التفريغ والمطابقة
+        run: |
+          set -euo pipefail
+          B=ops/research/khandaq-amr-2026-12-14/proj/blocks.json
+          mkdir -p out
+          for p in "1 0 37" "2 37 73" "3a 73 91" "3b 91 109"; do
+            set -- $p
+            gh release download "khandaq-amr-p$1-voice" -p "*.mp3" -D "v$1" || { echo "الجزء $1 لم يُولَّد بعد" | tee "out/p$1.txt"; continue; }
+            python3 ops/voice-check/khandaq_check.py v$1/*.mp3 "$B" $2 $3 | tee "out/p$1.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: khandaq-voice-check, path: out }
