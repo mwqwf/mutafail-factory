@@ -4,6 +4,8 @@
 الاستعمال: python tools/desc_admin.py ops/desc/<ملف>.json
   {"mode": "dump"}  ← يطبع وصف كل فيديو طويلٍ عامّ (JSON سطراً سطراً) في سجلّ الشوط
   {"mode": "apply", "items": {"<videoId>": {"old_sha": "<sha256 الوصف الحالي>", "description": "..."}}}
+  {"mode": "titles", "items": {"<videoId>": {"old_title": "...", "title": "..."}}}  ← العنوان وحده
+  {"mode": "channel", "old_sha": "<sha256 وصف القناة الحالي>", "description": "..."}  ← وصف «لمحة» وحده
 ⛔ لا يُستبدل وصفٌ تغيّر منذ قراءته (old_sha)، ولا يمسّ العنوان ولا الوسوم ولا المصغّرة ولا الخصوصيّة.
 """
 import hashlib, io, json, os, re, sys, time
@@ -29,6 +31,9 @@ def secs(d):
     return dd*86400 + h*3600 + mi*60 + s
 
 if CMD.get("mode") == "dump":
+    cb = svc.channels().list(part="brandingSettings", id=EXPECTED).execute()["items"][0]["brandingSettings"]
+    cd = cb.get("channel", {}).get("description", "")
+    print("CHANNEL " + json.dumps({"sha": sha(cd), "description": cd}, ensure_ascii=False), flush=True)
     up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     ids, tok = [], None
     while True:
@@ -64,5 +69,44 @@ elif CMD.get("mode") == "apply":
             bad.append(vid); print("⛔ لم يثبت:", vid, flush=True); continue
         print("✅", vid, len(sn.get("description", "")), "←", len(new), flush=True)
     if bad: raise SystemExit("⛔ لم تُعدَّل: " + ", ".join(bad))
+elif CMD.get("mode") == "titles":
+    bad = []
+    for vid, it in CMD["items"].items():
+        sn = svc.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
+        new = it["title"].strip()
+        if sn["title"] != it["old_title"]:
+            bad.append(vid); print("⛔ تغيّر العنوان منذ قراءته، تُرك:", vid, flush=True); continue
+        if not new or len(new) > 100 or "<" in new or ">" in new:
+            bad.append(vid); print("⛔ عنوانٌ غير صالح:", vid, flush=True); continue
+        body = {"id": vid, "snippet": {k: sn[k] for k in ("description", "categoryId", "tags",
+                "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+        body["snippet"]["title"] = new
+        svc.videos().update(part="snippet", body=body).execute()
+        for w in (2, 4, 8, 16):
+            time.sleep(w)
+            got = svc.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
+            if got["title"] == new and got.get("description", "") == sn.get("description", ""): break
+        else:
+            bad.append(vid); print("⛔ لم يثبت:", vid, flush=True); continue
+        print("✅", vid, "←", new, flush=True)
+    if bad: raise SystemExit("⛔ لم تُعدَّل: " + ", ".join(bad))
+elif CMD.get("mode") == "channel":
+    item = svc.channels().list(part="brandingSettings", id=EXPECTED).execute()["items"][0]
+    bs = item["brandingSettings"]
+    cur = bs.get("channel", {}).get("description", "")
+    new = CMD["description"].strip()
+    if sha(cur) != CMD["old_sha"]:
+        raise SystemExit("⛔ تغيّر وصف القناة منذ قراءته")
+    if not new or len(new) > 1000 or "<" in new or ">" in new:
+        raise SystemExit("⛔ وصف قناة غير صالح")
+    bs.setdefault("channel", {})["description"] = new
+    svc.channels().update(part="brandingSettings", body={"id": EXPECTED, "brandingSettings": bs}).execute()
+    for w in (2, 4, 8, 16):
+        time.sleep(w)
+        got = svc.channels().list(part="brandingSettings", id=EXPECTED).execute()["items"][0]["brandingSettings"]
+        if got.get("channel", {}).get("description", "") == new: break
+    else:
+        raise SystemExit("⛔ لم يثبت وصف القناة")
+    print("✅ وصف القناة", len(cur), "←", len(new), flush=True)
 else:
-    raise SystemExit("⛔ mode: dump أو apply")
+    raise SystemExit("⛔ mode: dump أو apply أو titles أو channel")
