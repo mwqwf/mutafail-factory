@@ -79,6 +79,8 @@ class Gate(unittest.TestCase):
         self.assertIn('أصغر من', e)
         e = ' '.join(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'RealESRGAN_x4plus', 'from': [1600, 900]})}))
         self.assertIn('يتجاوز', e)
+        e = ' '.join(ip.image_gate([self.good[0]], {n: dict(ok, upscale={'tool': 'RealESRGAN_x2plus', 'from': [2000, 1125]})}))
+        self.assertIn('ليس ضعف', e)
 
     def test_native_codex_size_alone_is_rejected(self):
         p = os.path.join(self.d.name, 'native.jpg')

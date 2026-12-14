@@ -201,6 +201,8 @@ def image_gate(paths: list[str], review: dict | None = None) -> list[str]:
                     errs.append('%s: الأصل %sx%s أصغر من %dx%d' % (os.path.basename(p), fw, fh, NATIVE_MIN_W, NATIVE_MIN_H))
                 elif im['w'] / fw > UPSCALE_MAX + 0.05 or im['h'] / fh > UPSCALE_MAX + 0.05:
                     errs.append('%s: تكبير %.2f× يتجاوز %.0f×' % (os.path.basename(p), im['w'] / fw, UPSCALE_MAX))
+                elif abs(im['w'] - 2 * fw) > 2 or abs(im['h'] - 2 * fh) > 2:
+                    errs.append('%s: %dx%d ليس ضعف الأصل %sx%s بالضبط' % (os.path.basename(p), im['w'], im['h'], fw, fh))
             bad = [k for k in REVIEW_KEYS if r.get(k) != 'pass' and not (k == 'protected_faces_hidden' and r.get('faces_hidden') == r.get('no_women') == 'pass')]
             if bad:
                 tries = int(r.get('attempts', 1))
