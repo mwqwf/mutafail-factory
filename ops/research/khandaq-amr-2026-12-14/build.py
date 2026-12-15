@@ -564,3 +564,8 @@ jw("lexical_review.json", {"direction": [
  {"text": "كي لا يقتله لنفسه بل لله", "verb": "قتل", "subject": "علي بن أبي طالب", "object": "عمرو بن عبد ود",
   "source": "الحكاية المردودة نفسها كما تُحكى؛ لا أصل لها", "reviewer": REV},
 ]})
+
+# ورقة إشارات المؤثّرات مراجَعة يدوياً ومحفوظة بجوار هذا الملف
+import shutil as _sh
+if (HERE / "sfx_cues.json").exists():
+    _sh.copy(HERE / "sfx_cues.json", P / "sfx_cues.json")
