@@ -47,6 +47,10 @@ SHORTS_MAX_SECONDS = 180.0
 SHORTS_LEDGER = ROOT / "ops" / "state" / "shorts_ledger.json"
 YPP_REVIEW = ROOT / "ops" / "state" / "ypp_review.json"
 SHORTS_FROM = dt.date(2027, 1, 10)
+# أمر المالك 2026-12-15: شرط التاريخ S1 يخص قناة المعارك (مراجعة تحقيق الربح فيها)، ولا يسري على قناة الحكايات.
+# الاستثناء لـS1 وحده؛ الشروط S2–S9 وG1–G12 تسري على الحكايات كاملة.
+HIKAYAT_CHANNEL_ID = "UC7owFa1Z0P8vv5tSzhRYfPw"
+S1_EXEMPT_CHANNELS = frozenset({HIKAYAT_CHANNEL_ID})
 SHORT_SIM = 0.30
 SHORT_REPEAT_SIM = 0.60
 SHORTS_WEEK_CAP = 3
@@ -122,9 +126,16 @@ def _content_words(t: str) -> set:
     return {_stem(w) for w in norm(t).split() if w not in _STOP and len(_stem(w)) >= 3}
 
 
-def check_short_manifest(sh: dict | None, title: str, film_script: str = "", today: dt.date | None = None) -> None:
-    """S1 S2 S5(نصًا) S6(تصريحًا) S8 — ما لا يحتاج الملف ولا القناة."""
+def check_short_manifest(sh: dict | None, title: str, film_script: str = "", today: dt.date | None = None,
+                         channel_id: str | None = None) -> None:
+    """S1 S2 S5(نصًا) S6(تصريحًا) S8 — ما لا يحتاج الملف. S1 لا يسري على قناة الحكايات وحدها (أمر المالك 2026-12-15)."""
     today = today or dt.date.today()
+    if channel_id not in S1_EXEMPT_CHANNELS:
+        _check_s1(today)
+    _check_manifest_rest(sh, title, film_script)
+
+
+def _check_s1(today: dt.date) -> None:
     if today < SHORTS_FROM:
         raise Blocked("S1", "لا شورت قبل %s" % SHORTS_FROM)
     try:
@@ -134,6 +145,9 @@ def check_short_manifest(sh: dict | None, title: str, film_script: str = "", tod
         raise Blocked("S1", "لا قرار مسجّل لمراجعة تحقيق الربح في ops/state/ypp_review.json")
     if dec not in ("approved", "rejected") or at < SHORTS_FROM:
         raise Blocked("S1", "قرار مراجعة تحقيق الربح لم يصدر بعد %s" % SHORTS_FROM)
+
+
+def _check_manifest_rest(sh: dict | None, title: str, film_script: str = "") -> None:
     if not isinstance(sh, dict):
         raise Blocked("S2", "الشورت بلا بيان short في ملف النشر")
     script = sh.get("script", "")
@@ -390,6 +404,15 @@ def check_fingerprint(proj: str, video_s: float | None = None) -> None:
         raise Blocked("G12", str(e.code))
 
 
+def _approved_channel(proj: str) -> str | None:
+    """القناة المجازة في production_review.json؛ publish_youtube يطابقها بقناة التفويض الفعلية قبل plan."""
+    try:
+        with io.open(os.path.join(proj, "production_review.json"), encoding="utf-8") as f:
+            return json.load(f).get("channel_id")
+    except Exception:
+        return None
+
+
 def plan(proj: str, meta: dict) -> None:
     """في أول publish_youtube.main قبل أي طلب."""
     for k in ("PRIVATE_ALL_BYPASS", "SKIP_POLICY", "GUARD_OFF"):
@@ -399,8 +422,9 @@ def plan(proj: str, meta: dict) -> None:
     for name in ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
+    ch = _approved_channel(proj)
     for r in meta.get("reels", []) or []:
-        check_short_manifest(r.get("short"), r.get("title", ""), fs)
+        check_short_manifest(r.get("short"), r.get("title", ""), fs, channel_id=ch)
     if (meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")) and not meta.get("reels"):
         raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
     if not (meta.get("topic") or meta.get("film", {}).get("topic")):
@@ -421,7 +445,7 @@ def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short
     sn = body.get("snippet", {})
     sh = is_short(path)
     if sh:
-        check_short_manifest(short, sn.get("title", ""))
+        check_short_manifest(short, sn.get("title", ""), channel_id=channel_id)
         check_short_file_and_history(path, short, channel_id)
     elif proj:
         check_fingerprint(proj, shape(path)[2])

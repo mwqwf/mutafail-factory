@@ -193,6 +193,28 @@ class Shorts(unittest.TestCase):
         self.m()
         self.f()
 
+    def test_s1_hikayat_exempt_history_not(self):
+        """أمر المالك 2026-12-15: S1 لا يسري على الحكايات، ويبقى على المعارك كما هو."""
+        g.YPP_REVIEW.unlink()
+        early = dt.date(2026, 12, 15)
+        g.check_short_manifest(short(), self.TITLE, "", early, channel_id="UC7owFa1Z0P8vv5tSzhRYfPw")
+        self.bad("S1", g.check_short_manifest, short(), self.TITLE, "", early, channel_id="UCda-VgyvZwAH5_Pl1elVEnw")
+        self.bad("S1", g.check_short_manifest, short(), self.TITLE, "", early)
+
+    def test_hikayat_still_bound_by_other_short_rules(self):
+        """الاستثناء لـS1 وحده: بقية الشروط تُسقط شورت الحكايات قبل 2027-01-10."""
+        g.YPP_REVIEW.unlink()
+        early = dt.date(2026, 12, 15)
+        self.bad("S2", g.check_short_manifest, None, self.TITLE, "", early, channel_id="UC7owFa1Z0P8vv5tSzhRYfPw")
+        bad = short(); bad["written_for_short"] = False
+        self.bad("S2", g.check_short_manifest, bad, self.TITLE, "", early, channel_id="UC7owFa1Z0P8vv5tSzhRYfPw")
+
+    def test_plan_reads_approved_channel(self):
+        d = Path(self.tmp.name) / "proj"; d.mkdir()
+        (d / "production_review.json").write_text(json.dumps({"channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw"}), encoding="utf-8")
+        self.assertEqual(g._approved_channel(str(d)), "UC7owFa1Z0P8vv5tSzhRYfPw")
+        self.assertIsNone(g._approved_channel(str(Path(self.tmp.name) / "none")))
+
     def test_s1_date_and_decision(self):
         self.bad("S1", self.m, today=dt.date(2027, 1, 9))
         g.YPP_REVIEW.write_text(json.dumps({"decision": "pending", "decided_at": "2027-01-14"}), encoding="utf-8")
