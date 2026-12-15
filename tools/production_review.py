@@ -130,8 +130,12 @@ def check_export(root, media, report, destination):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)
     # أمر المالك 2026-12-03: حارس المصغّرة وحارس توافق العنوان للأفلام الطويلة
+    # أمر المالك 2026-12-15 (ريل عكرمة): «اي مصغرة تقصد الريل لايحتاج مصغرات» — الريل العمودي لا تُشترط له
+    #   ملفات صور مصغّرة ولا thumbnail_review.json؛ ويبقى S8 على نص thumbnail_text في yt_policy_guard،
+    #   وحارس المصغّرات كاملًا للأفلام الطويلة.
     import thumbnail_guard
-    thumbnail_guard.check_project(root)
+    if report["format"] != "reel":
+        thumbnail_guard.check_project(root)
     if report["format"] == "film":
         import title_thumb_match_guard
         title_thumb_match_guard.check_project(root, kind="film")
