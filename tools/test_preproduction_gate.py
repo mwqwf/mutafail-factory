@@ -119,5 +119,87 @@ class Ack(unittest.TestCase):
         self.assertEqual(sum(q["id"].startswith("fp") for q in qs), 3)
 
 
+
+class ReelsForRegisteredFilm(unittest.TestCase):
+    """أمر المالك 2026-12-15: تخطي حارسَي الفيلم الطويل للريلزات المرتبطة بفيلم مسجل فقط."""
+    REG = {"films": [{"slug": "yt-REGFILM0001", "video_id": "REGFILM0001", "channel": "hikayat"}]}
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.reg = self.tmp / "film_registry.json"
+        self.reg.write_text(json.dumps(self.REG), encoding="utf-8")
+        import film_distinct_guard as fdg
+        self.patch = mock.patch.object(fdg, "REGISTRY", self.reg)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.lr = mock.patch.object(fdg, "load_registry", lambda path=self.reg: json.loads(Path(path).read_text(encoding="utf-8"))["films"])
+        self.lr.start()
+        self.addCleanup(self.lr.stop)
+        self.ir = mock.patch.object(fdg, "is_registered",
+                                    lambda proj, registry=self.reg: any(f.get("slug") == fdg.load_plan(proj).get("slug") for f in fdg.load_registry(registry)))
+        self.ir.start()
+        self.addCleanup(self.ir.stop)
+
+    def reel(self, slug, vid, reels_only=True):
+        d = project()
+        (d / "film_plan.json").write_text(json.dumps({"slug": slug}), encoding="utf-8")
+        pub = {"reels_only": reels_only, "reels": [{"id": "r1"}], "film_video_id": vid, "related_video_id": vid,
+               "description": "المصادر: النسائي"}
+        (d / "publish.json").write_text(json.dumps(pub, ensure_ascii=False), encoding="utf-8")
+        return d
+
+    def _guards(self, d):
+        calls = []
+
+        def fake_run(args):
+            calls.append(Path(str(args[0])).name)
+            return (False, "ran") if Path(str(args[0])).name in ("film_distinct_guard.py", "fingerprint_guard.py") else (True, "")
+        with mock.patch.object(pg, "_run", side_effect=fake_run):
+            res = {n: ok for n, ok, _ in pg.checks(d)}
+        return res, calls
+
+    def test_reel_for_registered_film_passes_long_film_guards(self):
+        d = self.reel("yt-REGFILM0001", "REGFILM0001")
+        self.assertEqual(pg._registered_film_for_reels(d.resolve()), "yt-REGFILM0001")
+        res, calls = self._guards(d)
+        self.assertTrue(res["film_distinct_guard"])
+        self.assertTrue(res["fingerprint_guard"])
+        self.assertNotIn("film_distinct_guard.py", calls)
+        self.assertNotIn("fingerprint_guard.py", calls)
+        self.assertIn("lexical_guard.py", calls)
+        self.assertIn("queue_contract_guard.py", calls)
+
+    def test_reel_for_unregistered_film_still_checked(self):
+        d = self.reel("yt-NOTREGIST01", "NOTREGIST01")
+        self.assertIsNone(pg._registered_film_for_reels(d.resolve()))
+        res, calls = self._guards(d)
+        self.assertFalse(res["film_distinct_guard"])
+        self.assertFalse(res["fingerprint_guard"])
+        self.assertIn("film_distinct_guard.py", calls)
+
+    def test_reel_linked_id_mismatch_still_checked(self):
+        d = self.reel("yt-REGFILM0001", "OTHERFILM01")
+        self.assertIsNone(pg._registered_film_for_reels(d.resolve()))
+        self.assertFalse(self._guards(d)[0]["fingerprint_guard"])
+
+    def test_reel_without_film_plan_still_checked(self):
+        d = self.reel("yt-REGFILM0001", "REGFILM0001")
+        (d / "film_plan.json").unlink()
+        self.assertIsNone(pg._registered_film_for_reels(d.resolve()))
+        self.assertFalse(self._guards(d)[0]["film_distinct_guard"])
+
+    def test_long_film_still_checked_by_both(self):
+        d = self.reel("yt-REGFILM0001", "REGFILM0001", reels_only=False)
+        res, calls = self._guards(d)
+        self.assertFalse(res["film_distinct_guard"])
+        self.assertFalse(res["fingerprint_guard"])
+        self.assertIn("film_distinct_guard.py", calls)
+        self.assertIn("fingerprint_guard.py", calls)
+
+    def test_plain_film_project_still_checked(self):
+        res, calls = self._guards(project())
+        self.assertIn("film_distinct_guard.py", calls)
+        self.assertIn("fingerprint_guard.py", calls)
+
 if __name__ == "__main__":
     unittest.main()
