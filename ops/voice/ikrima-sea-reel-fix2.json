@@ -1,0 +1,14 @@
+{
+ "slug": "ikrima-sea-reel-fix2",
+ "note": "re-take of d_005 (rephrased after a local listening flag) for the hikayat reel ikrima-sea-reel (Charon, gemini-3.8-flash-tts)",
+ "variants": {
+  "r1": [
+   {
+    "id": "d_005",
+    "voice": "Charon",
+    "text": "فَهَبَّتْ عَلَيْهِمْ عَاصِفَةٌ شَدِيدَةْ.",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, grave, clear male voice (Charon).\n## THE SCENE: a vertical Short for an Islamic stories channel: Ikrimah ibn Abi Jahl in a small ship caught in a storm at sea.\n### DIRECTOR'S NOTES\nStyle: suspenseful, intimate and clear; a storyteller not a herald; full voice, never whispered, never shouted; no women's voice.\nPace: natural and lively, never slow to a crawl, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled, and every sentence ending in a silent final consonant exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ]
+ }
+}
