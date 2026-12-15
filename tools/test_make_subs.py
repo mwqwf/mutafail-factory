@@ -32,6 +32,19 @@ class MakeSubsTests(unittest.TestCase):
         # ترتيب الإشارات
         self.assertLess(vt.index("سُيُوفٌ"), vt.index("الرَّايَةِ"))
 
+    def test_silent_hold_shots_delay_later_lines(self):
+        # لقطة بلا كلام ("hold" و"blocks": []) صمتٌ في مسار الصوت؛ فتتأخّر الأسطر بعدها بطولها كما في المونتاج
+        d = Path(tempfile.mkdtemp())
+        blocks = [{"id": "d_001", "text": "سُيُوفٌ."}, {"id": "d_002", "text": "رَايَةٌ."}]
+        shots = [{"id": "S001", "blocks": ["d_001"]}, {"id": "S002", "blocks": [], "hold": 1.4},
+                 {"id": "S003", "blocks": ["d_002"]}]
+        (d / "blocks.json").write_text(json.dumps(blocks, ensure_ascii=False), encoding="utf-8")
+        rows = s.cues(str(d), blocks)
+        self.assertEqual(rows[1][0], rows[0][1])
+        (d / "shots.json").write_text(json.dumps(shots), encoding="utf-8")
+        rows = s.cues(str(d), blocks)
+        self.assertAlmostEqual(rows[1][0] - rows[0][1], 1.4)
+
     def test_empty_project_fails(self):
         d = Path(tempfile.mkdtemp())
         with self.assertRaises(ValueError):

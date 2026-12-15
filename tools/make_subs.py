@@ -70,10 +70,29 @@ def film_blocks(proj: str) -> list[dict]:
     return out
 
 
+def holds_before(proj: str) -> dict:
+    """صمت اللقطات بلا كلام ("hold" و"blocks": []) قبل الكتلة التالية، كما يضعه mont_hybrid في مسار الصوت.
+    بدونه تتأخّر الترجمة عن الكلام بمجموع تلك اللقطات."""
+    path = os.path.join(proj, "shots.json")
+    if not os.path.exists(path):
+        return {}
+    out, pend = {}, 0.0
+    for s in json.load(open(path, encoding="utf-8")):
+        if s.get("hold") and not s.get("blocks"):
+            pend += float(s["hold"])
+        for bid in s.get("blocks") or []:
+            if pend:
+                out[bid] = out.get(bid, 0.0) + pend
+                pend = 0.0
+    return out
+
+
 def cues(proj: str, blocks: list[dict]) -> list[tuple[float, float, str]]:
     rows, t = [], 0.0
     used_audio = False
+    holds = holds_before(proj)
     for b in blocks:
+        t += holds.get(b["id"], 0.0)
         text = (b.get("text") or "").strip()
         wav = os.path.join(proj, "audio", b["id"] + ".wav")
         dur = audio_dur(wav)
