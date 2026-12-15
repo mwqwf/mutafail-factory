@@ -1,32 +1,10 @@
 {
- "slug": "khandama-2026-12-09",
+ "slug": "khandaq-amr",
  "film": {
-  "id": "scMjKouTZ9A",
-  "title": "وقف عكرمة في طريق خالد بن الوليد يوم فتح مكة",
+  "id": "a_fEjkK8-7I",
+  "title": "عمرو بن عبد ود يعبر الخندق فيخرج إليه علي وحده",
   "publishAt": null
  },
- "reels": [
-  {
-   "id": "Yz0HvtLaOy4",
-   "title": "دخل خالد من أسفل مكة… ماذا بقي؟",
-   "file": "r1.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "LZtlHYtzRZA",
-   "title": "خرج عكرمة في جمع… ماذا جرى؟",
-   "file": "r2.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "BN41P1SnltQ",
-   "title": "ركب عكرمة البحر… كيف يعود؟",
-   "file": "r3.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  }
- ],
+ "reels": [],
  "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع."
 }
