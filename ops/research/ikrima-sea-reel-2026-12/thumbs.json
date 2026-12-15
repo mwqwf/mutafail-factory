@@ -1,0 +1,49 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "وسط العاصفة"
+   ],
+   "concept": "بحّارة يشدّون الحبال على سطح سفينة يغمره الموج في نهار عاصف مضيء والرجل ذو العباءة البنية من الخلف ممسك بالسارية",
+   "evidence": [
+    "مشهد حي واضح",
+    "نهار عالي التباين",
+    "كلمتان تعيدان وعد العنوان"
+   ],
+   "chatgpt_prompt": "Create a photoreal 16:9 image at 1920x1080 from the attached film still: a small 7th-century wooden dhow in a bright daylight storm, a man in a dark brown cloak seen only from behind gripping the mast, faces never visible, bright high-key light, high contrast. Overlay this Arabic text exactly, large bold yellow, at most two lines: «وسط العاصفة». No other text, no logo, no woman, no blood, no crosses, the Prophet never shown in any form.",
+   "source_asset": "s02.jpg"
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "هرب إلى البحر"
+   ],
+   "concept": "سفينة خشبية صغيرة وحدها فوق موج أبيض عالٍ وأشعة شمس تخترق سحب العاصفة من فوقها",
+   "evidence": [
+    "مشهد حي واضح",
+    "نهار عالي التباين",
+    "ثلاث كلمات تعيد وعد العنوان"
+   ],
+   "chatgpt_prompt": "Create a photoreal 16:9 image at 1920x1080 from the attached film still: a small 7th-century wooden dhow in a bright daylight storm, a man in a dark brown cloak seen only from behind gripping the mast, faces never visible, bright high-key light, high contrast. Overlay this Arabic text exactly, large bold yellow, at most two lines: «هرب إلى البحر». No other text, no logo, no woman, no blood, no crosses, the Prophet never shown in any form.",
+   "source_asset": "s01.jpg"
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "عهد في الموج"
+   ],
+   "concept": "قبضتا يدين تشدّان حبلًا مبتلًّا عند السارية ورذاذ البحر يلمع في ضوء الشمس الخارج من السحب",
+   "evidence": [
+    "مشهد حي واضح",
+    "نهار عالي التباين",
+    "ثلاث كلمات تعيد وعد العنوان"
+   ],
+   "chatgpt_prompt": "Create a photoreal 16:9 image at 1920x1080 from the attached film still: a small 7th-century wooden dhow in a bright daylight storm, a man in a dark brown cloak seen only from behind gripping the mast, faces never visible, bright high-key light, high contrast. Overlay this Arabic text exactly, large bold yellow, at most two lines: «عهد في الموج». No other text, no logo, no woman, no blood, no crosses, the Prophet never shown in any form.",
+   "source_asset": "s04.jpg"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "worker": "Grok Bot",
+  "revision": "52e67b48784d3e2bfac16fb33c2f7fc20166692dec846ac0da51d7049a6fc3f6",
+  "questions": [
+    "upload_route",
+    "film_size",
+    "studio_when",
+    "own_tools",
+    "pledge",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-15T09:38:14+00:00"
+}

@@ -1,0 +1,69 @@
+{
+ "music": "none",
+ "images": [
+  {
+   "file": "s01.jpg",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "s02.jpg",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "s03.jpg",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "s04.jpg",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "s05.jpg",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "s06.jpg",
+   "license": "generated-by-us"
+  }
+ ],
+ "clips": [
+  {
+   "file": "clips/s01.mp4",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "clips/s02.mp4",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "clips/s03.mp4",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "clips/s04.mp4",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "clips/s05.mp4",
+   "license": "generated-by-us"
+  },
+  {
+   "file": "clips/s06.mp4",
+   "license": "generated-by-us"
+  }
+ ],
+ "voices": [
+  {
+   "file": "audio/*.wav",
+   "license": "generated-by-us"
+  }
+ ],
+ "sfx": [],
+ "fonts": [
+  {
+   "file": "Noto Naskh Arabic",
+   "license": "cc-by",
+   "source": "https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic"
+  }
+ ]
+}

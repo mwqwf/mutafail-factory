@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "script.md": "69e2d4d7f593fad97355c88a25fef6ded64e57d14da6d7349c2ecbb2585feb6f",
+    "blocks.json": "bd8a968cb2055a87bbe56106155f799ad59100b04939b74f3d0861f6bcc7ab72",
+    "publish.json": "5a36c64242c05e096e900a7d73208b05e1d5ba9c54719d236204594d44c8d565",
+    "thumbs.json": "63997c9dd6bc098a48983a73d897467ffa6bdd3d73489975c653320df7f2ffed",
+    "titles.json": "81cb22f90d8562dd1b0ccbf92bdee8edc7b6e6b04d7bfc8855d1b9229b20244e",
+    "reels.json": "fd26078dfca4bf0ec5e88c479268c6d15d5b189120dc376f5a56abfb81de3b1e",
+    "lexical_review.json": "41186c2f6f508f536623083f1b3379371a9bbefeda57067674141b649e986a5e",
+    "meta.md": "ae4d0fd1ac7d5a6b779000b4951a64de509d6a6e421c85ebe1938887e6916ffe",
+    "queue_items.json": "5c05193b8dfd35892c1ccb9ff02bf787e1aeea2c47b9308af8c71a6e3bcde6f2",
+    "shotlist.json": "af0e2a8c1e82098ba67f7c0f94208158e80f66be3ebb3491cd49e26d5072f4e1",
+    "shots.json": "0777f73bc1223ccccaf854128ced25c6cfdf9ca08729102cc5687493aef036c1"
+  },
+  "tools": {
+    "preproduction_gate.py": "229ae88feea2b124a100944411fb95ca2db0546d1a0e038b7ee04e44d45520a1",
+    "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
+    "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
+    "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
+    "data/text_gate_mistakes.json": "8e3dcec3c9071a9bc0924d68e8a685abd5c32a3baa9750bb72bff67bdce9e802",
+    "lint.py": "6807e5491bb4da7cb4a6303daea7f139a5ddb3430e96f6a65f73a708067647f9",
+    "thrill_gate.py": "fd075e47dadc65f6fdcff88509e242f9b31f9d074bc7d45b59194c175bc82436",
+    "cta_gate.py": "0621dcc0363908bf50e16e2c8f07ba20a6fad11749fcb5f791316990bc5d6a69",
+    "meta_gate.py": "75d57add5af63fb851109b7c6e0bed5626e0302f4474ef745649cbc4fac75b7d",
+    "policy_gate.py": "09deb32fe146df77cbd51dd6850d389d9d37aa7e6004696cc458dcafad4dbc99",
+    "title_thumb_match_guard.py": "288dfeeba78189922a4aeb0f8b365a30d759bd45655a27f96209ba5e23a22d05",
+    "reel_originality_guard.py": "bf2587cc8c66a56d9cc4f66adfe4e799fd39aae85ad37e74497dee19b0744b91",
+    "data/reel_originality_rules.json": "b3f8fba2e6016ebf63daf558d1a99f95349f2fe31308c553d94e6f199ac1e1d1",
+    "film_distinct_guard.py": "077a83d14dfdc5e62b5c885608d3b1c193c39c78151b5101916476e3e6b113ab",
+    "yt_policy_guard.py": "954192a55656e77295de82c6cff3ff47987ad95424da90117a5b195fbdbaa4d1",
+    "fingerprint_guard.py": "391b220491524b339fe6d9e500193edb651fe4c67277c7bd7c9da0880900d7f4",
+    "queue_contract_guard.py": "ed72290023868af43f41b02a85d7c732c94892b777658ba5a1cf1d88fd7d1cf9",
+    "image_prompts.py": "63c656b9b541d814ad4770ee3098e38f14f12a4fba351be855576fd756cdf4c9"
+  },
+  "passed": false,
+  "checks": {
+    "lexical_guard": true,
+    "text_gate": true,
+    "lint:script.md": true,
+    "thrill_gate": true,
+    "cta_gate": true,
+    "meta_gate": true,
+    "policy_gate_text": true,
+    "title_thumb_match_guard": true,
+    "reel_originality_guard": true,
+    "film_distinct_guard": false,
+    "fingerprint_guard": false,
+    "queue_contract_guard": true,
+    "sources_not_in_film": true,
+    "sources_in_description": true
+  },
+  "at": "2026-12-15T09:46:16+00:00"
+}
