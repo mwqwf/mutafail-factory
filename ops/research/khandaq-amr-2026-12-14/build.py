@@ -406,7 +406,8 @@ for s in S:
             sh["blocks"] = [x["id"]]
             dur = words(x["text"]) * 0.46
         if img.startswith("M"):
-            sh.update(kind="map", map=img)
+            # الخريطة صورة جاهزة من المولّد بأسمائها (بند بطاقة صريح) تُحرَّك بـkb3d؛ battlemap يحتاج طبقات أسهم لم تُطلب
+            sh["kind"] = "map"
         elif img.startswith("C"):
             sh["kind"] = "compare"
         elif tg < 60.0:
