@@ -13,7 +13,7 @@ permissions:
 jobs:
   listen:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -40,9 +40,10 @@ jobs:
       - name: الإصغاء
         run: |
           R=ops/research/khandaq-amr-2026-12-14/proj
-          node tools/listen.js $R 4 --keys /tmp/keys.json --batch 1 || true
-          for m in gemini-flash-latest gemini-3.8-flash gemini-3.5-flash-lite gemini-flash-lite-latest; do
-            node tools/listen.js $R 4 --keys /tmp/keys.json --batch 1 --model "$m" || true
+          # استئناف: ما فُحص في الشوط السابق بالبصمة نفسها لا يُعاد (listen.js يتخطّاه)
+          gh release download khandaq-amr-listen -p listen_results.json -D $R --clobber || true
+          for m in gemini-flash-latest gemini-3.5-flash gemini-3.8-flash gemini-3.5-flash-lite gemini-flash-lite-latest; do
+            node tools/listen.js $R 8 --keys /tmp/keys.json --batch 1 --model "$m" || true
           done
           python3 - "$R/listen_results.json" <<'PY'
           import json,sys
