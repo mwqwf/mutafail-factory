@@ -1,0 +1,63 @@
+name: إصغاء صوت الخندق المشكول كتلة كتلة
+
+# فلم الخندق (khandaq-amr): الإصغاء الواعي بالتشكيل (tools/listen.js) على كتل الصوت المولَّد
+# في إصدارات khandaq-amr-p*-voice، بعد تقسيمها بـsplit_voice.py. مفاتيح جيميناي المجانية وحدها.
+# المخرج: إصدار مسوّدة khandaq-amr-listen فيه ملفات الكتل نفسها ونتائج الإصغاء (بصمة الإصغاء مربوطة بها).
+on:
+  push:
+    paths: [".github/workflows/khandaq-listen.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: الكتل
+        run: |
+          set -euo pipefail
+          R=ops/research/khandaq-amr-2026-12-14
+          python3 $R/build.py
+          for p in p1 p2 p3a p3b; do
+            mkdir -p v/v$p
+            gh release download "khandaq-amr-$p-voice" -D v/v$p
+            mv v/v$p/*.mp3 v/v$p/a.mp3
+          done
+          python3 $R/split_voice.py v $R/proj
+          sha256sum $R/proj/audio/*.wav | head -3
+      - name: الإصغاء
+        run: |
+          R=ops/research/khandaq-amr-2026-12-14/proj
+          node tools/listen.js $R 4 --keys /tmp/keys.json --batch 1 || true
+          for m in gemini-flash-latest gemini-3.8-flash gemini-3.5-flash-lite gemini-flash-lite-latest; do
+            node tools/listen.js $R 4 --keys /tmp/keys.json --batch 1 --model "$m" || true
+          done
+          python3 - "$R/listen_results.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1],encoding='utf-8'))
+          bad={k:v for k,v in r.items() if v.get('ok') is not True}
+          print('نتائج',len(r),'غير سليمة أو ناقصة',len(bad))
+          for k,v in sorted(bad.items()):
+              print(k, json.dumps({x:y for x,y in v.items() if x!='input_sha256'},ensure_ascii=False))
+          PY
+      - name: الإصدار
+        if: always()
+        run: |
+          set -euo pipefail
+          R=ops/research/khandaq-amr-2026-12-14/proj
+          tar czf audio.tgz -C $R audio
+          cp $R/listen_results.json . 2>/dev/null || echo '{}' > listen_results.json
+          gh release view khandaq-amr-listen >/dev/null 2>&1 || gh release create khandaq-amr-listen --draft --title "إصغاء صوت الخندق" --notes "خاص — مسوّدة."
+          gh release upload khandaq-amr-listen audio.tgz listen_results.json --clobber
