@@ -45,15 +45,16 @@
  },
  "I05": {
   "source": "khandaq-amr/images/I05.jpg",
-  "prompt": "haze shimmers over the trench, palm leaves sway slightly, dust drifts. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
-  "defects": [
-   "a1: عدد الأشخاص في آخر إطار لا يساوي الصورة: خرج الرجل الأمامي الكبير أسفل اليسار من الإطار بانزياح الكاميرا وظهر طرف شخص آخر عند الحافة اليسرى",
-   "a2: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الكبير أسفل اليسار من الإطار",
-   "a3: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الكبير أسفل اليسار من الإطار"
-  ],
-  "retry_round": 2
+  "prompt": "heat haze shimmers above the trench, palm fronds sway gently, fine dust drifts low over the ground; the men stand still. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
+  "defects": [],
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "f5c625655c78efc6ed2ffc3339c83ef8997a60f40e8e6ffb30285bf6430f36f1"
  },
  "I06": {
   "source": "khandaq-amr/images/I06.jpg",
@@ -217,15 +218,18 @@
  },
  "I19": {
   "source": "khandaq-amr/images/I19.jpg",
-  "prompt": "cloth of the litham and cloaks flutters in the wind, horses flick their tails. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
+  "prompt": "the horses stand still with all four hooves planted and never step or turn; only their tails flick and the cloth of the litham and cloaks flutters in the wind. The rider with the red plume keeps his back to the camera and does not turn his horse. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
   "defects": [
-   "a1: الفارس ذو الريشة الحمراء المرئي من ظهره يستدير بفرسه إلى وضع جانبي، والفرسان يتحركون مبتعدين",
-   "a2: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأيمن الأمامي من الإطار",
-   "a3: الفارس ذو الريشة الحمراء المرئي من ظهره ينحرف بفرسه جانبياً، وعدد الفرسان في المعسكر يسار آخر إطار أكبر منه في الصورة"
+   "ملاحظة غير معيبة: بعض الخيل تحرّك رؤوسها قليلاً دون تغيّر في العدد أو المواضع"
   ],
-  "retry_round": 2
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "0a18ef0b9b70c115ffbd80d561a3e1bc566301f0b6a581e49f9900e719a1f800"
  },
  "I20": {
   "source": "khandaq-amr/images/I20.jpg",
@@ -288,15 +292,16 @@
  },
  "I25": {
   "source": "khandaq-amr/native_v2/I25.jpg",
-  "prompt": "his eyes dart nervously sideways, he swallows, sweat glistens on his pale face, his breathing is shallow and uneasy. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
-  "defects": [
-   "a1: التفات عمرو للكاميرا: ينتقل من النظر جانباً إلى مواجهة الكاميرا",
-   "a2: التفات عمرو للكاميرا: ينتقل من النظر جانباً إلى مواجهة الكاميرا",
-   "a3: عدد الخيل في آخر إطار لا يساوي الصورة: خرج الفرس الظاهر عند الحافة اليمنى من الإطار بدفع الكاميرا"
-  ],
-  "retry_round": 2,
+  "prompt": "he keeps looking to the side at exactly the same angle the whole time and never turns his head or eyes toward the camera; only his chest rises and falls with shallow breathing and a bead of sweat runs down his temple. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
+  "defects": [],
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "348ebf02f2150f2f20f2ddfa6bf9be08f9be573d423a9613ce2558d867b386d5",
   "native_v2_size": {
    "width": 1280,
    "height": 720
@@ -357,15 +362,16 @@
  },
  "I30": {
   "source": "khandaq-amr/images/I30.jpg",
-  "prompt": "dust swirls around him and the horse, his cloak flaps; he and the horse hold their pose. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
-  "defects": [
-   "a1: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج عدداً من الرجال الأماميين من الإطار",
-   "a2: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجلين الأماميين عند الحافتين من الإطار",
-   "a3: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج معظم الرجال الأماميين من الإطار"
-  ],
-  "retry_round": 2
+  "prompt": "dust swirls around him and the horse, his cloak flaps; he and the horse do not move from their pose. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
+  "defects": [],
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "be7182351ae139e641f141b9dff0100ee3d197d9390f0ff90599d24acc23c620"
  },
  "I31": {
   "source": "khandaq-amr/images/I31.jpg",
@@ -414,15 +420,18 @@
  },
  "I35": {
   "source": "khandaq-amr/images/I35.jpg",
-  "prompt": "dust trails drift behind the horsemen; they hold their positions. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
+  "prompt": "the horsemen keep galloping at full speed in the same direction they are already heading, the same riders in the same order, the gait stays a gallop, dust trails behind them. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "kb3d",
   "defects": [
-   "a1: الفرسان لم يثبتوا: تبدّل ترتيبهم ومواضعهم من العدو إلى المشي، وعدد الفرسان في الصف الخلفي بآخر إطار لا يطابق الصورة",
-   "a2: الفرسان لم يثبتوا: تبدّلت مواضعهم وهيئاتهم من العدو إلى المشي وانحرف اتجاههم، ولا يطابق عددهم في آخر إطار الصورة",
-   "a3: الفرسان لم يثبتوا: تبدّلت مواضعهم وهيئاتهم وانحرف اتجاههم، ولا يطابق عددهم في آخر إطار الصورة"
+   "تغيّر العدد: الفارس المتقدّم (صاحب الريشة الحمراء على الفرس الأبيض) يخرج من الحافة اليمنى للإطار ابتداءً من الثانية 3.5 فينقص عدد الفرسان الظاهرين داخل نافذة 6 ثوانٍ"
   ],
-  "retry_round": 2
+  "first_bad_second": 3.5,
+  "retry_round": 3,
+  "seconds": null,
+  "width": null,
+  "height": null,
+  "sha256": null
  },
  "I36": {
   "source": "khandaq-amr/images/I36.jpg",
@@ -448,15 +457,18 @@
  },
  "I38": {
   "source": "khandaq-amr/images/I38.jpg",
-  "prompt": "the fire flickers, sparks rise slowly, smoke drifts. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
+  "prompt": "only the campfire flames flicker, sparks rise slowly and smoke drifts; the horses and men are completely still, and the group of horses on the left keeps exactly the same number of horses. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
   "defects": [
-   "a1: عدد الخيل في آخر إطار أكبر منه في الصورة: ظهر فرس إضافي في المجموعة اليسرى",
-   "a2: عدد الخيل في آخر إطار أكبر منه في الصورة: ظهر فرس إضافي في المجموعة اليسرى",
-   "a3: عدد الخيل في آخر إطار أكبر منه في الصورة: ظهر فرس ثالث في المجموعة اليسرى"
+   "ملاحظة غير معيبة: أحد الرجال يُنزل يده قليلاً دون تغيّر في العدد"
   ],
-  "retry_round": 2
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "db02dc3b7f9accf38229803103f3b05485f391c9d317b4d34480bca9160a3e3e"
  },
  "I39": {
   "source": "khandaq-amr/images/I39.jpg",
@@ -538,15 +550,18 @@
  },
  "I46": {
   "source": "khandaq-amr/images/I46.jpg",
-  "prompt": "cloaks stir in the morning wind, the sunrise light slowly warms. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
+  "prompt": "cloaks stir in the morning wind, the sunrise light slowly warms. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "kb3d",
   "defects": [
-   "a1: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الكبير يسار الإطار تقريباً وظهر رجال جدد عند الحافة اليسرى",
-   "a2: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الكبير يسار الإطار وظهر رجال جدد عند الحافة اليسرى",
-   "a3: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الكبير يسار الإطار وظهر رجال جدد عند الحافة اليسرى"
+   "عنصر جديد وتغيّر العدد: خيول لم تكن في الصورة تدخل الإطار من اليمين خلف الصف ابتداءً من الثانية 1.0 وتتكاثر حتى نهاية المقطع، داخل نافذة 6.5 ثانية"
   ],
-  "retry_round": 2
+  "first_bad_second": 1.0,
+  "retry_round": 3,
+  "seconds": null,
+  "width": null,
+  "height": null,
+  "sha256": null
  },
  "I47": {
   "source": "khandaq-amr/images/I47.jpg",
@@ -596,15 +611,16 @@
  },
  "I51": {
   "source": "khandaq-amr/images/I51.jpg",
-  "prompt": "shields stay raised, cloaks stir, dust drifts; the arrows in the sky stay where they are. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
-  "defects": [
-   "a1: الفارس ذو الريشة الحمراء لم يثبت: انتقل يساراً وابتعد بين الإطار الأول والأخير",
-   "a2: عدد الأشخاص في آخر إطار لا يساوي الصورة: دفع الكاميرا أخرج الرجل الأمامي الأيمن من الإطار",
-   "a3: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الأيمن من الإطار، والفارس البعيد ابتعد"
-  ],
-  "retry_round": 2
+  "prompt": "shields stay raised, cloaks stir, dust drifts. The distant rider with the red plume is a fixed part of the background and does not move. The arrows in the sky stay where they are. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
+  "defects": [],
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "774dddbb93ffdfa721e29a86a9eba30c9644f8db42b7cd95716d364d95c9e6db"
  },
  "I52": {
   "source": "khandaq-amr/images/I52.jpg",
@@ -619,15 +635,18 @@
  },
  "I53": {
   "source": "khandaq-amr/images/I53.jpg",
-  "prompt": "cloaks stir, dust drifts, the men hold the wounded man steady. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "attempts": 3,
-  "verdict": "fail",
+  "prompt": "cloaks stir and dust drifts; the men hold the wounded man steady and do not move. The distant rider is a fixed part of the background and does not move. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
+  "attempts": 1,
+  "verdict": "pass",
   "defects": [
-   "a1: الفارس البعيد لم يثبت: ابتعد بفرسه وصغر حجمه بين الإطار الأول والأخير",
-   "a2: الفارس البعيد لم يثبت: ابتعد بفرسه وانتقل يساراً بين الإطار الأول والأخير",
-   "a3: عدد الأشخاص في آخر إطار لا يساوي الصورة: انزياح الكاميرا أخرج الرجل الأمامي الأيسر من الإطار، والفارس البعيد ابتعد"
+   "ملاحظة غير معيبة: الفارس البعيد ينزاح ببطء شديد نحو اليمين بضعة بكسلات دون تغيّر في العدد"
   ],
-  "retry_round": 2
+  "first_bad_second": null,
+  "retry_round": 3,
+  "seconds": 10.042,
+  "width": 1920,
+  "height": 1088,
+  "sha256": "d9853d5fec79ab541e23a94cc427a95e7e43180ee2308229b4a8462d62e5af3d"
  },
  "I54": {
   "source": "khandaq-amr/images/I54.jpg",
