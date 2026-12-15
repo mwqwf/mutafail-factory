@@ -181,10 +181,220 @@
    3344,
    1882
   ],
-  "prompt": "Wide shot from behind of a lone man in a dark brown cloak walking on a bright desert path toward the rocky hills of Mecca, long shadow, 35mm lens, f/5.6, clear high sun light, blue sky. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "prompt": "Wide shot from behind of a lone man in a dark brown wool cloak walking on a bright desert path toward the rocky hills of Mecca at clear morning, long shadow, 35mm lens, f/5.6, deep focus, clear bright morning sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
   "upscale": "Real-ESRGAN x2 من الأصل",
   "accept": {
-   "must_show": "رجل واحد من الخلف يمشي في طريق صحراوي مضيء نحو جبال",
+   "must_show": "رجل واحد من الخلف يمشي نحو جبال مكة في صباح مشرق",
+   "must_not": [
+    "وجه أي شخص",
+    "امرأة",
+    "تمثيل النبي ﷺ ولو يدًا",
+    "صليب",
+    "كتابة أو حروف",
+    "دم",
+    "عتمة أو ظلام مطموس",
+    "ثياب بيضاء"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 60,
+   "min_yavg": 100
+  }
+ },
+ {
+  "file": "s07.jpg",
+  "shot": "s07",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Wide shot of a small 7th-century wooden dhow leaving a sandy Red Sea harbor, its lateen sail filling with wind, a few men on deck seen from behind at distance, 28mm lens, f/8, deep focus, bright clear midday sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "upscale": "Real-ESRGAN x2 من الأصل",
+  "accept": {
+   "must_show": "سفينة خشبية صغيرة تغادر ساحلًا رمليًا وشراعها ممتلئ",
+   "must_not": [
+    "وجه أي شخص",
+    "امرأة",
+    "تمثيل النبي ﷺ ولو يدًا",
+    "صليب",
+    "كتابة أو حروف",
+    "دم",
+    "عتمة أو ظلام مطموس",
+    "ثياب بيضاء"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 60,
+   "min_yavg": 100
+  }
+ },
+ {
+  "file": "s08.jpg",
+  "shot": "s08",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Medium-wide shot from behind of several sailors in dark cloaks crouching on the wet deck of the dhow, arms raised upward toward the sky in supplication, a wave breaking beside the hull, 28mm lens, f/5.6, harsh daylight sun through broken clouds. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "upscale": "Real-ESRGAN x2 من الأصل",
+  "accept": {
+   "must_show": "بحّارة من الخلف على سطح مبتل يرفعون أيديهم إلى السماء والموج بجانب السفينة",
+   "must_not": [
+    "وجه أي شخص",
+    "امرأة",
+    "تمثيل النبي ﷺ ولو يدًا",
+    "صليب",
+    "كتابة أو حروف",
+    "دم",
+    "عتمة أو ظلام مطموس",
+    "ثياب بيضاء"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 60,
+   "min_yavg": 100
+  }
+ },
+ {
+  "file": "s09.jpg",
+  "shot": "s09",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Very wide shot of the open Red Sea as the storm breaks apart, huge bright sun rays piercing the clouds onto silver waves, a tiny dhow far away on the horizon, 24mm lens, f/8, deep focus, brilliant sun rays, very bright. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "upscale": "Real-ESRGAN x2 من الأصل",
+  "accept": {
+   "must_show": "بحر واسع وأشعة شمس قوية تخترق السحب وسفينة صغيرة بعيدة",
+   "must_not": [
+    "وجه أي شخص",
+    "امرأة",
+    "تمثيل النبي ﷺ ولو يدًا",
+    "صليب",
+    "كتابة أو حروف",
+    "دم",
+    "عتمة أو ظلام مطموس",
+    "ثياب بيضاء"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 60,
+   "min_yavg": 100
+  }
+ },
+ {
+  "file": "s10.jpg",
+  "shot": "s10",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Medium shot from behind of a man in a dark brown wool cloak stepping off the dhow onto a bright sunlit beach, wet sand and footprints, calm turquoise water, 35mm lens, f/5.6, bright clear morning sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "upscale": "Real-ESRGAN x2 من الأصل",
+  "accept": {
+   "must_show": "رجل من الخلف ينزل من السفينة إلى شاطئ مشمس وآثار أقدام على الرمل",
+   "must_not": [
+    "وجه أي شخص",
+    "امرأة",
+    "تمثيل النبي ﷺ ولو يدًا",
+    "صليب",
+    "كتابة أو حروف",
+    "دم",
+    "عتمة أو ظلام مطموس",
+    "ثياب بيضاء"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 60,
+   "min_yavg": 100
+  }
+ },
+ {
+  "file": "s11.jpg",
+  "shot": "s11",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Wide shot from behind of a lone man in a dark brown wool cloak walking away from the rocky hills of Mecca toward a distant bright coastline, dust in the air, 35mm lens, f/5.6, deep focus, bright clear morning sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "upscale": "Real-ESRGAN x2 من الأصل",
+  "accept": {
+   "must_show": "رجل واحد من الخلف يبتعد عن جبال مكة نحو ساحل بعيد",
+   "must_not": [
+    "وجه أي شخص",
+    "امرأة",
+    "تمثيل النبي ﷺ ولو يدًا",
+    "صليب",
+    "كتابة أو حروف",
+    "دم",
+    "عتمة أو ظلام مطموس",
+    "ثياب بيضاء"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 60,
+   "min_yavg": 100
+  }
+ },
+ {
+  "file": "s12.jpg",
+  "shot": "s12",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Very wide shot of a calm, bright Red Sea at golden afternoon, gentle sparkling waves, clean sky with soft white clouds, no people, 24mm lens, f/8, deep focus, warm bright afternoon sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "upscale": "Real-ESRGAN x2 من الأصل",
+  "accept": {
+   "must_show": "بحر هادئ مشرق بلا أشخاص وموج لامع",
    "must_not": [
     "وجه أي شخص",
     "امرأة",

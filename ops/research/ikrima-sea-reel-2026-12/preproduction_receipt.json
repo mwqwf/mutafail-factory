@@ -5,15 +5,16 @@
     "publish.json": "5a36c64242c05e096e900a7d73208b05e1d5ba9c54719d236204594d44c8d565",
     "thumbs.json": "63997c9dd6bc098a48983a73d897467ffa6bdd3d73489975c653320df7f2ffed",
     "titles.json": "81cb22f90d8562dd1b0ccbf92bdee8edc7b6e6b04d7bfc8855d1b9229b20244e",
-    "reels.json": "fd26078dfca4bf0ec5e88c479268c6d15d5b189120dc376f5a56abfb81de3b1e",
+    "reels.json": "85530bdddf8fbda8424fee5eb84bf23de5521b894a60bf0ba82d680bb52d3aca",
     "lexical_review.json": "41186c2f6f508f536623083f1b3379371a9bbefeda57067674141b649e986a5e",
     "meta.md": "ae4d0fd1ac7d5a6b779000b4951a64de509d6a6e421c85ebe1938887e6916ffe",
-    "queue_items.json": "5c05193b8dfd35892c1ccb9ff02bf787e1aeea2c47b9308af8c71a6e3bcde6f2",
-    "shotlist.json": "af0e2a8c1e82098ba67f7c0f94208158e80f66be3ebb3491cd49e26d5072f4e1",
-    "shots.json": "0777f73bc1223ccccaf854128ced25c6cfdf9ca08729102cc5687493aef036c1"
+    "film_plan.json": "cb27c92e401cb60de86a1d387ce121969889ca03b5e137a10fea8625d02b1c6e",
+    "queue_items.json": "a7aafca675a655830bb765edbc28a8da1a2abfa9599089e6365cb4f7009eb200",
+    "shotlist.json": "6ae2858f4a737f07d73989f6395f4ba1a2d0f7d24648d6c49daa0a82be930b95",
+    "shots.json": "dc972dd1f6f69963a9ced2e8c67c1dede858fbfbefe0c6052c344274a334c120"
   },
   "tools": {
-    "preproduction_gate.py": "229ae88feea2b124a100944411fb95ca2db0546d1a0e038b7ee04e44d45520a1",
+    "preproduction_gate.py": "0e3a9a55217b629490e7b447131080b3cf7bb00000ce12c8ca28477566b85519",
     "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
     "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
@@ -32,7 +33,7 @@
     "queue_contract_guard.py": "ed72290023868af43f41b02a85d7c732c94892b777658ba5a1cf1d88fd7d1cf9",
     "image_prompts.py": "63c656b9b541d814ad4770ee3098e38f14f12a4fba351be855576fd756cdf4c9"
   },
-  "passed": false,
+  "passed": true,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -43,11 +44,11 @@
     "policy_gate_text": true,
     "title_thumb_match_guard": true,
     "reel_originality_guard": true,
-    "film_distinct_guard": false,
-    "fingerprint_guard": false,
+    "film_distinct_guard": true,
+    "fingerprint_guard": true,
     "queue_contract_guard": true,
     "sources_not_in_film": true,
     "sources_in_description": true
   },
-  "at": "2026-12-15T09:46:16+00:00"
+  "at": "2026-12-15T09:52:11+00:00"
 }
