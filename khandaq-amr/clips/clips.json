@@ -140,9 +140,11 @@
   "seconds": 6.042,
   "width": 1920,
   "height": 1088,
-  "attempts": 1,
+  "attempts": 2,
   "verdict": "pass",
-  "defects": [],
+  "defects": [
+   "نسخة العشر ثوانٍ رُفضت: الخيول لا تبقى ثابتة في وضع القفز نفسه؛ تتغير أوضاع الأرجل والمواضع، وفي المحاولات اللاحقة تتقدم الخيول إلى الأمام ويتغير التأطير. بقي ملف الست ثوانٍ السابق كما هو، ولم تُرفع النسخة المعيبة."
+  ],
   "sha256": "837af67bded9f2f6e1bfb76f46d68677c296ccd347f9ffa2ab6ef037976d8f45",
   "retry_round": 2
  },
@@ -421,10 +423,10 @@
  "I35": {
   "source": "khandaq-amr/images/I35.jpg",
   "prompt": "the horsemen keep galloping at full speed in the same direction they are already heading, the same riders in the same order, the gait stays a gallop, dust trails behind them. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
-  "attempts": 1,
+  "attempts": 2,
   "verdict": "kb3d",
   "defects": [
-   "تغيّر العدد: الفارس المتقدّم (صاحب الريشة الحمراء على الفرس الأبيض) يخرج من الحافة اليمنى للإطار ابتداءً من الثانية 3.5 فينقص عدد الفرسان الظاهرين داخل نافذة 6 ثوانٍ"
+   "المحاولة الثانية والأخيرة: الفرسان يتجهون إلى الحافة اليمنى ويخرج بعضهم منها، فينقص العدد الظاهر. عند الثانية 3.5 الفارس الأقرب إلى اليمين على الحافة، وفي الإطار الأخير الفرس الأبيض في أقصى اليمين مقطوع جزئيًا خارج الإطار. لم يُحفظ المقطع."
   ],
   "first_bad_second": 3.5,
   "retry_round": 3,
@@ -517,13 +519,13 @@
  "I43": {
   "source": "khandaq-amr/images/I43.jpg",
   "prompt": "tent cloth ripples in the wind, smoke streams sideways, existing fires flicker. Nearly still shot. Static camera or a very slow push in only. Every person and every horse stays exactly where it is, with the same count, pose and position from first frame to last frame; nobody walks, rides, turns or appears. Only small ambient motion: dust, cloth, smoke, light. Background unchanged. Weapons keep the same shape and colour. Anyone seen from behind stays seen from behind. No new people, horses, tents, buildings, rocks or mountains. No blood. No text, letters, symbols or crosses.",
-  "seconds": 6.042,
+  "seconds": 10.042,
   "width": 1920,
   "height": 1088,
-  "attempts": 1,
+  "attempts": 2,
   "verdict": "pass",
   "defects": [],
-  "sha256": "74113cfd357540d482faece90502c798624b3c8684ab58195f62ebbe1da55760",
+  "sha256": "f265b9d41d57de8ace91d6623ac2d65f58a356fe46b08be847cbbd77f2240126",
   "retry_round": 2
  },
  "I44": {
@@ -551,12 +553,12 @@
  "I46": {
   "source": "khandaq-amr/images/I46.jpg",
   "prompt": "cloaks stir in the morning wind, the sunrise light slowly warms. Locked-off camera on a tripod: the frame does not pan, tilt, zoom, push in or pull back at all; the edges of the frame stay exactly as in the image. Every person and every horse stays inside the frame with the same count from the first frame to the last. No new people, horses or objects appear. Anyone seen from behind stays seen from behind. Faces stay unchanged. No women. No blood. No text, letters, symbols or crosses. Realistic 7th-century Arabia.",
-  "attempts": 1,
+  "attempts": 2,
   "verdict": "kb3d",
   "defects": [
-   "عنصر جديد وتغيّر العدد: خيول لم تكن في الصورة تدخل الإطار من اليمين خلف الصف ابتداءً من الثانية 1.0 وتتكاثر حتى نهاية المقطع، داخل نافذة 6.5 ثانية"
+   "المحاولة الثانية والأخيرة: الرجل في المقدمة اليسرى يخرج تدريجيًا من الحافة اليسرى، وفي الإطار الأخير لم يبق منه إلا جزء صغير، فيتغير العدد الظاهر والتأطير. لم تُرَ خيول جديدة تدخل من الحواف. لم يُحفظ المقطع."
   ],
-  "first_bad_second": 1.0,
+  "first_bad_second": 6.5,
   "retry_round": 3,
   "seconds": null,
   "width": null,
