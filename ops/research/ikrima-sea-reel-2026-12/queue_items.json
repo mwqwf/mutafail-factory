@@ -181,7 +181,7 @@
    3344,
    1882
   ],
-  "prompt": "Wide shot from behind of a lone man in a dark brown wool cloak walking on a bright desert path toward the rocky hills of Mecca at clear morning, long shadow, 35mm lens, f/5.6, deep focus, clear bright morning sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "prompt": "Wide shot from behind of a lone man in a dark brown wool cloak walking on a bright desert path toward the rocky hills of Mecca at clear morning, long shadow, inland dry valley only, no sea, no water, no boats, no ships, 35mm lens, f/5.6, deep focus, clear bright morning sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Hijaz, dry rocky valley near Mecca, a lone man in a dark wool cloak and plain tunic, no vessels of any kind. No text, no letters, no captions, no watermark.",
   "upscale": "Real-ESRGAN x2 من الأصل",
   "accept": {
    "must_show": "رجل واحد من الخلف يمشي نحو جبال مكة في صباح مشرق",
@@ -391,7 +391,7 @@
    3344,
    1882
   ],
-  "prompt": "Very wide shot of a calm, bright Red Sea at golden afternoon, gentle sparkling waves, clean sky with soft white clouds, no people, 24mm lens, f/8, deep focus, warm bright afternoon sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: 7th-century Red Sea, wooden sewn-plank dhow with a lateen palm-fibre sail, rope rigging, men in dark wool cloaks and plain tunics. No text, no letters, no captions, no watermark.",
+  "prompt": "Very wide shot of a calm, bright Red Sea at golden afternoon, gentle sparkling waves, clean sky with soft white clouds, no people, no boats, no ships, empty open sea to the horizon, 24mm lens, f/8, deep focus, warm bright afternoon sun. Bright, well-lit, vivid, clear, high-key lighting, readable details, not dark, not gloomy. All persons seen from behind or at distance, faces hidden, no face visible. No women. No prophet depicted in any form, no hand of any holy figure. no crosses, no religious inscriptions, no blood. period details: open Red Sea seascape only, completely empty water, no vessels of any kind. No text, no letters, no captions, no watermark.",
   "upscale": "Real-ESRGAN x2 من الأصل",
   "accept": {
    "must_show": "بحر هادئ مشرق بلا أشخاص وموج لامع",

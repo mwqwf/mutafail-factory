@@ -1,0 +1,38 @@
+{
+ "flags": {
+  "d_005": {
+   "id": "d_005",
+   "ok": false,
+   "why": "التفريغ المحلي لا يطابق النص",
+   "written": "فعصفت به مرية",
+   "input_sha256": "63ebd9a994d4cefa051b277fad310b7988a749bf6117ecccd72a2b4ecef73018",
+   "reviewer": "asr-fill:faster-whisper-medium-float32"
+  },
+  "d_016": {
+   "id": "d_016",
+   "ok": false,
+   "why": "التفريغ المحلي لا يطابق النص",
+   "written": "اي اتي يا رسول الله صلى الله عليه وسلم",
+   "input_sha256": "94bb9d5d91b7106171298cfe8a43a68369d3dbe09e98e6ca135b692696e25a2c",
+   "reviewer": "asr-fill:faster-whisper-medium-float32"
+  },
+  "d_020": {
+   "id": "d_020",
+   "ok": false,
+   "why": "التفريغ المحلي لا يطابق النص",
+   "written": "فوفع كريمة بعهده.",
+   "input_sha256": "6e8f6280f23fc4981b7e1be48b366ab8c17dd985208e7b4d632150463d74363d",
+   "reviewer": "asr-fill:faster-whisper-medium-float32"
+  },
+  "d_021": {
+   "id": "d_021",
+   "ok": false,
+   "why": "التفريغ المحلي لا يطابق النص",
+   "written": "جاء إلى رسول الله صلى الله عليه وسلم فدخل في الإسلام",
+   "input_sha256": "85c2c183f57f176932c11496726ffe0b6bab49482373049a1bf8db73eb4d0ed7",
+   "reviewer": "asr-fill:faster-whisper-medium-float32"
+  }
+ },
+ "unchecked": [],
+ "why_unchecked": {}
+}

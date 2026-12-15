@@ -1,0 +1,194 @@
+{
+ "d_001": {
+  "id": "d_001",
+  "ok": true,
+  "why": "",
+  "written": "عكرمة بن أبي جهل في سفينة صغيرة",
+  "input_sha256": "5c4cfc0952e677509372c32df3852f5c6f8e859413aa2c212736e1c2d496e105",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_002": {
+  "id": "d_002",
+  "ok": true,
+  "why": "",
+  "written": "والريح تتقاذفها وسط البحر",
+  "input_sha256": "590a341bb6b6397483b9caaf9405c25ecee003e65e0ec5c6609680e1bc8bcfff",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_003": {
+  "id": "d_003",
+  "ok": true,
+  "why": "",
+  "written": "خرج من مكة يوم فتحها هاربا",
+  "input_sha256": "e0344460461be213bb3c4a2674d5cd65962d41d916eb37dcdb9e00b502287042",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_004": {
+  "id": "d_004",
+  "ok": true,
+  "why": "",
+  "written": "وركب البحر لينجو بنفسه",
+  "input_sha256": "c31ba40451244bf4a4dfb1d67e3438c5695bf2b2aa62940ae43e00a77d319b71",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_005": {
+  "id": "d_005",
+  "ok": false,
+  "why": "التفريغ المحلي لا يطابق النص",
+  "written": "فعصفت به مرية",
+  "input_sha256": "63ebd9a994d4cefa051b277fad310b7988a749bf6117ecccd72a2b4ecef73018",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_006": {
+  "id": "d_006",
+  "ok": true,
+  "why": "",
+  "written": "وارتفع الموج فوق الخشب",
+  "input_sha256": "07e2c0663251aa3c2778d5932a4ce5702462cd926bcc8c337e10585257b7aa4d",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_007": {
+  "id": "d_007",
+  "ok": true,
+  "why": "",
+  "written": "فماذا قال له أهل السفينة في ذلك الموج؟",
+  "input_sha256": "a282fe597b2d3c3917b543db00a5495c7ed114065c49069fea89bac169629f93",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_008": {
+  "id": "d_008",
+  "ok": true,
+  "why": "",
+  "written": "قالوا أخلصوا",
+  "input_sha256": "af509dd27cbcd4d7abd3e28d34a3c5b61b307359aefcf58c8f7b2d3850baefe1",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_009": {
+  "id": "d_009",
+  "ok": true,
+  "why": "",
+  "written": "فإن آلهتكم لا تُغني عنكم شيئاً هاهنا",
+  "input_sha256": "4a476019e094fef10e8852c2ee54872f7020572e86c67271f0f49cae497739e3",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_010": {
+  "id": "d_010",
+  "ok": true,
+  "why": "",
+  "written": "كلمة واحدة في وسط العاصفة",
+  "input_sha256": "c5085018f839cd3f60378e67ffe12d826dcdb03a3d05691014b4f65ebcf89bcf",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_011": {
+  "id": "d_011",
+  "ok": true,
+  "why": "",
+  "written": "وقعت في قلب عكرمة",
+  "input_sha256": "ab226b7552099ac6bc84c5e28d5006f58451dc17cd000a21162d9aebac7a7210",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_012": {
+  "id": "d_012",
+  "ok": true,
+  "why": "",
+  "written": "فقال عكرمة والله",
+  "input_sha256": "f957d1c16193016e2a187fe35e904e89dff6e675f3431aa9fa589ccf4d635dc3",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_012b": {
+  "id": "d_012b",
+  "ok": true,
+  "why": "",
+  "written": "لإن لم ينجني في البحر إلا الإخلاص",
+  "input_sha256": "0c01bf01f9bc70b617e5580712f90dc52764aad5d792f50091388e521c2d4721",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_013": {
+  "id": "d_013",
+  "ok": true,
+  "why": "",
+  "written": "لا يُنَجِّيني في البرُّ غيرُه",
+  "input_sha256": "5565ded1062fc1d650486dbc20195251672b29aa4422d00a5740d6d3213998f2",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_014": {
+  "id": "d_014",
+  "ok": true,
+  "why": "",
+  "written": "وقطع على نفسه عهدا لله",
+  "input_sha256": "225d546070c917f6a1e9d9c31dbb15f41a00bc8b655c8cecd258485186156405",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_015": {
+  "id": "d_015",
+  "ok": true,
+  "why": "",
+  "written": "إن نجاه مما هو فيه",
+  "input_sha256": "4b5741b68f5e93036d81e7df8fab57eb2df82b208aebe1b31d3f81f54aee16d7",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_016": {
+  "id": "d_016",
+  "ok": false,
+  "why": "التفريغ المحلي لا يطابق النص",
+  "written": "اي اتي يا رسول الله صلى الله عليه وسلم",
+  "input_sha256": "94bb9d5d91b7106171298cfe8a43a68369d3dbe09e98e6ca135b692696e25a2c",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_017": {
+  "id": "d_017",
+  "ok": true,
+  "why": "",
+  "written": "فيضع يده في يديه",
+  "input_sha256": "f4a73867fd8ea9254dbbbe7dd59be0d17cd8f25ec797bb7d95aba3492ee1bccb",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_018": {
+  "id": "d_018",
+  "ok": true,
+  "why": "",
+  "written": "وكان يرجو أن يجده عفوًا كريمًا",
+  "input_sha256": "a32e4cc565a71397d0e853400bc1711a676d1888010d93cf2bd87b6225f8f1a7",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_019": {
+  "id": "d_019",
+  "ok": true,
+  "why": "",
+  "written": "فنجاه الله من البحر",
+  "input_sha256": "ceb1a238ec5220ab478af26e7122efcf1b5d7aaf02ef808511195e02efc4d5b1",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_020": {
+  "id": "d_020",
+  "ok": false,
+  "why": "التفريغ المحلي لا يطابق النص",
+  "written": "فوفع كريمة بعهده.",
+  "input_sha256": "6e8f6280f23fc4981b7e1be48b366ab8c17dd985208e7b4d632150463d74363d",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_021": {
+  "id": "d_021",
+  "ok": false,
+  "why": "التفريغ المحلي لا يطابق النص",
+  "written": "جاء إلى رسول الله صلى الله عليه وسلم فدخل في الإسلام",
+  "input_sha256": "85c2c183f57f176932c11496726ffe0b6bab49482373049a1bf8db73eb4d0ed7",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_022": {
+  "id": "d_022",
+  "ok": true,
+  "why": "",
+  "written": "ركب البحر فرارا من الإسلام",
+  "input_sha256": "f00673682d0ffc5212e45ab602a439396c99b62b7ae8bd1d9dac0b865b7c601b",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ },
+ "d_023": {
+  "id": "d_023",
+  "ok": true,
+  "why": "",
+  "written": "فرده الله إليه من وسط الموج رضي الله عنه",
+  "input_sha256": "258b185b92d761fd348d445324d33be73c99bcaa14f42cf63b2105dbff076896",
+  "reviewer": "asr-fill:faster-whisper-medium-float32"
+ }
+}

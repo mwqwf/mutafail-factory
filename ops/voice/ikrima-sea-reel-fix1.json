@@ -1,0 +1,32 @@
+{
+ "slug": "ikrima-sea-reel-fix1",
+ "note": "re-take of 4 blocks flagged by local listening (asr) for the hikayat reel ikrima-sea-reel (Charon, gemini-3.8-flash-tts)",
+ "variants": {
+  "r1": [
+   {
+    "id": "d_005",
+    "voice": "Charon",
+    "text": "فَعَصَفَتْ بِهِمُ الرِّيحْ.",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, grave, clear male voice (Charon).\n## THE SCENE: a vertical Short for an Islamic stories channel: Ikrimah ibn Abi Jahl in a small ship caught in a storm at sea.\n### DIRECTOR'S NOTES\nStyle: suspenseful, intimate and clear; a storyteller not a herald; full voice, never whispered, never shouted; no women's voice.\nPace: natural and lively, never slow to a crawl, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled, and every sentence ending in a silent final consonant exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "d_016",
+    "voice": "Charon",
+    "text": "أَنْ يَأْتِيَ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ،",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, grave, clear male voice (Charon).\n## THE SCENE: a vertical Short for an Islamic stories channel: Ikrimah ibn Abi Jahl in a small ship caught in a storm at sea.\n### DIRECTOR'S NOTES\nStyle: suspenseful, intimate and clear; a storyteller not a herald; full voice, never whispered, never shouted; no women's voice.\nPace: natural and lively, never slow to a crawl, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled, and every sentence ending in a silent final consonant exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "d_020",
+    "voice": "Charon",
+    "text": "فَوَفَى عِكْرِمَةُ بِعَهْدِهْ.",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, grave, clear male voice (Charon).\n## THE SCENE: a vertical Short for an Islamic stories channel: Ikrimah ibn Abi Jahl in a small ship caught in a storm at sea.\n### DIRECTOR'S NOTES\nStyle: suspenseful, intimate and clear; a storyteller not a herald; full voice, never whispered, never shouted; no women's voice.\nPace: natural and lively, never slow to a crawl, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled, and every sentence ending in a silent final consonant exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "d_021",
+    "voice": "Charon",
+    "text": "جَاءَ إِلَى رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَدَخَلَ فِي الإِسْلَامْ.",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, grave, clear male voice (Charon).\n## THE SCENE: a vertical Short for an Islamic stories channel: Ikrimah ibn Abi Jahl in a small ship caught in a storm at sea.\n### DIRECTOR'S NOTES\nStyle: suspenseful, intimate and clear; a storyteller not a herald; full voice, never whispered, never shouted; no women's voice.\nPace: natural and lively, never slow to a crawl, never rushed.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled, and every sentence ending in a silent final consonant exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ]
+ }
+}
