@@ -1,8 +1,8 @@
 {
   "worker": "Grok Bot",
   "stage": "النشر",
-  "risk": "نشر ريل لم تكتمل مراجعات تزامنه وبصره ومصغّراته، أو تجاوز حارس",
-  "prevention": "قراءة yt_policy_guard المعدّل (S5 على نص الفيلم المرتبط) وتشغيل production_review وplan محليًا، ولا رفع إلا من sealed-publish.yml بعد اجتياز كل الحراس",
+  "risk": "نشر ريل لم تكتمل مراجعات تزامنه وبصره، أو تجاوز حارس",
+  "prevention": "قراءة production_review المعدّل (الريل العمودي بلا صور مصغّرة بأمر المالك، والفيلم الطويل بحارسه كاملًا) وyt_policy_guard، وتشغيل check_export وplan محليًا، ولا رفع إلا من sealed-publish.yml",
   "channel": "hikayat",
   "revision": {
     ".agents/skills/mutafail-factory/SKILL.md": "2fd5e50cf6987e3486f62bf42b34131c6ae34f1dd1c2318c912164e9173a07c9",
@@ -14,7 +14,7 @@
     "tools/image_prompts.py": "63c656b9b541d814ad4770ee3098e38f14f12a4fba351be855576fd756cdf4c9",
     "tools/logocheck.py": "7fb94136db862ec4fafb6953d7d33ad9789dd1839a5e0d21ca4ec2e78a5c5423",
     "tools/sfx_cues.py": "1f946f1828bbca87a2db77daad63e15b542ecf90622ec5851acdd14920fd5fb2",
-    "tools/production_review.py": "9a2d9c6f9139b2da9a819c0206aaae65af5fcc654b26cb3ff756ffe04c1fd25b",
+    "tools/production_review.py": "5fc56ee03b1ab85301832dcbdc12eac849da1d3970113668719aae2b3d2eca46",
     "tools/envpaths.py": "47383f6e3d9025cd559e98b5f5f2c1e4ea7b44ea3d0e2809fd6e8388efdcac1b",
     "tools/guard_registry.py": "6a70ea108b2e0f58120541b8e6142e258c66be5151f6fede9861cfb7436871d7",
     "tools/factory_ack.py": "98c92ec242ef75784b3dd4e29a5b996305f780dcbf0961ec1f10c064da323843",

@@ -57,7 +57,35 @@ SRC = P('work', 'video_clean.mp4') if os.path.exists(P('work', 'video_clean.mp4'
 #    ولم يمدّها tpad، فقصر fg.mp4 عن الصوت وتجمّدت الصورة في آخر كلّ ريلز 5–7 ث. الإصلاح: fps=30 قبل zoompan، وعددُ إطاراتٍ
 #    محسوبٌ لكلّ قطعة فمجموعها مدّةُ الصوت بالضبط، وفضلةٌ في المدخل وtpad احتياطاً إن نفد المصدر
 FPS = 30
-for k in range(n):
+# ⭐ أمر المالك 2026-12-15 (ريل عكرمة، حارس التزامن): reels.json › "cut": "blocks" ⇒ قطعٌ عند حدود الجمل لا كلّ CUT ثانية.
+#    (أو الوسيط --cut-blocks دون تعديل reels.json بعد بوابة ما قبل الإنتاج) لكلّ كتلة مقطعُ لقطتها في shots.json (clips/<id>.mp4 أو <id>_reuse.mp4) من أوّله، ونافذتُه من بدء جملته إلى بدء التالية
+#    بإطاراتٍ محسوبة على 30 ⇒ لا قطع داخل جملة، ولا تتأخّر الصورة عن جملتها. ويُكتب reelwork/<id>/shots_av.json لجدول التزامن.
+BLOCK_CUT = R.get('cut') == 'blocks' or '--cut-blocks' in sys.argv[3:]
+if BLOCK_CUT:
+    _owner = {}
+    for _s in json.load(open(P('shots.json'), encoding='utf-8')):
+        for _b in _s['blocks']:
+            _owner.setdefault(_b, _s['id'])
+    _starts = [st for _, st, _ in times] + [VD]
+    AV_SHOTS = []
+    for k, (b, st, d_) in enumerate(times):
+        sid = _owner[b]
+        src = next(f for f in (P('clips', sid + '.mp4'), P('clips', sid + '_reuse.mp4')) if os.path.exists(f))
+        f0, f1 = round(_starts[k] * FPS), round(_starts[k + 1] * FPS); nf = f1 - f0; per = nf / FPS
+        out = os.path.join(WORK, 's%03d.mp4' % k)
+        z = "zoompan=z='1.0+0.0022*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=%dx%d:fps=%d" % (W, FG_H, FPS)
+        # الإطار الأول للريل (غلافه في Shorts) صورةُ المشهد لا ومضةٌ بيضاء: الومضة عند القطع التالية فقط
+        flash = 'fade=t=in:st=0:d=0.12:color=white,' if k else ''
+        run(['-t', '%.3f' % (per + 0.5), '-i', src, '-an', '-vf',
+             'fps=%d,scale=-2:%d,crop=%d:%d,%s,%stpad=stop_mode=clone:stop_duration=%.2f'
+             % (FPS, FG_H, W, FG_H, z, flash, per),
+             '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out])
+        segs.append(out)
+        AV_SHOTS.append({'id': sid, 'start': f0 / FPS, 'end': f1 / FPS, 'kind': 'clip', 'clip_dur': round(dur(src), 3),
+                         'blocks': [b], 'asset': os.path.relpath(src, PROJ)})
+    json.dump({'blocks': [{'id': b, 'start': st, 'end': st + d_} for b, st, d_ in times], 'shots': AV_SHOTS, 'VD': VD},
+              open(os.path.join(WORK, 'shots_av.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for k in range(0 if BLOCK_CUT else n):
     sid = shots[k % len(shots)]; st, span = TL[sid]; rep = k // len(shots)
     s0 = st + min(max(0.0, span - per - 0.1), 0.3 + rep * per)
     nf = round((k + 1) * per * FPS) - round(k * per * FPS)
@@ -171,7 +199,10 @@ flt = ['[0:v]split[a][b]', '[a]scale=%d:%d:force_original_aspect_ratio=increase,
        "[v4]crop=w=iw-48:h=ih-48:x='24+if(lt(t,0.7),22*sin(70*t)*exp(-5*t),0)':y='24+if(lt(t,0.7),16*cos(85*t)*exp(-5*t),0)',scale=%d:%d[v4s]" % (W, H),
        '[v4s]fps=30,setsar=1,format=yuv420p[v]', amix]
 flt = [x for x in flt if x]
+# ⛔ حراس 4K (أمر المالك 2026-12-03): ترميز التصدير بإعداد المصنع (GOP نصف معدل الإطارات، H.264 High، BT.709…)
+import media4k_guard  # noqa: E402
+ENC = media4k_guard.preset(30).split()
 out = P('reels', RID + '.mp4')
 run(inp + ['-filter_complex', ';'.join(flt), '-map', '[v]', '-map', '[au]', '-t', '%.3f' % VD,
-           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', out])
+           ] + ENC + [out])
 print('✅ %s | %.1f ث | %d قطعاً | %d إطار ترجمة' % (out, VD, len(segs), len(frames)))

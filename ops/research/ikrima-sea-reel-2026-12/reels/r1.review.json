@@ -1,0 +1,208 @@
+{
+ "format": "reel",
+ "reel_id": "r1",
+ "sha256": "4fc0fc6c40106ce3b3cdef69bc9b5d659167ff7b6d640e6de6bde4090fe9ba6b",
+ "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
+ "tool": "tools/mkreel_film.py r1 --cut-blocks (قطع عند حدود الجمل، ترميز media4k_guard.preset(30))",
+ "motion": [
+  {
+   "start_frame": 0,
+   "end_frame": 107,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s01.mp4@sha256:264731bd0f5dedf2",
+   "shot": "c01",
+   "asset": "clips/c01.mp4"
+  },
+  {
+   "start_frame": 107,
+   "end_frame": 216,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s01.mp4@sha256:264731bd0f5dedf2",
+   "shot": "c02",
+   "asset": "clips/c02_reuse.mp4"
+  },
+  {
+   "start_frame": 216,
+   "end_frame": 305,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s11.mp4@sha256:d4f953e6d2a1779b",
+   "shot": "c03",
+   "asset": "clips/c03.mp4"
+  },
+  {
+   "start_frame": 305,
+   "end_frame": 410,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s07.mp4@sha256:f30776c7b01d757b",
+   "shot": "c04",
+   "asset": "clips/c04.mp4"
+  },
+  {
+   "start_frame": 410,
+   "end_frame": 523,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s02.mp4@sha256:8d8c2362a01a8131",
+   "shot": "c05",
+   "asset": "clips/c05.mp4"
+  },
+  {
+   "start_frame": 523,
+   "end_frame": 600,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s02.mp4@sha256:8d8c2362a01a8131",
+   "shot": "c06",
+   "asset": "clips/c06_reuse.mp4"
+  },
+  {
+   "start_frame": 600,
+   "end_frame": 695,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s08.mp4@sha256:ba0a62b22af3211b",
+   "shot": "c07",
+   "asset": "clips/c07.mp4"
+  },
+  {
+   "start_frame": 695,
+   "end_frame": 790,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s08.mp4@sha256:ba0a62b22af3211b",
+   "shot": "c08",
+   "asset": "clips/c08_reuse.mp4"
+  },
+  {
+   "start_frame": 790,
+   "end_frame": 919,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s08.mp4@sha256:ba0a62b22af3211b",
+   "shot": "c09",
+   "asset": "clips/c09_reuse.mp4"
+  },
+  {
+   "start_frame": 919,
+   "end_frame": 1044,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s03.mp4@sha256:095d1707c8b29330",
+   "shot": "c10",
+   "asset": "clips/c10.mp4"
+  },
+  {
+   "start_frame": 1044,
+   "end_frame": 1115,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s03.mp4@sha256:095d1707c8b29330",
+   "shot": "c11",
+   "asset": "clips/c11_reuse.mp4"
+  },
+  {
+   "start_frame": 1115,
+   "end_frame": 1201,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s04.mp4@sha256:408dc8149eb84f49",
+   "shot": "c12",
+   "asset": "clips/c12.mp4"
+  },
+  {
+   "start_frame": 1201,
+   "end_frame": 1314,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s04.mp4@sha256:408dc8149eb84f49",
+   "shot": "c13",
+   "asset": "clips/c13_reuse.mp4"
+  },
+  {
+   "start_frame": 1314,
+   "end_frame": 1412,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s04.mp4@sha256:408dc8149eb84f49",
+   "shot": "c14",
+   "asset": "clips/c14_reuse.mp4"
+  },
+  {
+   "start_frame": 1412,
+   "end_frame": 1487,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s04.mp4@sha256:408dc8149eb84f49",
+   "shot": "c15",
+   "asset": "clips/c15_reuse.mp4"
+  },
+  {
+   "start_frame": 1487,
+   "end_frame": 1543,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s09.mp4@sha256:4f293ffc3153ae6e",
+   "shot": "c16",
+   "asset": "clips/c16.mp4"
+  },
+  {
+   "start_frame": 1543,
+   "end_frame": 1665,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s09.mp4@sha256:4f293ffc3153ae6e",
+   "shot": "c17",
+   "asset": "clips/c17_reuse.mp4"
+  },
+  {
+   "start_frame": 1665,
+   "end_frame": 1732,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s09.mp4@sha256:4f293ffc3153ae6e",
+   "shot": "c18",
+   "asset": "clips/c18_reuse.mp4"
+  },
+  {
+   "start_frame": 1732,
+   "end_frame": 1876,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s09.mp4@sha256:4f293ffc3153ae6e",
+   "shot": "c19",
+   "asset": "clips/c19_reuse.mp4"
+  },
+  {
+   "start_frame": 1876,
+   "end_frame": 1953,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s05.mp4@sha256:a7708522a2432aa9",
+   "shot": "c20",
+   "asset": "clips/c20.mp4"
+  },
+  {
+   "start_frame": 1953,
+   "end_frame": 2014,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s10.mp4@sha256:0173187d1d1aba42",
+   "shot": "c21",
+   "asset": "clips/c21.mp4"
+  },
+  {
+   "start_frame": 2014,
+   "end_frame": 2183,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v1/s06.mp4@sha256:4b75eed4468ebf1c",
+   "shot": "c22",
+   "asset": "clips/c22.mp4"
+  },
+  {
+   "start_frame": 2183,
+   "end_frame": 2279,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v2/s12.mp4@sha256:f321886372c805bb",
+   "shot": "c23",
+   "asset": "clips/c23.mp4"
+  },
+  {
+   "start_frame": 2279,
+   "end_frame": 2416,
+   "kind": "paid",
+   "generation_id": "grok-imagine-video:gen/v2/s12.mp4@sha256:f321886372c805bb",
+   "shot": "c24",
+   "asset": "clips/c24_reuse.mp4"
+  }
+ ],
+ "branding_review": "شوهد التصدير: شعار القناة الدائري أسفل الإطار في كل الإطارات المعاينة، بعيدًا عن الوجوه والأيدي والترجمة؛ لا شعار قديم ولا نص غريب. بطاقتا العنوان والخطّاف من كوديكس (rtitle وrhook) غائبتان فتخطّاهما المونتاج.",
+ "sfx_review": "مؤثر واحد: طبقة بحر بيئية CC0 من assets/sfx/sea_1.ogg بحجم 0.22 مستمرة تحت الرواية مع تلاشٍ في آخر 0.8 ث؛ لا موسيقى ولا آلات؛ لا مؤثر موقّت بفعل فلا يلزم مطابقة زمنية.",
+ "mix_review": "المزيج النهائي −14.9 LUFS وذروة حقيقية −4.0 dBTP (loudnorm)، والصوت AAC 384k بتردد 96 كيلوهرتز. وفُرّغ صوت التصدير نفسه بـfaster-whisper بتوقيت الكلمات: 130 كلمة تطابق النص كله بترتيبه، وجمله في نوافذ لقطاتها.",
+ "face_review": "شوهد 72 إطارًا من التصدير (ثلاثة لكل جملة) و36 إطارًا من المقاطع الاثني عشر: لا وجه ظاهر لأحد؛ عكرمة دائمًا من الخلف أو يداه فقط؛ لا امرأة؛ لا تصوير للنبي ﷺ ولا ليده عند ذكره (المشهد أشعة شمس فوق البحر).",
+ "climax_review": "فعل مبكر: العاصفة والموج على السطح (13.7–20 ث)؛ التحول: أهل السفينة يرفعون أيديهم «أخلصوا» (20–30.3 ث)؛ الذروة: يدا عكرمة على الحبل مع عهده (37.2–49.3 ث)؛ النتيجة: السفينة سالمة ثم مشيه إلى رسول الله ﷺ (62.5–72.5 ث).",
+ "opening_review": "الإطار الأول السفينة في موج أبيض بنهار مضيء (بلا ومضة بيضاء)، والكلمة الأولى «عكرمة» عند 0.00 ث مع ترجمتها المضيئة؛ الافتتاح قصة مباشرة بلا تحية ولا تعريف بالقناة. بطاقة الخطّاف المكتوبة غائبة (rhook).",
+ "thumbnail_review": "ريل عمودي: لا صور مصغّرة له بأمر المالك 2026-12-15 «اي مصغرة تقصد الريل لايحتاج مصغرات». عوينَ غلافه وإطاره الأول عند 0.00 ث: السفينة في الموج المضيء، واضح عند حجم صغير، بلا نص مقطوع. ونص المصغّرة في publish.json «وسط العاصفة» لشرط S8."
+}

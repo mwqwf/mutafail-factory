@@ -1,0 +1,582 @@
+{
+ "reviewer": "Grok Bot",
+ "date": "2026-12-15",
+ "shots": {
+  "s01": {
+   "kind": "clip",
+   "asset": "clips/c01.mp4",
+   "asset_sha256": "264731bd0f5dedf21bff70dfcc5b0710c2d8724f34ceaf6a26b64905004ec5ba",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 4.52,
+     "seen": true
+    },
+    "end": {
+     "t": 8.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "سفينة شراعية في موج أبيض ونهار عاصف مضيء؛ الركاب صغار ومن الخلف، والرجل عند المقدمة من الخلف في آخر المقطع",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s01.jpg (gen/v1/s01.mp4)",
+   "used_by": [
+    "c01",
+    "c02"
+   ]
+  },
+  "s02": {
+   "kind": "clip",
+   "asset": "clips/c05.mp4",
+   "asset_sha256": "8d8c2362a01a81315f4d73494dd58036760f3cfdaf9a6bd78c9a0c48f032533e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.52,
+     "seen": true
+    },
+    "end": {
+     "t": 6.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "بحّارة بعباءات داكنة من الخلف يشدّون الحبال وموج يغمر السطح؛ لا وجه ظاهر ولا تشوّه أطراف في الإطارات الثلاثة",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s02.jpg (gen/v1/s02.mp4)",
+   "used_by": [
+    "c05",
+    "c06"
+   ]
+  },
+  "s03": {
+   "kind": "clip",
+   "asset": "clips/c10.mp4",
+   "asset_sha256": "095d1707c8b2933081ccf1bf5ee5cf9136c7e1db01fb09e825faec2b8f374895",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 4.02,
+     "seen": true
+    },
+    "end": {
+     "t": 7.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجل بعباءة بنية وعمامة من الخلف عند السارية؛ البحّارة بعيدون؛ مضيء",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s03.jpg (gen/v1/s03.mp4)",
+   "used_by": [
+    "c10",
+    "c11"
+   ]
+  },
+  "s04": {
+   "kind": "clip",
+   "asset": "clips/c12.mp4",
+   "asset_sha256": "408dc8149eb84f491150b04b98e263e29b2ea90450031bcc1beaa0953b48de26",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 7.02,
+     "seen": true
+    },
+    "end": {
+     "t": 13.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يدان قريبتان تشدّان حبلًا عند السارية؛ خمس أصابع طبيعية في كل يد في الإطارات الثلاثة؛ لا وجه",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s04.jpg (gen/v1/s04.mp4)",
+   "used_by": [
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ]
+  },
+  "s05": {
+   "kind": "clip",
+   "asset": "clips/c20.mp4",
+   "asset_sha256": "a7708522a2432aa9c44d40e575548d7c76e40db47fd10ab7233f29703a4682b1",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.52,
+     "seen": true
+    },
+    "end": {
+     "t": 4.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "السفينة سالمة على ماء فيروزي هادئ في نهار صافٍ؛ ركّاب صغار",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s05.jpg (gen/v1/s05.mp4)",
+   "used_by": [
+    "c20"
+   ]
+  },
+  "s06": {
+   "kind": "clip",
+   "asset": "clips/c22.mp4",
+   "asset_sha256": "4b75eed4468ebf1c37ca276fd4cdba8f61aa611fca20ecb85ded386ccf26624f",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.52,
+     "seen": true
+    },
+    "end": {
+     "t": 6.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عكرمة من الخلف يمشي في طريق صحراوي نحو الجبال؛ مضيء",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s06.jpg (gen/v1/s06.mp4)",
+   "used_by": [
+    "c22"
+   ]
+  },
+  "s07": {
+   "kind": "clip",
+   "asset": "clips/c04.mp4",
+   "asset_sha256": "6ebb58d58616c688d2a436d4254c7c107a4806118dd4c69e83fc0a4c987133bd",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.52,
+     "seen": true
+    },
+    "end": {
+     "t": 4.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "السفينة تبحر من ساحل فيه نخيل ورصيف خشبي؛ نهار صافٍ",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s07.jpg (gen/v1/s07.mp4)",
+   "used_by": [
+    "c04"
+   ]
+  },
+  "s08": {
+   "kind": "clip",
+   "asset": "clips/c07.mp4",
+   "asset_sha256": "138aade2210a70c51261d88b2d86c6faaf46f3de82272668e4609b22b07c2463",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 6.02,
+     "seen": true
+    },
+    "end": {
+     "t": 11.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "أهل السفينة من الخلف يرفعون أيديهم؛ في آخر المقطع رجل قريب يُرى مؤخرة رأسه فقط بلا وجه",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s08.jpg (gen/v1/s08.mp4)",
+   "used_by": [
+    "c07",
+    "c08",
+    "c09"
+   ]
+  },
+  "s09": {
+   "kind": "clip",
+   "asset": "clips/c16.mp4",
+   "asset_sha256": "4f293ffc3153ae6e51ebf3a25f9a99f364c2e479b62d88362eedff7140d1cedc",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 7.52,
+     "seen": true
+    },
+    "end": {
+     "t": 14.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "أشعة شمس تخترق السحب فوق بحر هادئ وسفينة بعيدة",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s09.jpg (gen/v1/s09.mp4)",
+   "used_by": [
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ]
+  },
+  "s10": {
+   "kind": "clip",
+   "asset": "clips/c21.mp4",
+   "asset_sha256": "0173187d1d1aba42c602ce7eb18c3f4ffaec1fd1533e046fac014bf72e46d8ed",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.02,
+     "seen": true
+    },
+    "end": {
+     "t": 3.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عكرمة من الخلف ينزل إلى الشاطئ بجوار السفينة ورجلان بعيدان من الخلف",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s10.jpg (gen/v1/s10.mp4)",
+   "used_by": [
+    "c21"
+   ]
+  },
+  "s11": {
+   "kind": "clip",
+   "asset": "clips/c03.mp4",
+   "asset_sha256": "d4f953e6d2a1779b9f7f1ecc4761541af3b42e4477e0b36ffdc16669c791b347",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.52,
+     "seen": true
+    },
+    "end": {
+     "t": 4.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجل بعباءة داكنة من الخلف على ساحل صخري والسفينة راسية؛ غبار خفيف",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s11.jpg (gen/v1/s11.mp4)",
+   "used_by": [
+    "c03"
+   ]
+  },
+  "s12": {
+   "kind": "clip",
+   "asset": "clips/c23.mp4",
+   "asset_sha256": "f321886372c805bbc0782200f72cfebd042e2e61a0e5b774966bbe9c866a6d1f",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.05,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.02,
+     "seen": true
+    },
+    "end": {
+     "t": 9.89,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "بحر هادئ ممتد وسماء صافية بسحب بيضاء؛ حركة ماء وسحب خفيفة",
+   "origin": "Grok Imagine GenerateVideo من الصورة images/s12.jpg (gen/v2/s12.mp4)",
+   "used_by": [
+    "c23",
+    "c24"
+   ],
+   "history": [
+    {
+     "attempt": 1,
+     "defects": [
+      "استُبدل بإعادة توليد gen/v2/s12.mp4؛ سبب رفض المحاولة الأولى غير مسجّل في ملفات الحلقة"
+     ],
+     "action": "regenerate"
+    }
+   ]
+  },
+  "reel:r1": {
+   "kind": "clip",
+   "asset": "reels/r1.mp4",
+   "asset_sha256": "4fc0fc6c40106ce3b3cdef69bc9b5d659167ff7b6d640e6de6bde4090fe9ba6b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.0,
+     "seen": true
+    },
+    "mid": {
+     "t": 38.47,
+     "seen": true
+    },
+    "end": {
+     "t": 80.43,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "التصدير العمودي 1080×1920: الإطار الأول (الغلاف) السفينة في الموج المضيء بلا ومضة بيضاء، وترجمة «عكرمة بن أبي» مشكولة الخط بلا قصّ؛ الاقتصاص العمودي لا يبتر أشخاصًا ولا يدًا؛ الشعار أسفل خارج الوجوه؛ شوهدت 72 إطارًا (ثلاثة لكل جملة). سطوع الإطارات (YAVG كل ثانية): أدنى 77 ومتوسط 129، والأدنى في لقطات عباءات البحّارة الداكنة مع شريطي الخلفية المموّهة، والمشهد نفسه نهاري مضيء."
+  }
+ }
+}

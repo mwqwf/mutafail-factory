@@ -5,7 +5,7 @@
  "sha256": {
   "script.md": "11ddb94875fccd8ece10dc2200f4130973be4845cd143e55eaef026021bdb021",
   "blocks.json": "00ccb31dbfb242e4278025bb4e7bb28f6f22dc5a513148a2402695fc715c1843",
-  "publish.json": "5ae526407635f03c18fa246daf8edafaeae10409729d1de0f54f30e7868c0534",
+  "publish.json": "5f1e5d3fa66e8cab17caf0cdcd1e4dcf15151747806400e91e5d1124412b5d9b",
   "choice.md": "8d9129fa9ae26d66292cf74ca3760dce9cb4d26545ae20c2838ad332b7e47112",
   "meta.md": "ae4d0fd1ac7d5a6b779000b4951a64de509d6a6e421c85ebe1938887e6916ffe",
   "production_plan.md": "d24a372f7696f653b3a9c1d0e62b9c0cae14066a37e6361ecc565e183109a976",
@@ -21,5 +21,5 @@
   "هرب إلى البحر",
   "عهد في الموج"
  ],
- "note": "إجازة الوكيل المنفّذ بأمر المالك 2026-12-15"
+ "note": "إجازة الوكيل المنفّذ بأمر المالك 2026-12-15 — أعيد تسجيل بصمة publish.json في 2026-12-15 بعد مراجعة التصدير النهائي reels/r1.mp4 (mkreel_film --cut-blocks): التغيير الوحيد motion_seconds من 0 إلى 80.5، والريل 80.53 ث كله من مقاطع Grok Imagine المولّدة (24 قطعة على حدود الجمل)، بلا صور ثابتة."
 }

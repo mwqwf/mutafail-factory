@@ -1,0 +1,417 @@
+{
+ "source": "reels/r1.mp4 — حدود الجمل من الكلام الفعلي في reelwork/r1/v.wav (silencedetect -38dB) ولقطاتها من حدود القطع المصيَّرة بـmkreel_film --cut-blocks",
+ "blocks": [
+  {
+   "id": "d_001",
+   "start": 0.0,
+   "end": 3.273,
+   "pause": false
+  },
+  {
+   "id": "d_002",
+   "start": 3.552,
+   "end": 6.889,
+   "pause": false
+  },
+  {
+   "id": "d_003",
+   "start": 7.2,
+   "end": 9.937,
+   "pause": false
+  },
+  {
+   "id": "d_004",
+   "start": 10.181,
+   "end": 13.097,
+   "pause": false
+  },
+  {
+   "id": "d_005",
+   "start": 13.678,
+   "end": 17.125,
+   "pause": false
+  },
+  {
+   "id": "d_006",
+   "start": 17.429,
+   "end": 19.755,
+   "pause": false
+  },
+  {
+   "id": "d_007",
+   "start": 20.015,
+   "end": 22.921,
+   "pause": false
+  },
+  {
+   "id": "d_008",
+   "start": 23.162,
+   "end": 25.805,
+   "pause": false
+  },
+  {
+   "id": "d_009",
+   "start": 26.329,
+   "end": 30.317,
+   "pause": false
+  },
+  {
+   "id": "d_010",
+   "start": 30.648,
+   "end": 34.226,
+   "pause": false
+  },
+  {
+   "id": "d_011",
+   "start": 34.8,
+   "end": 36.902,
+   "pause": false
+  },
+  {
+   "id": "d_012",
+   "start": 37.199,
+   "end": 39.737,
+   "pause": false
+  },
+  {
+   "id": "d_012b",
+   "start": 40.038,
+   "end": 43.5,
+   "pause": false
+  },
+  {
+   "id": "d_013",
+   "start": 43.81,
+   "end": 46.546,
+   "pause": false
+  },
+  {
+   "id": "d_014",
+   "start": 47.076,
+   "end": 49.315,
+   "pause": false
+  },
+  {
+   "id": "d_015",
+   "start": 49.571,
+   "end": 51.174,
+   "pause": false
+  },
+  {
+   "id": "d_016",
+   "start": 51.448,
+   "end": 55.255,
+   "pause": false
+  },
+  {
+   "id": "d_017",
+   "start": 55.495,
+   "end": 57.418,
+   "pause": false
+  },
+  {
+   "id": "d_018",
+   "start": 57.724,
+   "end": 61.909,
+   "pause": false
+  },
+  {
+   "id": "d_019",
+   "start": 62.533,
+   "end": 64.884,
+   "pause": false
+  },
+  {
+   "id": "d_020",
+   "start": 65.114,
+   "end": 66.873,
+   "pause": false
+  },
+  {
+   "id": "d_021",
+   "start": 67.143,
+   "end": 72.47,
+   "pause": false
+  },
+  {
+   "id": "d_022",
+   "start": 72.752,
+   "end": 75.714,
+   "pause": false
+  },
+  {
+   "id": "d_023",
+   "start": 75.955,
+   "end": 80.531,
+   "pause": false
+  }
+ ],
+ "shots": [
+  {
+   "id": "c01",
+   "start": 0.0,
+   "end": 3.567,
+   "kind": "clip",
+   "clip_dur": 9.042,
+   "blocks": [
+    "d_001"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c02",
+   "start": 3.567,
+   "end": 7.2,
+   "kind": "clip",
+   "clip_dur": 5.458,
+   "blocks": [
+    "d_002"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c03",
+   "start": 7.2,
+   "end": 10.167,
+   "kind": "clip",
+   "clip_dur": 5.042,
+   "blocks": [
+    "d_003"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c04",
+   "start": 10.167,
+   "end": 13.667,
+   "kind": "clip",
+   "clip_dur": 5.042,
+   "blocks": [
+    "d_004"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c05",
+   "start": 13.667,
+   "end": 17.433,
+   "kind": "clip",
+   "clip_dur": 7.042,
+   "blocks": [
+    "d_005"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c06",
+   "start": 17.433,
+   "end": 20.0,
+   "kind": "clip",
+   "clip_dur": 4.625,
+   "blocks": [
+    "d_006"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c07",
+   "start": 20.0,
+   "end": 23.167,
+   "kind": "clip",
+   "clip_dur": 12.042,
+   "blocks": [
+    "d_007"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c08",
+   "start": 23.167,
+   "end": 26.333,
+   "kind": "clip",
+   "clip_dur": 8.833,
+   "blocks": [
+    "d_008"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c09",
+   "start": 26.333,
+   "end": 30.633,
+   "kind": "clip",
+   "clip_dur": 5.667,
+   "blocks": [
+    "d_009"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c10",
+   "start": 30.633,
+   "end": 34.8,
+   "kind": "clip",
+   "clip_dur": 8.042,
+   "blocks": [
+    "d_010"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c11",
+   "start": 34.8,
+   "end": 37.167,
+   "kind": "clip",
+   "clip_dur": 3.833,
+   "blocks": [
+    "d_011"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c12",
+   "start": 37.167,
+   "end": 40.033,
+   "kind": "clip",
+   "clip_dur": 14.042,
+   "blocks": [
+    "d_012"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c13",
+   "start": 40.033,
+   "end": 43.8,
+   "kind": "clip",
+   "clip_dur": 11.125,
+   "blocks": [
+    "d_012b"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c14",
+   "start": 43.8,
+   "end": 47.067,
+   "kind": "clip",
+   "clip_dur": 7.333,
+   "blocks": [
+    "d_013"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c15",
+   "start": 47.067,
+   "end": 49.567,
+   "kind": "clip",
+   "clip_dur": 4.042,
+   "blocks": [
+    "d_014"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c16",
+   "start": 49.567,
+   "end": 51.433,
+   "kind": "clip",
+   "clip_dur": 15.042,
+   "blocks": [
+    "d_015"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c17",
+   "start": 51.433,
+   "end": 55.5,
+   "kind": "clip",
+   "clip_dur": 13.125,
+   "blocks": [
+    "d_016"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c18",
+   "start": 55.5,
+   "end": 57.733,
+   "kind": "clip",
+   "clip_dur": 8.917,
+   "blocks": [
+    "d_017"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c19",
+   "start": 57.733,
+   "end": 62.533,
+   "kind": "clip",
+   "clip_dur": 6.667,
+   "blocks": [
+    "d_018"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c20",
+   "start": 62.533,
+   "end": 65.1,
+   "kind": "clip",
+   "clip_dur": 5.042,
+   "blocks": [
+    "d_019"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c21",
+   "start": 65.1,
+   "end": 67.133,
+   "kind": "clip",
+   "clip_dur": 4.042,
+   "blocks": [
+    "d_020"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c22",
+   "start": 67.133,
+   "end": 72.767,
+   "kind": "clip",
+   "clip_dur": 7.042,
+   "blocks": [
+    "d_021"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c23",
+   "start": 72.767,
+   "end": 75.967,
+   "kind": "clip",
+   "clip_dur": 10.042,
+   "blocks": [
+    "d_022"
+   ],
+   "hold_reason": ""
+  },
+  {
+   "id": "c24",
+   "start": 75.967,
+   "end": 80.533,
+   "kind": "clip",
+   "clip_dur": 6.792,
+   "blocks": [
+    "d_023"
+   ],
+   "hold_reason": ""
+  }
+ ],
+ "sfx": [],
+ "sfx_note": "لا مؤثرات موقّتة بفعل؛ طبقة بحر بيئية واحدة مستمرة (assets/sfx/sea_1.ogg بحجم 0.22) تحت الصوت كله، بلا موسيقى"
+}
