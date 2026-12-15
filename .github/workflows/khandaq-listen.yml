@@ -36,7 +36,7 @@ jobs:
             mv v/v$p/*.mp3 v/v$p/a.mp3
           done
           python3 $R/split_voice.py v $R/proj
-          sha256sum $R/proj/audio/*.wav | head -3
+          ls $R/proj/audio/*.wav | wc -l
       - name: الإصغاء
         run: |
           R=ops/research/khandaq-amr-2026-12-14/proj
