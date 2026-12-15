@@ -1,0 +1,30 @@
+{
+ "slug": "khandaq-amr-fix1",
+ "note": "إعادة كتلة d_005 «من يبارز؟» بطلب المالك 2026-12-15: ثلاث نسخ",
+ "variants": {
+  "A": [
+   {
+    "id": "d_005",
+    "voice": "Charon",
+    "text": "مَنْ يُبَارِزْ؟",
+    "director": "# AUDIO PROFILE: an Arabic historical documentary narrator.\n## THE SCENE: a dramatic battle documentary.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, with weight and suspense.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ],
+  "B": [
+   {
+    "id": "d_005",
+    "voice": "Charon",
+    "text": "مَنْ يُبَارِزْ؟",
+    "director": "# AUDIO PROFILE: an Arabic historical documentary narrator.\n## THE SCENE: a dramatic battle documentary.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, with weight and suspense.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nThe single line is a challenge shouted across a battlefield: the question word MAN (who), starting with the letter meem, never LAN. Say clearly: man yubariz?\nRead ONLY the transcript below. Do not read these notes aloud."
+   }
+  ],
+  "C": [
+   {
+    "id": "d_005",
+    "voice": "Charon",
+    "text": "مَنْ يُبَارِزْ؟",
+    "director": "# AUDIO PROFILE: an Arabic historical documentary narrator.\n## THE SCENE: a dramatic battle documentary.\n### DIRECTOR'S NOTES\nStyle: a loud, defiant battlefield challenge, deep and grave.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud.\nThe single line is a challenge shouted across a battlefield: the question word MAN (who), starting with the letter meem, never LAN. Say clearly: man yubariz?"
+   }
+  ]
+ }
+}
