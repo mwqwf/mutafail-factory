@@ -18,7 +18,7 @@ for s in shots:
     st, ln = tl[s['id']]
     c = os.path.join(P, 'clips', s['id'] + '.mp4')
     e = {"id": s['id'], "start": round(st, 3), "end": round(st + ln, 3), "blocks": s.get('blocks') or []}
-    if os.path.exists(c):
+    if os.path.exists(c) and not s.get('still'):
         kd = dur(c); L = ln + 2 * 0.04 * 0  # النافذة المرئية
         e["kind"] = "clip"
         if ln <= kd * 1.15:

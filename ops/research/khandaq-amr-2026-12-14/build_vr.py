@@ -13,7 +13,8 @@ def h(p):
     with open(os.path.join(P, p), 'rb') as f:
         for b in iter(lambda: f.read(1 << 20), b''): x.update(b)
     return x.hexdigest()
-still_imgs = {s['file'] for s in shots if s.get('still')}
+still_imgs = {f for f in {s['file'] for s in shots} if all(x.get('still') for x in shots if x['file'] == f)}
+part_still = {s['file'] for s in shots if s.get('still')} - still_imgs
 used = {s['file'] for s in shots}
 NOTES = json.load(open('/home/user/avb/vr_notes.json', encoding='utf-8')) if os.path.exists('/home/user/avb/vr_notes.json') else {}
 out = {}
@@ -29,6 +30,8 @@ for s in sl:
             e["history"] = [{"attempt": c['attempts'], "defects": c.get('defects') or ["تجاوز حدّ المحاولات للمقطع (%d من 2)" % c['attempts']], "action": "kb3d"}]
     else:
         e.update(kind="clip", asset="clips/%s.mp4" % i, asset_sha256=h("clips/%s.mp4" % i), attempts=int(c['attempts']))
+    if i in part_still and e.get('kind') == 'clip':
+        e["note"] += " — بتحريك kb3d للقطات: " + "، ".join(x['id'] for x in shots if x['file'] == i and x.get('still'))
     if i in NOTES: e["note"] += " — " + NOTES[i]
     out[i] = e
 json.dump({"reviewer": "Claude (جلسة إنجاز فلم الخندق)", "date": "2026-12-15",

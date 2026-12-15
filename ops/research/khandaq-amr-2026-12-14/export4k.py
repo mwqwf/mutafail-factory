@@ -21,7 +21,7 @@ W4, H4 = 3840, 2160
 LOGO = (3290, 340, 240)                 # س، ص، ضلع — داخل المنطقة الآمنة (يمين أعلى)
 CARD_K, CARD_RIGHT, CARD_BOTTOM = 1.78, 3530, 1480   # تكبير البطاقة (أصغر سطر 49 بكسل ⇐ 87 ≥ 86)، وحدّها الأيمن والأسفل داخل الشريط الآمن (ص 332–1485، س 76–3535)
 CARD_SHOTS = {'c1': 'S063', 'c2': 'S091', 'c3': 'S110'}
-CARD_IN, CARD_LEN, FADE = 0.3, 3.4, 0.35
+CARD_IN, CARD_LEN, FADE = 0.3, 3.0, 0.35
 END_LEN = 13.0
 
 tl = json.load(open(P('timeline.json'), encoding='utf-8'))
