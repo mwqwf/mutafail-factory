@@ -2,6 +2,9 @@ YouTube policy updates
 This article summarizes recent and past updates made to YouTube’s policies. For other updates relevant to YouTube creators, check out our
 Creator updates
 Latest updates
+[November 2026] Public views include TV co-views:
+As of November 16, 2026, our policy on public view counts has changed. This means that watch pages on video surfaces now incorporate co-views by estimating individual viewers watching together on TV screens.
+Learn more
 [November 2026] Updates to GenAI Labels and Disclosure Requirements for YouTube Music:
 We are introducing updated labels for altered and synthetic content in the YouTube Music app. Going forward, artists and labels must disclose the use of AI in their content. To support this, we are clarifying our
 responsible asset management policy
@@ -16,9 +19,6 @@ We are officially transitioning from "Paid Product Placements" to "Branded Conte
 Yes
 under the updated Paid promotion & brands section in YouTube Studio, they can now manually configure granular geographic visibility (including country-specific routing) and age gating (from 18 to 25+). Additionally, we are rolling out internal automated systems to identify undeclared promotional material and may automatically apply the viewer disclosure label. While creators may have the ability to manually edit their metadata in YouTube Studio and toggle this setting back to
 , they remain responsible for accurate disclosures.
-Learn more
-[August 2026] First frame view counting:
-Views will be counted the moment a video begins to play across all formats, including Shorts, long form video, and live streams.
 Learn more
 Learn more about YouTube's
 responsibility efforts
@@ -328,6 +328,9 @@ Starting October 1, 2020, partners with access to our Content Management System 
 Learn more
 Product and feature policies
 2026
+[August 2026] First frame view counting:
+Views will be counted the moment a video begins to play across all formats, including Shorts, long form video, and live streams.
+Learn more
 [August 2026] Updates to our creator responsibility policy:
 We are updating our Violent Content guidelines to clarify the monetization status of depictions of death within educational, documentary, or news reporting content.
 Learn more
