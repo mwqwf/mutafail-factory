@@ -88,6 +88,35 @@ def _sources_in_description(root: Path) -> tuple[bool, str]:
     return ok, "المصادر في وصف الفيلم" if ok else "وصف الفيلم بلا قسم «المصادر» ودرجاتها"
 
 
+def _registered_film_for_reels(root: Path) -> str | None:
+    """أمر المالك 2026-12-15: مشروع ريلزات فقط (reels_only مع بيان reels) مرتبط بفيلم مسجل في سجل الأفلام.
+    يعيد slug الفيلم المسجل أو None. التسجيل بمعيار G11 نفسه (film_distinct_guard.is_registered على film_plan.json)،
+    ومعرّف الفيلم المرتبط في publish.json يجب أن يطابق video_id المسجل لذلك الفيلم."""
+    p = root / "publish.json"
+    if not p.exists() or not (root / "film_plan.json").exists():
+        return None
+    try:
+        pub = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    if not (pub.get("reels_only") and pub.get("reels")):
+        return None
+    sys.path.insert(0, str(HERE))
+    import film_distinct_guard as fdg
+    try:
+        if not fdg.is_registered(root):
+            return None
+        slug = fdg.load_plan(root).get("slug") or root.name
+    except (fdg.Blocked, ValueError):
+        return None
+    entry = next((f for f in fdg.load_registry() if f.get("slug") == slug), {})
+    vid = entry.get("video_id")
+    linked = {pub.get("film_video_id"), pub.get("related_video_id")} - {None, ""}
+    if not vid or linked != {vid}:
+        return None
+    return slug
+
+
 def checks(root: Path) -> list[tuple[str, bool, str]]:
     root = Path(root).resolve()
     if not any((root / n).exists() for n in ("script.md", "script_lines.txt", "blocks.json")):
@@ -109,8 +138,15 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("title_thumb_match_guard", *_run([HERE / "title_thumb_match_guard.py", root, "--kind", "film"])))
     if (root / "reels.json").exists() or (root / "publish.json").exists():
         out.append(("reel_originality_guard", *_run([HERE / "reel_originality_guard.py", root])))
-    out.append(("film_distinct_guard", *_run([HERE / "film_distinct_guard.py", root])))
-    out.append(("fingerprint_guard", *_run([HERE / "fingerprint_guard.py", root])))
+    linked = _registered_film_for_reels(root)
+    if linked:
+        # أمر المالك 2026-12-15: ريلزات لفيلم مسجل لا تُفحص بحارسَي الفيلم الطويل، كما يفعل G11 في yt_policy_guard
+        why = "ريلزات فقط لفيلم مسجل في سجل الأفلام (%s): حارس الفيلم الطويل لا ينطبق، كما G11" % linked
+        out.append(("film_distinct_guard", True, why))
+        out.append(("fingerprint_guard", True, why))
+    else:
+        out.append(("film_distinct_guard", *_run([HERE / "film_distinct_guard.py", root])))
+        out.append(("fingerprint_guard", *_run([HERE / "fingerprint_guard.py", root])))
     # أمر المالك 2026-12-14: لا يُدفع طابور صور بلا شرط قبول لكل صورة، ولا مصغرات وعناوين بلا دليل وتمايز
     out.append(("queue_contract_guard", *_run([HERE / "queue_contract_guard.py", root])))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
