@@ -1,14 +1,5 @@
 {
- "flags": {
-  "d_005": {
-   "id": "d_005",
-   "ok": false,
-   "why": "التفريغ المحلي لا يطابق النص",
-   "written": "فعصفت به من ريح",
-   "input_sha256": "db3bb2cf2cac7b4e8db477a664f133362217818d6a703366bdb35cc5e2178e35",
-   "reviewer": "asr-fill:faster-whisper-medium-float32"
-  }
- },
+ "flags": {},
  "unchecked": [],
  "why_unchecked": {}
 }

@@ -1,0 +1,274 @@
+{
+ "s01.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s02.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s03.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s04.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s05.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s06.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 3,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع",
+  "history": [
+   {
+    "attempt": 1,
+    "defects": [
+     "سفينة على البحر قرب جبال مكة"
+    ],
+    "action": "regenerate"
+   },
+   {
+    "attempt": 2,
+    "defects": [
+     "سفينة ظهرت رغم المنع"
+    ],
+    "action": "regenerate"
+   }
+  ]
+ },
+ "s07.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع؛ صُحّح لونها نحو وسيط لوحة الفيلم (بعد 3.5 → 2.5) وطُبّق التصحيح نفسه على مقطعها"
+ },
+ "s08.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s09.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s10.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s11.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 1,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع"
+ },
+ "s12.jpg": {
+  "hands": "pass",
+  "weapons": "pass",
+  "protected_faces_hidden": "pass",
+  "no_crosses": "pass",
+  "no_text": "pass",
+  "era": "pass",
+  "artifacts": "pass",
+  "attempts": 3,
+  "upscale": {
+   "tool": "RealESRGAN_x2plus",
+   "from": [
+    1920,
+    1080
+   ],
+   "weights": "RealESRGAN_x2plus.pth (xinntao v0.2.1) عبر spandrel على المعالج"
+  },
+  "source": "صورة GenerateImage (1280×720) لتكوين اللقطة، ثم مقطع GenerateVideo صورة→فيديو 1080p، والإطار عند 1.0 ث (1920×1080 أصلي) هو الصورة الثابتة",
+  "note": "فُحصت بالعين: لا امرأة، لا وجه ظاهر (كل الأشخاص من الخلف أو بعيدون)، لا تمثيل للنبي ﷺ، لا صليب ولا كتابة، عصر القرن السابع",
+  "history": [
+   {
+    "attempt": 1,
+    "defects": [
+     "سفينة بأشخاص والمطلوب بحر خالٍ"
+    ],
+    "action": "regenerate"
+   },
+   {
+    "attempt": 2,
+    "defects": [
+     "سفينة ظهرت رغم المنع"
+    ],
+    "action": "regenerate"
+   }
+  ]
+ }
+}

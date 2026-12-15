@@ -33,10 +33,10 @@
  },
  "d_005": {
   "id": "d_005",
-  "ok": false,
-  "why": "التفريغ المحلي لا يطابق النص",
-  "written": "فعصفت به من ريح",
-  "input_sha256": "db3bb2cf2cac7b4e8db477a664f133362217818d6a703366bdb35cc5e2178e35",
+  "ok": true,
+  "why": "",
+  "written": "فهبت عليهم عاصفة شديدة",
+  "input_sha256": "3e7ac8bc117f7a2c8a1821d5e9e8b690a55bcd60ff5c59e4e9421cf8c5b81f67",
   "reviewer": "asr-fill:faster-whisper-medium-float32"
  },
  "d_006": {

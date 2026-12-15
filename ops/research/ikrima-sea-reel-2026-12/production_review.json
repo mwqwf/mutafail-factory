@@ -3,9 +3,9 @@
  "channel": "hikayat",
  "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
  "sha256": {
-  "script.md": "69e2d4d7f593fad97355c88a25fef6ded64e57d14da6d7349c2ecbb2585feb6f",
-  "blocks.json": "bd8a968cb2055a87bbe56106155f799ad59100b04939b74f3d0861f6bcc7ab72",
-  "publish.json": "5a36c64242c05e096e900a7d73208b05e1d5ba9c54719d236204594d44c8d565",
+  "script.md": "11ddb94875fccd8ece10dc2200f4130973be4845cd143e55eaef026021bdb021",
+  "blocks.json": "00ccb31dbfb242e4278025bb4e7bb28f6f22dc5a513148a2402695fc715c1843",
+  "publish.json": "5ae526407635f03c18fa246daf8edafaeae10409729d1de0f54f30e7868c0534",
   "choice.md": "8d9129fa9ae26d66292cf74ca3760dce9cb4d26545ae20c2838ad332b7e47112",
   "meta.md": "ae4d0fd1ac7d5a6b779000b4951a64de509d6a6e421c85ebe1938887e6916ffe",
   "production_plan.md": "d24a372f7696f653b3a9c1d0e62b9c0cae14066a37e6361ecc565e183109a976",
@@ -14,7 +14,7 @@
   "studio_script.md": "0d9258c85219750186e7283ff7730ac89c6a25d26754822de947c5f91d9e4d02",
   "editor_review.md": "3d64bef3e5d7f1f3fc03dc8e1809051023d06427b38e12a45f8a9efe91344902",
   "reels.json": "85530bdddf8fbda8424fee5eb84bf23de5521b894a60bf0ba82d680bb52d3aca",
-  "shotlist.json": "6ae2858f4a737f07d73989f6395f4ba1a2d0f7d24648d6c49daa0a82be930b95"
+  "shotlist.json": "125f37a196a1991bbe675644ed8775d4599dbb4a2d0811142ee63aaeda1b4968"
  },
  "thumbs": [
   "وسط العاصفة",
