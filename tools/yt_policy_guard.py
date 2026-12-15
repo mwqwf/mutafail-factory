@@ -422,6 +422,13 @@ def plan(proj: str, meta: dict) -> None:
     for name in ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
+    # ريلز مربوط بفيلم مسجّل، ومجلدُه ريلز فقط: script.md فيه متن الريل نفسه لا نص الفيلم.
+    # S5 يقارن نص الشورت بنص الفيلم (film_script.txt المأخوذ من الفيلم المرتبط)، لا بنص الريل.
+    if meta.get("reels_only") and (meta.get("film_video_id") or meta.get("related_video_id")):
+        film_path = os.path.join(proj, "film_script.txt")
+        if not os.path.exists(film_path) or not io.open(film_path, encoding="utf-8").read().strip():
+            raise Blocked("S5", "نص الفيلم المرتبط غائب (film_script.txt)؛ لا تُقاس نسبة التشابه")
+        fs = io.open(film_path, encoding="utf-8").read()
     ch = _approved_channel(proj)
     for r in meta.get("reels", []) or []:
         check_short_manifest(r.get("short"), r.get("title", ""), fs, channel_id=ch)
