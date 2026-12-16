@@ -293,13 +293,6 @@ def image_ref(t):
 def prompt_repeat(model, a, b, ida=None, idb=None):
     """وصف يقول «same image as X» يعني إعادة الصورة نفسها: يُرفض إلا إذا قورن بالوصف X نفسه."""
     ra, rb = image_ref(a), image_ref(b)
-    if ra or rb:
-        if ra and rb:
-            return ra != rb, 1.0, "إحالة إلى صورة سابقة"
-        ref, oid = (ra, idb) if ra else (rb, ida)
-        if oid is not None and str(oid).upper() == ref:
-            return False, 1.0, "إحالة إلى الوصف نفسه"
-        return True, 1.0, "الوصف يحيل إلى صورة سابقة («same image as») أي يعيد الصورة نفسها"
     r, full, na, nb, how = prompt_similarity(model, a, b)
     if min(na, nb) < PROMPT_MIN_WORDS:
         return full >= PROMPT_FULL_SIM, full, how
@@ -489,6 +482,14 @@ def check_prompts(proj, film, res, exclude_films=()):
     model = PromptModel(json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else [])
     arch = [r for r in AI.load_prompts(INDEX) if r["film"] not in exclude_films]
     hits = 0
+    for k, t in P:
+        if image_ref(t):
+            hits += 1
+            res.rejects.append("وصف الصورة %s يحيل إلى صورة أخرى («same image as») أي يعيد الصورة نفسها. الإصلاح: اكتب وصفًا لصورة جديدة بمشهد وتكوين مختلفين." % k)
+            res.rows.append({"الفلم": film, "المرحلة": "prompts", "النوع": "وصف", "الموضع": k, "المطابق": "صورة %s في الفلم نفسه" % image_ref(t),
+                             "التشابه": 1.0, "القرار": "رفض", "الإصلاح": "وصف جديد لصورة جديدة"})
+    P = [(k, t) for k, t in P if not image_ref(t)]
+    arch = [r for r in arch if not image_ref(r["text"])]
     for i, (k, t) in enumerate(P):
         best = None
         for r in arch:
