@@ -596,7 +596,7 @@ def find_media(proj, report=None):
             return fs[0]
     return None
 
-def run(proj=None, stage="all", media=None, film=None, log=True):
+def run(proj=None, stage="all", media=None, film=None, log=True, ns_exclude=()):
     t0 = time.time()
     res = Result()
     if not (INDEX / "films.json").exists():
@@ -604,6 +604,10 @@ def run(proj=None, stage="all", media=None, film=None, log=True):
         return res
     film = film or (Path(proj).name if proj else Path(media).stem)
     excl = project_film_ids(proj) if proj else set()
+    if film:
+        excl.add(film)
+    if ns_exclude:
+        excl |= set(ns_exclude)
     if stage in ("prompts", "all") and proj:
         check_prompts(proj, film, res, excl)
     if stage in ("images", "all") and proj:
@@ -634,10 +638,11 @@ def main(argv=None):
     a.add_argument("--media")
     a.add_argument("--film-id")
     a.add_argument("--no-log", action="store_true")
+    a.add_argument("--exclude", nargs="*", default=[], help="معرّفات أفلام في الفهرس تُستثنى (نسخ الفلم نفسه)")
     ns = a.parse_args(argv)
     if not ns.project and not ns.media:
         a.error("يلزم مجلد مشروع أو --media")
-    res = run(ns.project, ns.stage, ns.media, ns.film_id, log=not ns.no_log)
+    res = run(ns.project, ns.stage, ns.media, ns.film_id, log=not ns.no_log, ns_exclude=ns.exclude)
     for n in res.notes:
         print("·", n)
     if res.rejects:
