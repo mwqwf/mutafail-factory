@@ -68,3 +68,11 @@ if bad:
 
 print("✅ %d كتلة · %d لقطة · %d صورة — لا عطب، يجوز المونتاج"
       % (len(blocks), len(shots), len(seen)))
+
+# أمر المالك 2026-12-16: بعد التوليد وقبل المونتاج، لا صورة مولّدة مكررة داخل الفلم أو من فلم سابق
+import subprocess as _sp
+_ug = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "asset_uniqueness_guard.py"),
+               PROJ, "--stage", "images"])
+if _ug.returncode != 0:
+    print("⛔ حارس عدم تكرار الصور رفض الصور المولّدة — المونتاج موقوف")
+    sys.exit(1)
