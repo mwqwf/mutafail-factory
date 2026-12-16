@@ -171,12 +171,21 @@ CHECK = {"prophet": salah_at, "companion": radi_at, "figure": rahm_at, "other_pr
 LOOKAHEAD = 7
 
 
-def spoken_after(words: list[str], end_idx: int, kind: str) -> bool:
+SPEECH_VERB = re.compile(r"^(و|ف)?(قال|قالت|قالوا|يقول|فقال|قلت|قلنا|نادى|صاح)$")
+
+
+def spoken_after(words: list[str], end_idx: int, kind: str, limit: int | None = None) -> bool:
+    """الصيغة تُحسب لهذا الاسم فقط إن جاءت بعده مباشرة أو بعد وصف قصير،
+    قبل فعل قول جديد (فقال…) وقبل بداية الذكر التالي؛ وإلا فهي صيغة ذكر آخر."""
     fn = CHECK[kind]
-    for k in range(end_idx, min(len(words), end_idx + LOOKAHEAD)):
+    stop = min(len(words), end_idx + LOOKAHEAD)
+    if limit is not None:
+        stop = min(stop, limit)
+    for k in range(end_idx, stop):
         if fn(words, k):
             return True
-        # لا تتجاوز الصيغة كلمةً بعيدة إذا بدأ اسم آخر؟ نكتفي بالنافذة
+        if k > end_idx and SPEECH_VERB.match(words[k].strip('.,،؟!؛:«»"')):
+            return False
     return False
 
 
@@ -326,6 +335,28 @@ def fmt_time(s) -> str:
     return "%d:%05.2f" % (int(s // 60), s % 60)
 
 
+def _locate_mention(blocks, v, spans, m, heard_len):
+    line = v["line"]
+    b = next((x for x in blocks if x["line"] == line), None)
+    if b is None:
+        return None, None, None
+    text = strip_honorifics(b["text"])
+    n, imap = hg.normalize_with_map(text)
+    idx = None
+    for t in hg.tokenize(n, text, imap):
+        if imap[t.s] <= v["start"] < imap[t.e - 1] + 1 or imap[t.s] == v["start"]:
+            idx = spans.get((line, t.s))
+            break
+    if idx is None:
+        cands = [spans[(ln, s)] for (ln, s) in spans if ln == line]
+        if not cands:
+            return b, None, None
+        idx = cands[0]
+    name_len = max(1, len(toks_of(v["name"])))
+    s_i, e_i = locate(m, idx, idx + name_len, heard_len)
+    return b, s_i, e_i
+
+
 def check_stream(blocks: list[dict], mens: list[dict], heard_words: list[dict], offset: float = 0.0) -> tuple[list[dict], list[dict]]:
     """يطابق نص الكتل المتتالية مع تفريغ متصل. يعيد (المخالفات، غير المحسومة)."""
     script, owner = [], []
@@ -340,6 +371,10 @@ def check_stream(blocks: list[dict], mens: list[dict], heard_words: list[dict], 
     heard, hw = norm_words(heard_words)
     m = align(script, heard)
     bad, unsure = [], []
+    located = []
+    for v in mens:
+        located.append(_locate_mention(blocks, v, spans, m, len(heard)))
+    starts = sorted(x[1] for x in located if x[1] is not None)
     for v in mens:
         # موضع الاسم في كلمات النص
         key = None
@@ -374,7 +409,8 @@ def check_stream(blocks: list[dict], mens: list[dict], heard_words: list[dict], 
         heard_name = " ".join(heard[s_i:e_i])
         window = heard[e_i:e_i + LOOKAHEAD]
         rec["heard"] = " ".join(heard[s_i:e_i + LOOKAHEAD])
-        if spoken_after(heard, e_i, v["kind"]):
+        nxt = next((x for x in starts if x > e_i), None)
+        if spoken_after(heard, e_i, v["kind"], nxt):
             continue
         # إن كان الاسم نفسه غير مسموع بوضوح والمنطقة مضطربة، لا يُحسم
         if _sim(heard_name, hg.norm(v["name"])) < 0.5 and not any(k in m and idx <= k < idx + name_len for k in m):
