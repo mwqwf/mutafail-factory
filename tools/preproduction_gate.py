@@ -38,7 +38,8 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
          "policy_gate.py", "title_thumb_match_guard.py", "reel_originality_guard.py",
          "data/reel_originality_rules.json", "film_distinct_guard.py", "yt_policy_guard.py",
-         "fingerprint_guard.py", "queue_contract_guard.py", "image_prompts.py")
+         "fingerprint_guard.py", "queue_contract_guard.py", "image_prompts.py",
+         "title_variety_guard.py", "../ops/state/published_metadata_catalog.json")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -110,6 +111,8 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     if (root / "reels.json").exists() or (root / "publish.json").exists():
         out.append(("reel_originality_guard", *_run([HERE / "reel_originality_guard.py", root])))
     out.append(("film_distinct_guard", *_run([HERE / "film_distinct_guard.py", root])))
+    # أمر المالك 2026-12-16: تنوّع صيغ العناوين وافتتاح الأوصاف وترتيبها عن الأفلام المرفوعة على القناتين
+    out.append(("title_variety_guard", *_run([HERE / "title_variety_guard.py", root])))
     out.append(("fingerprint_guard", *_run([HERE / "fingerprint_guard.py", root])))
     # أمر المالك 2026-12-14: لا يُدفع طابور صور بلا شرط قبول لكل صورة، ولا مصغرات وعناوين بلا دليل وتمايز
     out.append(("queue_contract_guard", *_run([HERE / "queue_contract_guard.py", root])))
