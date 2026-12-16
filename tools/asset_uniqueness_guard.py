@@ -284,7 +284,22 @@ def prompt_similarity(model, a, b):
     r = difflib.SequenceMatcher(None, ca, cb, autojunk=False).ratio()
     return r, full, len(ca), len(cb), "مضمون الوصف بعد طرح جمل القالب"
 
-def prompt_repeat(model, a, b):
+SAME_IMAGE_REF = re.compile(r"^\s*(?:same image as|reuse|use the same image)\s+([A-Za-z]*\d+[a-z]?)\.(?:jpg|jpeg|png|webp)", re.I)
+
+def image_ref(t):
+    m = SAME_IMAGE_REF.search(t or "")
+    return m.group(1).upper() if m else None
+
+def prompt_repeat(model, a, b, ida=None, idb=None):
+    """وصف يقول «same image as X» يعني إعادة الصورة نفسها: يُرفض إلا إذا قورن بالوصف X نفسه."""
+    ra, rb = image_ref(a), image_ref(b)
+    if ra or rb:
+        if ra and rb:
+            return ra != rb, 1.0, "إحالة إلى صورة سابقة"
+        ref, oid = (ra, idb) if ra else (rb, ida)
+        if oid is not None and str(oid).upper() == ref:
+            return False, 1.0, "إحالة إلى الوصف نفسه"
+        return True, 1.0, "الوصف يحيل إلى صورة سابقة («same image as») أي يعيد الصورة نفسها"
     r, full, na, nb, how = prompt_similarity(model, a, b)
     if min(na, nb) < PROMPT_MIN_WORDS:
         return full >= PROMPT_FULL_SIM, full, how
@@ -477,7 +492,7 @@ def check_prompts(proj, film, res, exclude_films=()):
     for i, (k, t) in enumerate(P):
         best = None
         for r in arch:
-            rep, s, how = prompt_repeat(model, t, r["text"])
+            rep, s, how = prompt_repeat(model, t, r["text"], k, r["id"])
             if best is None or s > best[0]:
                 best = (s, r, how)
             if rep:
@@ -489,7 +504,7 @@ def check_prompts(proj, film, res, exclude_films=()):
                                  "التشابه": round(s, 3), "القرار": "رفض", "الإصلاح": "وصف جديد بمشهد وتكوين مختلفين"})
         for j in range(i):
             k2, t2 = P[j]
-            rep, s, how = prompt_repeat(model, t, t2)
+            rep, s, how = prompt_repeat(model, t, t2, k, k2)
             if rep:
                 hits += 1
                 res.rejects.append("وصف الصورة %s يشبه وصف الصورة %s في الفلم نفسه (التشابه %.2f). الإصلاح: غيّر مشهد إحداهما وتكوينها." % (k, k2, s))
