@@ -80,6 +80,9 @@ def load_blocks(root: Path) -> list[dict]:
     return out
 
 
+EXEMPT: list[dict] = []  # مواضع أعفاها استثناء الكلام المنقول في آخر جمع للأذكار
+
+
 def mentions(blocks: list[dict]) -> list[dict]:
     """كل ذكر يستلزم صيغة، سواء كُتبت الصيغة في النص أم لا."""
     g = hg.Guard()
@@ -89,6 +92,13 @@ def mentions(blocks: list[dict]) -> list[dict]:
                       "text": strip_honorifics(b["text"]), "spoken": True})
     found = hg.check_items(items, g)
     by_line = {b["line"]: b for b in blocks}
+    EXEMPT.clear()
+    for v in hg.LAST_EXEMPT:
+        v = dict(v)
+        b = by_line.get(v["line"])
+        v["block"] = b["id"] if b else ""
+        v["file"] = "صوت: " + str(v["block"])
+        EXEMPT.append(v)
     out = []
     for v in found:
         b = by_line.get(v["line"])
@@ -565,6 +575,7 @@ def require_spoken(root: Path) -> None:
     except ImportError as e:
         raise AsrUnavailable("تعذّر تحميل أداة التفريغ (%s). التثبيت: %s" % (e, ASR_INSTALL))
     hg.append_log(log_rows(root.name, bad, unsure, n))
+    hg.append_log(hg.exempt_log_rows(root.name, EXEMPT, "نطق"))
     if bad:
         f = bad[0]
         raise ValueError("حارس نطق الصيغ رفض %d موضعًا؛ أولها الكتلة %s [%s] «%s»، المطلوب نطق «%s»؛ أعد توليد الكتلة"
@@ -589,6 +600,9 @@ def main(argv=None) -> int:
     bad, unsure, n = run(root, Path(a.transcript) if a.transcript else None)
     if not a.no_log:
         hg.append_log(log_rows(a.film or root.name, bad, unsure, n))
+        hg.append_log(hg.exempt_log_rows(a.film or root.name, EXEMPT, "نطق"))
+    for v in EXEMPT:
+        print("◦ مُعفى (كلام منقول — %s): الكتلة %s «%s»" % (v["exempt_reason"], v["block"], v["name"]))
     report(bad, unsure)
     if bad or (a.strict_unsure and unsure):
         print("⛔ حارس نطق الصيغ: %d موضعًا لم تُنطق فيه الصيغة، و%d غير محسوم، من %d ذكرًا" % (len(bad), len(unsure), n))
