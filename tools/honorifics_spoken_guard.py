@@ -4,7 +4,7 @@
 بعد توليد الصوت وقبل المونتاج، وقبل النشر:
   1) يجمع من نص الكتل المنطوق (blocks.json، وإلا script.md) كل ذكر للنبي ﷺ أو لصحابي أو لعَلَم،
      بقواعد tools/honorifics_guard.py نفسها وقوائمها، بعد حذف الصيغ المكتوبة حتى تُحصى المواضع التي كُتبت فيها الصيغة.
-  2) يفرّغ صوت كل كتلة audio/<id>.wav، أو الصوت النهائي، بأداة التفريغ المحلية (faster-whisper)، مع حفظ النتيجة
+  2) يفرّغ صوت كل كتلة audio/<id>.wav، أو الصوت النهائي، بأداة التفريغ المحلية (openai-whisper small، على مقاطع مقطوعة عند السكوت)، مع حفظ النتيجة
      وإعادة استعمالها ما دامت بصمة الصوت لم تتغير.
   3) يطابق كلمات النص المسموع بكلمات التفريغ، ويفحص ما بعد كل اسم: هل نُطقت الصيغة المطلوبة.
      يتسامح مع أخطاء التفريغ المعتادة (صلى/صلّى/صلا، عنه/عنهو، رحمه/رحمت، سقوط كلمة «وسلم» مع بقاء «صلى الله عليه»…).
@@ -211,18 +211,47 @@ _MODEL = None
 def model():
     global _MODEL
     if _MODEL is None:
-        from faster_whisper import WhisperModel
+        import whisper
         name = os.environ.get("HONORIFICS_ASR_MODEL", "small")
-        _MODEL = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("HONORIFICS_ASR_THREADS", "4")))
+        _MODEL = whisper.load_model(name, device="cpu")
     return _MODEL
 
 
+def _quiet_cut(audio, sr: int, target: float) -> float:
+    a = max(0, int((target - 2) * sr))
+    b = min(len(audio), int((target + 2) * sr))
+    win = int(0.3 * sr)
+    best, bv = target, 1e9
+    s = a
+    while s < b - win:
+        v = float(abs(audio[s:s + win]).mean())
+        if v < bv:
+            bv, best = v, (s + win / 2) / sr
+        s += int(0.05 * sr)
+    return best
+
+
 def transcribe(path: Path) -> list[dict]:
-    segs, _ = model().transcribe(decode(path), language="ar", beam_size=5, word_timestamps=True)
+    """تفريغ على مقاطع قصيرة مقطوعة عند مواضع السكوت.
+    جُرّب على صوت فلم مؤتة كاملًا: faster-whisper (small وmedium) أسقط مقاطع طويلة ومعظم صيغ الصلاة،
+    أما openai-whisper small على مقاطع نحو 25 ثانية ففرّغ الفلم كاملًا وأثبت صيغ الصلاة الإحدى عشرة كلها."""
+    import whisper
+    audio = decode(path)
+    sr = 16000
+    chunk = float(os.environ.get("HONORIFICS_ASR_CHUNK", "25"))
+    dur = len(audio) / sr
+    bounds = [0.0]
+    while bounds[-1] + chunk < dur - 5:
+        bounds.append(_quiet_cut(audio, sr, bounds[-1] + chunk))
+    bounds.append(dur)
+    m = model()
     words = []
-    for s in segs:
-        for w in s.words or []:
-            words.append({"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)})
+    for s0, s1 in zip(bounds, bounds[1:]):
+        r = m.transcribe(audio[int(s0 * sr):int(s1 * sr)], language="ar", fp16=False,
+                         word_timestamps=True, condition_on_previous_text=False)
+        for seg in r["segments"]:
+            for w in seg.get("words", []):
+                words.append({"w": w["word"].strip(), "s": round(w["start"] + s0, 2), "e": round(w["end"] + s0, 2)})
     return words
 
 
