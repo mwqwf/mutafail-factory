@@ -617,7 +617,16 @@ def stitch(items: list[dict]) -> list[dict]:
 
 
 def check_items(items: list[dict], guard: Guard | None = None) -> list[dict]:
+    """الإخلالات بعد استثناء الكلام المنقول (قرار المالك). الإعفاءات الأخيرة في LAST_EXEMPT."""
+    global LAST_EXEMPT
     guard = guard or Guard()
+    found = _check_items_raw(items, guard)
+    kept, exempt = split_quoted(items, found, guard.p)
+    LAST_EXEMPT = exempt
+    return kept
+
+
+def _check_items_raw(items: list[dict], guard: Guard) -> list[dict]:
     out = []
     for it in stitch(items):
         text = it["text"]
@@ -655,6 +664,123 @@ def check_items(items: list[dict], guard: Guard | None = None) -> list[dict]:
 def check_project(root: Path) -> list[dict]:
     return check_items(collect(Path(root)))
 
+
+
+# ---------- الكلام المنقول (قرار المالك: «لا، يُستثنى الكلام المنقول») ----------
+# النداء أو الذكر داخل كلام منقول عن قائله لا يُشترط بعده الصلاة ولا الترضي ولا الترحم.
+# الكلام المنقول: ما بين «» أو "" أو “” المغلقة، أو كتلة منطوقة دورها دور اقتباس،
+# أو ما يلي فعل قول متبوعًا بنقطتين «فقال:» في الكتلة نفسها، أو الكتلة التالية مباشرة لكتلة تنتهي بفعل قول ونقطتين.
+# الاقتباس غير المغلق لا يُعفي شيئًا، وللامتداد حد أقصى حتى لا تنجو كتلة سردية طويلة.
+# آخر الإعفاءات في LAST_EXEMPT ليُسجَّل.
+LAST_EXEMPT: list[dict] = []
+
+SPEECH_WORDS = r"(?:و|ف)?(?:قال|قالت|قالوا|يقول|تقول|قلت|قلنا|نادى|نادت|صاح|صاحت|أجاب|أجابت|بقوله|بقولها|بقولهم|قوله|قولهم)"
+SPEECH_COLON_RX = re.compile(r"(?:^|[\s،.…؟!])" + SPEECH_WORDS + r"(?:\s+[^\s:：،.؟!]+){0,4}\s*[:：]\s*")
+ENDS_SPEECH_RX = re.compile(r"(?:^|\s)" + SPEECH_WORDS + r"(?:\s+\S+){0,4}\s*[:：]$")
+QUOTE_ROLE_LETTERS = {"E", "C"}  # حرفا الاقتباس والإنشاد في script.md، ويقابلهما Q وP في blocks.json
+
+
+def _role_is_quote(role: str, quote_roles: set) -> bool:
+    r = (role or "").strip()
+    return bool(r) and (r in quote_roles or r.split(":")[0] in quote_roles or r in QUOTE_ROLE_LETTERS)
+
+
+def _quote_spans(text: str, max_chars: int) -> list:
+    spans = []
+    for op, cl in (("«", "»"), ("“", "”")):
+        i = 0
+        while True:
+            a = text.find(op, i)
+            if a < 0:
+                break
+            b = text.find(cl, a + 1)
+            if b < 0:
+                break  # غير مغلق: لا يُعفي ما بعده
+            if b - a - 1 <= max_chars:
+                spans.append((a + 1, b))
+            i = b + 1
+    pos = [m.start() for m in re.finditer('"', text)]
+    for k in range(0, len(pos) - 1, 2):
+        if pos[k + 1] - pos[k] - 1 <= max_chars:
+            spans.append((pos[k] + 1, pos[k + 1]))
+    return spans
+
+
+def _ends_with_speech_colon(text: str) -> bool:
+    return bool(ENDS_SPEECH_RX.search(norm(text.rstrip())))
+
+
+def quoted_reason(by_key: dict, order: list, key, start: int, end: int, rules: dict):
+    cfg = rules.get("quoted_speech_exemption", {})
+    if not cfg.get("enabled", True):
+        return None
+    max_chars = int(cfg.get("max_quote_chars", 600))
+    quote_roles = set(rules.get("quote_roles", []))
+    it = by_key[key]
+    text = it["text"]
+    spoken = bool(it.get("spoken", False))
+    if spoken and _role_is_quote(it.get("role", ""), quote_roles):
+        return "كتلة كلام منقول (دور %s)" % it.get("role", "")
+    for a, b in _quote_spans(text, max_chars):
+        if a <= start and end <= b:
+            return "داخل علامتي اقتباس"
+    for m in SPEECH_COLON_RX.finditer(text):
+        if start >= m.end() and start - m.end() <= max_chars:
+            return "بعد فعل قول ونقطتين"
+    if spoken and cfg.get("next_block_after_speech", True):
+        idx = order.index(key) if key in order else -1
+        if idx > 0:
+            prev = by_key[order[idx - 1]]
+            if prev.get("file") == it.get("file") and prev.get("spoken", False) \
+                    and _ends_with_speech_colon(prev["text"]) and len(text) <= max_chars:
+                return "الكتلة التالية لفعل قول ونقطتين"
+    return None
+
+
+def split_quoted(items: list, found: list, rules: dict) -> tuple:
+    by_key, order = {}, []
+    for it in stitch(items):
+        key = (it["file"], it["line"])
+        if key not in by_key:
+            by_key[key] = it
+            order.append(key)
+        for ln, a, b in it.get("spans") or []:
+            k2 = (it["file"], ln)
+            if k2 not in by_key:
+                sub = dict(it)
+                sub["text"] = it["text"][a:b]
+                by_key[k2] = sub
+                order.append(k2)
+    kept, exempt = [], []
+    for v in found:
+        key = (v.get("file"), v.get("line"))
+        why = None
+        if key in by_key and "start" in v:
+            src = by_key[key]["text"]
+            st = v["start"]
+            en = min(v.get("end", st), len(src))
+            if st <= len(src):
+                why = quoted_reason(by_key, order, key, st, en, rules)
+        if why:
+            v = dict(v)
+            v["exempt_reason"] = why
+            exempt.append(v)
+        else:
+            kept.append(v)
+    return kept, exempt
+
+
+def exempt_log_rows(film: str, exempt: list, guard_name: str) -> list:
+    now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    rows = []
+    for v in exempt:
+        rows.append({"التاريخ": now, "الفلم": film, "الملف": v.get("file", ""), "السطر": v.get("line", ""),
+                     "الجملة": v.get("sentence", ""), "الاسم": v.get("name", ""),
+                     "النوع": KIND_AR.get(v.get("kind", ""), v.get("kind", "")),
+                     "الصيغة_المطلوبة": v.get("required", ""),
+                     "القرار": "مُعفى (%s): كلام منقول — %s" % (guard_name, v.get("exempt_reason", "")),
+                     "الإصلاح": ""})
+    return rows
 
 # ---------- السجل ----------
 def log_path() -> Path:
@@ -757,6 +883,7 @@ class Blocked(Exception):
 
 def require_clean(root: Path) -> None:
     v = check_project(Path(root))
+    append_log(exempt_log_rows(Path(root).name, LAST_EXEMPT, "نص"))
     if v:
         f = v[0]
         raise ValueError("حارس الصلاة والترضي والترحم رفض %d موضعًا؛ أولها %s:%s «%s» — %s، المطلوب «%s»"
@@ -810,6 +937,9 @@ def main(argv=None) -> int:
         print(fmt(v))
     if not a.no_log:
         append_log(log_rows(a.film or root.name, vs, len(items)))
+        append_log(exempt_log_rows(a.film or root.name, LAST_EXEMPT, "نص"))
+    for v in LAST_EXEMPT:
+        print("◦ مُعفى (كلام منقول — %s): %s:%s «%s»" % (v["exempt_reason"], v["file"], v["line"], v["name"]))
     if a.suggest:
         w = suggest_project(root, Path(a.suggest), vs)
         print("اقتراح الإصلاح كُتب في %s (الأصل لم يُمسّ، والقرار لكاتب النص): %d ملفًا" % (a.suggest, len(w)))
