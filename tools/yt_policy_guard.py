@@ -381,6 +381,15 @@ def check_film_distinct(proj: str, reels_only: bool) -> None:
         raise Blocked("G11", str(e.code))
 
 
+def check_honorifics(proj: str) -> None:
+    """G13 — أمر المالك 2026-12-16: الصلاة على النبي ﷺ والترضي عن الصحابة والترحم على أعلام أهل السنة، قبل النشر."""
+    import honorifics_guard as hgd
+    try:
+        hgd.require_clean(proj)
+    except ValueError as e:
+        raise Blocked("G13", str(e))
+
+
 def check_fingerprint(proj: str, video_s: float | None = None) -> None:
     """G12 — أمر المالك 2026-12-14: بصمة المالك ظاهرة على الشاشة بالصورة الخفيفة، قبل الإنتاج وعند الرفع."""
     import fingerprint_guard as fg
@@ -407,6 +416,8 @@ def plan(proj: str, meta: dict) -> None:
         raise Blocked("G4", "publish.json بلا topic")
     reels_only = bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"))
     check_film_distinct(proj, reels_only)
+    if proj:
+        check_honorifics(proj)
     if not reels_only:
         check_title_variety(proj)
     if not reels_only:
