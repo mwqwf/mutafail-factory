@@ -32,6 +32,7 @@ LOG = Path(os.environ.get("MUTAFAIL_UNIQUENESS_LOG") or (ROOT / "ops" / "guards"
 STRICT_P, STRICT_D = 8, 10        # مرشح قوي بالبصمتين
 LOOSE_P, LOOSE_D = 16, 20         # مرشح واسع
 MIN_RATIO, MIN_INL = 0.45, 40     # نسبة التطابقات الهندسية المتسقة وعددها (SIFT + homography)
+CONT_INL = 25                    # إطاران متتاليان من اللقطة المتحركة نفسها إذا بلغ عدد التطابقات الهندسية هذا الحد
 LOOSE_GC = 0.70                  # ارتباط الصورة بعد المحاذاة للمرشح الواسع
 SAME_SHOT_GAP = 6.0              # ثانيتان متتاليتان أو تفصل بينهما لقطة متصلة واحدة
 CARD_IOU, CARD_COV = 0.55, 0.85  # بطاقتا رقّ: نص مختلف إذا قلّ التطابق عن هذين
@@ -233,7 +234,8 @@ def _continuous(a, b):
     if AI.ham(a.p, b.p) <= 12 and AI.ham(a.d, b.d) <= 14:
         return True
     m = pair_metrics((a.f, a.bgr), (b.f, b.bgr))
-    return m["inl"] >= MIN_INL and m["ratio"] >= MIN_RATIO
+    # الحركة والتقريب داخل اللقطة يخفضان نسبة التطابقات المتسقة، لكن عددها يبقى كبيرًا؛ القطع يخفضه إلى قرب الصفر
+    return m["inl"] >= CONT_INL
 
 def shot_ids(frames):
     """رقم اللقطة لكل إطار: اللقطة المتصلة تشمل الحركة والتقريب داخلها، وتنتهي عند القطع."""
