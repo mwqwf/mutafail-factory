@@ -34,7 +34,7 @@ LOOSE_P, LOOSE_D = 16, 20         # مرشح واسع
 MIN_RATIO, MIN_INL = 0.45, 40     # نسبة التطابقات الهندسية المتسقة وعددها (SIFT + homography)
 LOOSE_GC = 0.70                  # ارتباط الصورة بعد المحاذاة للمرشح الواسع
 SAME_SHOT_GAP = 6.0              # ثانيتان متتاليتان أو تفصل بينهما لقطة متصلة واحدة
-CARD_IOU, CARD_COV = 0.50, 0.85  # بطاقتا رقّ: نص مختلف إذا قلّ التطابق عن هذين
+CARD_IOU, CARD_COV = 0.55, 0.85  # بطاقتا رقّ: نص مختلف إذا قلّ التطابق عن هذين
 PROMPT_SIM, PROMPT_MIN_WORDS = 0.90, 8
 PROMPT_FULL_SIM = 0.985
 AUDIO_CORR, AUDIO_MIN_SEC = 0.65, 3.0
@@ -226,13 +226,20 @@ def candidate_pairs(Q, R, same_list):
         out.append((int(i), int(j)))
     return out
 
+def _continuous(a, b):
+    """إطاران متتاليان من اللقطة المتحركة نفسها: بصمة قريبة أو تطابق هندسي متسق بين الإطارين."""
+    if a.blank or b.blank:
+        return a.blank and b.blank
+    if AI.ham(a.p, b.p) <= 12 and AI.ham(a.d, b.d) <= 14:
+        return True
+    m = pair_metrics((a.f, a.bgr), (b.f, b.bgr))
+    return m["inl"] >= MIN_INL and m["ratio"] >= MIN_RATIO
+
 def shot_ids(frames):
-    """رقم اللقطة لكل إطار: إطاران متتاليان في اللقطة نفسها إذا تشابها بالبصمة."""
+    """رقم اللقطة لكل إطار: اللقطة المتصلة تشمل الحركة والتقريب داخلها، وتنتهي عند القطع."""
     ids = [0] * len(frames)
     for k in range(1, len(frames)):
-        a, b = frames[k - 1], frames[k]
-        same = (not a.blank and not b.blank and AI.ham(a.p, b.p) <= 12 and AI.ham(a.d, b.d) <= 14) or (a.blank and b.blank)
-        ids[k] = ids[k - 1] if same else ids[k - 1] + 1
+        ids[k] = ids[k - 1] if _continuous(frames[k - 1], frames[k]) else ids[k - 1] + 1
     return ids
 
 def connected_same_shot(frames, shots, i, j):
@@ -455,7 +462,7 @@ def load_archive(exclude=()):
         if r["film"] in exclude:
             continue
         arch.append(Img(r["film"], r["k"], images[r["film"]][r["k"]], t=r["t"], p=AI.s2h(r["p"]), d=AI.s2h(r["d"]),
-                        blank=r["blank"], card=r["card"]))
+                        blank=r["blank"]))
     return arch
 
 def check_prompts(proj, film, res, exclude_films=()):

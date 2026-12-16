@@ -199,7 +199,7 @@ def card_feats(im_bgr):
 
 def is_card(im_bgr):
     c = card_feats(im_bgr)
-    return bool(c and c["rect"] >= 0.88 and c["dark_out"] >= 0.45 and c["aspect"] >= 2.8 and 0.15 <= c["f"] <= 0.45)
+    return bool(c and c["rect"] >= 0.70 and c["dark_out"] >= 0.45 and c["aspect"] >= 2.3 and 0.15 <= c["f"] <= 0.45)
 
 def _paper_mask(im):
     cv2 = _cv()
