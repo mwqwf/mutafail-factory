@@ -408,6 +408,8 @@ def plan(proj: str, meta: dict) -> None:
     reels_only = bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"))
     check_film_distinct(proj, reels_only)
     if not reels_only:
+        check_title_variety(proj)
+    if not reels_only:
         check_fingerprint(proj)
     check_rights(proj)
     check_policy_gates(proj)
@@ -444,6 +446,7 @@ def after_upload(svc, channel_id: str, vid: str, title: str, topic: str, short: 
     if proj and not short:
         import film_distinct_guard
         film_distinct_guard.record(proj, vid)
+        record_title_variety(proj, vid, channel_id)
     if short:
         sl = load_shorts()
         sl.setdefault(channel_id, []).append({"id": vid, "title": title, "script": short.get("script", ""),
@@ -459,3 +462,29 @@ if __name__ == "__main__":
         plan(sys.argv[2], json.load(io.open(os.path.join(sys.argv[2], "publish.json"), encoding="utf-8")))
     else:
         raise SystemExit("الاستعمال: yt_policy_guard.py policies | plan PROJECT")
+
+def check_title_variety(proj: str) -> None:
+    """أمر المالك 2026-12-16: تنوّع صيغة العنوان وافتتاح الوصف وترتيبه عن الأفلام المرفوعة، يعاد فحصه قبل الرفع."""
+    import title_variety_guard as tvg
+    try:
+        res = tvg.run_project(tvg.Path(proj))
+    except tvg.Blocked as e:
+        raise Blocked("G12", str(e))
+    bad = [r for r in res if not r["ok"]]
+    if bad:
+        msg = " | ".join(("العنوان" if r["kind"] == "title" else "الوصف") + ": " + "؛ ".join(r["reasons"])
+                         + " — الصيغ المتاحة: " + "، ".join(r["suggested_forms"]) for r in bad)
+        raise Blocked("G12", "تنوّع العناوين والأوصاف: " + msg)
+
+
+def record_title_variety(proj: str, vid: str, channel_id: str) -> None:
+    """بعد رفع الفلم: يُلحق عنوانه ووصفه بسجل المطابقة."""
+    import datetime as _dt
+    import title_variety_guard as tvg
+    try:
+        title, desc, channel, _ = tvg.project_meta(tvg.Path(proj))
+        if channel_id == "UC7owFa1Z0P8vv5tSzhRYfPw":
+            channel = "hikayat"
+        tvg.record(vid, channel, title, desc, _dt.date.today().isoformat())
+    except Exception as e:  # التسجيل لا يُفشل رفعًا تمّ، لكنه يُطبع
+        print("⚠️ تعذّر تسجيل العنوان والوصف في سجل التنوّع:", e, flush=True)
