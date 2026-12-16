@@ -260,6 +260,14 @@ def _sents(t):
 class PromptModel:
     def __init__(self, boiler):
         self.boiler = set(boiler)
+    def fit(self, texts, boiler_min=4):
+        """يضيف جمل القالب المتكررة داخل أوصاف الفلم نفسه (إعداد المكان والحقبة) إلى جمل القالب."""
+        import collections
+        df = collections.Counter()
+        for t in texts:
+            df.update({x.strip().lower() for x in _sents(t)})
+        self.boiler |= {x for x, c in df.items() if c >= boiler_min}
+        return self
     def content(self, t):
         out = []
         for s in _sents(t):
@@ -480,6 +488,7 @@ def check_prompts(proj, film, res, exclude_films=()):
         return
     bp = INDEX / "boilerplate.json"
     model = PromptModel(json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else [])
+    model.fit([t for _, t in P])
     arch = [r for r in AI.load_prompts(INDEX) if r["film"] not in exclude_films]
     hits = 0
     for k, t in P:
