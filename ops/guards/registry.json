@@ -348,10 +348,10 @@
     [
      "tools/yt_policy_guard.py",
      "check_title_variety(proj)"
-     ]
     ]
-   },
-   {
+   ]
+  },
+  {
    "name": "honorifics_guard",
    "stage": "ما قبل الإنتاج وقبل النشر: الصلاة على النبي ﷺ عند كل ذكر له (كاملة في النص المنطوق)، والترضي عن الصحابة، والترحم على أعلام المسلمين من أهل السنة، و«عليه السلام» للأنبياء الآخرين (أمر المالك 2026-12-16)",
    "callers": [
@@ -362,6 +362,20 @@
     [
      "tools/yt_policy_guard.py",
      "hgd.require_clean(proj)"
+    ]
+   ]
+  },
+  {
+   "name": "honorifics_spoken_guard",
+   "stage": "بعد توليد الصوت وقبل المونتاج وقبل النشر: الصلاة على النبي ﷺ والترضي عن الصحابة والترحم على الأعلام تُنطق في الصوت ولا يُكتفى بكتابتها؛ تفريغ متسامح، وعند الرفض تُذكر الكتلة والتوقيت والاسم والصيغة الناقصة ويُعاد توليد الكتلة (أمر المالك)",
+   "callers": [
+    [
+     "tools/mont_hybrid.py",
+     "honorifics_spoken_guard.require_spoken("
+    ],
+    [
+     "tools/yt_policy_guard.py",
+     "hsg.require_spoken(proj)"
     ]
    ]
   }
