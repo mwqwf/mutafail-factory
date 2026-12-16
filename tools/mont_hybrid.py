@@ -5,6 +5,7 @@
 ⛔ لا موسيقى ولا آلات ولا أبواق نغمية: المؤثّرات طبيعية CC0، وطبقة المحيط إلزامية (أمر 2026-11-22).
 وصوتُ Kling لا يدخل إلا إن اجتاز sfx_gate (clips/<id>.ok). الارتطام الثقيل يُشتق إن غاب الحقل slam."""
 import json, os, sys, glob, random, subprocess as sp
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cards, envpaths, kb3d, kinetic, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
 import battlemap   # خريطة المعركة الحيّة: حقل map في اللقطة (أمر المالك 2026-10-04، بحث الإبهار §١)
@@ -18,6 +19,12 @@ SFX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 P = lambda *a: os.path.join(PROJ, *a)
 WORK = P('work'); SEG = os.path.join(WORK, 'seg'); os.makedirs(SEG, exist_ok=True)
 blocks = [b for b in json.load(open(P('blocks.json'), encoding='utf-8')) if not b.get('reel_only')]
+# أمر المالك: الصلاة على النبي ﷺ والترضي والترحم تُنطق ولا يُكتفى بكتابتها — فحص الصوت قبل المونتاج
+import honorifics_spoken_guard
+try:
+    honorifics_spoken_guard.require_spoken(Path(PROJ))
+except (ValueError, FileNotFoundError) as _e:
+    raise SystemExit('⛔ حارس نطق الصيغ منع المونتاج: %s' % _e)
 shots = json.load(open(P('shots.json'), encoding='utf-8'))
 # ⭐ فحص بصري مبكر للمقاطع الحيّة قبل المونتاج (أمر المالك 2026-11-22)
 if os.path.isdir(P('clips')) and os.environ.get('SKIP_CLIP_POLICY') != '1':

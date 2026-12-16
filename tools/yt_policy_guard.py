@@ -390,6 +390,15 @@ def check_honorifics(proj: str) -> None:
         raise Blocked("G13", str(e))
 
 
+def check_honorifics_spoken(proj: str) -> None:
+    """G14 — أمر المالك: الصيغ تُنطق ولا يُكتفى بكتابتها؛ فحص الصوت قبل النشر."""
+    import honorifics_spoken_guard as hsg
+    try:
+        hsg.require_spoken(proj)
+    except (ValueError, FileNotFoundError) as e:
+        raise Blocked("G14", str(e))
+
+
 def check_fingerprint(proj: str, video_s: float | None = None) -> None:
     """G12 — أمر المالك 2026-12-14: بصمة المالك ظاهرة على الشاشة بالصورة الخفيفة، قبل الإنتاج وعند الرفع."""
     import fingerprint_guard as fg
@@ -418,6 +427,7 @@ def plan(proj: str, meta: dict) -> None:
     check_film_distinct(proj, reels_only)
     if proj:
         check_honorifics(proj)
+        check_honorifics_spoken(proj)
     if not reels_only:
         check_title_variety(proj)
     if not reels_only:
