@@ -364,6 +364,24 @@
      "hgd.require_clean(proj)"
     ]
    ]
+  },
+  {
+   "name": "asset_uniqueness_guard",
+   "stage": "قبل التوليد (الأوصاف)، وبعد التوليد قبل المونتاج (الصور)، وقبل الرفع (الفلم أو الريل النهائي صورةً وصوتًا): لا صورة مكررة داخل الفلم ولا صورة أو وصف من فلم سابق، ولا صوت محيط أو مؤثر متطابق متصل 3 ثوانٍ فأكثر؛ الفهرس ops/asset_index والسجل ops/guards/asset_uniqueness_log.jsonl (أمر المالك 2026-12-16)",
+   "callers": [
+    [
+     "tools/preproduction_gate.py",
+     "asset_uniqueness_guard.py"
+    ],
+    [
+     "tools/premont.py",
+     "asset_uniqueness_guard.py"
+    ],
+    [
+     "tools/production_review.py",
+     "asset_uniqueness_guard.require_export("
+    ]
+   ]
   }
  ],
  "pending": [
