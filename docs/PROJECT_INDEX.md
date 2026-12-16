@@ -10,12 +10,12 @@
 | `.agents/` | 38 |
 | `.github/` | 45 |
 | `assets/` | 61 |
-| `docs/` | 6 |
-| `ops/` | 941 |
+| `docs/` | 7 |
+| `ops/` | 1005 |
 | `payload/` | 9 |
 | `skill/` | 19 |
 | `thumbnails/` | 36 |
-| `tools/` | 226 |
+| `tools/` | 230 |
 
 ## سير العمل (42)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
@@ -67,4 +67,4 @@
 `arabic-digest-and-x` (مركزية) · `arabic-text-integrity` (مركزية) · `engineering-discipline` (مركزية) · `mutafail-factory` (مركزية) · `mwqwf-workflow` (مركزية)
 
 ## وثائق `docs/`
-[`NOW.md`](NOW.md) · [`OWNER_AUDIT_2026-10-02.md`](OWNER_AUDIT_2026-10-02.md) · [`PROJECT_STATE.md`](PROJECT_STATE.md)
+[`ASSET_UNIQUENESS.md`](ASSET_UNIQUENESS.md) · [`NOW.md`](NOW.md) · [`OWNER_AUDIT_2026-10-02.md`](OWNER_AUDIT_2026-10-02.md) · [`PROJECT_STATE.md`](PROJECT_STATE.md)

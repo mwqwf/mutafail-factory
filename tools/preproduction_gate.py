@@ -40,7 +40,8 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "data/reel_originality_rules.json", "film_distinct_guard.py", "yt_policy_guard.py",
          "fingerprint_guard.py", "queue_contract_guard.py", "image_prompts.py",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
-         "honorifics_guard.py", "data/honorifics_rules.json")
+         "honorifics_guard.py", "data/honorifics_rules.json",
+         "asset_uniqueness_guard.py", "asset_index.py")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -119,6 +120,8 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("honorifics_guard", *_run([HERE / "honorifics_guard.py", root])))
     # أمر المالك 2026-12-14: لا يُدفع طابور صور بلا شرط قبول لكل صورة، ولا مصغرات وعناوين بلا دليل وتمايز
     out.append(("queue_contract_guard", *_run([HERE / "queue_contract_guard.py", root])))
+    # أمر المالك 2026-12-16: لا وصف صورة مكرر داخل الفلم أو من فلم سابق (قبل أي توليد)
+    out.append(("asset_uniqueness_guard", *_run([HERE / "asset_uniqueness_guard.py", root, "--stage", "prompts"])))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
     return out
