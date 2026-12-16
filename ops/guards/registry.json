@@ -348,6 +348,20 @@
     [
      "tools/yt_policy_guard.py",
      "check_title_variety(proj)"
+     ]
+    ]
+   },
+   {
+   "name": "honorifics_guard",
+   "stage": "ما قبل الإنتاج وقبل النشر: الصلاة على النبي ﷺ عند كل ذكر له (كاملة في النص المنطوق)، والترضي عن الصحابة، والترحم على أعلام المسلمين من أهل السنة، و«عليه السلام» للأنبياء الآخرين (أمر المالك 2026-12-16)",
+   "callers": [
+    [
+     "tools/preproduction_gate.py",
+     "HERE / \"honorifics_guard.py\""
+    ],
+    [
+     "tools/yt_policy_guard.py",
+     "hgd.require_clean(proj)"
     ]
    ]
   }
