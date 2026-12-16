@@ -208,9 +208,30 @@ def decode(path: Path):
 _MODEL = None
 
 
+ASR_INSTALL = "python3 -m pip install --user openai-whisper"
+
+
+class AsrUnavailable(ValueError):
+    """أداة التفريغ غير متاحة في بيئة التشغيل؛ يُرفض الفحص برسالة واضحة ولا يُتجاوز."""
+
+
+def ensure_asr() -> None:
+    """يتحقق من وجود openai-whisper قبل التفريغ، وإلا يرفض بسبب واضح وأمر التثبيت."""
+    import importlib.util
+    try:
+        ok = importlib.util.find_spec("whisper") is not None and importlib.util.find_spec("torch") is not None
+    except (ImportError, ValueError):
+        ok = False
+    if not ok:
+        raise AsrUnavailable(
+            "أداة التفريغ openai-whisper غير مثبّتة في بيئة تشغيل المصنع (%s)، فلا يمكن التحقق من نطق الصيغ في الصوت. "
+            "التثبيت: %s" % (sys.executable, ASR_INSTALL))
+
+
 def model():
     global _MODEL
     if _MODEL is None:
+        ensure_asr()
         import whisper
         name = os.environ.get("HONORIFICS_ASR_MODEL", "small")
         _MODEL = whisper.load_model(name, device="cpu")
@@ -467,7 +488,7 @@ def log_rows(film: str, bad: list[dict], unsure: list[dict], checked: int) -> li
                      "الصيغة_المطلوبة": v["required"], "التوقيت": v.get("time", ""),
                      "المسموع": v.get("heard", ""),
                      "القرار": "غير محسوم (نطق): " + v["problem"],
-                     "الإصلاح": "استمع إلى الكتلة %s" % v["block"]})
+                     "الإصلاح": "استمع إلى الكتلة %s، فإن لم تُسمع الصيغة فأعد توليد الكتلة" % v["block"]})
     if not rows:
         rows.append({"التاريخ": now, "الفلم": film, "الملف": "صوت", "السطر": "", "الجملة": "", "الاسم": "",
                      "النوع": "", "الصيغة_المطلوبة": "", "القرار": "سليم (نطق)", "الإصلاح": "", "مواضع_مفحوصة": checked})
@@ -513,20 +534,47 @@ def report(bad, unsure) -> None:
         print("    الجملة: %s\n    الإصلاح: أعد توليد الكتلة %s" % (v["sentence"], v["block"]))
     for v in unsure:
         print("؟ الكتلة %s [%s] «%s»: %s — المسموع: %s" % (v["block"], v.get("time", ""), v["name"], v["problem"], v.get("heard", "")))
+        print("    الإصلاح: استمع إلى الكتلة %s، فإن لم تُسمع الصيغة فأعد توليد الكتلة" % v["block"])
+
+
+def has_audio(root: Path, blocks: list[dict]) -> bool:
+    if blocks and all(block_audio(root, b["id"]) for b in blocks):
+        return True
+    return final_audio(root) is not None
 
 
 def require_spoken(root: Path) -> None:
+    """يرفض ValueError إن لم تُنطق صيغة، أو بقي موضع غير محسوم، أو غاب الصوت مع وجود ذكر يستلزم صيغة،
+    أو غابت أداة التفريغ. لا يعود بلا فحص إلا إذا لم يكن في النص ذكر يستلزم صيغة."""
     root = Path(root)
-    if not (root / "blocks.json").exists() and not (root / "script.md").exists():
+    if not any((root / n).exists() for n in ("blocks.json", "script.md", "script.txt")):
         return
-    if not any((root / "audio").glob("*")) if (root / "audio").is_dir() else final_audio(root) is None:
-        return  # لم يُولَّد الصوت بعد
-    bad, unsure, n = run(root)
+    blocks = load_blocks(root)
+    mens = mentions(blocks)
+    if not mens:
+        return
+    if not has_audio(root, blocks):
+        f = mens[0]
+        raise ValueError(
+            "حارس نطق الصيغ: في النص %d ذكرًا يستلزم صيغة (أولها الكتلة %s «%s»، المطلوب نطق «%s») ولا يوجد صوت "
+            "audio/<id>.wav ولا صوت نهائي، فلا يمكن التحقق من النطق. الإصلاح: ولّد صوت الكتل ثم أعد الفحص"
+            % (len(mens), f.get("block", ""), f["name"], f.get("required", "")))
+    ensure_asr()
+    try:
+        bad, unsure, n = run(root)
+    except ImportError as e:
+        raise AsrUnavailable("تعذّر تحميل أداة التفريغ (%s). التثبيت: %s" % (e, ASR_INSTALL))
     hg.append_log(log_rows(root.name, bad, unsure, n))
     if bad:
         f = bad[0]
         raise ValueError("حارس نطق الصيغ رفض %d موضعًا؛ أولها الكتلة %s [%s] «%s»، المطلوب نطق «%s»؛ أعد توليد الكتلة"
                          % (len(bad), f["block"], f.get("time", ""), f["name"], f["required"]))
+    if unsure:
+        f = unsure[0]
+        raise ValueError(
+            "حارس نطق الصيغ: %d موضعًا غير محسوم لا يُعرف من التفريغ هل نُطقت فيه الصيغة؛ أولها الكتلة %s [%s] «%s» (%s). "
+            "الإصلاح: استمع إلى الكتلة %s، فإن لم تُسمع الصيغة فأعد توليد الكتلة"
+            % (len(unsure), f["block"], f.get("time", ""), f["name"], f["problem"], f["block"]))
 
 
 def main(argv=None) -> int:
@@ -535,7 +583,7 @@ def main(argv=None) -> int:
     ap.add_argument("--film")
     ap.add_argument("--transcript")
     ap.add_argument("--no-log", action="store_true")
-    ap.add_argument("--strict-unsure", action="store_true")
+    ap.add_argument("--strict-unsure", action="store_true", help="مهمل: غير المحسوم يمنع دائمًا")
     a = ap.parse_args(argv)
     root = Path(a.project)
     bad, unsure, n = run(root, Path(a.transcript) if a.transcript else None)

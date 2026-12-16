@@ -52,6 +52,54 @@ class SpokenTest(unittest.TestCase):
         self.assertEqual(len(bad), 1)
         self.assertEqual(bad[0]["required"], "رحمه الله")
 
+    def test_no_audio_with_mentions_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "blocks.json").write_text(json.dumps([{"id": "b_001", "role": "S",
+                "text": "قال رسول الله صلى الله عليه وسلم."}], ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(ValueError) as cm:
+                g.require_spoken(root)
+            self.assertIn("لا يوجد صوت", str(cm.exception))
+
+    def test_missing_asr_library_rejected_clearly(self):
+        orig = g.ensure_asr
+        def boom():
+            raise g.AsrUnavailable("openai-whisper غير مثبّتة. التثبيت: " + g.ASR_INSTALL)
+        g.ensure_asr = boom
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                (root / "blocks.json").write_text(json.dumps([{"id": "b_001", "role": "S",
+                    "text": "قال رسول الله صلى الله عليه وسلم."}], ensure_ascii=False), encoding="utf-8")
+                (root / "audio").mkdir()
+                (root / "audio" / "b_001.wav").write_bytes(b"RIFF")
+                with self.assertRaises(ValueError) as cm:
+                    g.require_spoken(root)
+                self.assertIn("pip install", str(cm.exception))
+        finally:
+            g.ensure_asr = orig
+
+    def test_unsure_blocks(self):
+        # الاسم لا يظهر في التفريغ إطلاقًا ولا سياق يحدده: غير محسوم، ويجب أن يمنع
+        orig_run, orig_asr = g.run, g.ensure_asr
+        g.ensure_asr = lambda: None
+        g.run = lambda root, transcript=None: ([], [{"block": "b_001", "line": 1, "name": "خالد", "kind": "companion",
+                                                     "required": "رضي الله عنه", "sentence": "سار خالد.",
+                                                     "problem": "لم يُعثر على الاسم في التفريغ"}], 1)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                (root / "blocks.json").write_text(json.dumps([{"id": "b_001", "role": "S",
+                    "text": "سار خالد رضي الله عنه."}], ensure_ascii=False), encoding="utf-8")
+                (root / "audio").mkdir()
+                (root / "audio" / "b_001.wav").write_bytes(b"RIFF")
+                with self.assertRaises(ValueError) as cm:
+                    g.require_spoken(root)
+                self.assertIn("غير محسوم", str(cm.exception))
+                self.assertIn("استمع إلى الكتلة", str(cm.exception))
+        finally:
+            g.run, g.ensure_asr = orig_run, orig_asr
+
 
 if __name__ == "__main__":
     unittest.main()
