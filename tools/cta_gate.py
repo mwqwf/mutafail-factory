@@ -7,6 +7,12 @@
 ومن تشخيص 2026-11-27: تفشل البوّابة إن وعد السيناريو بفيلم مقبل، أو وُضع جسر
 الحلقة التالية في آخر 15٪ فقط (موضعه بين 40٪ و55٪).
 
+ثوابت التشويق لا تُخفَّف (أمر المالك 2026-12-17): النداء بعد الدقيقة
+الرابعة وفي نافذة 45–65٪ من الفيلم، والجسر في 40–55٪. المتغير هو الموضع
+داخل النافذة من فيلم إلى فيلم (تناوبه ضد آخر فيلمين في حارس التمايز).
+إن وُجد film_plan.json وجب أن يحمل cta_position_pct وbridge_position_pct
+داخل نافذتيهما، وأن يقع الموضع الفعلي في النص داخل النافذة أيضًا.
+
 الاستعمال: python tools/cta_gate.py <مجلد_المشروع>
 الخروج 1 عند المانع. إن قصر تقدير المدّة عن أربع دقائق فلا يُطلب الحضور.
 """
@@ -48,6 +54,9 @@ BRIDGE = re.compile(
     r"بقية السلسلة|قائمة (?:التشغيل|السلسلة))"
 )
 BRIDGE_TAIL = 0.15
+# نافذتا الموضع (٪ من مدة الفيلم): ثابتان، والموضع داخلهما هو المتغير
+CTA_WINDOW_PCT = (45.0, 65.0)
+BRIDGE_WINDOW_PCT = (40.0, 55.0)
 
 
 def is_cta(text: str) -> bool:
@@ -67,9 +76,39 @@ def starts_of(film: list[dict]) -> tuple[dict, float]:
     return start, t
 
 
-def check_blocks(blocks: list[dict]) -> tuple[list[str], list[str]]:
+def check_plan_positions(plan: dict | None) -> list[str]:
+    """موضعا النداء والجسر المخططان في film_plan.json داخل نافذتيهما.
+
+    plan=None (لا ملف خطة) لا يفرض شيئًا هنا؛ وُجدت خطة وجب الحقلان.
+    """
+    if plan is None:
+        return []
+    if not isinstance(plan, dict):
+        return ["film_plan.json تالف: ليس كائنًا"]
+    errs = []
+    for key, (lo, hi), label in (
+        ("cta_position_pct", CTA_WINDOW_PCT, "النداء"),
+        ("bridge_position_pct", BRIDGE_WINDOW_PCT, "الجسر"),
+    ):
+        if key not in plan:
+            errs.append("film_plan.json بلا %s: موضع %s المخطط يجب أن يكون بين %.0f٪ و%.0f٪" % (key, label, lo, hi))
+            continue
+        try:
+            value = float(plan[key])
+        except (TypeError, ValueError):
+            errs.append("%s في film_plan.json ليس رقمًا: %r" % (key, plan[key]))
+            continue
+        if isinstance(plan[key], bool) or not lo <= value <= hi:
+            errs.append(
+                "موضع %s المخطط %.1f٪ خارج نافذته %.0f–%.0f٪ (ثابت تشويق لا يُخفَّف)"
+                % (label, value, lo, hi)
+            )
+    return errs
+
+
+def check_blocks(blocks: list[dict], plan: dict | None = None) -> tuple[list[str], list[str]]:
     """وجود النداء بعد الدقيقة الرابعة وغيابه قبلها. الزمن تقديرٌ من الكلمات."""
-    errs, warns = [], []
+    errs, warns = check_plan_positions(plan), []
     film = film_blocks(blocks)
     if not film:
         return errs, warns
@@ -104,15 +143,12 @@ def check_blocks(blocks: list[dict]) -> tuple[list[str], list[str]]:
                 % (b["id"], n, CTA_MAX_WORDS)
             )
 
-    mid = total / 2.0
-    lo, hi = max(NO_ASK_BEFORE, mid * 0.70), min(total - 20.0, mid * 1.30)
-    if lo >= hi:
-        lo, hi = NO_ASK_BEFORE, total
-    if not any(lo <= start[b["id"]] <= hi for b in late):
-        t0 = start[late[0]["id"]]
-        warns.append(
-            "نداء الاشتراك عند ≈%.0f ث، والموضع المطلوب نحو الوسط بعد الدقيقة الرابعة (نحو %.0f ث)"
-            % (t0, mid)
+    lo_pct, hi_pct = CTA_WINDOW_PCT
+    if not any(lo_pct <= 100.0 * start[b["id"]] / total <= hi_pct for b in late):
+        pct = 100.0 * start[late[0]["id"]] / total
+        errs.append(
+            "نداء الاشتراك عند ≈%.0f٪ من الفيلم، خارج نافذته %.0f–%.0f٪ بعد الدقيقة الرابعة (ثابت تشويق لا يُخفَّف)"
+            % (pct, lo_pct, hi_pct)
         )
     return errs, warns
 
@@ -145,10 +181,11 @@ def check_promise_and_bridge(blocks: list[dict]) -> tuple[list[str], list[str]]:
                 "يُنقل الجسر والبطاقة إلى ما بين 40٪ و55٪ من الفيلم"
             )
         elif not any(
-            0.40 * total <= start[b["id"]] <= 0.55 * total for b in bridges
+            BRIDGE_WINDOW_PCT[0] / 100.0 * total <= start[b["id"]] <= BRIDGE_WINDOW_PCT[1] / 100.0 * total
+            for b in bridges
         ):
-            warns.append(
-                "جسر الحلقة خارج النطاق 40٪–55٪: الموضع الملزم في منتصف الفيلم تقريباً"
+            errs.append(
+                "جسر الحلقة خارج النطاق 40٪–55٪: الموضع الفعلي يجب أن يقع داخل نافذته (ثابت تشويق لا يُخفَّف)"
             )
     return errs, warns
 
@@ -161,8 +198,23 @@ def load_blocks(proj: str) -> list[dict]:
         return json.load(f)
 
 
+def load_plan(proj: str) -> tuple[dict | None, str | None]:
+    p = os.path.join(proj, "film_plan.json")
+    if not os.path.exists(p):
+        return None, None
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f), None
+    except (OSError, json.JSONDecodeError) as e:
+        return None, "film_plan.json تالف: %s" % e
+
+
 def check_proj(proj: str) -> tuple[list[str], list[str]]:
-    return check_blocks(load_blocks(proj))
+    plan, plan_err = load_plan(proj)
+    errs, warns = check_blocks(load_blocks(proj), plan)
+    if plan_err:
+        errs.insert(0, plan_err)
+    return errs, warns
 
 
 def main(argv=None) -> int:

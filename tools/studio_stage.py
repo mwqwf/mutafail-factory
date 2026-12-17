@@ -18,7 +18,8 @@ studio_actions.json:
 
 الاستعمال:
   python tools/studio_stage.py plan               # ما يتم عبر المسار الآلي وما يتم عبر الاستوديو
-  python tools/studio_stage.py check PROJECT      # يفشل إن نُفّذت خطوة بلا طلب أو قبل الرفع الخاص
+  python tools/studio_stage.py check PROJECT      # يفشل إن نُفّذت خطوة بلا طلب أو قبل الرفع الخاص،
+                                                  # ويشغّل معه حارس البطاقات وشاشات النهاية وتنظيف الحذف
 """
 from __future__ import annotations
 
@@ -88,6 +89,16 @@ def check(data: dict, steps: dict | None = None, review: dict | None = None) -> 
     return errs
 
 
+def cards_guard_errors(ledger=None, registry=None, catalog=None, playlists=None) -> list[str]:
+    """قاعدة المالك 2026-12-17: شاشة النهاية اشتراك + الأفضل للمشاهد فقط،
+    والبطاقات بعدل بين الأنجح، ولا مرجع لفيديو محذوف في بطاقة أو قائمة
+    تشغيل أو شاشة نهاية أو وصف. بلا مدخلات يقرأ حالة ops/state/ الحقيقية."""
+    import cards_guard
+    if ledger is None:
+        ledger, registry, catalog, playlists = cards_guard.load_state()
+    return cards_guard.check(ledger, registry, catalog, playlists)
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if not argv or argv[0] == "plan":
@@ -103,9 +114,14 @@ def main(argv=None) -> int:
         p = Path(argv[1]) / "studio_actions.json"
         if not p.exists():
             print("لا خطوات استوديو مسجَّلة لهذه الحلقة (لم يطلبها المالك أو لم تبدأ)")
-            return 0
+            errs = cards_guard_errors()
+            for e in errs:
+                print("✗", e)
+            print("⛔ حارس البطاقات مخالف" if errs else "✅ حارس البطاقات نظيف")
+            return 1 if errs else 0
         import lexical_guard
         errs = check(json.loads(p.read_text(encoding="utf-8")), review=lexical_guard.load_review(Path(argv[1])))
+        errs += cards_guard_errors()
         for e in errs:
             print("✗", e)
         print("⛔ مرحلة الاستوديو مخالفة" if errs else "✅ مرحلة الاستوديو موثّقة ومطلوبة صراحة")

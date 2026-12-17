@@ -1,0 +1,128 @@
+{
+  "note": "قائمة تحقق ملزمة بعد كل حذف فيديو (قاعدة المالك 2026-12-17): تُنظَّف آثار المحذوف كلها، ولا يُغلق الحذف حتى تنجح كل البنود وينجح tools/cards_guard.py. الحذف نفسه done، وتنظيف الاستوديو يجري بالتوازي فبنوده pending_studio ولا يُدّعى إتمامها، وبنود المستودع pending حتى يحدّثها مسارها.",
+  "mandatory_checklist": [
+    {
+      "id": "playlists",
+      "label": "قوائم التشغيل: إزالة عنصر «فيديو محذوف» وكل عنصر للفيديو المحذوف من كل قائمة",
+      "where": "studio"
+    },
+    {
+      "id": "cards",
+      "label": "البطاقات: إزالة أو إعادة توجيه كل بطاقة هدفها الفيديو المحذوف، وتسجيلها في cards_ledger.json",
+      "where": "studio"
+    },
+    {
+      "id": "end_screens",
+      "label": "شاشات النهاية: لا عنصر يشير إلى المحذوف، وكل شاشة اشتراك + الأفضل للمشاهد فقط",
+      "where": "studio"
+    },
+    {
+      "id": "descriptions_links",
+      "label": "الأوصاف والروابط: حذف ذكر عنوان المحذوف ومعرّفه وروابط watch?v= له من أوصاف الأفلام الباقية",
+      "where": "studio"
+    },
+    {
+      "id": "pinned_comment",
+      "label": "التعليق المثبت: حذف أو تعديل كل تعليق مثبت يذكر المحذوف أو يربط به (حلقة سابقة/تالية)",
+      "where": "studio"
+    },
+    {
+      "id": "film_registry",
+      "label": "سجل الأفلام film_registry.json: تعليم الفيلم محذوفًا بتاريخه لا منشورًا",
+      "where": "repo"
+    },
+    {
+      "id": "metadata_catalog",
+      "label": "كتالوج البيانات published_metadata_catalog.json: إخراج المحذوف من العامة",
+      "where": "repo"
+    },
+    {
+      "id": "cards_ledger",
+      "label": "سجل البطاقات cards_ledger.json: تسجيل المحذوف في deleted_videos وإغلاق بطاقاته",
+      "where": "repo"
+    },
+    {
+      "id": "community_posts",
+      "label": "المجتمع/المنشورات: حذف أو تعديل كل منشور مجتمع يروّج للمحذوف أو يربط به",
+      "where": "studio"
+    },
+    {
+      "id": "guard_pass",
+      "label": "نجاح tools/cards_guard.py على الجرد الكامل بعد التنظيف",
+      "where": "repo"
+    }
+  ],
+  "status_values": {
+    "done": "أُنجز بدليل",
+    "pending_studio": "ينتظر تنفيذ الاستوديو الجاري بالتوازي",
+    "pending": "ينتظر تحديث ملفه في المستودع"
+  },
+  "deletions": [
+    {
+      "video_id": "xz6vw0XRBIY",
+      "title": "من هو الرجل الذي دخل حديقة الموت وحده؟ «ألقوني عليهم!»",
+      "aliases": [
+        "حديقة الموت"
+      ],
+      "deleted_at": "2026-12-17",
+      "channel": "history",
+      "checklist": {
+        "playlists": "pending_studio",
+        "cards": "pending_studio",
+        "end_screens": "pending_studio",
+        "descriptions_links": "pending_studio",
+        "pinned_comment": "pending_studio",
+        "film_registry": "pending",
+        "metadata_catalog": "pending",
+        "cards_ledger": "done",
+        "community_posts": "pending_studio",
+        "guard_pass": "pending"
+      },
+      "deletion_status": "done"
+    },
+    {
+      "video_id": "tmCR_aieXeA",
+      "title": "كيف مات ثلاثة ملوك في يومٍ واحد في معركة وادي المخازن؟",
+      "aliases": [
+        "وادي المخازن"
+      ],
+      "deleted_at": "2026-12-17",
+      "channel": "history",
+      "checklist": {
+        "playlists": "pending_studio",
+        "cards": "pending_studio",
+        "end_screens": "pending_studio",
+        "descriptions_links": "pending_studio",
+        "pinned_comment": "pending_studio",
+        "film_registry": "pending",
+        "metadata_catalog": "pending",
+        "cards_ledger": "done",
+        "community_posts": "pending_studio",
+        "guard_pass": "pending"
+      },
+      "deletion_status": "done"
+    },
+    {
+      "video_id": "AQW7phGZJUE",
+      "title": "في الولجة كمينٌ مخبوء، حتى «ظنّ الفريقان أنّ الصبر قد فرغ»",
+      "aliases": [
+        "الولجة"
+      ],
+      "deleted_at": "2026-12-17",
+      "channel": "history",
+      "checklist": {
+        "playlists": "pending_studio",
+        "cards": "pending_studio",
+        "end_screens": "pending_studio",
+        "descriptions_links": "pending_studio",
+        "pinned_comment": "pending_studio",
+        "film_registry": "pending",
+        "metadata_catalog": "pending",
+        "cards_ledger": "done",
+        "community_posts": "pending_studio",
+        "guard_pass": "pending"
+      },
+      "deletion_status": "done"
+    }
+  ]
+}
