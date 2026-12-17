@@ -11,7 +11,7 @@
 | `.github/` | 45 |
 | `assets/` | 61 |
 | `docs/` | 7 |
-| `ops/` | 1008 |
+| `ops/` | 1012 |
 | `payload/` | 9 |
 | `skill/` | 19 |
 | `thumbnails/` | 36 |
