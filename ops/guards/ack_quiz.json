@@ -15,7 +15,10 @@
     {"id": "upload_route", "q": "ما سير العمل الوحيد للرفع (اسم الملف)؟", "a": ["sealed-publish.yml", ".github/workflows/sealed-publish.yml"]},
     {"id": "women", "q": "هل تظهر صور النساء في أفلامنا؟ (نعم/لا)", "a": ["لا"]},
     {"id": "own_tools", "q": "إذا نقصت أداة أو حارس في المصنع فماذا تفعل؟ (اكتب: طلب دمج في المصنع)", "a": ["طلب دمج في المصنع", "فرع وطلب دمج في المصنع"]},
-    {"id": "preprod", "q": "ما الأداة التي يجب أن يجتازها السيناريو قبل أي توليد؟ (اسم الملف)", "a": ["tools/preproduction_gate.py", "preproduction_gate.py"]}
+    {"id": "preprod", "q": "ما الأداة التي يجب أن يجتازها السيناريو قبل أي توليد؟ (اسم الملف)", "a": ["tools/preproduction_gate.py", "preproduction_gate.py"]},
+    {"id": "media_repo", "q": "في أي مستودع تُحفظ وسائط كل فيلم غير المنشورة، وبأي نمط مجلد؟ (اكتب: yarmouk-media ومجلد باسم الفيلم)", "a": ["yarmouk-media ومجلد باسم الفيلم", "mwqwf/yarmouk-media ومجلد <slug>", "yarmouk-media/<slug>"]},
+    {"id": "tts_official_model", "q": "ما نموذج توليد الصوت الرسمي المعتمد بأمر المالك؟", "a": ["gemini-3.8-flash-tts"]},
+    {"id": "deviation_first", "q": "هل يجوز تبديل نموذج رسمي باحتياطه أو اختراع مستودع جديد لفيلم دون عرض الانحراف على المالك وأمره الصريح قبل التنفيذ؟ (نعم/لا)", "a": ["لا"]}
   ],
   "fingerprint_questions": 3
 }
