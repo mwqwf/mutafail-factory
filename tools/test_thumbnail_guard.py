@@ -207,6 +207,52 @@ class ThumbnailGuardTest(unittest.TestCase):
             tg.check_project(self.root)
         self.assertIn("مسلم وقور", str(ctx.exception))
 
+    def test_average_hash_similarity(self):
+        a = contrast_bars(self.root / "a.jpg")
+        b = contrast_bars(self.root / "b.jpg")  # التكوين نفسه
+        with Image.open(a) as im:
+            im.rotate(180).save(self.root / "flip.jpg", quality=95)
+        self.assertEqual(tg.hash_distance(tg.average_hash(a), tg.average_hash(b)), 0)
+        self.assertGreater(
+            tg.hash_distance(tg.average_hash(a), tg.average_hash(self.root / "flip.jpg")),
+            tg.AHASH_MAX_DISTANCE,
+        )
+        err = tg.check_against_previous(a, [b])
+        self.assertIsNotNone(err)
+        self.assertIn("بصمة إدراكية", err)
+        self.assertIsNone(tg.check_against_previous(a, [self.root / "flip.jpg"]))
+
+    def test_thumbnail_class_from_film_plan(self):
+        contrast_bars(self.root / "a.jpg")
+        contrast_bars(self.root / "b.jpg")
+        self.write_project([("a.jpg", None), ("b.jpg", None)], [["جاء مقيدا"], ["ردوه"]])
+        tg.check_project(self.root)  # بلا film_plan: لا فرض فئة هنا
+        for cls in tg.THUMBNAIL_CLASSES:
+            (self.root / "film_plan.json").write_text(
+                json.dumps({"thumbnail_class": cls}, ensure_ascii=False), encoding="utf-8")
+            tg.check_project(self.root)
+        (self.root / "film_plan.json").write_text(
+            json.dumps({"thumbnail_class": "وجه_بطل_قريب"}, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError) as ctx:
+            tg.check_project(self.root)
+        self.assertIn("غير معروفة", str(ctx.exception))
+        (self.root / "film_plan.json").write_text(json.dumps({}, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError) as ctx:
+            tg.check_project(self.root)
+        self.assertIn("thumbnail_class", str(ctx.exception))
+
+    def test_project_similar_to_previous_fails(self):
+        contrast_bars(self.root / "a.jpg")
+        contrast_bars(self.root / "b.jpg")
+        contrast_bars(self.root / "prev.jpg")
+        self.write_project([("a.jpg", None), ("b.jpg", None)], [["جاء مقيدا"], ["ردوه"]])
+        meta = json.loads((self.root / "thumbs.json").read_text(encoding="utf-8"))
+        meta["previous_thumbnails"] = ["prev.jpg"]
+        (self.root / "thumbs.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError) as ctx:
+            tg.check_project(self.root)
+        self.assertIn("بصمة إدراكية", str(ctx.exception))
+
     def test_opponent_face_cleared_passes(self):
         contrast_bars(self.root / "a.jpg")
         contrast_bars(self.root / "b.jpg")

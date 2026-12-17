@@ -14,6 +14,16 @@
   comparisons: [{at_s, dur_s, reports:[أ، ب], preferred, why, asset}]
   myth_segment: {at_s, dur_s, myth, why_dropped} أو null
   maps: [{at_s, dur_s, battle, movement, asset}]
+  early_visual: [{at_s, dur_s, kind}]  بصمة مرئية مبكرة قبل الدقيقة الثالثة
+    بلا أي نص مصدر: kind من (خريطة/تضاريس/وثيقة/مقارنة_مشهدين)، إلزامية
+    لصيغ تحقيق_روايات وإعادة_بناء_جغرافية وتحليل_قرار.
+
+ثوابت لا تُخفَّف (أمر المالك 2026-12-17): لا مصدر ولا منهج قبل الدقيقة
+الرابعة (بطاقة المصدر الصامتة بعدها كما هي)، والنص الصامت ≤4٪، وحكم
+الراوي F10 كما هو. الجديد: بصمة بصرية مبكرة بلا نص مصدر، ومجموع البصمة
+المرئية (بطاقات+مقارنات+خرائط+early_visual) ≥6٪ في الصيغ الثلاث،
+ومقارنة روايتين إلزامية لكل صيغة قبل قرار المراجعة 2027-01-10، وحد
+الخرائط ≤35٪ للصيغة الجغرافية و≤12٪ لغيرها.
 
 يُستدعى من preproduction_gate (قبل أي صوت أو صورة)، ومن yt_policy_guard (قبل الرفع، مع مدة
 الملف الفعلية ووجود كل بطاقة). لا خيار ولا متغير بيئة يتجاوزه.
@@ -22,6 +32,7 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import sys
@@ -40,8 +51,16 @@ COMPARE_MAX_S = 10.0
 MYTH_FROM = 0.60
 MYTH_MAX_S = 60.0
 MAPS_MAX_SHARE = 0.12
+MAPS_MAX_SHARE_GEO = 0.35    # الصيغة الجغرافية وحدها
 SILENT_MAX_SHARE = 0.04      # كل البطاقات والمقارنات معًا ≤ 4٪ من الفيلم
+VISUAL_MIN_SHARE = 0.06      # مجموع البصمة المرئية في الصيغ الثلاث ≥ 6٪
+EARLY_BEFORE_S = 180         # البصمة المبكرة قبل الدقيقة الثالثة
+REVIEW_DATE = dt.date(2027, 1, 10)
 INVESTIGATION = "تحقيق_روايات"
+GEO_FORMAT = "إعادة_بناء_جغرافية"
+EARLY_FORMATS = (INVESTIGATION, GEO_FORMAT, "تحليل_قرار")
+EARLY_KINDS = ("خريطة", "تضاريس", "وثيقة", "مقارنة_مشهدين")
+EARLY_SOURCE_KEYS = ("book", "source", "grade", "volume", "page", "title", "caption", "text")
 # F10 — تنبيه مساعد يوتيوب 2026-12-14: البطاقة الصامتة وحدها قد تُعدّ نصًا بلا تعليق.
 # فيقول الراوي حكم الرواية في جملة قصيرة من القصة، والبطاقة تعرض الكتاب والجزء والصفحة.
 # الحكم لا المصدر: ذكر المصادر بالصوت أطال بدر وشتّت (أمر 2026-10-03)، فيبقى ممنوعًا.
@@ -101,7 +120,8 @@ def _publish_meta(proj: Path) -> tuple[str, str]:
 
 
 def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
-          video_s: float | None = None, assets_root: Path | None = None) -> list[str]:
+          video_s: float | None = None, assets_root: Path | None = None,
+          today: dt.date | None = None) -> list[str]:
     """يرفع Blocked عند أول مخالفة، ويعيد ملخصًا عند النجاح."""
     if not isinstance(fp, dict):
         raise Blocked("F1", "fingerprint.json غائب أو تالف")
@@ -119,7 +139,35 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
             raise Blocked("F9", "مدة الملف %.0f ث تخالف المخطط %.0f ث؛ حدّث fingerprint.json على المونتاج" % (video_s, runtime))
         runtime = video_s
     investigation = _n(fmt) == _n(INVESTIGATION)
+    early_format = _n(fmt) in {_n(f) for f in EARLY_FORMATS}
+    geo_format = _n(fmt) == _n(GEO_FORMAT)
+    before_review = (today or dt.date.today()) < REVIEW_DATE
     silent = 0.0
+
+    # F11 — بصمة مرئية مبكرة قبل الدقيقة الثالثة، بلا نص مصدر (الثابت: لا مصدر قبل الرابعة)
+    early = fp.get("early_visual") or []
+    if early_format and not early:
+        raise Blocked("F11", "صيغة %s بلا early_visual: بصمة مرئية قبل الدقيقة الثالثة بلا نص مصدر إلزامية" % fmt)
+    early_total = 0.0
+    visual_spans: list[tuple[float, float]] = []
+    for e in early:
+        if not isinstance(e, dict):
+            raise Blocked("F11", "عنصر early_visual ليس كائنًا {at_s, dur_s, kind}")
+        at, d = _span(e, "F11", 2.0, 10.0)
+        early_kind = re.sub(r"\s+", "_", str(e.get("kind") or "").strip())
+        if early_kind == "وثيقة_بلا_عنوان":
+            early_kind = "وثيقة"
+        if early_kind not in EARLY_KINDS:
+            raise Blocked("F11", "نوع بصمة مبكرة «%s» غير معروف؛ الأنواع: %s" % (e.get("kind"), "، ".join(EARLY_KINDS)))
+        if at >= EARLY_BEFORE_S:
+            raise Blocked("F11", "بصمة مبكرة عند %.0f ث؛ مكانها قبل الدقيقة الثالثة" % at)
+        for key in EARLY_SOURCE_KEYS:
+            if str(e.get(key) or "").strip():
+                raise Blocked("F11", "بصمة مبكرة عند %.0f ث فيها %s: لا نص مصدر قبل الدقيقة الرابعة" % (at, key))
+        if at + d > runtime:
+            raise Blocked("F11", "بصمة مبكرة عند %.0f ث بعد نهاية الفيلم" % at)
+        early_total += d
+        visual_spans.append((at, at + d))
 
     # F2/F3 — بطاقة المصدر وحكمه في بطاقة صامتة واحدة
     cards = fp.get("source_cards") or []
@@ -146,6 +194,7 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
             raise Blocked("F3", "بطاقتان بينهما أقل من %d ث (عند %.0f)" % (CARD_SPACING_S, at))
         prev = at
         silent += d
+        visual_spans.append((at, at + d))
 
     # F10 — حكم البطاقة بصوت الراوي في جملة قصيرة
     vwords = 0
@@ -177,6 +226,8 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
     cmax = 4 if investigation else 2
     if investigation and not comps:
         raise Blocked("F5", "صيغة التحقيق بلا مقارنة روايات")
+    if before_review and not comps:
+        raise Blocked("F5", "لا مقارنة روايتين: إلزامية لكل صيغة قبل قرار المراجعة %s" % REVIEW_DATE.isoformat())
     if len(comps) > cmax:
         raise Blocked("F5", "أكثر من %d مقارنات" % cmax)
     for c in comps:
@@ -187,6 +238,7 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
         if at < OPENING_S:
             raise Blocked("F2", "مقارنة عند %.0f ث؛ لا منهج قبل الدقيقة الرابعة" % at)
         silent += d
+        visual_spans.append((at, at + d))
 
     # F6 — ما شاع ولم يثبت: بعد ذروة القصة، ولا نفي في العنوان
     myth = fp.get("myth_segment")
@@ -208,15 +260,35 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
         raise Blocked("F7", "فيلم معركة بلا خريطة خاصة بها")
     mtot = 0.0
     for m in maps:
-        _, d = _span(m, "F7")
+        at, d = _span(m, "F7")
         _need(m, ("battle", "movement"), "F7")
         mtot += d
-    if mtot > MAPS_MAX_SHARE * runtime:
-        raise Blocked("F7", "الخرائط %.0f ث أكثر من %d٪ من الفيلم" % (mtot, MAPS_MAX_SHARE * 100))
+        visual_spans.append((at, at + d))
+    maps_cap = MAPS_MAX_SHARE_GEO if geo_format else MAPS_MAX_SHARE
+    if mtot > maps_cap * runtime:
+        raise Blocked("F7", "الخرائط %.0f ث أكثر من %d٪ من الفيلم" % (mtot, maps_cap * 100))
 
     # F8 — خفّة المجموع
     if silent > SILENT_MAX_SHARE * runtime:
         raise Blocked("F8", "البطاقات والمقارنات %.0f ث أكثر من %d٪ من الفيلم" % (silent, SILENT_MAX_SHARE * 100))
+
+    # F11 — حد أدنى لمجموع البصمة المرئية في الصيغ الثلاث
+    # اتحاد الفترات لا مجموعها: التداخل لا يُحتسب مرتين نحو الحد الأدنى
+    visual_total = 0.0
+    span_end = None
+    for lo, hi in sorted(visual_spans):
+        if span_end is None or lo > span_end:
+            visual_total += hi - lo
+            span_end = hi
+        elif hi > span_end:
+            visual_total += hi - span_end
+            span_end = hi
+    if early_format and visual_total < VISUAL_MIN_SHARE * runtime:
+        raise Blocked(
+            "F11",
+            "مجموع البصمة المرئية %.0f ث (%.1f٪) دون %d٪ في صيغة %s: بطاقات ومقارنات وخرائط وبصمة مبكرة"
+            % (visual_total, 100.0 * visual_total / runtime, VISUAL_MIN_SHARE * 100, fmt),
+        )
 
     # F9 — عند النشر: كل بطاقة صُنعت فعلًا
     if assets_root is not None:
@@ -224,9 +296,15 @@ def check(fp: dict, fmt: str = "", title: str = "", description: str = "",
             a = str(e.get("asset") or "").strip()
             if not a or not (assets_root / a).is_file():
                 raise Blocked("F9", "عنصر عند %s ث بلا ملفه في الحلقة (asset)" % e.get("at_s"))
+        for e in early:
+            a = str(e.get("asset") or "").strip()
+            if a and not (assets_root / a).is_file():
+                raise Blocked("F9", "بصمة مبكرة عند %s ث ملفها المعلن غائب (asset)" % e.get("at_s"))
 
     return ["بطاقات مصدر: %d" % len(cards), "مقارنات: %d" % len(comps),
             "ما شاع: %s" % ("نعم" if myth else "لا"), "خرائط: %d" % len(maps),
+            "بصمة مبكرة: %d" % len(early),
+            "بصمة مرئية: %.1f٪" % (100.0 * visual_total / runtime),
             "زمن البطاقات: %.0f ث من %.0f" % (silent, runtime)]
 
 

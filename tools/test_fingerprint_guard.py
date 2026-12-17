@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """اختبارات حارس البصمة المرئية (أمر المالك 2026-12-14). لا شبكة ولا توليد."""
 import copy
+import datetime as dt
 import json
 import sys
 import tempfile
@@ -27,6 +28,9 @@ FP = {
                      "preferred": "أقل من خمسين ألفًا", "why": "المؤونة والطرق", "asset": "cards/c1.png"}],
     "myth_segment": {"at_s": 700, "dur_s": 45, "myth": "سلاسل الروم", "why_dropped": "لا سند لها"},
     "maps": [{"at_s": 300, "dur_s": 20, "battle": "اليرموك", "movement": "التفاف الخيل", "asset": "maps/m1.png"}],
+    # بصمة مبكرة بلا نص مصدر: 18 ث؛ المجموع المرئي 17+20+18=55/840 ≈ 6.5٪
+    "early_visual": [{"at_s": 60, "dur_s": 10, "kind": "خريطة"},
+                     {"at_s": 120, "dur_s": 8, "kind": "تضاريس"}],
 }
 TITLE = "كم كان جيش الروم في اليرموك؟"
 
@@ -90,7 +94,43 @@ class T(unittest.TestCase):
     def test_investigation_needs_comparison_and_myth(self):
         self.bad("F5", fp(comparisons=[]))
         self.bad("F6", fp(myth_segment=None))
-        self.ok(fp(comparisons=[], myth_segment=None), fmt="سرد_أحداث")
+        # بعد قرار المراجعة تعود المقارنة إلزامية للتحقيق وحده
+        self.ok(fp(comparisons=[], myth_segment=None), fmt="سرد_أحداث", today=dt.date(2027, 2, 1))
+
+    def test_comparison_mandatory_every_format_before_review(self):
+        for fmt in ("سرد_أحداث", "تحليل_قرار", "إعادة_بناء_جغرافية", "سيرة_شخصية"):
+            self.bad("F5", fp(comparisons=[]), fmt=fmt, today=dt.date(2026, 12, 20))
+
+    def test_early_visual_required_for_three_formats(self):
+        for fmt in ("تحقيق_روايات", "إعادة_بناء_جغرافية", "تحليل_قرار"):
+            self.bad("F11", fp(early_visual=[]), fmt=fmt)
+        f = fp(); del f["early_visual"]
+        self.bad("F11", f, fmt="تحليل_قرار")
+
+    def test_early_visual_rules(self):
+        # بعد الدقيقة الثالثة
+        self.bad("F11", fp(early_visual=[{"at_s": 200, "dur_s": 8, "kind": "خريطة"}]))
+        # نوع غير معروف
+        self.bad("F11", fp(early_visual=[{"at_s": 60, "dur_s": 8, "kind": "وجه"}]))
+        # نص مصدر مبكر ممنوع: الثابت لا مصدر قبل الدقيقة الرابعة
+        self.bad("F11", fp(early_visual=[{"at_s": 60, "dur_s": 8, "kind": "وثيقة", "book": "تاريخ الطبري"}]))
+        # وثيقة بلا عنوان كتاب مقبولة
+        self.ok(fp(early_visual=[{"at_s": 60, "dur_s": 10, "kind": "وثيقة_بلا_عنوان"},
+                                 {"at_s": 120, "dur_s": 8, "kind": "مقارنة مشهدين"}]))
+
+    def test_visual_minimum_six_percent(self):
+        # بصمة مبكرة قصيرة وخرائط قصيرة: المجموع دون 6٪
+        self.bad("F11", fp(early_visual=[{"at_s": 60, "dur_s": 2, "kind": "خريطة"}],
+                           maps=[{"at_s": 300, "dur_s": 5, "battle": "اليرموك",
+                                  "movement": "التفاف", "asset": "maps/m1.png"}]))
+
+    def test_maps_cap_by_format(self):
+        big = [{"at_s": 300, "dur_s": 168, "battle": "اليرموك", "movement": "التفاف",
+                "asset": "maps/m1.png"}]  # 20٪ من 840
+        self.bad("F7", fp(maps=big), fmt="تحقيق_روايات")
+        self.ok(fp(maps=big), fmt="إعادة_بناء_جغرافية")
+        huge = [dict(big[0], dur_s=336)]  # 40٪: فوق حد الجغرافية 35٪
+        self.bad("F7", fp(maps=huge), fmt="إعادة_بناء_جغرافية")
 
     def test_myth_too_early(self):
         self.bad("F6", fp(myth_segment={"at_s": 300, "dur_s": 30, "myth": "x", "why_dropped": "y"}))
@@ -100,7 +140,7 @@ class T(unittest.TestCase):
 
     def test_battle_needs_map(self):
         self.bad("F7", fp(maps=[]))
-        self.ok(fp(maps=[], kind="story"))
+        self.ok(fp(maps=[], kind="story"), fmt="سرد_أحداث")
 
     def test_heavy_total(self):
         comps = [dict(FP["comparisons"][0], at_s=300 + 60 * i, dur_s=10) for i in range(4)]

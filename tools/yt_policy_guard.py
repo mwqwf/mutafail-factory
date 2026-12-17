@@ -24,6 +24,12 @@
   G9  السياسات الحية: تُجلب صفحات السياسة الرسمية عند كل نشر وتقارن بآخر لقطة مراجَعة؛ أي تغيّر أو تعذّر جلب
       أو ops/policy/CHANGED.md غير مراجَع ⇒ لا نشر حتى تُراجَع (python tools/policy_watch.py ثم مراجعة الفرق).
   G10 التحقق بعد الرفع: حقل الأطفال يُقرأ من الخادم؛ وإن صُنّف للأطفال أُعيد خاصًا وفشل الشوط.
+  G11 تمايز الفيلم عن أفلام القناتين (film_distinct_guard) · G12 البصمة المرئية وتنوع العنوان/الوصف ·
+  G13/G14 الترضي والصلاة على النبي ﷺ مكتوبة ومنطوقة.
+  G15 وتيرة الأفلام الطويلة قبل قرار المراجعة (أمر المالك 2026-12-17): من 2026-12-17 إلى
+      2027-01-10 فيلم طويل كل ≥6 أيام، و≤3 أفلام طويلة في النافذة كلها، ولا نشر في
+      2027-01-07 إلى 2027-01-10 (آخر 72 ساعة قبل إعادة التقديم ويومها). تُفحص في plan()
+      من سجل الرفعات، ولا تمسّ حدود G3 العامة.
 
 الاستعمال من المسار: plan() في أول publish_youtube.main، وbefore_upload() قبل كل videos().insert،
 وafter_upload() بعده. اختبار tools/test_yt_policy_guard.py يفشل إن وُجد videos().insert في أي أداة لا تستدعي before_upload.
@@ -51,6 +57,12 @@ SHORT_SIM = 0.30
 SHORT_REPEAT_SIM = 0.60
 SHORTS_WEEK_CAP = 3
 DAY_CAP, WEEK_CAP = 1, 4
+# G15 — وتيرة الأفلام الطويلة قبل قرار المراجعة
+CADENCE_FROM = dt.date(2026, 12, 17)
+CADENCE_UNTIL = dt.date(2027, 1, 10)
+CADENCE_FREEZE_FROM = dt.date(2027, 1, 7)
+LONG_FILM_MIN_GAP_DAYS = 6
+LONG_FILM_MAX_BEFORE_REVIEW = 3
 TOPIC_DAYS = 14
 TITLE_SIM, DESC_SIM = 0.55, 0.60
 LICENSES = {"generated-by-us", "own-work", "cc0", "public-domain", "cc-by", "cc-by-sa", "licensed-contract"}
@@ -245,6 +257,81 @@ def load_ledger() -> dict:
     return json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {}
 
 
+# ---------- G15 وتيرة الأفلام الطويلة قبل قرار المراجعة ----------
+def _as_datetime(value) -> dt.datetime | None:
+    if isinstance(value, dt.datetime):
+        out = value
+    elif isinstance(value, dt.date):
+        out = dt.datetime(value.year, value.month, value.day)
+    elif isinstance(value, str) and value.strip():
+        out = _ts(value.strip())
+        if out is None:
+            try:
+                d = dt.date.fromisoformat(value.strip()[:10])
+            except ValueError:
+                return None
+            out = dt.datetime(d.year, d.month, d.day)
+    else:
+        return None
+    return out if out.tzinfo else out.replace(tzinfo=dt.timezone.utc)
+
+
+def check_long_film_cadence(publish_at, history=(), now: dt.datetime | None = None) -> None:
+    """G15: فيلم طويل كل ≥6 أيام، ≤3 قبل 2027-01-10 من 2026-12-17، تجميد 7–10 يناير.
+
+    history تواريخ أفلام طويلة سابقة (datetime/date/ISO). خارج نافذة
+    ما قبل المراجعة لا قيد من هذه القاعدة.
+    """
+    target = _as_datetime(publish_at) or now or dt.datetime.now(dt.timezone.utc)
+    if target.tzinfo is None:
+        target = target.replace(tzinfo=dt.timezone.utc)
+    day = target.date()
+    if day < CADENCE_FROM or day > CADENCE_UNTIL:
+        return
+    if day >= CADENCE_FREEZE_FROM:
+        raise Blocked(
+            "G15",
+            "لا نشر فيلم طويل في %s: تجميد آخر 72 ساعة قبل إعادة التقديم (%s إلى %s)"
+            % (day.isoformat(), CADENCE_FREEZE_FROM.isoformat(), CADENCE_UNTIL.isoformat()),
+        )
+    past = sorted(t for t in (_as_datetime(h) for h in history or ()) if t and t < target)
+    in_window = [t for t in past if CADENCE_FROM <= t.date() <= CADENCE_UNTIL]
+    if len(in_window) >= LONG_FILM_MAX_BEFORE_REVIEW:
+        raise Blocked(
+            "G15",
+            "بلغت الأفلام الطويلة %d قبل قرار المراجعة %s منذ %s: لا فيلم آخر قبل القرار"
+            % (LONG_FILM_MAX_BEFORE_REVIEW, CADENCE_UNTIL.isoformat(), CADENCE_FROM.isoformat()),
+        )
+    if past and target - past[-1] < dt.timedelta(days=LONG_FILM_MIN_GAP_DAYS):
+        raise Blocked(
+            "G15",
+            "آخر فيلم طويل في %s: الوتيرة قبل قرار المراجعة فيلم كل %d أيام على الأقل"
+            % (past[-1].date().isoformat(), LONG_FILM_MIN_GAP_DAYS),
+        )
+
+
+def long_film_history() -> list[dt.datetime]:
+    """تواريخ الأفلام الطويلة من سجل الرفعات، مستبعدة الشورتات المسجلة.
+
+    plan() لا يعرف قناة الرفع بعد، فيُقرأ السجل كله: أشدّ لا أخفّ.
+    """
+    short_ids = {
+        e.get("id")
+        for entries in load_shorts().values() if isinstance(entries, list)
+        for e in entries if isinstance(e, dict)
+    }
+    out = []
+    for entries in load_ledger().values():
+        if not isinstance(entries, list):
+            continue
+        for e in entries:
+            if isinstance(e, dict) and e.get("id") not in short_ids:
+                t = _as_datetime(e.get("at", ""))
+                if t:
+                    out.append(t)
+    return sorted(out)
+
+
 # ---------- G3 G4 G5 G6 ----------
 def check_against_channel(uploads: list[dict], channel_id: str, title: str, desc: str, topic: str,
                           now: dt.datetime | None = None, short: bool = False) -> None:
@@ -424,6 +511,11 @@ def plan(proj: str, meta: dict) -> None:
     if not (meta.get("topic") or meta.get("film", {}).get("topic")):
         raise Blocked("G4", "publish.json بلا topic")
     reels_only = bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"))
+    if not reels_only:
+        film_meta = meta.get("film") or {}
+        publish_at = (meta.get("publishAt") or meta.get("publish_at")
+                      or film_meta.get("publishAt") or film_meta.get("publish_at"))
+        check_long_film_cadence(publish_at, long_film_history())
     check_film_distinct(proj, reels_only)
     if proj:
         check_honorifics(proj)

@@ -37,8 +37,10 @@ INPUTS = ("script.md", "script_lines.txt", "blocks.json", "publish.json", "thumb
 TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json", "text_gate.py",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
          "policy_gate.py", "title_thumb_match_guard.py", "reel_originality_guard.py",
-         "data/reel_originality_rules.json", "film_distinct_guard.py", "yt_policy_guard.py",
-         "fingerprint_guard.py", "queue_contract_guard.py", "image_prompts.py",
+         "data/reel_originality_rules.json", "film_distinct_guard.py", "format_structures.py", "yt_policy_guard.py",
+         "fingerprint_guard.py", "cards_guard.py", "queue_contract_guard.py",
+         "../ops/state/film_registry.json", "../ops/state/cards_ledger.json",
+         "../ops/state/deletion_cleanup.json", "../ops/state/ypp_review.json", "image_prompts.py",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
          "honorifics_guard.py", "data/honorifics_rules.json",
          "asset_uniqueness_guard.py", "asset_index.py")

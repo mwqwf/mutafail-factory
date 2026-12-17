@@ -155,6 +155,61 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class LongFilmCadence(unittest.TestCase):
+    """G15: وتيرة الأفلام الطويلة قبل قرار المراجعة، دون مساس بـG3."""
+
+    def bad(self, publish_at, history=()):
+        with self.assertRaises(g.Blocked) as c:
+            g.check_long_film_cadence(publish_at, list(history))
+        self.assertIn("G15", str(c.exception))
+
+    def test_gap_six_days(self):
+        last = dt.datetime(2026, 12, 15, 19, 39, tzinfo=dt.timezone.utc)
+        self.bad("2026-12-20T18:00:00+00:00", [last])          # أقل من 6 أيام
+        g.check_long_film_cadence("2026-12-22T18:00:00+00:00", [last])  # ≥6 أيام
+
+    def test_max_three_before_review(self):
+        hist = ["2026-12-18T18:00:00+00:00", "2026-12-24T18:00:00+00:00",
+                "2026-12-30T18:00:00+00:00"]
+        self.bad("2027-01-05T18:00:00+00:00", hist)  # رابع قبل القرار ولو بفارق 6 أيام
+        # فيلمان في النافذة: الثالث جائز بفارق ≥6 أيام
+        g.check_long_film_cadence("2026-12-30T18:00:00+00:00", hist[:2])
+
+    def test_freeze_last_72_hours(self):
+        for day in ("2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"):
+            self.bad(day + "T18:00:00+00:00")
+        g.check_long_film_cadence("2027-01-06T18:00:00+00:00")
+        g.check_long_film_cadence("2027-01-11T18:00:00+00:00")  # بعد يوم إعادة التقديم
+
+    def test_outside_window_unrestricted_by_g15(self):
+        g.check_long_film_cadence("2026-12-16T18:00:00+00:00",
+                                  ["2026-12-15T18:00:00+00:00"])
+        g.check_long_film_cadence("2027-02-01T18:00:00+00:00",
+                                  ["2027-01-31T18:00:00+00:00"])
+
+    def test_plan_checks_cadence_from_ledger(self):
+        with tempfile.TemporaryDirectory() as d:
+            old_ledger, old_shorts = g.LEDGER, g.SHORTS_LEDGER
+            try:
+                g.LEDGER = Path(d) / "ledger.json"
+                g.SHORTS_LEDGER = Path(d) / "shorts.json"
+                g.LEDGER.write_text(json.dumps({"UC1": [
+                    {"id": "f1", "title": "فيلم", "topic": "س", "at": "2026-12-15T19:39:00+00:00"},
+                    {"id": "s1", "title": "شورت", "topic": "س", "at": "2026-12-21T18:00:00+00:00"},
+                ]}), encoding="utf-8")
+                g.SHORTS_LEDGER.write_text(json.dumps({"UC1": [{"id": "s1"}]}), encoding="utf-8")
+                # الشورت في السجل لا يُحسب فيلمًا طويلًا في الوتيرة
+                self.assertEqual(len(g.long_film_history()), 1)
+                with self.assertRaises(g.Blocked) as c:
+                    g.plan(d, {"topic": "موضوع", "publishAt": "2027-01-08T18:00:00+00:00"})
+                self.assertIn("G15", str(c.exception))
+                with self.assertRaises(g.Blocked) as c:
+                    g.plan(d, {"topic": "موضوع", "publishAt": "2026-12-20T18:00:00+00:00"})
+                self.assertIn("G15", str(c.exception))
+            finally:
+                g.LEDGER, g.SHORTS_LEDGER = old_ledger, old_shorts
+
+
 SCRIPT = ("حين وصل خبر الحصار إلى المدينة لم يكن في الحصن إلا مئة رجل، فأمر قائدهم بإشعال النيران على الأسوار كلها "
           "ليظن العدو أن الجيش كبير. وفي الصباح رأى العدو الدخان يملأ الأفق فتراجع دون قتال، ونجا الحصن بحيلة واحدة.")
 

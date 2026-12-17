@@ -1,0 +1,12 @@
+{
+  "note": "حالة مراجعة تحقيق الربح (YPP) لقناة المعارك؛ يقرؤها حارس الشورت S1 في tools/yt_policy_guard.py (قرار approved أو rejected بتاريخ لا يسبق إعادة التقديم).",
+  "channel": "history",
+  "monetization_rejected_at": "2026-12-11",
+  "rejection_reason": "محتوى عام أو متكرر (generic or repetitive content)",
+  "appeal_rejected_at": "2026-12-14",
+  "reapply_from": "2027-01-10",
+  "decision": null,
+  "decision_at": null,
+  "no_shorts_before_decision": true,
+  "rule": "لا شورت قبل قرار المراجعة بعد إعادة التقديم من 2027-01-10، وبعده بشروط الشورت التسعة S1–S9 فقط."
+}
