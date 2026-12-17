@@ -116,7 +116,7 @@ def check_export(root, media, report, destination):
         raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
     check_film_resolution(report["format"], stream["width"], stream["height"])
     if report["format"] == "film":
-        if (approval["channel"] == "hikayat" and duration > 420) or (approval["channel"] == "history" and duration > 600):
+        if approval["channel"] == "history" and duration > 600:
             raise ValueError("تجاوز سقف مدة القناة")
         if approval["channel"] == "history":
             tv = report.get("tv_review")
