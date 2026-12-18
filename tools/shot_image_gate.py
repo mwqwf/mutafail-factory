@@ -38,8 +38,10 @@ def main(proj, film=None):
         k = stem(s)
         if k in refs or not img(s): continue
         refs[k] = [feat(Image.open(img(s)))]
-        c = P('clips', k + '.mp4')
-        if os.path.exists(c):
+        c = next((p for p in dict.fromkeys((P('clips', s['id'] + '.mp4'), P('clips', k + '.mp4'))) if os.path.exists(p)), None)
+        if c is None:
+            errs.append('%s بلا مقطع (لا clips/%s.mp4 ولا clips/%s.mp4) — لا مراجع مقطع؛ يفشل الحارس ولا يكتفي بالصورة الثابتة' % (s['id'], s['id'], k))
+        if c:
             sp.run([FF, '-v', 'error', '-y', '-i', c, '-vf', 'fps=1,scale=192:-1', os.path.join(tmp, k + '_%02d.png')], check=True)
             refs[k] += [feat(Image.open(os.path.join(tmp, f))) for f in sorted(os.listdir(tmp)) if f.startswith(k + '_')]
     bad = 0
