@@ -507,7 +507,8 @@ def plan(proj: str, meta: dict) -> None:
     for r in meta.get("reels", []) or []:
         check_short_manifest(r.get("short"), r.get("title", ""), fs)
     if (meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")) and not meta.get("reels"):
-        ot (meta.get("topic") or meta.get("film", {}).get("topic")):
+        raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
+        if not (meta.get("topic") or meta.get("film", {}).get("topic")):
         raise Blocked("G4", "publish.json بلا topic")
     reels_only = bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"))
     if not reels_only:
