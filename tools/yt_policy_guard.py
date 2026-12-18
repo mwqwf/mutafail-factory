@@ -499,8 +499,7 @@ def plan(proj: str, meta: dict) -> None:
     """في أول publish_youtube.main قبل أي طلب."""
     for k in ("PRIVATE_ALL_BYPASS", "SKIP_POLICY", "GUARD_OFF"):
         if os.environ.get(k):
-            raise Blocked("G0", "متغير تجاوز %s مرفوض" % k)
-    fs = ""
+            raise Blocked("G0", "متغير تجاوز %s مرفوض" % k)    fs = ""
     for name in ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
@@ -519,7 +518,6 @@ def plan(proj: str, meta: dict) -> None:
     check_film_distinct(proj, reels_only)
     if proj:
         check_honorifics(proj)
-
     if not reels_only:
         check_title_variety(proj)
     if not reels_only:
