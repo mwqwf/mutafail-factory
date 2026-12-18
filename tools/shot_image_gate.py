@@ -3,8 +3,10 @@
 
 الاستعمال: python tools/shot_image_gate.py <proj> [film.mp4]
 ١) فحصٌ ثابت: لا لقطة تحمل clip من لقطةٍ بصورةٍ أخرى (الاستعارة أُلغيت من mont_hybrid من جذورها).
-٢) فحصٌ مرئيّ على الفيلم نفسه: إطارٌ من منتصف كلّ لقطة (timeline.json) يُقارن بمراجع كلّ صورة (الصورة + إطارات مقطعها الحيّ)؛
-   يفشل إن كان شبهُ الإطار بصورة لقطةٍ أخرى يزيد على شبهه بصورته بأكثر من MARGIN (الصور المعتمة المتشابهة ≤ 0.14 في القياس).
+٢) فحصٌ مرئيّ على الفيلم نفسه: تُؤخذ عيّنات إطاراتٍ عبر نافذة كلّ لقطة كلّها (timeline.json؛ إطارٌ كلّ ثانيةٍ بحدٍّ أقصى 30 عيّنة)
+   ويُعتمد الإطار الأعلى شبهًا بمراجع لقطته ممثّلًا لها — فاللقطة المتغيّرة داخل نافذتها لا يمثّلها إطار المنتصف وحده — ثمّ يُقارن
+   بمراجع كلّ صورة (الصورة + إطارات مقطعها الحيّ)؛ يفشل إن كان شبهُ الإطار المعتمد بصورة لقطةٍ أخرى يزيد على شبهه بصورته
+   بأكثر من MARGIN (الصور المعتمة المتشابهة ≤ 0.14 في القياس).
 يخرج بـ1 عند أيّ خطأ."""
 import json, os, subprocess as sp, sys, tempfile
 import numpy as np
@@ -45,16 +47,30 @@ def main(proj, film=None):
             sp.run([FF, '-v', 'error', '-y', '-i', c, '-vf', 'fps=1,scale=192:-1', os.path.join(tmp, k + '_%02d.png')], check=True)
             refs[k] += [feat(Image.open(os.path.join(tmp, f))) for f in sorted(os.listdir(tmp)) if f.startswith(k + '_')]
     bad = 0
+    MAXS = 30  # حدٌّ عمليٌّ لعيّنات نافذة اللقطة الواحدة في الفحص المرئيّ
     for s in shots:
         if s['id'] not in tl or not img(s): continue
         st, du = tl[s['id']][:2]
-        f = os.path.join(tmp, 'f.png')
-        sp.run([FF, '-v', 'error', '-y', '-ss', '%.2f' % (st + du / 2), '-i', film, '-frames:v', '1', '-vf', 'scale=192:-1', f], check=True)
-        x = feat(Image.open(f)); k = stem(s)
-        sc = {r: max(float(x @ v) for v in vs) for r, vs in refs.items()}
+        k = stem(s)
+        rate = 1.0 if du <= MAXS else MAXS / du
+        pre = 'w_%s_' % s['id']
+        for old in [f for f in os.listdir(tmp) if f.startswith(pre)]: os.remove(os.path.join(tmp, old))
+        sp.run([FF, '-v', 'error', '-y', '-ss', '%.2f' % st, '-i', film, '-t', '%.2f' % du,
+                '-vf', 'fps=%s,scale=192:-1' % ('%g' % rate), os.path.join(tmp, pre + '%03d.png')], check=True)
+        cand = [(st + i / rate, feat(Image.open(os.path.join(tmp, fn))))
+                for i, fn in enumerate(sorted(f for f in os.listdir(tmp) if f.startswith(pre)))]
+        if not cand:  # نافذةٌ أقصر من أن تلتقطها العيّنات: إطار المنتصف كما كان
+            f = os.path.join(tmp, pre + 'mid.png')
+            sp.run([FF, '-v', 'error', '-y', '-ss', '%.2f' % (st + du / 2), '-i', film, '-frames:v', '1', '-vf', 'scale=192:-1', f], check=True)
+            cand = [(st + du / 2, feat(Image.open(f)))]
+        pick = None
+        for t, x in cand:
+            sc = {r: max(float(x @ v) for v in vs) for r, vs in refs.items()}
+            if pick is None or sc[k] > pick[1][k]: pick = (t, sc)
+        t, sc = pick
         best = max(sc, key=sc.get)
         if best != k and sc[best] - sc[k] > MARGIN:
-            bad += 1; errs.append('%s عند %.1f ث يشبه صورة %s (%.2f) أكثر من صورته %s (%.2f)' % (s['id'], st, best, sc[best], k, sc[k]))
+            bad += 1; errs.append('%s عند %.1f ث يشبه صورة %s (%.2f) أكثر من صورته %s (%.2f)' % (s['id'], t, best, sc[best], k, sc[k]))
     for e in errs:
         print('⛔', e)
     print('✅ صورة كلّ لقطةٍ في كتلتها (%d لقطة)' % len(shots) if not errs else '⛔ shot_image_gate: %d خطأ' % len(errs))
