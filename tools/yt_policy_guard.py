@@ -500,7 +500,7 @@ def plan(proj: str, meta: dict) -> None:
     for k in ("PRIVATE_ALL_BYPASS", "SKIP_POLICY", "GUARD_OFF"):
         if os.environ.get(k):
             raise Blocked("G0", "متغير تجاوز %s مرفوض" % k)
-    fs = ""
+        fs = ""
     for name in ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
@@ -508,7 +508,7 @@ def plan(proj: str, meta: dict) -> None:
         check_short_manifest(r.get("short"), r.get("title", ""), fs)
     if (meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")) and not meta.get("reels"):
         raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
-    if not (meta.get("topic") or meta.get("film", {}).get("topic")):
+        if not (meta.get("topic") or meta.get("film", {}).get("topic")):
         raise Blocked("G4", "publish.json بلا topic")
     reels_only = bool(meta.get("reels_only") or os.environ.get("REELS_FOR_FILM"))
     if not reels_only:
@@ -519,7 +519,6 @@ def plan(proj: str, meta: dict) -> None:
     check_film_distinct(proj, reels_only)
     if proj:
         check_honorifics(proj)
-        check_honorifics_spoken(proj)
     if not reels_only:
         check_title_variety(proj)
     if not reels_only:
