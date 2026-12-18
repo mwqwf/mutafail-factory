@@ -390,7 +390,7 @@ jobs:
             ffmpeg -v error -y -i proj/film.mp4 -vf "fps=1/20,scale=320:-1,tile=6x5" -frames:v 3 out/sheet_%d.jpg
             cp proj/reels/*.mp4 out/ 2>/dev/null || true
             # الافتتاحية القصيرة تُرفع كاملة الجودة ليحكم المالك على حركة الراوي (الزلاقة 2026-09-28)
-            [ "$(stat -c%s proj/film.mp4)" -lt 150000000 ] && cp proj/film.mp4 out/film_full.mp4 || true
+            [ "$(stat -c%s proj/film.mp4)" -lt 1900000000 ] && cp proj/film.mp4 out/film_full.mp4 || true
           fi
           gh release view "$SLUG-out" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$SLUG-out" -R "$GITHUB_REPOSITORY" --draft --title "مخرجات $SLUG (مراجعة)" --notes "خاص — مسوّدة."
@@ -411,9 +411,9 @@ jobs:
         if: env.STAGE != 'audio' && hashFiles('proj/film.mp4') != ''
         run: |
           set -euo pipefail
-          mkdir -p pub/reels && cp proj/film.mp4 proj/publish.json pub/ && cp proj/reels/*.mp4 pub/reels/
+          mkdir -p pub/reels && cp proj/film.mp4 proj/publish.json pub/ && cp proj/reels/*.mp4 pub/reels/ 2>/dev/null || true
           cp proj/الفصول.txt pub/ 2>/dev/null || true
-          T=$(python -c "import json;print(json.load(open('proj/publish.json',encoding='utf-8')).get('thumb_main','thumbs/'+'$SLUG'+'-B.png'))")
+          T=$(python -c "import json,os;p=json.load(open('proj/publish.json',encoding='utf-8'));cands=[p.get('thumb_main')]+(['thumbs/'+p['film']['thumbnail']] if p.get('film',{}).get('thumbnail') else [])+['thumbs/'+'$SLUG'+'-B.png'];print(next((c for c in cands if c and os.path.isfile('proj/'+c)),cands[-1]))")
           python -c "from PIL import Image;Image.open('proj/$T').convert('RGB').save('pub/thumb-a.jpg',quality=92)"
           bash tools/seal.sh pub sealed && cd sealed && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS
           gh release view "$SLUG-payload" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
