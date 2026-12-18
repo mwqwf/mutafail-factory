@@ -8,6 +8,8 @@
   thrill_gate (التشويق)، cta_gate (نداء الاشتراك)، meta_gate (البيانات)، policy_gate text (السياسات)،
   title_thumb_match_guard (عنوان مستقل لكل مصغّرة)، reel_originality_guard (كل ريل قصة تامة غير مكرّرة)،
   film_distinct_guard (الفيلم مختلف جوهريًا عن كل أفلام القناتين: الصيغة والزاوية والبنية والمدة والعنوان والمصغّرة والوصف)،
+  honorifics_spoken_script (متطلبات حارس نطق الصيغ نفسه على نص السيناريو: كل ذكر يستلزم صيغة يجب أن تكون
+  صيغته مكتوبة بعده في النص قبل أي توليد، فلا يُكتشف نقصها عند المونتاج بعد توليد الصوت — أمر المالك 2026-12-18)،
   sources_not_in_film (لا مصدر في كلام الراوي)،
   sources_in_description (المصادر ودرجاتها في الوصف).
 وتكتب `preproduction_receipt.json` ببصمة كل مدخل نصي وكل أداة. يرفض `work_start.check`
@@ -42,7 +44,7 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "../ops/state/film_registry.json", "../ops/state/cards_ledger.json",
          "../ops/state/deletion_cleanup.json", "../ops/state/ypp_review.json", "image_prompts.py",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
-         "honorifics_guard.py", "data/honorifics_rules.json",
+         "honorifics_guard.py", "data/honorifics_rules.json", "honorifics_spoken_guard.py",
          "asset_uniqueness_guard.py", "asset_index.py")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
@@ -120,6 +122,9 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("fingerprint_guard", *_run([HERE / "fingerprint_guard.py", root])))
     # أمر المالك 2026-12-16: الصلاة على النبي ﷺ عند كل ذكر، والترضي عن الصحابة، والترحم على أعلام المسلمين
     out.append(("honorifics_guard", *_run([HERE / "honorifics_guard.py", root])))
+    # أمر المالك 2026-12-18: متطلبات حارس نطق الصيغ تُفرض على نص السيناريو نفسه قبل أي توليد؛
+    # ما لا يُكتب في النص لا يُنطق في الصوت، فلا يُكتشف النقص عند المونتاج بعد العمل الطويل
+    out.append(("honorifics_spoken_script", *_run([HERE / "honorifics_spoken_guard.py", root, "--script"])))
     # أمر المالك 2026-12-14: لا يُدفع طابور صور بلا شرط قبول لكل صورة، ولا مصغرات وعناوين بلا دليل وتمايز
     out.append(("queue_contract_guard", *_run([HERE / "queue_contract_guard.py", root])))
     # أمر المالك 2026-12-16: لا وصف صورة مكرر داخل الفلم أو من فلم سابق (قبل أي توليد)

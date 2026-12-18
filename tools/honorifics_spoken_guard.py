@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """حارس نطق الصلاة على النبي ﷺ والترضي والترحم — أمر المالك: «الصلاة على النبي صلى الله عليه وسلم والترحم يجب أن يُنطق، ولا يُكتفى فقط بكتابته».
 
+قبل أي توليد (أمر المالك 2026-12-18): يفحص هذا الحارس نفسه نصَّ السيناريو/الكتل (--script):
+كل ذكر سيطلبه عند المونتاج يجب أن تكون صيغته مكتوبة بعده في النص نفسه بصيغة يقبلها فاحص
+النطق نفسه، فيفشل السيناريو عند بوابة ما قبل الإنتاج لا عند المونتاج بعد توليد الصوت.
+
 بعد توليد الصوت وقبل المونتاج، وقبل النشر:
   1) يجمع من نص الكتل المنطوق (blocks.json، وإلا script.md) كل ذكر للنبي ﷺ أو لصحابي أو لعَلَم،
      بقواعد tools/honorifics_guard.py نفسها وقوائمها، بعد حذف الصيغ المكتوبة حتى تُحصى المواضع التي كُتبت فيها الصيغة.
@@ -13,6 +17,7 @@
 
 الاستعمال:
   python tools/honorifics_spoken_guard.py PROJECT [--film NAME] [--transcript JSON] [--no-log]
+  python tools/honorifics_spoken_guard.py PROJECT --script   # فحص النص المكتوب قبل أي توليد (تستدعيه بوابة ما قبل الإنتاج)
   --transcript: تفريغ محفوظ (قائمة مقاطع فيها words: [{w,s,e}]) بدل التفريغ، للتجربة على صوت نهائي.
 """
 from __future__ import annotations
@@ -109,6 +114,87 @@ def mentions(blocks: list[dict]) -> list[dict]:
         v["required"] = v.get("required", REQ.get(v["kind"], "")).split(" أو ")[0]
         out.append(v)
     return out
+
+
+# ---------- الفحص المبكر على نص السيناريو (قبل أي توليد) ----------
+def script_violations(blocks: list[dict]) -> list[dict]:
+    """كل ذكر سيطلبه حارس النطق عند المونتاج (mentions نفسها) وليست صيغته مكتوبة بعده
+    في نص السيناريو نفسه بصيغة يقبلها فاحص النطق نفسه (CHECK نفسها على رموز النص المكتوب).
+    ما لا يُكتب في النص لا يُنطق في الصوت، فيُرفض السيناريو هنا لا عند المونتاج."""
+    mens = mentions(blocks)
+    by_line = {b["line"]: b for b in blocks}
+    tok_maps = {}
+    for b in blocks:
+        n, imap = hg.normalize_with_map(b["text"])
+        tok_maps[b["line"]] = (hg.tokenize(n, b["text"], imap), imap)
+    starts: dict[int, list[int]] = {}
+    resolved = []
+    for v in mens:
+        b = by_line.get(v["line"])
+        if b is None:
+            continue
+        toks, imap = tok_maps[v["line"]]
+        idx = None
+        for k, t in enumerate(toks):
+            if imap[t.s] <= v["start"] < imap[t.e - 1] + 1 or imap[t.s] == v["start"]:
+                idx = k
+                break
+        if idx is None:
+            continue
+        resolved.append((v, b, idx))
+        starts.setdefault(v["line"], []).append(idx)
+    bad = []
+    for v, b, idx in resolved:
+        toks, _imap = tok_maps[v["line"]]
+        words = [t.t for t in toks]
+        name_len = max(1, len(toks_of(v["name"])))
+        end = idx + name_len
+        nxt = next((s for s in sorted(starts[v["line"]]) if s > idx), None)
+        if spoken_after(words, end, v["kind"], nxt):
+            continue
+        bad.append({"block": v["block"], "line": v["line"], "name": v["name"], "kind": v["kind"],
+                    "required": v["required"], "sentence": b["text"].strip(),
+                    "problem": "الصيغة المطلوبة غير مكتوبة بعد الاسم في نص السيناريو؛ ما لا يُكتب في النص لا يُنطق في الصوت"})
+    return bad
+
+
+def script_log_rows(film: str, bad: list[dict], checked: int) -> list[dict]:
+    now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    rows = []
+    for v in bad:
+        rows.append({"التاريخ": now, "الفلم": film, "الملف": "نص: " + str(v["block"]), "السطر": v["line"],
+                     "الجملة": v["sentence"], "الاسم": v["name"], "النوع": hg.KIND_AR.get(v["kind"], v["kind"]),
+                     "الصيغة_المطلوبة": v["required"], "التوقيت": "", "المسموع": "",
+                     "القرار": "مرفوض (نص قبل التوليد): " + v["problem"],
+                     "الإصلاح": "اكتب «%s» بعد «%s» في السيناريو قبل أي توليد" % (v["required"], v["name"])})
+    if not rows:
+        rows.append({"التاريخ": now, "الفلم": film, "الملف": "نص", "السطر": "", "الجملة": "", "الاسم": "",
+                     "النوع": "", "الصيغة_المطلوبة": "", "القرار": "سليم (نص قبل التوليد)", "الإصلاح": "",
+                     "مواضع_مفحوصة": checked})
+    return rows
+
+
+def script_report(bad: list[dict]) -> None:
+    for v in bad:
+        print("✗ الكتلة %s «%s» (%s): %s — المطلوب كتابة «%s» في السيناريو قبل أي توليد" % (
+            v["block"], v["name"], hg.KIND_AR.get(v["kind"], v["kind"]), v["problem"], v["required"]))
+        print("    الجملة: %s" % v["sentence"])
+
+
+def require_script(root: Path) -> None:
+    """يرفض ValueError إن وُجد ذكر يستلزم صيغة غير مكتوبة في نص السيناريو.
+    يُستدعى قبل أي توليد (من بوابة ما قبل الإنتاج)؛ لا يعود بلا فحص إلا إذا لم يكن في النص ذكر يستلزم صيغة."""
+    root = Path(root)
+    if not any((root / n).exists() for n in ("blocks.json", "script.md", "script.txt")):
+        return
+    blocks = load_blocks(root)
+    bad = script_violations(blocks)
+    hg.append_log(script_log_rows(root.name, bad, len(mentions(blocks))))
+    hg.append_log(hg.exempt_log_rows(root.name, EXEMPT, "نص قبل التوليد"))
+    if bad:
+        f = bad[0]
+        raise ValueError("حارس الصيغ على نص السيناريو رفض %d موضعًا قبل أي توليد؛ أولها الكتلة %s «%s»، "
+                         "المطلوب كتابة «%s» بعد الاسم في السيناريو" % (len(bad), f["block"], f["name"], f["required"]))
 
 
 # ---------- الصيغ في التفريغ ----------
@@ -594,9 +680,24 @@ def main(argv=None) -> int:
     ap.add_argument("--film")
     ap.add_argument("--transcript")
     ap.add_argument("--no-log", action="store_true")
+    ap.add_argument("--script", action="store_true", help="فحص نص السيناريو قبل أي توليد: الصيغ مكتوبة في مواضعها")
     ap.add_argument("--strict-unsure", action="store_true", help="مهمل: غير المحسوم يمنع دائمًا")
     a = ap.parse_args(argv)
     root = Path(a.project)
+    if a.script:
+        blocks = load_blocks(root)
+        bad = script_violations(blocks)
+        if not a.no_log:
+            hg.append_log(script_log_rows(a.film or root.name, bad, len(mentions(blocks))))
+            hg.append_log(hg.exempt_log_rows(a.film or root.name, EXEMPT, "نص قبل التوليد"))
+        for v in EXEMPT:
+            print("◦ مُعفى (كلام منقول — %s): الكتلة %s «%s»" % (v["exempt_reason"], v["block"], v["name"]))
+        script_report(bad)
+        if bad:
+            print("⛔ حارس الصيغ على نص السيناريو: %d موضعًا بلا صيغة مكتوبة — يُصلح السيناريو قبل أي توليد" % len(bad))
+            return 1
+        print("✅ حارس الصيغ على نص السيناريو: سليم (%d ذكرًا، صيغها كلها مكتوبة في مواضعها)" % len(mentions(blocks)))
+        return 0
     bad, unsure, n = run(root, Path(a.transcript) if a.transcript else None)
     if not a.no_log:
         hg.append_log(log_rows(a.film or root.name, bad, unsure, n))

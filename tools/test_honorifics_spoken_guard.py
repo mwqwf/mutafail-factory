@@ -101,5 +101,53 @@ class SpokenTest(unittest.TestCase):
             g.run, g.ensure_asr = orig_run, orig_asr
 
 
+class ScriptStageTest(unittest.TestCase):
+    """الفحص المبكر على نص السيناريو (أمر المالك 2026-12-18): ما لا يُكتب لا يُنطق."""
+
+    def blocks(self, texts):
+        return [{"id": "b_%03d" % i, "role": "S", "text": t, "line": i + 1} for i, t in enumerate(texts)]
+
+    def test_script_missing_formula_rejected(self):
+        bad = g.script_violations(self.blocks(["قال ابن كثير إن أكثر ما ذكره القصاص متلقى من الإسرائيليات."]))
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0]["block"], "b_000")
+        self.assertEqual(bad[0]["name"], "ابن كثير")
+        self.assertEqual(bad[0]["required"], "رحمه الله")
+
+    def test_script_written_formula_passes(self):
+        bad = g.script_violations(self.blocks(["قال ابن كثير رحمه الله إن أكثر ما ذكره القصاص متلقى من الإسرائيليات."]))
+        self.assertEqual(bad, [])
+
+    def test_script_symbol_not_enough_for_prophet(self):
+        # الرمز ﷺ في نص منطوق لا يُنطق؛ الفحص المبكر يرفضه كما يرفضه حارس النطق عند المونتاج
+        bad = g.script_violations(self.blocks(["قال رسول الله ﷺ كذا وكذا."]))
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0]["kind"], "prophet")
+
+    def test_script_dual_radi_tolerated_like_spoken(self):
+        # «رضي الله عنهما» بعد ابن عباس يقبلها فاحص النطق، فيقبلها الفحص المبكر بالقدر نفسه
+        bad = g.script_violations(self.blocks(["نُقل عن ابن عباس رضي الله عنهما أنه قال كذا."]))
+        self.assertEqual(bad, [])
+
+    def test_script_companion_collective(self):
+        bad = g.script_violations(self.blocks(["إمام التفسير من الصحابة، فقد نُقل عنه التردد نفسه."]))
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0]["required"], "رضي الله عنهم")
+
+    def test_require_script_raises_and_passes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "blocks.json").write_text(json.dumps(
+                [{"id": "b_001", "role": "S", "text": "الرقيم عند الطبري كتاب لا مكان."}],
+                ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(ValueError) as cm:
+                g.require_script(root)
+            self.assertIn("قبل أي توليد", str(cm.exception))
+            (root / "blocks.json").write_text(json.dumps(
+                [{"id": "b_001", "role": "S", "text": "الرقيم عند الطبري رحمه الله كتاب لا مكان."}],
+                ensure_ascii=False), encoding="utf-8")
+            g.require_script(root)  # لا يرفع
+
+
 if __name__ == "__main__":
     unittest.main()
