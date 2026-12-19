@@ -250,13 +250,52 @@
  },
  {
   "id": "S024",
-  "file": "M01",
+  "file": "M01.jpg",
   "move3d": "dolly_in",
   "blocks": [
    "d_020"
   ],
   "kind": "map",
-  "map": "M01"
+  "map": {
+   "focus": [
+    1129,
+    351
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.05,
+    1.22
+   ],
+   "layers": [
+    {
+     "file": "map/M01_frontier.png",
+     "kind": "line"
+    },
+    {
+     "file": "map/M01_raid.png",
+     "kind": "arrow",
+     "tail": [
+      846,
+      308
+     ],
+     "word": "فزحف",
+     "dur": 1.8
+    }
+   ],
+   "labels": [
+    {
+     "text": "زبطرة",
+     "x": 1089,
+     "y": 291,
+     "word": "زبطرة"
+    },
+    {
+     "text": "ملطية",
+     "x": 1254,
+     "y": 398
+    }
+   ]
+  }
  },
  {
   "id": "S025",
@@ -357,13 +396,77 @@
  },
  {
   "id": "S034",
-  "file": "M02",
+  "file": "M02.jpg",
   "move3d": "tilt_up",
   "blocks": [
    "d_030"
   ],
   "kind": "map",
-  "map": "M02"
+  "map": {
+   "focus": [
+    373,
+    267
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "layers": [
+    {
+     "file": "map/M02_a1.png",
+     "kind": "arrow",
+     "tail": [
+      1792,
+      918
+     ],
+     "word": "ولم",
+     "dur": 1.2
+    },
+    {
+     "file": "map/M02_a2.png",
+     "kind": "arrow",
+     "tail": [
+      779,
+      551
+     ],
+     "word": "ينزل",
+     "dur": 1.2
+    },
+    {
+     "file": "map/M02_a3.png",
+     "kind": "arrow",
+     "tail": [
+      548,
+      144
+     ],
+     "word": "عمورية",
+     "dur": 1.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "سامراء",
+     "x": 1792,
+     "y": 868
+    },
+    {
+     "text": "طرسوس",
+     "x": 779,
+     "y": 501
+    },
+    {
+     "text": "أنقرة",
+     "x": 548,
+     "y": 94
+    },
+    {
+     "text": "عمورية",
+     "x": 373,
+     "y": 217
+    }
+   ]
+  }
  },
  {
   "id": "S035",

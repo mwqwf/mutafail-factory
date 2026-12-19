@@ -1,8 +1,8 @@
 {
   "worker": "Claude-amorium",
   "stage": "الصوت والتوليد",
-  "risk": "صوت غير رسمي أو توجيه أداء لا يطابق المعنى، أو صورة تخالف المحرّمات",
-  "prevention": "قفل الصوت والنموذج في بوابة ما قبل الإنتاج، وحارس الصور قبل دفع الطابور، وفحص كل صورة بالعين",
+  "risk": "صوت غير رسمي أو توجيه أداء لا يطابق المعنى، أو صورة تخالف المحرّمات، أو عنصر مونتاج بلا أمر صناعة",
+  "prevention": "قفل الصوت والنموذج في بوابة ما قبل الإنتاج، وحارس الصور قبل دفع الطابور، وحارس أصول المونتاج، وفحص كل صورة بالعين",
   "channel": "history",
   "revision": {
     ".agents/skills/mutafail-factory/SKILL.md": "2f50a163cf58baf645c4e49090b000858e74abb16d5151a5740bfe1b896693d3",
@@ -18,7 +18,7 @@
     "tools/envpaths.py": "47383f6e3d9025cd559e98b5f5f2c1e4ea7b44ea3d0e2809fd6e8388efdcac1b",
     "tools/guard_registry.py": "6a70ea108b2e0f58120541b8e6142e258c66be5151f6fede9861cfb7436871d7",
     "tools/factory_ack.py": "98c92ec242ef75784b3dd4e29a5b996305f780dcbf0961ec1f10c064da323843",
-    "tools/preproduction_gate.py": "711faea34c04347e9247e7055c16fe1fac2deb27f8ee7ba2af1ba8138a067031",
+    "tools/preproduction_gate.py": "cd791ffb3ba9c34592e6b57e5ea61c309ac1b4b53377a4104c88a7ba4cec871c",
     "tools/media4k_guard.py": "fecf089a8f044e5134e4335c93fd6696155e7e18a4796a7c658237cd7033544b",
     "tools/lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "tools/visual_guard.py": "16f5ba0de3842e240b485cd5caf09af2997d4d9e33073918449fda40902111ae",

@@ -1,15 +1,15 @@
 {
   "worker": "Claude-amorium",
-  "revision": "36dd7b11d04df286c73c4af36f049caa383efc5773670de42faacdd0544407d2",
+  "revision": "4430ac8701537352eed304a515598562e247cb19c8e05ddb21b07fce943547e5",
   "questions": [
-    "guard_late_fix",
-    "locks_file",
+    "sources_where",
     "tts_official_model",
-    "preprod",
-    "own_tools",
+    "pledge",
+    "title_len",
+    "paid_motion",
     "fp1",
     "fp2",
     "fp3"
   ],
-  "at": "2026-12-19T14:32:26+00:00"
+  "at": "2026-12-19T18:34:30+00:00"
 }

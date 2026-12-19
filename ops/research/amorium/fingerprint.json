@@ -72,7 +72,7 @@
    ],
    "preferred": "الأقدم",
    "why": "أقرب إلى الحادثة بقرنين وأقل تفصيلاً",
-   "asset": "cmp/C01.png"
+   "asset": "cards/cmp_C01.png"
   },
   {
    "at_s": 597.0,
@@ -84,7 +84,7 @@
    ],
    "preferred": "حكم بدرجات",
    "why": "كل طبقة بتاريخها وصفحتها",
-   "asset": "cmp/C02.png"
+   "asset": "cards/cmp_C02.png"
   }
  ],
  "myth_segment": {
@@ -99,14 +99,14 @@
    "dur_s": 5,
    "battle": "زبطرة",
    "movement": "غارة الروم على الثغور",
-   "asset": "maps/M01.png"
+   "asset": "images/M01.jpg"
   },
   {
    "at_s": 128.8,
    "dur_s": 5,
    "battle": "عمورية",
    "movement": "مسير الجيش من سامراء إلى عمورية",
-   "asset": "maps/M02.png"
+   "asset": "images/M02.jpg"
   }
  ]
 }

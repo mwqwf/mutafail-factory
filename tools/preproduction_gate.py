@@ -211,6 +211,43 @@ def _production_approval(root: Path) -> tuple[bool, str]:
     return True, "الإجازة والاستلام والإقرار مطابقة"
 
 
+def _montage_assets(root: Path) -> tuple[bool, str]:
+    """كل عنصرٍ مرئيّ يحتاجه المونتاج والنشر له أمر صناعة قبل أي توليد (عمّورية 2026-12-19: بطاقات المصادر والمقارنات
+    والخريطتان أعلنتها البصمة ولا أمر لها، فكان F9 سيوقف النشر بعد العمل كله، وcards.py يسقط على خريطةٍ بلا مواصفة)."""
+    queued = set()
+    for name in ("queue_items.json", "asset_items.json"):   # صور اللقطات، ثم البطاقات وطبقات الخرائط وقواعدها
+        qp = root / name
+        if qp.exists():
+            queued |= {str(it.get("file")) for it in json.loads(qp.read_text(encoding="utf-8")) if isinstance(it, dict)}
+    errs = []
+    fp = json.loads((root / "fingerprint.json").read_text(encoding="utf-8")) if (root / "fingerprint.json").exists() else {}
+    for key in ("source_cards", "comparisons", "maps", "early_visual"):
+        for e in fp.get(key) or []:
+            a = str((e or {}).get("asset") or "").strip() if isinstance(e, dict) else ""
+            if a and a not in queued:
+                errs.append("%s: %s بلا أمر صناعة في queue_items.json" % (key, a))
+    shots = json.loads((root / "shots.json").read_text(encoding="utf-8")) if (root / "shots.json").exists() else []
+    for sh in shots:
+        if sh.get("kind") != "map":
+            continue
+        m = sh.get("map")
+        if not isinstance(m, dict) or not m.get("layers"):
+            errs.append("%s: خريطة بلا مواصفة حيّة (focus وlayers وlabels) لـtools/battlemap.py" % sh.get("id")); continue
+        for ly in m["layers"]:
+            if str(ly.get("file")) not in queued:
+                errs.append("%s: طبقة الخريطة %s بلا أمر صناعة" % (sh.get("id"), ly.get("file")))
+        if "images/%s" % sh.get("file") not in queued:
+            errs.append("%s: قاعدة الخريطة images/%s بلا أمر صناعة" % (sh.get("id"), sh.get("file")))
+    if shots and (root / "blocks.json").exists():
+        try:
+            sys.path.insert(0, str(HERE))
+            import cards
+            cards.manifest(root)
+        except Exception as e:  # noqa: BLE001 — أي سقوط هنا كان سيقع عند المونتاج
+            errs.append("بطاقات الكتابة (tools/cards.py) تسقط: %s" % e)
+    return (not errs, "\n".join(errs[:12]) or "كل بطاقة وخريطة لها أمر صناعة")
+
+
 def checks(root: Path) -> list[tuple[str, bool, str]]:
     root = Path(root).resolve()
     if not any((root / n).exists() for n in ("script.md", "script_lines.txt", "blocks.json")):
@@ -257,6 +294,7 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("publish_plan", *_publish_plan(root)))
     out.append(("voice_lock", *_voice_lock(root)))
     out.append(("production_approval", *_production_approval(root)))
+    out.append(("montage_assets", *_montage_assets(root)))
     out.append(("guard_registry", *_run([HERE / "guard_registry.py", "check"])))
     return out
 

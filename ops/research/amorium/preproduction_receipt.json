@@ -8,18 +8,18 @@
     "lexical_review.json": "5cf7e753a0ad348ff6307b56dd5ff914f7c0567e30e725a4a508fd58c19820b0",
     "meta.md": "e091cff1e2c9ad36726eb80737a67b95ab8e1e1733087a66f32bd08881c92d3b",
     "sections.json": "d8a6ab478fc5e0baf4bfbfd4ab2cbc3e724f4ab16f2304c819843e74ff3fc910",
-    "film_plan.json": "695c69ede7a620a0b3fa891811290daa06b3a714a1d2c7be6f5ff2d3c1e90ea2",
-    "fingerprint.json": "15238bee3af7e2ddd2d53b57f994be089885093f2571e6bb542cb8c5003e2ce8",
+    "film_plan.json": "72c48667d7b63fa724d67962b6c316187633af6fef851c7a3e712a7217a8a9f7",
+    "fingerprint.json": "e69a513b435cf79e5baffd6b54a78e909f8f02d089dba3ca837f4079ad0df2d9",
     "queue_items.json": "dbb1535286b1b9ca6d6d3afd58905c8f7882e3c1eaceeb0b7b7b0aae53bd075e",
     "routed_assets.json": "0e624509fc62626294ffe342f10d682bdd2ee992d97f175f8d374acaf7131c89",
     "shotlist.json": "aa34fc0dd00145968fd6b776d397858a5580d7c5e0c9e87eeca4e5327bea1e95",
-    "shots.json": "43fc3a0105c21b32cff2c96507f4e310608752d016737fc914488902c54cd271",
+    "shots.json": "81228130834ba727fdf6093b65e36a5bca07592e4407deff3bd832d351581914",
     "style_bible.json": "51a73bc17d3c50d51f5b4e6449de4230dc82f84ef76034593c5c68bdf92d0f71",
     "claims.json": "24a75092e339b53fc720d8194848834975db8090bf91881c20bfdfad284a2f5b",
     "sfx_cues.json": "c1162bb7093efe8cba457e7aaa5a3c5921f70584de070fc31810a4aa4fec427c"
   },
   "tools": {
-    "preproduction_gate.py": "711faea34c04347e9247e7055c16fe1fac2deb27f8ee7ba2af1ba8138a067031",
+    "preproduction_gate.py": "cd791ffb3ba9c34592e6b57e5ea61c309ac1b4b53377a4104c88a7ba4cec871c",
     "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
     "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
@@ -82,7 +82,8 @@
     "publish_plan": true,
     "voice_lock": true,
     "production_approval": true,
+    "montage_assets": true,
     "guard_registry": true
   },
-  "at": "2026-12-19T17:39:53+00:00"
+  "at": "2026-12-19T18:36:46+00:00"
 }

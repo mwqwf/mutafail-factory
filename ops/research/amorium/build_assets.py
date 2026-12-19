@@ -212,6 +212,63 @@ CARDS = {
  "C02": "excavation timeline card: all four strata with a short verdict label on each",
 }
 
+# ── الخرائط الحيّة: الإحداثيات في إطار 1920×1080 (battlemap) بإسقاطٍ مستطيل: خط الطول 28–45 شرقاً، والعرض 33–41 شمالاً
+def xy(lon, lat):
+    return [round((lon - 28) / 17 * 1920), round((41 - lat) / 8 * 1080)]
+PLACES = {"عمورية": xy(31.30, 39.02), "أنقرة": xy(32.85, 39.93), "طرسوس": xy(34.90, 36.92), "الدروب": xy(34.77, 37.28),
+          "سامراء": xy(43.87, 34.20), "الرقة": xy(39.00, 35.95), "قيسارية": xy(35.49, 38.72), "زبطرة": xy(38.00, 38.40),
+          "ملطية": xy(38.31, 38.35)}
+MAP_BASE = ("Top-down antique documentary terrain map, equirectangular, covering exactly longitude 28 to 45 east and latitude "
+            "33 to 41 north: Anatolia, the Taurus mountains, the north-east corner of the Mediterranean in the south-west, the "
+            "Euphrates and Tigris rivers in the south-east. Muted parchment, ochre and slate tones, soft relief shading, dark "
+            "vignette at the edges. No text, no letters, no labels, no symbols, no city icons, no borders, no people, no flags. No text, no letters, no captions, no watermark.")
+def route(name, pts, colour):
+    return ("Transparent PNG layer the exact size of images/%s (1920x1080 after resizing): one bold hand-drawn campaign arrow "
+            "in %s with a soft dark outline, passing through these pixel points in order %s and ending in a clear arrow head at "
+            "the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows "
+            "the real places, then export the arrow alone. No text, no letters, no captions, no watermark." % (name, colour, " → ".join("(%d,%d)" % tuple(p) for p in pts)))
+MAP_SPEC = {
+ "M01": {"focus": PLACES["زبطرة"], "tilt": 24, "zoom": [1.05, 1.22],
+         "layers": [{"file": "map/M01_frontier.png", "kind": "line"},
+                    {"file": "map/M01_raid.png", "kind": "arrow", "tail": PLACES["قيسارية"], "word": "فزحف", "dur": 1.8}],
+         "labels": [{"text": "زبطرة", "x": PLACES["زبطرة"][0] - 40, "y": PLACES["زبطرة"][1] - 60, "word": "زبطرة"},
+                    {"text": "ملطية", "x": PLACES["ملطية"][0] + 90, "y": PLACES["ملطية"][1] + 40}]},
+ "M02": {"focus": PLACES["عمورية"], "tilt": 24, "zoom": [1.05, 1.18],
+         "layers": [{"file": "map/M02_a1.png", "kind": "arrow", "tail": PLACES["سامراء"], "word": "ولم", "dur": 1.2},
+                    {"file": "map/M02_a2.png", "kind": "arrow", "tail": PLACES["طرسوس"], "word": "ينزل", "dur": 1.2},
+                    {"file": "map/M02_a3.png", "kind": "arrow", "tail": PLACES["أنقرة"], "word": "عمورية", "dur": 1.2}],
+         "labels": [{"text": n, "x": PLACES[n][0], "y": PLACES[n][1] - 50} for n in ("سامراء", "طرسوس", "أنقرة", "عمورية")]},
+}
+ASSET_ITEMS = [
+ {"file": "images/M01.jpg", "size": [3344, 1882], "prompt": MAP_BASE},
+ {"file": "images/M02.jpg", "size": [3344, 1882], "prompt": MAP_BASE},
+ {"file": "map/M01_frontier.png", "size": [1920, 1080], "prompt": route("M01.jpg", [xy(34.6, 36.9), xy(36.2, 37.5), xy(37.4, 38.0), xy(38.6, 38.8)], "a thin dashed pale gold line (the frontier), not an arrow, no head")},
+ {"file": "map/M01_raid.png", "size": [1920, 1080], "prompt": route("M01.jpg", [PLACES["قيسارية"], PLACES["زبطرة"], PLACES["ملطية"]], "deep crimson")},
+ {"file": "map/M02_a1.png", "size": [1920, 1080], "prompt": route("M02.jpg", [PLACES["سامراء"], PLACES["الرقة"], PLACES["طرسوس"]], "warm gold")},
+ {"file": "map/M02_a2.png", "size": [1920, 1080], "prompt": route("M02.jpg", [PLACES["طرسوس"], PLACES["الدروب"], PLACES["أنقرة"]], "warm gold")},
+ {"file": "map/M02_a3.png", "size": [1920, 1080], "prompt": route("M02.jpg", [PLACES["أنقرة"], PLACES["عمورية"]], "warm gold")},
+]
+import re as _re
+bare = lambda t: _re.sub("[\u064b-\u0652\u0670\u0640]", "", t)
+CARD_PANEL = ("PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent "
+              "rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, "
+              "right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible")
+CMP_TEXT = {
+ "C01": (["امرأة هاشمية أسيرة، يجيبها على سريره", "امرأة من السبي، بلغه قولها"], "الأقدم"),
+ "C02": (["الصيحة: محتملة", "الجواب من السرير والخروج من الساعة: مرجوح", "النفير والحملة والفتح: ثابت"], None),
+}
+for k, (rows, best) in CMP_TEXT.items():
+    ASSET_ITEMS.append({"file": "cards/cmp_%s.png" % k, "size": [1536, 768], "prompt": CARD_PANEL + (
+        ". Inside, %d stacked right-aligned rows of bold white Kufi text, each row on its own darker strip: %s%s" % (
+            len(rows), "، ".join("«%s»" % bare(r) for r in rows),
+            (". A small gold tag «%s» beside the second row" % best) if best else ""))})
+for k, lit in (("C01", True), ("C02", False)):
+    ASSET_ITEMS.append({"file": "images/%s.jpg" % k, "size": [3344, 1882], "prompt": (
+        "A dark cinematic cross-section of four stacked earth strata, like an archaeological excavation wall, seen straight "
+        "on, warm torch light, each stratum a different soil colour and texture. %s No people, no tools, no bones. "
+        "No text, no letters, no captions, no watermark." % (
+            "The second stratum from the top glows softly in gold, the others dim." if lit else "All four strata evenly lit."))})
+
 sl = []
 for k, (subj, size, angle, light, face) in IMG.items():
     e = {"id": k, "subject": subj, "size": size, "angle": angle, "light": light}
@@ -268,7 +325,7 @@ for s in S:
         else:
             sh["blocks"] = [x["id"]]
         if img.startswith("M"):
-            sh.update(kind="map", map=img)
+            sh.update(kind="map", file=img + ".jpg", map=MAP_SPEC[img])
         elif img.startswith("C"):
             sh["kind"] = "compare"
         elif IMG[img][1] == "detail" and seen[img] == 1 and tg >= 60.0:
@@ -445,6 +502,12 @@ cards = [
  ("لبيت صوتاً زبطرياً هرقت له كأس الكرى", "ديوان أبي تمام", "1", "40–74", "ثابت", "قال أبو تمام الطائي قصيدته"),
  ("امرأة هاشمية صاحت… فأجابها وهو جالس على سريره", "الكامل في التاريخ", "6", "38", "ضعيف مشهور", "وخليفة يجيب من سريره"),
 ]
+for i, (claim, book, vol, page, grade, voice) in enumerate(cards):
+    ASSET_ITEMS.append({"file": "cards/c%d.png" % (i + 1), "size": [1536, 512], "prompt": CARD_PANEL + (
+        ". Inside, right-aligned: first line in cream Naskh «%s»; second line in bold gold Kufi «%s %s/%s»; on the left a small "
+        "pill tag in %s with white text «%s»" % (bare(claim), bare(book), vol, page, "muted red" if grade == "ضعيف مشهور" else "dark green", grade))})
+jw("asset_items.json", ASSET_ITEMS)
+
 fp = {"runtime_s": RUNTIME, "kind": "battle",
       "source_cards": [{"at_s": at(v), "dur_s": 3, "claim": c, "book": bk, "volume": vo, "page": pg, "grade": g,
                         "voice": v, "asset": "cards/c%d.png" % (i + 1)} for i, (c, bk, vo, pg, g, v) in enumerate(cards)],
@@ -453,17 +516,17 @@ fp = {"runtime_s": RUNTIME, "kind": "battle",
                        {"at_s": at("ننزل قرنين آخرين"), "dur_s": 4, "kind": "وثيقة"}],
       "comparisons": [{"at_s": at("امرأة تنادي باسمه"), "dur_s": 5,
                        "reports": ["امرأة هاشمية أسيرة، يجيبها على سريره", "امرأة من السبي، بلغه قولها"],
-                       "preferred": "الأقدم", "why": "أقرب إلى الحادثة بقرنين وأقل تفصيلاً", "asset": "cmp/C01.png"},
+                       "preferred": "الأقدم", "why": "أقرب إلى الحادثة بقرنين وأقل تفصيلاً", "asset": "cards/cmp_C01.png"},
                       {"at_s": at("فبلغ نفيره الخليفة"), "dur_s": 6,
                        "reports": ["الصيحة: محتملة", "الجواب من السرير والخروج من الساعة: مرجوح", "النفير والحملة والفتح: ثابت"],
-                       "preferred": "حكم بدرجات", "why": "كل طبقة بتاريخها وصفحتها", "asset": "cmp/C02.png"}],
+                       "preferred": "حكم بدرجات", "why": "كل طبقة بتاريخها وصفحتها", "asset": "cards/cmp_C02.png"}],
       "myth_segment": {"at_s": at("وخليفة يجيب من سريره"), "dur_s": 9,
                        "myth": "أجابها من سريره ونهض من ساعته فخرج",
                        "why_dropped": "الصفحة نفسها تقول لم يمكنه المسير إلا بعد التعبئة، وبين العسكر والنزول على عمورية أشهر"},
       "maps": [{"at_s": at("فزحف توفيل"), "dur_s": 5, "battle": "زبطرة", "movement": "غارة الروم على الثغور",
-                "asset": "maps/M01.png"},
+                "asset": "images/M01.jpg"},
                {"at_s": at("ولم ينزل على عمورية إلا في رمضان"), "dur_s": 5, "battle": "عمورية",
-                "movement": "مسير الجيش من سامراء إلى عمورية", "asset": "maps/M02.png"}]}
+                "movement": "مسير الجيش من سامراء إلى عمورية", "asset": "images/M02.jpg"}]}
 jw("fingerprint.json", fp)
 
 REV = "Claude — مراجعة 2026-12-19 على صفحات الطبري وابن الأثير في الشاملة"
