@@ -80,6 +80,23 @@ function loadKeys() {
 const OUT = path.join(PROJ, 'audio');
 fs.mkdirSync(OUT, { recursive: true });
 const STATE = path.join(PROJ, `gen_state${SHARDS > 1 ? '.' + SHARD : ''}.json`);
+// ⛔ عمّورية 2026-12-19 (الشوط 50500031709): أوّل مرور ولّد الكتل الـ125 في دقائق، ثم أسقط فحص الإيقاع 103 منها
+//    (حتى 6 ث/حرف: «وا معتصماه» وحدها 55 ث) — النموذج يقرأ ملاحظات المخرج حين يقصر النصّ، فأُعيدت مراراً حتى نفدت الحصّة.
+//    ⇒ الكتلة التي سقطت بإيقاعٍ أبطأ من PLAIN_PACE تُعاد بنصّها وحده بلا توجيه، وتبقى كذلك في الأشواط التالية (audio/.plain.json).
+const PLAIN_PACE = +(process.env.GEN_PLAIN_PACE || 0.3);
+const PLAIN_F = path.join(OUT, '.plain.json');
+let plain = {};
+try { plain = JSON.parse(fs.readFileSync(PLAIN_F, 'utf8')); } catch (e) { plain = {}; }
+try {
+  const ac = JSON.parse(fs.readFileSync(path.join(PROJ, 'audio_checks.json'), 'utf8'));
+  for (const [id, why] of Object.entries(ac)) {
+    const m = /إيقاع ([\d.]+)/.exec(String(why));
+    if (m && +m[1] > PLAIN_PACE) plain[id] = String(why);
+  }
+  fs.writeFileSync(PLAIN_F, JSON.stringify(plain, null, 1));
+} catch (e) {}
+const promptOf = blk => (blk.director && !plain[blk.id]) ? blk.director + '\n\n#### TRANSCRIPT\n' + blk.text
+  : (blk.style && !plain[blk.id] ? blk.style + ': ' : '') + blk.text;
 let state = {};
 try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch (e) { state = {}; }
 state.done = state.done || {}; state.dead = state.dead || {}; state.calls = state.calls || 0;
@@ -238,7 +255,7 @@ async function genWith(model, blk) {
     const body = {
       // توجيه الأداء (style) يسبق النصّ بصيغة «Say …: نص» الموثّقة؛ والفاحص السمعي يمسك أيّ نطقٍ له
       // director: صيغة «ملاحظات المخرج ثم TRANSCRIPT» — يُقرأ ما بعد العنوان وحده (systemInstruction مرفوضٌ في 3.8: «Developer instruction is not enabled»)
-      contents: [{ parts: [{ text: blk.director ? blk.director + '\n\n#### TRANSCRIPT\n' + blk.text : (blk.style ? blk.style + ': ' : '') + blk.text }] }],
+      contents: [{ parts: [{ text: promptOf(blk) }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: blk.voice || LOCKS.narrator_voice } } },
@@ -319,6 +336,7 @@ async function genOne(blk) {
 }
 
 (async () => {
+  if (Object.keys(plain).length) console.log(`بلا توجيه (أبطأ من ${PLAIN_PACE} ث/حرف سابقاً): ${Object.keys(plain).length} كتلة`);
   console.log(`مفاتيح: ${keys.length} | كتل الحمولة: ${allBlocks.length} | حصّة السهم ${SHARD}/${SHARDS}: ${blocks.length} | نماذج: ${MODELS.join(' ← ')}`);
   if (Object.keys(GROUP).length) console.log(`مشاريع: ${new Set(keys.map(gidx)).size} (خريطة الملفّات) — الإيقاع والاستراحة لكلّ مشروع`);
   if (!keys.length) {
