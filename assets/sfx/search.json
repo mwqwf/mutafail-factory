@@ -1,0 +1,306 @@
+{
+ "note": "فئات توسيع 2026-12-19 (ops/research/sfx-expansion-2026-12-19.md). لكل فئة: عبارات بحث في Freesound برخصة CC0 وحدها، والأصناف المتوقّعة من AudioSet التي يجب أن يسمعها المصنّف، وحدود المدّة، والعدد المطلوب. impact وwhoosh وrumble مولَّدة برمجياً (tools/sfx_synth.py library) فليست هنا.",
+ "want": 4,
+ "categories": {
+  "thunder": {
+   "q": [
+    "thunder rumble distant",
+    "thunderclap storm"
+   ],
+   "expect": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "min_s": 4,
+   "max_s": 60
+  },
+  "rain": {
+   "q": [
+    "rain on tent canvas",
+    "heavy rain field recording"
+   ],
+   "expect": [
+    "Rain",
+    "Raindrop",
+    "Rain on surface"
+   ],
+   "min_s": 10,
+   "max_s": 120
+  },
+  "sandstorm": {
+   "q": [
+    "sandstorm wind desert",
+    "strong wind gusts sand"
+   ],
+   "expect": [
+    "Wind",
+    "Wind noise (microphone)",
+    "Rustle"
+   ],
+   "min_s": 10,
+   "max_s": 120
+  },
+  "heartbeat": {
+   "q": [
+    "heartbeat slow",
+    "heart beat close"
+   ],
+   "expect": [
+    "Heart sounds, heartbeat"
+   ],
+   "min_s": 3,
+   "max_s": 60
+  },
+  "chains": {
+   "q": [
+    "chains rattle metal",
+    "shackles chain drag"
+   ],
+   "expect": [
+    "Chink, clink",
+    "Jingle, tinkle",
+    "Clang",
+    "Metal"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "gate": {
+   "q": [
+    "old wooden gate creak",
+    "heavy wooden door creak open"
+   ],
+   "expect": [
+    "Creak",
+    "Door",
+    "Squeak",
+    "Wood"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "collapse": {
+   "q": [
+    "stone wall collapse",
+    "rubble falling crumble"
+   ],
+   "expect": [
+    "Smash, crash",
+    "Crushing",
+    "Rumble",
+    "Thump, thud",
+    "Breaking"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "debris": {
+   "q": [
+    "small rocks falling debris",
+    "gravel pebbles fall"
+   ],
+   "expect": [
+    "Rattle",
+    "Crushing",
+    "Smash, crash",
+    "Scrape",
+    "Rustle",
+    "Crack",
+    "Breaking",
+    "Thunk"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "catapult": {
+   "q": [
+    "trebuchet release wood",
+    "catapult launch wooden",
+    "wooden lever creak release",
+    "medieval siege engine wood",
+    "rope release wood thud"
+   ],
+   "expect": [
+    "Wood",
+    "Creak",
+    "Whoosh, swoosh, swish",
+    "Thump, thud",
+    "Bang",
+    "Thunk",
+    "Crack",
+    "Rope"
+   ],
+   "min_s": 1,
+   "max_s": 20
+  },
+  "ram": {
+   "q": [
+    "battering ram wooden door impact",
+    "heavy wood impact door"
+   ],
+   "expect": [
+    "Thump, thud",
+    "Knock",
+    "Wood",
+    "Bang",
+    "Door"
+   ],
+   "min_s": 1,
+   "max_s": 20
+  },
+  "bowstring": {
+   "q": [
+    "bow string release arrow",
+    "longbow shot"
+   ],
+   "expect": [
+    "Bow and arrow",
+    "Whoosh, swoosh, swish",
+    "Twang",
+    "Whip"
+   ],
+   "min_s": 0.5,
+   "max_s": 15
+  },
+  "shield": {
+   "q": [
+    "wooden shield hit sword",
+    "shield impact block"
+   ],
+   "expect": [
+    "Thump, thud",
+    "Clang",
+    "Knock",
+    "Wood",
+    "Slap, smack"
+   ],
+   "min_s": 0.5,
+   "max_s": 15
+  },
+  "cloth": {
+   "q": [
+    "cloth robe movement",
+    "fabric flutter rustle"
+   ],
+   "expect": [
+    "Rustle",
+    "Flap",
+    "Clothing"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "page": {
+   "q": [
+    "old book page turn",
+    "parchment paper handling"
+   ],
+   "expect": [
+    "Rustle",
+    "Paper rustling",
+    "Writing",
+    "Crumpling, crinkling",
+    "Tearing"
+   ],
+   "min_s": 0.5,
+   "max_s": 20
+  },
+  "quill": {
+   "q": [
+    "quill pen writing paper",
+    "pen scratching parchment"
+   ],
+   "expect": [
+    "Writing",
+    "Scratch",
+    "Rustle",
+    "Rub",
+    "Sanding"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "eagle": {
+   "q": [
+    "eagle cry",
+    "hawk scream"
+   ],
+   "expect": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Hawk",
+    "Eagle"
+   ],
+   "min_s": 1,
+   "max_s": 20
+  },
+  "raven": {
+   "q": [
+    "raven call",
+    "crow caw"
+   ],
+   "expect": [
+    "Crow",
+    "Caw",
+    "Bird"
+   ],
+   "min_s": 1,
+   "max_s": 20
+  },
+  "dogs": {
+   "q": [
+    "dogs barking distance night",
+    "guard dog bark far"
+   ],
+   "expect": [
+    "Dog",
+    "Bark",
+    "Bow-wow"
+   ],
+   "min_s": 1,
+   "max_s": 30
+  },
+  "river": {
+   "q": [
+    "river stream flowing",
+    "large river water flow"
+   ],
+   "expect": [
+    "Stream",
+    "Water",
+    "Waterfall",
+    "Gurgling",
+    "Pour"
+   ],
+   "min_s": 10,
+   "max_s": 120
+  },
+  "torch": {
+   "q": [
+    "torch fire burning close",
+    "burning torch flame"
+   ],
+   "expect": [
+    "Fire",
+    "Crackle",
+    "Fire crackling",
+    "Burning"
+   ],
+   "min_s": 5,
+   "max_s": 60
+  },
+  "birds": {
+   "q": [
+    "dawn birds countryside",
+    "morning birdsong field recording"
+   ],
+   "expect": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "min_s": 10,
+   "max_s": 120
+  }
+ }
+}

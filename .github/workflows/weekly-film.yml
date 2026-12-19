@@ -62,9 +62,13 @@ jobs:
           d=json.load(open(sys.argv[1],encoding='utf-8'))
           slug=d['slug']; stage=d.get('stage','all')
           # نموذج الصوت (أمر المالك 2026-10-06: «حاول توليد الصوت بنموذج 3.8 الذي يليه مباشرة»): الأحدث افتراضاً
-          model=d.get('model','gemini-3.8-flash-tts')
+          sys.path.insert(0,'tools'); import locks as _l
+          model=d.get('model') or _l.load()['tts_model']
           assert re.fullmatch(r'[a-z0-9-]+',slug) and stage in ('all','audio','animate','clips','visuals','preview')
-          assert model in ('gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts','gemini-3.1-flash-tts-preview')
+          # ⛔ القفل الرسمي (ops/locks.json، أمر المالك 2026-12-19): نموذجٌ غير الرسمي لا يُقبل إلا باستثناءٍ باسم الفيلم
+          sys.path.insert(0,'tools'); import locks
+          errs=locks.check_model(model,slug)
+          assert not errs, errs
           print('slug='+slug); print('stage='+stage); print('model='+model)
           PY
 
@@ -135,6 +139,15 @@ jobs:
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+
+      # ⛔⛔ أمر المالك 2026-12-19 («لا أن يبدأ في إيقاف الفلم في آخر مراحله»): الحراس النصية والأقفال قبل أول ثانية صوت.
+      #    كان إيصال ما قبل الإنتاج لا يُطلب إلا في النشر المختوم، فظهرت 13 مخالفة من 17 في «الكهف» بعد التوليد والمونتاج.
+      #    الإيصال المطابق يكفي؛ وإن غاب أو تغيّر النص تُشغَّل البوابة هنا وتكتبه في الحالة فيصل إلى حمولة النشر.
+      - name: ⓪ بوابة ما قبل الإنتاج والأقفال الرسمية (قبل أي توليد)
+        run: |
+          set -euo pipefail
+          python tools/locks.py audio proj --slug "$SLUG" --model "$TTS_MODEL"
+          python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
 
       - name: ① الصوت (${{ env.TTS_MODEL }}) + الفحوص الآلية — حتى ست جولات
         # visuals (الأرك 2026-10-04): لا توليد صوت — حين تنفد حصّته يُحرَّك ما لا يحتاجه وتُصنع عيّنةٌ مما اكتمل صوته
@@ -336,12 +349,25 @@ jobs:
               [ -n "$T" ] && export FAL_TRIAL_USD="$T" && echo "تجربة تحريكٍ محدودة: $T\$"
               python tools/fal_animate.py proj
             fi
-            python tools/sfx_gate.py proj || true
+            python tools/sfx_gate.py proj   # ⛔ طبقة المؤثرات إلزامية (أمر 2026-11-22): الحارس مانع لا تنبيه (2026-12-19)
+          fi
+          # ⛔ أمر المالك 2026-12-19: مخالفات الصور المصدرية والمصغّرات تُكشف هنا قبل المونتاج، لا عند النشر المختوم وحده
+          if ls proj/images/*.jpg >/dev/null 2>&1; then
+            python tools/policy_gate.py media proj --images --keys /tmp/keys.json --out /tmp/policy_images.json
           fi
           mkdir -p proj/img && cp proj/images/*.jpg proj/img/ 2>/dev/null || true
           # صورتا الشورتين العموديتان (كوديكس) تدخلان img/ باسم v_<id> ليُحسب عمقهما ويستعملهما reels.json
           for f in proj/shorts/*.jpg; do [ -f "$f" ] && cp "$f" "proj/img/v_$(basename "$f")"; done; true
           python tools/kb3d.py depth proj
+
+      - name: ④أ محرّك Remotion للخرائط (فقط إن طلبته لقطة — أمر المالك 2026-12-19)
+        if: env.STAGE != 'audio' && env.STAGE != 'clips'
+        run: |
+          if python -c "import json,sys;s=json.load(open('proj/shots.json'));sys.exit(0 if any(isinstance(x.get('map'),dict) and x['map'].get('engine')=='remotion' for x in s) else 1)"; then
+            sudo apt-get -qq install -y fonts-noto-core >/dev/null || true
+            (cd tools/remotion && npm install --no-audit --no-fund --loglevel=error && npx remotion browser ensure) \
+              || echo "⚠️ تعذّر تثبيت Remotion — ترجع الخرائط إلى battlemap"
+          fi
 
       - name: ④ المونتاج الهجين والمؤثّرات والشورتات
         # clips = تحريكٌ فقط ثم حفظُ المقاطع لفحصها قبل المونتاج (أمر المالك 2026-09-27)
@@ -383,8 +409,8 @@ jobs:
           set -euo pipefail
           mkdir -p out
           # ⛔ حدّ الأصل في GitHub 2 غ.ب ⇒ أجزاءٌ من 1.9 غ.ب (tools/state_fetch.sh يجمعها)
-          tar czf - -C proj $(cd proj && ls -d audio audio_prev_* listen_results.json audio_checks.json fal_ledger.json fal_pending.json clips 2>/dev/null) | split -b 1900m -d - out/state.tgz.part_
-          cp proj/listen_report.json proj/audio_checks.json out/ 2>/dev/null || true
+          tar czf - -C proj $(cd proj && ls -d audio audio_prev_* listen_results.json audio_checks.json audio_checks_held.json fal_ledger.json fal_pending.json clips 2>/dev/null) | split -b 1900m -d - out/state.tgz.part_
+          cp proj/listen_report.json proj/audio_checks.json proj/audio_checks_held.json out/ 2>/dev/null || true
           if [ -f proj/film.mp4 ]; then
             ffmpeg -v error -y -i proj/film.mp4 -vf scale=-2:480 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k out/preview480.mp4
             ffmpeg -v error -y -i proj/film.mp4 -vf "fps=1/20,scale=320:-1,tile=6x5" -frames:v 3 out/sheet_%d.jpg

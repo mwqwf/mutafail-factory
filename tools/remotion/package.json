@@ -1,0 +1,12 @@
+{
+  "name": "mutafail-remotion",
+  "private": true,
+  "description": "مشاهد الرسوم المتحرّكة (الخريطة الحيّة) بـRemotion — رخصة مجانية للفرد والفريق حتى 3 (أمر المالك 2026-12-19)",
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "remotion": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

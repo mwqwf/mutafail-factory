@@ -352,9 +352,12 @@ for n, s in enumerate(shots):
                         '-frames:v', str(NT)] + ENC + [out], check=True)
         elif s.get('map'):
             # ⭐ خريطة المعركة الحيّة: لوحٌ مائل، وكاميرا نحو الالتحام، وسهمٌ يُكشف مع فعله المنطوق، ورمزٌ ينبض عند ذكره
-            an = P('anim', '%s.map%d.mp4' % (s['id'], battlemap.VERSION))
+            # والمحرّك اختياريّ: "engine": "remotion" (أمر المالك 2026-12-19)، ويرجع إلى battlemap عند أيّ عطل
+            import remotion_scene
+            eng = 'rm' if remotion_scene.wanted(s) else ''
+            an = P('anim', '%s.map%d%s.mp4' % (s['id'], battlemap.VERSION, eng))
             if not (os.path.exists(an) and dur(an) >= L - 0.02):
-                battlemap.render(PROJ, s, an, L + 0.04, HEAD, kinetic.shot_word_times(PROJ, s, TEXTS, durs, GAP))
+                remotion_scene.render_or_fallback(PROJ, s, an, L + 0.04, HEAD, kinetic.shot_word_times(PROJ, s, TEXTS, durs, GAP))
             sp.run([FF, '-v', 'error', '-y', '-i', an, '-vf', 'tpad=stop_mode=clone:stop=4,fps=25',
                     '-frames:v', str(NT)] + ENC + [out], check=True)
         else:

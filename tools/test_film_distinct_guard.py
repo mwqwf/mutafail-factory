@@ -108,7 +108,9 @@ class FormatStructures(unittest.TestCase):
         ranges = {k: v["duration_min_range"] for k, v in fs.FORMATS.items()}
         self.assertEqual(ranges, {"تحقيق_روايات": (11.0, 15.0), "إعادة_بناء_جغرافية": (9.0, 12.0),
                                   "تحليل_قرار": (9.0, 12.0), "فقه_وأخلاق_حرب": (8.0, 11.0),
-                                  "سرد_أحداث": (7.5, 9.0), "سيرة_وثيقة": (9.0, 13.0)})
+                                  "سرد_أحداث": (8.0, 9.5), "سيرة_وثيقة": (9.0, 13.0)})
+        # أمر المالك 2026-12-19: كل فيلم طويل ≥8 د لتُفعَّل الإعلانات الوسطى، بلا حشو
+        self.assertTrue(all(lo >= 8.0 for lo, _ in ranges.values()), ranges)
         for fmt, spec in fs.FORMATS.items():
             self.assertTrue(set(spec["stages"]) <= set(fs.STAGE_CODES), fmt)
             self.assertTrue(set(spec["required_stages"]) <= set(spec["stages"]), fmt)

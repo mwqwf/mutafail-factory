@@ -1,29 +1,453 @@
 {
-  "note": "توسيع 2026-11-27: أصوات CC0 فقط من Freesound، منتقاة لأحداث السيناريو (لا موسيقى، لا آلات، لا أصوات حديثة كالمحرّكات والطرق). start/dur بالثواني من المعاينة.",
-  "items": [
-    {"id": 437937, "category": "camels", "file": "camels_1.ogg", "start": 0, "dur": 23},
-    {"id": 675449, "category": "camels", "file": "camels_2.ogg", "start": 0, "dur": 27},
-    {"id": 383490, "category": "footsteps", "file": "footsteps_1.ogg", "start": 2, "dur": 30},
-    {"id": 705743, "category": "footsteps", "file": "footsteps_2.ogg", "start": 20, "dur": 30},
-    {"id": 564893, "category": "footsteps", "file": "footsteps_3.ogg", "start": 0, "dur": 30},
-    {"id": 581594, "category": "sworddraw", "file": "sworddraw_1.ogg", "start": 0, "dur": 4},
-    {"id": 276872, "category": "sworddraw", "file": "sworddraw_2.ogg", "start": 0, "dur": 4},
-    {"id": 468695, "category": "sworddraw", "file": "sworddraw_3.ogg", "start": 0, "dur": 3},
-    {"id": 361482, "category": "swords", "file": "swords_1.ogg", "start": 0, "dur": 10},
-    {"id": 154794, "category": "banner", "file": "banner_1.ogg", "start": 5, "dur": 30},
-    {"id": 187364, "category": "banner", "file": "banner_2.ogg", "start": 10, "dur": 30},
-    {"id": 824106, "category": "sea", "file": "sea_1.ogg", "start": 5, "dur": 30},
-    {"id": 240645, "category": "sea", "file": "sea_2.ogg", "start": 30, "dur": 30},
-    {"id": 538697, "category": "horsesnort", "file": "horsesnort_1.ogg", "start": 0, "dur": 10},
-    {"id": 397236, "category": "horsesnort", "file": "horsesnort_2.ogg", "start": 0, "dur": 4},
-    {"id": 475483, "category": "horsesnort", "file": "horsesnort_3.ogg", "start": 0, "dur": 3},
-    {"id": 581834, "category": "hooves", "file": "hooves_1.ogg", "start": 0, "dur": 22},
-    {"id": 389410, "category": "hooves", "file": "hooves_2.ogg", "start": 0, "dur": 30},
-    {"id": 611460, "category": "leather", "file": "leather_1.ogg", "start": 0, "dur": 20},
-    {"id": 536187, "category": "leather", "file": "leather_2.ogg", "start": 0, "dur": 9},
-    {"id": 569538, "category": "tent", "file": "tent_1.ogg", "start": 0, "dur": 30},
-    {"id": 569537, "category": "tent", "file": "tent_2.ogg", "start": 5, "dur": 30},
-    {"id": 697217, "category": "wind", "file": "wind_3.ogg", "start": 0, "dur": 30},
-    {"id": 538870, "category": "breath", "file": "breath_1.ogg", "start": 0, "dur": 21}
-  ]
+ "note": "توسيع 2026-11-27: أصوات CC0 فقط من Freesound، منتقاة لأحداث السيناريو (لا موسيقى، لا آلات، لا أصوات حديثة كالمحرّكات والطرق). start/dur بالثواني من المعاينة.",
+ "items": [
+  {
+   "id": 437937,
+   "category": "camels",
+   "file": "camels_1.ogg",
+   "start": 0,
+   "dur": 23
+  },
+  {
+   "id": 675449,
+   "category": "camels",
+   "file": "camels_2.ogg",
+   "start": 0,
+   "dur": 27
+  },
+  {
+   "id": 383490,
+   "category": "footsteps",
+   "file": "footsteps_1.ogg",
+   "start": 2,
+   "dur": 30
+  },
+  {
+   "id": 705743,
+   "category": "footsteps",
+   "file": "footsteps_2.ogg",
+   "start": 20,
+   "dur": 30
+  },
+  {
+   "id": 564893,
+   "category": "footsteps",
+   "file": "footsteps_3.ogg",
+   "start": 0,
+   "dur": 30
+  },
+  {
+   "id": 581594,
+   "category": "sworddraw",
+   "file": "sworddraw_1.ogg",
+   "start": 0,
+   "dur": 4
+  },
+  {
+   "id": 276872,
+   "category": "sworddraw",
+   "file": "sworddraw_2.ogg",
+   "start": 0,
+   "dur": 4
+  },
+  {
+   "id": 468695,
+   "category": "sworddraw",
+   "file": "sworddraw_3.ogg",
+   "start": 0,
+   "dur": 3
+  },
+  {
+   "id": 361482,
+   "category": "swords",
+   "file": "swords_1.ogg",
+   "start": 0,
+   "dur": 10
+  },
+  {
+   "id": 154794,
+   "category": "banner",
+   "file": "banner_1.ogg",
+   "start": 5,
+   "dur": 30
+  },
+  {
+   "id": 187364,
+   "category": "banner",
+   "file": "banner_2.ogg",
+   "start": 10,
+   "dur": 30
+  },
+  {
+   "id": 824106,
+   "category": "sea",
+   "file": "sea_1.ogg",
+   "start": 5,
+   "dur": 30
+  },
+  {
+   "id": 240645,
+   "category": "sea",
+   "file": "sea_2.ogg",
+   "start": 30,
+   "dur": 30
+  },
+  {
+   "id": 538697,
+   "category": "horsesnort",
+   "file": "horsesnort_1.ogg",
+   "start": 0,
+   "dur": 10
+  },
+  {
+   "id": 397236,
+   "category": "horsesnort",
+   "file": "horsesnort_2.ogg",
+   "start": 0,
+   "dur": 4
+  },
+  {
+   "id": 475483,
+   "category": "horsesnort",
+   "file": "horsesnort_3.ogg",
+   "start": 0,
+   "dur": 3
+  },
+  {
+   "id": 581834,
+   "category": "hooves",
+   "file": "hooves_1.ogg",
+   "start": 0,
+   "dur": 22
+  },
+  {
+   "id": 389410,
+   "category": "hooves",
+   "file": "hooves_2.ogg",
+   "start": 0,
+   "dur": 30
+  },
+  {
+   "id": 611460,
+   "category": "leather",
+   "file": "leather_1.ogg",
+   "start": 0,
+   "dur": 20
+  },
+  {
+   "id": 536187,
+   "category": "leather",
+   "file": "leather_2.ogg",
+   "start": 0,
+   "dur": 9
+  },
+  {
+   "id": 569538,
+   "category": "tent",
+   "file": "tent_1.ogg",
+   "start": 0,
+   "dur": 30
+  },
+  {
+   "id": 569537,
+   "category": "tent",
+   "file": "tent_2.ogg",
+   "start": 5,
+   "dur": 30
+  },
+  {
+   "id": 697217,
+   "category": "wind",
+   "file": "wind_3.ogg",
+   "start": 0,
+   "dur": 30
+  },
+  {
+   "id": 538870,
+   "category": "breath",
+   "file": "breath_1.ogg",
+   "start": 0,
+   "dur": 21
+  },
+  {
+   "id": 486512,
+   "category": "rain",
+   "file": "rain_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 263619,
+   "category": "chains",
+   "file": "chains_1.ogg",
+   "start": 0,
+   "dur": 12.1
+  },
+  {
+   "id": 396894,
+   "category": "gate",
+   "file": "gate_1.ogg",
+   "start": 0,
+   "dur": 7.8
+  },
+  {
+   "id": 190505,
+   "category": "collapse",
+   "file": "collapse_1.ogg",
+   "start": 0,
+   "dur": 27.5
+  },
+  {
+   "id": 328934,
+   "category": "collapse",
+   "file": "collapse_2.ogg",
+   "start": 0,
+   "dur": 24.0
+  },
+  {
+   "id": 675969,
+   "category": "ram",
+   "file": "ram_1.ogg",
+   "start": 0,
+   "dur": 10.5
+  },
+  {
+   "id": 777116,
+   "category": "river",
+   "file": "river_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 734931,
+   "category": "river",
+   "file": "river_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 588180,
+   "category": "river",
+   "file": "river_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 866281,
+   "category": "river",
+   "file": "river_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 581125,
+   "category": "thunder",
+   "file": "thunder_1.ogg",
+   "start": 0,
+   "dur": 20.4
+  },
+  {
+   "id": 513250,
+   "category": "thunder",
+   "file": "thunder_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 513249,
+   "category": "thunder",
+   "file": "thunder_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 778374,
+   "category": "thunder",
+   "file": "thunder_4.ogg",
+   "start": 0,
+   "dur": 23.8
+  },
+  {
+   "id": 645923,
+   "category": "rain",
+   "file": "rain_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 161127,
+   "category": "rain",
+   "file": "rain_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 392679,
+   "category": "rain",
+   "file": "rain_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 249716,
+   "category": "heartbeat",
+   "file": "heartbeat_1.ogg",
+   "start": 0,
+   "dur": 14.6
+  },
+  {
+   "id": 347836,
+   "category": "heartbeat",
+   "file": "heartbeat_2.ogg",
+   "start": 0,
+   "dur": 16.0
+  },
+  {
+   "id": 250965,
+   "category": "heartbeat",
+   "file": "heartbeat_3.ogg",
+   "start": 0,
+   "dur": 28.2
+  },
+  {
+   "id": 493132,
+   "category": "heartbeat",
+   "file": "heartbeat_4.ogg",
+   "start": 0,
+   "dur": 3.8
+  },
+  {
+   "id": 402465,
+   "category": "gate",
+   "file": "gate_2.ogg",
+   "start": 0,
+   "dur": 3.9
+  },
+  {
+   "id": 402464,
+   "category": "gate",
+   "file": "gate_3.ogg",
+   "start": 0,
+   "dur": 6.8
+  },
+  {
+   "id": 850566,
+   "category": "gate",
+   "file": "gate_4.ogg",
+   "start": 0,
+   "dur": 5.1
+  },
+  {
+   "id": 381200,
+   "category": "eagle",
+   "file": "eagle_1.ogg",
+   "start": 0,
+   "dur": 2.1
+  },
+  {
+   "id": 556575,
+   "category": "eagle",
+   "file": "eagle_2.ogg",
+   "start": 0,
+   "dur": 1.5
+  },
+  {
+   "id": 350753,
+   "category": "eagle",
+   "file": "eagle_3.ogg",
+   "start": 0,
+   "dur": 16.3
+  },
+  {
+   "id": 770032,
+   "category": "eagle",
+   "file": "eagle_4.ogg",
+   "start": 0,
+   "dur": 9.9
+  },
+  {
+   "id": 512781,
+   "category": "raven",
+   "file": "raven_1.ogg",
+   "start": 0,
+   "dur": 1.3
+  },
+  {
+   "id": 512780,
+   "category": "raven",
+   "file": "raven_2.ogg",
+   "start": 0,
+   "dur": 1.3
+  },
+  {
+   "id": 519591,
+   "category": "raven",
+   "file": "raven_3.ogg",
+   "start": 0,
+   "dur": 12.6
+  },
+  {
+   "id": 346318,
+   "category": "raven",
+   "file": "raven_4.ogg",
+   "start": 0,
+   "dur": 2.7
+  },
+  {
+   "id": 810883,
+   "category": "birds",
+   "file": "birds_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 611453,
+   "category": "birds",
+   "file": "birds_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 574306,
+   "category": "birds",
+   "file": "birds_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 855953,
+   "category": "birds",
+   "file": "birds_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 683787,
+   "category": "debris",
+   "file": "debris_1.ogg",
+   "start": 0,
+   "dur": 23.9
+  },
+  {
+   "id": 734669,
+   "category": "debris",
+   "file": "debris_2.ogg",
+   "start": 0,
+   "dur": 6.6
+  },
+  {
+   "id": 398898,
+   "category": "page",
+   "file": "page_1.ogg",
+   "start": 0,
+   "dur": 1.9
+  },
+  {
+   "id": 856167,
+   "category": "quill",
+   "file": "quill_1.ogg",
+   "start": 0,
+   "dur": 6.0
+  }
+ ]
 }

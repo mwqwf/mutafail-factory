@@ -12,8 +12,8 @@ import subprocess
 from fractions import Fraction
 
 SOURCES = ("script.md", "blocks.json", "publish.json", "choice.md", "meta.md",
-           "production_plan.md", "thumbs.json", "studio_choice.md", "studio_script.md",
-           "editor_review.md")
+           "production_plan.md", "thumbs.json",
+           "editor_review.md")  # جولات مساعد يوتيوب أُلغيت نهائياً بأمر المالك 2026-12-19
 CHANNELS = {"history":"UCda-VgyvZwAH5_Pl1elVEnw","hikayat":"UC7owFa1Z0P8vv5tSzhRYfPw"}
 
 def read(path):

@@ -57,6 +57,48 @@ EVENTS = {
     'fire': ('fire', 'bed', -23), 'night': ('night', 'bed', -26), 'sea': ('sea', 'bed', -24),
     'banner': ('banner', 'bed', -24), 'tent': ('tent', 'bed', -24), 'leather': ('leather', 'spot', -22),
     'breath': ('breath', 'spot', -22), 'silence': (None, 'silence', None),
+    # ⭐ توسيع 2026-12-19 (أمر المالك: «كل واحدة ضع لها قاعدة ووسّع حارس المؤثرات ليشملها»، ops/research/sfx-expansion-2026-12-19.md)
+    'impact': ('impact', 'spot', -19), 'whoosh': ('whoosh', 'spot', -21), 'rumble': ('rumble', 'bed', -26),
+    'thunder': ('thunder', 'spot', -20), 'rain': ('rain', 'bed', -25), 'sandstorm': ('sandstorm', 'bed', -24),
+    'heartbeat': ('heartbeat', 'spot', -22), 'chains': ('chains', 'spot', -21), 'gate': ('gate', 'spot', -21),
+    'collapse': ('collapse', 'spot', -19), 'debris': ('debris', 'spot', -22), 'catapult': ('catapult', 'spot', -20),
+    'ram': ('ram', 'spot', -20), 'bowstring': ('bowstring', 'spot', -21), 'shield': ('shield', 'spot', -20),
+    'cloth': ('cloth', 'spot', -24), 'page': ('page', 'spot', -24), 'quill': ('quill', 'spot', -24),
+    'eagle': ('eagle', 'spot', -23), 'raven': ('raven', 'spot', -23), 'dogs': ('dogs', 'spot', -23),
+    'river': ('river', 'bed', -25), 'torch': ('torch', 'bed', -24), 'birds': ('birds', 'bed', -26),
+}
+
+# قاعدة كلّ حدثٍ جديد: stems = لا يُستعمل إلا إن كان في نصّ الكتلة أو الوصف البصريّ ما يسوّغه (جذورٌ بلا تشكيل)،
+# film_max = أقصى مرّاتٍ في الفيلم كلّه (فلا يصير توقيعاً صوتياً مكرّراً)، min_gap = أدنى فاصلٍ بين مرّتين منه (ث).
+# الحدث بلا stems تسوّغه المرساة والسبب كسائر الأحداث، وقاعدته في السقف والفاصل.
+_DOC = ('كتاب', 'كتب', 'روى', 'رواي', 'ذكر', 'نقل', 'مخطوط', 'صفح', 'تاريخ', 'مورخ', 'ديوان', 'قصيد', 'شعر', 'خبر',
+        'اخبار', 'سجل', 'رسال')
+EVENT_RULES = {
+    'impact': {'film_max': 6, 'min_gap': 20},          # الضربة تفقد أثرها إن كثرت
+    'whoosh': {'film_max': 8, 'min_gap': 8},
+    'rumble': {'film_max': 4},                          # فرشٌ عميق تحت التوتّر، لا تحت الفيلم كلّه
+    'silence': {'film_max': 6},                         # أداةٌ متاحة لا قاعدة (المالك 2026-12-19: «ليس ملزماً أن نبدأ بالصمت»)
+    'thunder': {'stems': ('رعد', 'برق', 'عاصف', 'مطر', 'غيم', 'سحاب', 'سماء', 'شتاء'), 'film_max': 3, 'min_gap': 30},
+    'rain': {'stems': ('مطر', 'غيث', 'سيل', 'شتاء', 'عاصف', 'سحاب'), 'film_max': 3},
+    'sandstorm': {'stems': ('ريح', 'رياح', 'عاصف', 'رمل', 'غبار', 'صحراء', 'بادي', 'قفر', 'كثيب'), 'film_max': 3},
+    'heartbeat': {'film_max': 2, 'min_gap': 90},        # ترقّبٌ نادر، لا إيقاعٌ متكرّر
+    'chains': {'stems': ('اسر', 'اسير', 'قيد', 'قيود', 'سبي', 'سبايا', 'سجن', 'اغلال'), 'film_max': 4},
+    'gate': {'stems': ('باب', 'بواب', 'ابواب', 'حصن', 'مدين', 'قلع', 'دخل', 'فتح', 'سور'), 'film_max': 4},
+    'collapse': {'stems': ('سور', 'جدار', 'برج', 'انهدم', 'هدم', 'ثغر', 'سقط', 'حصن', 'خرب', 'انهار'), 'film_max': 3},
+    'debris': {'stems': ('سور', 'جدار', 'برج', 'هدم', 'ثغر', 'حجار', 'ركام', 'خرب', 'احرق', 'حرق', 'انهار'), 'film_max': 4},
+    'catapult': {'stems': ('منجنيق', 'مجانيق', 'رمي', 'رمو', 'حصار', 'حاصر', 'حجار'), 'film_max': 4},
+    'ram': {'stems': ('كبش', 'دباب', 'باب', 'حصار', 'حاصر', 'سور'), 'film_max': 3},
+    'bowstring': {'stems': ('قوس', 'سهم', 'سهام', 'رمي', 'رمو', 'نبل', 'رماه', 'رماة'), 'film_max': 5},
+    'shield': {'stems': ('ترس', 'تروس', 'درع', 'دروع', 'الصف', 'صفوف', 'التحم', 'قتال', 'سيف', 'سيوف', 'اشتبك'), 'film_max': 5},
+    'cloth': {'film_max': 6},
+    'page': {'stems': _DOC, 'film_max': 8, 'min_gap': 10},
+    'quill': {'stems': _DOC, 'film_max': 4, 'min_gap': 20},
+    'eagle': {'film_max': 2, 'min_gap': 60},
+    'raven': {'film_max': 2, 'min_gap': 60},
+    'dogs': {'stems': ('كلب', 'كلاب', 'حراس', 'حارس', 'ليل', 'قري', 'معسكر'), 'film_max': 2},
+    'river': {'stems': ('نهر', 'انهار', 'ماء', 'مياه', 'دجل', 'فرات', 'نيل', 'وادي', 'عبر', 'جسر', 'سيل'), 'film_max': 3},
+    'torch': {'stems': ('مشعل', 'مشاعل', 'نار', 'نيران', 'ليل', 'احرق', 'حرق', 'حريق'), 'film_max': 4},
+    'birds': {'stems': ('فجر', 'صباح', 'بستان', 'شجر', 'ربيع', 'طير', 'طيور', 'حديق'), 'film_max': 3},
 }
 UNDER_MAX = -18.0       # أعلى مستوى لأيّ مؤثّر تحت الكلام (نسبةً للصوت)
 BED_UNDER_MAX = -22.0   # أعلى مستوى للفرش تحت الكلام
@@ -133,7 +175,7 @@ def cue_window(c: dict, bt: dict, by: dict) -> tuple[float, float]:
 
 
 # ── فحص الورقة ───────────────────────────────────────────────────────────────────────────────────
-def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR) -> list[str]:
+def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, library: bool = True) -> list[str]:
     errs = []
     by = {b['id']: b for b in blocks}
     keys = key_blocks(sheet, blocks)
@@ -159,7 +201,7 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR) -> l
             errs.append('%s: لا مرساة في النصّ ولا وصف بصريّ (visual) — المؤثّر بلا مكانٍ مسمّى' % cid)
         cat, kind, lvl0 = EVENTS[ev]
         if kind != 'silence':
-            if cat and not glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % cat)):
+            if library and cat and not glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % cat)):
                 errs.append('%s: لا ملفّ للصنف %s في المكتبة' % (cid, cat))
             lvl = float(c.get('level', lvl0))
             cap = BED_UNDER_MAX if kind == 'bed' else UNDER_MAX
@@ -174,6 +216,7 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR) -> l
             for k in keys:
                 if k in bt and st < bt[k][1] - 0.05 and en > bt[k][0] + 0.05:
                     errs.append('%s: %s فوق جملةٍ مفتاحية %s — لا مؤثّر فوقها إلا الصمت' % (cid, ev, k))
+    errs += rule_errors(cues, spans, by)
     spots = sorted(s for s in spans if s[2] == 'spot')
     for i, s in enumerate(spots):
         win = [x for x in spots if s[0] <= x[0] < s[0] + 60]
@@ -191,6 +234,34 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR) -> l
         live = sum(1 for x in beds if x[0] <= s[0] < x[1])
         if live > BEDS_MAX:
             errs.append('%s: %d فرشٍ متزامن (الحدّ %d)' % (s[4], live, BEDS_MAX)); break
+    return errs
+
+
+def rule_errors(cues: list[dict], spans: list, by: dict) -> list[str]:
+    """قواعد الأحداث الموسّعة (EVENT_RULES): التسويغ بالنصّ، والسقف في الفيلم، والفاصل بين المرّتين."""
+    errs, seen = [], {}
+    for c in cues:
+        ev, r = c.get('event'), EVENT_RULES.get(c.get('event'))
+        if not r or c.get('block') not in by:
+            continue
+        stems = r.get('stems')
+        if stems:
+            ctx = plain(by[c['block']].get('text', '') + ' ' + (c.get('visual') or '') + ' ' + (c.get('anchor') or ''))
+            if not any(st in ctx for st in stems):
+                errs.append('%s: %s بلا ما يسوّغه في نصّ الكتلة أو الوصف البصريّ (يلزم أحد: %s)'
+                            % (c.get('id', '?'), ev, '، '.join(stems[:6])))
+    for st, en, kind, ev, cid in sorted(spans):
+        r = EVENT_RULES.get(ev)
+        if not r:
+            continue
+        seen.setdefault(ev, []).append((st, cid))
+    for ev, hits in seen.items():
+        r = EVENT_RULES[ev]
+        if r.get('film_max') and len(hits) > r['film_max']:
+            errs.append('%s: %d مرّة في الفيلم (الحدّ %d) — الكثرة تجعله توقيعاً مكرّراً' % (ev, len(hits), r['film_max']))
+        for (a, ca), (b, cb) in zip(hits, hits[1:]):
+            if r.get('min_gap') and b - a < r['min_gap']:
+                errs.append('%s و%s: %s مرّتين بينهما %.0f ث (الحدّ %d)' % (ca, cb, ev, b - a, r['min_gap']))
     return errs
 
 
@@ -413,15 +484,22 @@ def main(argv=None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
     if len(a) < 2:
         print(__doc__); return 2
+    # أمر المالك 2026-12-19: توفّر ملفات المكتبة شرطُ المونتاج لا الصوت ولا الصور؛ فبوابة ما قبل الإنتاج
+    # تفحص قواعد الورقة بـ--no-library، والمونتاج (mont_hybrid) يفحص المكتبة كاملة قبل المزج.
+    library = '--no-library' not in a
+    a = [x for x in a if x != '--no-library']
     cmd, proj = a[0], a[1]
     if cmd in ('render', 'gate') and len(a) < 4:
         print('الاستعمال: sfx_cues.py %s <proj> <voice.wav> <sfx_stem.wav>' % cmd); return 2
     blocks = json.load(open(os.path.join(proj, 'blocks.json'), encoding='utf-8'))
     if cmd == 'draft':
         print(json.dumps(draft(blocks), ensure_ascii=False, indent=1)); return 0
+    if not os.path.exists(os.path.join(proj, 'sfx_cues.json')):
+        print('⛔ لا ورقة إشارات مؤثّرات (sfx_cues.json) — تُكتب مع السيناريو قبل أيّ توليد؛ المسودّة: sfx_cues.py draft <proj>')
+        return 1
     sheet = json.load(open(os.path.join(proj, 'sfx_cues.json'), encoding='utf-8'))
     bt = block_times(proj, blocks)
-    errs = lint(sheet, blocks, bt)
+    errs = lint(sheet, blocks, bt, library=library)
     if cmd in ('render', 'gate') and not errs:
         by = {b['id']: b for b in blocks}
         cues = sheet.get('cues') or []

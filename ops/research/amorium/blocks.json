@@ -1,0 +1,966 @@
+[
+ {
+  "id": "d_001",
+  "role": "N",
+  "text": "«وَا مُعْتَصِمَاهْ!»",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_002",
+  "role": "N",
+  "text": "صَيْحَةُ أَسِيرَةٍ فِي أَيْدِي الرُّومْ…",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_003",
+  "role": "N",
+  "text": "وَالْمُعْتَصِمُ عَلَى سَرِيرِهِ يُجِيبُهَا: لَبَّيْكِ… لَبَّيْكِ!",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_004",
+  "role": "N",
+  "text": "ثُمَّ يَنْهَضُ، وَيَصِيحُ فِي قَصْرِهِ: النَّفِيرَ… النَّفِيرْ!",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_005",
+  "role": "N",
+  "text": "فَيَسِيرُ جَيْشُهُ حَتَّى يَفْتَحَ عَمُّورِيَّةْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_006",
+  "role": "N",
+  "text": "قِصَّةٌ يَحْفَظُهَا الْعَرَبُ مُنْذُ قُرُونْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_007",
+  "role": "N",
+  "text": "لَكِنْ… فِي أَيِّ كِتَابٍ كُتِبَتْ أَوَّلَ مَرَّةْ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_008",
+  "role": "N",
+  "text": "سَنَحْفِرُ فِي الْكُتُبِ طَبَقَةً بَعْدَ طَبَقَةٍ، مِنَ الْأَحْدَثِ إِلَى الْأَقْدَمْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_009",
+  "role": "N",
+  "text": "وَسَتَرَى مَاذَا يَبْقَى حِينَ نَصِلُ إِلَى سَنَةِ الصَّيْحَةِ نَفْسِهَا…",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_010",
+  "role": "N",
+  "text": "أَوَّلُ طَبَقَةٍ: كِتَابُ تَارِيخٍ كَبِيرٍ، كُتِبَ بَعْدَ الْحَادِثَةِ بِنَحْوِ أَرْبَعَةِ قُرُونْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_011",
+  "role": "N",
+  "text": "وَفِيهِ الْقِصَّةُ كَمَا نَعْرِفُهَا: امْرَأَةٌ هَاشِمِيَّةٌ أَسِيرَةٌ تَصِيحُ بِاسْمِ الْخَلِيفَةْ.",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_012",
+  "role": "N",
+  "text": "فَيُجِيبُهَا وَهُوَ جَالِسٌ عَلَى سَرِيرِهْ.",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_013",
+  "role": "N",
+  "text": "وَبَعْدَهُ بِنَحْوِ قَرْنَيْنِ، يَنْقُلُهَا كِتَابٌ آخَرُ بِأَلْفَاظِهَا تَقْرِيبًا.",
+  "claim": "A5",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_014",
+  "role": "N",
+  "text": "فَمَاذَا جَرَى قَبْلَ صَيْحَتِهَا؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_015",
+  "role": "N",
+  "text": "سَنَةَ ثَلَاثٍ وَعِشْرِينَ وَمِائَتَيْنِ لِلْهِجْرَةِ، خَرَجَ تَوْفِيلُ مَلِكُ الرُّومِ بِجَيْشٍ كَبِيرٍ نَحْوَ الثُّغُورْ.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_016",
+  "role": "N",
+  "text": "وَلَمْ يَكُنْ خُرُوجُهُ صُدْفَةْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_017",
+  "role": "N",
+  "text": "فَبَابَكُ الْخُرَّمِيُّ، الْمُتَمَرِّدُ الْمُحَاصَرُ فِي جِبَالِ أَذْرَبِيجَانَ، كَتَبَ إِلَيْهِ.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_018",
+  "role": "N",
+  "text": "يُخْبِرُهُ أَنَّ الْمُعْتَصِمَ وَجَّهَ عَسَاكِرَهُ كُلَّهَا إِلَيْهِ، حَتَّى خَيَّاطَهُ وَطَبَّاخَهْ.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_019",
+  "role": "N",
+  "text": "يَعْنِي قَائِدَيْنِ مِنْ قُوَّادِهِ، وَأَنَّهُ لَمْ يَبْقَ عَلَى بَابِهِ أَحَدْ.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_020",
+  "role": "N",
+  "text": "فَزَحَفَ تَوْفِيلُ حَتَّى بَلَغَ زِبَطْرَةَ، مِنْ ثُغُورِ الْمُسْلِمِينْ.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_021",
+  "role": "N",
+  "text": "فَقَتَلَ مَنْ بِهَا مِنَ الرِّجَالِ، وَسَبَى النِّسَاءَ وَالذُّرِّيَّةْ.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_022",
+  "role": "N",
+  "text": "وَأَغَارَ عَلَى مَلَطْيَةَ وَحُصُونٍ حَوْلَهَا، وَنَكَّلَ بِالْأَسْرَى.",
+  "claim": "A1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_023",
+  "role": "N",
+  "text": "فَهَلْ خَرَجَتْ مِنْ بَيْنِ أُولَئِكَ الْأَسْرَى تِلْكَ الصَّيْحَةُ حَقًّا؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_024",
+  "role": "N",
+  "text": "قَبْلَ أَنْ نَنْزِلَ، انْظُرْ إِلَى الصَّفْحَةِ نَفْسِهَا مَرَّةً ثَانِيَةْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_025",
+  "role": "N",
+  "text": "فِيهَا أَنَّهُ نَهَضَ مِنْ سَاعَتِهِ، وَرَكِبَ دَابَّتَهُ، وَخَلْفَهُ حَقِيبَةٌ فِيهَا زَادُهْ…",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_026",
+  "role": "N",
+  "text": "وَبَعْدَهَا بِسَطْرٍ وَاحِدٍ: فَلَمْ يُمْكِنْهُ الْمَسِيرُ إِلَّا بَعْدَ التَّعْبِئَةِ وَجَمْعِ الْعَسَاكِرْ.",
+  "claim": "A4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_027",
+  "role": "N",
+  "text": "فَجَلَسَ لِلنَّاسِ، وَأَشْهَدَ ثَلَاثَمِئَةٍ وَثَمَانِيَةً وَعِشْرِينَ رَجُلًا مِنَ الْعُدُولِ عَلَى وَقْفِ أَمْوَالِهْ.",
+  "claim": "A2",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_028",
+  "role": "N",
+  "text": "ثُلُثٌ لِوَلَدِهِ، وَثُلُثٌ لِلَّهِ، وَثُلُثٌ لِمَوَالِيهْ.",
+  "claim": "A2",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_029",
+  "role": "N",
+  "text": "ثُمَّ عَسْكَرَ غَرْبِيَّ دِجْلَةَ فِي جُمَادَى الْأُولَى.",
+  "claim": "A2",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_030",
+  "role": "N",
+  "text": "وَلَمْ يَنْزِلْ عَلَى عَمُّورِيَّةَ إِلَّا فِي رَمَضَانْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_031",
+  "role": "N",
+  "text": "أَشْهُرٌ بَيْنَ الْخَبَرِ وَالسُّورِ… فَأَيْنَ النُّهُوضُ مِنَ السَّاعَةِ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_032",
+  "role": "N",
+  "text": "نَنْزِلُ قَرْنَيْنِ آخَرَيْنْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_033",
+  "role": "N",
+  "text": "إِلَى كِتَابٍ كُتِبَ بَعْدَ الْحَادِثَةِ بِنَحْوِ قَرْنَيْنِ، وَهُوَ أَقْدَمُ مَوْضِعٍ وَجَدْنَا فِيهِ الصَّيْحَةْ.",
+  "claim": "A3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_034",
+  "role": "N",
+  "text": "وَلَيْسَتْ فِيهِ هَاشِمِيَّةً… بَلِ امْرَأَةٌ مِنَ السَّبْيِ، بِلَا اسْمٍ وَلَا نَسَبْ.",
+  "claim": "A3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_035",
+  "role": "N",
+  "text": "وَالْخَلِيفَةُ لَمْ يَسْمَعْهَا بِأُذُنِهِ، بَلْ بَلَغَهُ أَنَّهَا قَالَتْ: وَا مُعْتَصِمَاهْ.",
+  "claim": "A3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_036",
+  "role": "N",
+  "text": "فَقَالَ: لَبَّيْكِ لَبَّيْكِ، وَصَاحَ فِي قَصْرِهِ النَّفِيرْ.",
+  "claim": "A3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_037",
+  "role": "N",
+  "text": "فَالْأَسِيرَةُ بِلَا نَسَبٍ صَارَتْ بَعْدَ قَرْنَيْنِ هَاشِمِيَّةً، وَالْخَبَرُ الَّذِي بَلَغَهُ صَارَ صَوْتًا يُجِيبُهُ مِنْ سَرِيرِهْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_038",
+  "role": "N",
+  "text": "فَمَاذَا نَجِدُ إِذَا نَزَلْنَا أَبْعَدَ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_039",
+  "role": "N",
+  "text": "طَبَقَةٌ أَقْدَمُ: مِنْ أَقْدَمِ التَّوَارِيخِ الْمُفَصَّلَةِ لِهَذِهِ الْحَمْلَةِ، كُتِبَ بَعْدَهَا بِأَقَلَّ مِنْ قَرْنْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_040",
+  "role": "N",
+  "text": "وَفِيهِ أَنَّ النَّفِيرَ بَلَغَ سَامَرَّاءَ، فَصَاحَ الْمُعْتَصِمُ فِي قَصْرِهِ بِالنَّفِيرْ.",
+  "claim": "A2",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_041",
+  "role": "N",
+  "text": "وَلَا ذِكْرَ فِيهِ لِامْرَأَةٍ تُنَادِيهِ بِاسْمِهْ.",
+  "claim": "A2",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_042",
+  "role": "N",
+  "text": "وَغِيَابُهَا هُنَا لَا يَنْفِي أَنَّهَا نَادَتْ… وَظُهُورُهَا بَعْدَ قَرْنَيْنِ لَا يُثْبِتُ أَنَّهَا نَادَتْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_043",
+  "role": "N",
+  "text": "لَكِنَّ هَذَا الْكِتَابَ يَحْفَظُ مَا هُوَ أَعْجَبُ: كَيْفَ سَقَطَتْ عَمُّورِيَّةُ فِعْلًا.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_044",
+  "role": "N",
+  "text": "فَقَدْ سَأَلَ الْمُعْتَصِمُ: أَيُّ بِلَادِ الرُّومِ أَمْنَعُ وَأَحْصَنُ؟ فَقِيلَ لَهُ: عَمُّورِيَّةْ.",
+  "claim": "A6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_045",
+  "role": "N",
+  "text": "مَدِينَةٌ عِنْدَ الرُّومِ أَشْرَفُ مِنَ الْقُسْطَنْطِينِيَّةْ.",
+  "claim": "A6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_046",
+  "role": "N",
+  "text": "فَتَجَهَّزَ لَهَا جِهَازًا لَمْ يَتَجَهَّزْهُ خَلِيفَةٌ قَبْلَهْ.",
+  "claim": "A6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_047",
+  "role": "N",
+  "text": "سِلَاحٌ وَآلَاتٌ، وَحِيَاضٌ مِنَ الْجِلْدِ لِلْمَاءِ، وَرَوَايَا وَقِرَبْ.",
+  "claim": "A6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_048",
+  "role": "N",
+  "text": "وَفِي الطَّرِيقِ إِلَيْهَا… كَانَ تَوْفِيلُ نَفْسُهُ يَنْتَظِرُ!",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_049",
+  "role": "N",
+  "text": "وَهَذَا الْكِتَابُ يَحْفَظُ شَهَادَةً نَادِرَةً… مِنَ الْجَانِبِ الْآخَرْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_050",
+  "role": "N",
+  "text": "أَسْرَى مِنَ الرُّومِ، فِي أَجْسَادِهِمْ آثَارُ جِرَاحَاتٍ قَدِيمَةْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_051",
+  "role": "N",
+  "text": "سَأَلَهُمُ الْمُسْلِمُونَ عَنْهَا، فَقَالُوا: كُنَّا فِي وَقْعَةِ الْمَلِكِ مَعَ الْأَفْشِينْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_052",
+  "role": "N",
+  "text": "كَانَ تَوْفِيلُ يَنْتَظِرُ جَيْشَ الْخَلِيفَةِ عِنْدَ نَهْرِ اللَّامِسِ أَكْثَرَ مِنْ ثَلَاثِينَ يَوْمًا.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_053",
+  "role": "N",
+  "text": "فَجَاءَهُ الْخَبَرُ أَنَّ جَيْشًا ضَخْمًا دَخَلَ بِلَادَهُ مِنْ نَاحِيَةٍ أُخْرَى، وَصَارَ خَلْفَهْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_054",
+  "role": "N",
+  "text": "فَاسْتَخْلَفَ عَلَى عَسْكَرِهِ ابْنَ خَالِهِ، وَخَرَجَ بِنَفْسِهِ إِلَى الْأَفْشِينْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_055",
+  "role": "N",
+  "text": "قَالَ أَحَدُهُمْ: وَاقَعْنَاهُمْ صَلَاةَ الْغَدَاةِ فَهَزَمْنَاهُمْ…",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_056",
+  "role": "N",
+  "text": "فَلَمَّا كَانَ الظُّهْرُ رَجَعَ فُرْسَانُهُمْ، فَقَاتَلُونَا قِتَالًا شَدِيدًا.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_057",
+  "role": "N",
+  "text": "وَاخْتَلَطُوا بِنَا وَاخْتَلَطْنَا بِهِمْ… فَلَمْ نَدْرِ فِي أَيِّ كُرْدُوسٍ الْمَلِكْ!",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_058",
+  "role": "N",
+  "text": "فَلَمَّا رَجَعُوا إِلَى مُعَسْكَرِهِمْ عَلَى النَّهْرِ، وَجَدُوهُ قَدْ تَفَرَّقْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_059",
+  "role": "N",
+  "text": "وَجَاءَ الْمَلِكُ مِنَ الْغَدِ فِي نَفَرٍ قَلِيلْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_060",
+  "role": "N",
+  "text": "الْمَلِكُ الَّذِي أَغَارَ عَلَى زِبَطْرَةَ… صَارَ يَكْتُبُ إِلَى الْحُصُونِ لِيَجْمَعَ جَيْشَهُ مِنْ جَدِيدْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_061",
+  "role": "N",
+  "text": "وَأَنْقَرَةُ فِي طَرِيقِ الْخَلِيفَةِ، هَرَبَ مِنْهَا أَهْلُهَا وَتَرَكُوهَا خَالِيَةْ.",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_062",
+  "role": "N",
+  "text": "فَاجْتَمَعَتْ جُيُوشُ الْخَلِيفَةِ فِي أَنْقَرَةَ، ثُمَّ سَارَتْ فِي ثَلَاثَةِ عَسَاكِرَ إِلَى عَمُّورِيَّةْ…",
+  "claim": "A13",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_063",
+  "role": "N",
+  "text": "وَإِنْ أَرَدْتَ خَبَرًا آخَرَ كَبُرَ فِي الْكُتُبِ هَكَذَا، فَشَاهِدْ أَيْضًا فِيلْمَنَا عَنِ الْيَرْمُوكْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_064",
+  "role": "N",
+  "text": "أَمَّا عَمُّورِيَّةُ… فَمَا الَّذِي كَانَ يَنْتَظِرُ الْجَيْشَ عِنْدَ أَسْوَارِهَا؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: an investigation that digs through old history books, layer after layer.\n### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; lean into every question.\nPace: natural and brisk, never slow.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_065",
+  "role": "N",
+  "text": "فَلَمَّا بَلَغَهَا الْمُعْتَصِمُ دَارَ حَوْلَهَا، وَقَسَمَ أَبْرَاجَهَا بَيْنَ قُوَّادِهْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_066",
+  "role": "N",
+  "text": "وَتَحَصَّنَ أَهْلُهَا خَلْفَ سُورٍ عَالٍ وَخَنْدَقٍ وَاسِعْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_067",
+  "role": "N",
+  "text": "فَمِنْ أَيْنَ تُفْتَحُ مَدِينَةٌ كَهَذِهِ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_068",
+  "role": "N",
+  "text": "جَاءَ إِلَى الْمُعْتَصِمِ رَجُلٌ مِنَ الْمُسْلِمِينَ كَانَ أَهْلُ عَمُّورِيَّةَ قَدْ أَسَرُوهْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_069",
+  "role": "N",
+  "text": "فَدَلَّهُ عَلَى مَوْضِعٍ فِي السُّورِ… لَهُ قِصَّةْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_070",
+  "role": "N",
+  "text": "سَيْلٌ شَدِيدٌ حَمَلَ الْمَاءَ عَلَى ذَلِكَ الْمَوْضِعِ، فَسَقَطَ السُّورُ مِنْهْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_071",
+  "role": "N",
+  "text": "فَكَتَبَ مَلِكُ الرُّومِ إِلَى عَامِلِ عَمُّورِيَّةَ أَنْ يَبْنِيَهُ… فَتَوَانَى.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_072",
+  "role": "N",
+  "text": "حَتَّى خَافَ أَنْ يَمُرَّ الْمَلِكُ فَيَرَاهُ غَيْرَ مَبْنِيّْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_073",
+  "role": "N",
+  "text": "فَبَنَى وَجْهَ السُّورِ بِالْحِجَارَةِ، حَجَرًا حَجَرًا…",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_074",
+  "role": "N",
+  "text": "وَجَعَلَ وَرَاءَهُ حَشْوًا، ثُمَّ رَفَعَ الشُّرَفَ فَوْقَهُ كَمَا كَانَتْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_075",
+  "role": "N",
+  "text": "سُورٌ يَبْدُو كَامِلًا لِمَنْ يَنْظُرُ إِلَيْهِ… وَخَلْفَ وَجْهِهِ حَشْوْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_076",
+  "role": "N",
+  "text": "إِنْ كَانَ هَذَا الْحَفْرُ فِي الْكُتُبِ يُعْجِبُكَ، فَاشْتَرِكْ وَفَعِّلِ الْجَرَسْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_077",
+  "role": "N",
+  "text": "فَضَرَبَ الْمُعْتَصِمُ خَيْمَتَهُ أَمَامَ ذَلِكَ الْمَوْضِعِ، وَنَصَبَ عَلَيْهِ الْمَجَانِيقْ.",
+  "claim": "A7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_078",
+  "role": "N",
+  "text": "فَعَلَّقَ الرُّومُ عَلَى السُّورِ الْخَشَبَ الْكِبَارَ، يَتَكَسَّرُ عَلَيْهِ الْحَجَرْ…",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_079",
+  "role": "N",
+  "text": "وَأَلَحَّتِ الْمَجَانِيقُ عَلَى الْمَوْضِعِ… فَانْصَدَعَ السُّورْ.",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_080",
+  "role": "N",
+  "text": "فَكَتَبَ يَاطِسُ، قَائِدُ عَمُّورِيَّةَ، رِسَالَةً سِرِّيَّةً إِلَى مَلِكِهِ… فَمَا الَّذِي كَانَ فِيهَا؟",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_081",
+  "role": "N",
+  "text": "خَرَجَ بِهَا رَجُلَانِ مِنَ الْحِصْنِ، فَعَبَرَا الْخَنْدَقَ… فَوَقَعَا فِي أَيْدِي الْمُسْلِمِينْ.",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_082",
+  "role": "N",
+  "text": "وَفِيهَا أَنَّ يَاطِسَ عَزَمَ أَنْ يَفْتَحَ الْأَبْوَابَ لَيْلًا، وَيَخْرُجَ بِخَاصَّتِهِ عَلَى الْعَسْكَرْ.",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_083",
+  "role": "N",
+  "text": "فَأَمَرَ بِالرَّجُلَيْنِ فَطِيفَ بِهِمَا حَوْلَ عَمُّورِيَّةَ، وَعَلَيْهِمَا الْخِلَعُ، حَتَّى وَقَفَا تَحْتَ بُرْجِ يَاطِسْ.",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_084",
+  "role": "N",
+  "text": "فَشَتَمَهُمَا الرُّومُ مِنْ فَوْقِ السُّورْ…",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_085",
+  "role": "N",
+  "text": "فَأَمَرَ الْمُعْتَصِمُ الْفُرْسَانَ أَنْ يَبِيتُوا عَلَى دَوَابِّهِمْ فِي السِّلَاحِ، نَوْبَةً بَعْدَ نَوْبَةْ.",
+  "claim": "A8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_086",
+  "role": "N",
+  "text": "وَفِي إِحْدَى تِلْكَ اللَّيَالِي… سَمِعَ الْعَسْكَرُ وَجْبَةً هَائِلَةْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_087",
+  "role": "N",
+  "text": "فَظَنُّوا أَنَّ الْعَدُوَّ خَرَجَ عَلَيْهِمْ!",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_088",
+  "role": "N",
+  "text": "فَأَرْسَلَ الْمُعْتَصِمُ مَنْ يَطُوفُ فِي الْعَسْكَرِ: ذَلِكَ صَوْتُ السُّورِ… قَدْ سَقَطْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_089",
+  "role": "N",
+  "text": "انْهَدَمَ مَا بَيْنَ بُرْجَيْنِ، مِنَ الْمَوْضِعِ الَّذِي بُنِيَ وَجْهُهُ وَحْدَهْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_090",
+  "role": "N",
+  "text": "لَكِنْ بَيْنَ الْجَيْشِ وَالثُّلْمَةِ خَنْدَقٌ وَاسِعٌ… فَكَيْفَ يَعْبُرُونَهُ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_091",
+  "role": "N",
+  "text": "كَانَ الْمُعْتَصِمُ قَدْ سَاقَ فِي طَرِيقِهِ غَنَمًا كَثِيرَةْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_092",
+  "role": "N",
+  "text": "فَأَطْعَمَ مِنْهَا الْعَسْكَرَ، وَأَمَرَ كُلَّ رَجُلٍ أَنْ يَمْلَأَ إِهَابَ شَاتِهِ تُرَابًا.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_093",
+  "role": "N",
+  "text": "ثُمَّ أُلْقِيَتْ تِلْكَ الْأُهُبُ الْمَمْلُوءَةُ فِي الْخَنْدَقْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_094",
+  "role": "N",
+  "text": "فَوَقَعَتْ مُخْتَلِفَةً تَحْتَ حِجَارَةِ الرُّومِ، فَطُرِحَ فَوْقَهَا التُّرَابُ حَتَّى اسْتَوَتْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_095",
+  "role": "N",
+  "text": "وَدُحْرِجَتْ عَلَيْهَا دَبَّابَةٌ كَبِيرَةٌ تَسَعُ عَشَرَةَ رِجَالٍ… فَعَلِقَتْ فِي نِصْفِ الْخَنْدَقْ.",
+  "claim": "A9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_096",
+  "role": "N",
+  "text": "فَلَمْ يَبْقَ إِلَّا طَرِيقٌ وَاحِدٌ: الثُّلْمَةُ نَفْسُهَا.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_097",
+  "role": "N",
+  "text": "فَقَاتَلُوا عَلَيْهَا يَوْمًا بَعْدَ يَوْمٍ: أَشْنَاسُ وَأَصْحَابُهُ، ثُمَّ الْأَفْشِينُ، ثُمَّ خَاصَّةُ أَمِيرِ الْمُؤْمِنِينْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_098",
+  "role": "N",
+  "text": "وَجُمِعَتِ الْمَجَانِيقُ الْكِبَارُ حَوْلَ الثُّلْمَةِ تَرْمِيهَا.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_099",
+  "role": "N",
+  "text": "حَتَّى اتَّسَعَ الْمَوْضِعُ الْمُنْثَلِمُ، وَكَثُرَتْ فِي الرُّومِ الْجِرَاحَاتْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_100",
+  "role": "N",
+  "text": "وَطَلَبَ قَائِدُ الثُّلْمَةِ مِنْ أَصْحَابِهِ أَنْ يُمِدُّوهُ… فَأَبَوْا.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_101",
+  "role": "N",
+  "text": "فَدَخَلَ الْمُسْلِمُونَ الْمَدِينَةْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_102",
+  "role": "N",
+  "text": "فَأَيْنَ يَاطِسُ صَاحِبُ الرِّسَالَةِ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_103",
+  "role": "N",
+  "text": "بَقِيَ يَاطِسُ فِي بُرْجِهِ وَحَوْلَهُ أَصْحَابُهْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_104",
+  "role": "N",
+  "text": "فَوَقَفَ الْمُعْتَصِمُ حِذَاءَ الْبُرْجِ، وَوُضِعَ عَلَيْهِ سُلَّمْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_105",
+  "role": "N",
+  "text": "فَصَاحَ الْمُسْلِمُونَ: يَا يَاطِسُ، هَذَا أَمِيرُ الْمُؤْمِنِينْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_106",
+  "role": "N",
+  "text": "فَصَاحَ الرُّومُ مِنْ فَوْقِ الْبُرْجِ: لَيْسَ يَاطِسُ هَاهُنَا!",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_107",
+  "role": "N",
+  "text": "فَمَضَى الْمُعْتَصِمُ مُغْضَبًا… فَلَمَّا جَاوَزَ، صَاحُوا: هَذَا يَاطِسُ!",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_108",
+  "role": "N",
+  "text": "فَخَرَجَ يَاطِسُ مُتَقَلِّدًا سَيْفَهُ، ثُمَّ خَلَعَهُ مِنْ عُنُقِهِ، وَنَزَلَ مُسْتَسْلِمًا لِأَمِيرِ الْمُؤْمِنِينْ.",
+  "claim": "A10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_109",
+  "role": "N",
+  "text": "وَسَقَطَتْ عَمُّورِيَّةْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_110",
+  "role": "N",
+  "text": "لَكِنْ بَقِيَتْ طَبَقَةٌ وَاحِدَةٌ، أَقْدَمُ مِنْ كُلِّ هَذِهِ الْكُتُبِ…",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, never shouting.\nPace: fast but every word clear.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_111",
+  "role": "N",
+  "text": "فِي السَّنَةِ نَفْسِهَا، قَالَ أَبُو تَمَّامٍ الطَّائِيُّ قَصِيدَتَهُ فِي هَذَا الْفَتْحْ.",
+  "claim": "A11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_112",
+  "role": "N",
+  "text": "شَاهِدٌ عَاشَ الْحَدَثَ، لَا كِتَابٌ كُتِبَ بَعْدَهُ بِأَرْبَعَةِ قُرُونْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_113",
+  "role": "N",
+  "text": "وَفِيهَا يُخَاطِبُ الْخَلِيفَةَ: لَبَّيْتَ صَوْتًا زِبَطْرِيًّا…",
+  "claim": "A11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_114",
+  "role": "N",
+  "text": "لَمْ يَقُلِ الشَّاعِرُ: امْرَأَةً… قَالَ: صَوْتًا مِنْ زِبَطْرَةْ.",
+  "claim": "A11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_115",
+  "role": "N",
+  "text": "وَلَمْ يَنْفِ أَنْ تَكُونَ امْرَأَةً… فَالصَّوْتُ بِلَا اسْمٍ، وَالِاسْمُ جَاءَ بَعْدَ قَرْنَيْنْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_116",
+  "role": "N",
+  "text": "وَالْقَصِيدَةُ تَبْدَأُ بِبَيْتٍ صَارَ مَثَلًا:",
+  "claim": "A11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_117",
+  "role": "N",
+  "text": "السَّيْفُ أَصْدَقُ أَنْبَاءً مِنَ الْكُتُبِ، فِي حَدِّهِ الْحَدُّ بَيْنَ الْجِدِّ وَاللَّعِبِ.",
+  "claim": "A11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_118",
+  "role": "N",
+  "text": "يُجِيبُ بِهِ مُنَجِّمِينَ أَنْذَرُوا الْخَلِيفَةَ بِالْهَزِيمَةْ.",
+  "claim": "A12",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_119",
+  "role": "N",
+  "text": "وَيَقُولُ فِيهَا: وَالْعِلْمُ فِي شُهُبِ الْأَرْمَاحِ لَامِعَةً، بَيْنَ الْخَمِيسَيْنِ، لَا فِي السَّبْعَةِ الشُّهُبِ.",
+  "claim": "A11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_120",
+  "role": "N",
+  "text": "أَيِ: الْخَبَرُ الصَّادِقُ فِي رِمَاحِ الْجَيْشَيْنِ، لَا فِي كَوَاكِبِ الْمُنَجِّمِينْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_121",
+  "role": "N",
+  "text": "فَمَاذَا بَقِيَ مِنَ الْقِصَّةِ بَعْدَ الْحَفْرِ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_122",
+  "role": "N",
+  "text": "امْرَأَةٌ تُنَادِي بِاسْمِهِ: خَبَرٌ مُحْتَمَلٌ، أَقْدَمُ مَا وَجَدْنَاهُ لَهُ بَعْدَ قَرْنَيْنْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_123",
+  "role": "N",
+  "text": "وَخَلِيفَةٌ يُجِيبُ مِنْ سَرِيرِهِ وَيَخْرُجُ مِنْ سَاعَتِهِ: تُخَالِفُهُ الصَّفْحَةُ نَفْسُهَا، وَأَشْهُرُ التَّعْبِئَةْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_124",
+  "role": "N",
+  "text": "أَمَّا الثَّابِتُ، فَثَغْرٌ أُصِيبَ، فَبَلَغَ نَفِيرُهُ الْخَلِيفَةَ، فَسَارَ إِلَيْهِ جَيْشٌ أَشْهُرًا حَتَّى انْهَدَمَ سُورُ عَمُّورِيَّةْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_125",
+  "role": "N",
+  "text": "وَكَسُورِ عَمُّورِيَّةَ… قَدْ يُبْنَى لِلْقِصَّةِ وَجْهٌ أَمْلَسُ بَعْدَ قُرُونٍ، وَالَّذِي وَرَاءَهُ أَصْلَبُ مِنْهْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\nPace: measured and unhurried.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ }
+]

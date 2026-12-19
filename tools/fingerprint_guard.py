@@ -336,7 +336,7 @@ def main(argv=None) -> int:
     try:
         out = check_project(argv[0], video_s)
     except Blocked as e:
-        print(e.code if isinstance(e.code, str) else e)
+        print(e.args[0] if e.args else e.code)
         return 1
     print("✅ البصمة المرئية: " + " · ".join(out))
     return 0

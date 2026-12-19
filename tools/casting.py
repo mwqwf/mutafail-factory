@@ -112,6 +112,13 @@ def apply(cast: dict, blocks: list[dict]) -> list[dict]:
             b['speaker'], b['voice'] = bmap[b['id']], c['voice']
         elif b.get('role') in (None, 'N'):
             b['voice'] = nar['voice']
+            # ملاحظات المخرج من ورقة الأصوات نفسها (2026-12-19، درس عمّورية): كان apply_voices --check يوقف شوط
+            # الصوت لغياب director بعد الختم؛ فالأسلوب يُكتب مع السيناريو ويُفحص في بوابة ما قبل الإنتاج.
+            styles = nar.get('styles') or {}
+            key = (cast.get('block_styles') or {}).get(b['id']) or nar.get('style')
+            if styles.get(key):
+                b['director'] = styles[key]
+                b.pop('style', None)
     return blocks
 
 

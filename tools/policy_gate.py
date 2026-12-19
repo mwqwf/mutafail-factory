@@ -301,6 +301,10 @@ def run_media(a) -> int:
     thumbs = sorted(glob.glob(os.path.join(a.proj, 'thumb*.jpg')) + glob.glob(os.path.join(a.proj, 'thumb*.png')) + glob.glob(os.path.join(a.proj, 'thumbs', '*')))
     for t in thumbs:
         tiles.append((t, 'thumb ' + os.path.basename(t)))
+    # أمر المالك 2026-12-19 («الحراس مبكرة»): الصور المصدرية تُفحص فور وصولها قبل المونتاج، لا الفيلم النهائي وحده
+    srcs = sorted(glob.glob(os.path.join(a.proj, 'images', '*.jpg'))) if getattr(a, 'images', False) else []
+    for t in srcs:
+        tiles.append((t, 'image ' + os.path.basename(t)))
     if not tiles:
         print('لا فيلم ولا ريلز ولا مصغّرة في المجلّد: لا بوّابة بصرية'); return 0
     shs = sheets(tiles, tmp, 'sheets')
@@ -340,6 +344,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest='mode', required=True)
     t = sub.add_parser('text'); t.add_argument('proj'); t.add_argument('--codex'); t.add_argument('--out'); t.add_argument('--lexicon', default=LEX)
     m = sub.add_parser('media'); m.add_argument('proj'); m.add_argument('--keys', required=True); m.add_argument('--out')
+    m.add_argument('--images', action='store_true', help='افحص images/*.jpg المصدرية أيضاً (قبل المونتاج)')
     m.add_argument('--every', type=float, default=2.0); m.add_argument('--budget', type=int, default=600); m.add_argument('--strict', action='store_true')
     a = ap.parse_args(argv)
     return run_text(a) if a.mode == 'text' else run_media(a)

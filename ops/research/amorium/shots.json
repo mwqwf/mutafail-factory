@@ -1,0 +1,1702 @@
+[
+ {
+  "id": "S001",
+  "file": "I01",
+  "emotion": "tension",
+  "blocks": [
+   "d_001"
+  ],
+  "kind": "live",
+  "clip": "S001",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a frontier fortress town at night with its timber gate smashed open, taut and deliberate pace; smoke drifting and curling, embers rising and glowing, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S002",
+  "file": "I01",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S002",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a frontier fortress town at night with its timber gate smashed open, taut and deliberate pace; smoke drifting and curling, embers rising and glowing, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S003",
+  "file": "I02",
+  "emotion": "tension",
+  "blocks": [
+   "d_002"
+  ],
+  "kind": "live",
+  "clip": "S003",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on many footprints and hoofprints pressed into wet mud leading away from a smashed town gate toward distant Byzantine horsemen seen at distance under rain, taut and deliberate pace; rain falling and running down the surfaces, water rippling in the mud, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S004",
+  "file": "I02",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S004",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on many footprints and hoofprints pressed into wet mud leading away from a smashed town gate toward distant Byzantine horsemen seen at distance under rain, taut and deliberate pace; rain falling and running down the surfaces, water rippling in the mud, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S005",
+  "file": "I03",
+  "emotion": "tension",
+  "blocks": [
+   "d_003"
+  ],
+  "kind": "live",
+  "clip": "S005",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on an empty carved throne-like seat on a raised dais in a dim brick palace hall of Samarra, taut and deliberate pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S006",
+  "file": "I03",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.0,
+  "kind": "live",
+  "clip": "S006",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on an empty carved throne-like seat on a raised dais in a dim brick palace hall of Samarra, taut and deliberate pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S007",
+  "file": "I04",
+  "emotion": "tension",
+  "blocks": [
+   "d_004"
+  ],
+  "kind": "live",
+  "clip": "S007",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on torches flaring along a long palace colonnade at night, taut and deliberate pace; torch flames flickering, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S008",
+  "file": "I04",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.0,
+  "kind": "live",
+  "clip": "S008",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on torches flaring along a long palace colonnade at night, taut and deliberate pace; torch flames flickering, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S009",
+  "file": "I05",
+  "emotion": "tension",
+  "blocks": [
+   "d_005"
+  ],
+  "kind": "live",
+  "clip": "S009",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a vast Abbasid army seen at distance marching across a high Anatolian plateau toward a walled city on the horizon, taut and deliberate pace; dust swirling in the light, banners stirring in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S010",
+  "file": "I06",
+  "emotion": "tension",
+  "blocks": [
+   "d_006"
+  ],
+  "kind": "live",
+  "clip": "S010",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on an old storyteller seen from behind under a lantern in a crowded market courtyard, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S011",
+  "file": "I07",
+  "emotion": "tension",
+  "blocks": [
+   "d_007"
+  ],
+  "kind": "live",
+  "clip": "S011",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a tall stack of closed leather-bound codices on a scholar's low table, taut and deliberate pace; the lamp flame trembling, dust swirling in the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S012",
+  "file": "I08",
+  "emotion": "tension",
+  "blocks": [
+   "d_008"
+  ],
+  "kind": "live",
+  "clip": "S012",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a vertical cut through earth showing distinct layered strata, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S013",
+  "file": "I09",
+  "emotion": "tension",
+  "blocks": [
+   "d_009"
+  ],
+  "kind": "live",
+  "clip": "S013",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a narrow stone stairway descending into darkness beneath a library floor, taut and deliberate pace; the lamp flame trembling, fine grit trickling from the stones. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S014",
+  "file": "I10",
+  "emotion": "revelation",
+  "blocks": [
+   "d_010"
+  ],
+  "kind": "live",
+  "clip": "S014",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on a large closed codex with worn leather covers and brass corners on a reading stand, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S015",
+  "file": "I11",
+  "emotion": "revelation",
+  "blocks": [
+   "d_011"
+  ],
+  "kind": "live",
+  "clip": "S015",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on a smashed frontier town gate at dusk, slow and suspenseful pace; smoke drifting and curling, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S016",
+  "file": "I03",
+  "emotion": "revelation",
+  "blocks": [
+   "d_012"
+  ],
+  "kind": "live",
+  "clip": "S016",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on an empty carved throne-like seat on a raised dais in a dim brick palace hall of Samarra, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S017",
+  "file": "I12",
+  "emotion": "revelation",
+  "blocks": [
+   "d_013"
+  ],
+  "kind": "live",
+  "clip": "S017",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on two closed codices side by side on a desk, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S018",
+  "file": "I12",
+  "emotion": "revelation",
+  "blocks": [
+   "d_014"
+  ],
+  "kind": "live",
+  "clip": "S018",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on two closed codices side by side on a desk, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S019",
+  "file": "I13",
+  "emotion": "revelation",
+  "blocks": [
+   "d_015"
+  ],
+  "kind": "live",
+  "clip": "S019",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on the Byzantine emperor Theophilos in gilded scale armour on a white horse at the head of a Byzantine column descending a mountain pass, slow and suspenseful pace; banners stirring in the wind, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S020",
+  "file": "I13",
+  "emotion": "revelation",
+  "blocks": [
+   "d_016"
+  ],
+  "kind": "live",
+  "clip": "S020",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on the Byzantine emperor Theophilos in gilded scale armour on a white horse at the head of a Byzantine column descending a mountain pass, slow and suspenseful pace; banners stirring in the wind, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S021",
+  "file": "I14",
+  "emotion": "revelation",
+  "blocks": [
+   "d_017"
+  ],
+  "kind": "live",
+  "clip": "S021",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on a rebel's mountain stronghold on a crag in snowy Azerbaijani mountains, slow and suspenseful pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S022",
+  "file": "I14",
+  "emotion": "revelation",
+  "blocks": [
+   "d_018"
+  ],
+  "kind": "live",
+  "clip": "S022",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on a rebel's mountain stronghold on a crag in snowy Azerbaijani mountains, slow and suspenseful pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S023",
+  "file": "I15",
+  "emotion": "revelation",
+  "blocks": [
+   "d_019"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S024",
+  "file": "M01.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_020"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    1129,
+    351
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.05,
+    1.22
+   ],
+   "layers": [
+    {
+     "file": "map/M01_frontier.png",
+     "kind": "line"
+    },
+    {
+     "file": "map/M01_raid.png",
+     "kind": "arrow",
+     "tail": [
+      846,
+      308
+     ],
+     "word": "فزحف",
+     "dur": 1.8
+    }
+   ],
+   "labels": [
+    {
+     "text": "زبطرة",
+     "x": 1089,
+     "y": 291,
+     "word": "زبطرة"
+    },
+    {
+     "text": "ملطية",
+     "x": 1254,
+     "y": 398
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S025",
+  "file": "I17",
+  "emotion": "revelation",
+  "blocks": [
+   "d_021"
+  ],
+  "kind": "live",
+  "clip": "S025",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on byzantine cavalry seen at distance riding out of a burning frontier town, slow and suspenseful pace; smoke drifting and curling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S026",
+  "file": "I18",
+  "emotion": "revelation",
+  "blocks": [
+   "d_022"
+  ],
+  "kind": "live",
+  "clip": "S026",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on byzantine horsemen seen at distance driving bound captives seen from behind, slow and suspenseful pace; the river flowing, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S027",
+  "file": "I19",
+  "emotion": "revelation",
+  "blocks": [
+   "d_023"
+  ],
+  "kind": "live",
+  "clip": "S027",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on a long line of captives seen from behind at distance walking into mountain mist, slow and suspenseful pace; mist rolling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S028",
+  "file": "I20",
+  "emotion": "reflection",
+  "blocks": [
+   "d_024"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.55,
+  "tr": "fade"
+ },
+ {
+  "id": "S029",
+  "file": "I21",
+  "emotion": "reflection",
+  "blocks": [
+   "d_025"
+  ],
+  "kind": "live",
+  "clip": "S029",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a horse already saddled in a palace courtyard at night, quiet and slow pace; horses shifting and breathing, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S030",
+  "file": "I21",
+  "emotion": "reflection",
+  "blocks": [
+   "d_026"
+  ],
+  "kind": "live",
+  "clip": "S030",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a horse already saddled in a palace courtyard at night, quiet and slow pace; horses shifting and breathing, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S031",
+  "file": "I22",
+  "emotion": "reflection",
+  "blocks": [
+   "d_027"
+  ],
+  "kind": "live",
+  "clip": "S031",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a grand audience hall with rows of turbaned witnesses seen from behind, quiet and slow pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S032",
+  "file": "I22",
+  "emotion": "reflection",
+  "blocks": [
+   "d_028"
+  ],
+  "kind": "live",
+  "clip": "S032",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a grand audience hall with rows of turbaned witnesses seen from behind, quiet and slow pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S033",
+  "file": "I23",
+  "emotion": "reflection",
+  "blocks": [
+   "d_029"
+  ],
+  "kind": "live",
+  "clip": "S033",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a vast army camp of tents pitched along the west bank of the Tigris at dawn, quiet and slow pace; tent fabric breathing in the wind, water moving gently, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S034",
+  "file": "M02.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_030"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    373,
+    267
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "layers": [
+    {
+     "file": "map/M02_a1.png",
+     "kind": "arrow",
+     "tail": [
+      1792,
+      918
+     ],
+     "word": "ولم",
+     "dur": 1.2
+    },
+    {
+     "file": "map/M02_a2.png",
+     "kind": "arrow",
+     "tail": [
+      779,
+      551
+     ],
+     "word": "ينزل",
+     "dur": 1.2
+    },
+    {
+     "file": "map/M02_a3.png",
+     "kind": "arrow",
+     "tail": [
+      548,
+      144
+     ],
+     "word": "عمورية",
+     "dur": 1.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "سامراء",
+     "x": 1792,
+     "y": 868
+    },
+    {
+     "text": "طرسوس",
+     "x": 779,
+     "y": 501
+    },
+    {
+     "text": "أنقرة",
+     "x": 548,
+     "y": 94
+    },
+    {
+     "text": "عمورية",
+     "x": 373,
+     "y": 217
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S035",
+  "file": "I23",
+  "emotion": "reflection",
+  "blocks": [
+   "d_031"
+  ],
+  "kind": "live",
+  "clip": "S035",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a vast army camp of tents pitched along the west bank of the Tigris at dawn, quiet and slow pace; tent fabric breathing in the wind, water moving gently, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S036",
+  "file": "C01",
+  "emotion": "revelation",
+  "blocks": [
+   "d_032"
+  ],
+  "kind": "compare",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S037",
+  "file": "I26",
+  "emotion": "revelation",
+  "blocks": [
+   "d_033"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S038",
+  "file": "I27",
+  "emotion": "revelation",
+  "blocks": [
+   "d_034"
+  ],
+  "kind": "live",
+  "clip": "S038",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on an empty doorway of a burned house in a frontier town, slow and suspenseful pace; cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S039",
+  "file": "I28",
+  "emotion": "revelation",
+  "blocks": [
+   "d_035"
+  ],
+  "kind": "live",
+  "clip": "S039",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on a messenger seen from behind kneeling before a curtained dais in a lamplit palace hall, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S040",
+  "file": "I28",
+  "emotion": "revelation",
+  "blocks": [
+   "d_036"
+  ],
+  "kind": "live",
+  "clip": "S040",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on a messenger seen from behind kneeling before a curtained dais in a lamplit palace hall, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S041",
+  "file": "I29",
+  "emotion": "revelation",
+  "blocks": [
+   "d_037"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S042",
+  "file": "I30",
+  "emotion": "revelation",
+  "blocks": [
+   "d_038"
+  ],
+  "kind": "live",
+  "clip": "S042",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on the stone stairway descending deeper underground, slow and suspenseful pace; the lamp flame trembling, fine grit trickling from the stones. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S043",
+  "file": "I31",
+  "emotion": "journey",
+  "blocks": [
+   "d_039"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S044",
+  "file": "I32",
+  "emotion": "journey",
+  "blocks": [
+   "d_040"
+  ],
+  "kind": "live",
+  "clip": "S044",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a rider seen from behind galloping through the gate of Samarra at night carrying a torch, steady pace; torch flames flickering, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S045",
+  "file": "I32",
+  "emotion": "journey",
+  "blocks": [
+   "d_041"
+  ],
+  "kind": "live",
+  "clip": "S045",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a rider seen from behind galloping through the gate of Samarra at night carrying a torch, steady pace; torch flames flickering, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S046",
+  "file": "I33",
+  "emotion": "journey",
+  "blocks": [
+   "d_042"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S047",
+  "file": "I34",
+  "emotion": "journey",
+  "blocks": [
+   "d_043"
+  ],
+  "kind": "live",
+  "clip": "S047",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on the walls of Amorium seen for the first time across a high plateau, steady pace; clouds sliding across the sky, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S048",
+  "file": "I35",
+  "emotion": "journey",
+  "blocks": [
+   "d_044"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S049",
+  "file": "I35",
+  "emotion": "journey",
+  "blocks": [
+   "d_045"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_l",
+  "ease": "soft",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S050",
+  "file": "I36",
+  "emotion": "journey",
+  "blocks": [
+   "d_046"
+  ],
+  "kind": "live",
+  "clip": "S050",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on long caravans of mules and camels seen at distance carrying leather water tanks, steady pace; water moving gently. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S051",
+  "file": "I36",
+  "emotion": "journey",
+  "blocks": [
+   "d_047"
+  ],
+  "kind": "live",
+  "clip": "S051",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on long caravans of mules and camels seen at distance carrying leather water tanks, steady pace; water moving gently. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S052",
+  "file": "I13",
+  "emotion": "journey",
+  "blocks": [
+   "d_048"
+  ],
+  "kind": "live",
+  "clip": "S052",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on the Byzantine emperor Theophilos in gilded scale armour on a white horse at the head of a Byzantine column descending a mountain pass, steady pace; banners stirring in the wind, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S053",
+  "file": "I84",
+  "emotion": "revelation",
+  "blocks": [
+   "d_049"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S054",
+  "file": "I84",
+  "emotion": "revelation",
+  "blocks": [
+   "d_050"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S055",
+  "file": "I85",
+  "emotion": "revelation",
+  "blocks": [
+   "d_051"
+  ],
+  "kind": "live",
+  "clip": "S055",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on an Abbasid officer seen from behind questioning a Byzantine prisoner seen from behind beside a campfire, slow and suspenseful pace; flames flickering. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S056",
+  "file": "I86",
+  "emotion": "revelation",
+  "blocks": [
+   "d_052"
+  ],
+  "kind": "live",
+  "clip": "S056",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on a large Byzantine army camp on the bank of a broad river in Anatolia, slow and suspenseful pace; banners stirring in the wind, tent fabric breathing in the wind, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S057",
+  "file": "I87",
+  "emotion": "revelation",
+  "blocks": [
+   "d_053"
+  ],
+  "kind": "live",
+  "clip": "S057",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on a huge dust cloud rising behind distant hills as an unseen army approaches, slow and suspenseful pace; dust swirling in the light, clouds sliding across the sky. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S058",
+  "file": "I13",
+  "emotion": "revelation",
+  "blocks": [
+   "d_054"
+  ],
+  "kind": "live",
+  "clip": "S058",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on the Byzantine emperor Theophilos in gilded scale armour on a white horse at the head of a Byzantine column descending a mountain pass, slow and suspenseful pace; banners stirring in the wind, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S059",
+  "file": "I88",
+  "emotion": "revelation",
+  "blocks": [
+   "d_055"
+  ],
+  "kind": "live",
+  "clip": "S059",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on byzantine heavy cavalry seen from behind charging at dawn into enemy infantry ranks in a misty valley, slow and suspenseful pace; mist rolling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S060",
+  "file": "I89",
+  "emotion": "revelation",
+  "blocks": [
+   "d_056"
+  ],
+  "kind": "live",
+  "clip": "S060",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on abbasid horse archers and lancers seen from behind wheeling back into a chaotic cavalry melee at noon, slow and suspenseful pace; dust swirling in the light, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S061",
+  "file": "I89",
+  "emotion": "revelation",
+  "blocks": [
+   "d_057"
+  ],
+  "kind": "live",
+  "clip": "S061",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on abbasid horse archers and lancers seen from behind wheeling back into a chaotic cavalry melee at noon, slow and suspenseful pace; dust swirling in the light, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S062",
+  "file": "I90",
+  "emotion": "revelation",
+  "blocks": [
+   "d_058"
+  ],
+  "kind": "live",
+  "clip": "S062",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on an abandoned Byzantine river camp, slow and suspenseful pace; tent fabric breathing in the wind, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S063",
+  "file": "I90",
+  "emotion": "revelation",
+  "blocks": [
+   "d_059"
+  ],
+  "kind": "live",
+  "clip": "S063",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on an abandoned Byzantine river camp, slow and suspenseful pace; tent fabric breathing in the wind, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S064",
+  "file": "I91",
+  "emotion": "revelation",
+  "blocks": [
+   "d_060"
+  ],
+  "kind": "live",
+  "clip": "S064",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on the Byzantine emperor Theophilos sealing urgent dispatches by lamp light in a small field tent, slow and suspenseful pace; the lamp flame trembling, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S065",
+  "file": "I92",
+  "emotion": "revelation",
+  "blocks": [
+   "d_061"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S066",
+  "file": "I05",
+  "emotion": "revelation",
+  "blocks": [
+   "d_062"
+  ],
+  "kind": "live",
+  "clip": "S066",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on a vast Abbasid army seen at distance marching across a high Anatolian plateau toward a walled city on the horizon, slow and suspenseful pace; dust swirling in the light, banners stirring in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S067",
+  "file": "I92",
+  "emotion": "revelation",
+  "blocks": [
+   "d_063"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S068",
+  "file": "I34",
+  "emotion": "revelation",
+  "blocks": [
+   "d_064"
+  ],
+  "kind": "live",
+  "clip": "S068",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on the walls of Amorium seen for the first time across a high plateau, slow and suspenseful pace; clouds sliding across the sky, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S069",
+  "file": "I37",
+  "emotion": "tension",
+  "blocks": [
+   "d_065"
+  ],
+  "kind": "live",
+  "clip": "S069",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a commander seen from behind on horseback riding slowly along the moat of Amorium, taut and deliberate pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S070",
+  "file": "I37",
+  "emotion": "tension",
+  "blocks": [
+   "d_066"
+  ],
+  "kind": "live",
+  "clip": "S070",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a commander seen from behind on horseback riding slowly along the moat of Amorium, taut and deliberate pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S071",
+  "file": "I38",
+  "emotion": "tension",
+  "blocks": [
+   "d_067"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S072",
+  "file": "I39",
+  "emotion": "tension",
+  "blocks": [
+   "d_068"
+  ],
+  "kind": "live",
+  "clip": "S072",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a thin bearded man seen from behind in worn captive's clothes walking toward a large command tent, taut and deliberate pace; cloth moving in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S073",
+  "file": "I40",
+  "emotion": "tension",
+  "blocks": [
+   "d_069"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S074",
+  "file": "I41",
+  "emotion": "tension",
+  "blocks": [
+   "d_070"
+  ],
+  "kind": "live",
+  "clip": "S074",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a violent flash flood torrent smashing into the base of a stone city wall at night, taut and deliberate pace; water moving gently, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S075",
+  "file": "I42",
+  "emotion": "tension",
+  "blocks": [
+   "d_071"
+  ],
+  "kind": "live",
+  "clip": "S075",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a Byzantine provincial governor seen from behind at a window looking at a collapsed gap in the city wall, taut and deliberate pace; dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S076",
+  "file": "I42",
+  "emotion": "tension",
+  "blocks": [
+   "d_072"
+  ],
+  "kind": "live",
+  "clip": "S076",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a Byzantine provincial governor seen from behind at a window looking at a collapsed gap in the city wall, taut and deliberate pace; dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S077",
+  "file": "I43",
+  "emotion": "tension",
+  "blocks": [
+   "d_073"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S078",
+  "file": "I43",
+  "emotion": "tension",
+  "blocks": [
+   "d_074"
+  ],
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S079",
+  "file": "I44",
+  "emotion": "tension",
+  "blocks": [
+   "d_075"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S080",
+  "file": "I44",
+  "emotion": "tension",
+  "blocks": [
+   "d_076"
+  ],
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S081",
+  "file": "I45",
+  "emotion": "tension",
+  "blocks": [
+   "d_077"
+  ],
+  "kind": "live",
+  "clip": "S081",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a large command tent pitched directly in front of one wall section, taut and deliberate pace; tent fabric breathing in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S082",
+  "file": "I46",
+  "emotion": "tension",
+  "blocks": [
+   "d_078"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S083",
+  "file": "I47",
+  "emotion": "tension",
+  "blocks": [
+   "d_079"
+  ],
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S084",
+  "file": "I48",
+  "emotion": "tension",
+  "blocks": [
+   "d_080"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S085",
+  "file": "I49",
+  "emotion": "action",
+  "blocks": [
+   "d_081"
+  ],
+  "kind": "live",
+  "clip": "S085",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on two men seen from behind climbing out of the dry moat at night, brisk and energetic pace; torch flames flickering, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S086",
+  "file": "I50",
+  "emotion": "action",
+  "blocks": [
+   "d_082"
+  ],
+  "kind": "live",
+  "clip": "S086",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on a heavy city gate seen from inside at night, brisk and energetic pace; horses shifting and breathing, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S087",
+  "file": "I50",
+  "emotion": "action",
+  "blocks": [
+   "d_083"
+  ],
+  "kind": "live",
+  "clip": "S087",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a heavy city gate seen from inside at night, brisk and energetic pace; horses shifting and breathing, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S088",
+  "file": "I50",
+  "emotion": "action",
+  "blocks": [
+   "d_084"
+  ],
+  "kind": "live",
+  "clip": "S088",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on a heavy city gate seen from inside at night, brisk and energetic pace; horses shifting and breathing, starlight and shadows shifting faintly, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S089",
+  "file": "I51",
+  "emotion": "action",
+  "blocks": [
+   "d_085"
+  ],
+  "kind": "live",
+  "clip": "S089",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on abbasid horsemen seen from behind sitting armed on their horses in the dark all night, brisk and energetic pace; horses shifting and breathing, dust sifting from the wall, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S090",
+  "file": "I52",
+  "emotion": "action",
+  "blocks": [
+   "d_086"
+  ],
+  "kind": "live",
+  "clip": "S090",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on a sleeping army camp at night suddenly lit by a huge cloud of dust rising from the dark city wall, brisk and energetic pace; dust swirling in the light, clouds sliding across the sky, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S091",
+  "file": "I52",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S091",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a sleeping army camp at night suddenly lit by a huge cloud of dust rising from the dark city wall, brisk and energetic pace; dust swirling in the light, clouds sliding across the sky, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S092",
+  "file": "I53",
+  "emotion": "action",
+  "blocks": [
+   "d_087"
+  ],
+  "kind": "live",
+  "clip": "S092",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on horsemen seen from behind snatching up weapons and mounting in a torchlit camp, brisk and energetic pace; torch flames flickering, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S093",
+  "file": "I54",
+  "emotion": "action",
+  "blocks": [
+   "d_088"
+  ],
+  "kind": "live",
+  "clip": "S093",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on a rider seen from behind galloping between tents carrying a torch, brisk and energetic pace; torch flames flickering, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S094",
+  "file": "I55",
+  "emotion": "action",
+  "blocks": [
+   "d_089"
+  ],
+  "kind": "live",
+  "clip": "S094",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on dawn reveals a wide breach between two towers of the wall, brisk and energetic pace; fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S095",
+  "file": "I56",
+  "emotion": "action",
+  "blocks": [
+   "d_090"
+  ],
+  "kind": "live",
+  "clip": "S095",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on the wide dry moat in front of the breach, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S096",
+  "file": "I57",
+  "emotion": "action",
+  "blocks": [
+   "d_091"
+  ],
+  "kind": "live",
+  "clip": "S096",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on large flocks of sheep driven along with an army on the march across a plateau, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S097",
+  "file": "I58",
+  "emotion": "action",
+  "blocks": [
+   "d_092"
+  ],
+  "kind": "live",
+  "clip": "S097",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on soldiers seen from behind around campfires filling sheepskins with earth and tying them shut, brisk and energetic pace; flames flickering. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S098",
+  "file": "I59",
+  "emotion": "action",
+  "blocks": [
+   "d_093"
+  ],
+  "kind": "live",
+  "clip": "S098",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on earth-filled sheepskins being thrown down into the dry moat by men seen from behind under the wall, brisk and energetic pace; dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S099",
+  "file": "I60",
+  "emotion": "action",
+  "blocks": [
+   "d_094"
+  ],
+  "kind": "live",
+  "clip": "S099",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on stones falling from the wall onto a mound of sheepskins in the moat, brisk and energetic pace; fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S100",
+  "file": "I61",
+  "emotion": "action",
+  "blocks": [
+   "d_095"
+  ],
+  "kind": "live",
+  "clip": "S100",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a large wheeled timber siege shed stuck halfway across the moat, brisk and energetic pace; fine grit trickling from the stones. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S101",
+  "file": "I62",
+  "emotion": "action",
+  "blocks": [
+   "d_096"
+  ],
+  "kind": "live",
+  "clip": "S101",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on the breach in the wall seen straight on, brisk and energetic pace; smoke drifting and curling, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S102",
+  "file": "I63",
+  "emotion": "action",
+  "blocks": [
+   "d_097"
+  ],
+  "kind": "live",
+  "clip": "S102",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on abbasid soldiers seen from behind storming up the rubble ramp of the breach with shields raised, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S103",
+  "file": "I64",
+  "emotion": "action",
+  "blocks": [
+   "d_098"
+  ],
+  "kind": "live",
+  "clip": "S103",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on a row of great mangonels side by side hurling stones at the breach, brisk and energetic pace; ropes swaying, fine grit trickling from the stones. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S104",
+  "file": "I65",
+  "emotion": "action",
+  "blocks": [
+   "d_099"
+  ],
+  "kind": "live",
+  "clip": "S104",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on byzantine defenders seen at distance falling back from the widening breach, brisk and energetic pace; smoke drifting and curling, dust swirling in the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S105",
+  "file": "I66",
+  "emotion": "action",
+  "blocks": [
+   "d_100"
+  ],
+  "kind": "live",
+  "clip": "S105",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on a Byzantine officer in scale armour shouting from the breach toward towers where his comrades stand without moving, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S106",
+  "file": "I67",
+  "emotion": "action",
+  "blocks": [
+   "d_101"
+  ],
+  "kind": "live",
+  "clip": "S106",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on abbasid cavalry seen from behind pouring through the breach into the streets of Amorium, brisk and energetic pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S107",
+  "file": "I68",
+  "emotion": "action",
+  "blocks": [
+   "d_102"
+  ],
+  "kind": "live",
+  "clip": "S107",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on a tall isolated tower of Amorium rising above the smoke, brisk and energetic pace; smoke drifting and curling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S108",
+  "file": "I69",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_103"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_out",
+  "ease": "inout",
+  "energy": 0.6,
+  "tr": "fade"
+ },
+ {
+  "id": "S109",
+  "file": "I70",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_104"
+  ],
+  "kind": "live",
+  "clip": "S109",
+  "tr": "fade",
+  "video_prompt": "a gentle crane up on a long wooden siege ladder placed against the tower, heavy and still pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S110",
+  "file": "I70",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_105"
+  ],
+  "kind": "live",
+  "clip": "S110",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a long wooden siege ladder placed against the tower, heavy and still pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S111",
+  "file": "I69",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_106"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_out",
+  "ease": "inout",
+  "energy": 0.6,
+  "tr": "fade"
+ },
+ {
+  "id": "S112",
+  "file": "I68",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_107"
+  ],
+  "kind": "live",
+  "clip": "S112",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a tall isolated tower of Amorium rising above the smoke, heavy and still pace; smoke drifting and curling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S113",
+  "file": "I71",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_108"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_out",
+  "ease": "inout",
+  "energy": 0.6,
+  "tr": "fade"
+ },
+ {
+  "id": "S114",
+  "file": "I72",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_109"
+  ],
+  "kind": "live",
+  "clip": "S114",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on smoke rising over the captured city of Amorium at sunset, heavy and still pace; smoke drifting and curling, banners stirring in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S115",
+  "file": "I73",
+  "emotion": "aftermath",
+  "blocks": [
+   "d_110"
+  ],
+  "kind": "live",
+  "clip": "S115",
+  "tr": "fade",
+  "video_prompt": "a gentle crane up on the stone stairway ends at a single small wooden chest in lamplight, heavy and still pace; the lamp flame trembling, fine grit trickling from the stones. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S116",
+  "file": "I74",
+  "emotion": "awe",
+  "blocks": [
+   "d_111"
+  ],
+  "kind": "live",
+  "clip": "S116",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a poet seen from behind standing in a lamplit Abbasid hall before a seated crowd seen from behind, grand and unhurried pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S117",
+  "file": "I75",
+  "emotion": "awe",
+  "blocks": [
+   "d_112"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S118",
+  "file": "I76",
+  "emotion": "awe",
+  "blocks": [
+   "d_113"
+  ],
+  "kind": "live",
+  "clip": "S118",
+  "tr": "fade",
+  "video_prompt": "a slow reveal drifting past the foreground on the ruined gate of the frontier town of Zibatra at dawn, grand and unhurried pace; the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S119",
+  "file": "I77",
+  "emotion": "awe",
+  "blocks": [
+   "d_114"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S120",
+  "file": "I77",
+  "emotion": "awe",
+  "blocks": [
+   "d_115"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S121",
+  "file": "I78",
+  "emotion": "awe",
+  "blocks": [
+   "d_116"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S122",
+  "file": "I78",
+  "emotion": "awe",
+  "blocks": [
+   "d_117"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S123",
+  "file": "I79",
+  "emotion": "awe",
+  "blocks": [
+   "d_118"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S124",
+  "file": "I79",
+  "emotion": "awe",
+  "blocks": [
+   "d_119"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S125",
+  "file": "I79",
+  "emotion": "awe",
+  "blocks": [
+   "d_120"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S126",
+  "file": "C02",
+  "emotion": "awe",
+  "blocks": [
+   "d_121"
+  ],
+  "kind": "compare",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S127",
+  "file": "I27",
+  "emotion": "awe",
+  "blocks": [
+   "d_122"
+  ],
+  "kind": "live",
+  "clip": "S127",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on an empty doorway of a burned house in a frontier town, grand and unhurried pace; cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S128",
+  "file": "I81",
+  "emotion": "awe",
+  "blocks": [
+   "d_123"
+  ],
+  "kind": "live",
+  "clip": "S128",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on an empty raised seat in the dim palace hall with dust in the air, grand and unhurried pace; dust swirling in the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S129",
+  "file": "I82",
+  "emotion": "awe",
+  "blocks": [
+   "d_124"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S130",
+  "file": "I83",
+  "emotion": "awe",
+  "blocks": [
+   "d_125"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ }
+]
