@@ -503,6 +503,11 @@ def main():
         approval = production_review.preflight(Path(PROJ))
     if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
+    # ⛔ أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في المعارك، ومنفصلة عن الفيلم في الحكايات
+    import locks as _locks
+    _re = _locks.check_reels(approval["channel"], meta)
+    if _re:
+        raise SystemExit("⛔ " + " · ".join(_re))
     # ⛔⛔ أمر المالك 2026-12-14: لا Shorts، ولا نشر بلا موضوع وحقوق وإيصالات مخالفات وسياسات حية مراجَعة
     global TOPIC
     TOPIC = meta.get("topic") or meta.get("film", {}).get("topic", "")

@@ -6,5 +6,10 @@
   "channels": {
     "history": "UCda-VgyvZwAH5_Pl1elVEnw"
   },
-  "exceptions": []
+  "exceptions": [],
+  "reels": {
+    "history": "frozen",
+    "hikayat": "separate",
+    "note": "أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في قناة المعارك، ومسموحة في الحكايات بضوابطها منفصلةً عن الفيلم (حمولة ريلز وحدها reels_only، لا مع الفيلم)."
+  }
 }

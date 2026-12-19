@@ -45,7 +45,7 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "../ops/state/deletion_cleanup.json", "../ops/state/ypp_review.json", "image_prompts.py",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
          "honorifics_guard.py", "data/honorifics_rules.json", "honorifics_spoken_guard.py",
-         "asset_uniqueness_guard.py", "asset_index.py", "sfx_cues.py", "sfx_opening.py",
+         "asset_uniqueness_guard.py", "asset_index.py", "sfx_cues.py", "sfx_opening.py", "locks.py", "../ops/locks.json",
          "../ops/state/sfx_openings.json")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
@@ -96,6 +96,21 @@ def _sources_in_description(root: Path) -> tuple[bool, str]:
     return ok, "المصادر في وصف الفيلم" if ok else "وصف الفيلم بلا قسم «المصادر» ودرجاتها"
 
 
+def _reels_lock(root: Path) -> tuple[bool, str]:
+    sys.path.insert(0, str(HERE))
+    import locks
+    chans = set()
+    for f in (root / "work-start").glob("*.json") if (root / "work-start").is_dir() else []:
+        try:
+            c = json.loads(f.read_text(encoding="utf-8")).get("channel")
+        except (ValueError, OSError):
+            continue
+        if c:
+            chans.add(c)
+    errs = [e for c in sorted(chans) for e in locks.check_reels_project(root, c)]
+    return (not errs, " · ".join(errs) or "لا ريلز في قناة مجمّدة")
+
+
 def checks(root: Path) -> list[tuple[str, bool, str]]:
     root = Path(root).resolve()
     if not any((root / n).exists() for n in ("script.md", "script_lines.txt", "blocks.json")):
@@ -134,6 +149,8 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     if (root / "blocks.json").exists():
         out.append(("sfx_cues", *_run([HERE / "sfx_cues.py", "lint", root])))
         out.append(("sfx_opening", *_run([HERE / "sfx_opening.py", "check", root, "--slug", os.environ.get("SLUG") or root.name])))
+    # أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في قناة المعارك (القناة من سجل استلام العمل)
+    out.append(("reels_lock", *_reels_lock(root)))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
     return out

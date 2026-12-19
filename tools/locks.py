@@ -65,6 +65,28 @@ def check_blocks(blocks: list[dict], slug: str, locks: dict | None = None, today
     return [f"صوت الراوي {'، '.join(bad)} غير الرسمي «{want}» في {len(ids)} كتلة (أولها {', '.join(map(str, ids[:5]))})"]
 
 
+def check_reels(channel: str, meta: dict, locks: dict | None = None) -> list[str]:
+    """أمر المالك 2026-12-19: لا ريلز في قناة المعارك أبداً، وفي الحكايات منفصلة عن الفيلم."""
+    locks = locks or load()
+    rule = (locks.get("reels") or {}).get(channel, "separate")
+    has_reels = bool(meta.get("reels")) or bool(meta.get("reels_only"))
+    has_film = bool(meta.get("film")) and not meta.get("reels_only")
+    errs = []
+    if rule == "frozen" and has_reels:
+        errs.append("الريلز مجمّدة نهائياً في قناة %s (ops/locks.json reels) — لا ريلز في الحمولة" % channel)
+    elif has_reels and has_film:
+        errs.append("الريلز منفصلة عن الفيلم: تُرفع بحمولة ريلز وحدها (reels_only)، لا مع الفيلم")
+    return errs
+
+
+def check_reels_project(root: Path, channel: str, locks: dict | None = None) -> list[str]:
+    """قبل الإنتاج: مشروع قناةٍ مجمّدة الريلز لا يحمل reels.json."""
+    locks = locks or load()
+    if (locks.get("reels") or {}).get(channel) == "frozen" and (Path(root) / "reels.json").exists():
+        return ["reels.json في مشروع قناة %s والريلز مجمّدة فيها نهائياً — يُحذف الملف" % channel]
+    return []
+
+
 def _arg(argv: list[str], name: str) -> str:
     i = argv.index(name)
     return argv[i + 1]
