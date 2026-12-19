@@ -420,6 +420,34 @@
    "file": "birds_4.ogg",
    "start": 0,
    "dur": 30.0
+  },
+  {
+   "id": 683787,
+   "category": "debris",
+   "file": "debris_1.ogg",
+   "start": 0,
+   "dur": 23.9
+  },
+  {
+   "id": 734669,
+   "category": "debris",
+   "file": "debris_2.ogg",
+   "start": 0,
+   "dur": 6.6
+  },
+  {
+   "id": 398898,
+   "category": "page",
+   "file": "page_1.ogg",
+   "start": 0,
+   "dur": 1.9
+  },
+  {
+   "id": 856167,
+   "category": "quill",
+   "file": "quill_1.ogg",
+   "start": 0,
+   "dur": 6.0
   }
  ]
 }

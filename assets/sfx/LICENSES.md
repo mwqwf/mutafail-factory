@@ -108,3 +108,7 @@
 | birds_2.ogg | birds | 30.0 | Dawn chorus.wav | Synge101 | https://freesound.org/people/Synge101/sounds/611453/ | CC0 1.0 Universal (Public Domain Dedication) |
 | birds_3.ogg | birds | 30.0 | earlymorning | deus é mais | https://freesound.org/people/deus%20%C3%A9%20mais/sounds/574306/ | CC0 1.0 Universal (Public Domain Dedication) |
 | birds_4.ogg | birds | 30.0 | 03 - Birds_stereo | Nordliecht | https://freesound.org/people/Nordliecht/sounds/855953/ | CC0 1.0 Universal (Public Domain Dedication) |
+| debris_1.ogg | debris | 23.9 | Hard Impact on Gravel | Elements-Library | https://freesound.org/people/Elements-Library/sounds/683787/ | CC0 1.0 Universal (Public Domain Dedication) |
+| debris_2.ogg | debris | 6.6 | Stone - Throwing pebbles | Vrymaa | https://freesound.org/people/Vrymaa/sounds/734669/ | CC0 1.0 Universal (Public Domain Dedication) |
+| page_1.ogg | page | 1.9 | paper - crumple 01.wav | Anthousai | https://freesound.org/people/Anthousai/sounds/398898/ | CC0 1.0 Universal (Public Domain Dedication) |
+| quill_1.ogg | quill | 6.0 | Ink Quill Writing on Parchment ASMR | brktkrgll | https://freesound.org/people/brktkrgll/sounds/856167/ | CC0 1.0 Universal (Public Domain Dedication) |
