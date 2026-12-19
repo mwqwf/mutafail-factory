@@ -189,6 +189,237 @@
    "file": "gate_1.ogg",
    "start": 0,
    "dur": 7.8
+  },
+  {
+   "id": 190505,
+   "category": "collapse",
+   "file": "collapse_1.ogg",
+   "start": 0,
+   "dur": 27.5
+  },
+  {
+   "id": 328934,
+   "category": "collapse",
+   "file": "collapse_2.ogg",
+   "start": 0,
+   "dur": 24.0
+  },
+  {
+   "id": 675969,
+   "category": "ram",
+   "file": "ram_1.ogg",
+   "start": 0,
+   "dur": 10.5
+  },
+  {
+   "id": 777116,
+   "category": "river",
+   "file": "river_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 734931,
+   "category": "river",
+   "file": "river_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 588180,
+   "category": "river",
+   "file": "river_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 866281,
+   "category": "river",
+   "file": "river_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 581125,
+   "category": "thunder",
+   "file": "thunder_1.ogg",
+   "start": 0,
+   "dur": 20.4
+  },
+  {
+   "id": 513250,
+   "category": "thunder",
+   "file": "thunder_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 513249,
+   "category": "thunder",
+   "file": "thunder_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 778374,
+   "category": "thunder",
+   "file": "thunder_4.ogg",
+   "start": 0,
+   "dur": 23.8
+  },
+  {
+   "id": 645923,
+   "category": "rain",
+   "file": "rain_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 161127,
+   "category": "rain",
+   "file": "rain_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 392679,
+   "category": "rain",
+   "file": "rain_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 249716,
+   "category": "heartbeat",
+   "file": "heartbeat_1.ogg",
+   "start": 0,
+   "dur": 14.6
+  },
+  {
+   "id": 347836,
+   "category": "heartbeat",
+   "file": "heartbeat_2.ogg",
+   "start": 0,
+   "dur": 16.0
+  },
+  {
+   "id": 250965,
+   "category": "heartbeat",
+   "file": "heartbeat_3.ogg",
+   "start": 0,
+   "dur": 28.2
+  },
+  {
+   "id": 493132,
+   "category": "heartbeat",
+   "file": "heartbeat_4.ogg",
+   "start": 0,
+   "dur": 3.8
+  },
+  {
+   "id": 402465,
+   "category": "gate",
+   "file": "gate_2.ogg",
+   "start": 0,
+   "dur": 3.9
+  },
+  {
+   "id": 402464,
+   "category": "gate",
+   "file": "gate_3.ogg",
+   "start": 0,
+   "dur": 6.8
+  },
+  {
+   "id": 850566,
+   "category": "gate",
+   "file": "gate_4.ogg",
+   "start": 0,
+   "dur": 5.1
+  },
+  {
+   "id": 381200,
+   "category": "eagle",
+   "file": "eagle_1.ogg",
+   "start": 0,
+   "dur": 2.1
+  },
+  {
+   "id": 556575,
+   "category": "eagle",
+   "file": "eagle_2.ogg",
+   "start": 0,
+   "dur": 1.5
+  },
+  {
+   "id": 350753,
+   "category": "eagle",
+   "file": "eagle_3.ogg",
+   "start": 0,
+   "dur": 16.3
+  },
+  {
+   "id": 770032,
+   "category": "eagle",
+   "file": "eagle_4.ogg",
+   "start": 0,
+   "dur": 9.9
+  },
+  {
+   "id": 512781,
+   "category": "raven",
+   "file": "raven_1.ogg",
+   "start": 0,
+   "dur": 1.3
+  },
+  {
+   "id": 512780,
+   "category": "raven",
+   "file": "raven_2.ogg",
+   "start": 0,
+   "dur": 1.3
+  },
+  {
+   "id": 519591,
+   "category": "raven",
+   "file": "raven_3.ogg",
+   "start": 0,
+   "dur": 12.6
+  },
+  {
+   "id": 346318,
+   "category": "raven",
+   "file": "raven_4.ogg",
+   "start": 0,
+   "dur": 2.7
+  },
+  {
+   "id": 810883,
+   "category": "birds",
+   "file": "birds_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 611453,
+   "category": "birds",
+   "file": "birds_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 574306,
+   "category": "birds",
+   "file": "birds_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 855953,
+   "category": "birds",
+   "file": "birds_4.ogg",
+   "start": 0,
+   "dur": 30.0
   }
  ]
 }
