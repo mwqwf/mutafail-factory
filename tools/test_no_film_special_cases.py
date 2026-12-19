@@ -28,7 +28,7 @@ ALLOWED = {
     "tools/thrill_gate.py": {"mutah"},
     "tools/yt_policy_guard.py": {"hikayat-kahf"},
 }
-OWNER_SKIP_MAX = 18
+OWNER_SKIP_MAX = 19  # +1 من تفويض القناتين المدموج في الرئيسي (PR 111): اشتقاق قناة الكهف في sealed-publish
 
 
 def _files():
