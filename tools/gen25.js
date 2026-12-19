@@ -87,6 +87,8 @@ const PLAIN_PACE = +(process.env.GEN_PLAIN_PACE || 0.3);
 const PLAIN_F = path.join(OUT, '.plain.json');
 let plain = {};
 try { plain = JSON.parse(fs.readFileSync(PLAIN_F, 'utf8')); } catch (e) { plain = {}; }
+// وplain.json في الحلقة (قائمة معرّفات) يبذر ذلك لشوطٍ يُستأنف بعد أن حُذفت كتله المعيبة فصار سببها «غائب»
+try { for (const id of JSON.parse(fs.readFileSync(path.join(PROJ, 'plain.json'), 'utf8'))) plain[id] = plain[id] || 'plain.json'; } catch (e) {}
 try {
   const ac = JSON.parse(fs.readFileSync(path.join(PROJ, 'audio_checks.json'), 'utf8'));
   for (const [id, why] of Object.entries(ac)) {
