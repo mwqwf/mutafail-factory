@@ -228,12 +228,12 @@ def route(name, pts, colour):
             "the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows "
             "the real places, then export the arrow alone. No text, no letters, no captions, no watermark." % (name, colour, " → ".join("(%d,%d)" % tuple(p) for p in pts)))
 MAP_SPEC = {
- "M01": {"focus": PLACES["زبطرة"], "tilt": 24, "zoom": [1.05, 1.22],
+ "M01": {"engine": "remotion", "focus": PLACES["زبطرة"], "tilt": 24, "zoom": [1.05, 1.22],
          "layers": [{"file": "map/M01_frontier.png", "kind": "line"},
                     {"file": "map/M01_raid.png", "kind": "arrow", "tail": PLACES["قيسارية"], "word": "فزحف", "dur": 1.8}],
          "labels": [{"text": "زبطرة", "x": PLACES["زبطرة"][0] - 40, "y": PLACES["زبطرة"][1] - 60, "word": "زبطرة"},
                     {"text": "ملطية", "x": PLACES["ملطية"][0] + 90, "y": PLACES["ملطية"][1] + 40}]},
- "M02": {"focus": PLACES["عمورية"], "tilt": 24, "zoom": [1.05, 1.18],
+ "M02": {"engine": "remotion", "focus": PLACES["عمورية"], "tilt": 24, "zoom": [1.05, 1.18],
          "layers": [{"file": "map/M02_a1.png", "kind": "arrow", "tail": PLACES["سامراء"], "word": "ولم", "dur": 1.2},
                     {"file": "map/M02_a2.png", "kind": "arrow", "tail": PLACES["طرسوس"], "word": "ينزل", "dur": 1.2},
                     {"file": "map/M02_a3.png", "kind": "arrow", "tail": PLACES["أنقرة"], "word": "عمورية", "dur": 1.2}],
