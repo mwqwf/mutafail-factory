@@ -187,6 +187,30 @@ class LongFilmCadence(unittest.TestCase):
         g.check_long_film_cadence("2027-02-01T18:00:00+00:00",
                                   ["2027-01-31T18:00:00+00:00"])
 
+    def test_cadence_is_per_channel(self):
+        """أمر المالك 2026-12-19: فيلم الحكايات لا يؤخّر نشر المعارك."""
+        with tempfile.TemporaryDirectory() as d:
+            old_ledger, old_shorts = g.LEDGER, g.SHORTS_LEDGER
+            try:
+                g.LEDGER = Path(d) / "ledger.json"
+                g.SHORTS_LEDGER = Path(d) / "shorts.json"
+                g.LEDGER.write_text(json.dumps({
+                    g.CHANNEL_IDS["history"]: [{"id": "h1", "at": "2026-12-15T19:39:00+00:00"}],
+                    g.CHANNEL_IDS["hikayat"]: [{"id": "k1", "at": "2026-12-19T09:42:00+00:00"}],
+                }), encoding="utf-8")
+                g.SHORTS_LEDGER.write_text("{}", encoding="utf-8")
+                hist = g.long_film_history("history")
+                g.check_long_film_cadence("2026-12-22T18:00:00+00:00", hist)  # ستة أيام بعد فيلم المعارك
+                with self.assertRaises(g.Blocked):
+                    g.check_long_film_cadence("2026-12-22T18:00:00+00:00", g.long_film_history("hikayat"))
+                self.assertEqual(len(g.long_film_history()), 2)  # قناة مجهولة: السجل كله
+                proj = Path(d) / "p"
+                (proj / "work-start").mkdir(parents=True)
+                (proj / "work-start" / "x.json").write_text('{"channel": "history"}', encoding="utf-8")
+                self.assertEqual(g.project_channel(proj), "history")
+            finally:
+                g.LEDGER, g.SHORTS_LEDGER = old_ledger, old_shorts
+
     def test_plan_checks_cadence_from_ledger(self):
         with tempfile.TemporaryDirectory() as d:
             old_ledger, old_shorts = g.LEDGER, g.SHORTS_LEDGER

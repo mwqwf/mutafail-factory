@@ -327,19 +327,46 @@ def check_long_film_cadence(publish_at, history=(), now: dt.datetime | None = No
         )
 
 
-def long_film_history() -> list[dt.datetime]:
+CHANNEL_IDS = {"history": "UCda-VgyvZwAH5_Pl1elVEnw", "hikayat": "UC7owFa1Z0P8vv5tSzhRYfPw"}
+
+
+def project_channel(proj) -> str | None:
+    """قناة الحلقة من سجل استلام العمل (work-start/*.json)، وإلا من حقل channel في publish.json."""
+    chans = set()
+    ws = Path(proj or "") / "work-start"
+    for f in (ws.glob("*.json") if ws.is_dir() else []):
+        try:
+            c = json.loads(f.read_text(encoding="utf-8")).get("channel")
+        except (OSError, ValueError):
+            continue
+        if c:
+            chans.add(c)
+    if not chans:
+        try:
+            pub = json.loads((Path(proj) / "publish.json").read_text(encoding="utf-8"))
+            c = pub.get("channel") or (pub.get("film") or {}).get("channel")
+            if c:
+                chans.add(c)
+        except (OSError, ValueError, TypeError):
+            pass
+    return chans.pop() if len(chans) == 1 else None
+
+
+def long_film_history(channel: str | None = None) -> list[dt.datetime]:
     """تواريخ الأفلام الطويلة من سجل الرفعات، مستبعدة الشورتات المسجلة.
 
-    plan() لا يعرف قناة الرفع بعد، فيُقرأ السجل كله: أشدّ لا أخفّ.
+    أمر المالك 2026-12-19: الوتيرة لكل قناة على حدة («افصل النشر بين القناتين»)؛ فإن عُرفت قناة
+    الحلقة قُرئ سجلها وحده، وإن لم تُعرف قُرئ السجل كله: أشدّ لا أخفّ.
     """
+    cid = CHANNEL_IDS.get(channel or "", channel) if channel else None
     short_ids = {
         e.get("id")
         for entries in load_shorts().values() if isinstance(entries, list)
         for e in entries if isinstance(e, dict)
     }
     out = []
-    for entries in load_ledger().values():
-        if not isinstance(entries, list):
+    for key, entries in load_ledger().items():
+        if not isinstance(entries, list) or (cid and key != cid):
             continue
         for e in entries:
             if isinstance(e, dict) and e.get("id") not in short_ids:
@@ -535,7 +562,7 @@ def plan(proj: str, meta: dict) -> None:
         film_meta = meta.get("film") or {}
         publish_at = (meta.get("publishAt") or meta.get("publish_at")
                       or film_meta.get("publishAt") or film_meta.get("publish_at"))
-        check_long_film_cadence(publish_at, long_film_history())
+        check_long_film_cadence(publish_at, long_film_history(project_channel(proj)))
     check_film_distinct(proj, reels_only)
     if proj:
         check_honorifics(proj)

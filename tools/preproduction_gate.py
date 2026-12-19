@@ -132,7 +132,7 @@ def _publish_plan(root: Path, today=None) -> tuple[bool, str]:
         when = pub.get("publishAt") or pub.get("publish_at") or film.get("publishAt") or film.get("publish_at")
     except (OSError, ValueError):
         when = None
-    hist = y.long_film_history()
+    hist = y.long_film_history(y.project_channel(root))
     today = today or dt.datetime.now(dt.timezone.utc)
     if when:
         try:
