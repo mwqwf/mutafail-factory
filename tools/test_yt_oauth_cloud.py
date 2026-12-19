@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """تجديد تفويض يوتيوب من الهاتف (tools/yt_oauth_cloud.py) بلا شبكة: الرابط بـPKCE والحالة، واستخراج الرمز من عنوان
-ما بعد الإذن، ورفضُ الحالة المخالفة والإذن المرفوض والحساب بلا قناة، وأنّ المخرَج لا يُطبع."""
+ما بعد الإذن، ورفضُ الحالة المخالفة والإذن المرفوض والحساب بلا قناة، وأنّ المخرَج لا يُطبع.
+وتفويضُ كلِّ قناةٍ مستقلًّا (2026-12-19): القناة تُحفظ في الجلسة، والتبادل يرفض قناةً غير قناة الطلب."""
 import base64
 import hashlib
 import io
@@ -32,7 +33,9 @@ class Resp(io.BytesIO):
         return False
 
 
-def fake_urlopen(token: dict, items=('UC1',)):
+def fake_urlopen(token: dict, items=None):
+    if items is None:
+        items = (yo.CHANNEL_IDS['history'],)   # الجلسة الافتراضية لقناة المعارك (history)
     def op(req, timeout=None):
         url = req.full_url if hasattr(req, 'full_url') else req
         if url.startswith(yo.TOKEN):
@@ -96,6 +99,35 @@ class OAuthTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 yo.exchange('4/C', self.d, out)
         self.assertFalse(os.path.exists(out))                                 # لا رمز يُكتب من إذنٍ ناقص
+
+    def test_url_stores_requested_channel_and_rejects_unknown(self):
+        yo.make_url(self.d, 'hikayat')
+        self.assertEqual(rj(os.path.join(self.d, 'session.json'))['channel'], 'hikayat')
+        yo.make_url(self.d)                                                   # غياب القناة = history كما قبل الفصل
+        self.assertEqual(rj(os.path.join(self.d, 'session.json'))['channel'], 'history')
+        with self.assertRaises(SystemExit):
+            yo.make_url(self.d, 'قناة-وهمية')
+
+    def test_exchange_refuses_the_other_channel(self):
+        yo.make_url(self.d, 'hikayat')                                        # الطلب للحكايات…
+        st = rj(os.path.join(self.d, 'session.json'))
+        out = os.path.join(self.d, 'o.json')
+        tok = {'access_token': 'AT', 'refresh_token': 'R'}
+        with mock.patch.object(yo.urllib.request, 'urlopen', fake_urlopen(tok)), redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit):                               # …والإذن جاء بقناة المعارك
+                yo.exchange('http://localhost:8822/?state=%s&code=4/C' % st['state'], self.d, out)
+        self.assertFalse(os.path.exists(out))                                 # لا رمز يُختم في خانةٍ غير خانته
+
+    def test_exchange_accepts_matching_hikayat_channel(self):
+        yo.make_url(self.d, 'hikayat')
+        st = rj(os.path.join(self.d, 'session.json'))
+        out = os.path.join(self.d, 'tok', 'yt_oauth.json')
+        tok = {'access_token': 'AT', 'refresh_token': 'NEWRT', 'scope': ' '.join(yo.SCOPES)}
+        with mock.patch.object(yo.urllib.request, 'urlopen',
+                               fake_urlopen(tok, items=(yo.CHANNEL_IDS['hikayat'],))), redirect_stdout(io.StringIO()):
+            info = yo.exchange('http://localhost:8822/?state=%s&code=4/C' % st['state'], self.d, out)
+        self.assertEqual(info['channel'], 'hikayat')
+        self.assertEqual(rj(out)['refresh_token'], 'NEWRT')
 
 
 if __name__ == '__main__':

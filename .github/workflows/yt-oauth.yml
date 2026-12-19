@@ -4,10 +4,13 @@ run-name: 🔑 ${{ github.event.head_commit.message || 'تجديد تفويض ي
 
 # مؤتة 2026-10-06: «invalid_grant: Token has been expired or revoked» أسقط الإحصاءات، وكان سيُسقط النشر.
 # لا يُجدَّد الإذن إلا بموافقة صاحب الحساب، فهذا السير يجعلها نقرةً من الهاتف بلا حاسوبه (tools/yt_oauth_cloud.py):
-#   ① دفعُ ops/oauth/request.json ⇒ رابط إذنٍ في السجلّ، وجلسةٌ مختومة (المتحقّق والحالة) في الإصدار الخاصّ yt-oauth.
+#   ① دفعُ ops/oauth/request.json ⇒ رابط إذنٍ في السجلّ، وجلسةٌ مختومة (المتحقّق والحالة والقناة) في الإصدار الخاصّ yt-oauth.
 #   ② المالك يأذن بحساب القناة وينسخ عنوان الصفحة الأخيرة (http://localhost:8822/?…code=…).
-#   ③ دفعُ ops/oauth/code.json بذلك العنوان ⇒ تبادلٌ وتجربةٌ على القناة، ورمزٌ مختوم في الإصدار نفسه
-#      يقدّمه الإجراء .github/actions/yt-oauth على السرّ في سير النشر والإحصاءات.
+#   ③ دفعُ ops/oauth/code.json بذلك العنوان ⇒ تبادلٌ وتحقّقٌ أنّ القناة المأذون بها هي قناة الطلب، ورمزٌ مختوم في خانة قناته
+#      في الإصدار نفسه يقدّمه الإجراء .github/actions/yt-oauth (بمدخل channel) على السرّ في سير النشر والإحصاءات.
+# ⭐ تفويضٌ مستقلٌّ لكلّ قناة (2026-12-19): حقل "channel" في request.json (history للمعارك UCda-VgyvZwAH5_Pl1elVEnw،
+#    hikayat للحكايات UC7owFa1Z0P8vv5tSzhRYfPw؛ غيابُه = history كما كان قبل الفصل) ⇒ خانتان مختومتان في الإصدار نفسه:
+#    token-history.* وtoken-hikayat.*، فلا يسقط نشرُ قناةٍ بتجديد أختها كما حدث يوم نُشر الكهف (استبدل رمزُ الحكايات خانةَ المعارك).
 # الرمز في المستودع العامّ لا ينفع وحده: التبادل يحتاج سرّ العميل والمتحقّق المختوم. المستودع عامّ والعدّاء قياسيّ ⇒ مجّانيّ.
 on:
   push:
@@ -42,7 +45,10 @@ jobs:
           YT_OAUTH_JSON: ${{ secrets.YT_OAUTH_JSON }}
         run: |
           set -euo pipefail
-          python3 tools/yt_oauth_cloud.py url /tmp/sess > /tmp/url.txt
+          # قناة الطلب من ملفّه ("channel": history|hikayat)، وغيابُ الحقل = history كما كان قبل فصل الخانتين
+          CH=$(python3 -c "import json;d=json.load(open('ops/oauth/request.json',encoding='utf-8'));c=d.get('channel','history');assert c in ('history','hikayat'), c;print(c)")
+          echo "قناة هذا الطلب: $CH"
+          python3 tools/yt_oauth_cloud.py url /tmp/sess "$CH" > /tmp/url.txt
           bash tools/seal.sh /tmp/sess /tmp/sealed_sess
           gh release view yt-oauth >/dev/null 2>&1 || \
             gh release create yt-oauth --draft --title "تفويض يوتيوب — خاصّ" --notes "جلسة الإذن ورمز التجديد مختومان بالمفتاح العامّ (tools/yt_oauth_cloud.py)."
@@ -69,11 +75,14 @@ jobs:
           fi
           RAW=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['العنوان'])" "$CODE")
           python3 tools/yt_oauth_cloud.py exchange "$RAW" /tmp/sess /tmp/tok/yt_oauth.json
+          # خانة القناة من جلستها المفضوضة (كتبتها خطوة الرابط من request.json)، فلا يُختم رمزٌ في خانة غير قناته
+          CH=$(python3 -c "import json;c=json.load(open('/tmp/sess/session.json',encoding='utf-8')).get('channel','history');assert c in ('history','hikayat'), c;print(c)")
+          SLOT="token-$CH"
           bash tools/seal.sh /tmp/tok /tmp/sealed_tok
-          mv /tmp/sealed_tok/payload.enc /tmp/sealed_tok/token.payload.enc
-          mv /tmp/sealed_tok/key.enc /tmp/sealed_tok/token.key.enc
-          gh release upload yt-oauth /tmp/sealed_tok/token.payload.enc /tmp/sealed_tok/token.key.enc --clobber
+          mv /tmp/sealed_tok/payload.enc "/tmp/sealed_tok/$SLOT.payload.enc"
+          mv /tmp/sealed_tok/key.enc "/tmp/sealed_tok/$SLOT.key.enc"
+          gh release upload yt-oauth "/tmp/sealed_tok/$SLOT.payload.enc" "/tmp/sealed_tok/$SLOT.key.enc" --clobber
           # الجلسة لا تصلح لرمزٍ ثانٍ: تُحذف بعد نجاح التبادل
           gh release delete-asset yt-oauth session.payload.enc -y; gh release delete-asset yt-oauth session.key.enc -y
           rm -rf /tmp/tok /tmp/sess /tmp/code
-          echo "✅ خُتم رمز التجديد الجديد في الإصدار الخاصّ yt-oauth — سير النشر والإحصاءات يقدّمه على السرّ"
+          echo "✅ خُتم رمز التجديد الجديد في الإصدار الخاصّ yt-oauth، خانة $SLOT — سير النشر والإحصاءات يقدّمه على السرّ لقناته"
