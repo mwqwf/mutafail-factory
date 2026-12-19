@@ -123,6 +123,21 @@ def cmd_write(a) -> int:
             check_project(a.proj)
         except Blocked as e:
             sys.exit(e.code)
+        # أمر المالك 2026-12-19 (درس عمّورية: كوديكس وجد الطابور بلا إيصال): لا طابور قبل إيصال ما قبل الإنتاج المجتاز
+        import preproduction_gate
+        try:
+            preproduction_gate.require(a.proj)
+        except ValueError as e:
+            sys.exit("⛔ " + str(e))
+    # الحارس نفسه الذي يشغّله كوديكس على الطابور (guard.py) يُشغَّل هنا قبل الدفع، لا عند المنفّذ
+    import contextlib
+    import io
+    import guard
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        bad = guard.check([(it["file"], "IMG: | | " + it["prompt"], it["file"].startswith("thumbs/")) for it in items], "الطابور")
+    if bad:
+        sys.exit(buf.getvalue())
     files = [it["file"] for it in items]
     dup = {f for f in files if files.count(f) > 1}
     if dup:

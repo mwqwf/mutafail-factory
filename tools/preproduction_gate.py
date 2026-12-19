@@ -111,6 +111,68 @@ def _reels_lock(root: Path) -> tuple[bool, str]:
     return (not errs, " · ".join(errs) or "لا ريلز في قناة مجمّدة")
 
 
+def _publish_plan(root: Path, today=None) -> tuple[bool, str]:
+    """قواعد النشر التي كانت لا تُفحص إلا عند الرفع (أمر المالك 2026-12-19: «الحراس مبكرة قدر المستطاع»).
+
+    G15 وتيرة الأفلام الطويلة قبل قرار المراجعة: يُحسب أقرب يوم يجوز فيه الرفع؛ فإن لم يبقَ يوم قبل
+    التجميد رُفض الفيلم الآن لا بعد الصوت والصور والتحريك. وG7 الحقوق: rights.json بلا موسيقى ورخص معروفة.
+    """
+    import datetime as dt
+    sys.path.insert(0, str(HERE))
+    import yt_policy_guard as y
+    msgs = []
+    try:
+        y.check_rights(str(root))
+    except SystemExit as e:
+        return False, str(e.args[0] if e.args else e)
+    film = {}
+    try:
+        pub = json.loads((root / "publish.json").read_text(encoding="utf-8"))
+        film = pub.get("film") or {}
+        when = pub.get("publishAt") or pub.get("publish_at") or film.get("publishAt") or film.get("publish_at")
+    except (OSError, ValueError):
+        when = None
+    hist = y.long_film_history()
+    today = today or dt.datetime.now(dt.timezone.utc)
+    if when:
+        try:
+            y.check_long_film_cadence(when, hist)
+        except SystemExit as e:
+            return False, str(e.args[0] if e.args else e)
+        msgs.append("موعد النشر %s يجتاز الوتيرة" % when)
+    else:
+        first = None
+        for i in range(0, 60):
+            t = (today + dt.timedelta(days=i)).replace(hour=17, minute=0, second=0, microsecond=0)
+            try:
+                y.check_long_film_cadence(t, hist)
+                first = t
+                break
+            except SystemExit:
+                continue
+        if not first:
+            return False, "G15: لا يوم يجوز فيه رفع فيلم طويل في الستين يوماً القادمة"
+        msgs.append("أقرب يوم يجوز فيه الرفع: %s" % first.date().isoformat())
+    return True, " · ".join(msgs)
+
+
+def _voice_lock(root: Path) -> tuple[bool, str]:
+    """قفل الراوي على ورقة الأصوات قبل الصوت (كان يُفحص في سير الصوت وحده)."""
+    if not (root / "casting.json").exists():
+        return False, "casting.json غائب: الأصوات تُختار وتُسجَّل قبل أي توليد (tools/casting.py)"
+    r = subprocess.run([sys.executable, str(HERE / "casting.py"), "check", str(root), "--render"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return False, (r.stdout + r.stderr).strip()[-600:]
+    lk = json.loads((HERE.parent / "ops" / "locks.json").read_text(encoding="utf-8"))
+    nar = (json.loads((root / "casting.json").read_text(encoding="utf-8")).get("narrator") or {}).get("voice")
+    if nar != lk.get("narrator_voice"):
+        return False, "راوي casting.json «%s» غير الصوت المقفول «%s»" % (nar, lk.get("narrator_voice"))
+    r = subprocess.run([sys.executable, str(HERE / "locks.py"), "audio", str(root), "--slug", root.name,
+                        "--model", str(lk.get("tts_model"))], capture_output=True, text=True)
+    return r.returncode == 0, (r.stdout + r.stderr).strip()[-600:]
+
+
 def checks(root: Path) -> list[tuple[str, bool, str]]:
     root = Path(root).resolve()
     if not any((root / n).exists() for n in ("script.md", "script_lines.txt", "blocks.json")):
@@ -153,6 +215,10 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("reels_lock", *_reels_lock(root)))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
+    # أمر المالك 2026-12-19: ما كان لا يُكتشف إلا عند الرفع أو في سير الصوت يُفحص هنا قبل أي توليد
+    out.append(("publish_plan", *_publish_plan(root)))
+    out.append(("voice_lock", *_voice_lock(root)))
+    out.append(("guard_registry", *_run([HERE / "guard_registry.py", "check"])))
     return out
 
 

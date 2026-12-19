@@ -35,8 +35,11 @@ def run(*args, unfreeze=True):
 ACC = {"must_show": "x", "must_not": ["text"]}
 
 
+TAIL = __import__("guard").REQUIRED_TAIL  # الطابور يجتاز حارس الأوصاف قبل الدفع (2026-12-19)
+
+
 def items(*keys):
-    return [{"file": "images/%s.jpg" % k, "prompt": k, "accept": ACC} for k in keys]
+    return [{"file": "images/%s.jpg" % k, "prompt": k + " " + TAIL, "accept": ACC} for k in keys]
 
 
 class CodexQueueTests(unittest.TestCase):

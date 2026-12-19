@@ -351,6 +351,10 @@ jobs:
             fi
             python tools/sfx_gate.py proj   # ⛔ طبقة المؤثرات إلزامية (أمر 2026-11-22): الحارس مانع لا تنبيه (2026-12-19)
           fi
+          # ⛔ أمر المالك 2026-12-19: مخالفات الصور المصدرية والمصغّرات تُكشف هنا قبل المونتاج، لا عند النشر المختوم وحده
+          if ls proj/images/*.jpg >/dev/null 2>&1; then
+            python tools/policy_gate.py media proj --images --keys /tmp/keys.json --out /tmp/policy_images.json
+          fi
           mkdir -p proj/img && cp proj/images/*.jpg proj/img/ 2>/dev/null || true
           # صورتا الشورتين العموديتان (كوديكس) تدخلان img/ باسم v_<id> ليُحسب عمقهما ويستعملهما reels.json
           for f in proj/shorts/*.jpg; do [ -f "$f" ] && cp "$f" "proj/img/v_$(basename "$f")"; done; true

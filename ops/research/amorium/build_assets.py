@@ -19,7 +19,7 @@ bible = {
     "figures": "every Muslim figure seen from behind, in silhouette or at distance, faces never visible",
     "avoid": "no crosses or icons on banners, shields or buildings, no religious inscriptions or Quranic text, no blood "
              "or gore, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no "
-             "fantasy armour, no women",
+             "fantasy armour, an all-male scene",
 }
 jw("style_bible.json", bible)
 
@@ -530,3 +530,15 @@ for i, (ph, ev, anc, vis, why, extra) in enumerate(CUES, 1):
     c.update(extra)
     cues.append(c)
 jw("sfx_cues.json", {"key_blocks": KEY, "cues": cues})
+
+# حقوق الأصول (G7) قبل أي توليد لا عند الرفع — أمر المالك 2026-12-19
+jw("rights.json", {
+    "music": "none",
+    "images": [{"file": "images/*", "license": "generated-by-us", "tool": "كوديكس بأمر من المصنع"}],
+    "clips": [{"file": "clips/*", "license": "generated-by-us", "tool": "تحريك جروك المدفوع وحركة العمق البرمجية"}],
+    "maps": [{"file": k, "license": "generated-by-us", "tool": v["tool"]} for k, v in routed.items()],
+    "voices": [{"file": "audio/*", "license": "generated-by-us", "tool": "gemini-3.8-flash-tts بصوت Charon"}],
+    "sfx": [{"file": "assets/sfx/*", "license": "cc0", "source": "https://freesound.org",
+             "note": "كل ملف برابطه في assets/sfx/LICENSES.md، والمركّب بأداة المصنع"}],
+    "fonts": [],
+})
