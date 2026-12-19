@@ -87,6 +87,17 @@ def test_publish_youtube_uses_skip_but_keeps_channel_check():
     assert 'if _ch != approval["channel_id"]' in src  # تحقق القناة يبقى عاملًا
 
 
+def test_kahf_chapters_fallback_scoped_and_real():
+    src = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_youtube.py"),
+                  encoding="utf-8").read()
+    assert "KAHF_CHAPTERS" in src
+    assert "0:00 ثلاثة كهوف وسؤال واحد" in src
+    assert "17:16 الخاتمة" in src
+    i = src.find('chapters = KAHF_CHAPTERS')
+    assert i > 0
+    assert "owner_skip_active(PROJ)" in src[max(0, i - 300):i]  # التزويد مشروط بالتفعيل المقيّد وحده
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
