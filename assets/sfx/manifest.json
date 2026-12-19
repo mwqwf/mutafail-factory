@@ -121,6 +121,18 @@
    "eq": null,
    "gain_db": 1.3
   },
+  "chains_1.ogg": {
+   "file": "chains_1.ogg",
+   "category": "chains",
+   "lufs": -22.9,
+   "peak_dbfs": 3.3,
+   "harsh_2_6k": 0.27,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.1
+  },
   "crowd_1.ogg": {
    "file": "crowd_1.ogg",
    "category": "crowd",
@@ -252,6 +264,18 @@
    "status": "ok",
    "eq": null,
    "gain_db": 15.6
+  },
+  "gate_1.ogg": {
+   "file": "gate_1.ogg",
+   "category": "gate",
+   "lufs": -40.3,
+   "peak_dbfs": -6.2,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 17.3
   },
   "hooves_1.ogg": {
    "file": "hooves_1.ogg",
@@ -492,6 +516,18 @@
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
    "gain_db": 10.9
+  },
+  "rain_1.ogg": {
+   "file": "rain_1.ogg",
+   "category": "rain",
+   "lufs": -56.3,
+   "peak_dbfs": -23.7,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0
   },
   "rumble_1.ogg": {
    "file": "rumble_1.ogg",

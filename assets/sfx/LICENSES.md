@@ -72,3 +72,6 @@
 | rumble_1.ogg | rumble | 14.0 | مولَّد: rumble | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
 | rumble_2.ogg | rumble | 18.0 | مولَّد: rumble | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
 | rumble_3.ogg | rumble | 12.0 | مولَّد: rumble | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| rain_1.ogg | rain | 30.0 | Rain.wav | keepthatPMA | https://freesound.org/people/keepthatPMA/sounds/486512/ | CC0 1.0 Universal (Public Domain Dedication) |
+| chains_1.ogg | chains | 12.1 | metal on concrete | zaneclampett | https://freesound.org/people/zaneclampett/sounds/263619/ | CC0 1.0 Universal (Public Domain Dedication) |
+| gate_1.ogg | gate | 7.8 | Door Close.mp3 | Roronoa_Zoro997 | https://freesound.org/people/Roronoa_Zoro997/sounds/396894/ | CC0 1.0 Universal (Public Domain Dedication) |
