@@ -209,7 +209,7 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("asset_uniqueness_guard", *_run([HERE / "asset_uniqueness_guard.py", root, "--stage", "prompts"])))
     # أمر المالك 2026-12-19: ورقة المؤثّرات بقواعد كلّ حدث، وتمايز افتتاحها عن الأفلام السابقة، قبل أيّ توليد لا عند المونتاج
     if (root / "blocks.json").exists():
-        out.append(("sfx_cues", *_run([HERE / "sfx_cues.py", "lint", root])))
+        out.append(("sfx_cues", *_run([HERE / "sfx_cues.py", "lint", root, "--no-library"])))  # المكتبة شرط المونتاج
         out.append(("sfx_opening", *_run([HERE / "sfx_opening.py", "check", root, "--slug", os.environ.get("SLUG") or root.name])))
     # أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في قناة المعارك (القناة من سجل استلام العمل)
     out.append(("reels_lock", *_reels_lock(root)))

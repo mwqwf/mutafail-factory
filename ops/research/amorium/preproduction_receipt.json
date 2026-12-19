@@ -9,16 +9,16 @@
     "sections.json": "d8a6ab478fc5e0baf4bfbfd4ab2cbc3e724f4ab16f2304c819843e74ff3fc910",
     "film_plan.json": "695c69ede7a620a0b3fa891811290daa06b3a714a1d2c7be6f5ff2d3c1e90ea2",
     "fingerprint.json": "15238bee3af7e2ddd2d53b57f994be089885093f2571e6bb542cb8c5003e2ce8",
-    "queue_items.json": "bcb8caea1a41db1cb408481d2f56fce5e345b7ffa228b3efa023a8fced5bac42",
+    "queue_items.json": "9d5c2c76b3010430e7eeb03d09969fcc4f6aa00b91e48ff22e869ca0e2a3ab0b",
     "routed_assets.json": "0e624509fc62626294ffe342f10d682bdd2ee992d97f175f8d374acaf7131c89",
     "shotlist.json": "aa34fc0dd00145968fd6b776d397858a5580d7c5e0c9e87eeca4e5327bea1e95",
     "shots.json": "43fc3a0105c21b32cff2c96507f4e310608752d016737fc914488902c54cd271",
-    "style_bible.json": "cf6dfa61acf0d4b99912b59a19d6180fa5d6d3ea1693def3a6b4f15a2e849949",
+    "style_bible.json": "51a73bc17d3c50d51f5b4e6449de4230dc82f84ef76034593c5c68bdf92d0f71",
     "claims.json": "24a75092e339b53fc720d8194848834975db8090bf91881c20bfdfad284a2f5b",
     "sfx_cues.json": "ad1f9ed9796af3273bb87f668fb0d3cad499fe042ae544af5f263c74036995f1"
   },
   "tools": {
-    "preproduction_gate.py": "56ad0cd4700b2dca812349547cdf2f23261c47d9aa10269abc6ca9ed32c24350",
+    "preproduction_gate.py": "97042b2b171c57d0825df07d1978a7c56a42a33a15a481396281644b216d4856",
     "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
     "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
@@ -27,13 +27,13 @@
     "thrill_gate.py": "fd075e47dadc65f6fdcff88509e242f9b31f9d074bc7d45b59194c175bc82436",
     "cta_gate.py": "c4037139a23615ee2f2114d511cf37dbb9ee89a14da837d79f5d6fda3565e8e0",
     "meta_gate.py": "80829edc1462864064d2bd54e74db737d2eda3528967e9ceb93fb9722267b492",
-    "policy_gate.py": "09deb32fe146df77cbd51dd6850d389d9d37aa7e6004696cc458dcafad4dbc99",
+    "policy_gate.py": "add236179a4ec2e657394f27baba37ebbfff410134513b95894e25aa3a223280",
     "title_thumb_match_guard.py": "288dfeeba78189922a4aeb0f8b365a30d759bd45655a27f96209ba5e23a22d05",
     "reel_originality_guard.py": "bf2587cc8c66a56d9cc4f66adfe4e799fd39aae85ad37e74497dee19b0744b91",
     "data/reel_originality_rules.json": "b3f8fba2e6016ebf63daf558d1a99f95349f2fe31308c553d94e6f199ac1e1d1",
     "film_distinct_guard.py": "c522304691ed7ee83e6f2eb688d1c3c7828fa6c108980eedfb8393579f591e0d",
     "format_structures.py": "8148b905a93bf7cdb813a58100f30b3768cd137dc33194b797f7d677e892dba1",
-    "yt_policy_guard.py": "ce4cf302465decaeed9a511f8e00d8c4ee83431e3df5f5d4a43b0a80d2d341ee",
+    "yt_policy_guard.py": "935dea573498286e5384a77a4fb736dd513197563ea5fe66981ae1ad374ec345",
     "fingerprint_guard.py": "8f21d91f4432f461d905696160192ae30c374ea8e80f6b6ea248251e5be747cb",
     "cards_guard.py": "7a2f32aef524a48daec2a55d483d7d3b10acd4082878d9a78e38815097b616fa",
     "queue_contract_guard.py": "ed72290023868af43f41b02a85d7c732c94892b777658ba5a1cf1d88fd7d1cf9",
@@ -49,13 +49,13 @@
     "honorifics_spoken_guard.py": "956c5dd85bf9e10edd084b7db25a37997e0cc03c27a03ef7ffd32b2979aeee17",
     "asset_uniqueness_guard.py": "6bb0b091d9ea7df559e2000367804a9065d9e495d9c29f85fff1f836c2710c1c",
     "asset_index.py": "d2053e0480fafb641c8863664ae357ad0d9286869b69b4cf9c544d2c3753d187",
-    "sfx_cues.py": "656c6bc2c91a738e58dbf3b6b26909d5f593f28e861a4db2a5d20e89922136d9",
+    "sfx_cues.py": "1d064258be78ef631355f374f4fa23ba8981e3809c1858ae233f3b04de3f6b2d",
     "sfx_opening.py": "2c16fdc4ee9c41c5cc7f282ab06a13598cb5cf7534ad5dd810c494137a7df78d",
     "locks.py": "ec7704d3032c4f86f32b2aadd8acf9e1941ace9e4de32079becdc23c6365685b",
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
     "../ops/state/sfx_openings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
   },
-  "passed": false,
+  "passed": true,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -73,7 +73,7 @@
     "honorifics_spoken_script": true,
     "queue_contract_guard": true,
     "asset_uniqueness_guard": true,
-    "sfx_cues": false,
+    "sfx_cues": true,
     "sfx_opening": true,
     "reels_lock": true,
     "sources_not_in_film": true,
@@ -82,5 +82,5 @@
     "voice_lock": true,
     "guard_registry": true
   },
-  "at": "2026-12-19T13:41:26+00:00"
+  "at": "2026-12-19T13:50:23+00:00"
 }

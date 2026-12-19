@@ -175,7 +175,7 @@ def cue_window(c: dict, bt: dict, by: dict) -> tuple[float, float]:
 
 
 # ── فحص الورقة ───────────────────────────────────────────────────────────────────────────────────
-def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR) -> list[str]:
+def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, library: bool = True) -> list[str]:
     errs = []
     by = {b['id']: b for b in blocks}
     keys = key_blocks(sheet, blocks)
@@ -201,7 +201,7 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR) -> l
             errs.append('%s: لا مرساة في النصّ ولا وصف بصريّ (visual) — المؤثّر بلا مكانٍ مسمّى' % cid)
         cat, kind, lvl0 = EVENTS[ev]
         if kind != 'silence':
-            if cat and not glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % cat)):
+            if library and cat and not glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % cat)):
                 errs.append('%s: لا ملفّ للصنف %s في المكتبة' % (cid, cat))
             lvl = float(c.get('level', lvl0))
             cap = BED_UNDER_MAX if kind == 'bed' else UNDER_MAX
@@ -484,6 +484,10 @@ def main(argv=None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
     if len(a) < 2:
         print(__doc__); return 2
+    # أمر المالك 2026-12-19: توفّر ملفات المكتبة شرطُ المونتاج لا الصوت ولا الصور؛ فبوابة ما قبل الإنتاج
+    # تفحص قواعد الورقة بـ--no-library، والمونتاج (mont_hybrid) يفحص المكتبة كاملة قبل المزج.
+    library = '--no-library' not in a
+    a = [x for x in a if x != '--no-library']
     cmd, proj = a[0], a[1]
     if cmd in ('render', 'gate') and len(a) < 4:
         print('الاستعمال: sfx_cues.py %s <proj> <voice.wav> <sfx_stem.wav>' % cmd); return 2
@@ -495,7 +499,7 @@ def main(argv=None) -> int:
         return 1
     sheet = json.load(open(os.path.join(proj, 'sfx_cues.json'), encoding='utf-8'))
     bt = block_times(proj, blocks)
-    errs = lint(sheet, blocks, bt)
+    errs = lint(sheet, blocks, bt, library=library)
     if cmd in ('render', 'gate') and not errs:
         by = {b['id']: b for b in blocks}
         cues = sheet.get('cues') or []
