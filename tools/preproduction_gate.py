@@ -295,6 +295,9 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("voice_lock", *_voice_lock(root)))
     out.append(("production_approval", *_production_approval(root)))
     out.append(("montage_assets", *_montage_assets(root)))
+    # عمّورية 2026-12-19: لقطاتٌ بلا شعور وأمر تحريكٍ واحد لكل الصور كانت ستُكتشف عند التحريك؛ الآن قبل أي توليد
+    if (root / "shots.json").exists():
+        out.append(("motion_plan", *_run([HERE / "motion_plan.py", "lint", root])))
     out.append(("guard_registry", *_run([HERE / "guard_registry.py", "check"])))
     return out
 

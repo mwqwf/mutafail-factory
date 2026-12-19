@@ -314,26 +314,82 @@ MOVES = ["dolly_in", "pan_right", "dolly_out", "pan_left", "tilt_up", "orbit_lef
 base = lambda i: i if i in IMG or i in MAPS or i in CARDS else i.rstrip("bc")
 VP = ("slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, "
       "no shake, no morphing, faces unchanged, no new people appearing")
+EMOTION = {"الصيحة": "tension", "الأسيرة الهاشمية": "revelation", "سطر واحد بعدها": "reflection",
+           "امرأة من السبي": "revelation", "أقل من قرن": "journey", "شهادة من الجانب الآخر": "revelation",
+           "الوجه الأملس": "tension", "الوجبة": "action", "جلود الغنم": "action", "النزول من البرج": "aftermath",
+           "صوت زبطري": "awe"}
+CAMERA = {"dolly_in": "a slow, steady push-in", "dolly_out": "a slow pull-back", "crane_up": "a gentle crane up",
+          "truck_l": "a slow lateral track to the left", "truck_r": "a slow lateral track to the right",
+          "reveal": "a slow reveal drifting past the foreground", "push_tilt": "a push-in with a slight upward tilt"}
+PACE = {"action": "brisk and energetic", "tension": "taut and deliberate", "awe": "grand and unhurried",
+        "reflection": "quiet and slow", "revelation": "slow and suspenseful", "journey": "steady",
+        "aftermath": "heavy and still", "grief": "very slow"}
+ELEMENTS = [("smoke", "smoke drifting and curling"), ("ember", "embers rising and glowing"), ("fire", "flames flickering"),
+            ("torch", "torch flames flickering"), ("lamp", "the lamp flame trembling"), ("candle", "the candle flame trembling"),
+            ("rain", "rain falling and running down the surfaces"), ("mud", "water rippling in the mud"),
+            ("dust", "dust swirling in the light"), ("sand", "sand drifting in the wind"), ("banner", "banners stirring in the wind"),
+            ("cloth", "cloth moving in the wind"), ("tent", "tent fabric breathing in the wind"), ("river", "the river flowing"),
+            ("water", "water moving gently"), ("horse", "horses shifting and breathing"), ("cloud", "clouds sliding across the sky"),
+            ("rope", "ropes swaying"), ("page", "a page edge lifting slightly"), ("ink", "ink glistening"),
+            ("stone", "fine grit trickling from the stones"), ("wall", "dust sifting from the wall"), ("mist", "mist rolling"),
+            ("night", "starlight and shadows shifting faintly"), ("gate", "the broken gate creaking slightly")]
+def motion_prompt(subject, move, emotion):
+    low = subject.lower()
+    acts = []
+    for k, v in ELEMENTS:
+        if k in low and v not in acts:
+            acts.append(v)
+    scene = subject.split(",")[0].strip().rstrip(".")
+    return ("%s on %s, %s pace; %s. Steady camera, no shake, no morphing, no new people or animals appearing, every figure "
+            "keeps its back or silhouette to the camera with no face revealed, no text"
+            % (CAMERA.get(move, "a slow, steady push-in"), scene[0].lower() + scene[1:], PACE.get(emotion, "steady"),
+               ", ".join(acts[:3]) or "subtle natural motion in the light and air"))
+
+STRONG = ("smoke", "ember", "fire", "flame", "torch", "rain", "horse", "rider", "banner", "cloth", "tent", "river", "water",
+          "dust", "sand", "mist", "cloud", "march", "crowd", "soldier", "wind", "lamp", "candle", "storm", "collapse")
+moving = lambda subj: any(k in subj.lower() for k in STRONG)
 shots, seen, tg = [], {}, 0.0
 for s in S:
     for x in s["blocks"]:
         img = base(x["img"])
         seen[img] = seen.get(img, 0) + 1
-        sh = {"id": "S%03d" % (len(shots) + 1), "file": img, "move3d": MOVES[(len(shots) + seen[img]) % len(MOVES)]}
+        sh = {"id": "S%03d" % (len(shots) + 1), "file": img, "emotion": EMOTION[s["title"]]}
         if x["hold"]:
             sh.update(blocks=[], hold=x["hold"])
         else:
             sh["blocks"] = [x["id"]]
         if img.startswith("M"):
-            sh.update(kind="map", file=img + ".jpg", map=MAP_SPEC[img])
+            sh.update(kind="map", file=img + ".jpg", map=MAP_SPEC[img], emotion="map")
         elif img.startswith("C"):
             sh["kind"] = "compare"
         elif IMG[img][1] == "detail" and seen[img] == 1 and tg >= 60.0:
             sh["kind"] = "kb3d"   # تفصيلة ساكنة: حركة عمق برمجية تكفيها
+        elif tg >= 30.0 and EMOTION[s["title"]] != "action" and not moving(IMG[img][0]):
+            sh["kind"] = "kb3d"   # أمر المالك 2026-12-19: ما يحرّكه «مدار» بكفاءة (عمارة ساكنة، وثيقة، تفصيلة بلا عنصرٍ متحرّك) لا يُدفع فيه
         else:
-            sh.update(kind="live", clip=sh["id"], video_prompt=VP)
+            sh.update(kind="live", clip=sh["id"])
         shots.append(sh)
         tg += x["hold"] or words(x["text"]) * 0.46
+jw("shots.json", shots)
+# الحركة من شعور الفصل (tools/motion_plan.py apply)، ثم أمر تحريك جروك لكل لقطة حيّة من وصف صورتها نفسها لا قالب واحد
+import subprocess as _sp
+_sp.run([sys.executable, str(Path(__file__).resolve().parents[3] / "tools/motion_plan.py") if "__file__" in dir() else "tools/motion_plan.py", "apply", str(P)], check=True, capture_output=True)
+shots = json.loads((P / "shots.json").read_text(encoding="utf-8"))
+sys.path.insert(0, str(HERE.parents[2] / "tools")); import motion_plan as _mp
+for i, sh in enumerate(shots):   # لا حركة واحدة في لقطتين متجاورتين (الخريطة حركتها ثابتة، فيتنحّى جارها)
+    if sh.get("kind") == "kb3d":
+        near = {shots[j].get("move3d") for j in (i - 1, i + 1) if 0 <= j < len(shots)}
+        if sh.get("move3d") in near:
+            alt = [m for m in _mp.EMOTIONS[sh["emotion"]][0] if m not in near]
+            if alt:
+                sh["move3d"] = alt[0]
+seen_live = {}
+for sh in shots:
+    if sh.get("kind") == "live":
+        allowed = _mp.EMOTIONS[sh["emotion"]][0]
+        nth = seen_live[sh["file"]] = seen_live.get(sh["file"], -1) + 1   # الصورة المكرّرة تُحرَّك بحركةٍ أخرى في كل ظهور
+        cam = allowed[(int(sh["id"][1:]) + nth) % len(allowed)]
+        sh["video_prompt"] = motion_prompt(IMG[sh["file"]][0], cam, sh.get("emotion"))
 jw("shots.json", shots)
 
 dur = lambda sh: sum(words(b_["text"]) for b_ in blocks if b_["id"] in sh["blocks"]) * SEC or sh.get("hold", 0)
