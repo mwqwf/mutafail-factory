@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import time
 import glob
 import json
 import os
@@ -75,6 +76,13 @@ def verdict(path: str, expect: list[str]) -> tuple[bool, str]:
     return True, 'مقبول (المتوقّع %.2f، موسيقى %.2f)' % (ex, m)
 
 
+class _Report(list):
+    """يطبع كل سطر فور حدوثه: شوط 2026-12-19 أُلغي عند 60 د بلا أي سطر مطبوع."""
+    def append(self, line):
+        print(line, flush=True)
+        super().append(line)
+
+
 def search_ids(q: str, page: int = 1) -> list[int]:
     url = ('https://freesound.org/search/?q=%s&f=license:%%22Creative+Commons+0%%22&s=Rating+desc&page=%d'
            % (urllib.parse.quote_plus(q), page))
@@ -96,27 +104,35 @@ def duration(path: str) -> float:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', nargs='*')
+    ap.add_argument('--first', nargs='*', default=[], help='فئات تُبحث أولاً (ما يحتاجه الفيلم الجاري)')
+    ap.add_argument('--budget-min', type=float, default=0, help='سقف زمني بالدقائق؛ يُحفظ المقبول ويُنهى قبله')
+    ap.add_argument('--tries', type=int, default=12, help='أقصى مرشحين يُفحصون لكل فئة')
     a = ap.parse_args(argv)
+    t0 = time.monotonic()
+    out_of_time = lambda: a.budget_min and (time.monotonic() - t0) > a.budget_min * 60
     spec = json.load(open(os.path.join(SFX, 'search.json'), encoding='utf-8'))
     cur_p = os.path.join(SFX, 'curation.json')
     cur = json.load(open(cur_p, encoding='utf-8'))
     known = {int(e['id']) for e in cur['items']}
     lic_p = os.path.join(SFX, 'LICENSES.md')
-    report = []
-    for cat, c in spec['categories'].items():
+    report = _Report()
+    cats = sorted(spec['categories'].items(), key=lambda kv: (kv[0] not in a.first, ))
+    for cat, c in cats:
+        if out_of_time():
+            report.append('⏱ انتهى السقف الزمني (%s د) قبل %s؛ المقبول محفوظ' % (a.budget_min, cat)); break
         if a.only and cat not in a.only:
             continue
         have = len(glob.glob(os.path.join(SFX, '%s_*.ogg' % cat)))
         tried = 0
         for q in c['q']:
-            if have >= spec['want'] or tried >= 25:
+            if have >= spec['want'] or tried >= a.tries or out_of_time():
                 break
             try:
                 ids = search_ids(q)
             except Exception as e:  # noqa: BLE001 — صفحة البحث تعذّرت: تُسجَّل وتُكمل الفئات الأخرى
                 report.append('%s: تعذّر البحث «%s»: %s' % (cat, q, e)); continue
             for sid in ids:
-                if have >= spec['want'] or tried >= 25:
+                if have >= spec['want'] or tried >= a.tries or out_of_time():
                     break
                 if sid in known:
                     continue
@@ -152,8 +168,6 @@ def main(argv=None) -> int:
                 open(lic_p, 'w', encoding='utf-8').write(lic)
                 have += 1
         report.append('— %s: %d من %d' % (cat, have, spec['want']))
-    for r in report:
-        print(r, flush=True)
     return 0
 
 

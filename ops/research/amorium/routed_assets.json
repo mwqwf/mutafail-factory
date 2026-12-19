@@ -1,0 +1,22 @@
+{
+ "M01": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Byzantine raid route from Cappadocia across the frontier to Zibatra and Malatya, the frontier line highlighted"
+ },
+ "M02": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Abbasid route from Samarra west of the Tigris to Tarsus, the passes, Ankara and Amorium, arrows revealed in order"
+ },
+ "C01": {
+  "kind": "comparison_card",
+  "tool": "tools/cards.py",
+  "must_show": "excavation timeline card: four strata labelled by century (about 400, 200, under 100 years after, same year), the second stratum lighting up"
+ },
+ "C02": {
+  "kind": "comparison_card",
+  "tool": "tools/cards.py",
+  "must_show": "excavation timeline card: all four strata with a short verdict label on each"
+ }
+}

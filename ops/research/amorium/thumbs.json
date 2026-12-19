@@ -1,0 +1,50 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "من نادى؟"
+   ],
+   "source_asset": "images/I01.jpg",
+   "concept": "بوابة حصن ثغري محطمة ليلاً، شارع خالٍ ودخان وجمر برتقالي، ونصّ السؤال كبيراً أبيض",
+   "evidence": [
+    "سؤال فضول في الواجهة (ذات السلاسل)",
+    "مشهد واحد واضح بفعل واحد",
+    "كلمتان"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I01.jpg, make a YouTube thumbnail, 1920x1080, 16:9. A smashed timber gate of a frontier fortress town at night, empty street, smoke and glowing orange embers, strong contrast between the black night and the ember light. Put this exact Arabic text on one line in the right third: «من نادى؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses, and no Muslim face. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "ما خلف",
+    "الحجر"
+   ],
+   "source_asset": "images/I44.jpg",
+   "concept": "مقطع في سور عمورية: وجه حجري أملس في الأمام وحشو تراب وحجارة مكشوف خلفه، وحجر منجنيق يرتطم به، نهار ساطع عالي التباين",
+   "evidence": [
+    "سرّ بصري لا يُرى في أي فيلم سابق",
+    "إضاءة نهارية عالية التباين",
+    "ثلاث كلمات تكمل العنوان ولا تكرره"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I44.jpg, make a YouTube thumbnail, 1920x1080, 16:9. A cutaway of a massive medieval city wall: a smooth new stone facing in front cracking open, loose rubble and earth fill pouring out from behind it, a mangonel stone striking it in a burst of dust. Hard bright daylight, high contrast. Put this exact Arabic text on two lines in the upper right: line 1 «ما خلف», line 2 «الحجر». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses, and no Muslim face. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "من أشعلها؟"
+   ],
+   "source_asset": "images/I13.jpg",
+   "concept": "توفيل ملك الروم بوجه ظاهر على فرس أبيض يقود جيشه نزولاً من ممر جبلي، رايات حمراء بلا رموز، ضوء جبلي حاد",
+   "evidence": [
+    "وجه خصم بشري مسمّى (هرمز: المصغرة بوجه الخصم فازت)",
+    "سؤال عن الفاعل يقابل وجهه",
+    "اختبار لون أحمر دافئ مقابل الليل في أ"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I13.jpg, make a YouTube thumbnail, 1920x1080, 16:9. The Byzantine emperor Theophilos in gilded scale armour on a white horse, face visible and stern, leading his army down a mountain pass, plain red banners with no symbols. Sharp mountain light. Put this exact Arabic text on one line at the top left: «من أشعلها؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses, and no Muslim face. Output 1920x1080, 16:9, JPG under 2 MB."
+  }
+ ]
+}

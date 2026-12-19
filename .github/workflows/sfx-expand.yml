@@ -9,6 +9,11 @@ on:
   push:
     paths: ["assets/sfx/search.json"]
   workflow_dispatch:
+    inputs:
+      first:
+        description: "فئات تُبحث أولاً، مفصولة بمسافة"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -31,7 +36,9 @@ jobs:
           pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           pip install -q panns-inference librosa numpy
       - name: البحث والفحص والقبول
-        run: python tools/sfx_search.py
+        env:
+          FIRST: ${{ inputs.first || 'chains river page rain catapult debris quill collapse ram gate' }}
+        run: python tools/sfx_search.py --budget-min 40 --tries 10 --first $FIRST
       - name: قياس المكتبة والتحقق من الرخص
         run: python tools/sfx_library.py build >/dev/null && python tools/sfx_library.py check
       - name: الإيداع في الفرع نفسه

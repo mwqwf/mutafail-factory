@@ -1,0 +1,1401 @@
+[
+ {
+  "id": "S001",
+  "file": "I01",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_001"
+  ],
+  "kind": "live",
+  "clip": "S001",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S002",
+  "file": "I01",
+  "move3d": "pan_left",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S002",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S003",
+  "file": "I02",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_002"
+  ],
+  "kind": "live",
+  "clip": "S003",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S004",
+  "file": "I02",
+  "move3d": "orbit_left",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S004",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S005",
+  "file": "I03",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_003"
+  ],
+  "kind": "live",
+  "clip": "S005",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S006",
+  "file": "I03",
+  "move3d": "pan_right",
+  "blocks": [],
+  "hold": 1.0,
+  "kind": "live",
+  "clip": "S006",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S007",
+  "file": "I04",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_004"
+  ],
+  "kind": "live",
+  "clip": "S007",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S008",
+  "file": "I04",
+  "move3d": "pan_left",
+  "blocks": [],
+  "hold": 1.0,
+  "kind": "live",
+  "clip": "S008",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S009",
+  "file": "I05",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_005"
+  ],
+  "kind": "live",
+  "clip": "S009",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S010",
+  "file": "I06",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_006"
+  ],
+  "kind": "live",
+  "clip": "S010",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S011",
+  "file": "I07",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_007"
+  ],
+  "kind": "live",
+  "clip": "S011",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S012",
+  "file": "I08",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_008"
+  ],
+  "kind": "live",
+  "clip": "S012",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S013",
+  "file": "I09",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_009"
+  ],
+  "kind": "live",
+  "clip": "S013",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S014",
+  "file": "I10",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_010"
+  ],
+  "kind": "live",
+  "clip": "S014",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S015",
+  "file": "I11",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_011"
+  ],
+  "kind": "live",
+  "clip": "S015",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S016",
+  "file": "I03",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_012"
+  ],
+  "kind": "live",
+  "clip": "S016",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S017",
+  "file": "I12",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_013"
+  ],
+  "kind": "live",
+  "clip": "S017",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S018",
+  "file": "I12",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_014"
+  ],
+  "kind": "live",
+  "clip": "S018",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S019",
+  "file": "I13",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_015"
+  ],
+  "kind": "live",
+  "clip": "S019",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S020",
+  "file": "I13",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_016"
+  ],
+  "kind": "live",
+  "clip": "S020",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S021",
+  "file": "I14",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_017"
+  ],
+  "kind": "live",
+  "clip": "S021",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S022",
+  "file": "I14",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_018"
+  ],
+  "kind": "live",
+  "clip": "S022",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S023",
+  "file": "I15",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_019"
+  ],
+  "kind": "live",
+  "clip": "S023",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S024",
+  "file": "M01",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_020"
+  ],
+  "kind": "map",
+  "map": "M01"
+ },
+ {
+  "id": "S025",
+  "file": "I17",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_021"
+  ],
+  "kind": "live",
+  "clip": "S025",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S026",
+  "file": "I18",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_022"
+  ],
+  "kind": "live",
+  "clip": "S026",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S027",
+  "file": "I19",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_023"
+  ],
+  "kind": "live",
+  "clip": "S027",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S028",
+  "file": "I20",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_024"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S029",
+  "file": "I21",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_025"
+  ],
+  "kind": "live",
+  "clip": "S029",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S030",
+  "file": "I21",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_026"
+  ],
+  "kind": "live",
+  "clip": "S030",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S031",
+  "file": "I22",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_027"
+  ],
+  "kind": "live",
+  "clip": "S031",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S032",
+  "file": "I22",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_028"
+  ],
+  "kind": "live",
+  "clip": "S032",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S033",
+  "file": "I23",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_029"
+  ],
+  "kind": "live",
+  "clip": "S033",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S034",
+  "file": "M02",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_030"
+  ],
+  "kind": "map",
+  "map": "M02"
+ },
+ {
+  "id": "S035",
+  "file": "I23",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_031"
+  ],
+  "kind": "live",
+  "clip": "S035",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S036",
+  "file": "C01",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_032"
+  ],
+  "kind": "compare"
+ },
+ {
+  "id": "S037",
+  "file": "I26",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_033"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S038",
+  "file": "I27",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_034"
+  ],
+  "kind": "live",
+  "clip": "S038",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S039",
+  "file": "I28",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_035"
+  ],
+  "kind": "live",
+  "clip": "S039",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S040",
+  "file": "I28",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_036"
+  ],
+  "kind": "live",
+  "clip": "S040",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S041",
+  "file": "I29",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_037"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S042",
+  "file": "I30",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_038"
+  ],
+  "kind": "live",
+  "clip": "S042",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S043",
+  "file": "I31",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_039"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S044",
+  "file": "I32",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_040"
+  ],
+  "kind": "live",
+  "clip": "S044",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S045",
+  "file": "I32",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_041"
+  ],
+  "kind": "live",
+  "clip": "S045",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S046",
+  "file": "I33",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_042"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S047",
+  "file": "I34",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_043"
+  ],
+  "kind": "live",
+  "clip": "S047",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S048",
+  "file": "I35",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_044"
+  ],
+  "kind": "live",
+  "clip": "S048",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S049",
+  "file": "I35",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_045"
+  ],
+  "kind": "live",
+  "clip": "S049",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S050",
+  "file": "I36",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_046"
+  ],
+  "kind": "live",
+  "clip": "S050",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S051",
+  "file": "I36",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_047"
+  ],
+  "kind": "live",
+  "clip": "S051",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S052",
+  "file": "I13",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_048"
+  ],
+  "kind": "live",
+  "clip": "S052",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S053",
+  "file": "I84",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_049"
+  ],
+  "kind": "live",
+  "clip": "S053",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S054",
+  "file": "I84",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_050"
+  ],
+  "kind": "live",
+  "clip": "S054",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S055",
+  "file": "I85",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_051"
+  ],
+  "kind": "live",
+  "clip": "S055",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S056",
+  "file": "I86",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_052"
+  ],
+  "kind": "live",
+  "clip": "S056",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S057",
+  "file": "I87",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_053"
+  ],
+  "kind": "live",
+  "clip": "S057",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S058",
+  "file": "I13",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_054"
+  ],
+  "kind": "live",
+  "clip": "S058",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S059",
+  "file": "I88",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_055"
+  ],
+  "kind": "live",
+  "clip": "S059",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S060",
+  "file": "I89",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_056"
+  ],
+  "kind": "live",
+  "clip": "S060",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S061",
+  "file": "I89",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_057"
+  ],
+  "kind": "live",
+  "clip": "S061",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S062",
+  "file": "I90",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_058"
+  ],
+  "kind": "live",
+  "clip": "S062",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S063",
+  "file": "I90",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_059"
+  ],
+  "kind": "live",
+  "clip": "S063",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S064",
+  "file": "I91",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_060"
+  ],
+  "kind": "live",
+  "clip": "S064",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S065",
+  "file": "I92",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_061"
+  ],
+  "kind": "live",
+  "clip": "S065",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S066",
+  "file": "I05",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_062"
+  ],
+  "kind": "live",
+  "clip": "S066",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S067",
+  "file": "I92",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_063"
+  ],
+  "kind": "live",
+  "clip": "S067",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S068",
+  "file": "I34",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_064"
+  ],
+  "kind": "live",
+  "clip": "S068",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S069",
+  "file": "I37",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_065"
+  ],
+  "kind": "live",
+  "clip": "S069",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S070",
+  "file": "I37",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_066"
+  ],
+  "kind": "live",
+  "clip": "S070",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S071",
+  "file": "I38",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_067"
+  ],
+  "kind": "live",
+  "clip": "S071",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S072",
+  "file": "I39",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_068"
+  ],
+  "kind": "live",
+  "clip": "S072",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S073",
+  "file": "I40",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_069"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S074",
+  "file": "I41",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_070"
+  ],
+  "kind": "live",
+  "clip": "S074",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S075",
+  "file": "I42",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_071"
+  ],
+  "kind": "live",
+  "clip": "S075",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S076",
+  "file": "I42",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_072"
+  ],
+  "kind": "live",
+  "clip": "S076",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S077",
+  "file": "I43",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_073"
+  ],
+  "kind": "live",
+  "clip": "S077",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S078",
+  "file": "I43",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_074"
+  ],
+  "kind": "live",
+  "clip": "S078",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S079",
+  "file": "I44",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_075"
+  ],
+  "kind": "live",
+  "clip": "S079",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S080",
+  "file": "I44",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_076"
+  ],
+  "kind": "live",
+  "clip": "S080",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S081",
+  "file": "I45",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_077"
+  ],
+  "kind": "live",
+  "clip": "S081",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S082",
+  "file": "I46",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_078"
+  ],
+  "kind": "live",
+  "clip": "S082",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S083",
+  "file": "I47",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_079"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S084",
+  "file": "I48",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_080"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S085",
+  "file": "I49",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_081"
+  ],
+  "kind": "live",
+  "clip": "S085",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S086",
+  "file": "I50",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_082"
+  ],
+  "kind": "live",
+  "clip": "S086",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S087",
+  "file": "I50",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_083"
+  ],
+  "kind": "live",
+  "clip": "S087",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S088",
+  "file": "I50",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_084"
+  ],
+  "kind": "live",
+  "clip": "S088",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S089",
+  "file": "I51",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_085"
+  ],
+  "kind": "live",
+  "clip": "S089",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S090",
+  "file": "I52",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_086"
+  ],
+  "kind": "live",
+  "clip": "S090",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S091",
+  "file": "I52",
+  "move3d": "dolly_out",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S091",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S092",
+  "file": "I53",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_087"
+  ],
+  "kind": "live",
+  "clip": "S092",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S093",
+  "file": "I54",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_088"
+  ],
+  "kind": "live",
+  "clip": "S093",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S094",
+  "file": "I55",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_089"
+  ],
+  "kind": "live",
+  "clip": "S094",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S095",
+  "file": "I56",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_090"
+  ],
+  "kind": "live",
+  "clip": "S095",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S096",
+  "file": "I57",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_091"
+  ],
+  "kind": "live",
+  "clip": "S096",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S097",
+  "file": "I58",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_092"
+  ],
+  "kind": "live",
+  "clip": "S097",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S098",
+  "file": "I59",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_093"
+  ],
+  "kind": "live",
+  "clip": "S098",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S099",
+  "file": "I60",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_094"
+  ],
+  "kind": "live",
+  "clip": "S099",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S100",
+  "file": "I61",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_095"
+  ],
+  "kind": "live",
+  "clip": "S100",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S101",
+  "file": "I62",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_096"
+  ],
+  "kind": "live",
+  "clip": "S101",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S102",
+  "file": "I63",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_097"
+  ],
+  "kind": "live",
+  "clip": "S102",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S103",
+  "file": "I64",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_098"
+  ],
+  "kind": "live",
+  "clip": "S103",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S104",
+  "file": "I65",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_099"
+  ],
+  "kind": "live",
+  "clip": "S104",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S105",
+  "file": "I66",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_100"
+  ],
+  "kind": "live",
+  "clip": "S105",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S106",
+  "file": "I67",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_101"
+  ],
+  "kind": "live",
+  "clip": "S106",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S107",
+  "file": "I68",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_102"
+  ],
+  "kind": "live",
+  "clip": "S107",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S108",
+  "file": "I69",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_103"
+  ],
+  "kind": "live",
+  "clip": "S108",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S109",
+  "file": "I70",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_104"
+  ],
+  "kind": "live",
+  "clip": "S109",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S110",
+  "file": "I70",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_105"
+  ],
+  "kind": "live",
+  "clip": "S110",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S111",
+  "file": "I69",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_106"
+  ],
+  "kind": "live",
+  "clip": "S111",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S112",
+  "file": "I68",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_107"
+  ],
+  "kind": "live",
+  "clip": "S112",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S113",
+  "file": "I71",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_108"
+  ],
+  "kind": "live",
+  "clip": "S113",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S114",
+  "file": "I72",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_109"
+  ],
+  "kind": "live",
+  "clip": "S114",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S115",
+  "file": "I73",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_110"
+  ],
+  "kind": "live",
+  "clip": "S115",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S116",
+  "file": "I74",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_111"
+  ],
+  "kind": "live",
+  "clip": "S116",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S117",
+  "file": "I75",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_112"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S118",
+  "file": "I76",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_113"
+  ],
+  "kind": "live",
+  "clip": "S118",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S119",
+  "file": "I77",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_114"
+  ],
+  "kind": "live",
+  "clip": "S119",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S120",
+  "file": "I77",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_115"
+  ],
+  "kind": "live",
+  "clip": "S120",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S121",
+  "file": "I78",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_116"
+  ],
+  "kind": "kb3d"
+ },
+ {
+  "id": "S122",
+  "file": "I78",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_117"
+  ],
+  "kind": "live",
+  "clip": "S122",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S123",
+  "file": "I79",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_118"
+  ],
+  "kind": "live",
+  "clip": "S123",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S124",
+  "file": "I79",
+  "move3d": "orbit_left",
+  "blocks": [
+   "d_119"
+  ],
+  "kind": "live",
+  "clip": "S124",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S125",
+  "file": "I79",
+  "move3d": "pan_right",
+  "blocks": [
+   "d_120"
+  ],
+  "kind": "live",
+  "clip": "S125",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S126",
+  "file": "C02",
+  "move3d": "dolly_in",
+  "blocks": [
+   "d_121"
+  ],
+  "kind": "compare"
+ },
+ {
+  "id": "S127",
+  "file": "I27",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_122"
+  ],
+  "kind": "live",
+  "clip": "S127",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S128",
+  "file": "I81",
+  "move3d": "dolly_out",
+  "blocks": [
+   "d_123"
+  ],
+  "kind": "live",
+  "clip": "S128",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S129",
+  "file": "I82",
+  "move3d": "pan_left",
+  "blocks": [
+   "d_124"
+  ],
+  "kind": "live",
+  "clip": "S129",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ },
+ {
+  "id": "S130",
+  "file": "I83",
+  "move3d": "tilt_up",
+  "blocks": [
+   "d_125"
+  ],
+  "kind": "live",
+  "clip": "S130",
+  "video_prompt": "slow cinematic camera move with natural motion: smoke, dust, banners, cloth, fire and horses moving; steady camera, no shake, no morphing, faces unchanged, no new people appearing"
+ }
+]
