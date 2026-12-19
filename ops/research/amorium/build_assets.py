@@ -239,8 +239,8 @@ for e in sl:
             "must_not": (["any face other than %s; every other figure from behind or in silhouette" % face] if face
                          else ["any visible human face; every figure from behind, in silhouette or at distance"]) + MUST_NOT_ALL,
             "review": list(REVIEW_KEYS), "max_attempts": 3, "min_sharpness": 120,
-            "quality": "generate at the tool's native 16:9 size (1672x941), then upscale exactly 2x with "
-                       "RealESRGAN_x2plus only (never a plain resize) to 3344x1882 and record it under upscale; no clipped "
+            "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path "
+                       "(raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped "
                        "highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); "
                        "same palette, lens and grain as style_bible.json",
             "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"},

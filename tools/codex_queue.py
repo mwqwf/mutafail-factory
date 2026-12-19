@@ -37,10 +37,21 @@ from pathlib import Path, PurePosixPath
 JOB = "codex_job.json"
 
 
+def split_upscale(item: dict) -> dict:
+    """أمر المالك 2026-12-19 «افصل التكبير عن توليد الصور»: صورة الفيلم المكبّرة (≥3200 عرضاً) يسلّمها كوديكس
+    بمقاس أداته الأصلي (نصف المقاس) إلى raw/<الاسم>، والمصنع يكبّرها ×2 بـtools/upscale_esrgan.py إلى file."""
+    w, h = (list(item.get("size") or [0, 0]) + [0, 0])[:2]
+    pp = PurePosixPath(item["file"])
+    if "deliver" not in item and pp.parts[:1] == ("images",) and w >= 3200:
+        item["deliver"] = str(PurePosixPath("raw", pp.name))
+        item["native"] = [w // 2, h // 2]
+    return item
+
+
 def load_items(prompts: Path, size: list[int]) -> list[dict]:
     data = json.loads(prompts.read_text(encoding="utf-8"))
     if isinstance(data, dict):
-        return [{"file": f"images/{k}.jpg", "prompt": v, "size": size} for k, v in sorted(data.items())]
+        return [split_upscale({"file": f"images/{k}.jpg", "prompt": v, "size": size}) for k, v in sorted(data.items())]
     items = []
     for it in data:
         if not it.get("file") or not it.get("prompt"):
@@ -48,6 +59,7 @@ def load_items(prompts: Path, size: list[int]) -> list[dict]:
         item = {"file": it["file"], "prompt": it["prompt"], "size": it.get("size", size)}
         if it.get("accept"):
             item["accept"] = it["accept"]   # شرط القبول يصل كوديكس مع الأمر (أمر المالك 2026-12-14)
+        split_upscale(item)
         items.append(item)
     for it in items:   # المسارُ داخل مجلّد الفيلم وحده (تدقيق كوديكس MF-10)
         pp = PurePosixPath(it["file"])
@@ -89,7 +101,17 @@ def done(base: Path, it: dict) -> bool:
     ⛔ هذا اكتمالٌ تقنيّ لا اعتمادٌ بصريّ: الفحص بالعين يبقى على الجلسة."""
     f = base / it["file"]
     d = dims(f)
-    return d is not None and list(d) == list(it.get("size") or d)
+    if d is not None and list(d) == list(it.get("size") or d):
+        return True
+    return awaiting_upscale(base, it)
+
+
+def awaiting_upscale(base: Path, it: dict) -> bool:
+    """سلّم كوديكس الأصل بمقاسه في raw/ وينتظر تكبير المصنع: منجزٌ من جهة كوديكس."""
+    if not it.get("deliver"):
+        return False
+    d = dims(base / it["deliver"])
+    return d is not None and list(d) == list(it.get("native") or d)
 
 
 def missing(media: Path, folder: str, job: dict) -> list[dict]:
@@ -169,6 +191,9 @@ def cmd_status(a) -> int:
     total = len(job["items"])
     print(f"{a.folder}: {total - len(miss)}/{total} · الحالة في الملف: {job.get('status')}")
     base = Path(a.media) / a.folder
+    wait = [it["deliver"] for it in job["items"] if awaiting_upscale(base, it) and dims(base / it["file"]) is None]
+    if wait:
+        print(f"  بانتظار تكبير المصنع ({len(wait)}): python3 tools/upscale_esrgan.py process {base}")
     for it in miss[:20]:
         f = base / it["file"]
         why = "غائب" if not f.exists() else f"تالف أو بمقاسٍ غير {it.get('size')}: {dims(f)}"
