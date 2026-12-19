@@ -75,6 +75,14 @@ KAHF_CHAPTERS = """0:00 ثلاثة كهوف وسؤال واحد
 15:31 لماذا سكت القرآن عن المكان؟
 17:16 الخاتمة"""
 
+# عنوان قسم مصادر فيلم الكهف كما هو في وصف الحمولة المختومة حرفيًا: كُتب
+# «مصادر الفيلم» بصيغة النكرة، وحارس G6 يطلب قسم «المصادر» المعرّفة حصرًا
+# فعدّ المصادرَ الحقيقيةَ الأربعةَ صفرًا وسقط شوط النشر 50470569716 عنده.
+# الإصلاح تزويدٌ لا تجاوز: يُستبدل في العنوان وحده لفظ «مصادر الفيلم» بـ
+# «المصادر — مصادر الفيلم» فيبقى النص كما هو وتُضاف الصيغة المعرّفة، ولا
+# يُمسّ أي مصدر ولا أي سطر آخر. مقصور على تفعيل تجاوز المالك المقيّد.
+KAHF_SOURCES_HEADER_OLD = "مصادر الفيلم بدرجاتها:"
+KAHF_SOURCES_HEADER_NEW = "المصادر — مصادر الفيلم بدرجاتها:"
 
 
 def upload(svc, path, meta, destination, publish_at=None, public_now=False):
@@ -470,6 +478,12 @@ def main():
         if not chapters:
             raise SystemExit("⛔ الوصفُ ينتظر الفصول ولا ملفَّ فصولٍ — لا يُرفع فيلمٌ بلا فصول")
         meta["film"]["description"] = meta["film"]["description"].replace("{CHAPTERS}", chapters)
+    if yt_policy_guard.owner_skip_active(PROJ) and KAHF_SOURCES_HEADER_OLD in meta.get("film", {}).get("description", ""):
+        # وصف الكهف المختوم: عنوان قسمه «مصادر الفيلم» نكرة وحارس G6 يطلب
+        # «المصادر» معرّفة — يُزوَّد العنوان بصيغتها دون مساس بالمصادر نفسها.
+        meta["film"]["description"] = meta["film"]["description"].replace(
+            KAHF_SOURCES_HEADER_OLD, KAHF_SOURCES_HEADER_NEW)
+        print("⏭ زُوّد عنوان قسم مصادر الكهف بصيغة «المصادر» المعرّفة (المصادر نفسها كما هي)", flush=True)
 
     # ⭐ عنوانٌ معدَّل للفيلم من ملفّ النشر (أبرهة 2026-10-25: إعادة رفع نسخةٍ مصحّحة والقديمة غير مدرجة بعنوانها)
     if os.environ.get("FILM_TITLE", "").strip():

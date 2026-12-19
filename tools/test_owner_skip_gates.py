@@ -98,9 +98,39 @@ def test_kahf_chapters_fallback_scoped_and_real():
     assert "owner_skip_active(PROJ)" in src[max(0, i - 300):i]  # التزويد مشروط بالتفعيل المقيّد وحده
 
 
+def test_kahf_sources_header_supply_scoped_and_real():
+    # شوط النشر 137 سقط عند G6: وصف الحمولة يسمّي قسمه «مصادر الفيلم» نكرة،
+    # والحارس يطلب «المصادر» معرّفة فعدّ المصادر الأربعة الحقيقية صفرًا.
+    import re as _re
+    _src = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_youtube.py"),
+                   encoding="utf-8").read()
+    old = _re.search(r'KAHF_SOURCES_HEADER_OLD = "([^"]+)"', _src).group(1)
+    new = _re.search(r'KAHF_SOURCES_HEADER_NEW = "([^"]+)"', _src).group(1)
+    assert old in "📚 مصادر الفيلم بدرجاتها:\n1. مصدر أول طويل\n2. مصدر ثانٍ طويل"
+    desc = ("📚 " + old + "\n### أولًا: ثابت بنص القرآن الكريم\n\n"
+            "1. سورة الكهف، الآيات 13–16 — متن القصة الثابت بنص القرآن.\n"
+            "2. سورة الكهف، الآية 22 — العدد مختلف فيه بنص القرآن.\n")
+    # قبل التزويد: الحارس يعدّ صفرًا (إعادة إنتاج سقوط الشوط 137 بعيار الحارس نفسه)
+    m = _re.search(r"المصادر[^\n]*\n(.+)", desc, _re.S)
+    srcs = [l for l in (m.group(1).splitlines() if m else []) if len(l.strip()) > 8][:20]
+    assert len(srcs) < 2
+    # بعد التزويد: القسم نفسه بمصادره كما هي يجتاز عدّ الحارس
+    fixed = desc.replace(old, new)
+    m = _re.search(r"المصادر[^\n]*\n(.+)", fixed, _re.S)
+    srcs = [l for l in (m.group(1).splitlines() if m else []) if len(l.strip()) > 8][:20]
+    assert len(srcs) >= 2
+    # التزويد في main() مشروط بالتفعيل المقيّد وحده
+    src = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_youtube.py"),
+                  encoding="utf-8").read()
+    i = src.find('KAHF_SOURCES_HEADER_OLD in')
+    assert i > 0
+    assert "owner_skip_active(PROJ)" in src[max(0, i - 200):i]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:
         fn()
         print("OK", fn.__name__)
     print("%d/%d" % (len(fns), len(fns)))
+
