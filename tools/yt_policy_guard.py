@@ -520,7 +520,7 @@ def plan(proj: str, meta: dict) -> None:
     if owner_skip_active(proj):
         print("⏭ تجاوز حراس خطة النشر بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده (slug مقيّد، بلا إيصال مزوّر)", flush=True)
         return
-        fs = ""
+    fs = ""
     for name in ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
