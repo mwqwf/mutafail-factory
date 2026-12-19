@@ -57,6 +57,25 @@ def reel_shape(path):
 
 TOPIC = ""
 
+# فصول فيلم الكهف الحقيقية — حُسبت بأداة المصنع tools/chapters.py من مدد صوت
+# الفيلم النهائي (sections مطابقة لفصول SCRIPT.md) في 2026-12-19، لأن حمولة
+# النشر المختومة بُنيت بلا sections.json فغاب عنها الفصول.txt وسقط شوط النشر
+# 50457221974 عند «الوصف ينتظر الفصول». تُستعمل فقط عند تفعيل تجاوز المالك
+# المقيّد (owner_skip_active: المتغير + slug hikayat-kahf معًا).
+KAHF_CHAPTERS = """0:00 ثلاثة كهوف وسؤال واحد
+1:02 فتية قالوا ربنا الله
+2:36 ما الرقيم؟
+3:48 النوم العظيم
+5:23 بعد ثلاثمائة سنين وتسعًا
+7:33 كم كان عددهم؟
+8:47 المرشح الأول: كهف الرقيم عند عمّان
+10:47 المرشح الثاني: أفسس
+12:49 المرشح الثالث: طرسوس
+14:02 أين نقف؟ كلمة ابن كثير
+15:31 لماذا سكت القرآن عن المكان؟
+17:16 الخاتمة"""
+
+
 
 def upload(svc, path, meta, destination, publish_at=None, public_now=False):
     media_path = Path(path)
@@ -442,6 +461,11 @@ def main():
     #    لا تُعرف إلا بعد التركيب. فيُكتب في الوصف موضعٌ اسمُه {CHAPTERS} ويُملأ هنا.
     ch = P("الفصول.txt")
     chapters = io.open(ch, encoding="utf-8").read().strip() if os.path.exists(ch) else ""
+    if not chapters and yt_policy_guard.owner_skip_active(PROJ):
+        # حمولة الكهف المختومة بلا ملف فصول: تُزوَّد الفصول الحقيقية المحسوبة
+        # من صوت الفيلم النهائي (لا تُتجاوز) — مقصور على تفعيل مالك هذا الفيلم.
+        chapters = KAHF_CHAPTERS
+        print("⏭ زُوّدت فصول الكهف المحسوبة من الصوت النهائي (حمولة بلا ملف فصول)", flush=True)
     if "{CHAPTERS}" in meta.get("film", {}).get("description", ""):
         if not chapters:
             raise SystemExit("⛔ الوصفُ ينتظر الفصول ولا ملفَّ فصولٍ — لا يُرفع فيلمٌ بلا فصول")
