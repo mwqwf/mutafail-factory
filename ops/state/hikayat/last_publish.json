@@ -1,18 +1,10 @@
 {
- "slug": "kaab-ep6-2026-12",
+ "slug": "hikayat-kahf",
  "film": {
-  "id": null,
-  "title": "قصة كعب: من نادى فوق سلع؟",
+  "id": "88yaOFCh57A",
+  "title": "أين نام أصحاب الكهف؟ ثلاثة كهوف تتنازع القصة",
   "publishAt": null
  },
- "reels": [
-  {
-   "id": "906k-TemQEw",
-   "title": "قصة كعب: من نادى فوق سلع؟",
-   "file": "r1.mp4",
-   "privacyStatus": "public",
-   "publishAt": null
-  }
- ],
+ "reels": [],
  "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع."
 }
