@@ -19,7 +19,7 @@
     "sfx_cues.json": "ad1f9ed9796af3273bb87f668fb0d3cad499fe042ae544af5f263c74036995f1"
   },
   "tools": {
-    "preproduction_gate.py": "8e8157a98092124294fab20cb3bd60063d3b10b141b9497d46ac5af9c5a757b4",
+    "preproduction_gate.py": "711faea34c04347e9247e7055c16fe1fac2deb27f8ee7ba2af1ba8138a067031",
     "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
     "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
@@ -56,7 +56,7 @@
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
     "../ops/state/sfx_openings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
   },
-  "passed": false,
+  "passed": true,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -80,8 +80,9 @@
     "sources_not_in_film": true,
     "sources_in_description": true,
     "publish_plan": true,
-    "voice_lock": false,
+    "voice_lock": true,
+    "production_approval": true,
     "guard_registry": true
   },
-  "at": "2026-12-19T13:58:34+00:00"
+  "at": "2026-12-19T14:33:15+00:00"
 }

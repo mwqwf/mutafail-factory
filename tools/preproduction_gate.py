@@ -165,10 +165,12 @@ def _voice_lock(root: Path) -> tuple[bool, str]:
     if r.returncode != 0:
         return False, (r.stdout + r.stderr).strip()[-600:]
     # ما يفحصه شوط الصوت قبل أول كتلة (ملاحظات المخرج لكل كتلة) يُفحص هنا، لا بعد الختم
-    r = subprocess.run([sys.executable, str(HERE / "apply_voices.py"), "--check", str(root)],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        return False, (r.stdout + r.stderr).strip()[-600:]
+    sys.path.insert(0, str(HERE))
+    import apply_voices
+    bl = json.loads((root / "blocks.json").read_text(encoding="utf-8"))
+    bad = apply_voices.check(bl.get("blocks", bl) if isinstance(bl, dict) else bl)
+    if bad:
+        return False, "ملاحظات المخرج ناقصة في %d كتلة (casting.py apply): %s" % (len(bad), " · ".join(bad[:6]))
     lk = json.loads((HERE.parent / "ops" / "locks.json").read_text(encoding="utf-8"))
     nar = (json.loads((root / "casting.json").read_text(encoding="utf-8")).get("narrator") or {}).get("voice")
     if nar != lk.get("narrator_voice"):
@@ -176,6 +178,37 @@ def _voice_lock(root: Path) -> tuple[bool, str]:
     r = subprocess.run([sys.executable, str(HERE / "locks.py"), "audio", str(root), "--slug", root.name,
                         "--model", str(lk.get("tts_model"))], capture_output=True, text=True)
     return r.returncode == 0, (r.stdout + r.stderr).strip()[-600:]
+
+
+def _production_approval(root: Path) -> tuple[bool, str]:
+    """ما يطلبه pre_generate في شوط الصوت (إجازة الإنتاج واستلام الحراس والإقرار) يُفحص هنا قبل الختم.
+
+    لا يُستدعى production_review.preflight نفسه لأنه يطلب إيصال هذه البوابة (دوران)؛ بل أجزاؤه كلها.
+    """
+    sys.path.insert(0, str(HERE))
+    import factory_ack
+    import production_review as pr
+    import work_start
+    try:
+        rv = pr.read(root / "production_review.json")
+    except (OSError, ValueError):
+        return False, "production_review.json غائب: إجازة الإنتاج تُكتب بعد editor_review.md وقبل الختم"
+    if rv.get("decision") != "approved" or pr.CHANNELS.get(rv.get("channel")) != rv.get("channel_id"):
+        return False, "إجازة الإنتاج أو هوية القناة ناقصة"
+    for name in pr.SOURCES:
+        path = root / name
+        if not path.exists() or not path.read_bytes().strip() or pr.digest(path) != rv.get("sha256", {}).get(name):
+            return False, "مادة ناقصة أو تغيّرت بعد الإجازة: " + name
+    _, current = work_start.snapshot(rv["channel"])
+    recs = [json.loads(f.read_text(encoding="utf-8")) for f in (root / "work-start").glob("*.json")] \
+        if (root / "work-start").is_dir() else []
+    if not any(r.get("channel") == rv["channel"] and r.get("revision") == current for r in recs):
+        return False, "استلام الحراس قديم: python tools/work_start.py %s %s …" % (root.name, rv["channel"])
+    try:
+        factory_ack.require(root)
+    except Exception as e:  # noqa: BLE001
+        return False, "الإقرار المختبَر: %s" % e
+    return True, "الإجازة والاستلام والإقرار مطابقة"
 
 
 def checks(root: Path) -> list[tuple[str, bool, str]]:
@@ -223,6 +256,7 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     # أمر المالك 2026-12-19: ما كان لا يُكتشف إلا عند الرفع أو في سير الصوت يُفحص هنا قبل أي توليد
     out.append(("publish_plan", *_publish_plan(root)))
     out.append(("voice_lock", *_voice_lock(root)))
+    out.append(("production_approval", *_production_approval(root)))
     out.append(("guard_registry", *_run([HERE / "guard_registry.py", "check"])))
     return out
 

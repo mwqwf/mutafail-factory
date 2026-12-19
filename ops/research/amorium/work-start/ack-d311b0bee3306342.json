@@ -1,15 +1,15 @@
 {
   "worker": "Claude-amorium",
-  "revision": "b7e92b73e46058abfb6edac3019b47fb1bda9fd43b4db18525b7cc2f4bbf7659",
+  "revision": "36dd7b11d04df286c73c4af36f049caa383efc5773670de42faacdd0544407d2",
   "questions": [
-    "upload_route",
+    "guard_late_fix",
+    "locks_file",
+    "tts_official_model",
+    "preprod",
     "own_tools",
-    "registry",
-    "deviation_first",
-    "sources_where",
     "fp1",
     "fp2",
     "fp3"
   ],
-  "at": "2026-12-19T12:47:53+00:00"
+  "at": "2026-12-19T14:32:26+00:00"
 }
