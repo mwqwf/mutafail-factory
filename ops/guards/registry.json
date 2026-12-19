@@ -51,6 +51,10 @@
     [
      ".github/workflows/sealed-publish.yml",
      "python tools/preproduction_gate.py --require proj"
+    ],
+    [
+     ".github/workflows/weekly-film.yml",
+     "python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj"
     ]
    ]
   },
@@ -400,6 +404,20 @@
     [
      "tools/studio_stage.py",
      "cards_guard.check("
+    ]
+   ]
+  },
+  {
+   "name": "locks",
+   "stage": "قبل أي توليد صوت (أمر المالك 2026-12-19، درس الكهف): نموذج الصوت الرسمي وصوت الراوي من ops/locks.json، ولا انحراف إلا باستثناء باسم الفيلم بأمر المالك وتاريخ انتهاء",
+   "callers": [
+    [
+     ".github/workflows/weekly-film.yml",
+     "python tools/locks.py audio proj"
+    ],
+    [
+     "tools/gen25.js",
+     "LOCKS.tts_model"
     ]
    ]
   }

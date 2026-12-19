@@ -12,8 +12,8 @@
 //      (فيلمٌ كامل 173 + إعادة 8 + مختبر الأصوات 104 + 47) ⇒ فيلمان في اليوم لا أكثر؛ احسب الباقي قبل أيّ توليدٍ كامل،
 //      و«حدود 429 المضروبة» آخر السجلّ تكشف الحدّ الفعليّ لكلّ مفتاح.
 //
-// ⭐ والنموذج المعتمد هو الأحدث (`gemini-3.1-flash-tts-preview`) بأمر المالك،
-//    و`2.5` احتياطٌ بحصّةٍ منفصلة — و`dead` تُحفظ **لكل نموذج على حدة**،
+// ⭐ النموذج المعتمد وصوت الراوي في ops/locks.json وحده (أمر المالك 2026-12-19). وكان هنا قديماً أن 3.1 هو المعتمد
+//    و2.5 احتياط — **منسوخ**. و`dead` تُحفظ **لكل نموذج على حدة**،
 //    وإلا ورث الاحتياطُ موتى الأوّل فردّ `nokeys` كذباً (درس «المغول» 2026-09-11).
 const fs = require('fs'), path = require('path'), os = require('os');
 
@@ -32,11 +32,21 @@ const SHARDS = parseInt(flag('shards', '1'), 10);
 
 if (!PROJ) { console.error('usage: node gen25.js <projectDir> [workers] [--keys f] [--shard i --shards n]'); process.exit(1); }
 
-// ⭐ دائماً الأحدث أوّلاً، والاحتياطُ بحصّةٍ منفصلة
-const MODELS = (flag('model', '') ? [flag('model', '')] : [
-  'gemini-3.1-flash-tts-preview',
-  'gemini-2.5-flash-preview-tts',
-]);
+// ⛔ القفل الرسمي (أمر المالك 2026-12-19، درس «الكهف»): النموذج من ops/locks.json وحده، بلا احتياطٍ صامت.
+//    كان الافتراض هنا 3.1 ثم 2.5 فولّد وكيلٌ بغير الرسمي وهو يظن أنه ملتزم. نموذجٌ غيره يُرفض إلا باستثناءٍ
+//    مكتوب باسم الفيلم (SLUG) وأمر المالك وتاريخ انتهاء في ops/locks.json.
+const LOCKS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ops', 'locks.json'), 'utf8'));
+function lockedOk(model) {
+  if (model === LOCKS.tts_model) return true;
+  const slug = process.env.SLUG || '', today = new Date().toISOString().slice(0, 10);
+  return (LOCKS.exceptions || []).some(e => e.key === 'tts_model' && e.value === model && e.slug === slug &&
+    String(e.owner_decision || '').trim() && String(e.expires || '') >= today);
+}
+const MODELS = [flag('model', '') || LOCKS.tts_model];
+if (!lockedOk(MODELS[0])) {
+  console.error(`⛔ نموذج الصوت ${MODELS[0]} غير الرسمي ${LOCKS.tts_model} (ops/locks.json) — لا توليد. الانحراف يُعرض على المالك ثم يُكتب استثناءً باسم الفيلم.`);
+  process.exit(3);
+}
 
 // ── المفاتيح: من الوسيط أوّلاً (السحاب)، ثمّ من ملفّات المالك (وندوز) ──
 const KEYFILES = [
@@ -122,6 +132,17 @@ function save() { fs.writeFileSync(STATE, JSON.stringify(state, null, 1)); }
 
 const allBlocks = JSON.parse(fs.readFileSync(path.join(PROJ, 'blocks.json'), 'utf8'));
 // ⭐ التقسيم على الأسهم — بالتناوب فتتوزّع الكتل الطويلة والقصيرة بالعدل
+{ // ⛔ صوت الراوي مقفول (ops/locks.json): كتل الراوي (بلا دور أو دور N) بصوتٍ غيره لا تولَّد إلا باستثناء
+  const slug = process.env.SLUG || '', today = new Date().toISOString().slice(0, 10);
+  const ok = v => v === LOCKS.narrator_voice || (LOCKS.exceptions || []).some(e => e.key === 'narrator_voice' &&
+    e.value === v && e.slug === slug && String(e.owner_decision || '').trim() && String(e.expires || '') >= today);
+  const bad = allBlocks.filter(b => (!b.role || b.role === 'N') && !ok(b.voice || LOCKS.narrator_voice));
+  // عيّنات الأصوات (voice-sample.yml) تجرّب أصواتاً عمداً ولا تدخل فيلماً: يبقى قفل النموذج وحده
+  if (bad.length && process.env.VOICE_SAMPLE !== '1') {
+    console.error(`⛔ صوت الراوي غير الرسمي ${LOCKS.narrator_voice} في ${bad.length} كتلة (${bad.slice(0, 5).map(b => b.id + ':' + b.voice).join(' ')}) — لا توليد`);
+    process.exit(3);
+  }
+}
 const blocks = allBlocks.filter((_, i) => i % SHARDS === SHARD);
 
 const keys = loadKeys();
@@ -220,7 +241,7 @@ async function genWith(model, blk) {
       contents: [{ parts: [{ text: blk.director ? blk.director + '\n\n#### TRANSCRIPT\n' + blk.text : (blk.style ? blk.style + ': ' : '') + blk.text }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: blk.voice || 'Charon' } } },
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: blk.voice || LOCKS.narrator_voice } } },
       },
     };
 

@@ -62,9 +62,13 @@ jobs:
           d=json.load(open(sys.argv[1],encoding='utf-8'))
           slug=d['slug']; stage=d.get('stage','all')
           # نموذج الصوت (أمر المالك 2026-10-06: «حاول توليد الصوت بنموذج 3.8 الذي يليه مباشرة»): الأحدث افتراضاً
-          model=d.get('model','gemini-3.8-flash-tts')
+          sys.path.insert(0,'tools'); import locks as _l
+          model=d.get('model') or _l.load()['tts_model']
           assert re.fullmatch(r'[a-z0-9-]+',slug) and stage in ('all','audio','animate','clips','visuals','preview')
-          assert model in ('gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts','gemini-3.1-flash-tts-preview')
+          # ⛔ القفل الرسمي (ops/locks.json، أمر المالك 2026-12-19): نموذجٌ غير الرسمي لا يُقبل إلا باستثناءٍ باسم الفيلم
+          sys.path.insert(0,'tools'); import locks
+          errs=locks.check_model(model,slug)
+          assert not errs, errs
           print('slug='+slug); print('stage='+stage); print('model='+model)
           PY
 
@@ -135,6 +139,15 @@ jobs:
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+
+      # ⛔⛔ أمر المالك 2026-12-19 («لا أن يبدأ في إيقاف الفلم في آخر مراحله»): الحراس النصية والأقفال قبل أول ثانية صوت.
+      #    كان إيصال ما قبل الإنتاج لا يُطلب إلا في النشر المختوم، فظهرت 13 مخالفة من 17 في «الكهف» بعد التوليد والمونتاج.
+      #    الإيصال المطابق يكفي؛ وإن غاب أو تغيّر النص تُشغَّل البوابة هنا وتكتبه في الحالة فيصل إلى حمولة النشر.
+      - name: ⓪ بوابة ما قبل الإنتاج والأقفال الرسمية (قبل أي توليد)
+        run: |
+          set -euo pipefail
+          python tools/locks.py audio proj --slug "$SLUG" --model "$TTS_MODEL"
+          python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
 
       - name: ① الصوت (${{ env.TTS_MODEL }}) + الفحوص الآلية — حتى ست جولات
         # visuals (الأرك 2026-10-04): لا توليد صوت — حين تنفد حصّته يُحرَّك ما لا يحتاجه وتُصنع عيّنةٌ مما اكتمل صوته
@@ -336,7 +349,7 @@ jobs:
               [ -n "$T" ] && export FAL_TRIAL_USD="$T" && echo "تجربة تحريكٍ محدودة: $T\$"
               python tools/fal_animate.py proj
             fi
-            python tools/sfx_gate.py proj || true
+            python tools/sfx_gate.py proj   # ⛔ طبقة المؤثرات إلزامية (أمر 2026-11-22): الحارس مانع لا تنبيه (2026-12-19)
           fi
           mkdir -p proj/img && cp proj/images/*.jpg proj/img/ 2>/dev/null || true
           # صورتا الشورتين العموديتان (كوديكس) تدخلان img/ باسم v_<id> ليُحسب عمقهما ويستعملهما reels.json
