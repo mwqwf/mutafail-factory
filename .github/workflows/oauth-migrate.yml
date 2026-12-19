@@ -1,0 +1,50 @@
+name: ترحيل تفويض يوتيوب — إعادة تسمية الخانة القديمة إلى خانة الحكايات
+
+run-name: 🔑 ترحيل خانة التفويض القديمة token.* ← token-hikayat.*
+
+# ⭐ لماذا (2026-12-19): قبل فصل الخانتين كان رمز التجديد المختوم واحداً باسم token.* في الإصدار الخاصّ yt-oauth،
+#    وآخر تجديدٍ عليه (2026-12-19، لنشر فيلم الكهف) جعله رمزَ قناة الحكايات. هذا السير ينسخه إلى اسمه الجديد
+#    token-hikayat.* ويتحقّق من تطابق البصمات ثم يحذف الاسم القديم — بلا فضّ ختمٍ وبلا لمسٍ للرمز نفسه،
+#    فلا ينكسر نشرُ الحكايات لحظةً واحدة (الإجراء يفضّل الاسم الجديد ويرجع للقديم حتى تتمّ التسمية).
+# الزناد: دفع ops/oauth/migrate.json أو تشغيلٌ يدويّ. يُشغَّل مرّةً واحدةً بعد دمج فصل الخانتين، ثم يُحذف هذا السير.
+on:
+  push:
+    paths: ["ops/oauth/migrate.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-oauth
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: نسخ token.* إلى token-hikayat.* والتحقّق ثم حذف القديم
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d)
+          if gh release download yt-oauth -p 'token-hikayat.*' -D "$d/new" -R "$GITHUB_REPOSITORY" 2>/dev/null \
+             && [ -s "$d/new/token-hikayat.payload.enc" ]; then
+            echo "⛔ خانة token-hikayat.* موجودة سلفاً — لا ترحيل ثانيةً"; exit 1
+          fi
+          gh release download yt-oauth -p 'token.payload.enc' -p 'token.key.enc' -D "$d/old" -R "$GITHUB_REPOSITORY"
+          [ -s "$d/old/token.payload.enc" ] && [ -s "$d/old/token.key.enc" ] || { echo "⛔ لا خانة قديمة token.* في الإصدار — لا شيء يُرحَّل"; exit 1; }
+          cp "$d/old/token.payload.enc" "$d/token-hikayat.payload.enc"
+          cp "$d/old/token.key.enc" "$d/token-hikayat.key.enc"
+          gh release upload yt-oauth "$d/token-hikayat.payload.enc" "$d/token-hikayat.key.enc" -R "$GITHUB_REPOSITORY"
+          gh release download yt-oauth -p 'token-hikayat.*' -D "$d/check" -R "$GITHUB_REPOSITORY" --clobber
+          cmp "$d/old/token.payload.enc" "$d/check/token-hikayat.payload.enc"
+          cmp "$d/old/token.key.enc" "$d/check/token-hikayat.key.enc"
+          echo "✅ تطابقت بصمتا النسخة مع الأصل — تُحذف الخانة القديمة"
+          gh release delete-asset yt-oauth token.payload.enc -y -R "$GITHUB_REPOSITORY"
+          gh release delete-asset yt-oauth token.key.enc -y -R "$GITHUB_REPOSITORY"
+          rm -rf "$d"
+          echo "✅ رُحّلت خانة التفويض: token.* ← token-hikayat.* (رمز قناة الحكايات كما هو، بلا فضّ ختم)"
