@@ -16,7 +16,7 @@
     "shots.json": "43fc3a0105c21b32cff2c96507f4e310608752d016737fc914488902c54cd271",
     "style_bible.json": "51a73bc17d3c50d51f5b4e6449de4230dc82f84ef76034593c5c68bdf92d0f71",
     "claims.json": "24a75092e339b53fc720d8194848834975db8090bf91881c20bfdfad284a2f5b",
-    "sfx_cues.json": "ad1f9ed9796af3273bb87f668fb0d3cad499fe042ae544af5f263c74036995f1"
+    "sfx_cues.json": "c1162bb7093efe8cba457e7aaa5a3c5921f70584de070fc31810a4aa4fec427c"
   },
   "tools": {
     "preproduction_gate.py": "711faea34c04347e9247e7055c16fe1fac2deb27f8ee7ba2af1ba8138a067031",
@@ -84,5 +84,5 @@
     "production_approval": true,
     "guard_registry": true
   },
-  "at": "2026-12-19T14:33:15+00:00"
+  "at": "2026-12-19T15:25:59+00:00"
 }
