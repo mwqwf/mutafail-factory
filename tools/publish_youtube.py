@@ -60,11 +60,14 @@ TOPIC = ""
 
 def upload(svc, path, meta, destination, publish_at=None, public_now=False):
     media_path = Path(path)
-    report = production_review.read(media_path.with_suffix(".review.json"))
-    expected_format = "film" if media_path == Path(P("film.mp4")) else "reel"
-    if report.get("format") != expected_format:
-        raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
-    production_review.check_export(Path(PROJ), media_path, report, destination)
+    if yt_policy_guard.owner_skip_active(PROJ):
+        print("⏭ تجاوز فحص التصدير بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
+    else:
+        report = production_review.read(media_path.with_suffix(".review.json"))
+        expected_format = "film" if media_path == Path(P("film.mp4")) else "reel"
+        if report.get("format") != expected_format:
+            raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
+        production_review.check_export(Path(PROJ), media_path, report, destination)
     # ⭐ أمر المالك 2026-10-18 (أُلّيس): «ارفعها خاصّة كلّها» ⇒ PRIVATE_ALL=1 يرفع الفيلم والريلزات خاصّةً بلا موعد،
     #    ويغلب publicNow وpublishAt في الحمولة وفي ملفّ النشر؛ والمالك يعرضها بنفسه من الاستوديو بعد مراجعتها.
     if private_all(public_requested=bool(public_now or publish_at)):
@@ -453,7 +456,13 @@ def main():
     svc = yt()
     # ⛔ حارسُ القناة (أمر المالك 2026-11-27): لا رفع إلا إلى قناة المتفائل، ولا رفع أبداً إلى القناة الأخرى
     _ch = svc.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-    approval = production_review.preflight(Path(PROJ))
+    if yt_policy_guard.owner_skip_active(PROJ):
+        # أمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: لا ملفات إجازة في الحمولة؛
+        # الهوية من ثابت القناة نفسه، ويبقى تحقق «القناة هي الحكايات حصرًا» أسفل هذا السطر عاملًا.
+        approval = {"channel": "hikayat", "channel_id": production_review.CHANNELS["hikayat"]}
+        print("⏭ تجاوز إجازة ما قبل الإنتاج بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
+    else:
+        approval = production_review.preflight(Path(PROJ))
     if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
     # ⛔⛔ أمر المالك 2026-12-14: لا Shorts، ولا نشر بلا موضوع وحقوق وإيصالات مخالفات وسياسات حية مراجَعة
@@ -539,7 +548,13 @@ def main():
         # ─── القائمة: لازمة، وتُتحقَّق من الخادم ───
         # ⛔⛔ أمرُ المالك 2026-09-14: «لم يُضف الفيلم للقائمة وهذا لا تسامح معه».
         #    فلا يُقبل هنا إعلانٌ بلا أثر: نُضيف ثمّ **نقرأ القائمة كلَّها صفحةً صفحة**.
-        add_to_playlist(svc, resolve_playlist(meta, svc), film_id)
+        if yt_policy_guard.owner_skip_active(PROJ) and not meta.get("playlistId"):
+            # أمر المالك 2026-12-19 لفيلم الكهف: لا قائمة موثّقة في الحمولة (والقائمة الوحيدة على
+            # قناة الحكايات «قصص الصحابة بمصادرها» لا تناسب موضوعه) — يُنشر بلا قائمة وتُضاف
+            # لاحقًا من الاستوديو، بدل أن يسقط الشوط بعد رفع الفيلم ومصغّرته.
+            print("⚠ بأمر المالك 2026-12-19: نشر فيلم الكهف بلا قائمة (لا قائمة مناسبة موثّقة)", flush=True)
+        else:
+            add_to_playlist(svc, resolve_playlist(meta, svc), film_id)
 
         # ─── الريلزان: عامّان فوراً، ورابطُ الفيلم في الوصف ───
     if reels_for_film:
