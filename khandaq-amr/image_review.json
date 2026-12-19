@@ -1,0 +1,2864 @@
+{
+  "I01.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "الفرس يعبر الخندق في الهواء ووجه عمرو وحده ظاهر. قدم الفارس حرة بلا ركاب؛ السلاح مستقيم والجنود من الخلف. لا كتابة أو دم.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1305.548402198624,
+      "hi": 0.001099537037037037,
+      "lo": 9.645061728395062e-06,
+      "lab": [
+        122.66668701171875,
+        134.55068969726562,
+        134.40011596679688
+      ]
+    },
+    "sha256": "9e5adb2c5ae1667420e1102804980c0113a6218c0267b5e18c3381889333b79d",
+    "previous_resolution_only_attempt_log": [
+      {
+        "hands": "not_approved",
+        "weapons": "not_approved",
+        "protected_faces_hidden": "not_approved",
+        "no_crosses": "not_approved",
+        "no_text": "not_approved",
+        "era": "not_approved",
+        "artifacts": "not_approved",
+        "attempts": 1,
+        "queue_id": "I01",
+        "decision": "rejected_before_acceptance_due_to_native_resolution",
+        "requested_size": [
+          3840,
+          2160
+        ],
+        "native_size": [
+          1672,
+          941
+        ],
+        "stats": {
+          "w": 1672,
+          "h": 941,
+          "sharp": 1295.8585360187649,
+          "hi": 0.0,
+          "lo": 0.0,
+          "lab": [
+            115.27044677734375,
+            135.59451293945312,
+            134.2469482421875
+          ]
+        }
+      },
+      {
+        "hands": "not_approved",
+        "weapons": "not_approved",
+        "protected_faces_hidden": "not_approved",
+        "no_crosses": "not_approved",
+        "no_text": "not_approved",
+        "era": "not_approved",
+        "artifacts": "not_approved",
+        "attempts": 2,
+        "queue_id": "I01",
+        "decision": "rejected_before_acceptance_due_to_native_resolution",
+        "requested_size": [
+          3840,
+          2160
+        ],
+        "native_size": [
+          1672,
+          941
+        ],
+        "stats": {
+          "w": 1672,
+          "h": 941,
+          "sharp": 1327.5368293852546,
+          "hi": 0.0,
+          "lo": 0.0,
+          "lab": [
+            114.17123413085938,
+            134.72283935546875,
+            133.01785278320312
+          ]
+        }
+      },
+      {
+        "hands": "not_approved",
+        "weapons": "not_approved",
+        "protected_faces_hidden": "not_approved",
+        "no_crosses": "not_approved",
+        "no_text": "not_approved",
+        "era": "not_approved",
+        "artifacts": "not_approved",
+        "attempts": 3,
+        "queue_id": "I01",
+        "decision": "rejected_before_acceptance_due_to_native_resolution",
+        "requested_size": [
+          3840,
+          2160
+        ],
+        "native_size": [
+          1672,
+          941
+        ],
+        "stats": {
+          "w": 1672,
+          "h": 941,
+          "sharp": 1173.2402402470416,
+          "hi": 0.0009625771604938272,
+          "lo": 0.0,
+          "lab": [
+            120.12112426757812,
+            134.9920654296875,
+            133.57626342773438
+          ]
+        }
+      },
+      {
+        "hands": "not_approved",
+        "weapons": "not_approved",
+        "protected_faces_hidden": "not_approved",
+        "no_crosses": "not_approved",
+        "no_text": "not_approved",
+        "era": "not_approved",
+        "artifacts": "not_approved",
+        "attempts": 4,
+        "queue_id": "I01",
+        "decision": "rejected_before_acceptance_due_to_native_resolution",
+        "requested_size": [
+          2560,
+          1440
+        ],
+        "native_size": [
+          1672,
+          941
+        ],
+        "stats": {
+          "w": 1672,
+          "h": 941,
+          "sharp": 1618.4369305298019,
+          "hi": 0.0,
+          "lo": 0.0,
+          "lab": [
+            107.26629638671875,
+            133.82049560546875,
+            132.22216796875
+          ]
+        }
+      }
+    ],
+    "native_sha256": "eceb2b95c56fd4bec22a04f1be945ccaa92d5284760ae12f28606608f515bfe8",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1025.235155765064,
+      "hi": 0.0002314814814814815,
+      "lo": 0.0,
+      "lab": [
+        122.79131317138672,
+        134.94192504882812,
+        134.61477661132812
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I03.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "مدافع مركزي من الخلف بين رفاقه على ردم الخندق، والفارس البعيد في السبخة. لا وجوه أو تشوهات أو عناصر حديثة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1649.3319918442633,
+      "hi": 0.0,
+      "lo": 5.208333333333334e-05,
+      "lab": [
+        84.85966491699219,
+        133.13638305664062,
+        134.32843017578125
+      ]
+    },
+    "sha256": "659c6676d8de6084c7c52b27d4c8d49cbe103e5c70b10dda556fcbe21c30cc88",
+    "previous_resolution_only_attempt_log": [],
+    "native_sha256": "42b68fc909208f94fc45dfe8bbe025c790ffe0d8eec1519a1837e2733091f922",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1278.0578234239106,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        85.92031860351562,
+        133.65469360351562,
+        134.72775268554688
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I05.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "discarded_attempts": [
+      "نسخة برتقالية خارج لوحة الفيلم",
+      "نسخة أُعيدت أبرد من ألوان المجموعة المعتمدة"
+    ],
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "الخندق المنحني والمدينة والمرتفع والفرسان البعيدون واضحون، وتحددت مسحة ذهبية خفيفة دون طغيانها؛ لا وجوه واضحة.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1523.0466837562278,
+      "hi": 0.00011766975308641975,
+      "lo": 0.0,
+      "lab": [
+        101.59536743164062,
+        132.0927734375,
+        134.5991668701172
+      ]
+    },
+    "sha256": "4266ca58124fad2131dd6d446fceb0b0c21be52be6af846508f476a33c0a0cda",
+    "native_sha256": "72ee110037954b61a778b5cd89ecad8d6822c110e674632769b6c8d95578b84d",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 1281.2468456979302,
+      "hi": 1.54320987654321e-05,
+      "lo": 0.0,
+      "lab": [
+        102.11756896972656,
+        132.42662048339844,
+        134.81805419921875
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I06.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 4,
+    "discarded_attempts": [
+      "المقدمة غلبت على صفوف المخيم ولم تظهر كتلة الخيام على نحو واضح",
+      "نسخة برتقالية خارج لوحة الفيلم",
+      "نسخة أُعيدت أبرد من ألوان المجموعة المعتمدة"
+    ],
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "المخيم يملأ السهل؛ النيران نقاط محلية دافئة، والفرسان بعيدون، دون كتابة أو وجوه ظاهرة.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1638.460140701323,
+      "hi": 0.0002025462962962963,
+      "lo": 0.0,
+      "lab": [
+        100.00154113769531,
+        132.49522399902344,
+        132.82122802734375
+      ]
+    },
+    "sha256": "e75bb1407b180279b30b3e880c60982deddec867aea721e541caaf4e1a850f76",
+    "native_sha256": "df6192b1f1f4a9461131a6942b70a0a9572903c9d22557bbb8e8fcb1e8be7ccf",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 1510.6861205809505,
+      "hi": 6.751543209876543e-05,
+      "lo": 0.0,
+      "lab": [
+        100.90999603271484,
+        132.89404296875,
+        132.86361694335938
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I02.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "discarded_attempts": [
+      "الفرس يقفز بدل كبحه على الضفة",
+      "الفرس ظهر أسفل جدار الخندق لا على أرض الضفة الداخلية"
+    ],
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "الحوافر على أرض الضفة التي عليها المدافعون والخندق وراء الفارس؛ يمسك باللجام. وجه عمرو وحده ظاهر، لا ركاب ولا كتابة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1880.8321129800502,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        95.5251235961914,
+        133.65135192871094,
+        133.9937744140625
+      ]
+    },
+    "sha256": "000dada71fff4377009ef0ff085ef373ee9aae23567e3a8d758461889af9f03e",
+    "native_sha256": "70d79e54c4748383261e43f07cdb868b7e1b4eab8deeac37cb176bf6411a68f6",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1668.4124750285187,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        96.01622009277344,
+        134.0484619140625,
+        134.33267211914062
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I04.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 6,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "عمرو واقف على السرج من دون ركاب؛ السيف داخل الهامش الآمن واللون أدفأ، ولا وجوه أخرى واضحة.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1529.175582509916,
+      "hi": 0.0,
+      "lo": 1.9290123456790124e-06,
+      "lab": [
+        119.1788558959961,
+        134.15701293945312,
+        130.07774353027344
+      ]
+    },
+    "sha256": "7b095d51ed57861f681d6a188a60cf0e3109989ed099d92492873edff6c2bf57",
+    "discarded_attempts": [
+      "رأس السيف مقطوع من الكادر",
+      "بقي الفارس جالسًا ولم تظهر الوقفة المطلوبة",
+      "طرف السيف قريب من أعلى الصورة خارج الهامش الآمن",
+      "النسخة الأوسع الأولى بقي فيها السيف قريبًا جدًا من الحافة",
+      "نسخة الوقفة الصحيحة خرجت أبرد من لوحة الفيلم، البعد 3.9"
+    ],
+    "native_sha256": "eff4c92af71340b85a5a19d41260d8b5e55b7a4af9a59d30df436cf08f5ea9bf",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 1192.8890315070678,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        118.76394653320312,
+        134.56228637695312,
+        130.0387420654297
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I08.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "discarded_attempts": [],
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "عمرو بين الفرسان، وجهه الوحيد الظاهر، والبقية من الظهر أو في البعد، ولا ركاب أو كتابة.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1264.5616330338862,
+      "hi": 0.0,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        86.48246002197266,
+        133.41558837890625,
+        134.24191284179688
+      ]
+    },
+    "sha256": "9cd95e52950cfb303fbeaa3382b6af6ccaecd962190037bc1eed860ff628c013",
+    "native_sha256": "e6ef6372a9c1e0f658b5cee70cb1c53ff6aa74f89e9b582976afbcf3b1014f9e",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 924.7054608032394,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        86.92420196533203,
+        133.85423278808594,
+        134.64231872558594
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I22.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "المحارب من الخلف وسيفه مغمد، يقابل عمرو على فرسه؛ لا وجوه أخرى أو محظورات.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1705.9234386518667,
+      "hi": 1.9290123456790124e-06,
+      "lo": 1.1574074074074073e-05,
+      "lab": [
+        81.6952896118164,
+        133.49703979492188,
+        134.04750061035156
+      ]
+    },
+    "sha256": "f01e6196ee916f4f9f14799bbabd7e86471e16aea069d5f9424caac56f907231",
+    "native_sha256": "f084f5b5cdf21b0536d4c1b111070b17ad8e05a7f1cdfb1b2618ae1a56f8ec1c",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1220.5623927415515,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        82.39570617675781,
+        133.94342041015625,
+        134.35203552246094
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I21.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "مدافع من الخلف يخطو من الصف نحو الفارس البعيد؛ الوجوه مخفية.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1997.9054494516568,
+      "hi": 3.858024691358025e-06,
+      "lo": 0.0,
+      "lab": [
+        103.21465301513672,
+        134.39639282226562,
+        136.17515563964844
+      ]
+    },
+    "sha256": "bd523d93f629c112b98a16637866212aee309e61c38f898521c64c442b0dac65",
+    "native_sha256": "8444440866a879a8253fbdfd4cc3875e944438750515b942ab9382985484f48c",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1639.4399960187181,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        103.83792114257812,
+        134.92506408691406,
+        136.5804443359375
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I20.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "ريح تسوق الغبار على السبخة مع فارس واحد بعيد في الوسط والمدافعون من الخلف.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1390.1440740032094,
+      "hi": 0.0,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        101.02763366699219,
+        133.21507263183594,
+        131.4669189453125
+      ]
+    },
+    "sha256": "f85fbe84e3a0c1c178013450b47f27eb0bb612c4b784dbb7ec76b21ebd5482c4",
+    "native_sha256": "703ee456fb95fc63a0c313f08d9fcb88b42e59f903dd93279adcac37361bf2f3",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1101.9881034526306,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        101.47801208496094,
+        133.69944763183594,
+        131.66152954101562
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I18.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "خط الحوافر يصل بين الثغرة والفارس الوحيد على السبخة، وجبل سلع في الخلف؛ الوجوه محجوبة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 2409.6553596021013,
+      "hi": 1.9290123456790124e-06,
+      "lo": 1.736111111111111e-05,
+      "lab": [
+        104.76921081542969,
+        134.15411376953125,
+        135.69189453125
+      ]
+    },
+    "sha256": "e1b574317e542b72cfbfdd1379f6b8e811d58b78abec48f17840184cddfec0c2",
+    "native_sha256": "7483a7c5209269bec220c598d364ec9ae4632410bd087c8865e8b416e3fb3688",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 2156.0004363997336,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        105.54125213623047,
+        134.69020080566406,
+        136.03550720214844
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I15.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "المدافعون من الخلف يسدون موضع العبور، مع جذع النخلة والفرسان البعيدين.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 2451.2653719412056,
+      "hi": 1.9290123456790124e-06,
+      "lo": 9.259259259259259e-05,
+      "lab": [
+        89.44429779052734,
+        133.48477172851562,
+        134.33753967285156
+      ]
+    },
+    "sha256": "7c2e9f331b13695aa7529055915cf8297ccea7bdfa7d1d17f62904fdc9bb9864",
+    "discarded_attempts": [],
+    "native_sha256": "63cd585c4218e707bdde2493afc5063cf7b27a5796e564baeaa3022930191b12",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1880.5681611167338,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        90.83480072021484,
+        133.9757537841797,
+        134.56639099121094
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I13.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "خيول بعيدة تتحرك في السبخة البيضاء مع المرتفع وراءها، ولا وجوه.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 2156.4326117026153,
+      "hi": 1.9290123456790124e-06,
+      "lo": 7.71604938271605e-06,
+      "lab": [
+        95.3441390991211,
+        133.64971923828125,
+        134.81411743164062
+      ]
+    },
+    "sha256": "17702c68fb230fa29a32368a239ed3de82189ff0d196acbd4d0d2be3f792a070",
+    "discarded_attempts": [],
+    "native_sha256": "d5baa69420ca53d60ed0db7fb72c92d23b659175c7d00682cf0fd04a6348662b",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1776.2884910922498,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        96.17919158935547,
+        134.12142944335938,
+        135.1348114013672
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I12.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "الخيول تقفز بالتتابع والمدرعات من الخلف، المعالم في وسط الكادر ولا دم أو كتابة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 2209.0348241865963,
+      "hi": 3.858024691358025e-06,
+      "lo": 1.9290123456790123e-05,
+      "lab": [
+        107.64067077636719,
+        135.6985321044922,
+        139.58871459960938
+      ]
+    },
+    "sha256": "3cbabb50b902e95904123dbd4c3aeef9f420cc0a4edb784b210cd0d6eb65a50e",
+    "discarded_attempts": [],
+    "native_sha256": "0e6ec77dd0d857a416deb0880d1d4ea2d0d5b00c9169e21a2d1746e73e6bbbaf",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1859.5054521384313,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        108.07183837890625,
+        136.22825622558594,
+        139.81651306152344
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I11.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "فرسان بعيدون يسيرون بمحاذاة الضفة الخارجية؛ الوجوه غير مرئية.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1934.303625028563,
+      "hi": 1.9290123456790124e-06,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        97.86591339111328,
+        133.7523956298828,
+        135.10015869140625
+      ]
+    },
+    "sha256": "ee2676d4b5cfaa540ec787183082ba41ace4f3b35d8490d87d55d17a4a944bb9",
+    "discarded_attempts": [],
+    "native_sha256": "a95d9a233a8e1dc4a1285be0e42da434883a58b88ae0815f0b666b34fb34a898",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1537.374967968869,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        98.73426055908203,
+        134.2317352294922,
+        135.52389526367188
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I10.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "عمرو يثبت الريشة على الخوذة بيديه، والحصان بجوار الخيمة السوداء، ولا وجه آخر.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 972.7026001219327,
+      "hi": 9.645061728395062e-06,
+      "lo": 0.0,
+      "lab": [
+        79.64261627197266,
+        134.916748046875,
+        137.80078125
+      ]
+    },
+    "sha256": "35155785fd1d6cbba1502a5cb142d1240ca6aa56fd871c8db8bc95d936a1ccfb",
+    "discarded_attempts": [],
+    "native_sha256": "31b2b5b9ee0fc0f91f9a7d949af5f9e2f17c368f2f0959b8594b570c56eccae9",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 869.2223958083127,
+      "hi": 3.858024691358025e-06,
+      "lo": 0.0,
+      "lab": [
+        79.82313537597656,
+        135.367431640625,
+        138.18258666992188
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I09.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "ندوب شاحبة ملتئمة على الساعد، ويدان تمسكان الحزام طبيعيًا، وجه عمرو وحده.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1688.2909976074889,
+      "hi": 3.858024691358025e-06,
+      "lo": 9.837962962962963e-05,
+      "lab": [
+        81.48670196533203,
+        133.9343719482422,
+        134.25184631347656
+      ]
+    },
+    "sha256": "206a10877af1a8579134cdac20660aa29fc0293e181b19b8b26c15ad858a6945",
+    "discarded_attempts": [],
+    "native_sha256": "49ee15b83d71cfa5a5d4a60cb7bba3367bf097234db334c18302b1eb49262b47",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1146.713624455229,
+      "hi": 0.0,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        82.53373718261719,
+        134.4515838623047,
+        134.76553344726562
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I07.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "الخندق الجاف والردم هما محور الصورة، والفرسان البعيدون متوقفون وراء الضفة؛ لا وجوه.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1795.9354576092246,
+      "hi": 1.9290123456790124e-06,
+      "lo": 0.0,
+      "lab": [
+        104.01368713378906,
+        134.8520965576172,
+        135.8468017578125
+      ]
+    },
+    "sha256": "4b4e4f08faffe5bbe3979668d3a895d763bfbc6158a1b97743ccfa2137fcc8eb",
+    "discarded_attempts": [],
+    "native_sha256": "24fce7b5fdef9b7783c9c393154e4427a95dc72b313061aaf77367f51a0b570a",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1635.5316449838494,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        104.8489990234375,
+        135.53408813476562,
+        136.0350341796875
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I14.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "المدافعون فوق مسار الضفة الداخلية، وقاع الخندق فارغ على يسارهم، ووجوههم غير ظاهرة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 2185.0682015945163,
+      "hi": 3.858024691358025e-06,
+      "lo": 1.1574074074074073e-05,
+      "lab": [
+        96.38972473144531,
+        135.33116149902344,
+        137.39962768554688
+      ]
+    },
+    "sha256": "cd0177a856c5310ab5d087a166b0ac5b6a8df3e2d552be31777557e78d7f9885",
+    "discarded_attempts": [
+      "المدافعون في قاع الخندق بدل مسار الضفة الداخلية"
+    ],
+    "native_sha256": "740fb53c9c53ebaa9338519b3ef2c7f029b8f54573c60a379a5e4735b5a9b9b9",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1753.6134197361143,
+      "hi": 2.1219135802469135e-05,
+      "lo": 0.0,
+      "lab": [
+        97.16584777832031,
+        135.86822509765625,
+        137.6790313720703
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I16.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "عمرو فوق الفرس الماشي على السبخة منفردًا، ورفاقه بعيدون. لا يظهر وجه غيره ولا ركاب.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1889.4775151727538,
+      "hi": 0.0,
+      "lo": 3.08641975308642e-05,
+      "lab": [
+        112.64203643798828,
+        133.94644165039062,
+        131.2935333251953
+      ]
+    },
+    "sha256": "60638b7fc4b8e8f2dae531329bf1bab93a2dfdec736af3d744dafbb8fbb93f12",
+    "native_sha256": "3aa710b59b0a5204923e4d883190523a591f6543a88cee627c4e25432c492fa6",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1527.009733217057,
+      "hi": 0.0,
+      "lo": 1.9290123456790124e-06,
+      "lab": [
+        112.54949188232422,
+        134.41551208496094,
+        131.46682739257812
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I17.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "لقطة قريبة جدًا لوجه عمرو وهو يصيح، وتبدو عروق العنق وحلقات الدرع؛ لا وجه آخر.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1535.6397491387168,
+      "hi": 4.8225308641975306e-05,
+      "lo": 0.00027391975308641974,
+      "lab": [
+        102.3402328491211,
+        134.45608520507812,
+        132.5318603515625
+      ]
+    },
+    "sha256": "deb416f4e3e35d41c0fb0702bb2da91bca4bb7837545a5ca01759ee414fca61c",
+    "native_sha256": "340f5c916fd82d45acca96da322853c0b6686666f5bf0f1e55a66ae10845b77a",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 1204.2584297027379,
+      "hi": 7.71604938271605e-06,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        102.91215515136719,
+        134.93331909179688,
+        132.70188903808594
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I19.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "ثلاثة فرسان من الخلف برماح قائمة، وأمامهم قائدهم. الجميع بعيدون بلا تفاصيل وجوه.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1450.6559022834347,
+      "hi": 0.0,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        88.33264923095703,
+        133.9461669921875,
+        135.3356475830078
+      ]
+    },
+    "sha256": "13acc458546fd3886025b5e104f4600271953d1cb8c35f04b7150ac5a5c9835d",
+    "native_sha256": "5a37325ba367ccc24a16b0bcd01a5164e79b3d51b42513062abd55a9222d8bd8",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 1047.554020461816,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        88.8917236328125,
+        134.39781188964844,
+        135.67002868652344
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I23.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "عمرو على سرجه ينظر باحتقار إلى أسفل؛ يدا الفارس ولجامه سليمان، ولا وجه آخر.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1194.2968045941714,
+      "hi": 1.54320987654321e-05,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        133.66807556152344,
+        135.64532470703125,
+        138.43499755859375
+      ]
+    },
+    "sha256": "1693fcabc1692b2a56ab0ed72ad3aaea3de779180860eac6028d8b15a0b15b73",
+    "native_sha256": "d816a6648957aebf44c38c2a6ff2eccfda126ecdaa279f590cbb4ee5a06766d1",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 982.2161073007163,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        134.02749633789062,
+        135.66946411132812,
+        139.09185791015625
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I24.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "اليد اليمنى المفتوحة واضحة من الخلف، ولا وجه ظاهر.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1353.3216936535493,
+      "hi": 1.54320987654321e-05,
+      "lo": 0.0017997685185185185,
+      "lab": [
+        78.59880065917969,
+        134.1005096435547,
+        135.8668670654297
+      ]
+    },
+    "sha256": "8357b168bfb17b5b2a1e6d1c96b36af00950231cb9622dc9c30f68066af37d6b",
+    "native_sha256": "3e3709c5ed449d1f5ab983327294545710dfd0b6ec5f79b8c44b3cd2771ad013",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 992.2830855263197,
+      "hi": 5.787037037037037e-06,
+      "lo": 0.00011381172839506173,
+      "lab": [
+        79.0025634765625,
+        134.71348571777344,
+        136.38897705078125
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I26.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "نصل مستقيم خارج جزئياً من الغمد الجلدي، ولا وجه ظاهر.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1079.075062991597,
+      "hi": 5.208333333333334e-05,
+      "lo": 0.0010185185185185184,
+      "lab": [
+        83.90992736816406,
+        133.9701385498047,
+        135.52333068847656
+      ]
+    },
+    "sha256": "207d671a06f4762fe8412c346bd22d5f17db21d97e8b5b1bfd753d2d5513151f",
+    "native_sha256": "8bd631d802dc0cdfa279c72ce035aacfe9e50daaeb8d833a4b3becf336edac60",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 878.3952238585747,
+      "hi": 1.54320987654321e-05,
+      "lo": 0.00028356481481481483,
+      "lab": [
+        84.09789276123047,
+        134.60476684570312,
+        136.0214080810547
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I28.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "الوقفة ثابتة على السبخة من الخلف وسيف مستقيم.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1564.7785248424307,
+      "hi": 1.9290123456790124e-06,
+      "lo": 3.858024691358025e-06,
+      "lab": [
+        97.08125305175781,
+        133.63783264160156,
+        133.0572052001953
+      ]
+    },
+    "sha256": "a955e04fb24a25df722606472c4dd6d097391c5ac200d612392152321943202d",
+    "native_sha256": "4d7c5ac0fabfee1f2df1c88d534f26b90e5c2243514595f1a5714fec29da444a",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1240.0610338915412,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        97.0866928100586,
+        134.08004760742188,
+        133.201416015625
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I30.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "عمرو يهبط بجانب الفرس، والمدافعون بظهورهم.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1082.8041367368755,
+      "hi": 4.436728395061728e-05,
+      "lo": 0.0,
+      "lab": [
+        94.09139251708984,
+        132.63900756835938,
+        130.17620849609375
+      ]
+    },
+    "sha256": "d1f90a49193e12178ba6415c2d882ab7cfb59f2c9c0622fa797316cffe1a80e6",
+    "native_sha256": "d2288bbcf3623e751bebd334145b32f898e473c7d9ba3f4c0599053d8d73ff38",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 702.2899759066358,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        93.8612060546875,
+        133.0006103515625,
+        130.35296630859375
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I34.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "خوذة ساقطة وريشة حمراء فوق الملح، بلا جثمان.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1229.45586367704,
+      "hi": 0.0,
+      "lo": 5.787037037037037e-05,
+      "lab": [
+        95.42288970947266,
+        133.4361114501953,
+        133.6242218017578
+      ]
+    },
+    "sha256": "d41554e73d286947e2d73f0d383af24a6d59386d1b014fe15ef1335d10ef007d",
+    "native_sha256": "16d3830f669aecf303f58cc22c4e8e757136fbec01277264bd22c591f84975b9",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 885.586510381655,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        95.69168090820312,
+        133.99099731445312,
+        134.08387756347656
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I35.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "فرسان صغار مدبرون في غبار السبخة بلا وجوه.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1859.1618044905465,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        96.65562438964844,
+        134.1282196044922,
+        134.5356903076172
+      ]
+    },
+    "sha256": "8a106d8f54ecb40a47e3b64e3c50e88d89f5e6f22f67aac43447e6781e1b7b33",
+    "native_sha256": "8cd2c6e80de8ea8212eb5f5f4943c6df44312216f5c18b104295180fe7eb4f26",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1483.8227916952296,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        97.28845977783203,
+        134.68008422851562,
+        134.85008239746094
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I47.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "جذع نخل واضح فوق موضع الخندق الضيق والغبار في الصباح، ولا وجه ظاهر",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 933.8524438816818,
+      "hi": 0.0,
+      "lo": 5.401234567901235e-05,
+      "lab": [
+        82.53793334960938,
+        133.61605834960938,
+        133.5779266357422
+      ]
+    },
+    "sha256": "6875ca1d12a65384acad6070cfe52d6ebf6e19470f8930da93b260f315734233",
+    "native_sha256": "7dfc752bb5d83502ca1cc2562e389f21215b504c0710cc16fc2a1e4259c9341c",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 744.6315335286122,
+      "hi": 0.0,
+      "lo": 1.1574074074074073e-05,
+      "lab": [
+        82.85761260986328,
+        134.2395782470703,
+        133.8001708984375
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I51.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "سهام فوق الخندق وظهور المدافعين مع تروس مستديرة، دون وجه أو دم",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1708.7222880722402,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        96.6146240234375,
+        132.18740844726562,
+        131.09706115722656
+      ]
+    },
+    "sha256": "642476c3048aca138035c43bf7fbe5953ed70bc46234431d3e6dc9b553400f09",
+    "native_sha256": "b6982fae49948b9672bab88c42e434324b2539b95d6fc94a3616449632d6f895",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1299.048048495069,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        97.55249786376953,
+        132.65283203125,
+        131.19476318359375
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I52.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "السهام مغروسة في التراب والترس الجلدي، وتفاصيل بعيدة بلا وجوه",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1749.8149553176106,
+      "hi": 0.0,
+      "lo": 0.00021026234567901234,
+      "lab": [
+        90.63765716552734,
+        135.37062072753906,
+        138.3945770263672
+      ]
+    },
+    "sha256": "3959e39bb84ef687899908a0298a15f7b23f00afd3364dd782472cdf3b88f537",
+    "native_sha256": "6aaf466baa33611c303884d8d8e4f86ff6e1c38a026fe125d09e8cadbc38cd2f",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1509.7952438613609,
+      "hi": 0.0,
+      "lo": 5.015432098765432e-05,
+      "lab": [
+        90.85306549072266,
+        135.9822540283203,
+        138.76614379882812
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I53.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "المصاب من الخلف يمسك الساعد والرفاق يساعدونه، بلا دم أو وجه",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1256.3444072126272,
+      "hi": 5.787037037037037e-06,
+      "lo": 0.0,
+      "lab": [
+        80.07357788085938,
+        133.00921630859375,
+        133.12542724609375
+      ]
+    },
+    "sha256": "3ade020f163612414b95956480624da46213a47cac7018bdcf3f3a2a9922b7b9",
+    "native_sha256": "d9c878a1af709eef3eef05f7404ccd49342499fc249971b6c8109faf9ebefea6",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 817.9597456538243,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        80.50826263427734,
+        133.4295196533203,
+        133.4584197998047
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I54.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "الشمس حمراء عند الأفق، الحراس بظهورهم وتروسهم والظلال ممتدة",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 798.2459995643312,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        77.85785675048828,
+        135.20375061035156,
+        136.83795166015625
+      ]
+    },
+    "sha256": "9524eb6ee3b34fba1bfbdf2d47a647b85a61f0569b8d5840f5d79caab84a6a31",
+    "native_sha256": "bf66815c20cbfa4832ed0e915da2d16fa77fde04fc5219579e590ef57741b819",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 711.2726302787029,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        78.33890533447266,
+        135.77035522460938,
+        137.20310974121094
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I55.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 1,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "المدافعون بظهورهم على الردم وأمامهم المعسكر الواسع والرايات بلا كتابة",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1606.7586828550955,
+      "hi": 1.9290123456790124e-06,
+      "lo": 2.8935185185185186e-05,
+      "lab": [
+        93.99060821533203,
+        132.65744018554688,
+        132.1292724609375
+      ]
+    },
+    "sha256": "cfd4046ec5d3f2c2b6a3c0473cd0d1f1f265154d898639c0f5c4cbdb286333c5",
+    "native_sha256": "aacc106fc4c522faa03ae1c65bdfc45c2255feba4a2649193df143d8afe6acb9",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1284.9658314328392,
+      "hi": 0.0,
+      "lo": 1.9290123456790124e-06,
+      "lab": [
+        94.81991577148438,
+        133.1188201904297,
+        132.38888549804688
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I49.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "سلال ليف النخل مملوءة بالتراب على الحافة في ضوء الفجر، ولا بشر ولا كتابة",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 840.5974628084037,
+      "hi": 0.0,
+      "lo": 0.0010744598765432098,
+      "lab": [
+        95.59378051757812,
+        131.62835693359375,
+        126.40647888183594
+      ]
+    },
+    "sha256": "70f2aaf00fefc0a156bbd0252bfb251bb724ddda51b605c68351f871be21d1d5",
+    "native_sha256": "c3b34956f626c0c113b77b11e3a6156d3b50f92ae2911e95fc81ea1a75ac7b28",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 566.3063790848586,
+      "hi": 0.0,
+      "lo": 0.0005883487654320988,
+      "lab": [
+        96.5185546875,
+        132.06373596191406,
+        126.53336334228516
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I50.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "صخرة بيضاء مفتتة ومعول حديد دون بشر، أرض الخندق واضحة",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1160.6115023618345,
+      "hi": 3.472222222222222e-05,
+      "lo": 0.0010069444444444444,
+      "lab": [
+        116.0491943359375,
+        133.0098419189453,
+        138.69509887695312
+      ]
+    },
+    "sha256": "9c1f83dccaa3f7f7e40b7e8ee7577bf78b7659da714bd8a2c4bab1cff907a744",
+    "native_sha256": "e0d45a5ed65ef64c0364a0800fcb28b8dc087414ce2e678ce751771526fc4700",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 864.7481720864174,
+      "hi": 1.9290123456790123e-05,
+      "lo": 0.000628858024691358,
+      "lab": [
+        115.70374298095703,
+        133.6068878173828,
+        139.13771057128906
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I46.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "دفاع من الظهر على الردم، شروق في سهل خال، دون ريشة أو وجه ظاهر",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 869.7738086874618,
+      "hi": 9.645061728395062e-06,
+      "lo": 1.1574074074074073e-05,
+      "lab": [
+        121.47016143798828,
+        133.81710815429688,
+        135.00572204589844
+      ]
+    },
+    "sha256": "bbd3d4f263c2fd85dfdd8b4f1878073ac60f0997ae614379b2bc2bf067623075",
+    "native_sha256": "462d15a4e9a335075608376f2914de1bb69b83513a727db4289566b87dac6156",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 647.6651650939262,
+      "hi": 9.645061728395062e-06,
+      "lo": 0.0,
+      "lab": [
+        122.37783813476562,
+        134.10650634765625,
+        135.6652069091797
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I48.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "صفوف حفارين من الخلف بالمعاول والسلال، أنفاس برد صباحي وردم مرتفع، بلا وجوه أو معسكر",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1183.1431240716295,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        114.01966857910156,
+        133.6334228515625,
+        135.8671875
+      ]
+    },
+    "sha256": "56d4d56250a970ec3394bef45db7420ec2a904adaab0031e61dfabe24ad29e0d",
+    "native_sha256": "abbb65fe8402dfea46cf449c1cdd69e9a4c9784c3e51781185f6a2eb93d98296",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1042.9564556119933,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        115.23426055908203,
+        134.227783203125,
+        136.3792724609375
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I25.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "عمرو على فرسه يلتفت ازدراءً؛ وجهه وحده يمكن تمييزه.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1159.930213006987,
+      "hi": 0.0,
+      "lo": 5.015432098765432e-05,
+      "lab": [
+        107.83265686035156,
+        134.6451416015625,
+        133.21487426757812
+      ]
+    },
+    "sha256": "3fb9460f3fc5b4e01e4b22cfac507f5af5cc0a1d5773df479ebc7f6cf3a2cd1e",
+    "native_sha256": "1566c7cff80f5a20b664d9695976db02d5aa2b0091cf9534287af623626f06d0",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 942.0713728849928,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        108.35405731201172,
+        135.1704864501953,
+        133.49432373046875
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I32.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1671,
+      941
+    ],
+    "note": "مبارزان يدوران في الغبار؛ وجه عمرو وحده ظاهر والطرف الآخر من الخلف.",
+    "stats": {
+      "w": 3342,
+      "h": 1882,
+      "sharp": 1723.6676368954422,
+      "hi": 1.9290123456790124e-06,
+      "lo": 0.0,
+      "lab": [
+        106.4134521484375,
+        133.74879455566406,
+        134.5717315673828
+      ]
+    },
+    "sha256": "108c81cf1122f6fd5ab281ecb244f4a7c37326ed0501b5fc8fdf32714e9cd7b5",
+    "native_sha256": "961dd07eb890deb923ba44fd14129643865a3103d718a92e801c3023098d4e59",
+    "native_stats": {
+      "w": 1671,
+      "h": 941,
+      "sharp": 1260.565596930712,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        106.66302490234375,
+        134.2018280029297,
+        134.95729064941406
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1671,
+        941
+      ]
+    }
+  },
+  "I33.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "السيف ظاهر كاملًا داخل موضع آمن، والشكل الظلي لا يكشف الوجه.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 890.1909729123763,
+      "hi": 0.0012210648148148148,
+      "lo": 0.0,
+      "lab": [
+        101.5173568725586,
+        133.04966735839844,
+        133.9913330078125
+      ]
+    },
+    "sha256": "d7b3e73af1eef17a384ffd9c55082a4d2aaac3432f2700bcfdbda70cde960cc2",
+    "native_sha256": "fdbdaa6af654e7aaf072f1e48e945ff8de7e7b1e337b317472a152dfe2a4e9fd",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 823.192738990281,
+      "hi": 0.0006635802469135803,
+      "lo": 0.0,
+      "lab": [
+        101.10169982910156,
+        133.434814453125,
+        134.21151733398438
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I38.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "المجلس الليلي من الخلف؛ لا وجوه أو نص أو عناصر حديثة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 871.3697756065635,
+      "hi": 6.944444444444444e-05,
+      "lo": 0.0021161265432098767,
+      "lab": [
+        60.4375114440918,
+        132.13922119140625,
+        133.2806396484375
+      ]
+    },
+    "sha256": "5eb3aa96980911027bb599f422713e417e0a7267373819584313160610614ea6",
+    "native_sha256": "7c0624c6ce154a9a60a607abe2fc91389c99d7c8e5beada63269f84663cdec6f",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 582.0870492579517,
+      "hi": 1.3503086419753087e-05,
+      "lo": 0.0007754629629629629,
+      "lab": [
+        61.602455139160156,
+        132.7017059326172,
+        133.5768280029297
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I43.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "خيام تتشدّ بالحبال وتتطاير الشرر أفقيًا، ليل بارد بلا وجوه.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1217.0199498926986,
+      "hi": 6.558641975308642e-05,
+      "lo": 0.004295910493827161,
+      "lab": [
+        45.592498779296875,
+        131.03672790527344,
+        129.5870361328125
+      ]
+    },
+    "sha256": "3b72e0f83eb70be84bfa0dca47b8d4bf7d3b6a4e691c170f45f0a9876ff1ae47",
+    "native_sha256": "e44d8d1494e7667c135982cb1a398eda8c757ae1062cd52781ce02009c37ab59",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1023.5735603344901,
+      "hi": 3.858024691358025e-06,
+      "lo": 0.0013676697530864198,
+      "lab": [
+        47.985084533691406,
+        131.5861053466797,
+        129.7862091064453
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I44.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "قدور مقلوبة ورماد مطفأ وفرسان بعيدون يغادرون عند الفجر، توازن لوني أدفأ.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1867.5821978843826,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        118.21173858642578,
+        134.2183837890625,
+        134.13157653808594
+      ]
+    },
+    "sha256": "8684882f33e82d46cfc9aed7cf37bad63f1af66f0016c82e8764f695f997b835",
+    "native_sha256": "f6e423ba1fba247e6aa2e81f0b3c9a05393882b8c99df45244272d610ab6a468",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1376.4879328428492,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        118.9030990600586,
+        134.7985076904297,
+        134.24533081054688
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I45.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "خندق خالٍ في أول الضوء وجذع نخلة يسدّ نقطته الضيقة.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 717.8651822019883,
+      "hi": 0.0,
+      "lo": 0.00016203703703703703,
+      "lab": [
+        97.72635650634766,
+        132.33311462402344,
+        127.77191162109375
+      ]
+    },
+    "sha256": "a3384128f162c9a721310a10aaf572e0d336acc1c37b78cd9816bbbb584b54a3",
+    "native_sha256": "173178672d0d1bb83597ef88a25674e41e66b78509ab56efddce4c36242368a7",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 627.9504077061029,
+      "hi": 0.0,
+      "lo": 2.3148148148148147e-05,
+      "lab": [
+        98.82059478759766,
+        132.93592834472656,
+        127.8410873413086
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I42.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "محارب من الخلف على السبخة، كف مفتوحة وسيف في الغمد، لا ريشة ولا وجه ظاهر.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 885.8909624900535,
+      "hi": 1.9290123456790124e-06,
+      "lo": 7.137345679012346e-05,
+      "lab": [
+        121.2677001953125,
+        133.30050659179688,
+        133.6151885986328
+      ]
+    },
+    "sha256": "aabe53887e4741d65d2db1a14d8bdbf3fb7eea315c7da2e06d1ebe6a61148039",
+    "native_sha256": "3aef25cb418d3b5c818720020e28e8138289f8a90b057cffed98b0f1e6434409",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 695.743957719964,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        121.69356536865234,
+        133.71359252929688,
+        134.04737854003906
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I27.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "عمرو يضحك ساخرًا وينحني من فوق السرج، لا يظهر وجه سواه؛ صُحّحت حرارة اللون.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1706.624004267404,
+      "hi": 0.0,
+      "lo": 0.00026813271604938274,
+      "lab": [
+        113.30573272705078,
+        132.04444885253906,
+        132.3861541748047
+      ]
+    },
+    "sha256": "034034959f8d612e4bab9f54e35819c8a2e630964854d4798e39cf22bb2c2ab4",
+    "native_sha256": "f2c6eb76ddc18895c7a456cc723b33cc6bf3a0a78c7927c0e74ca3d34183c76a",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1259.8635481002764,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        114.18744659423828,
+        132.31077575683594,
+        132.73715209960938
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I29.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "قبضة على اللجام وتعبير غضب واضح لعمرو، الوجوه الأخرى محجوبة؛ صُحّحت برودة اللون.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1624.9437902748268,
+      "hi": 1.9290123456790124e-06,
+      "lo": 6.36574074074074e-05,
+      "lab": [
+        103.45130157470703,
+        133.50653076171875,
+        132.44830322265625
+      ]
+    },
+    "sha256": "0b0ee98d91c4836cb3e76673c914083160ba05038cc0d9121861d3d7a3f92ede",
+    "native_sha256": "44011ae21b47fde52c02253ecfbf29521f670ca337ffea6105b7761d3aa3d10c",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1294.4860705320107,
+      "hi": 0.0,
+      "lo": 1.9290123456790124e-06,
+      "lab": [
+        103.73473358154297,
+        133.86146545410156,
+        132.5024871826172
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I31.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 5,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "عمرو يتقدم بوجه ظاهر وسيف وترس على أرض واحدة متصلة مع المدافع المولّي ظهره؛ لا جهة ثالثة بوجه واضح.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1319.7039728719988,
+      "hi": 3.858024691358025e-06,
+      "lo": 0.0,
+      "lab": [
+        120.70299530029297,
+        132.69686889648438,
+        132.2774658203125
+      ]
+    },
+    "sha256": "cb66bb99a39cbbaddcec71731762eccad3f27ff40aee0a283f10bed16829c7ef",
+    "native_sha256": "46357393579b744587fb82335720c3a7b185acb66c200b6f62ac22fe42c8f71b",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 796.145188340367,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        119.94174194335938,
+        132.97750854492188,
+        132.7337188720703
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I36.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "فرس بلا راكب يقف وحده في السبخة عند الغروب، وريشة ملقاة على الأرض؛ لا أشخاص أو خيام.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 448.05133603742985,
+      "hi": 0.0,
+      "lo": 7.71604938271605e-06,
+      "lab": [
+        133.5128631591797,
+        133.92684936523438,
+        134.1620635986328
+      ]
+    },
+    "sha256": "835f0d2a14687723c28820514c3535b8ce4f0cf0bbe4df84afd32957f15aef15",
+    "native_sha256": "e477f5944f38b3ffe020a331f83a357fa0784d24a1d1cb9e77a11df1e38e1148",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 437.59222532672646,
+      "hi": 0.0,
+      "lo": 7.71604938271605e-06,
+      "lab": [
+        133.1806182861328,
+        134.19639587402344,
+        134.86497497558594
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I37.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 4,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "فارس وحيد من الخلف يمر في ممر بين صفين متمايزين؛ المرتفع بعيد ولا خندق أو ريشة تُوهم بشخصية عمرو.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 1335.6889100654219,
+      "hi": 0.00140625,
+      "lo": 0.0,
+      "lab": [
+        149.6100311279297,
+        132.42337036132812,
+        132.44677734375
+      ]
+    },
+    "sha256": "654c1a325d12c4986f00bb3872cb5a0c2cef4451004e97147d6e4216806f3439",
+    "native_sha256": "8fdf43d9d51c906273c619d33345faa3d11c587208ad9a47c5c5df58edc4645b",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 1032.754042842992,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        149.66590881347656,
+        132.715087890625,
+        132.9293670654297
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I39.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 5,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "ظلان للمبارزين على قماش خيمة، أحدهما يسقط دون إظهار وجه أو إصابة؛ سُوّي دفء القماش فأصبح أقرب إلى لوحة الفيلم مع حدّة فوق ١٢٠.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 177.26058369841306,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        122.53929901123047,
+        132.6804962158203,
+        140.18690490722656
+      ]
+    },
+    "sha256": "c8e75102f1421e4b8a6ae1dd85233b13f7694f86502d6ce70b4bcddf301d4511",
+    "rejected_attempts": [
+      "الدفعة الأولى أعادت إدراج عناصر المرجع",
+      "مسحة برتقالية تجاوزت لوحة الفيلم",
+      "مرشح بديل رسب في حدة المشروع"
+    ],
+    "native_sha256": "8ef8ad5e7b5fd644d5eabe5e5117d1ad7e2b608412c1d3ff1fc3a58febf93844",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 133.6082412827694,
+      "hi": 0.0,
+      "lo": 0.0,
+      "lab": [
+        121.79464721679688,
+        132.7725372314453,
+        141.43252563476562
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I40.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 3,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "ظل محارب من الخلف بسيف منخفض، لا ريشة ولا وجه؛ ضوء نار موضعي.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 678.9495146703139,
+      "hi": 5.401234567901235e-05,
+      "lo": 0.005567129629629629,
+      "lab": [
+        46.3249397277832,
+        130.98329162597656,
+        131.53863525390625
+      ]
+    },
+    "sha256": "4667c2979a9dc80e8cd8ab95ff112c624ce9e34bccc1e42ab640d82ee0a37ef5",
+    "native_sha256": "4a17fa752939287429b31608dc14a602dedef9e139994b03a40ca3e552db8ea4",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 488.6849893260982,
+      "hi": 0.0,
+      "lo": 0.0036940586419753085,
+      "lab": [
+        47.25287628173828,
+        131.57608032226562,
+        131.58941650390625
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  },
+  "I41.jpg": {
+    "hands": "pass",
+    "weapons": "pass",
+    "protected_faces_hidden": "pass",
+    "no_crosses": "pass",
+    "no_text": "pass",
+    "era": "pass",
+    "artifacts": "pass",
+    "attempts": 2,
+    "decision": "cpu_x2_passed_full_guard",
+    "native_size": [
+      1672,
+      941
+    ],
+    "note": "لفائف رق وكتب جلدية مغلقة بلا كتابة، على رف خشبي مع سراج وغبار، لا أشخاص.",
+    "stats": {
+      "w": 3344,
+      "h": 1882,
+      "sharp": 320.29300913052447,
+      "hi": 0.001743827160493827,
+      "lo": 0.005260416666666667,
+      "lab": [
+        58.262516021728516,
+        133.74021911621094,
+        138.50213623046875
+      ]
+    },
+    "sha256": "955de105aeca3a37c963ddd8a023698d8b15f4963708afa723b12b3b8f50afa1",
+    "native_sha256": "7c45736da7b6f0b0723a65895130ab94134106166bb6ab2192b01d34bada141c",
+    "native_stats": {
+      "w": 1672,
+      "h": 941,
+      "sharp": 207.49678780578049,
+      "hi": 0.0,
+      "lo": 0.0033564814814814816,
+      "lab": [
+        58.349971771240234,
+        134.3626708984375,
+        139.02366638183594
+      ]
+    },
+    "upscale": {
+      "tool": "RealESRGAN_x2plus",
+      "from": [
+        1672,
+        941
+      ]
+    }
+  }
+}
