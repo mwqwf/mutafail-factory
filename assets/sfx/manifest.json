@@ -349,6 +349,54 @@
    "eq": null,
    "gain_db": 5.5
   },
+  "impact_1.ogg": {
+   "file": "impact_1.ogg",
+   "category": "impact",
+   "lufs": -25.8,
+   "peak_dbfs": -2.1,
+   "harsh_2_6k": 0.11,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 2.8
+  },
+  "impact_2.ogg": {
+   "file": "impact_2.ogg",
+   "category": "impact",
+   "lufs": -25.6,
+   "peak_dbfs": -1.9,
+   "harsh_2_6k": 0.15,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 2.6
+  },
+  "impact_3.ogg": {
+   "file": "impact_3.ogg",
+   "category": "impact",
+   "lufs": -24.7,
+   "peak_dbfs": -2.3,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 1.7
+  },
+  "impact_4.ogg": {
+   "file": "impact_4.ogg",
+   "category": "impact",
+   "lufs": -28.4,
+   "peak_dbfs": -2.2,
+   "harsh_2_6k": 0.14,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 5.4
+  },
   "leather_1.ogg": {
    "file": "leather_1.ogg",
    "category": "leather",
@@ -445,6 +493,42 @@
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
    "gain_db": 10.9
   },
+  "rumble_1.ogg": {
+   "file": "rumble_1.ogg",
+   "category": "rumble",
+   "lufs": -20.3,
+   "peak_dbfs": -3.0,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.7
+  },
+  "rumble_2.ogg": {
+   "file": "rumble_2.ogg",
+   "category": "rumble",
+   "lufs": -18.9,
+   "peak_dbfs": -3.0,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -4.1
+  },
+  "rumble_3.ogg": {
+   "file": "rumble_3.ogg",
+   "category": "rumble",
+   "lufs": -21.3,
+   "peak_dbfs": -2.9,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -1.7
+  },
   "sea_1.ogg": {
    "file": "sea_1.ogg",
    "category": "sea",
@@ -540,6 +624,54 @@
    "status": "ok",
    "eq": null,
    "gain_db": 22.7
+  },
+  "whoosh_1.ogg": {
+   "file": "whoosh_1.ogg",
+   "category": "whoosh",
+   "lufs": -21.5,
+   "peak_dbfs": -4.6,
+   "harsh_2_6k": 0.37,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -1.5
+  },
+  "whoosh_2.ogg": {
+   "file": "whoosh_2.ogg",
+   "category": "whoosh",
+   "lufs": -19.9,
+   "peak_dbfs": -4.2,
+   "harsh_2_6k": 0.15,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.1
+  },
+  "whoosh_3.ogg": {
+   "file": "whoosh_3.ogg",
+   "category": "whoosh",
+   "lufs": -20.6,
+   "peak_dbfs": -4.5,
+   "harsh_2_6k": 0.06,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.4
+  },
+  "whoosh_4.ogg": {
+   "file": "whoosh_4.ogg",
+   "category": "whoosh",
+   "lufs": -19.3,
+   "peak_dbfs": -3.9,
+   "harsh_2_6k": 0.12,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.7
   },
   "wind_1.ogg": {
    "file": "wind_1.ogg",

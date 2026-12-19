@@ -80,7 +80,26 @@ def _post(url: str, data: dict) -> dict:
         raise SystemExit('⛔ تعذّر تبادل الرمز (%d): %s' % (e.code, str(body)[:200]))
 
 
-def exchange(raw: str, sess_dir: str, out: str) -> dict:
+def channel_of(access_token: str) -> str:
+    """معرّف القناة التي يعمل عليها الرمز."""
+    req = urllib.request.Request(CHANNELS, headers={'Authorization': 'Bearer ' + access_token})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        items = json.load(r).get('items') or []
+    if not items:
+        raise SystemExit('⛔ الحساب المأذون بلا قناة — يُختار حساب القناة عند الإذن')
+    return items[0]['id']
+
+
+def whoami(token_json: str) -> str:
+    """يقرأ رمز تجديدٍ مختوماً بعد فضّه ويطبع معرّف قناته (لترحيل الرمز القديم إلى خانة قناته)."""
+    with io.open(token_json, encoding='utf-8') as f:
+        c = json.load(f)
+    tok = _post(TOKEN, {'client_id': c['client_id'], 'client_secret': c['client_secret'],
+                        'refresh_token': c['refresh_token'], 'grant_type': 'refresh_token'})
+    return channel_of(tok['access_token'])
+
+
+def exchange(raw: str, sess_dir: str, out: str, expect: str | None = None) -> dict:
     code, state, err = parse_code(raw)
     if err:
         raise SystemExit('⛔ لم يُؤذَن: %s' % err)
@@ -95,14 +114,13 @@ def exchange(raw: str, sess_dir: str, out: str) -> dict:
                         'grant_type': 'authorization_code', 'code_verifier': sess['verifier']})
     if 'refresh_token' not in tok:
         raise SystemExit('⛔ لا رمز تجديدٍ في الردّ')
-    req = urllib.request.Request(CHANNELS, headers={'Authorization': 'Bearer ' + tok['access_token']})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        if not json.load(r).get('items'):
-            raise SystemExit('⛔ الحساب المأذون بلا قناة — يُختار حساب القناة عند الإذن')
+    got = channel_of(tok['access_token'])
+    if expect and got != expect:
+        raise SystemExit('⛔ أُذن بقناةٍ غير المطلوبة: %s بدل %s — يُعاد الإذن باختيار حساب القناة الصحيحة' % (got, expect))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with io.open(out, 'w', encoding='utf-8') as f:
         f.write(json.dumps({'client_id': cid, 'client_secret': csec, 'refresh_token': tok['refresh_token']}))
-    info = {'analytics': 'yt-analytics' in tok.get('scope', ''),
+    info = {'channel_id': got, 'analytics': 'yt-analytics' in tok.get('scope', ''),
             'expires_days': round(tok['refresh_token_expires_in'] / 86400, 1) if tok.get('refresh_token_expires_in') else None}
     print('✅ رمز تجديدٍ جديد يعمل على القناة · التحليلات: %s' % ('معه' if info['analytics'] else '⚠️ لم تُمنح'))
     if info['expires_days']:
@@ -116,7 +134,10 @@ def main(argv: list[str]) -> int:
         print(make_url(argv[1]))
         return 0
     if len(argv) >= 4 and argv[0] == 'exchange':
-        exchange(argv[1], argv[2], argv[3])
+        exchange(argv[1], argv[2], argv[3], argv[4] if len(argv) > 4 else None)
+        return 0
+    if len(argv) >= 2 and argv[0] == 'whoami':
+        print(whoami(argv[1]))
         return 0
     print(__doc__)
     return 2

@@ -10,6 +10,12 @@ inputs:
   gh_token:
     description: GITHUB_TOKEN
     required: true
+  channel:
+    description: >
+      مفتاح القناة (history أو hikayat). فارغاً: قناة ملفّ النشر في هذا الإيداع إن وُجد (tools/yt_channel.py publish)، وإلا history.
+      يُقرأ رمزها من الخانة token-<القناة>.* أوّلاً، ثم الخانة القديمة token.* (والحراس بعدها تتحقّق من معرّف القناة).
+    required: false
+    default: ""
 runs:
   using: composite
   steps:
@@ -17,12 +23,24 @@ runs:
       env:
         CONTENT_PRIVATE_KEY: ${{ inputs.private_key }}
         GH_TOKEN: ${{ inputs.gh_token }}
+        IN_CH: ${{ inputs.channel }}
       run: |
         set -euo pipefail
         d=$(mktemp -d)
-        if gh release download yt-oauth -p 'token.*' -D "$d" -R "$GITHUB_REPOSITORY" 2>/dev/null \
-           && [ -s "$d/token.payload.enc" ] && [ -s "$d/token.key.enc" ]; then
-          mv "$d/token.payload.enc" "$d/payload.enc"; mv "$d/token.key.enc" "$d/key.enc"
+        CH="$IN_CH"
+        if [ -z "$CH" ]; then
+          PF=$(git -C "$GITHUB_WORKSPACE" show --pretty= --name-only HEAD 2>/dev/null | grep '^ops/publish/.*\.json$' | head -1 || true)
+          if [ -n "$PF" ] && [ -f "$GITHUB_WORKSPACE/$PF" ]; then CH=$(python3 "$GITHUB_WORKSPACE/tools/yt_channel.py" publish "$GITHUB_WORKSPACE/$PF"); else CH=history; fi
+        fi
+        echo "YT_CHANNEL=$CH" >> "$GITHUB_ENV"
+        SLOT=""
+        for s in "token-$CH" token; do
+          if gh release download yt-oauth -p "$s.*" -D "$d" -R "$GITHUB_REPOSITORY" 2>/dev/null \
+             && [ -s "$d/$s.payload.enc" ] && [ -s "$d/$s.key.enc" ]; then SLOT=$s; break; fi
+          rm -f "$d"/*.enc
+        done
+        if [ -n "$SLOT" ]; then
+          mv "$d/$SLOT.payload.enc" "$d/payload.enc"; mv "$d/$SLOT.key.enc" "$d/key.enc"
           bash "$GITHUB_WORKSPACE/tools/unseal.sh" "$d" "$d/out" >/dev/null
           v=$(tr -d '\r\n' < "$d/out/yt_oauth.json")
           echo "::add-mask::$v"
@@ -30,7 +48,8 @@ runs:
             echo "::add-mask::$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$d/out/yt_oauth.json" "$k")"
           done
           echo "YT_OAUTH_SEALED_JSON=$v" >> "$GITHUB_ENV"
-          echo "🔑 تفويض يوتيوب: الرمز المجدَّد المختوم (الإصدار الخاصّ yt-oauth)"
+          echo "🔑 تفويض يوتيوب لقناة $CH: الرمز المختوم من الخانة $SLOT"
+          [ "$SLOT" = token ] && echo "::warning::لا خانة token-$CH بعد؛ استُعمل الرمز القديم. رحّله بدفع ops/oauth/migrate.json، وجدّد القناة الأخرى بحقل \"القناة\"."
         else
           echo "🔑 تفويض يوتيوب: السرّ YT_OAUTH_JSON"
         fi

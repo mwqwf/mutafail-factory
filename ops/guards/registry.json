@@ -420,6 +420,34 @@
      "LOCKS.tts_model"
     ]
    ]
+  },
+  {
+   "name": "sfx_cues",
+   "stage": "ورقة المؤثرات وقواعد كل حدث قبل أي توليد",
+   "callers": [
+    [
+     "tools/preproduction_gate.py",
+     "\"sfx_cues.py\", \"lint\""
+    ],
+    [
+     "tools/mont_hybrid.py",
+     "sfx_cues.lint("
+    ]
+   ]
+  },
+  {
+   "name": "sfx_opening",
+   "stage": "تمايز افتتاح المؤثرات عن الأفلام السابقة",
+   "callers": [
+    [
+     "tools/preproduction_gate.py",
+     "\"sfx_opening.py\", \"check\""
+    ],
+    [
+     ".github/workflows/sealed-publish.yml",
+     "sfx_opening.py record"
+    ]
+   ]
   }
  ],
  "pending": [

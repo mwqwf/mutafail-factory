@@ -1,0 +1,45 @@
+name: توسيع مكتبة المؤثرات (CC0 بفحص آلي)
+
+run-name: 🔊 توسيع المؤثرات — ${{ github.ref_name }}
+
+# أمر المالك 2026-12-19: فئات مؤثرات جديدة بلا موسيقى. يُطلق بتعديل assets/sfx/search.json، أو يدوياً.
+# يبحث في Freesound برخصة CC0 وحدها، ويرفض آلياً كل مقطع نغمي أو فيه موسيقى أو آلة أو كلام أو صوت امرأة،
+# ثم يقيس المكتبة ويودع المقبول في الفرع نفسه. المستودع عام والعداد قياسي: مجاني.
+on:
+  push:
+    paths: ["assets/sfx/search.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sfx-expand-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          pip install -q panns-inference librosa numpy
+      - name: البحث والفحص والقبول
+        run: python tools/sfx_search.py
+      - name: قياس المكتبة والتحقق من الرخص
+        run: python tools/sfx_library.py build >/dev/null && python tools/sfx_library.py check
+      - name: الإيداع في الفرع نفسه
+        run: |
+          [ -n "$(git status --porcelain assets/sfx)" ] || { echo "لا جديد"; exit 0; }
+          git config user.name  "مصنع المتفائل"
+          git config user.email "factory@mutafail.local"
+          git add assets/sfx
+          git commit -qm "🔊 مؤثرات جديدة مفحوصة (CC0) من توسيع 2026-12-19"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1

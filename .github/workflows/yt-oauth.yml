@@ -8,6 +8,9 @@ run-name: 🔑 ${{ github.event.head_commit.message || 'تجديد تفويض ي
 #   ② المالك يأذن بحساب القناة وينسخ عنوان الصفحة الأخيرة (http://localhost:8822/?…code=…).
 #   ③ دفعُ ops/oauth/code.json بذلك العنوان ⇒ تبادلٌ وتجربةٌ على القناة، ورمزٌ مختوم في الإصدار نفسه
 #      يقدّمه الإجراء .github/actions/yt-oauth على السرّ في سير النشر والإحصاءات.
+# ⭐ 2026-12-19: لكلّ قناةٍ خانتها: الحقل "القناة" (history أو hikayat) إلزاميّ في request.json وcode.json،
+#    والرمز يُختم باسم token-<القناة>.* بعد التحقّق أنّ الإذن على القناة نفسها، فلا يُسقط تجديدُ قناةٍ الأخرى.
+#    ودفعُ ops/oauth/migrate.json يرحّل الرمز القديم token.* إلى خانة قناته الحقيقية.
 # الرمز في المستودع العامّ لا ينفع وحده: التبادل يحتاج سرّ العميل والمتحقّق المختوم. المستودع عامّ والعدّاء قياسيّ ⇒ مجّانيّ.
 on:
   push:
@@ -35,7 +38,20 @@ jobs:
           F=$(git show --pretty= --name-only "$GITHUB_SHA")
           if echo "$F" | grep -qx 'ops/oauth/code.json\|ops/oauth/sealed/key.enc'; then echo "mode=exchange" >> "$GITHUB_OUTPUT"
           elif echo "$F" | grep -qx 'ops/oauth/request.json'; then echo "mode=url" >> "$GITHUB_OUTPUT"
+          elif echo "$F" | grep -qx 'ops/oauth/migrate.json'; then echo "mode=migrate" >> "$GITHUB_OUTPUT"
           else echo "::notice::لا أمر تفويضٍ في هذا الإيداع"; echo "mode=none" >> "$GITHUB_OUTPUT"; fi
+      - name: أيّ قناة؟
+        if: steps.m.outputs.mode == 'url' || steps.m.outputs.mode == 'exchange'
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.m.outputs.mode }}" = url ]; then
+            python3 tools/yt_channel.py resolve ops/oauth/request.json >> "$GITHUB_ENV"
+          else
+            # التبادل: قناة الجلسة المفتوحة الوحيدة، أو الحقل "القناة" في code.json إن تعدّدت الجلسات
+            S=$(gh release view yt-oauth --json assets -q '.assets[].name' | sed -n 's/^session-\([a-z]*\)\.payload\.enc$/\1/p' | sort -u)
+            if [ "$(echo "$S" | grep -c .)" = 1 ]; then python3 tools/yt_channel.py env "$S" >> "$GITHUB_ENV"
+            else python3 tools/yt_channel.py resolve ops/oauth/code.json >> "$GITHUB_ENV"; fi
+          fi
       - name: ① رابط الإذن
         if: steps.m.outputs.mode == 'url'
         env:
@@ -46,9 +62,10 @@ jobs:
           bash tools/seal.sh /tmp/sess /tmp/sealed_sess
           gh release view yt-oauth >/dev/null 2>&1 || \
             gh release create yt-oauth --draft --title "تفويض يوتيوب — خاصّ" --notes "جلسة الإذن ورمز التجديد مختومان بالمفتاح العامّ (tools/yt_oauth_cloud.py)."
-          mv /tmp/sealed_sess/payload.enc /tmp/sealed_sess/session.payload.enc
-          mv /tmp/sealed_sess/key.enc /tmp/sealed_sess/session.key.enc
-          gh release upload yt-oauth /tmp/sealed_sess/session.payload.enc /tmp/sealed_sess/session.key.enc --clobber
+          mv /tmp/sealed_sess/payload.enc "/tmp/sealed_sess/session-$CH.payload.enc"
+          mv /tmp/sealed_sess/key.enc "/tmp/sealed_sess/session-$CH.key.enc"
+          gh release upload yt-oauth "/tmp/sealed_sess/session-$CH.payload.enc" "/tmp/sealed_sess/session-$CH.key.enc" --clobber
+          echo "القناة المطلوبة: $CH ($CH_ID) — اختر حسابها عند الإذن، وإلا رُفض الرمز."
           echo "افتح الرابط من الهاتف، وأذن بحساب القناة، ثم انسخ عنوان الصفحة الأخيرة كاملاً (تبدأ بـ http://localhost:8822/):"
           cat /tmp/url.txt
       - name: ③ تبادل الرمز وختم رمز التجديد
@@ -59,8 +76,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/ss
-          gh release download yt-oauth -p 'session.*' -D /tmp/ss --clobber
-          mv /tmp/ss/session.payload.enc /tmp/ss/payload.enc && mv /tmp/ss/session.key.enc /tmp/ss/key.enc
+          gh release download yt-oauth -p "session-$CH.*" -D /tmp/ss --clobber
+          mv "/tmp/ss/session-$CH.payload.enc" /tmp/ss/payload.enc && mv "/tmp/ss/session-$CH.key.enc" /tmp/ss/key.enc
           bash tools/unseal.sh /tmp/ss /tmp/sess >/dev/null
           # العنوان مختوماً (ops/oauth/sealed) إن وُجد، فلا يمرّ رمز الإذن مكشوفاً في المستودع العامّ؛ وإلا code.json القديم
           CODE=ops/oauth/code.json
@@ -68,12 +85,31 @@ jobs:
             bash tools/unseal.sh ops/oauth/sealed /tmp/code >/dev/null; CODE=/tmp/code/code.json
           fi
           RAW=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['العنوان'])" "$CODE")
-          python3 tools/yt_oauth_cloud.py exchange "$RAW" /tmp/sess /tmp/tok/yt_oauth.json
+          python3 tools/yt_oauth_cloud.py exchange "$RAW" /tmp/sess /tmp/tok/yt_oauth.json "$CH_ID"
           bash tools/seal.sh /tmp/tok /tmp/sealed_tok
-          mv /tmp/sealed_tok/payload.enc /tmp/sealed_tok/token.payload.enc
-          mv /tmp/sealed_tok/key.enc /tmp/sealed_tok/token.key.enc
-          gh release upload yt-oauth /tmp/sealed_tok/token.payload.enc /tmp/sealed_tok/token.key.enc --clobber
+          mv /tmp/sealed_tok/payload.enc "/tmp/sealed_tok/token-$CH.payload.enc"
+          mv /tmp/sealed_tok/key.enc "/tmp/sealed_tok/token-$CH.key.enc"
+          gh release upload yt-oauth "/tmp/sealed_tok/token-$CH.payload.enc" "/tmp/sealed_tok/token-$CH.key.enc" --clobber
           # الجلسة لا تصلح لرمزٍ ثانٍ: تُحذف بعد نجاح التبادل
-          gh release delete-asset yt-oauth session.payload.enc -y; gh release delete-asset yt-oauth session.key.enc -y
+          gh release delete-asset yt-oauth "session-$CH.payload.enc" -y; gh release delete-asset yt-oauth "session-$CH.key.enc" -y
           rm -rf /tmp/tok /tmp/sess /tmp/code
-          echo "✅ خُتم رمز التجديد الجديد في الإصدار الخاصّ yt-oauth — سير النشر والإحصاءات يقدّمه على السرّ"
+          echo "✅ خُتم رمز التجديد الجديد لقناة $CH في الإصدار الخاصّ yt-oauth (token-$CH.*)"
+      - name: ترحيل الرمز القديم إلى خانة قناته
+        if: steps.m.outputs.mode == 'migrate'
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d)
+          if ! gh release download yt-oauth -p 'token.*' -D "$d" 2>/dev/null || [ ! -s "$d/token.payload.enc" ]; then
+            echo "::notice::لا رمز قديم token.* للترحيل"; exit 0
+          fi
+          mv "$d/token.payload.enc" "$d/payload.enc"; mv "$d/token.key.enc" "$d/key.enc"
+          bash tools/unseal.sh "$d" "$d/out" >/dev/null
+          ID=$(python3 tools/yt_oauth_cloud.py whoami "$d/out/yt_oauth.json")
+          CH=$(python3 tools/yt_channel.py key "$ID")
+          mv "$d/payload.enc" "$d/token-$CH.payload.enc"; mv "$d/key.enc" "$d/token-$CH.key.enc"
+          gh release upload yt-oauth "$d/token-$CH.payload.enc" "$d/token-$CH.key.enc" --clobber
+          # يُنسخ ولا يُحذف القديم: سير الفرع الرئيسي يقرؤه حتى يُدمج هذا التغيير
+          rm -rf "$d"
+          echo "✅ نُسخ الرمز القديم إلى خانة قناته: $CH"

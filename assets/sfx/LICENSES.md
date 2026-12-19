@@ -54,3 +54,21 @@
 | tent_2.ogg | tent | 30.0 | Tent Fabric Flapping in Wind Ambient.wav | bmacphail | https://freesound.org/people/bmacphail/sounds/569537/ | CC0 1.0 Universal (Public Domain Dedication) |
 | wind_3.ogg | wind | 30.0 | Looping Gentle Wind Ambience on an Open Desert Plain.wav | dhallcomposer | https://freesound.org/people/dhallcomposer/sounds/697217/ | CC0 1.0 Universal (Public Domain Dedication) |
 | breath_1.ogg | breath | 21.0 | Heavy breath male.WAV | AdrianoAnjos | https://freesound.org/people/AdrianoAnjos/sounds/538870/ | CC0 1.0 Universal (Public Domain Dedication) |
+
+## مولَّدة برمجياً (2026-12-19)
+
+ضجيجٌ مرشَّح بلا نغمة بـ`tools/sfx_synth.py library`، ملك القناة، لا رخصة خارجية.
+
+| الملف | الفئة | المدة (ث) | العنوان الأصلي | المؤلف | صفحة المصدر | الرخصة |
+|---|---|---|---|---|---|---|
+| impact_1.ogg | impact | 0.9 | مولَّد: thud | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| impact_2.ogg | impact | 1.2 | مولَّد: thud | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| impact_3.ogg | impact | 0.7 | مولَّد: thud | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| impact_4.ogg | impact | 1.5 | مولَّد: thud | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| whoosh_1.ogg | whoosh | 0.6 | مولَّد: whoosh | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| whoosh_2.ogg | whoosh | 1.2 | مولَّد: whoosh | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| whoosh_3.ogg | whoosh | 0.8 | مولَّد: whoosh | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| whoosh_4.ogg | whoosh | 1.6 | مولَّد: whoosh | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| rumble_1.ogg | rumble | 14.0 | مولَّد: rumble | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| rumble_2.ogg | rumble | 18.0 | مولَّد: rumble | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| rumble_3.ogg | rumble | 12.0 | مولَّد: rumble | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |

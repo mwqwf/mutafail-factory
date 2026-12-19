@@ -35,7 +35,7 @@ RECEIPT = "preproduction_receipt.json"
 INPUTS = ("script.md", "script_lines.txt", "blocks.json", "publish.json", "thumbs.json", "titles.json",
           "reels.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json", "film_plan.json",
           "fingerprint.json", "queue_items.json", "routed_assets.json", "shotlist.json", "shots.json", "style_bible.json",
-          "claims.json")
+          "claims.json", "sfx_cues.json")
 TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json", "text_gate.py",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
          "policy_gate.py", "title_thumb_match_guard.py", "reel_originality_guard.py",
@@ -45,7 +45,8 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "../ops/state/deletion_cleanup.json", "../ops/state/ypp_review.json", "image_prompts.py",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
          "honorifics_guard.py", "data/honorifics_rules.json", "honorifics_spoken_guard.py",
-         "asset_uniqueness_guard.py", "asset_index.py")
+         "asset_uniqueness_guard.py", "asset_index.py", "sfx_cues.py", "sfx_opening.py",
+         "../ops/state/sfx_openings.json")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -129,6 +130,10 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("queue_contract_guard", *_run([HERE / "queue_contract_guard.py", root])))
     # أمر المالك 2026-12-16: لا وصف صورة مكرر داخل الفلم أو من فلم سابق (قبل أي توليد)
     out.append(("asset_uniqueness_guard", *_run([HERE / "asset_uniqueness_guard.py", root, "--stage", "prompts"])))
+    # أمر المالك 2026-12-19: ورقة المؤثّرات بقواعد كلّ حدث، وتمايز افتتاحها عن الأفلام السابقة، قبل أيّ توليد لا عند المونتاج
+    if (root / "blocks.json").exists():
+        out.append(("sfx_cues", *_run([HERE / "sfx_cues.py", "lint", root])))
+        out.append(("sfx_opening", *_run([HERE / "sfx_opening.py", "check", root, "--slug", os.environ.get("SLUG") or root.name])))
     out.append(("sources_not_in_film", *_sources_not_in_film(root)))
     out.append(("sources_in_description", *_sources_in_description(root)))
     return out

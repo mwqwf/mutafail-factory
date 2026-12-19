@@ -76,6 +76,55 @@ def thud(dur=0.9, seed=1):
     return _norm(y, -2.0)
 
 
+def _fft_band(x, lo, hi):
+    """مرشّح حزمة سريع في مجال التردّد (للمقاطع الطويلة بدل الحلقة عيّنةً عيّنة)."""
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(X, len(x))
+
+
+def rumble(dur=12.0, lo=22.0, hi=95.0, seed=2):
+    """هديرٌ عميقٌ متّصل تحت المشهد (دراسة 2026-12-19): ضجيجٌ منخفض بحزمةٍ عريضة وتموّجٍ بطيءٍ غير دوريّ — بلا نغمة ولا نبض.
+    الحزمة أعرض من أن تُسمع نغمةً (tonal_gate)، والتموّج من ضجيجٍ مرشَّح لا من موجةٍ جيبية فلا إيقاع."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    body = _fft_band(rng.normal(0, 1, n), lo, hi)
+    grit = _fft_band(rng.normal(0, 1, n), 120.0, 420.0) * 0.18     # حبيباتُ أرضٍ تهتزّ
+    mod = _fft_band(rng.normal(0, 1, n), 0.05, 0.6)
+    mod = 0.65 + 0.35 * mod / (np.abs(mod).max() or 1.0)
+    y = (body + grit) * mod
+    fade = int(1.5 * SR)
+    y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
+    return _norm(y, -3.0)
+
+
+LIBRARY = {  # ملفّات المكتبة المولَّدة: الاسم ⇒ (الدالّة، الوسائط). تنوّع البذور والأطوال يمنع تكرار الأذن نفسها
+    'impact_1': (thud, (0.9, 21)), 'impact_2': (thud, (1.2, 22)), 'impact_3': (thud, (0.7, 23)), 'impact_4': (thud, (1.5, 24)),
+    'whoosh_1': (whoosh, (0.55, 380, 2800, 31)), 'whoosh_2': (whoosh, (1.15, 180, 1300, 32)),
+    'whoosh_3': (whoosh, (0.8, 260, 2000, 33)), 'whoosh_4': (whoosh, (1.6, 150, 900, 34)),
+    'rumble_1': (rumble, (14.0, 22.0, 95.0, 41)), 'rumble_2': (rumble, (18.0, 28.0, 140.0, 42)),
+    'rumble_3': (rumble, (12.0, 20.0, 70.0, 43)),
+}
+
+
+def library(sfx_dir):
+    """يكتب الملفّات المولَّدة في assets/sfx بصيغة المكتبة (ogg opus أحادي 48kHz) إن غابت."""
+    import subprocess
+    import tempfile
+    made = []
+    for name, (fn, args) in LIBRARY.items():
+        out = os.path.join(sfx_dir, name + '.ogg')
+        if os.path.exists(out):
+            continue
+        with tempfile.TemporaryDirectory() as td:
+            w = write(os.path.join(td, 'x.wav'), fn(*args))
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-ac', '1', '-ar', '48000', '-c:a', 'libopus', '-b:a', '96k', out],
+                           check=True)
+        made.append(name)
+    return made
+
+
 def write(path, y):
     pcm = (np.clip(y, -1, 1) * 32767).astype('<i2')
     with wave.open(path, 'wb') as w:
@@ -118,3 +167,10 @@ def mix(hits, dur, bank_paths, out):
     if peak > 0.98:                                              # تراكبٌ نادر: يُخفض المسار كلّه لا يُقصّ
         acc *= 0.98 / peak
     return write(out, acc[:int(SR * dur)])
+
+
+if __name__ == '__main__':
+    import sys
+    if sys.argv[1:2] == ['library']:
+        d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'sfx')
+        print('مولَّد:', ' '.join(library(d)) or 'لا شيء (موجودة)')

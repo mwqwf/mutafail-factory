@@ -209,6 +209,11 @@ jobs:
           YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
         run: python tools/publish_youtube.py proj
 
+      - name: تسجيل بصمة افتتاح المؤثّرات (لتمايز الأفلام التالية — أمر المالك 2026-12-19)
+        run: |
+          [ -f proj/sfx_cues.json ] || { echo "لا ورقة إشارات في الحمولة"; exit 0; }
+          python tools/sfx_opening.py record proj --slug "${TAG%-payload}" || echo "::warning::تعذّر تسجيل بصمة الافتتاح"
+
       - name: تصحيحُ عناوين منشورة ("retitle" في ops/publish/<slug>.json)
         env:
           YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
