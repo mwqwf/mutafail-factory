@@ -1,7 +1,10 @@
-name: تفويض يوتيوب — الرمز المجدَّد المختوم أوّلاً
+name: تفويض يوتيوب — الرمز المجدَّد المختوم أوّلاً (بقناة)
 description: >
-  إن وُجد في الإصدار الخاصّ yt-oauth رمزٌ مجدَّد مختوم (سير yt-oauth.yml) فُضّ وصُدِّر في YT_OAUTH_SEALED_JSON مقنّعاً،
-  فتقرؤه الخطوات قبل السرّ (env.YT_OAUTH_SEALED_JSON ثم secrets.YT_OAUTH_JSON)؛ وإلا بقي السرّ كما هو.
+  لكلّ قناةٍ خانتُها المختومة في الإصدار الخاصّ yt-oauth: token-history.* لقناة المعارك وtoken-hikayat.* لقناة الحكايات
+  (سير yt-oauth.yml)؛ فينزّل هذا الإجراء خانةَ القناة المطلوبة (مدخل channel) ويفضّها ويصدّرها في YT_OAUTH_SEALED_JSON مقنّعةً،
+  فتقرؤها الخطوات قبل السرّ (env.YT_OAUTH_SEALED_JSON ثم secrets.YT_OAUTH_JSON)؛ فإن غابت الخانة بقي السرّ كما هو فلا ينكسر سير.
+  ترحيل 2026-12-19: خانة الحكايات وحدها ترجع عند غياب token-hikayat.* إلى الاسم القديم token.* (فيه رمز الحكايات الحاليّ)
+  حتى تُتمّ خطوة الترحيل إعادةَ التسمية؛ وبعدها لا يُستعمل الاسم القديم.
   (مؤتة 2026-10-06: انتهى السرّ بـ«invalid_grant»، ولا يكتب سرَّ أكشنز إلا صاحب المستودع.)
 inputs:
   private_key:
@@ -11,11 +14,9 @@ inputs:
     description: GITHUB_TOKEN
     required: true
   channel:
-    description: >
-      مفتاح القناة (history أو hikayat). فارغاً: قناة ملفّ النشر في هذا الإيداع إن وُجد (tools/yt_channel.py publish)، وإلا history.
-      يُقرأ رمزها من الخانة token-<القناة>.* أوّلاً، ثم الخانة القديمة token.* (والحراس بعدها تتحقّق من معرّف القناة).
+    description: "قناة الرمز المطلوب: history (المعارك) أو hikayat (الحكايات)"
     required: false
-    default: ""
+    default: history
 runs:
   using: composite
   steps:
@@ -23,24 +24,22 @@ runs:
       env:
         CONTENT_PRIVATE_KEY: ${{ inputs.private_key }}
         GH_TOKEN: ${{ inputs.gh_token }}
-        IN_CH: ${{ inputs.channel }}
+        YT_CHANNEL: ${{ inputs.channel }}
       run: |
         set -euo pipefail
+        case "$YT_CHANNEL" in history|hikayat) ;; *) echo "⛔ قناة غير معروفة: $YT_CHANNEL"; exit 1;; esac
         d=$(mktemp -d)
-        CH="$IN_CH"
-        if [ -z "$CH" ]; then
-          PF=$(git -C "$GITHUB_WORKSPACE" show --pretty= --name-only HEAD 2>/dev/null | grep '^ops/publish/.*\.json$' | head -1 || true)
-          if [ -n "$PF" ] && [ -f "$GITHUB_WORKSPACE/$PF" ]; then CH=$(python3 "$GITHUB_WORKSPACE/tools/yt_channel.py" publish "$GITHUB_WORKSPACE/$PF"); else CH=history; fi
+        slot=""
+        if gh release download yt-oauth -p "token-$YT_CHANNEL.*" -D "$d" -R "$GITHUB_REPOSITORY" 2>/dev/null \
+           && [ -s "$d/token-$YT_CHANNEL.payload.enc" ] && [ -s "$d/token-$YT_CHANNEL.key.enc" ]; then
+          slot="token-$YT_CHANNEL"
+        elif [ "$YT_CHANNEL" = hikayat ] \
+           && gh release download yt-oauth -p 'token.*' -D "$d" -R "$GITHUB_REPOSITORY" 2>/dev/null \
+           && [ -s "$d/token.payload.enc" ] && [ -s "$d/token.key.enc" ]; then
+          slot="token"   # ترحيل: الاسم القديم يحمل رمز الحكايات الحاليّ حتى تُعاد تسميته token-hikayat.*
         fi
-        echo "YT_CHANNEL=$CH" >> "$GITHUB_ENV"
-        SLOT=""
-        for s in "token-$CH" token; do
-          if gh release download yt-oauth -p "$s.*" -D "$d" -R "$GITHUB_REPOSITORY" 2>/dev/null \
-             && [ -s "$d/$s.payload.enc" ] && [ -s "$d/$s.key.enc" ]; then SLOT=$s; break; fi
-          rm -f "$d"/*.enc
-        done
-        if [ -n "$SLOT" ]; then
-          mv "$d/$SLOT.payload.enc" "$d/payload.enc"; mv "$d/$SLOT.key.enc" "$d/key.enc"
+        if [ -n "$slot" ]; then
+          mv "$d/$slot.payload.enc" "$d/payload.enc"; mv "$d/$slot.key.enc" "$d/key.enc"
           bash "$GITHUB_WORKSPACE/tools/unseal.sh" "$d" "$d/out" >/dev/null
           v=$(tr -d '\r\n' < "$d/out/yt_oauth.json")
           echo "::add-mask::$v"
@@ -48,9 +47,8 @@ runs:
             echo "::add-mask::$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$d/out/yt_oauth.json" "$k")"
           done
           echo "YT_OAUTH_SEALED_JSON=$v" >> "$GITHUB_ENV"
-          echo "🔑 تفويض يوتيوب لقناة $CH: الرمز المختوم من الخانة $SLOT"
-          [ "$SLOT" = token ] && echo "::warning::لا خانة token-$CH بعد؛ استُعمل الرمز القديم. رحّله بدفع ops/oauth/migrate.json، وجدّد القناة الأخرى بحقل \"القناة\"."
+          echo "🔑 تفويض يوتيوب: الرمز المجدَّد المختوم (الإصدار الخاصّ yt-oauth، خانة $slot)"
         else
-          echo "🔑 تفويض يوتيوب: السرّ YT_OAUTH_JSON"
+          echo "🔑 تفويض يوتيوب: السرّ YT_OAUTH_JSON (لا خانة مختومة لقناة $YT_CHANNEL)"
         fi
         rm -rf "$d"

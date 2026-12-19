@@ -4,15 +4,20 @@
 لا يُجدَّد الإذن إلا بموافقة صاحب الحساب، فهذه الأداة تجعل موافقته نقرةً من الهاتف، والباقي في سير yt-oauth.yml:
 
 الخطوة ١ — السير عند دفع ops/oauth/request.json:
-    python tools/yt_oauth_cloud.py url <مجلد_الجلسة>
+    python tools/yt_oauth_cloud.py url <مجلد_الجلسة> [القناة]
   يقرأ معرّف العميل من YT_OAUTH_JSON (العميل سليم، والميّت رمز التجديد وحده)، ويكتب في مجلد الجلسة المتحقّقَ (PKCE)
-  والحالةَ ليُختما بالمفتاح العامّ، ويطبع رابط الإذن. وليس في الرابط سرّ: معرّف العميل علنيٌّ بطبعه.
+  والحالةَ وقناةَ الطلب ليُختموا بالمفتاح العامّ، ويطبع رابط الإذن. وليس في الرابط سرّ: معرّف العميل علنيٌّ بطبعه.
 الخطوة ٢ — المالك: يفتح الرابط من هاتفه ويأذن بحساب القناة، فينتهي المتصفّح إلى صفحةٍ لا تُفتح عنوانها
   http://localhost:8822/?…code=… فينسخ ذلك العنوان كاملاً ويرسله.
 الخطوة ٣ — السير عند دفع ops/oauth/code.json:
     python tools/yt_oauth_cloud.py exchange <العنوان_أو_الرمز> <مجلد_الجلسة_المفضوضة> <ملف_المخرَج>
   يطابق الحالة، ويبادل الرمز (يحتاج سرّ العميل والمتحقّق المختوم، فالرمز وحده لا ينفع من يراه في المستودع العامّ)،
-  ويجرّب القناة بنداءٍ واحد، ويكتب YT_OAUTH_JSON الجديد في ملفٍّ يُختم ولا يُطبع.
+  ويتحقّق أنّ القناة المأذون بها هي قناةُ الطلب نفسُها (CHANNEL_IDS)، ويكتب YT_OAUTH_JSON الجديد في ملفٍّ يُختم ولا يُطبع.
+
+⭐ تفويضٌ مستقلٌّ لكلّ قناة (2026-12-19): حقل "channel" في ops/oauth/request.json (history للمعارك، hikayat
+  للحكايات؛ وغيابُه = history كما كان قبل الفصل)، فيختم السير رمزَ كلّ قناةٍ في خانتها: token-history.* أو
+  token-hikayat.* في الإصدار الخاصّ yt-oauth، ويقرأ الإجراء .github/actions/yt-oauth خانةَ قناته وحدها.
+  والتحقّق من معرّف القناة عند التبادل يمنع ختم رمز قناةٍ في خانة أختها إن اختير حسابٌ غير المقصود عند الإذن.
 
 ⛔ لا يطبع سرّاً. والنطاقان: إدارة يوتيوب (الرفع والمصغّرات والخصوصية) وقراءة التحليلات (منحنيات البقاء في channel_stats.py).
 """
@@ -34,6 +39,8 @@ TOKEN = 'https://oauth2.googleapis.com/token'
 CHANNELS = 'https://www.googleapis.com/youtube/v3/channels?part=id&mine=true'
 SCOPES = ['https://www.googleapis.com/auth/youtube', 'https://www.googleapis.com/auth/yt-analytics.readonly']
 REDIRECT = 'http://localhost:8822/'
+# ⭐ معرّفات القناتين — مرآة tools/production_review.py ‏CHANNELS (الأداة مستقلّة فلا تستورد وحدة الإنتاج)
+CHANNEL_IDS = {'history': 'UCda-VgyvZwAH5_Pl1elVEnw', 'hikayat': 'UC7owFa1Z0P8vv5tSzhRYfPw'}
 
 
 def client() -> tuple[str, str]:
@@ -41,14 +48,16 @@ def client() -> tuple[str, str]:
     return c['client_id'], c['client_secret']
 
 
-def make_url(sess_dir: str) -> str:
+def make_url(sess_dir: str, channel: str = 'history') -> str:
+    if channel not in CHANNEL_IDS:
+        raise SystemExit('⛔ قناة غير معروفة في طلب التفويض: %s (المقبول: history أو hikayat)' % channel)
     cid, _ = client()
     verifier = base64.urlsafe_b64encode(secrets.token_bytes(64)).decode().rstrip('=')
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip('=')
     state = secrets.token_urlsafe(16)
     os.makedirs(sess_dir, exist_ok=True)
     with io.open(os.path.join(sess_dir, 'session.json'), 'w', encoding='utf-8') as f:
-        f.write(json.dumps({'verifier': verifier, 'state': state}))
+        f.write(json.dumps({'verifier': verifier, 'state': state, 'channel': channel}))
     q = urllib.parse.urlencode({
         'response_type': 'code', 'client_id': cid, 'redirect_uri': REDIRECT, 'scope': ' '.join(SCOPES),
         'code_challenge': challenge, 'code_challenge_method': 'S256', 'state': state,
@@ -80,26 +89,7 @@ def _post(url: str, data: dict) -> dict:
         raise SystemExit('⛔ تعذّر تبادل الرمز (%d): %s' % (e.code, str(body)[:200]))
 
 
-def channel_of(access_token: str) -> str:
-    """معرّف القناة التي يعمل عليها الرمز."""
-    req = urllib.request.Request(CHANNELS, headers={'Authorization': 'Bearer ' + access_token})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        items = json.load(r).get('items') or []
-    if not items:
-        raise SystemExit('⛔ الحساب المأذون بلا قناة — يُختار حساب القناة عند الإذن')
-    return items[0]['id']
-
-
-def whoami(token_json: str) -> str:
-    """يقرأ رمز تجديدٍ مختوماً بعد فضّه ويطبع معرّف قناته (لترحيل الرمز القديم إلى خانة قناته)."""
-    with io.open(token_json, encoding='utf-8') as f:
-        c = json.load(f)
-    tok = _post(TOKEN, {'client_id': c['client_id'], 'client_secret': c['client_secret'],
-                        'refresh_token': c['refresh_token'], 'grant_type': 'refresh_token'})
-    return channel_of(tok['access_token'])
-
-
-def exchange(raw: str, sess_dir: str, out: str, expect: str | None = None) -> dict:
+def exchange(raw: str, sess_dir: str, out: str) -> dict:
     code, state, err = parse_code(raw)
     if err:
         raise SystemExit('⛔ لم يُؤذَن: %s' % err)
@@ -114,15 +104,24 @@ def exchange(raw: str, sess_dir: str, out: str, expect: str | None = None) -> di
                         'grant_type': 'authorization_code', 'code_verifier': sess['verifier']})
     if 'refresh_token' not in tok:
         raise SystemExit('⛔ لا رمز تجديدٍ في الردّ')
-    got = channel_of(tok['access_token'])
-    if expect and got != expect:
-        raise SystemExit('⛔ أُذن بقناةٍ غير المطلوبة: %s بدل %s — يُعاد الإذن باختيار حساب القناة الصحيحة' % (got, expect))
+    req = urllib.request.Request(CHANNELS, headers={'Authorization': 'Bearer ' + tok['access_token']})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        items = json.load(r).get('items') or []
+    if not items:
+        raise SystemExit('⛔ الحساب المأذون بلا قناة — يُختار حساب القناة عند الإذن')
+    # ⭐ تفويضٌ لكلّ قناة (2026-12-19): لا يُختم رمزُ قناةٍ في خانة أختها — القناة المأذون بها يجب أن تطابق قناة الجلسة
+    want = CHANNEL_IDS.get(sess.get('channel', ''))
+    if want and items[0].get('id') != want:
+        raise SystemExit('⛔ القناة المأذون بها (%s) ليست قناةَ هذا الطلب (%s: %s) — اختير حسابٌ غير المقصود عند الإذن، '
+                         'فيُطلب رابطٌ جديد ويُختار الحساب الصحيح' % (items[0].get('id'), sess.get('channel'), want))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with io.open(out, 'w', encoding='utf-8') as f:
         f.write(json.dumps({'client_id': cid, 'client_secret': csec, 'refresh_token': tok['refresh_token']}))
-    info = {'channel_id': got, 'analytics': 'yt-analytics' in tok.get('scope', ''),
+    info = {'analytics': 'yt-analytics' in tok.get('scope', ''),
+            'channel': sess.get('channel', ''),
             'expires_days': round(tok['refresh_token_expires_in'] / 86400, 1) if tok.get('refresh_token_expires_in') else None}
-    print('✅ رمز تجديدٍ جديد يعمل على القناة · التحليلات: %s' % ('معه' if info['analytics'] else '⚠️ لم تُمنح'))
+    print('✅ رمز تجديدٍ جديد يعمل على القناة (%s) · التحليلات: %s'
+          % (sess.get('channel') or 'بلا قناة مسمّاة', 'معه' if info['analytics'] else '⚠️ لم تُمنح'))
     if info['expires_days']:
         print('⚠️ ينتهي الرمز بعد %s يوماً: تطبيق الإذن في «وضع الاختبار» — يُنقل إلى «الإنتاج» في وحدة تحكّم جوجل '
               'ليدوم الرمز' % info['expires_days'])
@@ -131,13 +130,10 @@ def exchange(raw: str, sess_dir: str, out: str, expect: str | None = None) -> di
 
 def main(argv: list[str]) -> int:
     if len(argv) >= 2 and argv[0] == 'url':
-        print(make_url(argv[1]))
+        print(make_url(argv[1], argv[2] if len(argv) >= 3 else 'history'))
         return 0
     if len(argv) >= 4 and argv[0] == 'exchange':
-        exchange(argv[1], argv[2], argv[3], argv[4] if len(argv) > 4 else None)
-        return 0
-    if len(argv) >= 2 and argv[0] == 'whoami':
-        print(whoami(argv[1]))
+        exchange(argv[1], argv[2], argv[3])
         return 0
     print(__doc__)
     return 2

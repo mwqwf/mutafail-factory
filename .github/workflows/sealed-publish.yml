@@ -53,11 +53,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
-      - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً)
-        uses: ./.github/actions/yt-oauth
-        with:
-          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
-          gh_token: ${{ secrets.GITHUB_TOKEN }}
       - name: وسمُ الإصدار
         env:
           IN_TAG: ${{ inputs.release_tag }}
@@ -133,6 +128,43 @@ jobs:
         env:
           CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
         run: bash tools/unseal.sh sealed "$PWD/proj" && rm -rf sealed && ls -la proj && { ls -la proj/reels 2>/dev/null || echo "لا ريلز في الحمولة (فيلمٌ وحده)"; }
+
+      # ⭐ تفويضٌ مستقلٌّ لكلّ قناة (2026-12-19): تُشتقّ قناةُ الفيلم من حمولته قبل جلب الرمز، فيأخذ الإجراءُ خانةَ قناته
+      #    وحدها (token-history.* أو token-hikayat.*). الاشتقاق: حقل channel في ملفّ الزناد، فإجازة الإنتاج في الحمولة
+      #    (production_review.json ثم work-start)، فتجاوز المالك (الكهف = حكايات حصراً)، وإلا history (كلّ ما قبل الفصل معارك).
+      - name: قناةُ الحمولة
+        run: |
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/publish/.*\.json$' | head -1 || true)
+          TRIG="$F" python3 - > /tmp/chan.txt <<'PY'
+          import glob, json, os
+          ch = ''
+          trig = os.environ.get('TRIG', '')
+          d = {}
+          if trig and os.path.exists(trig):
+              d = json.load(open(trig, encoding='utf-8'))
+              ch = d.get('channel') or ''
+          if not ch and os.path.exists('proj/production_review.json'):
+              ch = json.load(open('proj/production_review.json', encoding='utf-8')).get('channel', '')
+          if not ch:
+              for p in sorted(glob.glob('proj/work-start/*.json')):
+                  ch = json.load(open(p, encoding='utf-8')).get('channel', '')
+                  if ch:
+                      break
+          if not ch and d.get('owner_skip_gates'):
+              ch = 'hikayat'
+          if ch not in ('history', 'hikayat'):
+              ch = 'history'
+          print('YT_CHANNEL=' + ch)
+          PY
+          cat /tmp/chan.txt >> "$GITHUB_ENV"
+          echo "قناة الحمولة: $(cut -d= -f2 /tmp/chan.txt)"
+
+      - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً، خانة قناة الحمولة)
+        uses: ./.github/actions/yt-oauth
+        with:
+          private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
+          channel: ${{ env.YT_CHANNEL }}
 
       - name: ⛔ إن غاب سرُّ النشر فلا شوطَ كاذب
         env:

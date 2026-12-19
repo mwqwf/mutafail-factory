@@ -27,6 +27,7 @@ jobs:
         with:
           private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
           gh_token: ${{ secrets.GITHUB_TOKEN }}
+          channel: history
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q google-auth google-auth-oauthlib google-api-python-client

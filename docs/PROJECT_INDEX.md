@@ -8,7 +8,7 @@
 |---|---|
 | `"ops/` | 1 |
 | `.agents/` | 39 |
-| `.github/` | 45 |
+| `.github/` | 46 |
 | `assets/` | 61 |
 | `docs/` | 7 |
 | `ops/` | 1016 |
@@ -17,7 +17,7 @@
 | `thumbnails/` | 36 |
 | `tools/` | 239 |
 
-## سير العمل (42)
+## سير العمل (43)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `admin.yml` | مصنع المتفائل — تعديلاتُ ما بعد النشر | push, workflow_dispatch | — | ubuntu |
@@ -41,6 +41,7 @@
 | `logo.yml` | مصنع المتفائل — جلبُ شعار القناة | push, workflow_dispatch | — | ubuntu |
 | `models-probe.yml` | فحص حصص النماذج | push, workflow_dispatch | — | ubuntu |
 | `mushafak-gemini-sync.yml` | mushafak-gemini-sync | push, schedule, workflow_dispatch | 41 4 * * * | ubuntu |
+| `oauth-migrate.yml` | ترحيل تفويض يوتيوب — إعادة تسمية الخانة القديمة إلى خانة الح | push, workflow_dispatch | — | ubuntu |
 | `owner-dispatch.yml` | مصنع المتفائل — صوت مبكر موثّق | workflow_dispatch, issues | — | ubuntu |
 | `policy-check.yml` | 🛡️ بوّابة المخالفات (إصدار) | workflow_dispatch | — | ubuntu |
 | `policy-watch.yml` | 📜 مراقبة سياسات يوتيوب | workflow_dispatch | — | ubuntu |

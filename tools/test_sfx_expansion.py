@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""اختبارات توسيع المؤثّرات 2026-12-19: قواعد الأحداث الجديدة، وتمايز الافتتاح، وخانات تفويض القنوات."""
+"""اختبارات توسيع المؤثّرات 2026-12-19: قواعد الأحداث الجديدة، وتمايز الافتتاح."""
 import os
 import sys
 import unittest
@@ -7,7 +7,6 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sfx_cues  # noqa: E402
 import sfx_opening  # noqa: E402
-import yt_channel  # noqa: E402
 
 
 def cue(i, ev, block='b1', **kw):
@@ -50,14 +49,6 @@ class Opening(unittest.TestCase):
     def test_distinct_ok_and_silence_not_required(self):
         self.assertEqual(sfx_opening.errors(['page', 'rumble'], self.led), [])
         self.assertEqual(sfx_opening.errors(['river'], self.led), [])
-
-
-class Channels(unittest.TestCase):
-    def test_keys(self):
-        self.assertIn('CH_ID=UCda-VgyvZwAH5_Pl1elVEnw', yt_channel.env('history'))
-        self.assertEqual(yt_channel.key_of('UC7owFa1Z0P8vv5tSzhRYfPw'), 'hikayat')
-        with self.assertRaises(SystemExit):
-            yt_channel.env('other')
 
 
 if __name__ == '__main__':

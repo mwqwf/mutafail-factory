@@ -40,6 +40,7 @@ jobs:
         with:
           private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
           gh_token: ${{ secrets.GITHUB_TOKEN }}
+          channel: history
       - uses: actions/setup-python@v5
         if: env.GO == '1'
         with: { python-version: "3.11" }
