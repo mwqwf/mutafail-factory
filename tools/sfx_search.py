@@ -83,9 +83,13 @@ class _Report(list):
         super().append(line)
 
 
-def search_ids(q: str, page: int = 1) -> list[int]:
-    url = ('https://freesound.org/search/?q=%s&f=license:%%22Creative+Commons+0%%22&s=Rating+desc&page=%d'
-           % (urllib.parse.quote_plus(q), page))
+def search_ids(q: str, page: int = 1, dur: tuple | None = None) -> list[int]:
+    # مرشّح المدّة في البحث نفسه (2026-12-19): الشوط الأول أنفق دقائق في تنزيل معاينات طولها 27 دقيقة ثم رفضها بالمدّة
+    f = 'license:%22Creative+Commons+0%22'
+    if dur:
+        f += '+duration:%%5B%g+TO+%g%%5D' % dur
+    url = ('https://freesound.org/search/?q=%s&f=%s&s=Rating+desc&page=%d'
+           % (urllib.parse.quote_plus(q), f, page))
     t = sfx_fetch.get(url).decode('utf-8', 'ignore')
     out = []
     for m in re.finditer(r'/people/[^/"]+/sounds/(\d+)/', t):
@@ -128,7 +132,7 @@ def main(argv=None) -> int:
             if have >= spec['want'] or tried >= a.tries or out_of_time():
                 break
             try:
-                ids = search_ids(q)
+                ids = search_ids(q, dur=(c['min_s'], c['max_s']))
             except Exception as e:  # noqa: BLE001 — صفحة البحث تعذّرت: تُسجَّل وتُكمل الفئات الأخرى
                 report.append('%s: تعذّر البحث «%s»: %s' % (cat, q, e)); continue
             for sid in ids:
