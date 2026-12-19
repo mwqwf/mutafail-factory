@@ -103,6 +103,10 @@ jobs:
           if rt:
               assert isinstance(rt, dict) and all(isinstance(k, str) and isinstance(v, str) and 0 < len(v.strip()) <= 100 for k, v in rt.items())
               print('REEL_TITLES=' + json.dumps(rt, ensure_ascii=False))
+          # أمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تجاوز بوابات النشر لهذا الفيلم حصرًا
+          if d.get('owner_skip_gates'):
+              assert sys.argv[1].split('/')[-1] == 'hikayat-kahf.json', 'owner_skip_gates مرفوض لأي فيلم غير «أين الكهف؟»'
+              print('OWNER_SKIP_GATES=1')
           PY
           fi
       - uses: actions/setup-python@v5
@@ -153,13 +157,18 @@ jobs:
       # ⛔⛔ أمر المالك 2026-12-03: كل حارس في المصنع مستدعًى من المسار، والحارس اللفظي يرفض اللفظ الموهم
       #    («مات رسول الله»، تسمية مدّعي النبوة نبيًّا، «فبايعه عمر») في السيناريو والعناوين والأوصاف والبطاقات والمصغّرات.
       - name: سجل الحراس والحارس اللفظي وإيصال ما قبل الإنتاج
-        run: python tools/guard_registry.py check && python tools/lexical_guard.py proj && python tools/preproduction_gate.py --require proj
+        run: |
+          if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
+          python tools/guard_registry.py check && python tools/lexical_guard.py proj && python tools/preproduction_gate.py --require proj
       - name: بوّابة المخالفات (نصّ)
-        run: python tools/policy_gate.py text proj --out /tmp/policy_text.json && rm -f /tmp/policy_text.json
+        run: |
+          if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
+          python tools/policy_gate.py text proj --out /tmp/policy_text.json && rm -f /tmp/policy_text.json
       - name: بوّابة المخالفات (صور)
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
+          if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           pip install -q pillow
           if python - <<'PY'
           import os, sys
@@ -189,6 +198,7 @@ jobs:
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
+          if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
           rc=0; python tools/opening_gate.py proj --keys /tmp/keys.json --out /tmp/opening_gate.json || rc=$?
           rm -f /tmp/keys.json /tmp/opening_gate.json proj/*.gate.mp4
