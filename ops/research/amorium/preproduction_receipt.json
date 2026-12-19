@@ -1,11 +1,12 @@
 {
   "inputs": {
     "script.md": "6e4018dfa5af79985e586d5dd8266e570a5ee8e0c31faff050a03e0ed19fd6e0",
-    "blocks.json": "0dd35e04523ed6c9a08227dc4493d075b042d0258c565baa5f4ea72ca005bf90",
+    "blocks.json": "5336d68c3fc37aa738781b021c532e306d05fe1e98766e3a2807106350deff36",
     "publish.json": "ba0836e77a0287eb61d8311c5d143f8c7499cfa87586cb861f4639954eabad7c",
     "thumbs.json": "0a71d74a974f754eb5e02468ca11e1d169ecbfbcd1772f7b3fc6b1364a475d2b",
     "titles.json": "92242efe3c3a68c122346f1a321bd79cce5bd9278586095a4090ec2fbc85fd15",
     "lexical_review.json": "5cf7e753a0ad348ff6307b56dd5ff914f7c0567e30e725a4a508fd58c19820b0",
+    "meta.md": "e091cff1e2c9ad36726eb80737a67b95ab8e1e1733087a66f32bd08881c92d3b",
     "sections.json": "d8a6ab478fc5e0baf4bfbfd4ab2cbc3e724f4ab16f2304c819843e74ff3fc910",
     "film_plan.json": "695c69ede7a620a0b3fa891811290daa06b3a714a1d2c7be6f5ff2d3c1e90ea2",
     "fingerprint.json": "15238bee3af7e2ddd2d53b57f994be089885093f2571e6bb542cb8c5003e2ce8",
@@ -18,7 +19,7 @@
     "sfx_cues.json": "ad1f9ed9796af3273bb87f668fb0d3cad499fe042ae544af5f263c74036995f1"
   },
   "tools": {
-    "preproduction_gate.py": "97042b2b171c57d0825df07d1978a7c56a42a33a15a481396281644b216d4856",
+    "preproduction_gate.py": "8e8157a98092124294fab20cb3bd60063d3b10b141b9497d46ac5af9c5a757b4",
     "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
     "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
@@ -55,7 +56,7 @@
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
     "../ops/state/sfx_openings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
   },
-  "passed": true,
+  "passed": false,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -79,8 +80,8 @@
     "sources_not_in_film": true,
     "sources_in_description": true,
     "publish_plan": true,
-    "voice_lock": true,
+    "voice_lock": false,
     "guard_registry": true
   },
-  "at": "2026-12-19T13:50:23+00:00"
+  "at": "2026-12-19T13:58:34+00:00"
 }

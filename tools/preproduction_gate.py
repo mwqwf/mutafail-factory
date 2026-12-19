@@ -164,6 +164,11 @@ def _voice_lock(root: Path) -> tuple[bool, str]:
                        capture_output=True, text=True)
     if r.returncode != 0:
         return False, (r.stdout + r.stderr).strip()[-600:]
+    # ما يفحصه شوط الصوت قبل أول كتلة (ملاحظات المخرج لكل كتلة) يُفحص هنا، لا بعد الختم
+    r = subprocess.run([sys.executable, str(HERE / "apply_voices.py"), "--check", str(root)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return False, (r.stdout + r.stderr).strip()[-600:]
     lk = json.loads((HERE.parent / "ops" / "locks.json").read_text(encoding="utf-8"))
     nar = (json.loads((root / "casting.json").read_text(encoding="utf-8")).get("narrator") or {}).get("voice")
     if nar != lk.get("narrator_voice"):

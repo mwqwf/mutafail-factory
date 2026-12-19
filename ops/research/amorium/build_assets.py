@@ -542,3 +542,42 @@ jw("rights.json", {
              "note": "كل ملف برابطه في assets/sfx/LICENSES.md، والمركّب بأداة المصنع"}],
     "fonts": [],
 })
+
+# ورقة الأصوات وملاحظات المخرج لكل كتلة — قبل الختم لا في شوط الصوت (2026-12-19)
+_LANG = ("Language: clear classical Arabic (fusha), every case ending exactly as voweled.\n"
+         "Read ONLY the transcript below. Do not read these notes aloud.")
+_HEAD = "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature voice.\n"
+STYLES = {
+    "investigate": _HEAD + "## THE SCENE: an investigation that digs through old history books, layer after layer.\n"
+                   "### DIRECTOR'S NOTES\nStyle: curious, intimate and suspenseful, like revealing a secret; "
+                   "lean into every question.\nPace: natural and brisk, never slow.\n" + _LANG,
+    "urgent": _HEAD + "## THE SCENE: a siege: mangonels, a cracking wall, soldiers at the breach.\n"
+              "### DIRECTOR'S NOTES\nStyle: urgent, tense and driving; punchy phrasing with rising intensity, "
+              "never shouting.\nPace: fast but every word clear.\n" + _LANG,
+    "measured": _HEAD + "## THE SCENE: the verdict after the investigation, and a poem that outlived the books.\n"
+                "### DIRECTOR'S NOTES\nStyle: calm, weighty and dignified; let the last lines land.\n"
+                "Pace: measured and unhurried.\n" + _LANG,
+}
+_PHASE_STYLE = {None: "investigate", "buildup": "investigate", "aftermath": "measured"}
+_URGENT = {"الوجه الأملس", "الوجبة", "جلود الغنم", "النزول من البرج"}
+_secs = json.loads((P / "sections.json").read_text(encoding="utf-8"))
+_bs, _ids, _cur = {}, [x["id"] for x in blocks], None
+_starts = {s["id"]: s["title"] for s in _secs}
+for _id in _ids:
+    if _id in _starts:
+        _cur = _starts[_id]
+    _bs[_id] = "urgent" if _cur in _URGENT else ("measured" if _cur == "صوت زبطري" else "investigate")
+jw("casting.json", {
+    "series": "amorium",
+    "narrator": {"voice": "Charon", "style": "investigate", "styles": STYLES,
+                 "reason": "الصوت الرسمي المقفول للقناة (ops/locks.json). نبرة رجل ناضج هادئة الوقع تناسب فيلم تحقيق يحفر في الكتب طبقة بعد طبقة، وتشتد عند السور والثلمة، وتهدأ في الحكم الأخير."},
+    "characters": {}, "blocks": {}, "block_styles": _bs,
+    "samples": {"status": "agent-chosen", "notes": "لا متكلم مستقل: كل الأقوال المنقولة يرويها الراوي بصيغة الحكاية، فلا صوت إضافي ولا صوت امرأة."},
+})
+import subprocess as _sp, sys as _sys
+_T = P.parents[2] / "tools" / "casting.py"
+for _c in (["md"], ["apply"]):
+    _r = _sp.run([_sys.executable, str(_T), _c[0], str(P)], capture_output=True, text=True)
+    print(_r.stdout.strip() or _r.stderr.strip())
+    if _r.returncode:
+        raise SystemExit("⛔ casting " + _c[0])
