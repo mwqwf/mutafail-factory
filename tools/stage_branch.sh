@@ -23,7 +23,9 @@ for d in ('images','thumbs','shorts','cards'):
             try: Image.open(os.path.join(p,d,f)).convert('RGB')
             except Exception: bad.append(f)
 shots=json.load(open(os.path.join(p,'shots.json'),encoding='utf-8'))
-miss=[s['file'] for s in shots if not os.path.exists(os.path.join(p,'images',s['file']))]
+# الاسم بلا امتداد مقبول كما في mont_hybrid.image_of (عمّورية 2026-12-20: 128 لقطة عُدّت ناقصة خطأً)
+has=lambda f: any(os.path.exists(os.path.join(p,'images',f+e)) for e in ('','.jpg','.png'))
+miss=[s['file'] for s in shots if s.get('file') and not has(s['file'])]
 cj=os.path.join(p,'cards.json')
 nc=[c['file'] for c in json.load(open(cj,encoding='utf-8')).values() if not os.path.exists(os.path.join(p,c['file']))] if os.path.exists(cj) else []
 if nc: print('⚠ بطاقات كوديكس الغائبة (يُتخطّى عنصرها):',len(nc))
