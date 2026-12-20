@@ -102,6 +102,11 @@ def check_film_resolution(kind, width, height):
     if kind == "film" and (int(width), int(height)) != FILM_SIZE:
         raise ValueError("فيلم طويل بلا قياس 3840×2160 (ffprobe)")
 
+def history_cap_seconds():
+    import format_structures
+    return int(max(f["duration_min_range"][1] for f in format_structures.FORMATS.values()) * 60)
+
+
 def check_export(root, media, report, destination):
     approval = preflight(root)
     if destination != approval["channel_id"] or report["sha256"] != digest(media):
@@ -116,7 +121,9 @@ def check_export(root, media, report, destination):
         raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
     check_film_resolution(report["format"], stream["width"], stream["height"])
     if report["format"] == "film":
-        if approval["channel"] == "history" and duration > 600:
+        # أمر المالك 2026-12-20 («أصلح ذلك الحارس»): سقف 600 ث كان يمنع كل فيلم معارك فوق عشر دقائق ويناقض أمر
+        # «ثماني دقائق فأكثر بلا حشو»؛ السقف الآن أعلى حدّ في نطاقات صيغ الأفلام نفسها (format_structures)
+        if approval["channel"] == "history" and duration > history_cap_seconds():
             raise ValueError("تجاوز سقف مدة القناة")
         if approval["channel"] == "history":
             tv = report.get("tv_review")
