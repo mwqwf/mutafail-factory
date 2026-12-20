@@ -57,7 +57,7 @@
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
     "../ops/state/sfx_openings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
   },
-  "passed": false,
+  "passed": true,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -82,10 +82,10 @@
     "sources_in_description": true,
     "publish_plan": true,
     "voice_lock": true,
-    "production_approval": false,
+    "production_approval": true,
     "montage_assets": true,
     "motion_plan": true,
     "guard_registry": true
   },
-  "at": "2026-12-20T11:42:10+00:00"
+  "at": "2026-12-20T11:44:20+00:00"
 }
