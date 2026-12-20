@@ -20,6 +20,19 @@ def feat(im):
     n = np.linalg.norm(v); return v / n if n else v
 
 
+def missing_clips(proj):
+    """الفحص الثابت قبل المونتاج (عمّورية 2026-12-20: سقط بعد أربعين دقيقة مونتاج): لقطة «حيّة» بلا مقطع بأيّ اسم."""
+    P = lambda *a: os.path.join(proj, *a)
+    out = []
+    for s in json.load(open(P('shots.json'), encoding='utf-8')):
+        if (s.get('kind') or 'live') != 'live' or not s.get('file'):
+            continue
+        k = os.path.splitext(os.path.basename(s['file']))[0]
+        if not any(os.path.exists(P('clips', n + '.mp4')) for n in (s['id'], k, s.get('clip') or s['id'])):
+            out.append(s['id'])
+    return out
+
+
 def main(proj, film=None):
     P = lambda *a: os.path.join(proj, *a)
     film = film or P('film.mp4')
@@ -41,7 +54,9 @@ def main(proj, film=None):
         if k in refs or not img(s): continue
         refs[k] = [feat(Image.open(img(s)))]
         c = next((p for p in dict.fromkeys((P('clips', s['id'] + '.mp4'), P('clips', k + '.mp4'))) if os.path.exists(p)), None)
-        if c is None:
+        # أمر المالك 2026-12-19: الربع الباقي بعد تحريك جروك يُحرَّك بالعمق (kb3d) أو يُركَّب (مقارنة/خريطة) بلا مقطع.
+        #    هذه مرجعها صورتها وحدها، فحركة العمق صورةٌ تتحرّك؛ واللقطة «الحيّة» بلا مقطع هي الخطأ وحدها (عمّورية 2026-12-20).
+        if c is None and (s.get('kind') or 'live') == 'live':
             errs.append('%s بلا مقطع (لا clips/%s.mp4 ولا clips/%s.mp4) — لا مراجع مقطع؛ يفشل الحارس ولا يكتفي بالصورة الثابتة' % (s['id'], s['id'], k))
         if c:
             sp.run([FF, '-v', 'error', '-y', '-i', c, '-vf', 'fps=1,scale=192:-1', os.path.join(tmp, k + '_%02d.png')], check=True)

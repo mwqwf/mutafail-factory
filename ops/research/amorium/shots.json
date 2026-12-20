@@ -770,10 +770,11 @@
   "blocks": [
    "d_051"
   ],
-  "kind": "live",
-  "clip": "S055",
-  "tr": "fadewhite",
-  "video_prompt": "a slow reveal drifting past the foreground on an Abbasid officer seen from behind questioning a Byzantine prisoner seen from behind beside a campfire, slow and suspenseful pace; flames flickering. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
  },
  {
   "id": "S056",
@@ -1296,10 +1297,11 @@
   "blocks": [
    "d_093"
   ],
-  "kind": "live",
-  "clip": "S098",
-  "tr": "whip",
-  "video_prompt": "a slow, steady push-in on earth-filled sheepskins being thrown down into the dry moat by men seen from behind under the wall, brisk and energetic pace; dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S099",

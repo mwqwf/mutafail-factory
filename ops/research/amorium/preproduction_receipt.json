@@ -2,7 +2,7 @@
   "inputs": {
     "script.md": "6e4018dfa5af79985e586d5dd8266e570a5ee8e0c31faff050a03e0ed19fd6e0",
     "blocks.json": "5336d68c3fc37aa738781b021c532e306d05fe1e98766e3a2807106350deff36",
-    "publish.json": "4136eda8d23915098ae23af9ecf07bdb076d78a8500282acee0e2e926367cf54",
+    "publish.json": "570870b6043864313cc32f1e6ae3ea61680b5238f342b103e4bff9c70e105f9a",
     "thumbs.json": "0a71d74a974f754eb5e02468ca11e1d169ecbfbcd1772f7b3fc6b1364a475d2b",
     "titles.json": "92242efe3c3a68c122346f1a321bd79cce5bd9278586095a4090ec2fbc85fd15",
     "lexical_review.json": "5cf7e753a0ad348ff6307b56dd5ff914f7c0567e30e725a4a508fd58c19820b0",
@@ -14,7 +14,7 @@
     "queue_items.json": "dbb1535286b1b9ca6d6d3afd58905c8f7882e3c1eaceeb0b7b7b0aae53bd075e",
     "routed_assets.json": "0e624509fc62626294ffe342f10d682bdd2ee992d97f175f8d374acaf7131c89",
     "shotlist.json": "aa34fc0dd00145968fd6b776d397858a5580d7c5e0c9e87eeca4e5327bea1e95",
-    "shots.json": "5f6058d13179e435977b4c63f542db60649d19c2dabf66b3187e3283018d1854",
+    "shots.json": "69dd4af0f870eef6897a445b4ae2d50f2db6bf642730bd55cdeb830c92b326da",
     "style_bible.json": "51a73bc17d3c50d51f5b4e6449de4230dc82f84ef76034593c5c68bdf92d0f71",
     "claims.json": "24a75092e339b53fc720d8194848834975db8090bf91881c20bfdfad284a2f5b",
     "sfx_cues.json": "c1162bb7093efe8cba457e7aaa5a3c5921f70584de070fc31810a4aa4fec427c"
@@ -87,5 +87,5 @@
     "motion_plan": true,
     "guard_registry": true
   },
-  "at": "2026-12-20T11:44:20+00:00"
+  "at": "2026-12-20T12:18:32+00:00"
 }

@@ -102,6 +102,14 @@ class ShotImageGateTest(unittest.TestCase):
         self.assertIn('s01', out)
         self.assertIn('بلا مقطع', out)
 
+    def test_depth_motion_shot_without_clip_passes(self):
+        """أمر المالك 2026-12-19: ربع اللقطات بحركة العمق (kb3d) بلا مقطع جروك؛ مرجعها صورتها (عمّورية 2026-12-20)."""
+        shutil.copy(self.pngA, self.P('images', 'b01.jpg'))
+        clip_from(self.pngA, self.P('film.mp4'))
+        self.write_meta([{"id": "s01", "file": "b01.jpg", "kind": "kb3d"}], {"s01": [0.0, DUR]})
+        rc, out = self.run_gate()
+        self.assertEqual(rc, 0, out)
+
     def test_conventional_naming_still_passes(self):
         # اصطلاح «إسلام خالد»: الصورة والمقطع بمعرّف اللقطة نفسه — لا انحدار.
         shutil.copy(self.pngA, self.P('images', 's01.jpg'))

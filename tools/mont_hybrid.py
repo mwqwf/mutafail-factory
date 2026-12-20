@@ -30,6 +30,11 @@ if os.path.isdir(P('clips')) and os.environ.get('SKIP_CLIP_POLICY') != '1':
         for _e in _ce:
             print('✗', _e, flush=True)
         raise SystemExit('⛔ بوّابة المقاطع منعت المونتاج')
+    # ⛔ عمّورية 2026-12-20: الفحص الثابت لحارس صورة اللقطة يجري قبل المونتاج لا بعده (كان يُسقط الشوط بعد أربعين دقيقة)
+    import shot_image_gate as _sig
+    _mc = _sig.missing_clips(PROJ)
+    if _mc:
+        raise SystemExit('⛔ لقطات حيّة بلا مقطع جروك (اجعلها kb3d أو أرسل أمر تحريكها): ' + ' '.join(_mc))
 STILL = {s['id'] for s in shots if s.get('still')}
 SHOT = {s['id']: s for s in shots}
 # عنوانُ كلّ فصلٍ (عدا الافتتاحية) يُكتب أعلى أوّل لقطةٍ فيه — kinetic.chapter_els

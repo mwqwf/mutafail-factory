@@ -318,6 +318,7 @@ routed = {k: {"kind": "battle_map", "tool": "tools/battlemap.py", "must_show": v
 routed.update({k: {"kind": "comparison_card", "tool": "tools/cards.py", "must_show": v} for k, v in CARDS.items()})
 jw("routed_assets.json", routed)
 
+CLIP_REJECTED = {"S055", "S098"}   # yarmouk-media/amorium/clips_rejected/reasons.json
 # اللقطات: لقطة لكل كتلة. الحيّ (جروك) افتراضي لكل صورة؛ kb3d («مدار») للتفاصيل الساكنة التي يجيدها التحريك البرمجي.
 MOVES = ["dolly_in", "pan_right", "dolly_out", "pan_left", "tilt_up", "orbit_left"]
 base = lambda i: i if i in IMG or i in MAPS or i in CARDS else i.rstrip("bc")
@@ -371,6 +372,8 @@ for s in S:
             sh.update(kind="map", file=img + ".jpg", map=MAP_SPEC[img], emotion="map")
         elif img.startswith("C"):
             sh["kind"] = "compare"
+        elif sh["id"] in CLIP_REJECTED:
+            sh["kind"] = "kb3d"   # رُفض مقطع جروك بالعين (جانب وجه مسلم، 2026-12-20) ⇒ حركة عمق لا لقطة حيّة بلا مقطع
         elif IMG[img][1] == "detail" and seen[img] == 1 and tg >= 60.0:
             sh["kind"] = "kb3d"   # تفصيلة ساكنة: حركة عمق برمجية تكفيها
         elif tg >= 30.0 and EMOTION[s["title"]] != "action" and not moving(IMG[img][0]):
@@ -517,7 +520,9 @@ publish = {"slug": "amorium", "genre": "battle", "hero": "المعتصم", "topi
            "film": {"title": TITLES[0]["title"], "title_b": TITLES[1]["title"], "title_c": TITLES[2]["title"],
                     "description": DESC,
                     "tags": ["فتح عمورية", "وا معتصماه", "المعتصم", "المعتصم بالله", "عمورية", "زبطرة", "توفيل",
-                             "أبو تمام", "السيف أصدق أنباء من الكتب", "الدولة العباسية", "معارك الإسلام"]}}
+                             "أبو تمام", "السيف أصدق أنباء من الكتب", "الدولة العباسية", "معارك الإسلام"]},
+           # قائمة المالك (2026-12-20): «معارك كبرى في تاريخ الإسلام» — ops/state/playlists.json؛ بعيداً عن «سيف الله»
+           "series": "معارك كبرى في تاريخ الإسلام", "playlistId": "PLflcHRNK3nKM"}
 jw("publish.json", publish)
 
 CTA_PCT = round(100 * at("فاشترك وفعل الجرس") / RUNTIME, 1)

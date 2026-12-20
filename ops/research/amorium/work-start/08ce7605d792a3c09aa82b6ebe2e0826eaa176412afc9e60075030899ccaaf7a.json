@@ -32,7 +32,7 @@
     "tools/opening_gate.py": "6128ee9f826724bde9c6d980cc634bfd7b99a62e8f1aeb6a587c92f926dec349",
     "tools/listen_gate.py": "78c9cbc4a387cb6b93f98fe577d2811c68a1e47bf068668b7b45e406a810f11b",
     "tools/sfx_gate.py": "cc9f81ea1f70b2e697d7a65391ae935a027057db8952d78fe9c7ab67b83941f5",
-    "tools/shot_image_gate.py": "caa3b2215910e7384cfc11dcac57681d7f231c0af5902d1df03b88c6f59d8fef",
+    "tools/shot_image_gate.py": "00d9e5a5ad49ce9e6808ce0fdb973d697b03addf31c58de3161d4603ac766727",
     "tools/tonal_gate.py": "ccd03d9552f17c07ae294e8c9f0decf2a111e8f8c695f5c37625eab09a68e5e0",
     "tools/guard.py": "3ae34eba245bf09d0e0d338b9fa188de54519031dddae90efb83ae0d9a03fa8e",
     "tools/appeal_gate.py": "264ce7c88f56ef2d80fd83d7e9e60a3b4c09981dc2af653fc5ba85b635de3ce4",
