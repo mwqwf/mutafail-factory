@@ -111,6 +111,8 @@ for x in order:
     if x not in HOLD.values():
         FILM_BT[x] = (_t / 1.05, (_t + d_) / 1.05)
     _t += d_ + (0 if x in HOLD.values() else GAP)
+# أزمنة الكتل في الفيلم نفسه: للترجمة المحفورة ونسختي فيسبوك (tools/facebook_cut.py)، فلا تنحرف عند الوقفات
+json.dump({k: [round(a, 3), round(b, 3)] for k, (a, b) in FILM_BT.items()}, open(P('film_bt.json'), 'w', encoding='utf-8'))
 if CUES is not None:
     _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
     if _ce:

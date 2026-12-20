@@ -433,6 +433,22 @@ jobs:
             [ -f "out/$a" ] || gh release delete-asset "$SLUG-out" "$a" -R "$GITHUB_REPOSITORY" -y
           done
 
+      - name: ⑤ب نسختا فيسبوك في إصدارٍ مستقلّ يُنزَّل من المتصفّح (إلزاميّ لكل فيلم — أمر المالك 2026-12-20)
+        # عريضة 16:9 و4:5 بالإطار العريض كاملاً (الخرائط لا تُقصّ) وترجمة محفورة؛ في إصدار مسوّدة <slug>-facebook
+        # فيه هذه الملفّات وحدها، فيفتحه المالك من أيّ متصفّح وهو داخلٌ بحسابه وينزّلها بنقرة، بلا سير عمل.
+        if: env.STAGE != 'audio' && hashFiles('proj/film.mp4') != ''
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq install -y fonts-noto-core >/dev/null 2>&1 || true
+          [ -f proj/film_bt.json ] || { echo "::error::لا film_bt.json من المونتاج — لا ترجمة مضبوطة لنسختي فيسبوك"; exit 1; }
+          python tools/facebook_cut.py proj fb
+          gh release view "$SLUG-facebook" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$SLUG-facebook" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $SLUG" \
+              --notes "نسختا فيسبوك: fb_wide.mp4 (عريضة) وfb_4x5.mp4 (للهاتف، الإطار كاملاً). خاصّ — مسوّدة."
+          up=0; for i in 1 2 3; do gh release upload "$SLUG-facebook" fb/fb_wide.mp4 fb/fb_4x5.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
+          [ "$up" = 1 ] || { echo "::error::لم تُرفع نسختا فيسبوك"; exit 1; }
+          echo "✅ نسختا فيسبوك: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $SLUG»)"
+
       - name: ⑥ حمولة النشر المختومة (لـ sealed-publish.yml بعد المراجعة)
         if: env.STAGE != 'audio' && hashFiles('proj/film.mp4') != ''
         run: |
@@ -440,6 +456,8 @@ jobs:
           mkdir -p pub/reels && cp proj/film.mp4 proj/publish.json pub/ && cp proj/reels/*.mp4 pub/reels/ 2>/dev/null || true
           cp proj/الفصول.txt pub/ 2>/dev/null || true
           T=$(python -c "import json,os;p=json.load(open('proj/publish.json',encoding='utf-8'));cands=[p.get('thumb_main')]+(['thumbs/'+p['film']['thumbnail']] if p.get('film',{}).get('thumbnail') else [])+['thumbs/'+'$SLUG'+'-B.png'];print(next((c for c in cands if c and os.path.isfile('proj/'+c)),cands[-1]))")
+          # عمّورية 2026-12-20: المصغّرة تصنع بعد المونتاج (أمر ChatGPT في thumbs.json)؛ غيابها لا يُسقط شوط الفيلم بعد صنعه
+          if [ ! -f "proj/$T" ]; then echo "::warning::لا مصغّرة بعد ($T) — حمولة النشر تُختم حين تصل المصغّرة"; exit 0; fi
           python -c "from PIL import Image;Image.open('proj/$T').convert('RGB').save('pub/thumb-a.jpg',quality=92)"
           bash tools/seal.sh pub sealed && cd sealed && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS
           gh release view "$SLUG-payload" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \

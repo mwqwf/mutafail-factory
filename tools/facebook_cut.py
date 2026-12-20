@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+"""نسختا فيسبوك من الفيلم — طلب المالك 2026-12-20: «نسخة مناسبة للفيس بوك دون أن تضيع الخرائط والتفاصيل».
+
+الاستعمال: python3 tools/facebook_cut.py <proj> [outdir]
+يكتب في outdir (افتراضياً <proj>/facebook):
+  fb_wide.mp4  1920×1080 كما هو (فيسبوك يقبل الطويل العريض، والإعلانات الوسطى فوق 3 دقائق)، بترجمة محفورة.
+  fb_4x5.mp4   1080×1350 للتمرير في الهاتف: الإطار العريض **كاملاً** في الوسط بلا قصّ (الخرائط والبطاقات سليمة)،
+               وما فوقه وتحته من الإطار نفسه مموّهاً، والترجمة في الشريط السفليّ خارج الصورة فلا تحجب شيئاً.
+  fb.ar.srt    الترجمة مقطّعة جملاً قصيرة على أزمنة الكتل في الفيلم نفسه (film_bt.json من mont_hybrid).
+لماذا ترجمة محفورة: أكثر مشاهدة فيسبوك تبدأ بلا صوت، ومعدّل الإكمال يُقاس من أول ثوانيها.
+لا قصّ عموديّ للفيلم كاملاً: القصّ إلى 9:16 يبتر طرفي الخرائط، وهو ما منعه المالك.
+"""
+import json
+import os
+import re
+import subprocess as sp
+import sys
+
+FF = os.environ.get('FFMPEG', 'ffmpeg')
+MAX_WORDS = 8                      # سطرٌ يُقرأ في لمحة على الهاتف
+FONT = os.environ.get('FB_FONT', 'Noto Kufi Arabic')
+DIAC = re.compile(r'[\u064B-\u0652\u0670]')
+
+
+def ts(s: float) -> str:
+    s = max(0.0, s)
+    h, m = int(s // 3600), int(s % 3600 // 60)
+    return '%02d:%02d:%06.3f' % (h, m, s - h * 3600 - m * 60)
+
+
+def chunks(text: str, a: float, b: float) -> list:
+    """الكتلة تُقطّع عند علامات الوقف أولاً ثم بحدّ MAX_WORDS، وتوزَّع مدّتها على عدد الحروف."""
+    text = DIAC.sub('', text).replace('…', '،').strip()
+    parts, cur = [], []
+    for w in text.split():
+        cur.append(w)
+        if len(cur) >= MAX_WORDS or w[-1:] in '،.؟!:؛':
+            parts.append(' '.join(cur)); cur = []
+    if cur:
+        parts.append(' '.join(cur))
+    tot = sum(len(p) for p in parts) or 1
+    out, t = [], a
+    for p in parts:
+        d = (b - a) * len(p) / tot
+        out.append((t, t + d, p.strip(' ،')))
+        t += d
+    return out
+
+
+def srt(proj: str) -> str:
+    bt = json.load(open(os.path.join(proj, 'film_bt.json'), encoding='utf-8'))
+    blocks = [b for b in json.load(open(os.path.join(proj, 'blocks.json'), encoding='utf-8')) if b['id'] in bt]
+    rows = []
+    for b in blocks:
+        rows += chunks(b['text'], *bt[b['id']][:2])
+    lines = []
+    for i, (a, e, t) in enumerate(rows, 1):
+        lines += [str(i), '%s --> %s' % (ts(a).replace('.', ','), ts(e).replace('.', ',')), t, '']
+    return '\n'.join(lines)
+
+
+def run(proj: str, outdir: str | None = None) -> list:
+    outdir = outdir or os.path.join(proj, 'facebook')
+    os.makedirs(outdir, exist_ok=True)
+    film = os.path.join(proj, 'film.mp4')
+    sub = os.path.join(outdir, 'fb.ar.srt')
+    open(sub, 'w', encoding='utf-8').write(srt(proj))
+    esc = sub.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
+    enc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '25',
+           '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart']
+    wide = os.path.join(outdir, 'fb_wide.mp4')
+    style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
+    sp.run([FF, '-v', 'error', '-y', '-i', film, '-vf', "subtitles='%s':force_style='%s'" % (esc, style_w)] + enc + [wide], check=True)
+    tall = os.path.join(outdir, 'fb_4x5.mp4')
+    # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
+    style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
+    fc = ("[0:v]split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
+          "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
+          "subtitles='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, style_t))
+    sp.run([FF, '-v', 'error', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc + [tall], check=True)
+    return [wide, tall, sub]
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print(__doc__); sys.exit(2)
+    for f in run(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None):
+        print('✅', f)
