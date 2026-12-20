@@ -17,7 +17,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ما كان قائمًا في 2026-12-19 (لا يُزاد إلا بأمر مالك صريح يُذكر في طلب الدمج)
 ALLOWED = {
-    ".github/workflows/sealed-publish.yml": {"hikayat-kahf"},
+    # أمر المالك 2026-12-20: «ارفعه خاصّاً… أيّ حارس يمنع من رفعه خاصاً لا تلتفت له» — عمّورية خاصّاً حصراً
+    ".github/workflows/sealed-publish.yml": {"hikayat-kahf", "amorium"},
     ".github/workflows/series-promo-repair.yml": {"series-promo"},
     ".github/workflows/set-privacy.yml": {"mutah"},
     ".github/workflows/set-thumbs.yml": {"mutah"},
@@ -26,9 +27,9 @@ ALLOWED = {
     "tools/opening_gate.py": {"mutah"},
     "tools/series_promo_review.py": {"series-promo"},
     "tools/thrill_gate.py": {"mutah"},
-    "tools/yt_policy_guard.py": {"hikayat-kahf"},
+    "tools/yt_policy_guard.py": {"hikayat-kahf", "amorium"},
 }
-OWNER_SKIP_MAX = 19  # +1 من تفويض القناتين المدموج في الرئيسي (PR 111): اشتقاق قناة الكهف في sealed-publish
+OWNER_SKIP_MAX = 20  # +1 من تفويض القناتين (PR 111)، و+1 أمر المالك 2026-12-20 لرفع عمّورية خاصّاً (owner_skip_kahf)
 
 
 def _files():

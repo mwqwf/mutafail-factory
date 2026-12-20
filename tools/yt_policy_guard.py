@@ -78,6 +78,10 @@ class Blocked(SystemExit):
 _DIAC = re.compile(r"[ً-ْٰـ]")
 
 
+# أمر المالك 2026-12-20 لعمّورية: «ارفعه خاصّاً… أيّ حارس يمنع من رفعه خاصاً لا تلتفت له» — خاصّ حصراً (PRIVATE_ALL)
+OWNER_SKIP_SLUGS = {"hikayat-kahf", "amorium"}
+
+
 def owner_skip_active(proj) -> bool:
     """أمر المالك الصريح 2026-12-19 لفيلم «أين الكهف؟» وحده: تجاوز حراس النشر لهذا الفيلم.
 
@@ -92,6 +96,14 @@ def owner_skip_active(proj) -> bool:
         meta = json.load(io.open(os.path.join(str(proj), "publish.json"), encoding="utf-8"))
     except Exception:
         return False
+    return meta.get("slug") in OWNER_SKIP_SLUGS
+
+
+def owner_skip_kahf(proj) -> bool:
+    """ترقيعات حمولة الكهف المختومة (فصوله وعنوان مصادره وقناته) لا تسري على غيره."""
+    if not owner_skip_active(proj):
+        return False
+    meta = json.load(io.open(os.path.join(str(proj), "publish.json"), encoding="utf-8"))
     return meta.get("slug") == "hikayat-kahf"
 
 

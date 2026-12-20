@@ -469,7 +469,8 @@ def main():
     #    لا تُعرف إلا بعد التركيب. فيُكتب في الوصف موضعٌ اسمُه {CHAPTERS} ويُملأ هنا.
     ch = P("الفصول.txt")
     chapters = io.open(ch, encoding="utf-8").read().strip() if os.path.exists(ch) else ""
-    if not chapters and yt_policy_guard.owner_skip_active(PROJ):
+    _kahf = yt_policy_guard.owner_skip_kahf(PROJ)
+    if not chapters and _kahf:
         # حمولة الكهف المختومة بلا ملف فصول: تُزوَّد الفصول الحقيقية المحسوبة
         # من صوت الفيلم النهائي (لا تُتجاوز) — مقصور على تفعيل مالك هذا الفيلم.
         chapters = KAHF_CHAPTERS
@@ -478,7 +479,7 @@ def main():
         if not chapters:
             raise SystemExit("⛔ الوصفُ ينتظر الفصول ولا ملفَّ فصولٍ — لا يُرفع فيلمٌ بلا فصول")
         meta["film"]["description"] = meta["film"]["description"].replace("{CHAPTERS}", chapters)
-    if yt_policy_guard.owner_skip_active(PROJ) and KAHF_SOURCES_HEADER_OLD in meta.get("film", {}).get("description", ""):
+    if _kahf and KAHF_SOURCES_HEADER_OLD in meta.get("film", {}).get("description", ""):
         # وصف الكهف المختوم: عنوان قسمه «مصادر الفيلم» نكرة وحارس G6 يطلب
         # «المصادر» معرّفة — يُزوَّد العنوان بصيغتها دون مساس بالمصادر نفسها.
         meta["film"]["description"] = meta["film"]["description"].replace(
@@ -497,7 +498,10 @@ def main():
     if yt_policy_guard.owner_skip_active(PROJ):
         # أمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: لا ملفات إجازة في الحمولة؛
         # الهوية من ثابت القناة نفسه، ويبقى تحقق «القناة هي الحكايات حصرًا» أسفل هذا السطر عاملًا.
-        approval = {"channel": "hikayat", "channel_id": production_review.CHANNELS["hikayat"]}
+        _c = "hikayat" if _kahf else json.load(io.open(P("production_review.json"), encoding="utf-8")).get("channel", "history")
+        approval = {"channel": _c, "channel_id": production_review.CHANNELS[_c]}
+        if not _kahf and os.environ.get("PRIVATE_ALL") != "1":
+            raise SystemExit("⛔ تجاوز المالك لغير الكهف خاصّ حصراً (private_all) — لا رفع")
         print("⏭ تجاوز إجازة ما قبل الإنتاج بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
     else:
         approval = production_review.preflight(Path(PROJ))

@@ -100,7 +100,10 @@ jobs:
               print('REEL_TITLES=' + json.dumps(rt, ensure_ascii=False))
           # أمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تجاوز بوابات النشر لهذا الفيلم حصرًا
           if d.get('owner_skip_gates'):
-              assert sys.argv[1].split('/')[-1] == 'hikayat-kahf.json', 'owner_skip_gates مرفوض لأي فيلم غير «أين الكهف؟»'
+              # والمالك 2026-12-20 لعمّورية: «ارفعه خاصّاً… أيّ حارس يمنع من رفعه خاصاً لا تلتفت له» ⇒ خاصّ حصراً
+              _f = sys.argv[1].split('/')[-1]
+              assert _f in ('hikayat-kahf.json', 'amorium.json'), 'owner_skip_gates مرفوض لأي فيلم غير «أين الكهف؟» وعمّورية'
+              assert _f == 'hikayat-kahf.json' or (d.get('private_all') and not d.get('publish_at')), 'تجاوز عمّورية للرفع الخاصّ وحده'
               print('OWNER_SKIP_GATES=1')
           PY
           fi
