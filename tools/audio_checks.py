@@ -82,6 +82,24 @@ for b in blocks:
         dd = np.abs(np.diff(a)); idx = np.where(dd > 8000)[0]
         iso = [i for i in idx if i > skip and np.abs(a[i - 240:i - 24]).max() < 2000]
     if len(iso) > 1: bad.setdefault(b['id'], 'نقرات معزولة %d' % len(iso))
+# ⛔ عمّورية 2026-12-20: اثنتا عشرة كتلة قُرئت جملتها مرّتين (إيقاعها ضعف وسيط الفيلم تقريباً) فمرّت كلّها:
+#    الحدّ المطلق للإيقاع يقبل البطء «اللّيّن» من المحاولة الثانية، والإصغاء لم يمسك إلا خمساً منها.
+#    ⇒ الكتلة التي يبلغ إيقاعها REPEAT_RATIO من وسيط إيقاع الفيلم نفسه تُعدّ تكراراً محتملاً، لا يقبلها البطء اللّيّن،
+#    وتُعاد بنصّها وحده بلا توجيه (gen25.js يقرأ «تكرار»). ويحميها سقف الإعادة أدناه من حرق الحصّة.
+REPEAT_RATIO = float(os.environ.get('AUDIO_REPEAT_RATIO', '1.7'))
+_paces = {}
+for b in blocks:
+    f = os.path.join(PROJ, 'audio', b['id'] + '.wav')
+    ch = len(DIAC.sub('', b['text']))
+    if os.path.exists(f) and ch >= 8 and not b.get('lead_cut') and b.get('role') != 'P':
+        w = wave.open(f); _paces[b['id']] = w.getnframes() / float(w.getframerate()) / ch; w.close()
+if len(_paces) >= 10:
+    _med = float(np.median(list(_paces.values())))
+    for i, p in _paces.items():
+        if p >= _med * REPEAT_RATIO:
+            bad[i] = 'تكرار محتمل: إيقاع %.3f ث/حرف (×%.2f من وسيط الفيلم)' % (p, p / _med)
+            slow_ok.pop(i, None)
+
 # ⭐ أمر المالك 2026-11-22: بوّابة الطول بعد TTS (أجنادين: 71 كتلة قُدّرت 499 ث وجاءت 616.8 ث)
 #    الكتلة التي تتجاوز تقديرها بأكثر من LENGTH_SLACK ثانية وLENGTH_RATIO تُعاد. بلا تقدير تُتخطّى (اختبارات الوحدة).
 LENGTH_SLACK = float(os.environ.get("AUDIO_LENGTH_SLACK", "2.0"))

@@ -93,7 +93,7 @@ try {
   const ac = JSON.parse(fs.readFileSync(path.join(PROJ, 'audio_checks.json'), 'utf8'));
   for (const [id, why] of Object.entries(ac)) {
     const m = /إيقاع ([\d.]+)/.exec(String(why));
-    if (m && +m[1] > PLAIN_PACE) plain[id] = String(why);
+    if ((m && +m[1] > PLAIN_PACE) || /تكرار/.test(String(why))) plain[id] = String(why);   // التكرار من التوجيه غالباً (عمّورية 2026-12-20)
   }
   fs.writeFileSync(PLAIN_F, JSON.stringify(plain, null, 1));
 } catch (e) {}

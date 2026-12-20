@@ -76,6 +76,17 @@ class StartFix(unittest.TestCase):
         held = json.loads((self.p / 'audio_checks_held.json').read_text(encoding='utf-8'))
         self.assertIn('x', held)
 
+    def test_doubled_reading_is_caught_relative_to_film(self):
+        """عمّورية 2026-12-20: جملةٌ قُرئت مرّتين إيقاعها ضعف وسيط الفيلم، ولو كان دون الحدّ المطلق."""
+        ids = ['b%02d' % i for i in range(12)]
+        self.blocks(ids)
+        for i in ids[:-1]:
+            write(self.p / 'audio' / (i + '.wav'), speech(sec=5.0, start_loud=False))    # 0.125 ث/حرف
+        write(self.p / 'audio' / (ids[-1] + '.wav'), speech(sec=9.6, start_loud=False))  # 0.24: دون الحدّ المطلق، ×1.9
+        r, bad = self.run_checks()
+        self.assertEqual(list(bad), [ids[-1]], r.stdout)
+        self.assertIn('تكرار', bad[ids[-1]])
+
 
 if __name__ == '__main__':
     unittest.main()
