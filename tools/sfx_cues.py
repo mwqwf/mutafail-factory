@@ -410,6 +410,7 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
     k = int(0.01 * SR)
     g = np.convolve(g, np.ones(k) / k, mode='same').astype(np.float32)
     y = y * g
+    y = deharsh(voice, y)
     pk = float(np.abs(y).max()) if len(y) else 0.0
     lim = 10 ** (PEAK_FAIL / 20) * 0.9
     if pk > lim:
@@ -418,6 +419,44 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
         with wave.open(out, 'wb') as wv:
             wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR)
             wv.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
+    return y
+
+
+def _harsh_windows(voice: np.ndarray, stem: np.ndarray, win_s: float = 0.4) -> list[int]:
+    """بدايات النوافذ التي تحكم عليها mix_gate بالحدّة — المعيار نفسه حرفياً."""
+    n = min(len(voice), len(stem)); W = int(win_s * SR); out = []
+    speech = active_db(voice[:n], -35.0) - 8.0
+    f = np.fft.rfftfreq(W, 1 / SR); band = (f >= 2000) & (f < 6000); win = np.hanning(W)
+    for i in range(0, n - W, W):
+        sd = rms_db(stem[i:i + W])
+        if sd > speech - 16:
+            S = np.abs(np.fft.rfft(stem[i:i + W] * win)) ** 2
+            share = S[band].sum() / (S.sum() + 1e-12)
+            if share > HARSH_FAIL and sd + 10 * np.log10(share + 1e-12) > speech + 8 - 20:
+                out.append(i)
+    return out
+
+
+def deharsh(voice: np.ndarray, stem: np.ndarray, win_s: float = 0.4, rounds: int = 4) -> np.ndarray:
+    """درس عمّورية 2026-12-20: سقط مونتاجٌ كامل بعد ساعة لأنّ نافذةً واحدة من المؤثّرات حادّة (2–6 كيلوهرتز).
+    المصيِّر يضمن الآن بوّابته: كلّ نافذةٍ تحكم عليها mix_gate بالحدّة تُخفَّض حزمتها 2–6 كيلوهرتز وحدها
+    (بهامشٍ وتلاشٍ متقاطع فلا نقرة)، ويُعاد الفحص حتى تمرّ. لا يمسّ النوافذ السليمة."""
+    y = stem.astype(np.float32).copy(); W = int(win_s * SR); M = int(0.05 * SR)
+    for _ in range(rounds):
+        bad = _harsh_windows(voice, y, win_s)
+        if not bad:
+            break
+        for i in bad:
+            a, b = max(0, i - M), min(len(y), i + W + M)
+            seg = y[a:b].astype(np.float64)
+            F = np.fft.rfft(seg); f = np.fft.rfftfreq(len(seg), 1 / SR)
+            F[(f >= 1800) & (f < 6500)] *= 0.3                 # −10 dB في الحزمة الحادّة وحدها
+            t = np.fft.irfft(F, len(seg)).astype(np.float32)
+            x = np.ones(len(seg), np.float32)
+            ra, rb = i - a, b - (i + W)
+            if ra: x[:ra] = np.linspace(0, 1, ra)
+            if rb: x[-rb:] = np.linspace(1, 0, rb)
+            y[a:b] = x * t + (1 - x) * y[a:b]
     return y
 
 

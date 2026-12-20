@@ -142,3 +142,26 @@ class WholeWord(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DeharshTests(__import__('unittest').TestCase):
+    """درس عمّورية 2026-12-20: نافذةٌ حادّة واحدة أسقطت المونتاج بعد ساعة ⇒ المصيِّر يضمن بوّابة الحدّة."""
+
+    def test_render_side_deharsh_passes_gate(self):
+        import numpy as np
+        import sfx_cues as S
+        rng = np.random.default_rng(1); n = S.SR * 6; t = np.arange(n) / S.SR
+        voice = (0.2 * np.sin(2 * np.pi * 180 * t) * (np.sin(2 * np.pi * 0.5 * t) > 0)).astype(np.float32)
+        F = np.fft.rfft(rng.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / S.SR)
+        F[(f < 2500) | (f > 5500)] *= 0.05
+        stem = np.fft.irfft(F, n).astype(np.float32); stem *= 0.12 / np.abs(stem).max()
+        self.assertTrue(any('حدّة' in e for e in S.mix_gate(voice, stem)))
+        self.assertEqual([e for e in S.mix_gate(voice, S.deharsh(voice, stem)) if 'حدّة' in e], [])
+
+    def test_clean_stem_untouched(self):
+        import numpy as np
+        import sfx_cues as S
+        n = S.SR * 3; t = np.arange(n) / S.SR
+        voice = (0.2 * np.sin(2 * np.pi * 180 * t)).astype(np.float32)
+        stem = (0.01 * np.sin(2 * np.pi * 120 * t)).astype(np.float32)
+        self.assertTrue(np.array_equal(S.deharsh(voice, stem), stem))
