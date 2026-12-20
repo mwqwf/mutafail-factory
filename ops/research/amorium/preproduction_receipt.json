@@ -50,7 +50,7 @@
     "honorifics_spoken_guard.py": "956c5dd85bf9e10edd084b7db25a37997e0cc03c27a03ef7ffd32b2979aeee17",
     "asset_uniqueness_guard.py": "6bb0b091d9ea7df559e2000367804a9065d9e495d9c29f85fff1f836c2710c1c",
     "asset_index.py": "d2053e0480fafb641c8863664ae357ad0d9286869b69b4cf9c544d2c3753d187",
-    "sfx_cues.py": "1d064258be78ef631355f374f4fa23ba8981e3809c1858ae233f3b04de3f6b2d",
+    "sfx_cues.py": "1ace74df11b9c25b8b2532d7cb08046174b4aecf54a1bb83739557340e1aac87",
     "sfx_opening.py": "2c16fdc4ee9c41c5cc7f282ab06a13598cb5cf7534ad5dd810c494137a7df78d",
     "locks.py": "ec7704d3032c4f86f32b2aadd8acf9e1941ace9e4de32079becdc23c6365685b",
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
@@ -86,5 +86,5 @@
     "motion_plan": true,
     "guard_registry": true
   },
-  "at": "2026-12-20T01:47:33+00:00"
+  "at": "2026-12-20T10:18:45+00:00"
 }
