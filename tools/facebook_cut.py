@@ -19,6 +19,8 @@ import sys
 FF = os.environ.get('FFMPEG', 'ffmpeg')
 MAX_WORDS = 8                      # سطرٌ يُقرأ في لمحة على الهاتف
 FONT = os.environ.get('FB_FONT', 'Noto Kufi Arabic')
+# الخط من المستودع نفسه لا من النظام: بدونه يرسم libass مربعات بدل الحروف (وقع في عمّورية 2026-12-20)
+FONTS_DIR = os.environ.get('FB_FONTS_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'fonts'))
 DIAC = re.compile(r'[\u064B-\u0652\u0670]')
 
 
@@ -66,17 +68,18 @@ def run(proj: str, outdir: str | None = None) -> list:
     sub = os.path.join(outdir, 'fb.ar.srt')
     open(sub, 'w', encoding='utf-8').write(srt(proj))
     esc = sub.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
+    fdir = FONTS_DIR.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
     enc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '25',
            '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart']
     wide = os.path.join(outdir, 'fb_wide.mp4')
     style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
-    sp.run([FF, '-v', 'error', '-y', '-i', film, '-vf', "subtitles='%s':force_style='%s'" % (esc, style_w)] + enc + [wide], check=True)
+    sp.run([FF, '-v', 'error', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w)] + enc + [wide], check=True)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
     style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
     fc = ("[0:v]split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
-          "subtitles='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, style_t))
+          "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
     sp.run([FF, '-v', 'error', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc + [tall], check=True)
     return [wide, tall, sub]
 

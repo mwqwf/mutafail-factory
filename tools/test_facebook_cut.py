@@ -13,6 +13,12 @@ class FacebookCut(unittest.TestCase):
         self.assertFalse(any(fb.DIAC.search(t) for _, _, t in rows))
 
     @unittest.skipUnless(shutil.which('ffmpeg'), 'ffmpeg')
+    def test_subtitle_font_ships_with_repo(self):
+        # عمّورية 2026-12-20: بلا خطّ عربيّ على العدّاء رسم libass مربّعات؛ الخطّ من المستودع ومسار fontsdir في المرشّح
+        self.assertTrue(any(f.lower().startswith('notokufiarabic') for f in os.listdir(fb.FONTS_DIR)))
+        src = open(fb.__file__, encoding='utf-8').read()
+        self.assertEqual(src.count("fontsdir='%s'"), 2)
+
     def test_tall_keeps_whole_frame(self):
         d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
         sp.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:r=25:d=2', '-f', 'lavfi', '-i', 'sine=d=2',

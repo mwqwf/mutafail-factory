@@ -113,6 +113,8 @@ for x in order:
     _t += d_ + (0 if x in HOLD.values() else GAP)
 # أزمنة الكتل في الفيلم نفسه: للترجمة المحفورة ونسختي فيسبوك (tools/facebook_cut.py)، فلا تنحرف عند الوقفات
 json.dump({k: [round(a, 3), round(b, 3)] for k, (a, b) in FILM_BT.items()}, open(P('film_bt.json'), 'w', encoding='utf-8'))
+if os.environ.get('MONT_BT_ONLY') == '1':                # مرحلة facebook: أزمنة الكتل وحدها لإعادة نسختي فيسبوك بلا مونتاج
+    raise SystemExit(0)
 if CUES is not None:
     _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
     if _ce:

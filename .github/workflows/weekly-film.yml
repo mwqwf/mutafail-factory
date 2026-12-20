@@ -18,7 +18,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, audio, animate, clips, visuals, preview]
+        options: [all, audio, animate, clips, visuals, preview, facebook]
   # ⭐ الزناد الجذري (2026-09-27): الجلسة السحابية لا تملك تشغيل workflow_dispatch،
   #    لكنها تملك الدفع. فدفعُ ملفٍّ ops/run/<slug>.json = {"slug":"…","stage":"audio|animate|all"}
   #    على أيّ فرعٍ يُطلق هذا الشوط بنفسه، بلا يد المالك.
@@ -64,7 +64,7 @@ jobs:
           # نموذج الصوت (أمر المالك 2026-10-06: «حاول توليد الصوت بنموذج 3.8 الذي يليه مباشرة»): الأحدث افتراضاً
           sys.path.insert(0,'tools'); import locks as _l
           model=d.get('model') or _l.load()['tts_model']
-          assert re.fullmatch(r'[a-z0-9-]+',slug) and stage in ('all','audio','animate','clips','visuals','preview')
+          assert re.fullmatch(r'[a-z0-9-]+',slug) and stage in ('all','audio','animate','clips','visuals','preview','facebook')
           # ⛔ القفل الرسمي (ops/locks.json، أمر المالك 2026-12-19): نموذجٌ غير الرسمي لا يُقبل إلا باستثناءٍ باسم الفيلم
           sys.path.insert(0,'tools'); import locks
           errs=locks.check_model(model,slug)
@@ -151,7 +151,7 @@ jobs:
 
       - name: ① الصوت (${{ env.TTS_MODEL }}) + الفحوص الآلية — حتى ست جولات
         # visuals (الأرك 2026-10-04): لا توليد صوت — حين تنفد حصّته يُحرَّك ما لا يحتاجه وتُصنع عيّنةٌ مما اكتمل صوته
-        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview'
+        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook'
         env:
           # المفاتيح المرفوضة بحدّ اليوم تعود فتولّد بعد الاستراحة (مؤتة 2026-10-06: ردّت كلّها عند 70، ثم ولّد 3.1 عشرين بعد
           # استراحة 20 دقيقة، والأحدث صباحاً نحو 80 في ثلاث ساعات) ⇒ خمس استراحاتٍ (20+40+60+80 د) في ميزانية 4 ساعات،
@@ -253,7 +253,7 @@ jobs:
 
       - name: ② الإصغاء المشكول (كتلة كتلة) — تقريرٌ للتحكيم
         # ⛔ لا إصغاءَ في شوطٍ «[موازٍ]»: شوطان يصغيان معاً يستنفدان الحصّة مرّتين (عين جالوت 2026-09-29) — يُصغي الشوطُ الرئيسيّ وحده
-        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && !contains(github.event.head_commit.message, '[موازٍ]')
+        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook' && !contains(github.event.head_commit.message, '[موازٍ]')
         run: |
           # ⭐ أحدثُ نتائج الإصغاء قبل البدء (أمر المالك 2026-09-29): ما حفظه شوطٌ انتهى بعد بدء هذا الشوط،
           #    وما سُمع من مقاطع الراوي في شوط الافتتاحية — فلا يُعاد فحصُ ما فُحص (البصمةُ تُسقط ما تغيّر صوتُه)
@@ -274,7 +274,7 @@ jobs:
 
       - name: ②ب حارس نطق التعليمات الإنجليزية (يعيد التوليد بلا توجيه، ويمنع التحريك إن بقي)
         # درس الزلاقة 2026-09-28: قال الراوي «Say quickly…» بصوته ثم حُرِّكت شفاهه عليه — أفسد المشهد
-        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && !contains(github.event.head_commit.message, '[موازٍ]')
+        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook' && !contains(github.event.head_commit.message, '[موازٍ]')
         run: |
           for i in 1 2 3; do
             python tools/style_leak.py proj && break
@@ -295,7 +295,7 @@ jobs:
       #    لا تغيير في زناد هذا السير (يبقى workflow_dispatch ودفع ops/run/** فقط).
       - name: هل بقي إصغاء معلّق لنفاد المفاتيح؟
         id: asr_fill
-        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && !contains(github.event.head_commit.message, '[موازٍ]')
+        if: env.STAGE != 'animate' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook' && !contains(github.event.head_commit.message, '[موازٍ]')
         run: |
           python - <<'PY'
           import os, sys
@@ -328,7 +328,7 @@ jobs:
           python tools/listen_report.py proj
 
       - name: ③ التحريك (Kling عبر fal بسقف الميزانية) + بوّابة صوته + العمق
-        if: env.STAGE != 'audio'
+        if: env.STAGE != 'audio' && env.STAGE != 'facebook'
         env:
           # ⛔ مجمّد 2026-11-22 — أمر المالك: توليد الصور وتحريكها حصراً بجروك.
           # FROZEN_FAL=1 (الافتراض هنا) يتخطّى tools/fal_animate.py فلا إنفاق على fal.
@@ -361,7 +361,7 @@ jobs:
           python tools/kb3d.py depth proj
 
       - name: ④أ محرّك Remotion للخرائط (فقط إن طلبته لقطة — أمر المالك 2026-12-19)
-        if: env.STAGE != 'audio' && env.STAGE != 'clips'
+        if: env.STAGE != 'audio' && env.STAGE != 'clips' && env.STAGE != 'facebook'
         run: |
           if python -c "import json,sys;s=json.load(open('proj/shots.json'));sys.exit(0 if any(isinstance(x.get('map'),dict) and x['map'].get('engine')=='remotion' for x in s) else 1)"; then
             sudo apt-get -qq install -y fonts-noto-core >/dev/null || true
@@ -371,7 +371,7 @@ jobs:
 
       - name: ④ المونتاج الهجين والمؤثّرات والشورتات
         # clips = تحريكٌ فقط ثم حفظُ المقاطع لفحصها قبل المونتاج (أمر المالك 2026-09-27)
-        if: env.STAGE != 'audio' && env.STAGE != 'clips' && env.STAGE != 'visuals' && env.STAGE != 'preview'
+        if: env.STAGE != 'audio' && env.STAGE != 'clips' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook'
         run: |
           python tools/mont_hybrid.py proj 0.30
           # فصول يوتيوب من مدد الصوت (publish_youtube يرفض {CHAPTERS} بلا الفصول.txt)
@@ -403,14 +403,24 @@ jobs:
           ffmpeg -v error -y -i sample/film.mp4 -vf "fps=1/2,scale=320:-1,tile=6x5" -frames:v 1 out/sample_sheet.jpg || true
           [ -f sample/listen_results.json ] && cp sample/listen_results.json out/sample_listen.json || true
 
+      - name: ④ج مرحلة facebook — الفيلم المعتمد من <slug>-out وأزمنة كتله، بلا مونتاج
+        # لإعادة نسختي فيسبوك وحدهما (عمّورية 2026-12-20: ترجمة بمربّعات لغياب الخط) دون إعادة المونتاج ولا رفع الحالة
+        if: env.STAGE == 'facebook'
+        run: |
+          set -euo pipefail
+          gh release download "$SLUG-out" -R "$GITHUB_REPOSITORY" -p film_full.mp4 -D /tmp/ff --clobber
+          mv /tmp/ff/film_full.mp4 proj/film.mp4
+          MONT_BT_ONLY=1 SKIP_CLIP_POLICY=1 python tools/mont_hybrid.py proj 0.30
+          test -s proj/film_bt.json
+
       - name: ⑤ مخرجات المراجعة (إصدار مسوّدة خاص)
-        if: always()
+        if: always() && env.STAGE != 'facebook'
         run: |
           set -euo pipefail
           mkdir -p out
           # ⛔ حدّ الأصل في GitHub 2 غ.ب ⇒ أجزاءٌ من 1.9 غ.ب (tools/state_fetch.sh يجمعها)
           tar czf - -C proj $(cd proj && ls -d audio audio_prev_* listen_results.json audio_checks.json audio_checks_held.json fal_ledger.json fal_pending.json clips 2>/dev/null) | split -b 1900m -d - out/state.tgz.part_
-          cp proj/listen_report.json proj/audio_checks.json proj/audio_checks_held.json out/ 2>/dev/null || true
+          cp proj/listen_report.json proj/audio_checks.json proj/audio_checks_held.json proj/film_bt.json out/ 2>/dev/null || true
           if [ -f proj/film.mp4 ]; then
             ffmpeg -v error -y -i proj/film.mp4 -vf scale=-2:480 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k out/preview480.mp4
             ffmpeg -v error -y -i proj/film.mp4 -vf "fps=1/20,scale=320:-1,tile=6x5" -frames:v 3 out/sheet_%d.jpg
@@ -450,7 +460,7 @@ jobs:
           echo "✅ نسختا فيسبوك: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $SLUG»)"
 
       - name: ⑥ حمولة النشر المختومة (لـ sealed-publish.yml بعد المراجعة)
-        if: env.STAGE != 'audio' && hashFiles('proj/film.mp4') != ''
+        if: env.STAGE != 'audio' && env.STAGE != 'facebook' && hashFiles('proj/film.mp4') != ''
         run: |
           set -euo pipefail
           mkdir -p pub/reels && cp proj/film.mp4 proj/publish.json pub/ && cp proj/reels/*.mp4 pub/reels/ 2>/dev/null || true
@@ -469,7 +479,7 @@ jobs:
         # حكم المالك 2026-10-05 (مؤتة): ريلزٌ يوحي بأنّ الفيلم قادم، مختلفٌ عن ريلزات النشر، يُنشر وحده قبله ثم يُربط به.
         # publish.json: teaser ⇒ حمولةٌ reels_only بمعرّفٍ مستقلّ (<slug>-teaser) فلا تختلط حالة نشرها بحالة الفيلم.
         # نشرُه: دفع ops/publish/<slug>-teaser.json = {"release_tag":"<slug>-teaser-payload"}
-        if: env.STAGE != 'audio' && hashFiles('proj/film.mp4') != ''
+        if: env.STAGE != 'audio' && env.STAGE != 'facebook' && hashFiles('proj/film.mp4') != ''
         run: |
           set -euo pipefail
           python3 - <<'PY' || { echo "لا ريلز «قريباً» في هذه الحمولة"; exit 0; }
