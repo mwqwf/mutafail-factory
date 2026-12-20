@@ -21,6 +21,7 @@ MAX_WORDS = 8                      # سطرٌ يُقرأ في لمحة على ا
 FONT = os.environ.get('FB_FONT', 'Noto Kufi Arabic')
 # الخط من المستودع نفسه لا من النظام: بدونه يرسم libass مربعات بدل الحروف (وقع في عمّورية 2026-12-20)
 FONTS_DIR = os.environ.get('FB_FONTS_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'fonts'))
+FALLBACK_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
 DIAC = re.compile(r'[\u064B-\u0652\u0670]')
 
 
@@ -69,7 +70,10 @@ def burn(cmd: list, env: dict) -> None:
         print('libass:', l.strip())
     if r.returncode:
         print(r.stderr[-3000:]); raise SystemExit('⛔ تعذّر حفر الترجمة')
-    miss = [l for l in log if ('Glyph' in l and 'not found' in l) or 'failed to find' in l]
+    def arabic(l):   # حرفٌ عربيّ بلا خطّ = مربّعات؛ أمّا «» ونحوها فيلتمس لها libass خطّاً احتياطياً
+        m = re.search(r'Glyph 0x([0-9A-Fa-f]+) not found', l)
+        return bool(m) and (0x0600 <= int(m.group(1), 16) <= 0x06FF or 0xFB50 <= int(m.group(1), 16) <= 0xFEFF)
+    miss = [l for l in log if arabic(l) or 'failed to find' in l]
     if miss:
         raise SystemExit('⛔ الخطّ بلا حروف عربية — الترجمة ستكون مربّعات: ' + miss[0].strip())
 
@@ -83,9 +87,12 @@ def run(proj: str, outdir: str | None = None) -> list:
     esc = sub.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
     # ⛔ عمّورية 2026-12-20: على العدّاء اختار fontconfig خطّ نظامٍ بلا حروف عربية رغم fontsdir فخرجت مربّعات؛
     #    فيُعزل fontconfig في خطوط المستودع وحدها كما في الاختبار المحلّي الناجح
-    conf = os.path.join(outdir, 'fonts.conf')
+    # المسار مطلق: fontconfig يحلّ FONTCONFIG_FILE النسبيّ على مجلّد إعداده فلا يجده (عمّورية 2026-12-20)،
+    # وAmiri احتياطٌ لما ليس في الكوفي من علامات («»)
+    conf = os.path.abspath(os.path.join(outdir, 'fonts.conf'))
+    dirs = ''.join('<dir>%s</dir>' % d for d in (FONTS_DIR, FALLBACK_DIR) if os.path.isdir(d))
     open(conf, 'w', encoding='utf-8').write('<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>'
-                                            '<dir>%s</dir><cachedir>%s</cachedir></fontconfig>' % (FONTS_DIR, os.path.join(outdir, '.fc')))
+                                            '%s<cachedir>%s</cachedir></fontconfig>' % (dirs, os.path.abspath(os.path.join(outdir, '.fc'))))
     env = dict(os.environ, FONTCONFIG_FILE=conf)
     fdir = FONTS_DIR.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
     enc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '25',
