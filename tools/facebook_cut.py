@@ -11,6 +11,7 @@
 لا قصّ عموديّ للفيلم كاملاً: القصّ إلى 9:16 يبتر طرفي الخرائط، وهو ما منعه المالك.
 """
 import json
+import math
 import os
 import re
 import subprocess as sp
@@ -33,7 +34,8 @@ def ts(s: float) -> str:
 
 def chunks(text: str, a: float, b: float) -> list:
     """الكتلة تُقطّع عند علامات الوقف أولاً ثم بحدّ MAX_WORDS، وتوزَّع مدّتها على عدد الحروف."""
-    text = DIAC.sub('', text).replace('…', '،').strip()
+    # libass لا يعكس «» في السطر العربيّ فيخرج الإغلاق مقلوباً (فحص بدر 2026-12-20)؛ فتُستبدل بعلامة متناظرة
+    text = DIAC.sub('', text).replace('…', '،').replace('«', '"').replace('»', '"').strip()
     parts, cur = [], []
     for w in text.split():
         cur.append(w)
@@ -67,9 +69,12 @@ def srt(proj: str) -> str:
 FB_CRF = 28
 FB_MAX_BYTES = 100 * 1000 * 1000
 FB_CRF_CEIL = 34
+FB_STEP_RATIO = 0.8  # نسبة الحجم بعد رفع CRF درجتين (بدر: 208←161←127)
 
 
-def fit(render, path):
+def fit(render, path, dur=None):
+    """يرمّز بقاعدة المالك (CRF 28) ويرفع CRF درجتين حتى 34؛ وإن لم يكفِ السقفُ (أفلام الأرشيف الطويلة: بدر 27.8 د
+    بقي 127 م.ب عند CRF 32) فمعدّلٌ محسوب من المدّة يضمن ≤ 100 م.ب، بلا إعادة ترميزٍ لا تكفي."""
     crf = FB_CRF
     while True:
         render(crf)
@@ -77,9 +82,23 @@ def fit(render, path):
         print('📦 %s: %.1f م.ب (CRF %d)' % (os.path.basename(path), size / 1e6, crf), flush=True)
         if size <= FB_MAX_BYTES:
             return crf
-        if crf >= FB_CRF_CEIL:
-            raise SystemExit('⛔ %s أكبر من 100 م.ب حتى بـCRF %d — فيسبوك يرفضه' % (os.path.basename(path), crf))
+        # كل درجتين تُنقصان الحجم نحو الخُمس؛ فإن لم يبلغ السقفُ المطلوبَ فلا فائدة من ترميزاتٍ بينية
+        need = math.ceil(math.log(size / FB_MAX_BYTES) / math.log(1 / FB_STEP_RATIO))
+        if crf >= FB_CRF_CEIL or crf + 2 * need > FB_CRF_CEIL:
+            break
         crf += 2
+    if not dur:
+        raise SystemExit('⛔ %s أكبر من 100 م.ب حتى بـCRF %d — فيسبوك يرفضه' % (os.path.basename(path), crf))
+    kbps = max(int(FB_MAX_BYTES * 8 * 0.92 / dur / 1000) - 128, 150)
+    for _ in range(3):
+        mode = '%dk' % kbps
+        render(mode)
+        size = os.path.getsize(path)
+        print('📦 %s: %.1f م.ب (معدّل %s)' % (os.path.basename(path), size / 1e6, mode), flush=True)
+        if size <= FB_MAX_BYTES:
+            return mode
+        kbps = int(kbps * FB_MAX_BYTES / size * 0.95)
+    raise SystemExit('⛔ %s أكبر من 100 م.ب حتى بمعدّلٍ محسوب — فيسبوك يرفضه' % os.path.basename(path))
 
 
 def burn(cmd: list, env: dict) -> None:
@@ -115,19 +134,26 @@ def run(proj: str, outdir: str | None = None) -> list:
                                             '%s<cachedir>%s</cachedir></fontconfig>' % (dirs, os.path.abspath(os.path.join(outdir, '.fc'))))
     env = dict(os.environ, FONTCONFIG_FILE=conf)
     fdir = FONTS_DIR.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
-    def enc(crf):
-        return ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-r', '25',
-                '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']
+    def enc(mode):
+        # mode: عددٌ = CRF (قاعدة المالك)، أو نصّ «NNNk» = معدّلٌ محسوب للأفلام الطويلة
+        rate = ['-crf', str(mode)] if isinstance(mode, int) else ['-b:v', mode, '-maxrate', mode, '-bufsize', mode]
+        return (['-c:v', 'libx264', '-preset', 'veryfast'] + rate + ['-pix_fmt', 'yuv420p', '-r', '25',
+                '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'])
+    def small(mode, sc):
+        # بالمعدّل المحسوب (فيلم طويل) يُصغَّر الإطار إلى 720 فيبقى أوضح من 1080 بمعدّلٍ شحيح
+        return '' if isinstance(mode, int) else ',' + sc
+    dur = float(sp.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', film],
+                       capture_output=True, text=True).stdout.strip() or 0)
     wide = os.path.join(outdir, 'fb_wide.mp4')
     style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
-    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w)] + enc(crf) + [wide], env), wide)
+    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2')] + enc(crf) + [wide], env), wide, dur)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
     style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
     fc = ("[0:v]split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
-    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall)
+    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc[:-3] + small(crf, 'scale=864:1080') + '[v]', '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall, dur)
     return [wide, tall, sub]
 
 

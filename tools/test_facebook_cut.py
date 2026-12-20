@@ -34,6 +34,18 @@ class FacebookCut(unittest.TestCase):
         finally:
             fb.FB_MAX_BYTES = keep
 
+    def test_long_film_falls_back_to_computed_bitrate(self):
+        # بدر 2026-12-20: 27.8 د بقي 127 م.ب عند CRF 32 فسقط الشوط؛ الآن معدّلٌ من المدّة بعد CRF 28 مباشرة
+        d = tempfile.mkdtemp(); p = os.path.join(d, 'x.mp4'); seen = []
+        def render(mode):
+            seen.append(mode); open(p, 'wb').write(b'0' * (210 if isinstance(mode, int) else 90))
+        fb.FB_MAX_BYTES, keep = 100, fb.FB_MAX_BYTES
+        try:
+            self.assertTrue(str(fb.fit(render, p, 1667.0)).endswith('k'))
+            self.assertEqual(seen[0], 28); self.assertEqual(len(seen), 2)
+        finally:
+            fb.FB_MAX_BYTES = keep
+
     def test_tall_keeps_whole_frame(self):
         d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
         sp.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:r=25:d=2', '-f', 'lavfi', '-i', 'sine=d=2',
