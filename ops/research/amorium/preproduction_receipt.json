@@ -13,7 +13,7 @@
     "queue_items.json": "dbb1535286b1b9ca6d6d3afd58905c8f7882e3c1eaceeb0b7b7b0aae53bd075e",
     "routed_assets.json": "0e624509fc62626294ffe342f10d682bdd2ee992d97f175f8d374acaf7131c89",
     "shotlist.json": "aa34fc0dd00145968fd6b776d397858a5580d7c5e0c9e87eeca4e5327bea1e95",
-    "shots.json": "67dbddce1389ed3e5980ec17584859d26db3e5974144f180f4dcf48136a8444e",
+    "shots.json": "5f6058d13179e435977b4c63f542db60649d19c2dabf66b3187e3283018d1854",
     "style_bible.json": "51a73bc17d3c50d51f5b4e6449de4230dc82f84ef76034593c5c68bdf92d0f71",
     "claims.json": "24a75092e339b53fc720d8194848834975db8090bf91881c20bfdfad284a2f5b",
     "sfx_cues.json": "c1162bb7093efe8cba457e7aaa5a3c5921f70584de070fc31810a4aa4fec427c"
@@ -86,5 +86,5 @@
     "motion_plan": true,
     "guard_registry": true
   },
-  "at": "2026-12-19T19:03:45+00:00"
+  "at": "2026-12-20T01:47:33+00:00"
 }

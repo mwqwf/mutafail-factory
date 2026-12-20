@@ -21,7 +21,7 @@
    1920,
    1080
   ],
-  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in a thin dashed pale gold line (the frontier), not an arrow, no head with a soft dark outline, passing through these pixel points in order (745,554) → (926,472) → (1062,405) → (1197,297) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in a thin dashed pale gold line (the frontier), not an arrow, no head with a soft dark outline, passing through these pixel points in order (909,780) → (1056,702) → (1166,637) → (1275,533) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
  },
  {
   "file": "map/M01_raid.png",
@@ -29,7 +29,7 @@
    1920,
    1080
   ],
-  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in deep crimson with a soft dark outline, passing through these pixel points in order (846,308) → (1129,351) → (1164,358) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in deep crimson with a soft dark outline, passing through these pixel points in order (991,543) → (1220,585) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
  },
  {
   "file": "map/M02_a1.png",
@@ -37,7 +37,7 @@
    1920,
    1080
   ],
-  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (1792,918) → (1242,682) → (779,551) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (1755,988) → (1284,782) → (888,667) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
  },
  {
   "file": "map/M02_a2.png",
@@ -45,7 +45,7 @@
    1920,
    1080
   ],
-  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (779,551) → (765,502) → (548,144) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (888,667) → (875,625) → (690,312) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
  },
  {
   "file": "map/M02_a3.png",
@@ -53,7 +53,7 @@
    1920,
    1080
   ],
-  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (548,144) → (373,267) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (690,312) → (540,420) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
  },
  {
   "file": "cards/cmp_C01.png",
@@ -109,7 +109,7 @@
    1536,
    512
   ],
-  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «لبيت صوتا زبطريا هرقت له كأس الكرى»; second line in bold gold Kufi «ديوان أبي تمام 1/40–74»; on the left a small pill tag in dark green with white text «ثابت»"
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «لبيت صوتا زبطريا هرقت له كأس الكرى»; second line in bold gold Kufi «ديوان أبي تمام 1/40»; on the left a small pill tag in dark green with white text «ثابت»"
  },
  {
   "file": "cards/c4.png",

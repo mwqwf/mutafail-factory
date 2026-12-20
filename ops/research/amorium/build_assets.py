@@ -213,11 +213,20 @@ CARDS = {
 }
 
 # ── الخرائط الحيّة: الإحداثيات في إطار 1920×1080 (battlemap) بإسقاطٍ مستطيل: خط الطول 28–45 شرقاً، والعرض 33–41 شمالاً
-def xy(lon, lat):
-    return [round((lon - 28) / 17 * 1920), round((41 - lat) / 8 * 1080)]
-PLACES = {"عمورية": xy(31.30, 39.02), "أنقرة": xy(32.85, 39.93), "طرسوس": xy(34.90, 36.92), "الدروب": xy(34.77, 37.28),
-          "سامراء": xy(43.87, 34.20), "الرقة": xy(39.00, 35.95), "قيسارية": xy(35.49, 38.72), "زبطرة": xy(38.00, 38.40),
-          "ملطية": xy(38.31, 38.35)}
+# ⭐ معايرة كلّ خريطةٍ بمعالمها (2026-12-19): كوديكس لم يرسم القاعدتين بالإسقاط المطلوب (طول 28–45، عرض 33–41)، ولكلٍّ
+#    تأطيرٌ مختلف، فرسم الأسهم على النقاط النظرية فوقعت في غير مواضعها (غارة زبطرة على ساحل البحر الأسود، وأنقرة عند سينوب).
+#    ⇒ المواضع تُحسب لكلّ قاعدة بانحدارٍ خطّيٍّ على معالمها الظاهرة (بحيرة طوز، بحيرة وان، خليج الإسكندرونة، رأس سينوب،
+#    البوسفور، قبرص)، والبواقي نحو 20 نقطة في إطار 1920×1080.
+CAL = {"M01": (91.49, -2256.21, -130.04, 5578.22), "M02": (96.71, -2487.42, -117.92, 5021.01)}
+def xy(lon, lat, m="M02"):
+    ax, bx, ay, by = CAL[m]
+    return [round(ax * lon + bx), round(ay * lat + by)]
+GEO = {"عمورية": (31.30, 39.02), "أنقرة": (32.85, 39.93), "طرسوس": (34.90, 36.92), "الدروب": (34.77, 37.28),
+       "سامراء": (43.87, 34.20), "الرقة": (39.00, 35.95), "قيسارية": (35.49, 38.72), "زبطرة": (38.00, 38.40),
+       "ملطية": (38.31, 38.35)}
+P1 = {k: xy(*v, m="M01") for k, v in GEO.items()}
+P2 = {k: xy(*v, m="M02") for k, v in GEO.items()}
+PLACES = P2
 MAP_BASE = ("Top-down antique documentary terrain map, equirectangular, covering exactly longitude 28 to 45 east and latitude "
             "33 to 41 north: Anatolia, the Taurus mountains, the north-east corner of the Mediterranean in the south-west, the "
             "Euphrates and Tigris rivers in the south-east. Muted parchment, ochre and slate tones, soft relief shading, dark "
@@ -228,11 +237,11 @@ def route(name, pts, colour):
             "the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows "
             "the real places, then export the arrow alone. No text, no letters, no captions, no watermark." % (name, colour, " → ".join("(%d,%d)" % tuple(p) for p in pts)))
 MAP_SPEC = {
- "M01": {"engine": "remotion", "focus": PLACES["زبطرة"], "tilt": 24, "zoom": [1.05, 1.22],
+ "M01": {"engine": "remotion", "focus": P1["زبطرة"], "tilt": 24, "zoom": [1.05, 1.22],
          "layers": [{"file": "map/M01_frontier.png", "kind": "line"},
-                    {"file": "map/M01_raid.png", "kind": "arrow", "tail": PLACES["قيسارية"], "word": "فزحف", "dur": 1.8}],
-         "labels": [{"text": "زبطرة", "x": PLACES["زبطرة"][0] - 40, "y": PLACES["زبطرة"][1] - 60, "word": "زبطرة"},
-                    {"text": "ملطية", "x": PLACES["ملطية"][0] + 90, "y": PLACES["ملطية"][1] + 40}]},
+                    {"file": "map/M01_raid.png", "kind": "arrow", "tail": P1["قيسارية"], "word": "فزحف", "dur": 1.8}],
+         "labels": [{"text": "زبطرة", "x": P1["زبطرة"][0] - 40, "y": P1["زبطرة"][1] - 60, "word": "زبطرة"},
+                    {"text": "ملطية", "x": P1["ملطية"][0] + 90, "y": P1["ملطية"][1] + 40}]},
  "M02": {"engine": "remotion", "focus": PLACES["عمورية"], "tilt": 24, "zoom": [1.05, 1.18],
          "layers": [{"file": "map/M02_a1.png", "kind": "arrow", "tail": PLACES["سامراء"], "word": "ولم", "dur": 1.2},
                     {"file": "map/M02_a2.png", "kind": "arrow", "tail": PLACES["طرسوس"], "word": "ينزل", "dur": 1.2},
@@ -242,8 +251,8 @@ MAP_SPEC = {
 ASSET_ITEMS = [
  {"file": "images/M01.jpg", "size": [3344, 1882], "prompt": MAP_BASE},
  {"file": "images/M02.jpg", "size": [3344, 1882], "prompt": MAP_BASE},
- {"file": "map/M01_frontier.png", "size": [1920, 1080], "prompt": route("M01.jpg", [xy(34.6, 36.9), xy(36.2, 37.5), xy(37.4, 38.0), xy(38.6, 38.8)], "a thin dashed pale gold line (the frontier), not an arrow, no head")},
- {"file": "map/M01_raid.png", "size": [1920, 1080], "prompt": route("M01.jpg", [PLACES["قيسارية"], PLACES["زبطرة"], PLACES["ملطية"]], "deep crimson")},
+ {"file": "map/M01_frontier.png", "size": [1920, 1080], "prompt": route("M01.jpg", [xy(34.6, 36.9, "M01"), xy(36.2, 37.5, "M01"), xy(37.4, 38.0, "M01"), xy(38.6, 38.8, "M01")], "a thin dashed pale gold line (the frontier), not an arrow, no head")},
+ {"file": "map/M01_raid.png", "size": [1920, 1080], "prompt": route("M01.jpg", [P1["قيسارية"], P1["زبطرة"]], "deep crimson")},
  {"file": "map/M02_a1.png", "size": [1920, 1080], "prompt": route("M02.jpg", [PLACES["سامراء"], PLACES["الرقة"], PLACES["طرسوس"]], "warm gold")},
  {"file": "map/M02_a2.png", "size": [1920, 1080], "prompt": route("M02.jpg", [PLACES["طرسوس"], PLACES["الدروب"], PLACES["أنقرة"]], "warm gold")},
  {"file": "map/M02_a3.png", "size": [1920, 1080], "prompt": route("M02.jpg", [PLACES["أنقرة"], PLACES["عمورية"]], "warm gold")},
@@ -558,10 +567,11 @@ cards = [
  ("لبيت صوتاً زبطرياً هرقت له كأس الكرى", "ديوان أبي تمام", "1", "40–74", "ثابت", "قال أبو تمام الطائي قصيدته"),
  ("امرأة هاشمية صاحت… فأجابها وهو جالس على سريره", "الكامل في التاريخ", "6", "38", "ضعيف مشهور", "وخليفة يجيب من سريره"),
 ]
+# المدى «40–74» انقلب في الاتجاه العربيّ على بطاقة c3 ⇒ تُكتب الصفحة الأولى وحدها على البطاقة
 for i, (claim, book, vol, page, grade, voice) in enumerate(cards):
     ASSET_ITEMS.append({"file": "cards/c%d.png" % (i + 1), "size": [1536, 512], "prompt": CARD_PANEL + (
         ". Inside, right-aligned: first line in cream Naskh «%s»; second line in bold gold Kufi «%s %s/%s»; on the left a small "
-        "pill tag in %s with white text «%s»" % (bare(claim), bare(book), vol, page, "muted red" if grade == "ضعيف مشهور" else "dark green", grade))})
+        "pill tag in %s with white text «%s»" % (bare(claim), bare(book), vol, page.split("–")[0], "muted red" if grade == "ضعيف مشهور" else "dark green", grade))})
 jw("asset_items.json", ASSET_ITEMS)
 
 fp = {"runtime_s": RUNTIME, "kind": "battle",
