@@ -61,6 +61,19 @@ def srt(proj: str) -> str:
     return '\n'.join(lines)
 
 
+def burn(cmd: list, env: dict) -> None:
+    """يحفر الترجمة ويُسقط الخطوة إن لم يجد libass حروفاً عربية (مربّعات عمّورية 2026-12-20)."""
+    r = sp.run(cmd, env=env, capture_output=True, text=True)
+    log = [l for l in r.stderr.splitlines() if 'fontselect' in l or 'Glyph' in l or 'font' in l.lower() and 'error' in l.lower()]
+    for l in log[:6]:
+        print('libass:', l.strip())
+    if r.returncode:
+        print(r.stderr[-3000:]); raise SystemExit('⛔ تعذّر حفر الترجمة')
+    miss = [l for l in log if ('Glyph' in l and 'not found' in l) or 'failed to find' in l]
+    if miss:
+        raise SystemExit('⛔ الخطّ بلا حروف عربية — الترجمة ستكون مربّعات: ' + miss[0].strip())
+
+
 def run(proj: str, outdir: str | None = None) -> list:
     outdir = outdir or os.path.join(proj, 'facebook')
     os.makedirs(outdir, exist_ok=True)
@@ -68,19 +81,25 @@ def run(proj: str, outdir: str | None = None) -> list:
     sub = os.path.join(outdir, 'fb.ar.srt')
     open(sub, 'w', encoding='utf-8').write(srt(proj))
     esc = sub.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
+    # ⛔ عمّورية 2026-12-20: على العدّاء اختار fontconfig خطّ نظامٍ بلا حروف عربية رغم fontsdir فخرجت مربّعات؛
+    #    فيُعزل fontconfig في خطوط المستودع وحدها كما في الاختبار المحلّي الناجح
+    conf = os.path.join(outdir, 'fonts.conf')
+    open(conf, 'w', encoding='utf-8').write('<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>'
+                                            '<dir>%s</dir><cachedir>%s</cachedir></fontconfig>' % (FONTS_DIR, os.path.join(outdir, '.fc')))
+    env = dict(os.environ, FONTCONFIG_FILE=conf)
     fdir = FONTS_DIR.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
     enc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '25',
            '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart']
     wide = os.path.join(outdir, 'fb_wide.mp4')
     style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
-    sp.run([FF, '-v', 'error', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w)] + enc + [wide], check=True)
+    burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w)] + enc + [wide], env)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
     style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
     fc = ("[0:v]split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
-    sp.run([FF, '-v', 'error', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc + [tall], check=True)
+    burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc + [tall], env)
     return [wide, tall, sub]
 
 
