@@ -2,7 +2,7 @@
   "inputs": {
     "script.md": "6e4018dfa5af79985e586d5dd8266e570a5ee8e0c31faff050a03e0ed19fd6e0",
     "blocks.json": "5336d68c3fc37aa738781b021c532e306d05fe1e98766e3a2807106350deff36",
-    "publish.json": "ba0836e77a0287eb61d8311c5d143f8c7499cfa87586cb861f4639954eabad7c",
+    "publish.json": "4136eda8d23915098ae23af9ecf07bdb076d78a8500282acee0e2e926367cf54",
     "thumbs.json": "0a71d74a974f754eb5e02468ca11e1d169ecbfbcd1772f7b3fc6b1364a475d2b",
     "titles.json": "92242efe3c3a68c122346f1a321bd79cce5bd9278586095a4090ec2fbc85fd15",
     "lexical_review.json": "5cf7e753a0ad348ff6307b56dd5ff914f7c0567e30e725a4a508fd58c19820b0",
@@ -57,7 +57,7 @@
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
     "../ops/state/sfx_openings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
   },
-  "passed": true,
+  "passed": false,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -82,10 +82,10 @@
     "sources_in_description": true,
     "publish_plan": true,
     "voice_lock": true,
-    "production_approval": true,
+    "production_approval": false,
     "montage_assets": true,
     "motion_plan": true,
     "guard_registry": true
   },
-  "at": "2026-12-20T10:53:48+00:00"
+  "at": "2026-12-20T11:42:10+00:00"
 }
