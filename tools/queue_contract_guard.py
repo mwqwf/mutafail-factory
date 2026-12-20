@@ -10,6 +10,8 @@
   Q3 ثلاث مصغرات بالضبط (`thumbs.json`): لكل واحدة فكرة، ودليل نجاح من وصفة القناة (بندان على الأقل)، وصورة مصدر في الطابور،
      وأمر ChatGPT فيه المقاس والنص حرفيًّا؛ نصها ≤ 4 كلمات و≤ 3 في السطر بلا تشكيل ولا شارة حلقة؛ والأفكار والنصوص مختلفة
      فيما بينها وعن كل مصغرات السجل (لا انطباع قالب).
+  Q5 أمر كوديكس دفعة واحدة (أمر المالك 2026-12-20): كل بطاقة يطلبها المونتاج — ومنها عناوين الفصول من `sections.json` —
+     لها بند في `queue_items.json` أو `asset_items.json` أو `cards.json`، فلا يُكتشف ناقص في المونتاج (عمّورية: عشرة عناوين).
   Q4 ثلاثة عناوين بالضبط (`titles.json`): مختلفة، ≤ 50 حرفًا، بلا علامة قالب ولا كلمة إطار ولا نفي، وبعيدة عن عناوين السجل
      وعن بعضها.
 
@@ -167,6 +169,31 @@ def check_titles(pairs: list[dict], films: list[dict]) -> None:
                 raise Blocked("Q4", "العنوانان متشابهان: «%s» و«%s»" % (a, b))
 
 
+def needed_cards(proj: Path) -> dict[str, str]:
+    """البطاقات التي سيطلبها kinetic في المونتاج: لقطات غير الخرائط (الخرائط يرسمها محرّكها) وعنوان أول لقطة في كل فصل."""
+    import cards
+    texts = {b["id"]: b["text"] for b in _load(proj, "blocks.json", [])}
+    secs = _load(proj, "sections.json", [])
+    first = {x["id"]: x["title"] for x in secs[1:]}
+    need = {}
+    for s in _load(proj, "shots.json", []):
+        ch = first.pop(s["blocks"][0]) if s.get("blocks") and s["blocks"][0] in first else None
+        if s.get("map"):
+            continue
+        for c in cards.shot_cards(s, texts, ch):
+            need["cards/%s.png" % c["key"]] = c.get("text") or ""
+    return need
+
+
+def check_cards(proj: Path, items: list[dict]) -> None:
+    have = {i.get("file") for i in items}
+    have |= {i.get("file") for i in _load(proj, "asset_items.json", [])}
+    have |= {c.get("file") for c in (_load(proj, "cards.json", {}) or {}).values()}
+    gone = sorted(f for f in needed_cards(proj) if f not in have)
+    if gone:
+        raise Blocked("Q5", "بطاقات يطلبها المونتاج بلا أمر لكوديكس (tools/cards.py): " + " · ".join(gone[:12]))
+
+
 def check_project(proj, registry: Path = REGISTRY) -> None:
     proj = Path(proj)
     items = _load(proj, "queue_items.json")
@@ -178,6 +205,7 @@ def check_project(proj, registry: Path = REGISTRY) -> None:
     check_coverage(items, shots, routed)
     check_thumbs(_load(proj, "thumbs.json").get("thumbs") or [], {_stem(i["file"]) for i in items}, films)
     check_titles(_load(proj, "titles.json").get("pairs") or [], films)
+    check_cards(proj, items)
 
 
 def main(argv=None) -> int:

@@ -94,6 +94,20 @@ class QueueContractTests(unittest.TestCase):
                             encoding="utf-8")
         self.blocked("Q3")
 
+    def test_chapter_card_without_codex_order_is_blocked(self):
+        """عمّورية 2026-12-20: عناوين الفصول لم يُطلب لها بطاقات فلم يُعرف إلا في المونتاج ⇒ أمر كوديكس دفعة واحدة."""
+        over = dict(shots=None)
+        over["shots.json"] = [{"id": "S1", "file": "A", "blocks": ["d_001"]}, {"id": "S2", "file": "M01"},
+                              {"id": "S3", "file": "A", "blocks": ["d_002"]}]
+        over["blocks.json"] = [{"id": "d_001", "text": "أول"}, {"id": "d_002", "text": "ثان"}]
+        over["sections.json"] = [{"id": "d_001", "title": "البداية"}, {"id": "d_002", "title": "الفصل الثاني"}]
+        del over["shots"]
+        self.blocked("Q5", **over)
+        import cards
+        key = cards.shot_cards({"id": "S3", "blocks": ["d_002"]}, {"d_002": "ثان"}, "الفصل الثاني")[0]["key"]
+        over["asset_items.json"] = [{"file": "cards/%s.png" % key}]
+        self.check(**over)
+
     def test_titles_rules(self):
         good = ["عمرو بن عبد ود يعبر الخندق فيخرج إليه علي وحده", "فارس قريش يقتحم الخندق وينادي من يبارز",
                 "مبارزة علي بن أبي طالب وعمرو بن ود في الخندق"]
