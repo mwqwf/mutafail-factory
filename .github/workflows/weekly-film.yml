@@ -144,6 +144,8 @@ jobs:
       #    كان إيصال ما قبل الإنتاج لا يُطلب إلا في النشر المختوم، فظهرت 13 مخالفة من 17 في «الكهف» بعد التوليد والمونتاج.
       #    الإيصال المطابق يكفي؛ وإن غاب أو تغيّر النص تُشغَّل البوابة هنا وتكتبه في الحالة فيصل إلى حمولة النشر.
       - name: ⓪ بوابة ما قبل الإنتاج والأقفال الرسمية (قبل أي توليد)
+        # مرحلة facebook لا تولّد شيئاً (فيلمٌ معتمد منشور تُعاد صياغته)، فلا تُطلب لأفلام الأرشيف إيصالاتٌ لم تكن في زمنها
+        if: env.STAGE != 'facebook'
         run: |
           set -euo pipefail
           python tools/locks.py audio proj --slug "$SLUG" --model "$TTS_MODEL"
@@ -406,12 +408,29 @@ jobs:
       - name: ④ج مرحلة facebook — الفيلم المعتمد من <slug>-out وأزمنة كتله، بلا مونتاج
         # لإعادة نسختي فيسبوك وحدهما (عمّورية 2026-12-20: ترجمة بمربّعات لغياب الخط) دون إعادة المونتاج ولا رفع الحالة
         if: env.STAGE == 'facebook' || env.STAGE == 'payload'
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-          gh release download "$SLUG-out" -R "$GITHUB_REPOSITORY" -p film_full.mp4 -D /tmp/ff --clobber
-          mv /tmp/ff/film_full.mp4 proj/film.mp4
-          MONT_BT_ONLY=1 SKIP_CLIP_POLICY=1 python tools/mont_hybrid.py proj 0.30
+          # الفيلم: film_full.mp4 من <slug>-out، وإلا (أفلام الأرشيف المنشورة: بدر والزلاقة 2026-12-20) من حمولة النشر المختومة
+          if gh release download "$SLUG-out" -R "$GITHUB_REPOSITORY" -p film_full.mp4 -D /tmp/ff --clobber 2>/dev/null; then
+            mv /tmp/ff/film_full.mp4 proj/film.mp4
+          else
+            mkdir -p /tmp/pl && ( cd /tmp/pl && gh release download "$SLUG-payload" -R "$GITHUB_REPOSITORY" --clobber \
+              && sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c SHA256SUMS \
+              && cat $(awk '{print $2}' SHA256SUMS | grep '^part_' | sort) > payload.enc && rm part_* )
+            bash tools/unseal.sh /tmp/pl /tmp/plp && mv /tmp/plp/film.mp4 proj/film.mp4 && rm -rf /tmp/pl /tmp/plp
+          fi
+          MONT_BT_ONLY=1 SKIP_CLIP_POLICY=1 SFX_LEGACY=1 python tools/mont_hybrid.py proj 0.30
           test -s proj/film_bt.json
+          # الأزمنة يجب أن تطابق الفيلم نفسه (افتتاحيةٌ أو وقفاتٌ غائبة تُزيح الترجمة كلّها) — فرقٌ فوق 3٪ يُسقط
+          python - <<'PY'
+          import json, subprocess
+          end = max(b for a, b in json.load(open('proj/film_bt.json')).values())
+          dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'proj/film.mp4']))
+          print('أزمنة الكتل تنتهي عند %.1f ث والفيلم %.1f ث' % (end, dur))
+          assert abs(dur - end) <= 0.03 * dur, 'أزمنة الكتل لا تطابق الفيلم — الترجمة ستنزاح'
+          PY
           # payload: حمولة النشر وحدها من الفيلم المعتمد (فصول يوتيوب من مدد الصوت كالمونتاج)
           if [ "$STAGE" = payload ]; then [ -f proj/sections.json ] && python tools/chapters.py proj proj/sections.json 0.30; fi
 
