@@ -62,6 +62,26 @@ def srt(proj: str) -> str:
     return '\n'.join(lines)
 
 
+# ⭐ قاعدة المالك 2026-12-20: ترميز نسخ فيسبوك H.264 ‏CRF 28 ‏veryfast ‏AAC 128k ‏+faststart، والملف ≤ 100 م.ب
+#    (رفض فيسبوك 148 و200 م.ب وقبل 103؛ وعمّورية 4:5 خرجت 84.5 م.ب من 358). إن زاد رُفع CRF درجتين حتى 34 ثم يُسقط.
+FB_CRF = 28
+FB_MAX_BYTES = 100 * 1000 * 1000
+FB_CRF_CEIL = 34
+
+
+def fit(render, path):
+    crf = FB_CRF
+    while True:
+        render(crf)
+        size = os.path.getsize(path)
+        print('📦 %s: %.1f م.ب (CRF %d)' % (os.path.basename(path), size / 1e6, crf), flush=True)
+        if size <= FB_MAX_BYTES:
+            return crf
+        if crf >= FB_CRF_CEIL:
+            raise SystemExit('⛔ %s أكبر من 100 م.ب حتى بـCRF %d — فيسبوك يرفضه' % (os.path.basename(path), crf))
+        crf += 2
+
+
 def burn(cmd: list, env: dict) -> None:
     """يحفر الترجمة ويُسقط الخطوة إن لم يجد libass حروفاً عربية (مربّعات عمّورية 2026-12-20)."""
     r = sp.run(cmd, env=env, capture_output=True, text=True)
@@ -95,18 +115,19 @@ def run(proj: str, outdir: str | None = None) -> list:
                                             '%s<cachedir>%s</cachedir></fontconfig>' % (dirs, os.path.abspath(os.path.join(outdir, '.fc'))))
     env = dict(os.environ, FONTCONFIG_FILE=conf)
     fdir = FONTS_DIR.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
-    enc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '25',
-           '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart']
+    def enc(crf):
+        return ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-r', '25',
+                '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']
     wide = os.path.join(outdir, 'fb_wide.mp4')
     style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
-    burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w)] + enc + [wide], env)
+    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w)] + enc(crf) + [wide], env), wide)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
     style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
     fc = ("[0:v]split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
-    burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc + [tall], env)
+    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc, '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall)
     return [wide, tall, sub]
 
 

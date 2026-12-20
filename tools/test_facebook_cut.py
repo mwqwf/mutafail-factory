@@ -19,6 +19,21 @@ class FacebookCut(unittest.TestCase):
         src = open(fb.__file__, encoding='utf-8').read()
         self.assertEqual(src.count("fontsdir='%s'"), 2)
 
+    def test_owner_encoding_rule_and_size_cap(self):
+        # قاعدة المالك 2026-12-20: CRF 28 وveryfast وAAC 128k و+faststart، والملف ≤ 100 م.ب وإلا يُرفع CRF
+        src = open(fb.__file__, encoding='utf-8').read()
+        for k in ("'veryfast'", "'128k'", "'+faststart'"):
+            self.assertIn(k, src)
+        self.assertEqual((fb.FB_CRF, fb.FB_MAX_BYTES), (28, 100 * 1000 * 1000))
+        d = tempfile.mkdtemp(); p = os.path.join(d, 'x.mp4'); seen = []
+        def render(crf):
+            seen.append(crf); open(p, 'wb').write(b'0' * (150 if crf < 32 else 50))
+        fb.FB_MAX_BYTES, keep = 100, fb.FB_MAX_BYTES
+        try:
+            self.assertEqual(fb.fit(render, p), 32); self.assertEqual(seen, [28, 30, 32])
+        finally:
+            fb.FB_MAX_BYTES = keep
+
     def test_tall_keeps_whole_frame(self):
         d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
         sp.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:r=25:d=2', '-f', 'lavfi', '-i', 'sine=d=2',
