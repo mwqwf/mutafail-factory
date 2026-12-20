@@ -498,7 +498,8 @@ def main():
     if yt_policy_guard.owner_skip_active(PROJ):
         # أمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: لا ملفات إجازة في الحمولة؛
         # الهوية من ثابت القناة نفسه، ويبقى تحقق «القناة هي الحكايات حصرًا» أسفل هذا السطر عاملًا.
-        _c = "hikayat" if _kahf else json.load(io.open(P("production_review.json"), encoding="utf-8")).get("channel", "history")
+        # حمولة النشر لا تحمل production_review.json؛ القناة من حقل channel في ملفّ الزناد (YT_CHANNEL من السير)
+        _c = "hikayat" if _kahf else os.environ.get("YT_CHANNEL", "history")
         approval = {"channel": _c, "channel_id": production_review.CHANNELS[_c]}
         if not _kahf and os.environ.get("PRIVATE_ALL") != "1":
             raise SystemExit("⛔ تجاوز المالك لغير الكهف خاصّ حصراً (private_all) — لا رفع")
