@@ -267,8 +267,13 @@ def rule_errors(cues: list[dict], spans: list, by: dict) -> list[str]:
 
 # ── الاختيار والتصيير ────────────────────────────────────────────────────────────────────────────
 def manifest() -> dict:
-    p = os.path.join(SFX_DIR, 'manifest.json')
-    return json.load(open(p, encoding='utf-8'))['files'] if os.path.exists(p) else {}
+    """قياسات مكتبة CC0 (manifest.json) والأرشيف الاحترافي المختوم (pro_index.json — أمر المالك 2026-12-21)."""
+    out = {}
+    for name in ('pro_index.json', 'manifest.json'):
+        p = os.path.join(SFX_DIR, name)
+        if os.path.exists(p):
+            out.update(json.load(open(p, encoding='utf-8')).get('files') or {})
+    return out
 
 
 def pick_files(cues: list[dict], spans: list, sfx_dir: str = SFX_DIR, man: dict | None = None) -> list:

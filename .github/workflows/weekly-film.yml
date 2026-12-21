@@ -382,6 +382,21 @@ jobs:
               || echo "⚠️ تعذّر تثبيت Remotion — ترجع الخرائط إلى battlemap"
           fi
 
+      - name: ④٠ الأرشيف الاحترافي للمؤثّرات (sfx-pro مختوم — أمر المالك 2026-12-21)
+        if: env.STAGE != 'audio' && env.STAGE != 'clips' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook' && env.STAGE != 'payload'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: |
+          # الملفات تُفكّ في assets/sfx بجوار مكتبة CC0 فيراها المونتاج كأيّ مؤثّر؛ ولا تُودَع (الرخصة تمنع إعادة التوزيع)
+          if gh release download sfx-pro -R "$GITHUB_REPOSITORY" -D /tmp/sfxpro --clobber 2>/dev/null; then
+            ( cd /tmp/sfxpro && sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c --quiet SHA256SUMS && cat part_* > payload.enc && rm part_* )
+            bash tools/unseal.sh /tmp/sfxpro "$PWD/assets/sfx" && rm -rf /tmp/sfxpro
+            echo "🔊 الأرشيف الاحترافي: $(ls assets/sfx/*_p*.ogg | wc -l) مقطعاً"
+          else
+            echo "⚠️ لا إصدار sfx-pro بعد — المونتاج بمكتبة CC0 وحدها"
+          fi
+
       - name: ④ المونتاج الهجين والمؤثّرات والشورتات
         # clips = تحريكٌ فقط ثم حفظُ المقاطع لفحصها قبل المونتاج (أمر المالك 2026-09-27)
         if: env.STAGE != 'audio' && env.STAGE != 'clips' && env.STAGE != 'visuals' && env.STAGE != 'preview' && env.STAGE != 'facebook' && env.STAGE != 'payload'
