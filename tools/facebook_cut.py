@@ -47,7 +47,11 @@ def chunks(text: str, a: float, b: float) -> list:
     out, t = [], a
     for p in parts:
         d = (b - a) * len(p) / tot
-        out.append((t, t + d, p.strip(' ،')))
+        q = p.strip(' ،')
+        if q:
+            out.append((t, t + d, q))
+        elif out:  # جزءٌ من علامة وقفٍ وحدها («…» إسلام خالد 2026-12-21) يُضمّ إلى ما قبله لا سطراً فارغاً
+            out[-1] = (out[-1][0], t + d, out[-1][2])
         t += d
     return out
 

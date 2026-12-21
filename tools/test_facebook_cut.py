@@ -55,6 +55,8 @@ class FacebookCut(unittest.TestCase):
         out = fb.srt(d)
         self.assertIn('00:00:00,000 -->', out); self.assertIn('--> 00:09:19,466', out)
         self.assertFalse(fb.DIAC.search(out)); self.assertNotIn('«', out)
+        self.assertEqual(fb.chunks('…', 1.0, 2.0), [])
+        self.assertTrue(all(t for _, _, t in fb.chunks('قال خالد … …', 0.0, 3.0)))
 
     def test_tall_keeps_whole_frame(self):
         d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
