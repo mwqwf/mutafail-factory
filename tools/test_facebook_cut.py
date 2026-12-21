@@ -64,7 +64,10 @@ class FacebookCut(unittest.TestCase):
                 '-shortest', '-c:v', 'libx264', '-c:a', 'aac', os.path.join(d, 'film.mp4')], check=True)
         json.dump([{'id': 'd_001', 'text': 'نَصٌّ قَصِيرٌ'}], open(os.path.join(d, 'blocks.json'), 'w'), ensure_ascii=False)
         json.dump({'d_001': [0.1, 1.8]}, open(os.path.join(d, 'film_bt.json'), 'w'))
-        wide, tall, srt = fb.run(d)
+        out = fb.run(d)
+        # أمر المالك 2026-12-21: نسخة 4:5 وحدها افتراضاً، بلا عريضة
+        self.assertFalse(any(f.endswith('fb_wide.mp4') for f in out))
+        tall, srt = out
         o = sp.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', tall],
                    capture_output=True, text=True).stdout.strip()
         self.assertEqual(o, '1080,1350')

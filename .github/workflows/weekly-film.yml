@@ -529,10 +529,10 @@ jobs:
           python tools/facebook_cut.py proj fb
           gh release view "$SLUG-facebook" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$SLUG-facebook" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $SLUG" \
-              --notes "نسختا فيسبوك: fb_wide.mp4 (عريضة) وfb_4x5.mp4 (للهاتف، الإطار كاملاً). خاصّ — مسوّدة."
-          up=0; for i in 1 2 3; do gh release upload "$SLUG-facebook" fb/fb_wide.mp4 fb/fb_4x5.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
-          [ "$up" = 1 ] || { echo "::error::لم تُرفع نسختا فيسبوك"; exit 1; }
-          echo "✅ نسختا فيسبوك: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $SLUG»)"
+              --notes "نسخة فيسبوك 4:5 (fb_4x5.mp4، الإطار كاملاً) وحدها بأمر المالك 2026-12-21. خاصّ — مسوّدة."
+          up=0; for i in 1 2 3; do gh release upload "$SLUG-facebook" fb/fb_4x5.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
+          [ "$up" = 1 ] || { echo "::error::لم تُرفع نسخة فيسبوك"; exit 1; }
+          echo "✅ نسخة فيسبوك 4:5: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $SLUG»)"
 
       - name: ⑥ حمولة النشر المختومة (لـ sealed-publish.yml بعد المراجعة)
         if: env.STAGE != 'audio' && env.STAGE != 'facebook' && hashFiles('proj/film.mp4') != ''

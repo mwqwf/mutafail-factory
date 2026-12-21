@@ -3,7 +3,8 @@
 
 الاستعمال: python3 tools/facebook_cut.py <proj> [outdir]
 يكتب في outdir (افتراضياً <proj>/facebook):
-  fb_wide.mp4  1920×1080 كما هو (فيسبوك يقبل الطويل العريض، والإعلانات الوسطى فوق 3 دقائق)، بترجمة محفورة.
+  ⭐ أمر المالك 2026-12-21: «يكفي نسخة 4:5 من الآن فصاعداً بدلاً من نسختين» ⇒ fb_4x5.mp4 وحدها افتراضاً.
+  fb_wide.mp4  (لا يُصنع إلا بـFB_WIDE=1) 1920×1080 كما هو، بترجمة محفورة.
   fb_4x5.mp4   1080×1350 للتمرير في الهاتف: الإطار العريض **كاملاً** في الوسط بلا قصّ (الخرائط والبطاقات سليمة)،
                وما فوقه وتحته من الإطار نفسه مموّهاً، والترجمة في الشريط السفليّ خارج الصورة فلا تحجب شيئاً.
   fb.ar.srt    الترجمة مقطّعة جملاً قصيرة على أزمنة الكتل في الفيلم نفسه (film_bt.json من mont_hybrid).
@@ -175,9 +176,10 @@ def run(proj: str, outdir: str | None = None) -> list:
         return '' if isinstance(mode, int) else ',' + sc
     dur = float(sp.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', film],
                        capture_output=True, text=True).stdout.strip() or 0)
-    wide = os.path.join(outdir, 'fb_wide.mp4')
+    wide = os.path.join(outdir, 'fb_wide.mp4') if os.environ.get('FB_WIDE') == '1' else None
     style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
-    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2')] + enc(crf) + [wide], env), wide, dur)
+    if wide:
+        fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2')] + enc(crf) + [wide], env), wide, dur)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
     style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
@@ -185,7 +187,7 @@ def run(proj: str, outdir: str | None = None) -> list:
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
     fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc[:-3] + small(crf, 'scale=864:1080') + '[v]', '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall, dur)
-    return [wide, tall, sub]
+    return [f for f in (wide, tall, sub) if f]
 
 
 if __name__ == '__main__':
