@@ -48,5 +48,17 @@ jobs:
           git config user.email "factory@mutafail.local"
           git add assets/sfx
           git commit -qm "🔊 مؤثرات جديدة مفحوصة (CC0) من توسيع 2026-12-19"
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          # خيبر 2026-12-21: شوط طويل (ساعات) يتعارض مع إيداعات الجلسة في manifest.json فضاع مقبوله.
+          # الدمج لا إعادة الأساس: LICENSES.md يُدمج اتحاداً (.gitattributes)، وmanifest.json يُعاد بناؤه بعد الدمج.
+          for i in 1 2 3; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            if ! git merge -q --no-edit FETCH_HEAD; then
+              bad=$(git diff --name-only --diff-filter=U)
+              if [ "$bad" = "assets/sfx/manifest.json" ]; then
+                git checkout --theirs assets/sfx/manifest.json && python tools/sfx_library.py build >/dev/null \
+                  && python tools/sfx_library.py check && git add assets/sfx/manifest.json && git commit -q --no-edit
+              else echo "::error::تعارض في $bad"; git merge --abort; exit 1; fi
+            fi
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5
+          done
           exit 1

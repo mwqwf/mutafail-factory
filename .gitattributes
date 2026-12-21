@@ -2,3 +2,4 @@
 *.pem -text
 *.jpg binary
 *.mp4 binary
+assets/sfx/LICENSES.md merge=union
