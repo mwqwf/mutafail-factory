@@ -35,9 +35,9 @@ jobs:
           REL=$(python3 -c "import json;print(json.load(open('assets/sfx/pro_sources.json')).get('release',''))")
           if [ -n "$REL" ]; then
             RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[]|select(.tag_name==\"$REL\")|.id" | head -1)
-            [ -n "$RID" ] || { echo "::error::لا إصدار $REL"; exit 1; }
+            if [ -z "$RID" ]; then echo "::notice::لا إصدار $REL بعد — لا عمل"; echo "zips=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
             Z=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --jq '[.[]|select(.name|test("\\.zip$";"i"))|{id:("r\(.id)"),asset:.id,name:.name}]')
-            echo "$Z" | python3 -c "import json,sys;z=json.load(sys.stdin);print('حزم:',len(z));[print(' ',x['name']) for x in z];sys.exit(0 if z else 1)"
+            echo "$Z" | python3 -c "import json,sys;z=json.load(sys.stdin);print('حزم:',len(z));[print(' ',x['name']) for x in z]"
             echo "zips=$Z" >> "$GITHUB_OUTPUT"
           else
             echo "zips=$(python3 tools/sfx_pro.py sources)" >> "$GITHUB_OUTPUT"
@@ -45,6 +45,7 @@ jobs:
 
   pick:
     needs: list
+    if: needs.list.outputs.zips != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -89,7 +90,7 @@ jobs:
 
   merge:
     needs: [list, pick]
-    if: always()
+    if: always() && needs.list.outputs.zips != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
