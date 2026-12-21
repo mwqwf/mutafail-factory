@@ -17,7 +17,7 @@
     "shots.json": "9daae5458aaa4edf273f4f9902faeb88c644c34dbca479d687204d9ffb2d6921",
     "style_bible.json": "cf67b5f5bb3e96e136271154dce285cf64821a1736a2095d7a0866c48b1aee09",
     "claims.json": "d212599534779848c91cb0123903262d9f433816e86992035e70b057b2aeb269",
-    "sfx_cues.json": "abc5dc283012e7c6a0faf5a3ea47d58c238e3884af2e66c0d9c17936c187c4e2"
+    "sfx_cues.json": "2f69f9d0c8100b2c44dcb4451c419c0962d4de9f0b95048aec39a993c01f11dd"
   },
   "tools": {
     "preproduction_gate.py": "f3683171e82bd87f1bccae39d6d8c56594f9d76cf1c1197161a997b6f489a2e6",
@@ -51,7 +51,7 @@
     "honorifics_spoken_guard.py": "956c5dd85bf9e10edd084b7db25a37997e0cc03c27a03ef7ffd32b2979aeee17",
     "asset_uniqueness_guard.py": "6bb0b091d9ea7df559e2000367804a9065d9e495d9c29f85fff1f836c2710c1c",
     "asset_index.py": "d2053e0480fafb641c8863664ae357ad0d9286869b69b4cf9c544d2c3753d187",
-    "sfx_cues.py": "a7e9f92087da6247e6320d03770d5d2de32d68528e52d1c9f8fea600e185e0f1",
+    "sfx_cues.py": "6d82eb664f52cd01f20e7d4264dec4e39cdbeb790e2dd1ab573f2d61af58acd6",
     "sfx_opening.py": "2c16fdc4ee9c41c5cc7f282ab06a13598cb5cf7534ad5dd810c494137a7df78d",
     "locks.py": "ec7704d3032c4f86f32b2aadd8acf9e1941ace9e4de32079becdc23c6365685b",
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
@@ -88,5 +88,5 @@
     "motion_plan": true,
     "guard_registry": true
   },
-  "at": "2026-12-21T14:04:10+00:00"
+  "at": "2026-12-21T15:13:28+00:00"
 }
