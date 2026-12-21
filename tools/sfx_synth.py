@@ -99,12 +99,32 @@ def rumble(dur=12.0, lo=22.0, hi=95.0, seed=2):
     return _norm(y, -3.0)
 
 
+def boom(dur=4.5, lo=24.0, hi=120.0, seed=5):
+    """ضربةٌ سينمائية مهيبة (أمر المالك 2026-12-21): ارتطامٌ عميق تحت 120 هرتز بذيلٍ طويل يتلاشى كهزّة أرض،
+    وطبقةُ تشقّقٍ خافتة في أوّله. ضجيجٌ مرشَّح بحزمةٍ عريضة لا موجةٌ جيبية، فلا نغمة ولا طبل (tonal_gate)."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    body = _fft_band(rng.normal(0, 1, n), lo, hi) * np.exp(-t / (dur * 0.28))
+    air = _fft_band(rng.normal(0, 1, n), 140.0, 900.0) * np.exp(-t / 0.35) * 0.30
+    crack = rng.normal(0, 1, n) * np.exp(-t / 0.012)
+    crack = crack - _lowpass(crack, 1200.0)
+    y = body * 3.0 + air + 0.35 * crack
+    att = int(0.004 * SR)
+    y[:att] *= np.linspace(0, 1, att)
+    fade = int(0.8 * SR)
+    y[-fade:] *= np.linspace(1, 0, fade)
+    return _norm(y, -1.5)
+
+
 LIBRARY = {  # ملفّات المكتبة المولَّدة: الاسم ⇒ (الدالّة، الوسائط). تنوّع البذور والأطوال يمنع تكرار الأذن نفسها
     'impact_1': (thud, (0.9, 21)), 'impact_2': (thud, (1.2, 22)), 'impact_3': (thud, (0.7, 23)), 'impact_4': (thud, (1.5, 24)),
     'whoosh_1': (whoosh, (0.55, 380, 2800, 31)), 'whoosh_2': (whoosh, (1.15, 180, 1300, 32)),
     'whoosh_3': (whoosh, (0.8, 260, 2000, 33)), 'whoosh_4': (whoosh, (1.6, 150, 900, 34)),
     'rumble_1': (rumble, (14.0, 22.0, 95.0, 41)), 'rumble_2': (rumble, (18.0, 28.0, 140.0, 42)),
     'rumble_3': (rumble, (12.0, 20.0, 70.0, 43)),
+    'boom_1': (boom, (4.5, 24.0, 120.0, 51)), 'boom_2': (boom, (6.0, 26.0, 160.0, 52)),
+    'boom_3': (boom, (3.5, 30.0, 150.0, 53)), 'boom_4': (boom, (5.0, 28.0, 180.0, 54)),
 }
 
 

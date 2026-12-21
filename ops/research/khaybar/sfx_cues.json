@@ -7,169 +7,689 @@
  "cues": [
   {
    "id": "c01",
-   "block": "d_002",
-   "event": "fire",
-   "why": "الافتتاح على معسكر لا ينام: نار خافتة وهمس",
-   "visual": "نيران المعسكر ليلاً أمام الحصون",
-   "dur": 8,
-   "level": -26
+   "block": "d_001",
+   "event": "night",
+   "why": "الافتتاح: ليل ثقيل حول خيمة",
+   "visual": "ليل المعسكر أمام الحصون السود",
+   "dur": 6,
+   "level": -25
   },
   {
    "id": "c02",
-   "block": "d_007",
-   "event": "crowd",
-   "why": "همس الرجال حول النار",
-   "anchor": "يدوكون",
-   "level": -26
+   "block": "d_001",
+   "event": "tent",
+   "why": "قماش الخيمة في الريح",
+   "anchor": "خيمته"
   },
   {
    "id": "c03",
-   "block": "d_010",
-   "event": "gallop",
-   "why": "اللاحق بالجيش",
-   "anchor": "فلحق"
+   "block": "d_002",
+   "event": "fire",
+   "why": "جيش لا ينام حول النار",
+   "visual": "نيران المعسكر بين الخيام",
+   "dur": 9,
+   "level": -24
   },
   {
    "id": "c04",
-   "block": "d_011",
-   "event": "marching",
-   "why": "مسير الجيش",
-   "anchor": "جيش",
-   "dur": 4
+   "block": "d_003",
+   "event": "boom",
+   "why": "كشف الحصون السود: الضربة المهيبة الأولى",
+   "anchor": "حصون"
   },
   {
    "id": "c05",
-   "block": "d_013",
-   "event": "footsteps",
-   "why": "خطى الزراع صباحاً",
-   "anchor": "بمساحيهم"
+   "block": "d_004",
+   "event": "whoosh",
+   "why": "ظهور مرحب على الباب",
+   "anchor": "مرحب"
   },
   {
    "id": "c06",
+   "block": "d_005",
+   "event": "sword_clash",
+   "why": "السيف الذي ارتد",
+   "anchor": "فارتد"
+  },
+  {
+   "id": "c07",
+   "block": "d_007",
+   "event": "crowd",
+   "why": "همس الرجال طوال الليل",
+   "anchor": "يدوكون",
+   "dur": 7,
+   "level": -25
+  },
+  {
+   "id": "c08",
+   "block": "d_008",
+   "event": "heartbeat",
+   "why": "سؤال الرجل الأرمد",
+   "anchor": "الأرمد"
+  },
+  {
+   "id": "c09",
+   "block": "d_009",
+   "event": "rumble",
+   "why": "شدّ قبل الرجوع إلى أول الطريق",
+   "visual": "سماء ثقيلة فوق المعسكر قبل الحكاية",
+   "dur": 5
+  },
+  {
+   "id": "c10",
+   "block": "d_010",
+   "event": "gallop",
+   "why": "اللاحق بالجيش على راحلته",
+   "anchor": "فلحق",
+   "dur": 6
+  },
+  {
+   "id": "c11",
+   "block": "d_011",
+   "event": "marching",
+   "why": "مسير ألف وأربعمائة",
+   "anchor": "جيش",
+   "dur": 7
+  },
+  {
+   "id": "c12",
+   "block": "d_012",
+   "event": "desert",
+   "why": "ليل الصحراء عند الوصول",
+   "anchor": "ليلا",
+   "dur": 10,
+   "level": -25
+  },
+  {
+   "id": "c13",
+   "block": "d_013",
+   "event": "birds",
+   "why": "صباح الزراع",
+   "visual": "طيور الفجر فوق النخيل",
+   "dur": 7,
+   "level": -27
+  },
+  {
+   "id": "c14",
+   "block": "d_013",
+   "event": "footsteps",
+   "why": "خطى الزراع إلى الحقول",
+   "anchor": "بمساحيهم"
+  },
+  {
+   "id": "c15",
    "block": "d_014",
    "event": "crowd",
    "why": "فزع الزراع",
    "anchor": "فصاحوا",
-   "level": -22
+   "dur": 4,
+   "level": -21
   },
   {
-   "id": "c07",
+   "id": "c16",
    "block": "d_016",
    "event": "gate",
    "why": "إغلاق باب الحصن",
    "anchor": "الأبواب"
   },
   {
-   "id": "c08",
+   "id": "c17",
+   "block": "d_017",
+   "event": "desert",
+   "why": "ريح الواحة بين الحصون",
+   "anchor": "النخيل",
+   "dur": 8,
+   "level": -26
+  },
+  {
+   "id": "c18",
+   "block": "d_018",
+   "event": "whoosh",
+   "why": "الانتقال إلى الخريطة",
+   "anchor": "النطاة"
+  },
+  {
+   "id": "c19",
+   "block": "d_019",
+   "event": "camels",
+   "why": "إبل غطفان في مضاربها",
+   "anchor": "غطفان"
+  },
+  {
+   "id": "c20",
+   "block": "d_020",
+   "event": "marching",
+   "why": "الجيش ينزل الرجيع",
+   "anchor": "الجيش",
+   "dur": 5
+  },
+  {
+   "id": "c21",
    "block": "d_021",
    "event": "hooves",
    "why": "الحس الذي سمعته غطفان خلفها",
    "anchor": "حسا"
   },
   {
-   "id": "c09",
+   "id": "c22",
+   "block": "d_022",
+   "event": "gallop",
+   "why": "غطفان ترجع على أعقابها",
+   "anchor": "فرجعوا",
+   "dur": 5
+  },
+  {
+   "id": "c23",
+   "block": "d_023",
+   "event": "wind",
+   "why": "خيبر وحدها",
+   "anchor": "وحدها",
+   "dur": 5,
+   "level": -27
+  },
+  {
+   "id": "c24",
    "block": "d_024",
-   "event": "whoosh",
-   "why": "أول سهم",
+   "event": "arrows",
+   "why": "أول السهام على الحصون",
    "anchor": "الحصار"
   },
   {
-   "id": "c10",
-   "block": "d_026",
-   "event": "rumble",
-   "why": "الرحى تهوي من أعلى الحصن",
-   "anchor": "رحى"
+   "id": "c25",
+   "block": "d_024",
+   "event": "battle",
+   "why": "الحصار حصنا بعد حصن",
+   "anchor": "الحصار",
+   "dur": 6,
+   "level": -25
   },
   {
-   "id": "c11",
+   "id": "c26",
+   "block": "d_025",
+   "event": "gate",
+   "why": "فتح حصن ناعم",
+   "anchor": "فتح"
+  },
+  {
+   "id": "c27",
+   "block": "d_026",
+   "event": "debris",
+   "why": "الرحى تهوي",
+   "anchor": "رحى",
+   "visual": "حجارة الرحى تهوي من أعلى الحصن"
+  },
+  {
+   "id": "c28",
+   "block": "d_027",
+   "event": "wind",
+   "why": "الجوع في المعسكر",
+   "anchor": "جوع",
+   "dur": 5,
+   "level": -27
+  },
+  {
+   "id": "c29",
+   "block": "d_028",
+   "event": "boom",
+   "why": "من يكسر هذا الباب: الضربة المهيبة",
+   "anchor": "يكسر"
+  },
+  {
+   "id": "c30",
    "block": "d_029",
    "event": "night",
    "why": "ليل المسير والحداء",
-   "anchor": "يحدو",
-   "dur": 8,
+   "anchor": "الليل",
+   "dur": 9,
    "level": -26
   },
   {
-   "id": "c12",
-   "block": "d_036",
-   "event": "whoosh",
-   "why": "السيف يهتز في الهواء",
-   "anchor": "يخطر"
+   "id": "c31",
+   "block": "d_029",
+   "event": "camels",
+   "why": "الإبل تسير على الحداء",
+   "anchor": "يحدو"
   },
   {
-   "id": "c13",
-   "block": "d_042",
-   "event": "impact",
-   "why": "ضربة على الترس",
-   "anchor": "ترس"
-  },
-  {
-   "id": "c14",
-   "block": "d_043",
-   "event": "sword_clash",
-   "why": "السيف الذي رجع",
-   "anchor": "سيفه"
-  },
-  {
-   "id": "c15",
-   "block": "d_059",
-   "event": "wind",
-   "why": "صمت الصباح قبل الراية",
-   "visual": "ضوء الصباح على المعسكر",
-   "dur": 6,
+   "id": "c32",
+   "block": "d_030",
+   "event": "marching",
+   "why": "خطى الجيش تحت الرجز",
+   "visual": "الجيش يسير ليلا على الحداء",
+   "dur": 9,
    "level": -28
   },
   {
-   "id": "c16",
+   "id": "c33",
+   "block": "d_032",
+   "event": "crowd",
+   "why": "الصياح في الرجز",
+   "anchor": "صيح",
+   "dur": 4,
+   "level": -25
+  },
+  {
+   "id": "c34",
+   "block": "d_035",
+   "event": "heartbeat",
+   "why": "متى يأتي يومه",
+   "anchor": "يومه"
+  },
+  {
+   "id": "c35",
+   "block": "d_036",
+   "event": "sword_draw",
+   "why": "مرحب يخرج بسيفه",
+   "anchor": "بسيفه"
+  },
+  {
+   "id": "c36",
+   "block": "d_038",
+   "event": "armor",
+   "why": "شاكي السلاح",
+   "anchor": "السلاح"
+  },
+  {
+   "id": "c37",
+   "block": "d_039",
+   "event": "battle",
+   "why": "الحرب تلتهب",
+   "anchor": "الحروب",
+   "dur": 5,
+   "level": -26
+  },
+  {
+   "id": "c38",
+   "block": "d_041",
+   "event": "footsteps",
+   "why": "عامر يبرز",
+   "anchor": "فبرز"
+  },
+  {
+   "id": "c39",
+   "block": "d_042",
+   "event": "sword_clash",
+   "why": "الضربتان",
+   "anchor": "ضربتين"
+  },
+  {
+   "id": "c40",
+   "block": "d_043",
+   "event": "impact",
+   "why": "السيف الذي رجع على صاحبه",
+   "anchor": "فرجع"
+  },
+  {
+   "id": "c41",
+   "block": "d_044",
+   "event": "crowd",
+   "why": "قول النفر",
+   "anchor": "نفر",
+   "dur": 3,
+   "level": -25
+  },
+  {
+   "id": "c42",
+   "block": "d_045",
+   "event": "wind",
+   "why": "حزن سلمة",
+   "visual": "ريح خافتة وسلمة يبكي",
+   "dur": 7,
+   "level": -28
+  },
+  {
+   "id": "c43",
+   "block": "d_048",
+   "event": "boom",
+   "why": "من يخرج إليه الآن",
+   "anchor": "الآن"
+  },
+  {
+   "id": "c44",
+   "block": "d_050",
+   "event": "night",
+   "why": "ليلة الانتظار",
+   "anchor": "الليلة",
+   "dur": 9,
+   "level": -26
+  },
+  {
+   "id": "c45",
+   "block": "d_050",
+   "event": "fire",
+   "why": "ليلة الراية",
+   "visual": "نيران المعسكر في ليلة الراية",
+   "dur": 9,
+   "level": -26
+  },
+  {
+   "id": "c46",
+   "block": "d_052",
+   "event": "tent",
+   "why": "علي في خيمته",
+   "anchor": "خيمته"
+  },
+  {
+   "id": "c47",
+   "block": "d_053",
+   "event": "crowd",
+   "why": "كل يرجوها",
+   "visual": "رجال يتطاولون حول النار",
+   "dur": 5,
+   "level": -27
+  },
+  {
+   "id": "c48",
+   "block": "d_054",
+   "event": "breath",
+   "why": "التطاول للراية",
+   "anchor": "فتساورت"
+  },
+  {
+   "id": "c49",
+   "block": "d_055",
+   "event": "whoosh",
+   "why": "الجسر إلى فيلم الخندق",
+   "anchor": "عمرو"
+  },
+  {
+   "id": "c50",
+   "block": "d_058",
+   "event": "footsteps",
+   "why": "سلمة يقود عليا",
+   "anchor": "يقوده"
+  },
+  {
+   "id": "c51",
+   "block": "d_059",
+   "event": "wind",
+   "why": "لحظة البرء",
+   "visual": "ريح الصباح الخفيفة على المعسكر",
+   "dur": 8,
+   "level": -28
+  },
+  {
+   "id": "c52",
    "block": "d_060",
-   "event": "cloth",
-   "why": "الراية تنفتح في الريح",
+   "event": "boom",
+   "why": "إعطاء الراية: الذروة",
    "anchor": "الراية"
   },
   {
-   "id": "c17",
+   "id": "c53",
+   "block": "d_060",
+   "event": "banner",
+   "why": "الراية تنفتح في الريح",
+   "anchor": "الراية",
+   "dur": 6,
+   "level": -25
+  },
+  {
+   "id": "c54",
+   "block": "d_063",
+   "event": "wind",
+   "why": "سؤال علي قبل المسير",
+   "visual": "ريح الصباح على الراية المرفوعة",
+   "dur": 10,
+   "level": -28
+  },
+  {
+   "id": "c55",
+   "block": "d_066",
+   "event": "footsteps",
+   "why": "امش ولا تلتفت",
+   "anchor": "امش"
+  },
+  {
+   "id": "c56",
+   "block": "d_067",
+   "event": "wind",
+   "why": "وقف ولم يلتفت",
+   "anchor": "وقف",
+   "dur": 3,
+   "level": -28
+  },
+  {
+   "id": "c57",
    "block": "d_070",
+   "event": "debris",
+   "why": "ركز الراية في الحجارة",
+   "anchor": "حجارة"
+  },
+  {
+   "id": "c58",
+   "block": "d_071",
+   "event": "wind",
+   "why": "من أنت",
+   "visual": "ريح فوق سور الحصن العالي",
+   "dur": 7,
+   "level": -26
+  },
+  {
+   "id": "c59",
+   "block": "d_072",
    "event": "crowd",
-   "why": "صفّان ينتظران",
-   "anchor": "الحصن",
+   "why": "صفان ينتظران",
+   "anchor": "ينتظره",
+   "dur": 4,
    "level": -24
   },
   {
-   "id": "c18",
+   "id": "c60",
+   "block": "d_073",
+   "event": "whoosh",
+   "why": "مرحب يخرج",
+   "anchor": "مرحب"
+  },
+  {
+   "id": "c61",
+   "block": "d_074",
+   "event": "armor",
+   "why": "المغفر اليماني",
+   "anchor": "مغفر"
+  },
+  {
+   "id": "c62",
+   "block": "d_078",
+   "event": "rumble",
+   "why": "الرجلان وجها لوجه",
+   "anchor": "وجها",
+   "dur": 5
+  },
+  {
+   "id": "c63",
    "block": "d_079",
-   "event": "impact",
+   "event": "sword_clash",
    "why": "الضربة",
    "anchor": "فضربه"
   },
   {
-   "id": "c19",
+   "id": "c64",
+   "block": "d_079",
+   "event": "boom",
+   "why": "المصرع: الضربة المهيبة",
+   "anchor": "فصرعه"
+  },
+  {
+   "id": "c65",
+   "block": "d_080",
+   "event": "armor",
+   "why": "ياسر يخرج للمبارزة",
+   "anchor": "ياسر"
+  },
+  {
+   "id": "c66",
+   "block": "d_081",
+   "event": "sword_clash",
+   "why": "الزبير يصرع ياسرا",
+   "anchor": "فصرعه"
+  },
+  {
+   "id": "c67",
    "block": "d_083",
    "event": "gate",
    "why": "باب الحصن يفتح",
    "anchor": "الفتح"
   },
   {
-   "id": "c20",
+   "id": "c68",
+   "block": "d_083",
+   "event": "crowd",
+   "why": "الجيش يدخل",
+   "anchor": "الفتح",
+   "dur": 6,
+   "level": -22
+  },
+  {
+   "id": "c69",
+   "block": "d_085",
+   "event": "whoosh",
+   "why": "الانتقال إلى الخبر الشائع",
+   "anchor": "قصة"
+  },
+  {
+   "id": "c70",
    "block": "d_086",
    "event": "impact",
-   "why": "الضربة على الباب في الخبر الشائع",
+   "why": "الباب في الخبر الشائع",
    "anchor": "بابا"
   },
   {
-   "id": "c21",
-   "block": "d_093",
-   "event": "sword_clash",
-   "why": "السيفان يقطعان الأغصان",
-   "anchor": "شجرة"
+   "id": "c71",
+   "block": "d_087",
+   "event": "rumble",
+   "why": "ثقل الباب في الخبر",
+   "anchor": "يقلبوه",
+   "dur": 4
   },
   {
-   "id": "c22",
-   "block": "d_099",
+   "id": "c72",
+   "block": "d_089",
+   "event": "page",
+   "why": "تقليب الإسناد",
+   "anchor": "سنده"
+  },
+  {
+   "id": "c73",
+   "block": "d_090",
+   "event": "quill",
+   "why": "حكم المنكر",
+   "anchor": "منكر"
+  },
+  {
+   "id": "c74",
+   "block": "d_092",
+   "event": "sword_draw",
+   "why": "محمد بن مسلمة يستل سيفه",
+   "anchor": "الموتور"
+  },
+  {
+   "id": "c75",
+   "block": "d_093",
    "event": "wind",
-   "why": "ختام هادئ على الحصون",
-   "visual": "الدخان فوق الواحة",
-   "dur": 8,
+   "why": "ريح في أغصان الشجرة القديمة",
+   "anchor": "شجرة",
+   "dur": 6,
    "level": -26
+  },
+  {
+   "id": "c76",
+   "block": "d_094",
+   "event": "sword_clash",
+   "why": "السيفان يقطعان الأغصان",
+   "anchor": "بسيفه"
+  },
+  {
+   "id": "c77",
+   "block": "d_096",
+   "event": "quill",
+   "why": "الأصح إسنادا",
+   "visual": "مخطوط مفتوح بحكم الإسناد"
+  },
+  {
+   "id": "c78",
+   "block": "d_097",
+   "event": "wind",
+   "why": "ما هو أعظم",
+   "visual": "ريح هادئة فوق الحصن المفتوح",
+   "dur": 8,
+   "level": -27
+  },
+  {
+   "id": "c79",
+   "block": "d_098",
+   "event": "banner",
+   "why": "الشهادة التي قيلت",
+   "visual": "الراية تخفق فوق الحصن",
+   "dur": 7,
+   "level": -26
+  },
+  {
+   "id": "c80",
+   "block": "d_099",
+   "event": "boom",
+   "why": "سقوط الحصون كلها",
+   "anchor": "تتابعت"
+  },
+  {
+   "id": "c81",
+   "block": "d_099",
+   "event": "gate",
+   "why": "آخر الأبواب",
+   "anchor": "فتح",
+   "offset": 3.2
+  },
+  {
+   "id": "c82",
+   "block": "d_100",
+   "event": "impact",
+   "why": "ضربة سلمة",
+   "anchor": "بضربة"
+  },
+  {
+   "id": "c83",
+   "block": "d_102",
+   "event": "fire",
+   "why": "نيران مساء الفتح",
+   "anchor": "نيرانا",
+   "dur": 10,
+   "level": -24
+  },
+  {
+   "id": "c84",
+   "block": "d_102",
+   "event": "crowd",
+   "why": "سمر الجيش بعد الفتح",
+   "anchor": "الناس",
+   "dur": 5,
+   "level": -27
+  },
+  {
+   "id": "c85",
+   "block": "d_104",
+   "event": "night",
+   "why": "تلك الليلة",
+   "anchor": "ليلة",
+   "dur": 5,
+   "level": -27
+  },
+  {
+   "id": "c86",
+   "block": "d_105",
+   "event": "wind",
+   "why": "الحكم على القرار",
+   "visual": "ريح الليل فوق المعسكر الهادئ",
+   "dur": 10,
+   "level": -28
+  },
+  {
+   "id": "c87",
+   "block": "d_106",
+   "event": "fire",
+   "why": "الختام",
+   "visual": "جمر آخر نيران المعسكر",
+   "dur": 7,
+   "level": -28
   }
  ]
 }

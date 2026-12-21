@@ -30,6 +30,7 @@
 from __future__ import annotations
 
 import glob
+import hashlib
 import json
 import os
 import re
@@ -66,6 +67,9 @@ EVENTS = {
     'cloth': ('cloth', 'spot', -24), 'page': ('page', 'spot', -24), 'quill': ('quill', 'spot', -24),
     'eagle': ('eagle', 'spot', -23), 'raven': ('raven', 'spot', -23), 'dogs': ('dogs', 'spot', -23),
     'river': ('river', 'bed', -25), 'torch': ('torch', 'bed', -24), 'birds': ('birds', 'bed', -26),
+    # ⭐ المهيب والأرشيف الاحترافي (أمر المالك 2026-12-21: «مؤثرات مهيبة… كل مؤثر في مكانه المناسب»)
+    'boom': ('boom', 'spot', -16), 'armor': ('armor', 'spot', -20), 'spear': ('spear', 'spot', -19),
+    'desert': ('desert', 'bed', -24),
 }
 
 # قاعدة كلّ حدثٍ جديد: stems = لا يُستعمل إلا إن كان في نصّ الكتلة أو الوصف البصريّ ما يسوّغه (جذورٌ بلا تشكيل)،
@@ -99,20 +103,32 @@ EVENT_RULES = {
     'river': {'stems': ('نهر', 'انهار', 'ماء', 'مياه', 'دجل', 'فرات', 'نيل', 'وادي', 'عبر', 'جسر', 'سيل'), 'film_max': 3},
     'torch': {'stems': ('مشعل', 'مشاعل', 'نار', 'نيران', 'ليل', 'احرق', 'حرق', 'حريق'), 'film_max': 4},
     'birds': {'stems': ('فجر', 'صباح', 'بستان', 'شجر', 'ربيع', 'طير', 'طيور', 'حديق'), 'film_max': 3},
+    # الضربة المهيبة العميقة: للكشف الكبير والقرار والمصرع لا لكل جملة، فتبقى مهيبة
+    'boom': {'film_max': 8, 'min_gap': 25},
+    'armor': {'stems': ('درع', 'دروع', 'سلاح', 'شاك', 'مغفر', 'خوذ', 'لام', 'فارس', 'فرسان', 'جيش', 'صف', 'برز', 'بارز'),
+              'film_max': 6},
+    'spear': {'stems': ('رمح', 'رماح', 'طعن', 'قنا', 'حرب', 'سنان', 'راي'), 'film_max': 5},
+    'desert': {'stems': ('صحراء', 'بادي', 'قفر', 'فلا', 'رمل', 'وادي', 'طريق', 'مسير', 'سار', 'ليل', 'واح', 'نخل'),
+               'film_max': 4},
 }
-UNDER_MAX = -18.0       # أعلى مستوى لأيّ مؤثّر تحت الكلام (نسبةً للصوت)
-BED_UNDER_MAX = -22.0   # أعلى مستوى للفرش تحت الكلام
-GAP_MAX = -8.0          # أعلى مستوى بين الجمل
-DENSITY_SPOT = 6        # أقصى نقاط في أيّ 60 ث
+UNDER_MAX = -14.0       # أعلى مستوى لأيّ مؤثّر تحت الكلام (نسبةً للصوت) — رُفع 2026-12-21: مؤثرات عمّورية لم تُسمع
+BED_UNDER_MAX = -20.0   # أعلى مستوى للفرش تحت الكلام
+GAP_MAX = -4.0          # أعلى مستوى بين الجمل
+DENSITY_SPOT = 10       # أقصى نقاط في أيّ 60 ث
 BEDS_MAX = 2            # أقصى فرشٍ متزامن
 SPOT_GAP = 3.0          # أدنى فاصل بين نقطتين (ث)
 REPEAT_MAX = 2          # أقصى تكرارٍ للحدث النقطيّ نفسه في 60 ث
 REUSE_S = 60.0          # لا يُعاد الملفّ نفسه قبل هذه المدّة
-CEIL_UNDER = -15.0      # سقف المسار تحت الكلام لحظةً بلحظة (dB نسبةً لغلاف الكلام)
-GAP_CEIL_DBFS = -12.0   # سقفه بين الجمل
-WIN_FAIL = -12.0        # بعد التصيير: نافذة كلامٍ يعلو فيها المسار فوق هذا (نسبةً للصوت) ⇒ فشل
-MEDIAN_FAIL = -18.0
+CEIL_UNDER = -11.0      # سقف المسار تحت الكلام لحظةً بلحظة (dB نسبةً لغلاف الكلام)
+GAP_CEIL_DBFS = -8.0    # سقفه بين الجمل
+WIN_FAIL = -9.0         # بعد التصيير: نافذة كلامٍ يعلو فيها المسار فوق هذا (نسبةً للصوت) ⇒ فشل
+MEDIAN_FAIL = -15.0
 PEAK_FAIL = -6.0        # dBFS للمسار
+# ⭐ الكثافة الدنيا (أمر المالك 2026-12-21: «المؤثرات التي أمرت بإضافتها بكثرة… لم أرها»): عمّورية 31 إشارة في 10 دقائق
+#    ففراغاتٌ طويلة بلا حدث. كلّ دقيقة فيها MIN_PER_MIN إشارةً مسمّاة على الأقل، ولا نافذة MAX_BARE ثانيةً بلا مؤثّر حيّ.
+MIN_PER_MIN = 5.0
+MAX_BARE = 25.0
+MIN_BOOM = 2           # المهيب: ضربتان عميقتان على الأقل في الفيلم الطويل (للكشف والقرار والمصرع)
 HARSH_FAIL = 0.45
 KEY_FAIL = -35.0        # فوق الجمل المفتاحية: المسار تحت هذا (نسبةً للصوت)
 # كلام النبي ﷺ المنقول (قال/يقول قبل ذكره، أو «:»/قال بعده قريباً)، والشهادة — لا مجرّد ذكره في السرد
@@ -201,7 +217,7 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
             errs.append('%s: لا مرساة في النصّ ولا وصف بصريّ (visual) — المؤثّر بلا مكانٍ مسمّى' % cid)
         cat, kind, lvl0 = EVENTS[ev]
         if kind != 'silence':
-            if library and cat and not glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % cat)):
+            if library and cat and not cat_files(sfx_dir, cat) and cat not in pro_categories():
                 errs.append('%s: لا ملفّ للصنف %s في المكتبة' % (cid, cat))
             lvl = float(c.get('level', lvl0))
             cap = BED_UNDER_MAX if kind == 'bed' else UNDER_MAX
@@ -234,6 +250,35 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
         live = sum(1 for x in beds if x[0] <= s[0] < x[1])
         if live > BEDS_MAX:
             errs.append('%s: %d فرشٍ متزامن (الحدّ %d)' % (s[4], live, BEDS_MAX)); break
+    errs += density_errors(spans, bt)
+    return errs
+
+
+def density_errors(spans: list, bt: dict) -> list[str]:
+    """الكثافة الدنيا: عدد الإشارات في الدقيقة، وأطول فراغٍ بلا مؤثّر حيّ، والضربات المهيبة (أمر المالك 2026-12-21)."""
+    if not bt:
+        return []
+    end = max(v[1] for v in bt.values())
+    if end < 240:                                    # القصير (ريلز) خارج هذه القاعدة
+        return []
+    errs = []
+    live = [s for s in spans if s[2] != 'silence']
+    per_min = len(live) / (end / 60.0)
+    if per_min < MIN_PER_MIN:
+        errs.append('كثافة دنيا: %.1f إشارة في الدقيقة (الحدّ %.0f) — %d إشارة لفيلم %.1f د تحتاج %d على الأقل'
+                    % (per_min, MIN_PER_MIN, len(live), end / 60, int(MIN_PER_MIN * end / 60 + 0.999)))
+    cover = sorted((max(0.0, a), max(a + 1.5, b)) for a, b, *_r in live)
+    t, worst, at = 0.0, 0.0, 0.0
+    for a, b in cover:
+        if a - t > worst:
+            worst, at = a - t, t
+        t = max(t, b)
+    if end - t > worst:
+        worst, at = end - t, t
+    if worst > MAX_BARE:
+        errs.append('فراغ: %.0f ث بلا أيّ مؤثّر حيّ من %.0f ث (الحدّ %.0f) — أضف فرشاً أو حدثاً في موضعه' % (worst, at, MAX_BARE))
+    if sum(1 for s in live if s[3] == 'boom') < MIN_BOOM:
+        errs.append('المهيب: أقلّ من %d ضربة عميقة (boom) في الفيلم — للكشف الكبير والقرار والمصرع' % MIN_BOOM)
     return errs
 
 
@@ -266,6 +311,24 @@ def rule_errors(cues: list[dict], spans: list, by: dict) -> list[str]:
 
 
 # ── الاختيار والتصيير ────────────────────────────────────────────────────────────────────────────
+# فئات الأرشيف الاحترافي التي لا مقابل لها في مكتبة CC0: بديلها الأقرب حين لا يُفكّ الأرشيف (جلسة بلا مفتاح)
+FALLBACK_CAT = {'armor': 'leather', 'spear': 'swords', 'desert': 'wind', 'boom': 'impact'}
+
+
+def cat_files(sfx_dir: str, cat: str) -> list[str]:
+    """ملفّات الفئة (مكتبة CC0 + الأرشيف الاحترافي إن فُكّ)، وإلا ملفّات بديلها الأقرب."""
+    for c in (cat, FALLBACK_CAT.get(cat)):
+        got = sorted(glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % c))) if c else []
+        if got:
+            return got
+    return []
+
+
+def pro_categories() -> set[str]:
+    p = os.path.join(SFX_DIR, 'pro_index.json')
+    return set((json.load(open(p, encoding='utf-8')).get('counts') or {}).keys()) if os.path.exists(p) else set()
+
+
 def manifest() -> dict:
     """قياسات مكتبة CC0 (manifest.json) والأرشيف الاحترافي المختوم (pro_index.json — أمر المالك 2026-12-21)."""
     out = {}
@@ -284,11 +347,12 @@ def pick_files(cues: list[dict], spans: list, sfx_dir: str = SFX_DIR, man: dict 
         cat = EVENTS[ev][0]
         if kind == 'silence' or not cat:
             out.append((None, 0.0)); continue
-        fs = [f for f in sorted(glob.glob(os.path.join(sfx_dir, '%s_*.ogg' % cat)))
-              if (man.get(os.path.basename(f)) or {}).get('status') != 'reject']
+        fs = [f for f in cat_files(sfx_dir, cat) if (man.get(os.path.basename(f)) or {}).get('status') != 'reject']
         if c.get('file') and os.path.exists(os.path.join(sfx_dir, c['file'])):
             fs = [os.path.join(sfx_dir, c['file'])] + [f for f in fs if not f.endswith(c['file'])]
-        fs.sort(key=lambda f: last.get(f, -1e9))          # الأقدم استعمالاً أوّلاً
+        # الأقدم استعمالاً أوّلاً، ثم ترتيبٌ ثابت من سبب الإشارة نفسها: أرشيفٌ كبير لا يُعيد أوّل ملفّ في كلّ فيلم
+        salt = (c.get('why') or '') + (c.get('block') or '')
+        fs.sort(key=lambda f: (last.get(f, -1e9), hashlib.md5((salt + os.path.basename(f)).encode()).hexdigest()))
         f = fs[0] if fs else None
         if f:
             last[f] = st

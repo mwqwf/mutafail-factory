@@ -76,7 +76,7 @@ class Lint(unittest.TestCase):
         self.assertTrue(any('أعلى من الحدّ' in e for e in self.lint(s)))
 
     def test_density_and_repetition_fail(self):
-        s = {'cues': [{'id': 'h%d' % i, 'block': 'b3', 'event': 'hooves', 'at': i * 1.0, 'why': 'الخيل تركض'} for i in range(7)]}
+        s = {'cues': [{'id': 'h%d' % i, 'block': 'b3', 'event': 'hooves', 'at': i * 1.0, 'why': 'الخيل تركض'} for i in range(11)]}
         errs = self.lint(s)
         self.assertTrue(any('متقاربتان' in e for e in errs))
         self.assertTrue(any('تكرار' in e for e in errs))
@@ -165,3 +165,27 @@ class DeharshTests(__import__('unittest').TestCase):
         voice = (0.2 * np.sin(2 * np.pi * 180 * t)).astype(np.float32)
         stem = (0.01 * np.sin(2 * np.pi * 120 * t)).astype(np.float32)
         self.assertTrue(np.array_equal(S.deharsh(voice, stem), stem))
+
+
+class Density(unittest.TestCase):
+    """أمر المالك 2026-12-21: مؤثرات عمّورية لم تُسمع — كثافة دنيا وفراغ أقصى وضربات مهيبة."""
+
+    def test_sparse_long_film_fails(self):
+        import sfx_cues as sc
+        bt = {'b%d' % i: (i * 10.0, i * 10.0 + 9.0) for i in range(60)}          # فيلم 10 د
+        spans = [(i * 60.0, i * 60.0 + 3, 'spot', 'hooves', 'c%d' % i) for i in range(10)]
+        errs = sc.density_errors(spans, bt)
+        self.assertTrue(any('كثافة دنيا' in e for e in errs))
+        self.assertTrue(any('فراغ' in e for e in errs))
+        self.assertTrue(any('المهيب' in e for e in errs))
+
+    def test_dense_film_passes(self):
+        import sfx_cues as sc
+        bt = {'b%d' % i: (i * 10.0, i * 10.0 + 9.0) for i in range(60)}
+        spans = [(i * 10.0, i * 10.0 + 12, 'bed' if i % 2 else 'spot', 'boom' if i in (5, 40) else 'wind', 'c%d' % i)
+                 for i in range(60)]
+        self.assertEqual(sc.density_errors(spans, bt), [])
+
+    def test_short_reel_exempt(self):
+        import sfx_cues as sc
+        self.assertEqual(sc.density_errors([], {'b0': (0.0, 60.0)}), [])

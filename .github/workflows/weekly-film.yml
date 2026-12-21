@@ -144,6 +144,12 @@ jobs:
             ( cd /tmp/sst && sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c --quiet SHA256SUMS && cat part_* > payload.enc && rm part_* )
             bash tools/unseal.sh /tmp/sst "$PWD/proj" && rm -rf /tmp/sst && echo "↻ استُعيدت الحالة من sealed/$SLUG-state"
           fi
+          # تراكب ملفات البحث المحدّثة بعد الختم (عمّورية 2026-12-21: كثافة المؤثرات) — قائمة بيضاء لملفات علنية فقط
+          for f in $(python3 -c "import json,sys;print(' '.join(json.load(open(sys.argv[1],encoding='utf-8')).get('overlay',[])))" "ops/run/$SLUG.json" 2>/dev/null); do
+            case "$f" in sfx_cues.json)
+              if [ -f "ops/research/$SLUG/$f" ]; then cp "ops/research/$SLUG/$f" "proj/$f" && echo "↻ تراكب $f من ops/research/$SLUG"; fi;;
+            *) echo "::warning::تراكب مرفوض: $f";; esac
+          done
           ls proj
 
       - name: المفاتيح

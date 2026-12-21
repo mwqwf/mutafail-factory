@@ -112,3 +112,7 @@
 | debris_2.ogg | debris | 6.6 | Stone - Throwing pebbles | Vrymaa | https://freesound.org/people/Vrymaa/sounds/734669/ | CC0 1.0 Universal (Public Domain Dedication) |
 | page_1.ogg | page | 1.9 | paper - crumple 01.wav | Anthousai | https://freesound.org/people/Anthousai/sounds/398898/ | CC0 1.0 Universal (Public Domain Dedication) |
 | quill_1.ogg | quill | 6.0 | Ink Quill Writing on Parchment ASMR | brktkrgll | https://freesound.org/people/brktkrgll/sounds/856167/ | CC0 1.0 Universal (Public Domain Dedication) |
+| boom_1.ogg | boom | 4.5 | مولَّد: boom | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| boom_2.ogg | boom | 6.0 | مولَّد: boom | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| boom_3.ogg | boom | 3.5 | مولَّد: boom | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
+| boom_4.ogg | boom | 5.0 | مولَّد: boom | مصنع المتفائل | tools/sfx_synth.py | ملك القناة (مولَّد) |
