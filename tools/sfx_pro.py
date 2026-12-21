@@ -87,16 +87,22 @@ CATS: list[tuple[str, str, str, float, float]] = [
 
 # ⛔ ما يُرفض بالاسم قبل أي سماع: موسيقى وآلات، وصوت امرأة وطفل، وعصر حديث، وخيال علمي ورعب.
 BAN = re.compile(
-    r'(music|musical|melod|tonal|drone|\bpad\b|synth|riser|stinger|braam|choir|chant|sing|song|vocal|voice|vox|'
-    r'female|woman|women|girl|lady|child|kid|baby|infant|laugh|giggle|scream(ing)? (female|woman|girl)|'
-    r'\bgun|rifle|pistol|shotgun|bullet|shell casing|cannon|musket|machine ?gun|'
-    r'\bcars?\b|vehicle|engine|motor|truck|plane|aircraft|\bjet\b|helicopter|train|tram|\bbus\b|subway|traffic|'
-    r'electric|electronic|laser|sci-?fi|robot|mech|computer|\bui\b|interface|phone|beep|alarm|siren|radio|'
-    r'explosion|explode|grenade|bomb|firework|missile|rocket|glass|keyboard|mouse|zipper|plastic|cartoon|'
-    r'magic|spell|fantasy|zombie|monster|creature|dragon|alien|horror|ghost|demon|toilet|kitchen|office|'
-    r'stadium|applause|cheer(ing)? (sport|stadium)|sport|city|urban|street|party|\bbar\b|\bpub\b|restaurant|'
-    r'\bbells?\b|gong|drum|guitar|piano|string|violin|cello|\bhorn|brass|trumpet|flute|whistle|clock|tick|'
-    r'chainsaw|power ?tool|drill|modern|metal pipe|dumpster|elevator|air ?con|fan\b|printer|television|tv\b)', re.I)
+    # ⚠ 2026-12-21: كانت المقاطع بلا حدود كلمة فترفض أسماء سليمة كثيرة: sing في passing/closing/crossing/rising،
+    # وstring في bow string، وengine في siege engine، وmech في mechanism، وcity في velocity، وtrain في strain…
+    # فلم يخرج من الجزء الأول من GDC 2026 (1.3 غ.ب) إلا 17 مرشحاً. وكان sci-?fi لا يطابق «sci fi» بعد استبدال الشرطة.
+    r'(music|musical|melod|\btonal\b|\bdrones?\b|\bpads?\b|synth|\brisers?\b|stinger|braam|choir|chant|'
+    r'\bsing(s|ing|er|ers)?\b|\bsongs?\b|(?<!horse )vocal|\bvoices?\b|\bvox\b|'
+    r'female|woman|women|\bgirls?\b|\blady\b|\bchild|\bkids?\b|\bbab(y|ies)\b|infant|laugh|giggle|scream(ing)? (female|woman|girl)|'
+    r'\bguns?\b|gunshot|rifle|pistol|shotgun|bullet|shell casing|cannon|musket|machine ?gun|'
+    r'\bcars?\b|vehicle|(?<!siege )\bengines?\b|\bmotor|\btrucks?\b|\bplanes?\b|aircraft|\bjets?\b|helicopter|\btrains?\b|\btrams?\b|\bbus\b|subway|traffic|'
+    r'electric|electronic|laser|sci ?fi|robot|\bmechs?\b|\bmecha\b|computer|\bui\b|interface|\bphones?\b|beep|alarm|siren|\bradio|'
+    r'explosion|explode|grenade|\bbombs?\b|firework|missile|rocket|glass|keyboard|\bmouse\b|zipper|plastic|cartoon|'
+    r'magic|spell|fantasy|zombie|monster|creature|dragon|alien|horror|haunt|witch|wizard|scientist|\blab\b|ghost|demon|'
+    r'toilet|kitchen|office|christmas|'
+    r'stadium|applause|cheer(ing)? (sport|stadium)|\bsports?\b|\bcity\b|\burban\b|\bstreets?\b|\bparty\b|\bbar\b|\bpub\b|restaurant|'
+    r'\bbells?\b|\bgong|\bdrums?\b|drumming|guitar|piano|(?<!bow )\bstrings?\b|violin|cello|\bhorns?\b|brass|trumpet|flute|whistle|clock|\bticks?\b|ticking|'
+    r'chainsaw|power ?tool|\bdrill|modern|metal pipe|dumpster|elevator|air ?con|\bfans?\b|printer|television|\btv\b)', re.I)
+
 
 AUDIO_EXT = ('.wav', '.aif', '.aiff', '.flac')
 
