@@ -71,7 +71,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S006",
@@ -79,7 +81,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S007",
@@ -87,7 +91,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S008",
@@ -95,7 +101,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S009",
@@ -103,7 +111,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S010",
@@ -176,7 +186,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S016",
@@ -184,7 +196,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S017",
@@ -198,7 +212,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S019",
@@ -206,7 +222,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S020",
@@ -214,7 +232,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S021",
@@ -222,7 +242,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S022",
@@ -230,7 +252,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S023",
@@ -238,7 +262,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S024",
@@ -252,7 +278,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S026",
@@ -266,7 +294,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S028",
@@ -280,7 +310,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S030",
@@ -294,7 +326,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S032",
@@ -302,7 +336,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S033",
@@ -310,7 +346,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S034",
@@ -344,7 +382,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S037",
@@ -352,7 +392,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S038",
@@ -373,7 +415,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S040",
@@ -420,7 +464,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S044",
@@ -428,7 +474,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S045",
@@ -436,7 +484,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S046",
@@ -444,7 +494,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S047",
@@ -452,7 +504,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S048",
@@ -460,7 +514,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S049",
@@ -468,7 +524,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S050",
@@ -482,7 +540,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S052",
@@ -496,7 +556,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S054",
@@ -504,7 +566,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S055",
@@ -518,7 +582,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S057",
@@ -526,7 +592,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S058",
@@ -534,7 +602,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S059",
@@ -568,7 +638,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S062",
@@ -589,7 +661,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S064",
@@ -597,15 +671,19 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S065",
    "image": "I30",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "تعذّر في جروك بعد خمس محاولات فأكثر"
   },
   {
    "id": "S066",
@@ -613,7 +691,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S067",
@@ -634,7 +714,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S069",
@@ -642,7 +724,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S070",
@@ -650,7 +734,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S071",
@@ -658,7 +744,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S072",
@@ -666,7 +754,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S073",
@@ -674,7 +764,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S074",
@@ -682,15 +774,19 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S075",
    "image": "I35",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "رايات طائرة في مقطع جروك"
   },
   {
    "id": "S076",
@@ -698,7 +794,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S077",
@@ -706,7 +804,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S078",
@@ -714,7 +814,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S079",
@@ -722,7 +824,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S080",
@@ -730,7 +834,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S081",
@@ -738,7 +844,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S082",
@@ -746,7 +854,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S083",
@@ -754,31 +864,39 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S084",
    "image": "I39",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "تعذّر في جروك بعد خمس محاولات فأكثر"
   },
   {
    "id": "S085",
    "image": "I39",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "تعذّر في جروك بعد خمس محاولات فأكثر"
   },
   {
    "id": "S086",
    "image": "I39",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "تعذّر في جروك بعد خمس محاولات فأكثر"
   },
   {
    "id": "S087",
@@ -786,7 +904,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S088",
@@ -794,15 +914,19 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S089",
    "image": "I41",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "تعذّر في جروك بعد خمس محاولات فأكثر"
   },
   {
    "id": "S090",
@@ -810,7 +934,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S091",
@@ -818,7 +944,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S092",
@@ -832,7 +960,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S094",
@@ -840,7 +970,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S095",
@@ -848,7 +980,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S096",
@@ -856,7 +990,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S097",
@@ -864,7 +1000,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S098",
@@ -872,7 +1010,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S099",
@@ -880,7 +1020,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S100",
@@ -888,7 +1030,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S101",
@@ -896,7 +1040,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S102",
@@ -904,7 +1050,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S103",
@@ -912,7 +1060,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S104",
@@ -932,7 +1082,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S107",
@@ -940,15 +1092,19 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S108",
    "image": "I47",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "kb3d",
+   "why": "محارب دخيل في مقطع جروك؛ حركة العمق مؤقتة حتى تصل إعادته (grok_job_2)، والصنف body لا يُرفع مجاناً"
   },
   {
    "id": "S109",
@@ -956,7 +1112,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S110",
@@ -964,7 +1122,9 @@
    "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S111",
@@ -978,7 +1138,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S113",
@@ -1005,7 +1167,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S116",
@@ -1013,7 +1177,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S117",
@@ -1021,7 +1187,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S118",
@@ -1055,7 +1223,9 @@
    "kind_now": "live",
    "class": "camera_ambient",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   },
   {
    "id": "S121",
@@ -1063,7 +1233,9 @@
    "kind_now": "live",
    "class": "light_life",
    "madar_eligible": false,
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "grok",
+   "review": "الوكيل 2026-12-21: عشرة إطارات بالعين"
   }
  ]
 }

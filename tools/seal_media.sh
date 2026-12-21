@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# ختم حمولة فيلم بوسائطه: ops/research/<slug> + yarmouk-media/<slug>/{images,clips,cards,map}
-# ثم يكتب ops/sealed/<slug>. لا يختم إن بقيت لقطة حيّة بلا مقطع، أو منعت بوّابة المقاطع (قبل المونتاج لا بعده).
-# الاستعمال: tools/seal_media.sh <slug> [مسار_مستودع_الصور]
+# ختم فيلم بوسائطه بعد وصول مقاطعه، بلا دفع:
+#   ١) النصوص والصور والبطاقات والخرائط ⇐ ops/sealed/<slug> (tools/stage_branch.sh بـSEAL_INTO، وفيه فحوص الصور والبطاقات)
+#   ٢) المقاطع وحدها ⇐ <مجلد_الحالة> مجزّأةً مشفّرة، وتُدفع إلى الفرع sealed/<slug>-state الذي يقرؤه weekly-film.yml.
+#      ⛔ لا تُوضع المقاطع في ops/sealed: حجمها نحو 2 غيغابايت فتثقل المستودع دائماً.
+# لا يختم إن بقيت لقطة حيّة بلا مقطع أو منعت بوّابة المقاطع.
+# الاستعمال: tools/seal_media.sh <slug> <مسار_مستودع_الصور> <مجلد_الحالة>
 set -euo pipefail
-SLUG="$1"; YM="${2:-$(cd "$(dirname "$0")/../.." && pwd)/yarmouk-media}"
+SLUG="$1"; YM="$(cd "$2" && pwd)"; STATE="$3"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/ops/research/$SLUG"; MED="$YM/$SLUG"
-[ -d "$SRC" ] && [ -d "$MED" ] || { echo "⛔ لا مجلد بحث أو وسائط لـ$SLUG"; exit 1; }
+[ -d "$SRC" ] && [ -d "$MED/clips" ] || { echo "⛔ لا مجلد بحث أو مقاطع لـ$SLUG"; exit 1; }
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-cp -r "$SRC/." "$TMP/"
-for d in images clips cards map; do [ -d "$MED/$d" ] && cp -r "$MED/$d" "$TMP/"; done
-( cd "$ROOT/tools" && python3 - "$TMP" <<'EOF'
+mkdir -p "$TMP/check" "$TMP/c"
+cp -r "$SRC/." "$TMP/check/"
+for d in images clips cards map; do [ ! -d "$MED/$d" ] || ln -s "$MED/$d" "$TMP/check/$d"; done
+( cd "$ROOT/tools" && python3 - "$TMP/check" <<'PY'
 import sys
 import shot_image_gate, clip_policy
 p = sys.argv[1]
@@ -22,9 +26,10 @@ for x in w: print("⚠️", x)
 if e:
     sys.exit("⛔ بوّابة المقاطع: " + " | ".join(e[:10]))
 print("✓ كل اللقطات الحيّة لها مقاطع، وبوّابة المقاطع تجيزها")
-EOF
+PY
 )
-OUT="$ROOT/ops/sealed/$SLUG"; rm -rf "$OUT"; mkdir -p "$TMP/.s"
-bash "$ROOT/tools/seal.sh" "$TMP" "$TMP/.s" >/dev/null 2>&1 || bash "$ROOT/tools/seal.sh" "$TMP" "$TMP/.s"
-mkdir -p "$OUT" && cd "$TMP/.s" && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS && cp part_* key.enc SHA256SUMS "$OUT/"
-echo "خُتم $SLUG بوسائطه: $(du -sh "$OUT" | cut -f1)"
+SEAL_INTO="$ROOT/ops/sealed/$SLUG" bash "$ROOT/tools/stage_branch.sh" "$SLUG" "$SRC" "$MED"
+cp -rl "$MED/clips" "$TMP/c/clips" 2>/dev/null || cp -r "$MED/clips" "$TMP/c/clips"
+rm -rf "$STATE"; bash "$ROOT/tools/seal.sh" "$TMP/c" "$STATE"
+cd "$STATE" && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS
+echo "✅ مقاطع $SLUG مختومة في $STATE ($(du -sh . | cut -f1)) — تنتظر الدفع إلى sealed/$SLUG-state"

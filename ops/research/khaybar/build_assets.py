@@ -232,7 +232,8 @@ routed = {k: {"kind": "battle_map", "tool": "tools/battlemap.py", "must_show": v
 routed.update({k: {"kind": "comparison_card", "tool": "tools/cards.py", "must_show": v} for k, v in CARDS.items()})
 jw("routed_assets.json", routed)
 
-CLIP_REJECTED = set()
+# رُفض بالعين أو تعذّر في جروك (2026-12-21): S065 S084 S085 S086 S089 تعذّرت · S075 رايات طائرة · S108 محارب روماني دخيل (يُعاد بجروك)
+CLIP_REJECTED = {"S065", "S075", "S084", "S085", "S086", "S089", "S108"}
 # اللقطات: لقطة لكل كتلة. الحيّ (جروك) افتراضي لكل صورة؛ kb3d («مدار») للتفاصيل الساكنة التي يجيدها التحريك البرمجي.
 MOVES = ["dolly_in", "pan_right", "dolly_out", "pan_left", "tilt_up", "orbit_left"]
 base = lambda i: i if i in IMG or i in MAPS or i in CARDS else i.rstrip("bcde")

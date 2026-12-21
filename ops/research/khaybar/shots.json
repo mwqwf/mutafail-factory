@@ -1043,10 +1043,11 @@
   "blocks": [
    "d_055"
   ],
-  "kind": "live",
-  "clip": "S065",
-  "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on warriors seen from behind lying awake under their cloaks in the camp at night, grand and unhurried pace; banners stirring in the wind, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
  },
  {
   "id": "S066",
@@ -1162,10 +1163,11 @@
   "blocks": [
    "d_064"
   ],
-  "kind": "live",
-  "clip": "S075",
-  "tr": "fade",
-  "video_prompt": "a gentle crane up on the open ground in front of a fortress at morning, grand and unhurried pace; sand drifting in the wind, banners stirring in the wind, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
  },
  {
   "id": "S076",
@@ -1270,10 +1272,11 @@
   "blocks": [
    "d_073"
   ],
-  "kind": "live",
-  "clip": "S084",
-  "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on close on Marhab, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S085",
@@ -1282,10 +1285,11 @@
   "blocks": [
    "d_074"
   ],
-  "kind": "live",
-  "clip": "S085",
-  "tr": "whip",
-  "video_prompt": "a slow, steady push-in on close on Marhab, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "truck_l",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S086",
@@ -1293,10 +1297,11 @@
   "emotion": "action",
   "blocks": [],
   "hold": 1.0,
-  "kind": "live",
-  "clip": "S086",
-  "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on close on Marhab, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S087",
@@ -1329,10 +1334,11 @@
   "blocks": [
    "d_077"
   ],
-  "kind": "live",
-  "clip": "S089",
-  "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S090",
@@ -1344,7 +1350,7 @@
   "kind": "live",
   "clip": "S090",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S091",
@@ -1355,7 +1361,7 @@
   "kind": "live",
   "clip": "S091",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the right on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S092",
@@ -1557,10 +1563,11 @@
   "blocks": [
    "d_093"
   ],
-  "kind": "live",
-  "clip": "S108",
-  "tr": "fadewhite",
-  "video_prompt": "a gentle crane up on two duelists seen as silhouettes circling an old thorny desert tree, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
  },
  {
   "id": "S109",
@@ -1572,7 +1579,7 @@
   "kind": "live",
   "clip": "S109",
   "tr": "fadewhite",
-  "video_prompt": "a slow reveal drifting past the foreground on two duelists seen as silhouettes circling an old thorny desert tree, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on two duelists seen as silhouettes circling an old thorny desert tree, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S110",
@@ -1584,7 +1591,7 @@
   "kind": "live",
   "clip": "S110",
   "tr": "fadewhite",
-  "video_prompt": "a slow, steady push-in on two duelists seen as silhouettes circling an old thorny desert tree, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on two duelists seen as silhouettes circling an old thorny desert tree, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S111",
