@@ -263,6 +263,8 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
             thrill += ["--thumbs", root / "thumbs.json"]
         out.append(("thrill_gate", *_run(thrill)))
         out.append(("cta_gate", *_run([HERE / "cta_gate.py", root])))
+        # درس عمّورية 2026-12-21: بطلٌ مسمّى في العنوان والافتتاحية، ومصغّرات بإنسانٍ ومواجهة، وراوٍ مهيب غير لاهث
+        out.append(("formula_gate", *_run([HERE / "formula_gate.py", root])))
     out.append(("meta_gate", *_run([HERE / "meta_gate.py", root])))
     with tempfile.TemporaryDirectory() as tmp:
         out.append(("policy_gate_text", *_run([HERE / "policy_gate.py", "text", root, "--out", Path(tmp) / "p.json"])))

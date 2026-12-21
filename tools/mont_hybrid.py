@@ -386,7 +386,12 @@ for n, s in enumerate(shots):
     segs.append(out)
     # صوتُ Kling الطبيعي (إن اجتاز الفحص) وإلا مؤثّرُ المكتبة
     if CUES is not None:
-        pass                                       # لا مؤثّر بلقطة ولا صوت مقطعٍ حيّ: المسموع ما في ورقة الإشارات وحده
+        # ⭐ فشل عمّورية 2026-12-21: في وضع الإشارات وحده صمتٌ رقميّ بين الجمل (−58 dB) بلا جوّ، والأفلام الناجحة كلّها
+        #    (ذات السلاسل وجرجة وأكيدر والمفازة وأُلّيس) جوّها تحت الكلام نحو −30 dB. فجوّ اللقطة يعود فراشاً تحت الإشارات
+        cat = s.get('sfx') or sfx_auto.derive(s, TEXTS, PHASES[n])
+        c = sfx_auto.files(SFX, cat) if cat != 'none' else []
+        if c:
+            fx.append((t, span, random.Random(n).choice(c), float(s.get('sfx_vol', 0.22))))
     elif kl and sfx_ok(kl):
         fx.append((t, min(span, dur(kl)), kl, 0.35))
     else:
@@ -473,12 +478,7 @@ if CUES is not None:
         raise SystemExit('⛔ بوّابة المؤثّرات: ' + ' · '.join(_ge[:8]))
     if tonal_gate.check_paths([STEM]) and os.environ.get('SKIP_TONAL_GATE') != '1':
         raise SystemExit('⛔ مسار المؤثّرات بدا نغمياً — الموسيقى ممنوعة')
-    raw = os.path.join(WORK, 'audio_mix.wav')
-    sp.run([FF, '-v', 'error', '-y', '-i', voice, '-i', STEM, '-i', HITS, '-filter_complex',
-            '[0:a]aresample=48000,aformat=channel_layouts=mono[v];[1:a]aresample=48000,aformat=channel_layouts=mono[s];'
-            '[2:a]aresample=48000,aformat=channel_layouts=mono[h];[v][s][h]amix=inputs=3:duration=first:normalize=0[a]',
-            '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
-    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة' % len(CUES['cues']), flush=True)
+    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وفراش الجوّ من %d لقطة' % (len(CUES['cues']), len(fx)), flush=True)
 inp = [FF, '-v', 'error', '-y', '-i', voice, '-f', 'lavfi', '-t', str(VD), '-i', 'anoisesrc=c=pink:r=48000', '-i', HITS]
 flt = ['[0:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[v][vsc]',
        '[1:a]lowpass=520,highpass=60,volume=0.10[w]', '[2:a]aresample=48000,aformat=channel_layouts=mono[h]']
@@ -494,10 +494,14 @@ flt.append('%samix=inputs=%d:duration=first:normalize=0[amb]' % (''.join(amb), l
 dip = '+'.join('between(t,%.3f,%.3f)' % (ht - 0.28, ht) for ht in heavy_t)
 flt.append('[amb][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=50:release=450:makeup=1[ambd]')
 flt.append("[ambd]volume='max(0.3,1-0.7*(%s))':eval=frame[amb2]" % (dip or '0'))
-flt.append('[v][amb2][h]amix=inputs=3:duration=first:normalize=0[a]')
 if CUES is None:
-    raw = os.path.join(WORK, 'audio_mix.wav')
-    sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
+    flt.append('[v][amb2][h]amix=inputs=3:duration=first:normalize=0[a]')
+else:                                              # الإشارات فوق فراش الجوّ: كلّ حدثٍ مسمّى يُسمع، والجوّ لا ينقطع
+    inp += ['-i', STEM]
+    flt.append('[%d:a]aresample=48000,aformat=channel_layouts=mono[st]' % (len(fx) + 3))
+    flt.append('[v][amb2][h][st]amix=inputs=4:duration=first:normalize=0[a]')
+raw = os.path.join(WORK, 'audio_mix.wav')
+sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
 mixed = os.path.join(WORK, 'audio_final.m4a')
 LN = 'loudnorm=I=-14:TP=-1.0:LRA=11'
 if os.environ.get('MONT_MUTE_VOICE') == '1':                   # بلا كلام: لا تُرفع الرياح إلى جهارة الكلام

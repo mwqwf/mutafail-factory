@@ -448,6 +448,16 @@
      "sfx_opening.py record"
     ]
    ]
+  },
+  {
+   "name": "formula_gate",
+   "stage": "وصفة الأثر قبل التوليد: البطل والافتتاحية والمصغّرة والراوي (درس عمّورية 2026-12-21)",
+   "callers": [
+    [
+     "tools/preproduction_gate.py",
+     "formula_gate.py"
+    ]
+   ]
   }
  ],
  "pending": [

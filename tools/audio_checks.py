@@ -180,6 +180,26 @@ for k in bad:                                       # تُحذف لتُولَّ�
     if os.path.exists(p + '.fs'): os.remove(p + '.fs')
 # REEL_SOFT=1: كتلُ الريلزات (r_) الناقصة لا توقف الفيلم (عين جالوت 2026-09-29: كتلة ريلزٍ واحدة
 # نفدت حصّتها فأسقطت شوطاً ولّد 192 كتلة ولم يبلغ التحريك). ما عداها يبقى مانعاً.
+# ⭐ درس عمّورية 2026-12-21: الأفلام التي انفجرت 73–82 كلمة في الدقيقة بوقفاتها، وعمّورية 99 بلا وقفات فجاء الصوت لاهثاً
+#    غير مهيب. يُقاس الفيلم كلّه هنا بعد TTS وقبل الصور والتحريك (لا عند المونتاج)، ولا تُحذف كتلة: العلاج توجيهٌ أبطأ
+#    وأثقل للراوي في blocks.json ثم إعادة الصوت (formula_gate يمسك التوجيه قبل التوليد أصلاً).
+PACE_MAX = float(os.environ.get('AUDIO_PACE_MAX_WPM', '90'))
+_GAP = float(os.environ.get('MONT_GAP', '0.30'))
+_wn, _sec = 0, 0.0
+for b in blocks:
+    if b['id'].startswith('r_') or b.get('role') not in (None, 'N'):
+        continue
+    f = os.path.join(PROJ, 'audio', b['id'] + '.wav')
+    if not os.path.exists(f):
+        continue
+    w = wave.open(f); _sec += w.getnframes() / float(w.getframerate()) + _GAP; w.close()
+    _wn += len(re.findall(r'[\u0621-\u064A]+', re.sub(r'[\u064B-\u0652\u0670]', '', b.get('text', ''))))
+if _sec > 60:
+    _wpm = _wn / (_sec / 60)
+    print('إيقاع الراوي: %.0f كلمة في الدقيقة بالوقفات (الحدّ %.0f؛ الناجحة 73–82)' % (_wpm, PACE_MAX))
+    if _wpm > PACE_MAX and os.environ.get('AUDIO_PACE_SKIP') != '1':
+        print('⛔ الراوي أسرع من الحدّ: أبطئ توجيهه وأثقله في blocks.json (Pace: measured, Style: grave and epic) وأعد الصوت')
+        sys.exit(1)
 if bad and os.environ.get('REEL_SOFT') and all(k.startswith('r_') for k in bad):
     print('⚠ كتلُ ريلز ناقصة لا توقف الفيلم:', sorted(bad)); sys.exit(0)
 sys.exit(1 if bad else 0)
