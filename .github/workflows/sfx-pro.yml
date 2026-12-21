@@ -36,8 +36,22 @@ jobs:
           if [ -n "$REL" ]; then
             RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[]|select(.tag_name==\"$REL\")|.id" | head -1)
             if [ -z "$RID" ]; then echo "::notice::لا إصدار $REL بعد — لا عمل"; echo "zips=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
-            Z=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --jq '[.[]|select(.name|test("\\.zip$";"i"))|{id:("r\(.id)"),asset:.id,name:.name}]')
-            echo "$Z" | python3 -c "import json,sys;z=json.load(sys.stdin);print('حزم:',len(z));[print(' ',x['name']) for x in z]"
+            # القطع (متصفح المالك لا يرفع فوق ~100 م.ب): <اسم>.zip.001 و.002 … تُجمع بترتيبها في حزمة واحدة
+            Z=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --jq '[.[]|{id,name}]' | python3 -c "
+          import json,re,sys
+          g={}
+          for a in json.load(sys.stdin):
+              m=re.fullmatch(r'(.+\.zip)(?:\.(\d{3}))?',a['name'],re.I)
+              if m: g.setdefault(m.group(1),[]).append((int(m.group(2) or 0),a['id']))
+          out=[]
+          for base,parts in sorted(g.items()):
+              parts.sort(); nums=[n for n,_ in parts]
+              if nums!=[0] and nums!=list(range(1,len(nums)+1)):
+                  print('::warning::قطع ناقصة في %s: %s'%(base,nums),file=sys.stderr); continue
+              out.append({'id':'r%d'%parts[0][1],'asset':' '.join(str(i) for _,i in parts),'name':base})
+          print(json.dumps(out,separators=(',',':')))
+          ")
+            echo "$Z" | python3 -c "import json,sys;z=json.load(sys.stdin);print('حزم:',len(z));[print(' ',x['name'],len(x['asset'].split()),'قطعة') for x in z]"
             echo "zips=$Z" >> "$GITHUB_OUTPUT"
           else
             echo "zips=$(python3 tools/sfx_pro.py sources)" >> "$GITHUB_OUTPUT"
@@ -71,7 +85,11 @@ jobs:
         run: |
           mkdir -p /tmp/z && cd /tmp/z
           if [ -n "$ASSET" ]; then
-            for i in 1 2 3; do gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" > b.zip && break; sleep $((i*15)); done
+            : > b.zip
+            for a in $ASSET; do
+              for i in 1 2 3; do gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$a" > p.bin && break; sleep $((i*15)); done
+              cat p.bin >> b.zip && rm -f p.bin
+            done
           else
             for i in 1 2 3 4; do curl -fsSL --retry 3 -o b.zip "$URL" && break; sleep $((i*15)); done
           fi
