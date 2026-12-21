@@ -1,0 +1,15 @@
+{
+  "worker": "Claude-khaybar",
+  "revision": "3ba8c71d31a12e91bb2e52d08447af8efcf3761e26d50eb9900efdf201d61aad",
+  "questions": [
+    "registry",
+    "claimant",
+    "deviation_first",
+    "locks_file",
+    "guard_late_fix",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-21T13:49:19+00:00"
+}

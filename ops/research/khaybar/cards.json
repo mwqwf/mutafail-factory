@@ -1,0 +1,226 @@
+{
+ "chapter_ab5bcd5b14": {
+  "key": "chapter_ab5bcd5b14",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "صباح المساحي",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_ab5bcd5b14.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «صباح المساحي». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_8e62548f0c": {
+  "key": "label_8e62548f0c",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "المدينة",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_8e62548f0c.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «المدينة». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_ab839b30f4": {
+  "key": "label_ab839b30f4",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "خيبر",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_ab839b30f4.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «خيبر». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_4136055ab9": {
+  "key": "label_4136055ab9",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "الرجيع",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_4136055ab9.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «الرجيع». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_98a458fe63": {
+  "key": "label_98a458fe63",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "غطفان",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_98a458fe63.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «غطفان». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_9821d400ab": {
+  "key": "label_9821d400ab",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "النطاة",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_9821d400ab.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «النطاة». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_1b659e9ab9": {
+  "key": "label_1b659e9ab9",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "الشق",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_1b659e9ab9.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «الشق». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "label_148dddbf25": {
+  "key": "label_148dddbf25",
+  "kind": "label",
+  "role": "maplabel",
+  "text": "الكتيبة",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1024,
+   256
+  ],
+  "file": "cards/label_148dddbf25.png",
+  "prompt": "A dark charcoal, slightly translucent pill-shaped tag; inside it a small gold dot on the right followed by bold white Kufi-style Arabic text; everything outside the tag fully transparent: «الكتيبة». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_c1d77748a5": {
+  "key": "chapter_c1d77748a5",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "غطفان",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_c1d77748a5.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «غطفان». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_efba0c5399": {
+  "key": "chapter_efba0c5399",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "الرحى",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_efba0c5399.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «الرحى». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_159cc901ab": {
+  "key": "chapter_159cc901ab",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "حادي القوم",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_159cc901ab.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «حادي القوم». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_87a7a61291": {
+  "key": "chapter_87a7a61291",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "مرحب",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_87a7a61291.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «مرحب». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_0f863b37e0": {
+  "key": "chapter_0f863b37e0",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "لمن الراية؟",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_0f863b37e0.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «لمن الراية؟». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_a686d260fc": {
+  "key": "chapter_a686d260fc",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "حيدرة",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_a686d260fc.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «حيدرة». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_63f7d92a52": {
+  "key": "chapter_63f7d92a52",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "الباب",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_63f7d92a52.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «الباب». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ },
+ "chapter_00bad81e75": {
+  "key": "chapter_00bad81e75",
+  "kind": "chapter",
+  "role": "chapter",
+  "text": "صباح الفتح",
+  "sub": null,
+  "hl": [],
+  "size": [
+   1536,
+   384
+  ],
+  "file": "cards/chapter_00bad81e75.png",
+  "prompt": "A chapter title in golden yellow (#F7C74A) Kufi-style Arabic display lettering with a thin ornamental gold line underneath it: «صباح الفتح». Output a PNG with a REAL transparent background (alpha channel): no checkerboard pattern, no backdrop, no frame unless one is described. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, numbers, logos or watermark. The text must be crisp, fully legible, centred, and must not touch the edges."
+ }
+}

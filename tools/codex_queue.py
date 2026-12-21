@@ -157,7 +157,7 @@ def cmd_write(a) -> int:
     import guard
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        bad = guard.check([(it["file"], "IMG: | | " + it["prompt"], it["file"].startswith("thumbs/")) for it in items], "الطابور")
+        bad = guard.check([(it["file"], "IMG: | | " + it["prompt"], it["file"].startswith(("thumbs/", "cards/"))) for it in items], "الطابور")
     if bad:
         sys.exit(buf.getvalue())
     files = [it["file"] for it in items]

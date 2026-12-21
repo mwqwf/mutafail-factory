@@ -1,0 +1,22 @@
+{
+ "M01": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Route from Medina north to Khaybar, the army camping at al-Raji' between Khaybar and the Ghatafan lands to the east"
+ },
+ "M02": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The oasis of Khaybar with its three fortress clusters: al-Natat, al-Shiqq and al-Katiba"
+ },
+ "C01": {
+  "kind": "comparison_card",
+  "tool": "tools/cards.py",
+  "must_show": "grading card: the gate story — two reports and the verdict of each"
+ },
+ "C02": {
+  "kind": "comparison_card",
+  "tool": "tools/cards.py",
+  "must_show": "comparison card: who killed Marhab — Sahih Muslim versus Ibn Ishaq"
+ }
+}

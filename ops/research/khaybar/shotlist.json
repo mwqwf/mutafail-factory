@@ -1,0 +1,337 @@
+[
+ {
+  "id": "I01",
+  "subject": "A vast night camp of goat-hair tents and campfires before dark hilltop fortresses of Khaybar, warriors seen from behind sitting awake around the fires, no central or leading figure",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I02",
+  "subject": "A rolled dark war banner on a long spear shaft leaning against a tent pole in warm oil lamp light, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I03",
+  "subject": "A young Arab warrior seen from behind sitting alone in a dim tent, head bowed into his hands, a single oil lamp, a sword resting beside him",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior"
+ },
+ {
+  "id": "I04",
+  "subject": "Marhab, the warrior chief of Khaybar, a towering bearded warrior in a plain iron helmet and mail, face visible and fierce, standing on the dark wall of a stone fortress at night, torchlight on his armour",
+  "size": "medium",
+  "angle": "low",
+  "light": "night",
+  "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
+ },
+ {
+  "id": "I05",
+  "subject": "A short straight sword glinting as it spins in swirling dust in front of a fortress gate, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I06",
+  "subject": "Warriors seen from behind whispering in small groups around campfires at night, sparks rising, tents behind",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I08",
+  "subject": "A lone rider seen from behind on a camel hurrying across a black lava field toward a distant dust cloud of a marching army",
+  "size": "wide",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I09",
+  "subject": "A long column of about a thousand Arab warriors and camels seen from behind and at distance crossing black volcanic plains under a pale sky, no central or leading figure",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "day"
+ },
+ {
+  "id": "I11",
+  "subject": "Farmers of Khaybar seen from behind walking out of a fortress gate at first light carrying wooden spades and palm-fibre baskets toward the palm fields",
+  "size": "wide",
+  "angle": "eye",
+  "light": "dawn"
+ },
+ {
+  "id": "I12",
+  "subject": "Farmers seen from behind frozen in a palm field at dawn, spades dropped in the mud, a huge army emerging from the morning mist in front of them at distance",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I13",
+  "subject": "Sunrise over the palm groves and black hilltop fortresses of Khaybar seen from a ridge, mist in the fields, no person visible",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "dawn"
+ },
+ {
+  "id": "I14",
+  "subject": "Men seen from behind running up a stone path into a hilltop fortress as the heavy wooden gate swings shut behind them, dust",
+  "size": "medium",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I16",
+  "subject": "Riders and camels seen at distance streaming back across open desert at dusk, long shadows, dust trails",
+  "size": "wide",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I18",
+  "subject": "A small stone fortress on a rocky hill above palm groves with its gate broken open, warriors seen at distance entering, smoke drifting",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I19",
+  "subject": "A heavy round millstone falling from the top of a fortress wall toward warriors seen from behind at its base, dust bursting from the wall",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I20",
+  "subject": "A tired army camp at noon, warriors seen from behind sitting in the thin shade of tents, empty cooking pots and deflated water skins on the ground",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I21",
+  "subject": "An army marching at night seen from behind under bright stars, one man walking ahead of the camels with his arm raised as he chants, no central or leading figure",
+  "size": "wide",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I22",
+  "subject": "The same night column at distance under a sky full of stars, lantern light swaying on the camels, no figure singled out",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "night"
+ },
+ {
+  "id": "I23",
+  "subject": "Marhab, the warrior chief of Khaybar stepping out of a fortress gate swinging a long straight sword in a wide arc, face visible, roaring a challenge, dust swirling around his boots",
+  "size": "medium",
+  "angle": "low",
+  "light": "day",
+  "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
+ },
+ {
+  "id": "I24",
+  "subject": "A lean Muslim warrior seen from behind stepping forward with a short sword and a round shield to face Marhab, the warrior chief of Khaybar before the fortress gate",
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
+ },
+ {
+  "id": "I25",
+  "subject": "A heavy sword blow striking a round leather shield in a burst of dust and splinters, the two duelists' faces out of frame",
+  "size": "detail",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I26",
+  "subject": "A short straight sword lying in the dust in front of a fortress gate after a duel, footprints around it, no body, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "day"
+ },
+ {
+  "id": "I27",
+  "subject": "A young warrior seen from behind walking fast through the camp, shoulders hunched, other warriors seen from behind turning to watch him",
+  "size": "medium",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I28",
+  "subject": "Two short straight swords crossed on a woven mat inside a tent in soft light, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I29",
+  "subject": "Marhab, the warrior chief of Khaybar standing alone before his fortress gate at dusk, sword point resting on the ground, face visible and defiant",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden",
+  "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
+ },
+ {
+  "id": "I30",
+  "subject": "Warriors seen from behind lying awake under their cloaks in the camp at night, some sitting up looking at the rolled banner leaning by a tent",
+  "size": "wide",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I31",
+  "subject": "Dawn in the camp, warriors seen from behind gathering and standing in rows toward the morning light, expectant, no central or leading figure",
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I32",
+  "subject": "A warrior seen from behind leading another warrior by the hand through the camp at dawn; the second walks with his head lowered and one hand raised to his brow",
+  "size": "medium",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I33",
+  "subject": "Bright morning sunlight breaking over the camp and the fortresses, dust glowing in the beams, no person visible",
+  "size": "wide",
+  "angle": "eye",
+  "light": "dawn"
+ },
+ {
+  "id": "I34",
+  "subject": "A warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, the fortresses of Khaybar ahead",
+  "size": "medium",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I35",
+  "subject": "The open ground in front of a fortress at morning, its gate shut, a banner shadow falling across the sand, no person visible",
+  "size": "wide",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I36",
+  "subject": "A herd of red camels grazing among palm trees at golden hour, no person visible",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I37",
+  "subject": "A warrior seen from behind walking alone with the banner across open ground toward a fortress, the army far behind him",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I38",
+  "subject": "Warriors seen from behind following the banner up a rocky path toward a fortress gate, shields raised",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I39",
+  "subject": "Close on Marhab, the warrior chief of Khaybar roaring his war chant with his sword raised high before the gate, face visible, sweat and dust on his armour",
+  "size": "medium",
+  "angle": "low",
+  "light": "day",
+  "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
+ },
+ {
+  "id": "I40",
+  "subject": "Over-the-shoulder view from behind a Muslim warrior holding a sword and the banner, facing Marhab, the warrior chief of Khaybar at ten paces before the fortress gate",
+  "size": "medium",
+  "angle": "over",
+  "light": "day",
+  "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
+ },
+ {
+  "id": "I41",
+  "subject": "Wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, sun behind",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I42",
+  "subject": "A plain iron helmet rolling in the dust at the foot of a fortress gate, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I50",
+  "subject": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner, the oasis below, wind in the cloth",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I43",
+  "subject": "Muslim warriors seen from behind pouring through an open fortress gate behind the raised dark banner, dust and light",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I44",
+  "subject": "A massive ancient wooden fortress door with iron studs lying flat on the ground before a broken gateway, dust settling, no person visible",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I45",
+  "subject": "A warrior seen from behind lifting a heavy wooden fortress door in front of him like a shield, arrows striking it, a stone fortress ahead",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I46",
+  "subject": "Eight men seen from behind straining together to lift a huge wooden door lying on the ground, it does not move",
+  "size": "medium",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I47",
+  "subject": "Two duelists seen as silhouettes circling an old thorny desert tree, branches cut and falling as each uses the trunk for cover",
+  "size": "wide",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I48",
+  "subject": "The dark war banner planted upright in a pile of rocks below a fortress at sunset, no person visible",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I49",
+  "subject": "Smoke rising over the palm groves and the opened hilltop fortresses of Khaybar at sunset, warriors seen at distance on the walls",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "golden"
+ },
+ {
+  "id": "I51",
+  "subject": "A warrior seen from behind sitting by a tent, a cloth tied around his lower leg, the camp glowing behind him",
+  "size": "medium",
+  "angle": "over",
+  "light": "golden"
+ }
+]

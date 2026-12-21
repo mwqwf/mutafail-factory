@@ -1,0 +1,175 @@
+{
+ "key_blocks": [
+  "d_075",
+  "d_046",
+  "d_065"
+ ],
+ "cues": [
+  {
+   "id": "c01",
+   "block": "d_002",
+   "event": "fire",
+   "why": "الافتتاح على معسكر لا ينام: نار خافتة وهمس",
+   "visual": "نيران المعسكر ليلاً أمام الحصون",
+   "dur": 8,
+   "level": -26
+  },
+  {
+   "id": "c02",
+   "block": "d_007",
+   "event": "crowd",
+   "why": "همس الرجال حول النار",
+   "anchor": "يدوكون",
+   "level": -26
+  },
+  {
+   "id": "c03",
+   "block": "d_010",
+   "event": "gallop",
+   "why": "اللاحق بالجيش",
+   "anchor": "فلحق"
+  },
+  {
+   "id": "c04",
+   "block": "d_011",
+   "event": "marching",
+   "why": "مسير الجيش",
+   "anchor": "جيش",
+   "dur": 4
+  },
+  {
+   "id": "c05",
+   "block": "d_013",
+   "event": "footsteps",
+   "why": "خطى الزراع صباحاً",
+   "anchor": "بمساحيهم"
+  },
+  {
+   "id": "c06",
+   "block": "d_014",
+   "event": "crowd",
+   "why": "فزع الزراع",
+   "anchor": "فصاحوا",
+   "level": -22
+  },
+  {
+   "id": "c07",
+   "block": "d_016",
+   "event": "gate",
+   "why": "إغلاق باب الحصن",
+   "anchor": "الأبواب"
+  },
+  {
+   "id": "c08",
+   "block": "d_021",
+   "event": "hooves",
+   "why": "الحس الذي سمعته غطفان خلفها",
+   "anchor": "حسا"
+  },
+  {
+   "id": "c09",
+   "block": "d_024",
+   "event": "whoosh",
+   "why": "أول سهم",
+   "anchor": "الحصار"
+  },
+  {
+   "id": "c10",
+   "block": "d_026",
+   "event": "rumble",
+   "why": "الرحى تهوي من أعلى الحصن",
+   "anchor": "رحى"
+  },
+  {
+   "id": "c11",
+   "block": "d_029",
+   "event": "night",
+   "why": "ليل المسير والحداء",
+   "anchor": "يحدو",
+   "dur": 8,
+   "level": -26
+  },
+  {
+   "id": "c12",
+   "block": "d_036",
+   "event": "whoosh",
+   "why": "السيف يهتز في الهواء",
+   "anchor": "يخطر"
+  },
+  {
+   "id": "c13",
+   "block": "d_042",
+   "event": "impact",
+   "why": "ضربة على الترس",
+   "anchor": "ترس"
+  },
+  {
+   "id": "c14",
+   "block": "d_043",
+   "event": "sword_clash",
+   "why": "السيف الذي رجع",
+   "anchor": "سيفه"
+  },
+  {
+   "id": "c15",
+   "block": "d_059",
+   "event": "wind",
+   "why": "صمت الصباح قبل الراية",
+   "visual": "ضوء الصباح على المعسكر",
+   "dur": 6,
+   "level": -28
+  },
+  {
+   "id": "c16",
+   "block": "d_060",
+   "event": "cloth",
+   "why": "الراية تنفتح في الريح",
+   "anchor": "الراية"
+  },
+  {
+   "id": "c17",
+   "block": "d_070",
+   "event": "crowd",
+   "why": "صفّان ينتظران",
+   "anchor": "الحصن",
+   "level": -24
+  },
+  {
+   "id": "c18",
+   "block": "d_079",
+   "event": "impact",
+   "why": "الضربة",
+   "anchor": "فضربه"
+  },
+  {
+   "id": "c19",
+   "block": "d_083",
+   "event": "gate",
+   "why": "باب الحصن يفتح",
+   "anchor": "الفتح"
+  },
+  {
+   "id": "c20",
+   "block": "d_086",
+   "event": "impact",
+   "why": "الضربة على الباب في الخبر الشائع",
+   "anchor": "بابا"
+  },
+  {
+   "id": "c21",
+   "block": "d_093",
+   "event": "sword_clash",
+   "why": "السيفان يقطعان الأغصان",
+   "anchor": "شجرة"
+  },
+  {
+   "id": "c22",
+   "block": "d_099",
+   "event": "wind",
+   "why": "ختام هادئ على الحصون",
+   "visual": "الدخان فوق الواحة",
+   "dur": 8,
+   "level": -26
+  }
+ ]
+}
