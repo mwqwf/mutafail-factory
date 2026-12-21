@@ -1085,6 +1085,90 @@
    "file": "camels_3.ogg",
    "start": 0,
    "dur": 14.8
+  },
+  {
+   "id": 754567,
+   "category": "boom",
+   "file": "boom_7.ogg",
+   "start": 0,
+   "dur": 5.0
+  },
+  {
+   "id": 712017,
+   "category": "rumble",
+   "file": "rumble_5.ogg",
+   "start": 0,
+   "dur": 7.7
+  },
+  {
+   "id": 336539,
+   "category": "sigh",
+   "file": "sigh_1.ogg",
+   "start": 0,
+   "dur": 5.1
+  },
+  {
+   "id": 402153,
+   "category": "sigh",
+   "file": "sigh_2.ogg",
+   "start": 0,
+   "dur": 6.6
+  },
+  {
+   "id": 443496,
+   "category": "sigh",
+   "file": "sigh_3.ogg",
+   "start": 0,
+   "dur": 4.9
+  },
+  {
+   "id": 402124,
+   "category": "sigh",
+   "file": "sigh_4.ogg",
+   "start": 0,
+   "dur": 2.1
+  },
+  {
+   "id": 402125,
+   "category": "sigh",
+   "file": "sigh_5.ogg",
+   "start": 0,
+   "dur": 2.2
+  },
+  {
+   "id": 402126,
+   "category": "sigh",
+   "file": "sigh_6.ogg",
+   "start": 0,
+   "dur": 2.6
+  },
+  {
+   "id": 318090,
+   "category": "sigh",
+   "file": "sigh_7.ogg",
+   "start": 0,
+   "dur": 3.1
+  },
+  {
+   "id": 103072,
+   "category": "groan",
+   "file": "groan_1.ogg",
+   "start": 0,
+   "dur": 2.0
+  },
+  {
+   "id": 344682,
+   "category": "groan",
+   "file": "groan_2.ogg",
+   "start": 0,
+   "dur": 8.2
+  },
+  {
+   "id": 157163,
+   "category": "sob",
+   "file": "sob_1.ogg",
+   "start": 0,
+   "dur": 8.9
   }
  ]
 }

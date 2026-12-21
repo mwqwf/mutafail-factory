@@ -217,6 +217,18 @@
    "eq": null,
    "gain_db": -8.0
   },
+  "boom_7.ogg": {
+   "file": "boom_7.ogg",
+   "category": "boom",
+   "lufs": -14.4,
+   "peak_dbfs": 3.4,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.6
+  },
   "breath_1.ogg": {
    "file": "breath_1.ogg",
    "category": "breath",
@@ -732,6 +744,30 @@
    "status": "ok",
    "eq": null,
    "gain_db": 6.8
+  },
+  "groan_1.ogg": {
+   "file": "groan_1.ogg",
+   "category": "groan",
+   "lufs": -22.6,
+   "peak_dbfs": -5.4,
+   "harsh_2_6k": 0.12,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.4
+  },
+  "groan_2.ogg": {
+   "file": "groan_2.ogg",
+   "category": "groan",
+   "lufs": -14.2,
+   "peak_dbfs": 2.3,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.8
   },
   "heartbeat_1.ogg": {
    "file": "heartbeat_1.ogg",
@@ -1585,6 +1621,18 @@
    "eq": null,
    "gain_db": -14.1
   },
+  "rumble_5.ogg": {
+   "file": "rumble_5.ogg",
+   "category": "rumble",
+   "lufs": -16.6,
+   "peak_dbfs": 2.1,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -6.4
+  },
   "sea_1.ogg": {
    "file": "sea_1.ogg",
    "category": "sea",
@@ -1728,6 +1776,102 @@
    "status": "ok",
    "eq": null,
    "gain_db": 4.8
+  },
+  "sigh_1.ogg": {
+   "file": "sigh_1.ogg",
+   "category": "sigh",
+   "lufs": -39.7,
+   "peak_dbfs": -23.9,
+   "harsh_2_6k": 0.27,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 16.7
+  },
+  "sigh_2.ogg": {
+   "file": "sigh_2.ogg",
+   "category": "sigh",
+   "lufs": -51.4,
+   "peak_dbfs": -31.1,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0
+  },
+  "sigh_3.ogg": {
+   "file": "sigh_3.ogg",
+   "category": "sigh",
+   "lufs": -15.9,
+   "peak_dbfs": 2.6,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -7.1
+  },
+  "sigh_4.ogg": {
+   "file": "sigh_4.ogg",
+   "category": "sigh",
+   "lufs": -12.0,
+   "peak_dbfs": 2.2,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -11.0
+  },
+  "sigh_5.ogg": {
+   "file": "sigh_5.ogg",
+   "category": "sigh",
+   "lufs": -19.8,
+   "peak_dbfs": -5.1,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.2
+  },
+  "sigh_6.ogg": {
+   "file": "sigh_6.ogg",
+   "category": "sigh",
+   "lufs": -28.8,
+   "peak_dbfs": -14.0,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 5.8
+  },
+  "sigh_7.ogg": {
+   "file": "sigh_7.ogg",
+   "category": "sigh",
+   "lufs": -14.6,
+   "peak_dbfs": 2.3,
+   "harsh_2_6k": 0.29,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.4
+  },
+  "sob_1.ogg": {
+   "file": "sob_1.ogg",
+   "category": "sob",
+   "lufs": -33.3,
+   "peak_dbfs": -13.7,
+   "harsh_2_6k": 0.83,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 16.6
   },
   "sworddraw_1.ogg": {
    "file": "sworddraw_1.ogg",

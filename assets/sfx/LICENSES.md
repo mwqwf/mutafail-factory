@@ -207,3 +207,15 @@
 | night_11.ogg | night | 13.6 | 170603_clean cricket solo trill | Nimlos | https://freesound.org/people/Nimlos/sounds/590659/ | CC0 1.0 Universal (Public Domain Dedication) |
 | night_12.ogg | night | 29.3 | Ambience : Night in nature (South of France) - 3 | SamuelGremaud | https://freesound.org/people/SamuelGremaud/sounds/437000/ | CC0 1.0 Universal (Public Domain Dedication) |
 | camels_3.ogg | camels | 14.8 | S035_Camels_Mono.wav | Pól | https://freesound.org/people/P%C3%B3l/sounds/385912/ | CC0 1.0 Universal (Public Domain Dedication) |
+| boom_7.ogg | boom | 5.0 | Riser Hit sfx 096 | AudioPapkin | https://freesound.org/people/AudioPapkin/sounds/754567/ | CC0 1.0 Universal (Public Domain Dedication) |
+| rumble_5.ogg | rumble | 7.7 | Thunder | AudioPapkin | https://freesound.org/people/AudioPapkin/sounds/712017/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_1.ogg | sigh | 5.1 | Sigh, male | giddster | https://freesound.org/people/giddster/sounds/336539/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_2.ogg | sigh | 6.6 | sigh-and-scratch-oneself.wav | Mickael_Leroi | https://freesound.org/people/Mickael_Leroi/sounds/402153/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_3.ogg | sigh | 4.9 | sigh2.wav | Topschool | https://freesound.org/people/Topschool/sounds/443496/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_4.ogg | sigh | 2.1 | exasperation_3.wav | Mickael_Leroi | https://freesound.org/people/Mickael_Leroi/sounds/402124/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_5.ogg | sigh | 2.2 | exasperation_2.wav | Mickael_Leroi | https://freesound.org/people/Mickael_Leroi/sounds/402125/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_6.ogg | sigh | 2.6 | exasperation_1.wav | Mickael_Leroi | https://freesound.org/people/Mickael_Leroi/sounds/402126/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sigh_7.ogg | sigh | 3.1 | Sigh_5_Male_Deep | Drkvixn91 | https://freesound.org/people/Drkvixn91/sounds/318090/ | CC0 1.0 Universal (Public Domain Dedication) |
+| groan_1.ogg | groan | 2.0 | groans.wav | iggy1345 | https://freesound.org/people/iggy1345/sounds/103072/ | CC0 1.0 Universal (Public Domain Dedication) |
+| groan_2.ogg | groan | 8.2 | Pain part 1: groan, torture, suffering, despair, man, male | kentspublicdomain | https://freesound.org/people/kentspublicdomain/sounds/344682/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sob_1.ogg | sob | 8.9 | Man Sniffling | SteveOShore | https://freesound.org/people/SteveOShore/sounds/157163/ | CC0 1.0 Universal (Public Domain Dedication) |
