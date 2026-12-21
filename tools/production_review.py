@@ -81,8 +81,21 @@ def hybrid_motion_allowed(meta, approval, report, media_name):
             and "https://youtu.be/" + film in reels[0].get("description", "")
             and not any(meta.get(k) or reels[0].get(k) for k in ("publicNow", "publishAt")))
 
-def check_motion(frames, motion, allow_hybrid=False):
+# ⭐ قاعدة لكل لقطة (اختيار المالك 2026-12-21، بعد دراسة مدار): تحلّ محلّ أرضية «75٪ مدفوع» الثابتة.
+# كل لقطة مجانية تحمل صنفها `class`، فتذهب إلى أرخص أداة تجتاز مراجعة العين:
+#   camera_ambient (كاميرا وأجواء: دخان، لهب، غبار، رايات) وlight_life (أشخاص أو خيل بحركة خفيفة)
+#     ⇐ مسموحة مجاناً (مدار) بشرط مراجعة عين مسمّاة `review`، وبعد تجربة مقارنة ناجحة مسجّلة في التقرير
+#     `free_motion_trial` = {"status": "passed", "ref": ...}.
+#   card وmap ⇐ مجانية دائماً (بطاقات النص والخرائط).
+#   body (حركة أجسام حقيقية: عدو، اقتحام، زحف) ⇐ مدفوعة دائماً، ولا تُقبل مجانية بحال.
+# سجلّ بلا أي `class` في لقطاته المجانية (الأفلام السابقة) يبقى على القاعدة القديمة 75٪.
+FREE_CLASSES = ("camera_ambient", "light_life", "card", "map")
+TRIAL_CLASSES = ("camera_ambient", "light_life")
+
+
+def check_motion(frames, motion, allow_hybrid=False, trial=None):
     end = paid = 0
+    per_shot = any(s.get("kind") == "free" and s.get("class") for s in motion)
     for shot in motion:
         stop = shot["end_frame"]
         if type(stop) is not int or shot["start_frame"] != end or not end < stop <= frames:
@@ -91,8 +104,21 @@ def check_motion(frames, motion, allow_hybrid=False):
             paid += stop - end
         elif shot["kind"] != "free":
             raise ValueError("نوع الحركة أو مرجع التوليد المدفوع غير صالح")
+        elif per_shot and not allow_hybrid:
+            c = shot.get("class")
+            if c == "body":
+                raise ValueError("لقطة حركة أجسام حقيقية مجانية: تبقى لجروك المدفوع")
+            if c not in FREE_CLASSES:
+                raise ValueError("لقطة مجانية بلا صنف صالح (%s)" % c)
+            if c in TRIAL_CLASSES:
+                if not str(shot.get("review") or "").strip():
+                    raise ValueError("لقطة مجانية من صنف %s بلا مراجعة عين مسمّاة" % c)
+                if not (isinstance(trial, dict) and trial.get("status") == "passed" and str(trial.get("ref") or "").strip()):
+                    raise ValueError("لقطات مدار قبل نجاح تجربة المقارنة المسجّلة (free_motion_trial)")
         end = stop
-    if end != frames or (not allow_hybrid and paid * 4 < frames * 3):
+    if end != frames:
+        raise ValueError("تغطية الحركة أقل من 100%")
+    if not allow_hybrid and not per_shot and paid * 4 < frames * 3:
         raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
 
 FILM_SIZE = (3840, 2160)
@@ -132,7 +158,7 @@ def check_export(root, media, report, destination):
     allowed = hybrid_motion_allowed(read(root / "publish.json"), approval, report, media.name)
     if report.get("motion_exception") and not allowed:
         raise ValueError("استثناء التحريك لا ينطبق على هذا الريل")
-    check_motion(frames, report["motion"], allowed)
+    check_motion(frames, report["motion"], allowed, report.get("free_motion_trial"))
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)

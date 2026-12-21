@@ -141,10 +141,11 @@ def process(folder: Path, upscale) -> list[str]:
         e = review.setdefault(src.name, {})
         e["upscale"] = {"tool": TOOL, "from": list(native)}
         e["size"] = list(final)
+        # السجل يُكتب بعد كل صورة لا آخر الدفعة: إيقاف الأداة في منتصفها (مهلة الجلسة) كان يُضيع سجلات ما حُذف أصله
+        rev_p.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         src.unlink()
         done.append(src.name)
         print("✓", src.name, native, "→", final, flush=True)
-    rev_p.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return done
 
 
