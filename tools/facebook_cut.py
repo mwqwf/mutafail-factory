@@ -52,12 +52,39 @@ def chunks(text: str, a: float, b: float) -> list:
     return out
 
 
+def parse_srt(path: str) -> list:
+    """[(بداية، نهاية، نصّ)] من ملفّ SRT."""
+    def sec(x):
+        h, m, r = x.strip().replace('.', ',').split(':'); a, ms = r.split(',')
+        return int(h) * 3600 + int(m) * 60 + int(a) + int(ms) / 1000
+    out = []
+    for blk in open(path, encoding='utf-8-sig').read().replace('\r', '').strip().split('\n\n'):
+        ln = blk.split('\n')
+        k = next((i for i, l in enumerate(ln) if '-->' in l), None)
+        if k is None:
+            continue
+        a, b = ln[k].split('-->')
+        out.append((sec(a), sec(b), ' '.join(ln[k + 1:]).strip()))
+    return out
+
+
 def srt(proj: str) -> str:
+    # أفلام صُنعت خارج المونتاج (إسلام خالد 2026-12-21) بلا film_bt.json: ترجمتها المنشورة captions_ar.srt
+    # تُقطَّع بالقاعدة نفسها (بلا تشكيل وجملٌ قصيرة) على أزمنتها
+    if not os.path.isfile(os.path.join(proj, 'film_bt.json')) and os.path.isfile(os.path.join(proj, 'captions_ar.srt')):
+        rows = []
+        for a, b, t in parse_srt(os.path.join(proj, 'captions_ar.srt')):
+            rows += chunks(t, a, b)
+        return fmt(rows)
     bt = json.load(open(os.path.join(proj, 'film_bt.json'), encoding='utf-8'))
     blocks = [b for b in json.load(open(os.path.join(proj, 'blocks.json'), encoding='utf-8')) if b['id'] in bt]
     rows = []
     for b in blocks:
         rows += chunks(b['text'], *bt[b['id']][:2])
+    return fmt(rows)
+
+
+def fmt(rows: list) -> str:
     lines = []
     for i, (a, e, t) in enumerate(rows, 1):
         lines += [str(i), '%s --> %s' % (ts(a).replace('.', ','), ts(e).replace('.', ',')), t, '']

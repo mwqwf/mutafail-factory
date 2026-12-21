@@ -46,6 +46,16 @@ class FacebookCut(unittest.TestCase):
         finally:
             fb.FB_MAX_BYTES = keep
 
+    def test_published_captions_when_no_block_times(self):
+        # إسلام خالد 2026-12-21: لا film_bt.json؛ الترجمة المنشورة تُقطَّع بلا تشكيل على أزمنتها
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
+        open(os.path.join(d, 'captions_ar.srt'), 'w', encoding='utf-8').write(
+            '1\n00:00:00,000 --> 00:00:04,438\nعَلَى خَيْلِ الْمُشْرِكِينَ كَانَ خَالِدُ بْنُ الْوَلِيدِ…\n\n'
+            '2\n00:09:13,723 --> 00:09:19,466\nمِنْ «فَارِسٍ» كَانَ\n')
+        out = fb.srt(d)
+        self.assertIn('00:00:00,000 -->', out); self.assertIn('--> 00:09:19,466', out)
+        self.assertFalse(fb.DIAC.search(out)); self.assertNotIn('«', out)
+
     def test_tall_keeps_whole_frame(self):
         d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
         sp.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:r=25:d=2', '-f', 'lavfi', '-i', 'sine=d=2',

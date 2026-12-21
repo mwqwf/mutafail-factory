@@ -32,7 +32,8 @@ permissions:
 concurrency:
   # «[موازٍ]» في رسالة الإيداع ⇒ مجموعةٌ منفصلة تعمل بجوار الشوط الجاري (صوتُ الفيلم أثناء تحريك الافتتاحية — عين جالوت 2026-09-29)
   # ⛔ للصوت وحده: التحريك في مجموعتين متوازيتين قد يدفع لـfal مرّتين على اللقطة نفسها
-  group: weekly-film-${{ inputs.slug || github.ref }}${{ contains(github.event.head_commit.message, '[موازٍ]') && '-par' || '' }}
+  # «[فيسبوك]» ⇒ مجموعةٌ لكل إيداع: نسخ فيسبوك لأفلام الأرشيف تجري معاً (بلا fal ولا كتابةٍ على حالة الفيلم — 2026-12-21)
+  group: weekly-film-${{ inputs.slug || github.ref }}${{ contains(github.event.head_commit.message, '[موازٍ]') && '-par' || '' }}${{ contains(github.event.head_commit.message, '[فيسبوك]') && format('-fb-{0}', github.sha) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -105,11 +106,21 @@ jobs:
           if [ -f "../ops/sealed/$SLUG/SHA256SUMS" ]; then
             cp ../ops/sealed/$SLUG/* .
           elif ! gh release download "$SLUG-src" -R "$GITHUB_REPOSITORY" --clobber 2>/dev/null; then
-            git -C .. fetch -q --depth 1 origin "sealed/$SLUG"
-            git -C .. archive FETCH_HEAD | tar x
+            if git -C .. fetch -q --depth 1 origin "sealed/$SLUG" 2>/dev/null; then
+              git -C .. archive FETCH_HEAD | tar x
+            elif [ "$STAGE" = facebook ]; then
+              # فيلمٌ صُنع خارج هذا السير (إسلام خالد): لا مصدر؛ ④ج يأخذ ترجمته المنشورة من <slug>-assets
+              echo "ℹ️ لا مصدر مختوم لـ$SLUG — نسختا فيسبوك من الترجمة المنشورة"
+            else
+              echo "::error::لا مصدر مختوم لـ$SLUG"; exit 1
+            fi
           fi
-          sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c SHA256SUMS && cat part_* > payload.enc && rm part_*
-          cd .. && bash tools/unseal.sh sealed "$PWD/proj" && rm -rf sealed
+          if [ -f SHA256SUMS ]; then
+            sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c SHA256SUMS && cat part_* > payload.enc && rm part_*
+            cd .. && bash tools/unseal.sh sealed "$PWD/proj" && rm -rf sealed
+          else
+            cd .. && rm -rf sealed && mkdir -p proj
+          fi
           # مقاطعُ الافتتاحية المعتمدة (<slug>-intro-out) تدخل الفيلم كاملاً بلا دفعٍ ثانٍ لـfal
           if gh release view "$SLUG-intro-out" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             bash tools/state_fetch.sh "$SLUG-intro-out" /tmp/intro && \
@@ -421,12 +432,22 @@ jobs:
               && cat $(awk '{print $2}' SHA256SUMS | grep '^part_' | sort) > payload.enc && rm part_* )
             bash tools/unseal.sh /tmp/pl /tmp/plp && mv /tmp/plp/film.mp4 proj/film.mp4 && rm -rf /tmp/pl /tmp/plp
           fi
-          MONT_BT_ONLY=1 SKIP_CLIP_POLICY=1 SFX_LEGACY=1 python tools/mont_hybrid.py proj 0.30
-          test -s proj/film_bt.json
+          if [ -f proj/blocks.json ]; then
+            MONT_BT_ONLY=1 SKIP_CLIP_POLICY=1 SFX_LEGACY=1 python tools/mont_hybrid.py proj 0.30
+            test -s proj/film_bt.json
+          else
+            # بلا مصدر: الترجمة العربية المنشورة مع الفيلم (<slug>-assets/captions_ar.srt)
+            gh release download "$SLUG-assets" -R "$GITHUB_REPOSITORY" -p captions_ar.srt -D proj --clobber
+          fi
           # الأزمنة يجب أن تطابق الفيلم نفسه (افتتاحيةٌ أو وقفاتٌ غائبة تُزيح الترجمة كلّها) — فرقٌ فوق 3٪ يُسقط
           python - <<'PY'
-          import json, subprocess
-          end = max(b for a, b in json.load(open('proj/film_bt.json')).values())
+          import json, os, subprocess, sys
+          sys.path.insert(0, 'tools')
+          if os.path.isfile('proj/film_bt.json'):
+              end = max(b for a, b in json.load(open('proj/film_bt.json')).values())
+          else:
+              import facebook_cut
+              end = max(b for a, b, t in facebook_cut.parse_srt('proj/captions_ar.srt'))
           dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'proj/film.mp4']))
           print('أزمنة الكتل تنتهي عند %.1f ث والفيلم %.1f ث' % (end, dur))
           assert abs(dur - end) <= 0.03 * dur, 'أزمنة الكتل لا تطابق الفيلم — الترجمة ستنزاح'
@@ -471,7 +492,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get -qq install -y fonts-noto-core >/dev/null 2>&1 || true
-          [ -f proj/film_bt.json ] || { echo "::error::لا film_bt.json من المونتاج — لا ترجمة مضبوطة لنسختي فيسبوك"; exit 1; }
+          [ -f proj/film_bt.json ] || [ -f proj/captions_ar.srt ] || { echo "::error::لا film_bt.json من المونتاج ولا ترجمة منشورة — لا ترجمة مضبوطة لنسختي فيسبوك"; exit 1; }
           python tools/facebook_cut.py proj fb
           gh release view "$SLUG-facebook" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$SLUG-facebook" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $SLUG" \
