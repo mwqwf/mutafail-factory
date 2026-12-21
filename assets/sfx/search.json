@@ -689,6 +689,54 @@
    "min_s": 1,
    "max_s": 20,
    "want": 12
+  },
+  "sigh": {
+   "q": [
+    "male sigh sad",
+    "man sigh tired",
+    "man exhale sigh",
+    "deep sigh man"
+   ],
+   "expect": [
+    "Sigh",
+    "Breathing",
+    "Gasp"
+   ],
+   "min_s": 0.5,
+   "max_s": 8,
+   "want": 10
+  },
+  "groan": {
+   "q": [
+    "man groan pain",
+    "male groan hurt",
+    "wounded man groan",
+    "man moan pain"
+   ],
+   "expect": [
+    "Groan",
+    "Grunt",
+    "Whimper",
+    "Breathing"
+   ],
+   "min_s": 0.5,
+   "max_s": 10,
+   "want": 10
+  },
+  "sob": {
+   "q": [
+    "man crying sobbing",
+    "male sob quiet",
+    "man weeping"
+   ],
+   "expect": [
+    "Crying, sobbing",
+    "Whimper",
+    "Sigh"
+   ],
+   "min_s": 1,
+   "max_s": 20,
+   "want": 6
   }
  }
 }

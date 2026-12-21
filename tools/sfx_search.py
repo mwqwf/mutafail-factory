@@ -32,9 +32,11 @@ import tonal_gate  # noqa: E402
 SFX = sfx_fetch.SFX
 MUSIC = ('Music', 'Musical instrument', 'Singing', 'Drum', 'Percussion', 'Orchestra', 'Choir', 'Synthesizer', 'Guitar',
          'Piano', 'Gong', 'Bell', 'Timpani', 'Drum kit', 'Bowed string instrument', 'Brass instrument', 'Flute',
-         'Ambient music', 'Scary music', 'Background music', 'Theme music', 'Soundtrack music', 'Chant', 'Song')
+         'Ambient music', 'Scary music', 'Background music', 'Theme music', 'Soundtrack music', 'Chant', 'Song',
+         'Humming', 'Vocal music', 'A capella', 'Yodeling', 'Lullaby')  # الآهات بلا ترنّم (2026-12-21)
 SPEECH = ('Speech', 'Conversation', 'Narration, monologue')
-FEMALE = ('Female speech, woman speaking', 'Female singing', 'Girl', 'Woman')
+FEMALE = ('Female speech, woman speaking', 'Female singing', 'Girl', 'Woman', 'Baby cry, infant cry',
+          'Child speech, kid speaking', 'Children shouting')
 _SED = None
 
 
