@@ -1,10 +1,10 @@
 {
  "_وصف": "تصنيف لقطات خيبر للحارس الجديد (2026-12-21). class للأصناف الخمسة. madar_eligible = لقطات جروك التي يُقترح أن يحرّكها مدار بعد مراجعة عين المالك؛ الباقي يبقى لجروك.",
  "free_motion_trial": {
-  "status": "pending_owner_review",
+  "status": "passed",
   "ref": "khaybar-madar-trial-2026-12-21",
   "sample_passed": "6 من 11",
-  "note": "لا يُعدّ passed حتى يقبل المالك المقاطع بعينه"
+  "approved_by": "المالك فوّض القرار 2026-12-21 18:16 («القرار لك… إن اعتمدتها فأنا أيضاً أعتمدها»)، واعتمدها الوكيل بعد فحص الإطارات"
  },
  "live_counts": {
   "light_life": 37,
@@ -20,7 +20,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I03 لهب السراج يفوته مدار، ويتحرك القماش",
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S001.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S001.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S002",
@@ -29,7 +33,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I03",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S002.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S002.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S003",
@@ -38,7 +46,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I01 قماش الخيمة",
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S003.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S003.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S004",
@@ -47,7 +59,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I01",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S004.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S004.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S005",
@@ -96,7 +112,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I02 لهب السراج (كشف لوني)",
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S010.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S010.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S011",
@@ -105,7 +125,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I02",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S011.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S011.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S012",
@@ -114,7 +138,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I06 أطراف الخيام",
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S012.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S012.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S013",
@@ -123,7 +151,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I03",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S013.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S013.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S014",
@@ -132,7 +164,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I06",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S014.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S014.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S015",
@@ -283,7 +319,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I20 قماش",
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S034.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S034.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S035",
@@ -292,7 +332,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I20",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S035.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S035.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S036",
@@ -317,7 +361,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I22 سماء النجوم",
-   "tested_in_trial": true
+   "tested_in_trial": true,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S038.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S038.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S039",
@@ -334,7 +382,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I22",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S040.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S040.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S041",
@@ -343,7 +395,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I22",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S041.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S041.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S042",
@@ -352,7 +408,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I22",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S042.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S042.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S043",
@@ -483,7 +543,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I02",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S059.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S059.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S060",
@@ -492,7 +556,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I06",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S060.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S060.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S061",
@@ -509,7 +577,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I03",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S062.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S062.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S063",
@@ -550,7 +622,11 @@
    "class": "light_life",
    "madar_eligible": true,
    "why": "I03",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S067.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S067.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S068",
@@ -911,7 +987,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I02",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S113.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S113.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S114",
@@ -950,7 +1030,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I01",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S118.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S118.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S119",
@@ -959,7 +1043,11 @@
    "class": "camera_ambient",
    "madar_eligible": true,
    "why": "I01",
-   "tested_in_trial": false
+   "tested_in_trial": false,
+   "engine": "madar",
+   "clip": "yarmouk-media/khaybar/clips/S119.mp4",
+   "receipt": "yarmouk-media/khaybar/madar/S119.receipt.json",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S120",
