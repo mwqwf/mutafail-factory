@@ -37,18 +37,22 @@ jobs:
             RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[]|select(.tag_name==\"$REL\")|.id" | head -1)
             if [ -z "$RID" ]; then echo "::notice::لا إصدار $REL بعد — لا عمل"; echo "zips=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
             # القطع (متصفح المالك لا يرفع فوق ~100 م.ب): <اسم>.zip.001 و.002 … تُجمع بترتيبها في حزمة واحدة
-            Z=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --jq '[.[]|{id,name}]' | python3 -c "
+            Z=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --jq '[.[]|{id,name,size,state}]' | python3 -c "
           import json,re,sys
           g={}
           for a in json.load(sys.stdin):
               m=re.fullmatch(r'(.+\.zip)(?:\.(\d{3}))?',a['name'],re.I)
-              if m: g.setdefault(m.group(1),[]).append((int(m.group(2) or 0),a['id']))
+              if m: g.setdefault(m.group(1),[]).append((int(m.group(2) or 0),a['id'],a.get('size',0),a.get('state','')))
           out=[]
           for base,parts in sorted(g.items()):
-              parts.sort(); nums=[n for n,_ in parts]
+              parts.sort(); nums=[p[0] for p in parts]
               if nums!=[0] and nums!=list(range(1,len(nums)+1)):
                   print('::warning::قطع ناقصة في %s: %s'%(base,nums),file=sys.stderr); continue
-              out.append({'id':'r%d'%parts[0][1],'asset':' '.join(str(i) for _,i in parts),'name':base})
+              # ⛔ 2026-12-21: تسلسلٌ متصل لا يعني اكتمال الرفع؛ فالحزمة ما زالت تُرفع إن كانت قطعة لم تكتمل،
+              # أو كانت القطعة الأخيرة بحجم القطعة الكاملة (القطعة الأخيرة من التقطيع أصغر دائماً تقريباً). لا تُعالَج ولا يُحذف خامها.
+              if any(p[3]!='uploaded' for p in parts) or (len(parts)>1 and parts[-1][2]>=parts[0][2]):
+                  print('::warning::%s ما زالت تُرفع (%d قطعة) — تُترك لشوط لاحق'%(base,len(parts)),file=sys.stderr); continue
+              out.append({'id':'r%d'%parts[0][1],'asset':' '.join(str(p[1]) for p in parts),'name':base})
           print(json.dumps(out,separators=(',',':')))
           ")
             echo "$Z" | python3 -c "import json,sys;z=json.load(sys.stdin);print('حزم:',len(z));[print(' ',x['name'],len(x['asset'].split()),'قطعة') for x in z]"
