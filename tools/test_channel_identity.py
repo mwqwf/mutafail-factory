@@ -38,11 +38,12 @@ class ChannelIdentityTests(unittest.TestCase):
         self.assertEqual(blocks[0].strip(), TAGLINE)
         desc = blocks[1].strip()
         self.assertLessEqual(len(desc), 1000)
-        for term in ("معارك إسلامية", "خالد بن الوليد", "فتوحات", "أبطال المسلمين"):
+        # وصف «حول» الجديد (2026-12-17) نسخ «نوثّق ولا نحكم»: منهج تصنيف الروايات وإفصاح الذكاء الاصطناعي
+        for term in ("معارك الإسلام", "فتوحاته", "أبطاله", "ثابت، أو حسن", "يُفصح عن المحتوى المولّد", "ولا موسيقى"):
             self.assertIn(term, desc)
         self.assertIsNone(cta_gate.FUTURE_PROMISE.search(cta_gate.plain(desc)))
         self.assertIsNone(OLD_SLOGAN.search(desc))
-        self.assertIn("نوثّق ولا نحكم", desc)
+        self.assertNotIn("نوثّق ولا نحكم", desc)
         self.assertNotIn("قصص من القرآن", desc)
         self.assertIn("Cinematic ultra-wide", text)
         self.assertIn("Square 800x800", text)
