@@ -440,6 +440,8 @@ jobs:
             gh release download "$SLUG-assets" -R "$GITHUB_REPOSITORY" -p captions_ar.srt -D proj --clobber
           fi
           # الأزمنة يجب أن تطابق الفيلم نفسه (افتتاحيةٌ أو وقفاتٌ غائبة تُزيح الترجمة كلّها) — فرقٌ فوق 3٪ يُسقط
+          # إلا أن تُحاذى الكتل على صوت الفيلم المنشور نفسه (أجنادين 2026-12-21: المصدر 607.5 ث والفيلم 573.8 ث)
+          check() {
           python - <<'PY'
           import json, os, subprocess, sys
           sys.path.insert(0, 'tools')
@@ -450,8 +452,18 @@ jobs:
               end = max(b for a, b, t in facebook_cut.parse_srt('proj/captions_ar.srt'))
           dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'proj/film.mp4']))
           print('أزمنة الكتل تنتهي عند %.1f ث والفيلم %.1f ث' % (end, dur))
-          assert abs(dur - end) <= 0.03 * dur, 'أزمنة الكتل لا تطابق الفيلم — الترجمة ستنزاح'
+          if os.environ.get('FB_ALIGNED'):
+              # بعد المحاذاة تنتهي الكتل عند آخر كلمة منطوقة، وبعدها شاشة النهاية
+              assert end <= dur + 0.5 and dur - end <= 45, 'المحاذاة لا تغطّي الفيلم'
+          else:
+              assert abs(dur - end) <= 0.03 * dur, 'أزمنة الكتل لا تطابق الفيلم — الترجمة ستنزاح'
           PY
+          }
+          if ! check && [ -f proj/blocks.json ]; then
+            pip install -q faster-whisper
+            python tools/fb_align.py proj
+            export FB_ALIGNED=1; check
+          fi
           # payload: حمولة النشر وحدها من الفيلم المعتمد (فصول يوتيوب من مدد الصوت كالمونتاج)
           if [ "$STAGE" = payload ]; then [ -f proj/sections.json ] && python tools/chapters.py proj proj/sections.json 0.30; fi
 
