@@ -1,5 +1,5 @@
 {
- "note": "فئات توسيع 2026-12-19 (ops/research/sfx-expansion-2026-12-19.md). لكل فئة: عبارات بحث في Freesound برخصة CC0 وحدها، والأصناف المتوقّعة من AudioSet التي يجب أن يسمعها المصنّف، وحدود المدّة، والعدد المطلوب. impact وwhoosh وrumble مولَّدة برمجياً (tools/sfx_synth.py library) فليست هنا.",
+ "note": "فئات توسيع 2026-12-19 (ops/research/sfx-expansion-2026-12-19.md). لكل فئة: عبارات بحث في Freesound برخصة CC0 وحدها، والأصناف المتوقّعة من AudioSet التي يجب أن يسمعها المصنّف، وحدود المدّة، والعدد المطلوب. impact وwhoosh وrumble مولَّدة برمجياً (tools/sfx_synth.py library) فليست هنا. توسيع 2026-12-21 (أمر المالك: أرشيف ضخم ومؤثرات مهيبة): فئات المعارك والمهابة بعدد 12 لكل فئة، لأن حزم Sonniss ترفض التنزيل الآلي من خوادم GitHub (403).",
  "want": 4,
  "categories": {
   "thunder": {
@@ -12,7 +12,8 @@
     "Thunderstorm"
    ],
    "min_s": 4,
-   "max_s": 60
+   "max_s": 60,
+   "want": 8
   },
   "rain": {
    "q": [
@@ -25,7 +26,8 @@
     "Rain on surface"
    ],
    "min_s": 10,
-   "max_s": 120
+   "max_s": 120,
+   "want": 8
   },
   "sandstorm": {
    "q": [
@@ -63,7 +65,8 @@
     "Metal"
    ],
    "min_s": 1,
-   "max_s": 30
+   "max_s": 30,
+   "want": 8
   },
   "gate": {
    "q": [
@@ -77,7 +80,8 @@
     "Wood"
    ],
    "min_s": 1,
-   "max_s": 30
+   "max_s": 30,
+   "want": 8
   },
   "collapse": {
    "q": [
@@ -92,7 +96,8 @@
     "Breaking"
    ],
    "min_s": 1,
-   "max_s": 30
+   "max_s": 30,
+   "want": 8
   },
   "debris": {
    "q": [
@@ -110,7 +115,8 @@
     "Thunk"
    ],
    "min_s": 1,
-   "max_s": 30
+   "max_s": 30,
+   "want": 8
   },
   "catapult": {
    "q": [
@@ -131,7 +137,8 @@
     "Rope"
    ],
    "min_s": 1,
-   "max_s": 20
+   "max_s": 20,
+   "want": 8
   },
   "ram": {
    "q": [
@@ -146,7 +153,8 @@
     "Door"
    ],
    "min_s": 1,
-   "max_s": 20
+   "max_s": 20,
+   "want": 8
   },
   "bowstring": {
    "q": [
@@ -160,7 +168,8 @@
     "Whip"
    ],
    "min_s": 0.5,
-   "max_s": 15
+   "max_s": 15,
+   "want": 8
   },
   "shield": {
    "q": [
@@ -175,7 +184,8 @@
     "Slap, smack"
    ],
    "min_s": 0.5,
-   "max_s": 15
+   "max_s": 15,
+   "want": 8
   },
   "cloth": {
    "q": [
@@ -301,6 +311,384 @@
    ],
    "min_s": 10,
    "max_s": 120
+  },
+  "boom": {
+   "q": [
+    "cinematic boom deep",
+    "trailer hit boom",
+    "deep impact boom low",
+    "sub boom hit",
+    "distant explosion rumble low"
+   ],
+   "expect": [
+    "Boom",
+    "Explosion",
+    "Thunder",
+    "Rumble",
+    "Thump, thud",
+    "Bang"
+   ],
+   "min_s": 1,
+   "max_s": 15,
+   "want": 12
+  },
+  "impact": {
+   "q": [
+    "heavy impact hit",
+    "body hit punch heavy",
+    "wood impact heavy",
+    "stone impact heavy",
+    "door slam heavy"
+   ],
+   "expect": [
+    "Thump, thud",
+    "Bang",
+    "Slam",
+    "Smash, crash",
+    "Boom"
+   ],
+   "min_s": 0.3,
+   "max_s": 8,
+   "want": 12
+  },
+  "whoosh": {
+   "q": [
+    "whoosh swoosh fast",
+    "cinematic whoosh",
+    "sword swing whoosh",
+    "cloth whoosh",
+    "air whoosh pass by"
+   ],
+   "expect": [
+    "Whoosh, swoosh, swish",
+    "Wind"
+   ],
+   "min_s": 0.3,
+   "max_s": 6,
+   "want": 12
+  },
+  "rumble": {
+   "q": [
+    "low rumble drone earth",
+    "earthquake rumble",
+    "deep rumble ambience",
+    "distant rumble thunder low"
+   ],
+   "expect": [
+    "Rumble",
+    "Thunder",
+    "Boom",
+    "Wind"
+   ],
+   "min_s": 3,
+   "max_s": 30,
+   "want": 12
+  },
+  "wind": {
+   "q": [
+    "wind howling desert",
+    "strong wind gusts",
+    "wind mountain cold",
+    "wind ambience loop"
+   ],
+   "expect": [
+    "Wind",
+    "Wind noise (microphone)",
+    "Howl"
+   ],
+   "min_s": 5,
+   "max_s": 30,
+   "want": 12
+  },
+  "fire": {
+   "q": [
+    "campfire crackle",
+    "fire burning wood",
+    "large fire roar",
+    "torch fire burning"
+   ],
+   "expect": [
+    "Fire",
+    "Crackle",
+    "Wood"
+   ],
+   "min_s": 4,
+   "max_s": 30,
+   "want": 12
+  },
+  "swords": {
+   "q": [
+    "sword clash metal",
+    "swords fight clang",
+    "sword hit sword",
+    "blade clash"
+   ],
+   "expect": [
+    "Clang",
+    "Chink, clink",
+    "Clatter",
+    "Ding",
+    "Scrape"
+   ],
+   "min_s": 0.3,
+   "max_s": 10,
+   "want": 12
+  },
+  "sworddraw": {
+   "q": [
+    "sword draw unsheath",
+    "sword unsheathe metal",
+    "blade draw scrape"
+   ],
+   "expect": [
+    "Scrape",
+    "Clang",
+    "Chink, clink",
+    "Whoosh, swoosh, swish",
+    "Ding"
+   ],
+   "min_s": 0.3,
+   "max_s": 5,
+   "want": 12
+  },
+  "hooves": {
+   "q": [
+    "horse hooves gallop",
+    "horse galloping dirt",
+    "horse trot ground",
+    "cavalry galloping"
+   ],
+   "expect": [
+    "Clip-clop",
+    "Horse",
+    "Run"
+   ],
+   "min_s": 2,
+   "max_s": 30,
+   "want": 12
+  },
+  "horses": {
+   "q": [
+    "horse neigh",
+    "horse whinny",
+    "horses snort neigh"
+   ],
+   "expect": [
+    "Horse",
+    "Neigh, whinny",
+    "Snort",
+    "Clip-clop"
+   ],
+   "min_s": 1,
+   "max_s": 15,
+   "want": 12
+  },
+  "crowd": {
+   "q": [
+    "crowd shouting angry",
+    "army shout battle cry",
+    "crowd roar men",
+    "crowd murmur outdoor"
+   ],
+   "expect": [
+    "Crowd",
+    "Battle cry",
+    "Shout",
+    "Yell",
+    "Cheering",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "min_s": 3,
+   "max_s": 30,
+   "want": 12
+  },
+  "battle": {
+   "q": [
+    "medieval battle ambience",
+    "battle swords crowd",
+    "war battle melee",
+    "army clash fight"
+   ],
+   "expect": [
+    "Clang",
+    "Crowd",
+    "Battle cry",
+    "Shout",
+    "Clatter",
+    "Chink, clink"
+   ],
+   "min_s": 5,
+   "max_s": 30,
+   "want": 12
+  },
+  "arrows": {
+   "q": [
+    "arrow whoosh flyby",
+    "arrow impact wood",
+    "arrows volley",
+    "bow arrow shot"
+   ],
+   "expect": [
+    "Whoosh, swoosh, swish",
+    "Thump, thud",
+    "Whip"
+   ],
+   "min_s": 0.3,
+   "max_s": 8,
+   "want": 12
+  },
+  "marching": {
+   "q": [
+    "army marching footsteps",
+    "soldiers marching gravel",
+    "many footsteps marching"
+   ],
+   "expect": [
+    "Walk, footsteps",
+    "Run",
+    "Shuffle",
+    "Crowd"
+   ],
+   "min_s": 4,
+   "max_s": 30,
+   "want": 12
+  },
+  "footsteps": {
+   "q": [
+    "footsteps gravel",
+    "footsteps sand",
+    "footsteps stone"
+   ],
+   "expect": [
+    "Walk, footsteps",
+    "Shuffle",
+    "Run"
+   ],
+   "min_s": 2,
+   "max_s": 30,
+   "want": 12
+  },
+  "armor": {
+   "q": [
+    "chainmail armor movement",
+    "armor rattle metal",
+    "chain mail jingle"
+   ],
+   "expect": [
+    "Chink, clink",
+    "Jingle, tinkle",
+    "Rattle",
+    "Clatter"
+   ],
+   "min_s": 1,
+   "max_s": 20,
+   "want": 12
+  },
+  "spear": {
+   "q": [
+    "spear thrust whoosh",
+    "wooden staff impact",
+    "spear hit wood",
+    "pole swing whoosh"
+   ],
+   "expect": [
+    "Whoosh, swoosh, swish",
+    "Thump, thud",
+    "Wood",
+    "Clatter"
+   ],
+   "min_s": 0.3,
+   "max_s": 8,
+   "want": 12
+  },
+  "desert": {
+   "q": [
+    "desert wind ambience",
+    "sand wind blowing",
+    "dry desert ambience"
+   ],
+   "expect": [
+    "Wind",
+    "Wind noise (microphone)",
+    "Rustle"
+   ],
+   "min_s": 5,
+   "max_s": 30,
+   "want": 12
+  },
+  "sea": {
+   "q": [
+    "ocean waves crashing",
+    "sea waves shore",
+    "stormy sea waves"
+   ],
+   "expect": [
+    "Ocean",
+    "Waves, surf",
+    "Water",
+    "Wind"
+   ],
+   "min_s": 5,
+   "max_s": 30,
+   "want": 12
+  },
+  "night": {
+   "q": [
+    "night crickets ambience",
+    "night desert insects",
+    "night ambience quiet"
+   ],
+   "expect": [
+    "Insect",
+    "Cricket",
+    "Wind"
+   ],
+   "min_s": 5,
+   "max_s": 30,
+   "want": 12
+  },
+  "tent": {
+   "q": [
+    "tent flap wind",
+    "canvas flapping wind"
+   ],
+   "expect": [
+    "Rustle",
+    "Flap",
+    "Wind"
+   ],
+   "min_s": 3,
+   "max_s": 30,
+   "want": 12
+  },
+  "leather": {
+   "q": [
+    "leather creak",
+    "leather saddle creak",
+    "leather movement"
+   ],
+   "expect": [
+    "Creak",
+    "Rustle",
+    "Squeak"
+   ],
+   "min_s": 0.5,
+   "max_s": 15,
+   "want": 12
+  },
+  "camels": {
+   "q": [
+    "camel grunt",
+    "camel groan"
+   ],
+   "expect": [
+    "Animal",
+    "Livestock, farm animals, working animals",
+    "Groan"
+   ],
+   "min_s": 1,
+   "max_s": 20,
+   "want": 12
   }
  }
 }

@@ -127,16 +127,17 @@ def main(argv=None) -> int:
         if a.only and cat not in a.only:
             continue
         have = len(glob.glob(os.path.join(SFX, '%s_*.ogg' % cat)))
+        want = int(c.get('want', spec['want']))  # لكل فئة عددها (2026-12-21: الأرشيف الضخم)
         tried = 0
         for q in c['q']:
-            if have >= spec['want'] or tried >= a.tries or out_of_time():
+            if have >= want or tried >= a.tries or out_of_time():
                 break
             try:
                 ids = search_ids(q, dur=(c['min_s'], c['max_s']))
             except Exception as e:  # noqa: BLE001 — صفحة البحث تعذّرت: تُسجَّل وتُكمل الفئات الأخرى
                 report.append('%s: تعذّر البحث «%s»: %s' % (cat, q, e)); continue
             for sid in ids:
-                if have >= spec['want'] or tried >= a.tries or out_of_time():
+                if have >= want or tried >= a.tries or out_of_time():
                     break
                 if sid in known:
                     continue
@@ -171,7 +172,7 @@ def main(argv=None) -> int:
                 lic = open(lic_p, encoding='utf-8').read().rstrip('\n') + '\n' + sfx_fetch.license_row(e, info, d) + '\n'
                 open(lic_p, 'w', encoding='utf-8').write(lic)
                 have += 1
-        report.append('— %s: %d من %d' % (cat, have, spec['want']))
+        report.append('— %s: %d من %d' % (cat, have, want))
     return 0
 
 
