@@ -127,6 +127,7 @@ BED_UNDER_MAX = -20.0   # أعلى مستوى للفرش تحت الكلام
 GAP_MAX = -4.0          # أعلى مستوى بين الجمل
 DENSITY_SPOT = 10       # أقصى نقاط في أيّ 60 ث
 BEDS_MAX = 2            # أقصى فرشٍ متزامن
+CUE_OUT = 0.30          # أقصى خروجٍ لبداية المؤثّر عن جملته (ث)
 SPOT_GAP = 3.0          # أدنى فاصل بين نقطتين (ث)
 REPEAT_MAX = 2          # أقصى تكرارٍ للحدث النقطيّ نفسه في 60 ث
 REUSE_S = 60.0          # لا يُعاد الملفّ نفسه قبل هذه المدّة
@@ -270,6 +271,10 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
                 errs.append('%s: المستوى بين الجمل %+.0f dB أعلى من %+.0f' % (cid, gl, GAP_MAX))
         st, en = cue_window(c, bt, by)
         spans.append((st, en, kind, ev, cid))
+        # الإزاحة لا تُخرج المؤثّر من جملته: وقعَ صوتُ باب خيبر فوق اللقطة التالية (خيبر 2026-12-22، c81)
+        ba, bb = bt[c['block']]
+        if not ba - CUE_OUT <= st <= bb + CUE_OUT:
+            errs.append('%s: يبدأ عند %.1f ث خارج جملته %s (%.1f–%.1f) — يُسمع فوق مشهدٍ آخر' % (cid, st, c['block'], ba, bb))
         if kind != 'silence':
             for k in keys:
                 if k in bt and st < bt[k][1] - 0.05 and en > bt[k][0] + 0.05:

@@ -97,6 +97,16 @@ class Lint(unittest.TestCase):
         self.assertEqual(sfx_cues.reuse_errors(spans, files), [])
 
 
+class CueInsideSentence(unittest.TestCase):
+    def test_offset_outside_block_is_refused(self):
+        blocks = [{'id': 'a', 'text': 'فتح الله خيبر كلها'}, {'id': 'b', 'text': 'وسلمة أصيب بضربة'}]
+        bt = {'a': (0.0, 4.0), 'b': (4.3, 9.0)}
+        cue = {'id': 'g', 'block': 'a', 'event': 'gate', 'why': 'آخر الأبواب', 'anchor': 'فتح'}
+        out = lambda off: [e for e in sfx_cues.lint({'cues': [dict(cue, offset=off)]}, blocks, bt, library=False) if 'خارج جملته' in e]
+        self.assertTrue(out(4.9))
+        self.assertEqual(out(1.35), [])
+
+
 class Render(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
