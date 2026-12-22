@@ -1099,12 +1099,13 @@
   {
    "id": "S108",
    "image": "I47",
-   "kind_now": "kb3d",
+   "kind_now": "live",
    "class": "body",
    "madar_eligible": false,
    "tested_in_trial": false,
-   "engine": "kb3d",
-   "why": "محارب دخيل في مقطع جروك؛ حركة العمق مؤقتة حتى تصل إعادته (grok_job_2)، والصنف body لا يُرفع مجاناً"
+   "engine": "grok",
+   "why": "أُعيد بجروك (grok_job_2، المحاولة الثانية)",
+   "review": "الوكيل 2026-12-22: 12 إطاراً بالعين، متبارزان فقط من الخلف بلا وجه"
   },
   {
    "id": "S109",
