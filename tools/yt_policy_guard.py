@@ -37,6 +37,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import difflib
 import hashlib
 import io
 import json
@@ -492,6 +493,7 @@ def check_live_policies(fetch=None) -> None:
     fetch = fetch or policy_watch.text_of
     if (POLICY_DIR / "CHANGED.md").exists():
         raise Blocked("G9", "ops/policy/CHANGED.md: تغيّر في السياسات لم يُراجَع بعد")
+    changed = []   # تُفحص الصفحات كلها ويُطبع الفرق كاملًا كي تُراجع التغيّرات دفعة واحدة من سجل الشوط (خيبر 2026-12-22)
     for name, url in policy_watch.PAGES.items():
         snap = POLICY_DIR / "snapshots" / (name + ".txt")
         if not snap.exists():
@@ -502,8 +504,14 @@ def check_live_policies(fetch=None) -> None:
             raise Blocked("G9", "تعذّر جلب صفحة %s (%s)" % (name, str(e)[:60]))
         if len(live) < 500:
             raise Blocked("G9", "صفحة %s قصيرة على غير العادة" % name)
-        if _lines(live) != _lines(snap.read_text(encoding="utf-8")):
-            raise Blocked("G9", "صفحة %s تغيّرت عن آخر مراجعة: شغّل policy_watch وراجع الفرق" % name)
+        old = snap.read_text(encoding="utf-8")
+        if _lines(live) != _lines(old):
+            changed.append(name)
+            print("===== %s %s" % (name, url))
+            print("\n".join(difflib.unified_diff(old.splitlines(), live.splitlines(), "a/%s.txt" % name, "b/%s.txt" % name, lineterm="", n=2)))
+            print("===== نهاية %s" % name, flush=True)
+    if changed:
+        raise Blocked("G9", "تغيّرت عن آخر مراجعة: %s. الفرق مطبوع أعلاه: راجعه وسجّله في ops/policy/REVIEWS.md وحدّث اللقطة" % "، ".join(changed))
     print("✅ G9 السياسات الحية مطابقة لآخر مراجعة (%d صفحة)" % len(policy_watch.PAGES), flush=True)
 
 

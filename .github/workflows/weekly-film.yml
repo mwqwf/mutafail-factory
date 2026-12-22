@@ -77,6 +77,11 @@ jobs:
           print('rehearsal='+('1' if reh else ''))
           PY
 
+      # السياسات الحية أول الشوط، قبل تنزيل أي شيء: تغيّر صفحة يظهر في ثوانٍ لا بعد ثماني دقائق (خيبر 2026-12-22)
+      - name: ⓪ السياسات الحية
+        if: steps.r.outputs.slug != '' && steps.r.outputs.stage != 'facebook'
+        run: python3 -c "import sys;sys.path.insert(0,'tools');import yt_policy_guard as y;y.check_live_policies()"
+
   film:
     needs: resolve
     if: needs.resolve.outputs.slug != ''
@@ -192,10 +197,6 @@ jobs:
           git fetch -q origin master && for f in upload_ledger shorts_ledger published_metadata_catalog last_publish; do git checkout origin/master -- "ops/state/$f.json" 2>/dev/null || true; done
           python tools/locks.py audio proj --slug "$SLUG" --model "$TTS_MODEL"
           python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
-
-      - name: ⓪ب السياسات الحية (كانت لا تُفحص إلا عند الرفع — أمر المالك 2026-12-22)
-        if: env.STAGE != 'facebook'
-        run: python -c "import sys;sys.path.insert(0,'tools');import yt_policy_guard as y;y.check_live_policies()"
 
       - name: ① الصوت (${{ env.TTS_MODEL }}) + الفحوص الآلية — حتى ست جولات
         # visuals (الأرك 2026-10-04): لا توليد صوت — حين تنفد حصّته يُحرَّك ما لا يحتاجه وتُصنع عيّنةٌ مما اكتمل صوته
