@@ -43,7 +43,7 @@ def props(proj: str, s: dict, total: float, head: float = 0.0, wt: list | None =
     for ly in spec.get('layers') or []:
         dflt = (0.3 + 0.8 * arrows) if ly.get('kind') == 'arrow' else 0.0
         arrows += ly.get('kind') == 'arrow'
-        t0 = event_time(wt, ly.get('word'), dflt)
+        t0 = -10.0 if ly.get('shown') else event_time(wt, ly.get('word'), dflt)   # shown: رُسم في لقطة الخريطة السابقة
         name = 'L%d_%s' % (len(layers), os.path.basename(ly['file']))
         files.append((os.path.join(proj, ly['file']), name))
         tail = ly.get('tail') or [960, 540]
@@ -51,7 +51,7 @@ def props(proj: str, s: dict, total: float, head: float = 0.0, wt: list | None =
         layers.append({'file': name, 'tail': list(tail), 'start': round((t0 or 0.0) + head, 3), 'dur': dur})
     labels = []
     for lb in spec.get('labels') or []:
-        t0 = event_time(wt, lb.get('word'), None)
+        t0 = -10.0 if lb.get('shown') else event_time(wt, lb.get('word'), None)
         labels.append({'text': lb['text'], 'x': lb['x'], 'y': lb['y'],
                        'start': round((t0 if t0 is not None else 0.4 + 0.5 * len(labels)) + head, 3)})
     return ({'base': files[0][1], 'layers': layers, 'labels': labels,

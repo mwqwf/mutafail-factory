@@ -231,7 +231,7 @@ def _montage_assets(root: Path) -> tuple[bool, str]:
         if sh.get("kind") != "map":
             continue
         m = sh.get("map")
-        if not isinstance(m, dict) or not m.get("layers"):
+        if not isinstance(m, dict) or "layers" not in m or not (m["layers"] or m.get("labels")):
             errs.append("%s: خريطة بلا مواصفة حيّة (focus وlayers وlabels) لـtools/battlemap.py" % sh.get("id")); continue
         for ly in m["layers"]:
             if str(ly.get("file")) not in queued:

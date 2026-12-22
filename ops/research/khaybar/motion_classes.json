@@ -202,6 +202,13 @@
    "generation_id": "grok-job:khaybar/S022@def52498b303eed4"
   },
   {
+   "id": "S023",
+   "image": "M02",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
    "id": "S024",
    "image": "M02",
    "kind_now": "map",
@@ -209,7 +216,28 @@
    "engine": null
   },
   {
+   "id": "S025",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
    "id": "S026",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S027",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S028",
    "image": "M01",
    "kind_now": "map",
    "class": "map",

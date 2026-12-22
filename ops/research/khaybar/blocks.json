@@ -424,9 +424,9 @@
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a night before a battle at the fortresses of Khaybar; an army waits for a banner.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic; weighty and majestic, every sentence lands.\nPace: measured and unhurried, with a real pause at every ellipsis and full stop.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },
  {
-  "id": "d_055",
+  "id": "d_062",
   "role": "N",
-  "text": "وَعَلِيٌّ رَضِيَ اللَّهُ عَنْهُ لَيْسَ جَدِيدًا عَلَى الْمُبَارَزَةِ؛ فَإِنْ أَرَدْتَ يَوْمَهُ مَعَ عَمْرِو بْنِ عَبْدِ وُدٍّ، فَشَاهِدْ أَيْضًا فِيلْمَنَا عَنِ الْخَنْدَقْ.",
+  "text": "إِنْ كَانَتْ هَذِهِ اللَّحْظَةُ تَسْتَحِقُّ أَنْ تُحْفَظَ، فَاشْتَرِكْ وَفَعِّلِ الْجَرَسْ.",
   "voice": "Charon",
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a night before a battle at the fortresses of Khaybar; an army waits for a banner.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic; weighty and majestic, every sentence lands.\nPace: measured and unhurried, with a real pause at every ellipsis and full stop.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },
@@ -471,16 +471,16 @@
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a night before a battle at the fortresses of Khaybar; an army waits for a banner.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic; weighty and majestic, every sentence lands.\nPace: measured and unhurried, with a real pause at every ellipsis and full stop.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },
  {
-  "id": "d_061",
+  "id": "d_055",
   "role": "N",
-  "text": "رَايَةٌ لِرَجُلٍ كَانَ أَرْمَدَ قَبْلَ سَاعَةٍ… وَأَمَامَهُ مَرْحَبٌ الَّذِي لَمْ يَغْلِبْهُ أَحَدٌ بَعْدُ.",
+  "text": "وَعَلِيٌّ رَضِيَ اللَّهُ عَنْهُ لَيْسَ جَدِيدًا عَلَى الْمُبَارَزَةِ؛ فَإِنْ أَرَدْتَ يَوْمَهُ مَعَ عَمْرِو بْنِ عَبْدِ وُدٍّ، فَشَاهِدْ أَيْضًا فِيلْمَنَا عَنِ الْخَنْدَقْ.",
   "voice": "Charon",
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a night before a battle at the fortresses of Khaybar; an army waits for a banner.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic; weighty and majestic, every sentence lands.\nPace: measured and unhurried, with a real pause at every ellipsis and full stop.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },
  {
-  "id": "d_062",
+  "id": "d_061",
   "role": "N",
-  "text": "إِنْ كَانَتْ هَذِهِ اللَّحْظَةُ تَسْتَحِقُّ أَنْ تُحْفَظَ، فَاشْتَرِكْ وَفَعِّلِ الْجَرَسْ.",
+  "text": "رَايَةٌ لِرَجُلٍ كَانَ أَرْمَدَ قَبْلَ سَاعَةٍ… وَأَمَامَهُ مَرْحَبٌ الَّذِي لَمْ يَغْلِبْهُ أَحَدٌ بَعْدُ.",
   "voice": "Charon",
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a night before a battle at the fortresses of Khaybar; an army waits for a banner.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic; weighty and majestic, every sentence lands.\nPace: measured and unhurried, with a real pause at every ellipsis and full stop.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },

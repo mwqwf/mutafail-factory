@@ -258,12 +258,11 @@
   "video_prompt": "a slow reveal drifting past the foreground on men seen from behind running up a stone path into a hilltop fortress as the heavy wooden gate swings shut behind them, slow and suspenseful pace; dust swirling in the light, fine grit trickling from the stones, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
-  "id": "S024",
+  "id": "S023",
   "file": "M02.jpg",
   "emotion": "map",
   "blocks": [
-   "d_017",
-   "d_018"
+   "d_017"
   ],
   "kind": "map",
   "map": {
@@ -275,12 +274,45 @@
    "tilt": 24,
    "zoom": [
     1.05,
-    1.2
+    1.125
    ],
    "layers": [
     {
      "file": "map/M02_forts.png",
      "kind": "line"
+    }
+   ],
+   "labels": []
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S024",
+  "file": "M02.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_018"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    1000,
+    640
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.125,
+    1.2
+   ],
+   "layers": [
+    {
+     "file": "map/M02_forts.png",
+     "kind": "line",
+     "shown": true
     }
    ],
    "labels": [
@@ -310,14 +342,11 @@
   "tr": "fade"
  },
  {
-  "id": "S026",
+  "id": "S025",
   "file": "M01.jpg",
   "emotion": "map",
   "blocks": [
-   "d_019",
-   "d_020",
-   "d_021",
-   "d_022"
+   "d_019"
   ],
   "kind": "map",
   "map": {
@@ -329,7 +358,55 @@
    "tilt": 24,
    "zoom": [
     1.05,
-    1.1
+    1.0625
+   ],
+   "layers": [],
+   "labels": [
+    {
+     "text": "خيبر",
+     "x": 648,
+     "y": 238
+    },
+    {
+     "text": "غطفان",
+     "x": 1400,
+     "y": 275
+    },
+    {
+     "text": "المدينة",
+     "x": 1030,
+     "y": 650
+    },
+    {
+     "text": "حرّة خيبر",
+     "x": 1120,
+     "y": 420
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S026",
+  "file": "M01.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_020"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    850,
+    317
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.0625,
+    1.075
    ],
    "layers": [
     {
@@ -341,6 +418,76 @@
      ],
      "word": "فنزل",
      "dur": 1.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "خيبر",
+     "x": 648,
+     "y": 238,
+     "shown": true
+    },
+    {
+     "text": "غطفان",
+     "x": 1400,
+     "y": 275,
+     "shown": true
+    },
+    {
+     "text": "المدينة",
+     "x": 1030,
+     "y": 650,
+     "shown": true
+    },
+    {
+     "text": "حرّة خيبر",
+     "x": 1120,
+     "y": 420,
+     "shown": true
+    },
+    {
+     "text": "الرجيع",
+     "x": 850,
+     "y": 267,
+     "word": "الرجيع"
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S027",
+  "file": "M01.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_021"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    850,
+    317
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.075,
+    1.0875
+   ],
+   "layers": [
+    {
+     "file": "map/M01_march.png",
+     "kind": "arrow",
+     "tail": [
+      883,
+      731
+     ],
+     "word": "فنزل",
+     "dur": 1.6,
+     "shown": true
     },
     {
      "file": "map/M01_ghatafan.png",
@@ -357,28 +504,115 @@
     {
      "text": "خيبر",
      "x": 648,
-     "y": 238
+     "y": 238,
+     "shown": true
     },
     {
      "text": "الرجيع",
      "x": 850,
      "y": 267,
-     "word": "الرجيع"
+     "word": "الرجيع",
+     "shown": true
     },
     {
      "text": "المدينة",
      "x": 1030,
-     "y": 650
+     "y": 650,
+     "shown": true
     },
     {
      "text": "غطفان",
      "x": 1400,
-     "y": 275
+     "y": 275,
+     "shown": true
     },
     {
      "text": "حرّة خيبر",
      "x": 1120,
-     "y": 420
+     "y": 420,
+     "shown": true
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S028",
+  "file": "M01.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_022"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    850,
+    317
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.0875,
+    1.1
+   ],
+   "layers": [
+    {
+     "file": "map/M01_march.png",
+     "kind": "arrow",
+     "tail": [
+      883,
+      731
+     ],
+     "word": "فنزل",
+     "dur": 1.6,
+     "shown": true
+    },
+    {
+     "file": "map/M01_ghatafan.png",
+     "kind": "arrow",
+     "tail": [
+      1426,
+      198
+     ],
+     "word": "خرجت",
+     "dur": 1.4,
+     "shown": true
+    }
+   ],
+   "labels": [
+    {
+     "text": "خيبر",
+     "x": 648,
+     "y": 238,
+     "shown": true
+    },
+    {
+     "text": "الرجيع",
+     "x": 850,
+     "y": 267,
+     "word": "الرجيع",
+     "shown": true
+    },
+    {
+     "text": "المدينة",
+     "x": 1030,
+     "y": 650,
+     "shown": true
+    },
+    {
+     "text": "غطفان",
+     "x": 1400,
+     "y": 275,
+     "shown": true
+    },
+    {
+     "text": "حرّة خيبر",
+     "x": 1120,
+     "y": 420,
+     "shown": true
     }
    ]
   },
@@ -823,7 +1057,7 @@
   "file": "I30",
   "emotion": "awe",
   "blocks": [
-   "d_055"
+   "d_062"
   ],
   "kind": "kb3d",
   "move3d": "crane_up",
@@ -907,7 +1141,7 @@
   "file": "I34",
   "emotion": "awe",
   "blocks": [
-   "d_061"
+   "d_055"
   ],
   "kind": "live",
   "clip": "S072",
@@ -919,7 +1153,7 @@
   "file": "I34",
   "emotion": "awe",
   "blocks": [
-   "d_062"
+   "d_061"
   ],
   "kind": "live",
   "clip": "S073",

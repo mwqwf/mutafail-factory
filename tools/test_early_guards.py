@@ -123,6 +123,37 @@ class Audit(Tmp):
         self.assertEqual(have, {"work-start/x.json", "cards/x.json", "images/x.json", "film.mp4", "publish.json", "الفصول.txt", "thumb-a.jpg"})
 
 
+class MeasuredTimes(Tmp):
+    B = [{"id": "a", "text": "كلمة"}, {"id": "b", "text": "اشترك وفعل الجرس"}, {"id": "c", "text": "كلمة"}]
+
+    def test_real_audio_times_replace_the_word_estimate_until_text_changes(self):
+        import cta_gate
+        w(self.p / "blocks.json", self.B)
+        cta_gate.write_measured(self.p, self.B, {"a": (0, 250), "b": (250, 255), "c": (255, 500)})
+        errs, _ = cta_gate.check_blocks(cta_gate.load_blocks(str(self.p)))
+        self.assertEqual(errs, [])
+        w(self.p / "blocks.json", [dict(self.B[0], text="كلمة أخرى")] + self.B[1:])
+        self.assertNotIn("_t", cta_gate.load_blocks(str(self.p))[0])
+
+
+class Titles(unittest.TestCase):
+    def test_ali_is_a_name_not_a_preposition(self):
+        import title_variety_guard as g
+        self.assertEqual(g.classify_title("علي بن أبي طالب وراية خيبر"), "اسم_أولاً")
+        self.assertEqual(g.classify_title("على أسوار عكا"), "زمن_أو_مكان_أولاً")
+
+
+class ContinuingMap(unittest.TestCase):
+    def test_shown_layer_is_already_drawn(self):
+        import remotion_scene
+        s = {"id": "S", "file": "M.jpg", "map": {"layers": [{"file": "a.png", "kind": "arrow", "shown": True}, {"file": "b.png", "kind": "arrow"}],
+                                                 "labels": [{"text": "x", "x": 1, "y": 1, "shown": True}]}}
+        pr, _ = remotion_scene.props("p", s, 5.0)
+        self.assertLess(pr["layers"][0]["start"] + pr["layers"][0]["dur"], 0)
+        self.assertGreaterEqual(pr["layers"][1]["start"], 0)
+        self.assertLess(pr["labels"][0]["start"], 0)
+
+
 class Logo(unittest.TestCase):
     def test_logo_inside_tv_safe_area(self):
         x, y, d = film_checks.LOGO

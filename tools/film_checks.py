@@ -131,6 +131,9 @@ def run(proj, shots, blocks, durs, gap, bt, have, cue_times, hf: float) -> tuple
     sp_ = spans(shots, durs, gap)
     fills = fill_plan.plan(shots, {k: v + 2 * hf for k, v in sp_.items()}, have)
     texts = {b["id"]: b["text"] for b in blocks}
+    if all(b["id"] in bt for b in blocks if not b.get("reel_only")):
+        import cta_gate
+        cta_gate.write_measured(root, blocks, bt)
     words = {}
     for b in blocks:
         if b["id"] in bt:

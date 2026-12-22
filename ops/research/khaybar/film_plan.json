@@ -18,14 +18,14 @@
   "إعادة_شد: خبر الباب وقاتل مرحب بدرجاتهما",
   "حكم_القرار: الراية للرجل الذي كاد يتخلف"
  ],
- "duration_min": 10.0,
+ "duration_min": 11.8,
  "hero": "علي",
  "era": "العهد النبوي",
  "theatre": "خيبر في الحجاز",
  "thumbnail_class": "مجلس_قرار",
  "opening_form": "لحظة_قرار",
- "cta_position_pct": 55.8,
- "bridge_position_pct": 47.5,
+ "cta_position_pct": 47.8,
+ "bridge_position_pct": 54.2,
  "performance": {
   "tone": "مهيب ثقيل بوقفات، يشتد في المبارزتين بلا صراخ",
   "rhythm": "متأنٍّ في الليل، أشد في المبارزة، هادئ في الحكم"

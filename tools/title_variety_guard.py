@@ -109,6 +109,10 @@ def classify_title(t: str) -> str:
             return "زمن_أو_مكان_أولاً"
         return "اسم_أولاً"
     first = norm(s).split()[:1]
+    # «علي» اسمٌ لا حرف جر: التطبيع يسوّي الياء بالألف المقصورة فعُدّ «علي بن أبي طالب…» زمناً أو مكاناً (خيبر 2026-12-22)
+    named = re.sub("[\u064b-\u0652]", "", s).split()[:1] in (["علي"], ["عليّ"])
+    if named:
+        return "اسم_أولاً"
     if first and (first[0] in _TIME_PLACE_START or re.match(r"^\d", first[0])):
         return "زمن_أو_مكان_أولاً"
     if "…" in s or "..." in s or " | " in s:
