@@ -505,9 +505,20 @@ jobs:
             sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
             pull_payload || true
           fi
+          # لا أصل 4K محفوظ: يُصلح من نسخة المراجعة المسمّاة ببصمتها ويُكبَّر (tools/master4k.py from-review)، ثم تُستبدل نسخة المراجعة بالمصلحة
+          if [ "$STAGE" = payload ] && [ ! -f proj/film.mp4 ] && [ -f proj/film_patch.json ]; then
+            gh release download "$SLUG-out" -R "$GITHUB_REPOSITORY" -p film_full.mp4 -p av_timeline.json -p timeline.json -p tv_layout.json -p film_bt.json -D /tmp/ff --clobber
+            cp /tmp/ff/*.json proj/
+            python tools/master4k.py from-review /tmp/ff/film_full.mp4 proj && rm -rf /tmp/ff
+            mkdir -p out && python tools/export_audit.py facts proj proj/film.mp4 out/export_facts.json
+            python tools/export_audit.py reviewed proj out/export_facts.json
+            cp proj/film_1080.mp4 out/film_fixed.mp4
+            gh release upload "$SLUG-out" out/export_facts.json out/film_fixed.mp4 -R "$GITHUB_REPOSITORY" --clobber
+          fi
           if [ -f proj/film.mp4 ]; then
             echo "↻ أصل الفيلم من حمولته المختومة"
-          elif gh release download "$SLUG-out" -R "$GITHUB_REPOSITORY" -p film_full.mp4 -D /tmp/ff --clobber 2>/dev/null; then
+          elif gh release download "$SLUG-out" -R "$GITHUB_REPOSITORY" -p film_full.mp4 -p film_fixed.mp4 -D /tmp/ff --clobber 2>/dev/null; then
+            [ -f /tmp/ff/film_fixed.mp4 ] && mv -f /tmp/ff/film_fixed.mp4 /tmp/ff/film_full.mp4   # نسخة أُصلحت بعد المونتاج تغلب
             mv /tmp/ff/film_full.mp4 proj/film.mp4
           else
             mkdir -p /tmp/pl && ( cd /tmp/pl && gh release download "$SLUG-payload" -R "$GITHUB_REPOSITORY" --clobber \
@@ -549,19 +560,6 @@ jobs:
           fi
           # payload: حمولة النشر وحدها من الفيلم المعتمد (فصول يوتيوب من مدد الصوت كالمونتاج)
           if [ "$STAGE" = payload ]; then [ -f proj/sections.json ] && python tools/chapters.py proj proj/sections.json 0.30; fi
-          # إصلاح موضع في الفيلم المكتمل دون إعادة المونتاج (tools/film_patch.py): على أصل 4K المسمّى ببصمته وحده، ثم مخرجاته للمعاينة
-          if [ "$STAGE" = payload ] && [ -f proj/film_patch.json ]; then
-            want=$(python -c "import json;print(json.load(open('proj/film_patch.json'))['film_sha256'])")
-            if [ "$(sha256sum proj/film.mp4 | cut -d' ' -f1)" = "$want" ]; then
-              python tools/film_patch.py proj/film.mp4 proj/film_patch.json proj/film_new.mp4 && mv proj/film_new.mp4 proj/film.mp4
-            else
-              echo "الفيلم في الحمولة ليس الأصل المسمّى في film_patch.json: أُصلح من قبل أو تغيّر، فلا يُعاد إصلاحه"
-            fi
-            mkdir -p out && python tools/export_audit.py facts proj proj/film.mp4 out/export_facts.json
-            ffmpeg -v error -y -i proj/film.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
-              -c:a aac -b:a 192k -movflags +faststart out/film_full.mp4
-            gh release upload "$SLUG-out" out/export_facts.json out/film_full.mp4 -R "$GITHUB_REPOSITORY" --clobber
-          fi
 
       - name: ⑤ مخرجات المراجعة (إصدار مسوّدة خاص)
         if: always() && env.STAGE != 'facebook' && env.STAGE != 'payload'
@@ -621,11 +619,12 @@ jobs:
           set -euo pipefail
           # كل ما تطلبه حراس النشر من نصوص ومراجعات (خيبر 2026-12-22: كانت الحمولة أربعة ملفات فيرفضها أول حارس)
           python tools/export_audit.py pack proj pub
-          T=$(python -c "import json,os;p=json.load(open('proj/publish.json',encoding='utf-8'));cands=[p.get('thumb_main')]+(['thumbs/'+p['film']['thumbnail']] if p.get('film',{}).get('thumbnail') else [])+['thumbs/'+'$SLUG'+'-B.png'];print(next((c for c in cands if c and os.path.isfile('proj/'+c)),cands[-1]))")
-          # عمّورية 2026-12-20: المصغّرة تصنع بعد المونتاج (أمر ChatGPT في thumbs.json)؛ غيابها لا يُسقط شوط الفيلم بعد صنعه
-          if [ ! -f "proj/$T" ]; then echo "::warning::لا مصغّرة بعد ($T) — حمولة النشر تُختم حين تصل المصغّرة"; exit 0; fi
-          python -c "from PIL import Image;Image.open('proj/$T').convert('RGB').save('pub/thumb-main.jpg',quality=92)"
-          [ -f pub/thumb-a.jpg ] || cp pub/thumb-main.jpg pub/thumb-a.jpg
+          T=$(python -c "import json,os;p=json.load(open('proj/publish.json',encoding='utf-8'));cands=[p.get('thumb_main')]+(['thumbs/'+p['film']['thumbnail']] if p.get('film',{}).get('thumbnail') else [])+['thumbs/'+'$SLUG'+'-B.png','thumb-a.jpg'];print(next((c for c in cands if c and os.path.isfile('proj/'+c)),'thumb-a.jpg'))")
+          # المصغّرة قد تصل بعد المونتاج (عمّورية)، لكن الحمولة تُختم على كل حال: أصل 4K لا نسخة له غيرها (ضاع أصل خيبر 2026-12-22)
+          if [ -f "proj/$T" ]; then
+            python -c "from PIL import Image;Image.open('proj/$T').convert('RGB').save('pub/thumb-main.jpg',quality=92)"
+            [ -f pub/thumb-a.jpg ] || cp pub/thumb-main.jpg pub/thumb-a.jpg
+          else echo "::warning::لا مصغّرة بعد ($T): تُختم الحمولة بلا مصغّرة رئيسية"; fi
           # مرحلة payload تأتي بعد مراجعة العين: لا تُختم حمولة جاهزة للرفع إلا بعد أن يقبلها كل حارس نشر
           if [ "$STAGE" = payload ] && [ -f pub/film.review.json ]; then python tools/export_audit.py after pub; fi
           if [ "$REHEARSAL" = 1 ]; then

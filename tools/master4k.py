@@ -7,7 +7,11 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import subprocess as sp
+import sys
+from pathlib import Path
 
 import film_checks
 import media4k_guard
@@ -30,3 +34,42 @@ def cmd(silent: str, audio: str, logo: str, out: str, review: str, fps: int = 25
 
 def render(silent, audio, logo, out, review, fps=25) -> None:
     sp.run(cmd(silent, audio, logo, out, review, fps), check=True)
+
+
+def upscale_cmd(review: str, out: str, fps: int = 25) -> list:
+    """نسخة المراجعة 1080 إلى أصل 4K بالترميز نفسه (الشعار فيها)."""
+    preset = media4k_guard.preset(fps).split()
+    i = preset.index("-c:a")
+    return ([FF, "-v", "error", "-y", "-i", review, "-map", "0:v", "-map", "0:a", "-vf", "scale=3840:2160:flags=lanczos",
+             "-preset", "veryfast"] + preset[:i] + preset[i:] + [out])
+
+
+def _sha(p) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def from_review(review: Path, proj: Path) -> None:
+    """يعيد أصل 4K من نسخة المراجعة التي عوينت حين لا أصل محفوظ، بعد إصلاح مواضعها (film_patch.json).
+
+    خيبر 2026-12-22: خُتم الشوط بلا حمولة لأن اسم المصغّرة لم يُعرف، فضاع أصل 4K مع العدّاء. والصورة تُصيَّر أصلًا بـ1080 ثم تُكبَّر،
+    فالفرق جيل ترميز واحد عالي الجودة."""
+    import film_patch
+    spec = proj / "film_patch.json"
+    cfg = json.loads(spec.read_text("utf-8"))
+    src = _sha(review)
+    if src != cfg["film_sha256"]:
+        raise SystemExit("⛔ نسخة المراجعة ليست المسمّاة في film_patch.json: " + src)
+    fixed = proj / "film_1080.mp4"
+    film_patch.run(str(review), cfg["patches"], str(fixed), review=True)
+    sp.run(upscale_cmd(str(fixed), str(proj / "film.mp4")), check=True)
+    (proj / "master_source.json").write_text(json.dumps({"source_sha256": src, "patch_sha256": _sha(spec)}), "utf-8")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4 or sys.argv[1] != "from-review":
+        raise SystemExit("الاستعمال: master4k.py from-review REVIEW_1080.mp4 PROJECT")
+    from_review(Path(sys.argv[2]), Path(sys.argv[3]).resolve())

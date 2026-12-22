@@ -6,6 +6,7 @@
 
   python tools/export_audit.py before PROJECT          # قبل المونتاج: كل ما يُعرف بلا فيلم. يخرج 1 عند أي مانع
   python tools/export_audit.py facts PROJECT FILM OUT  # بعد المونتاج: البصمة وعدد الإطارات وسجل الحركة إلى export_facts.json
+  python tools/export_audit.py reviewed PROJECT FACTS  # أصل أُعيد من نسخة معاينة: يربط نص المعاينة ببصمة الأصل
   python tools/export_audit.py pack PROJECT OUT        # حمولة النشر بكل ما تفتحه حراس الرفع، لا الفيلم ومصغّرته وحدهما
   python tools/export_audit.py clips PROJECT           # يحذف كل مقطع لا يطابق بصمته المقبولة بالعين، ويخرج 3 إن بقي ناقص
   python tools/export_audit.py after PROJECT [FILM]    # على الحمولة نفسها: كل حراس الرفع عدا ما يحتاج حساب القناة
@@ -261,6 +262,20 @@ def facts(proj: Path, film: Path, out: Path) -> int:
     return 1 if errs else 0
 
 
+def reviewed(proj: Path, facts_file: Path) -> int:
+    """يكتب film.review.json لأصل 4K المعاد من نسخة المراجعة: نص المعاينة من film_review_notes.json، والبصمة والحركة من القياس.
+    ولا يُقبل إلا إذا كان المصدر والإصلاح هما اللذين عوينا بالبصمة."""
+    n, m, f = rd(proj / "film_review_notes.json"), rd(proj / "master_source.json"), rd(facts_file)
+    if (n["source_sha256"], n["patch_sha256"]) != (m["source_sha256"], m["patch_sha256"]):
+        print("⛔ المعاينة المكتوبة لنسخة غير التي خرج منها الأصل")
+        return 1
+    r = {k: f[k] for k in ("sha256", "format", "motion", "free_motion_trial")}
+    r.update({k: v for k, v in n.items() if not k.endswith("sha256")})
+    (proj / "film.review.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("✅ مراجعة الفيلم مربوطة ببصمة الأصل")
+    return 0
+
+
 def pack(proj: Path, out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for pat in PAYLOAD_FILES:
@@ -300,6 +315,8 @@ def main(argv=None) -> int:
         return clips(Path(a[1]).resolve())
     if len(a) == 4 and a[0] == "facts":
         return facts(Path(a[1]).resolve(), Path(a[2]).resolve(), Path(a[3]).resolve())
+    if len(a) == 3 and a[0] == "reviewed":
+        return reviewed(Path(a[1]).resolve(), Path(a[2]).resolve())
     if len(a) == 3 and a[0] == "pack":
         return pack(Path(a[1]).resolve(), Path(a[2]).resolve())
     if len(a) in (2, 3) and a[0] == "after":

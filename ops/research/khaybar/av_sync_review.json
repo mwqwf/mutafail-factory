@@ -1,0 +1,603 @@
+{
+ "reviewer": "Claude، بمعاينة إطار الفيلم المكتمل المصلح نفسه عند كل مؤثر وجملة مفصلية",
+ "date": "2026-12-22",
+ "speaker_actions": "n/a",
+ "sentences": {
+  "d_001": {
+   "frame_t": 2.6,
+   "sees": "رجل بعمامة ودرع من ظهره في خيمة، يده على رأسه، وسيف وترس بجانبه",
+   "matches": true,
+   "visible_at": 0.0,
+   "spoken_at": 0.0
+  },
+  "d_002": {
+   "frame_t": 7.98,
+   "sees": "معسكر ليلي ورجال حول نار تحت الحصون والقمر",
+   "matches": true,
+   "visible_at": 6.49,
+   "spoken_at": 6.49
+  },
+  "d_003": {
+   "frame_t": 11.93,
+   "sees": "حصون خيبر فوق الحرة والنخيل عند الشفق",
+   "matches": true,
+   "visible_at": 10.56,
+   "spoken_at": 10.56
+  },
+  "d_004": {
+   "frame_t": 16.03,
+   "sees": "مرحب بخوذة ودرع يطل من سور الحصن ليلاً عند مشعل",
+   "matches": true,
+   "visible_at": 14.38,
+   "spoken_at": 14.38
+  },
+  "d_005": {
+   "frame_t": 20.31,
+   "sees": "سيف يهوي أمام باب الحصن وغبار تحته",
+   "matches": true,
+   "visible_at": 17.97,
+   "spoken_at": 17.97
+  },
+  "d_006": {
+   "frame_t": 30.75,
+   "sees": "راية مطوية مربوطة وسراج في خيمة ليلاً",
+   "matches": true,
+   "visible_at": 23.74,
+   "spoken_at": 23.74
+  }
+ },
+ "sfx": {
+  "c01": {
+   "visible_action_t": 0.0,
+   "cue_t": 0.0,
+   "matches": true,
+   "sees": "خيمة وخلفها المعسكر والحصون"
+  },
+  "c02": {
+   "visible_action_t": 3.782,
+   "cue_t": 3.782,
+   "matches": true,
+   "sees": "قماش الخيمة حول الرجل الأرمد"
+  },
+  "c03": {
+   "visible_action_t": 6.486,
+   "cue_t": 6.486,
+   "matches": true,
+   "sees": "نار المعسكر والرجال حولها"
+  },
+  "c04": {
+   "visible_action_t": 11.245,
+   "cue_t": 11.245,
+   "matches": true,
+   "sees": "الحصون السود تنكشف في الأفق"
+  },
+  "c05": {
+   "visible_action_t": 15.703,
+   "cue_t": 15.703,
+   "matches": true,
+   "sees": "مرحب يظهر على السور"
+  },
+  "c06": {
+   "visible_action_t": 20.575,
+   "cue_t": 20.575,
+   "matches": true,
+   "sees": "السيف المرتد أمام الباب"
+  },
+  "c07": {
+   "visible_action_t": 40.292,
+   "cue_t": 40.292,
+   "matches": true,
+   "sees": "رجال متقاربون حول النار ليلاً"
+  },
+  "c08": {
+   "visible_action_t": 44.943,
+   "cue_t": 44.943,
+   "matches": true,
+   "sees": "الرجال أنفسهم في صمت الليل"
+  },
+  "c09": {
+   "visible_action_t": 46.705,
+   "cue_t": 46.705,
+   "matches": true,
+   "sees": "المعسكر تحت سماء ليل ثقيلة"
+  },
+  "c10": {
+   "visible_action_t": 60.468,
+   "cue_t": 60.468,
+   "matches": true,
+   "sees": "راكب يلحق بالجيش من ظهره"
+  },
+  "c11": {
+   "visible_action_t": 62.086,
+   "cue_t": 62.086,
+   "matches": true,
+   "sees": "رتل الجيش الطويل على الطريق"
+  },
+  "c12": {
+   "visible_action_t": 68.748,
+   "cue_t": 68.748,
+   "matches": true,
+   "sees": "معسكر نائم تحت القمر والنخيل"
+  },
+  "c13": {
+   "visible_action_t": 78.724,
+   "cue_t": 78.724,
+   "matches": true,
+   "sees": "فجر فوق النخيل والمزارع والزراع خارجون"
+  },
+  "c14": {
+   "visible_action_t": 82.702,
+   "cue_t": 82.702,
+   "matches": true,
+   "sees": "الزراع يمشون بمساحيهم ومكاتلهم"
+  },
+  "c15": {
+   "visible_action_t": 86.167,
+   "cue_t": 86.167,
+   "matches": true,
+   "sees": "الزراع يرون الجيش في الأفق"
+  },
+  "c16": {
+   "visible_action_t": 99.673,
+   "cue_t": 99.673,
+   "matches": true,
+   "sees": "باب الحصن يغلق ورجل عنده وغبار"
+  },
+  "c17": {
+   "visible_action_t": 102.517,
+   "cue_t": 102.517,
+   "matches": true,
+   "sees": "خريطة الواحة وحصونها بين النخيل"
+  },
+  "c18": {
+   "visible_action_t": 106.998,
+   "cue_t": 106.998,
+   "matches": true,
+   "sees": "خريطة الحصون بأسماء النطاة والشق والكتيبة"
+  },
+  "c19": {
+   "visible_action_t": 114.508,
+   "cue_t": 114.508,
+   "matches": true,
+   "sees": "خريطة غطفان وخيبر"
+  },
+  "c20": {
+   "visible_action_t": 117.343,
+   "cue_t": 117.343,
+   "matches": true,
+   "sees": "سهم الجيش إلى الرجيع على الخريطة"
+  },
+  "c21": {
+   "visible_action_t": 126.28,
+   "cue_t": 126.28,
+   "matches": true,
+   "sees": "سهم غطفان على الخريطة"
+  },
+  "c22": {
+   "visible_action_t": 133.305,
+   "cue_t": 133.305,
+   "matches": true,
+   "sees": "غطفان على الخريطة عند رجوعها"
+  },
+  "c23": {
+   "visible_action_t": 137.358,
+   "cue_t": 137.358,
+   "matches": true,
+   "sees": "باب خيبر المغلق وحده عند الغروب"
+  },
+  "c24": {
+   "visible_action_t": 141.907,
+   "cue_t": 141.907,
+   "matches": true,
+   "sees": "رماة مسلمون من ظهورهم يرمون نحو الحصن"
+  },
+  "c25": {
+   "visible_action_t": 141.907,
+   "cue_t": 141.907,
+   "matches": true,
+   "sees": "الرماة أنفسهم والحصار قائم"
+  },
+  "c26": {
+   "visible_action_t": 145.946,
+   "cue_t": 145.946,
+   "matches": true,
+   "sees": "حصن مفتوح يتصاعد دخانه والمسلمون يتقدمون"
+  },
+  "c27": {
+   "visible_action_t": 151.562,
+   "cue_t": 151.562,
+   "matches": true,
+   "sees": "رحى تهوي من سور الحصن مع حجارة"
+  },
+  "c28": {
+   "visible_action_t": 162.71,
+   "cue_t": 162.71,
+   "matches": true,
+   "sees": "رجل جالس وقدور فارغة في المعسكر"
+  },
+  "c29": {
+   "visible_action_t": 167.75,
+   "cue_t": 167.75,
+   "matches": true,
+   "sees": "المعسكر الجائع أمام الحصن المغلق"
+  },
+  "c30": {
+   "visible_action_t": 173.927,
+   "cue_t": 173.927,
+   "matches": true,
+   "sees": "مسير الجيش ليلاً تحت النجوم"
+  },
+  "c31": {
+   "visible_action_t": 172.45,
+   "cue_t": 172.45,
+   "matches": true,
+   "sees": "القافلة بإبلها على الطريق ليلاً"
+  },
+  "c32": {
+   "visible_action_t": 174.705,
+   "cue_t": 174.705,
+   "matches": true,
+   "sees": "الرتل يسير في ضوء القمر"
+  },
+  "c33": {
+   "visible_action_t": 192.54,
+   "cue_t": 192.54,
+   "matches": true,
+   "sees": "الرتل نفسه عند الرجز بالصياح"
+  },
+  "c34": {
+   "visible_action_t": 221.279,
+   "cue_t": 221.279,
+   "matches": true,
+   "sees": "مسير ليلي نحو الحصون وخيام مضاءة"
+  },
+  "c35": {
+   "visible_action_t": 226.945,
+   "cue_t": 226.945,
+   "matches": true,
+   "sees": "مرحب يخرج من الباب بسيفه"
+  },
+  "c36": {
+   "visible_action_t": 237.139,
+   "cue_t": 237.139,
+   "matches": true,
+   "sees": "مرحب بدرعه ونطاقه وسيفه الممدود"
+  },
+  "c37": {
+   "visible_action_t": 239.938,
+   "cue_t": 239.938,
+   "matches": true,
+   "sees": "مرحب يلوح بسيفه أمام الصفوف"
+  },
+  "c38": {
+   "visible_action_t": 248.014,
+   "cue_t": 248.014,
+   "matches": true,
+   "sees": "فارس مسلم من ظهره يمشي نحو مرحب"
+  },
+  "c39": {
+   "visible_action_t": 257.445,
+   "cue_t": 257.445,
+   "matches": true,
+   "sees": "سيف يضرب ترساً فيتطاير الغبار"
+  },
+  "c40": {
+   "visible_action_t": 266.438,
+   "cue_t": 266.438,
+   "matches": true,
+   "sees": "سيف ملقى على التراب أمام الباب"
+  },
+  "c41": {
+   "visible_action_t": 270.856,
+   "cue_t": 270.856,
+   "matches": true,
+   "sees": "رجال من ظهورهم يتابعون الماشي بينهم"
+  },
+  "c42": {
+   "visible_action_t": 273.443,
+   "cue_t": 273.443,
+   "matches": true,
+   "sees": "سلمة يمشي وحده بين الرجال"
+  },
+  "c43": {
+   "visible_action_t": 295.433,
+   "cue_t": 295.433,
+   "matches": true,
+   "sees": "مرحب وحده أمام باب الحصن"
+  },
+  "c44": {
+   "visible_action_t": 310.67,
+   "cue_t": 310.67,
+   "matches": true,
+   "sees": "رجال ساهرون من ظهورهم تحت القمر"
+  },
+  "c45": {
+   "visible_action_t": 309.519,
+   "cue_t": 309.519,
+   "matches": true,
+   "sees": "سراج مشتعل بين الساهرين"
+  },
+  "c46": {
+   "visible_action_t": 326.012,
+   "cue_t": 326.012,
+   "matches": true,
+   "sees": "خيمة مضاءة فيها ظل رجل جالس"
+  },
+  "c47": {
+   "visible_action_t": 329.719,
+   "cue_t": 329.719,
+   "matches": true,
+   "sees": "رجال حول النار والراية بجانبهم"
+  },
+  "c48": {
+   "visible_action_t": 334.757,
+   "cue_t": 334.757,
+   "matches": true,
+   "sees": "رجل يتطلع إلى الراية عند النار"
+  },
+  "c49a": {
+   "visible_action_t": 338.148,
+   "cue_t": 338.148,
+   "matches": true,
+   "sees": "النار نفسها في مجلس الليل"
+  },
+  "c49b": {
+   "visible_action_t": 359.012,
+   "cue_t": 359.012,
+   "matches": true,
+   "sees": "داخل خيمة: رجل من ظهره يضع يده على عينيه وآخر يقف قبله"
+  },
+  "c50": {
+   "visible_action_t": 366.463,
+   "cue_t": 366.463,
+   "matches": true,
+   "sees": "رجلان من ظهرهما يمشيان وأحدهما يقود الآخر"
+  },
+  "c51": {
+   "visible_action_t": 368.652,
+   "cue_t": 368.652,
+   "matches": true,
+   "sees": "شمس الصباح على خيام المعسكر وغبار خفيف"
+  },
+  "c52": {
+   "visible_action_t": 382.481,
+   "cue_t": 382.481,
+   "matches": true,
+   "sees": "رجل من ظهره يرفع الراية السوداء"
+  },
+  "c53": {
+   "visible_action_t": 382.481,
+   "cue_t": 382.481,
+   "matches": true,
+   "sees": "الراية تنفتح في الريح"
+  },
+  "c49": {
+   "visible_action_t": 388.756,
+   "cue_t": 388.756,
+   "matches": true,
+   "sees": "حامل الراية والانتقال إلى ذكر الخندق"
+  },
+  "c54": {
+   "visible_action_t": 400.529,
+   "cue_t": 400.529,
+   "matches": true,
+   "sees": "الراية ترفرف فوق حاملها"
+  },
+  "c55": {
+   "visible_action_t": 427.918,
+   "cue_t": 427.918,
+   "matches": true,
+   "sees": "حامل الراية يمشي من ظهره نحو الحصن"
+  },
+  "c56": {
+   "visible_action_t": 434.271,
+   "cue_t": 434.271,
+   "matches": true,
+   "sees": "حامل الراية واقف على الطريق"
+  },
+  "c57": {
+   "visible_action_t": 456.837,
+   "cue_t": 456.837,
+   "matches": true,
+   "sees": "الراية والرجال بين الحجارة تحت الحصن وغبار"
+  },
+  "c58": {
+   "visible_action_t": 459.386,
+   "cue_t": 459.386,
+   "matches": true,
+   "sees": "الصفوف أسفل سور الحصن العالي"
+  },
+  "c59": {
+   "visible_action_t": 468.086,
+   "cue_t": 468.086,
+   "matches": true,
+   "sees": "الصفوف تنتظر أمام الباب"
+  },
+  "c60": {
+   "visible_action_t": 473.998,
+   "cue_t": 473.998,
+   "matches": true,
+   "sees": "مرحب يرفع سيفه أمام الباب"
+  },
+  "c61": {
+   "visible_action_t": 481.013,
+   "cue_t": 481.013,
+   "matches": true,
+   "sees": "مرحب بمغفره ودرعه"
+  },
+  "c62": {
+   "visible_action_t": 504.887,
+   "cue_t": 504.887,
+   "matches": true,
+   "sees": "ظلان متقابلان بسيفيهما أمام الحصن"
+  },
+  "c63": {
+   "visible_action_t": 509.595,
+   "cue_t": 509.595,
+   "matches": true,
+   "sees": "خوذة تسقط أمام الباب وغبار"
+  },
+  "c64": {
+   "visible_action_t": 514.237,
+   "cue_t": 514.237,
+   "matches": true,
+   "sees": "الخوذة على التراب بعد السقوط"
+  },
+  "c65": {
+   "visible_action_t": 518.947,
+   "cue_t": 518.947,
+   "matches": true,
+   "sees": "ياسر بدرعه ورمحه يخرج من ظهره"
+  },
+  "c66": {
+   "visible_action_t": 527.114,
+   "cue_t": 527.114,
+   "matches": true,
+   "sees": "ياسر أمام فارس بعيد في الساحة"
+  },
+  "c67": {
+   "visible_action_t": 545.022,
+   "cue_t": 545.022,
+   "matches": true,
+   "sees": "باب الحصن مفتوح والراية والجيش أمامه"
+  },
+  "c68": {
+   "visible_action_t": 545.022,
+   "cue_t": 545.022,
+   "matches": true,
+   "sees": "الجيش يتقدم خلف الراية"
+  },
+  "c69": {
+   "visible_action_t": 556.026,
+   "cue_t": 556.026,
+   "matches": true,
+   "sees": "باب ملقى عند سور متهدم"
+  },
+  "c70": {
+   "visible_action_t": 565.511,
+   "cue_t": 565.511,
+   "matches": true,
+   "sees": "رجل من ظهره يرفع باباً ترساً"
+  },
+  "c71": {
+   "visible_action_t": 575.11,
+   "cue_t": 575.11,
+   "matches": true,
+   "sees": "ثمانية رجال من ظهورهم يدفعون باباً ثقيلاً"
+  },
+  "c72": {
+   "visible_action_t": 583.441,
+   "cue_t": 583.441,
+   "matches": true,
+   "sees": "بطاقة إسناد قصة الباب"
+  },
+  "c73": {
+   "visible_action_t": 590.2,
+   "cue_t": 590.2,
+   "matches": true,
+   "sees": "بطاقة الحكم: منكر"
+  },
+  "c74": {
+   "visible_action_t": 604.337,
+   "cue_t": 604.337,
+   "matches": true,
+   "sees": "رجلان بسيفيهما حول الشجرة"
+  },
+  "c75": {
+   "visible_action_t": 610.361,
+   "cue_t": 610.361,
+   "matches": true,
+   "sees": "أغصان الشجرة القديمة بين المتبارزين"
+  },
+  "c76": {
+   "visible_action_t": 615.033,
+   "cue_t": 615.033,
+   "matches": true,
+   "sees": "المتبارزان والأغصان المقطوعة"
+  },
+  "c77": {
+   "visible_action_t": 623.167,
+   "cue_t": 623.167,
+   "matches": true,
+   "sees": "بطاقة المقارنة: صحيح مسلم هو الأصح"
+  },
+  "c78": {
+   "visible_action_t": 628.89,
+   "cue_t": 628.89,
+   "matches": true,
+   "sees": "راية فوق الصخور وحصن عند الغروب"
+  },
+  "c79": {
+   "visible_action_t": 635.633,
+   "cue_t": 635.633,
+   "matches": true,
+   "sees": "راية عند خيمة وآثار أقدام إلى الحصن"
+  },
+  "c80": {
+   "visible_action_t": 647.7,
+   "cue_t": 647.7,
+   "matches": true,
+   "sees": "درج يصعد إلى باب الحصن المفتوح"
+  },
+  "c81": {
+   "visible_action_t": 650.728,
+   "cue_t": 650.728,
+   "matches": true,
+   "sees": "باب الحصن مفتوح في أعلى الدرج"
+  },
+  "c82": {
+   "visible_action_t": 657.673,
+   "cue_t": 657.673,
+   "matches": true,
+   "sees": "سلمة جالس من ظهره وساقه معصوبة"
+  },
+  "c83": {
+   "visible_action_t": 673.919,
+   "cue_t": 673.919,
+   "matches": true,
+   "sees": "نيران ومشاعل المساء بين الخيام"
+  },
+  "c84": {
+   "visible_action_t": 673.376,
+   "cue_t": 673.376,
+   "matches": true,
+   "sees": "رجال في المعسكر مساء الفتح"
+  },
+  "c85": {
+   "visible_action_t": 682.157,
+   "cue_t": 682.157,
+   "matches": true,
+   "sees": "نيران المجالس في ساحة الحصن مساء"
+  },
+  "c86": {
+   "visible_action_t": 687.624,
+   "cue_t": 687.624,
+   "matches": true,
+   "sees": "صفان من ظهورهما والراية بينهما"
+  },
+  "c87": {
+   "visible_action_t": 697.481,
+   "cue_t": 697.481,
+   "matches": true,
+   "sees": "رجل يحمل الراية والمعسكر تحته عند الغروب"
+  },
+  "s1": {
+   "visible_action_t": 157.408,
+   "cue_t": 157.408,
+   "matches": true,
+   "sees": "غبار الرحى والرجال من ظهورهم ينظرون"
+  },
+  "s2": {
+   "visible_action_t": 164.343,
+   "cue_t": 164.343,
+   "matches": true,
+   "sees": "الجائع في ظل خيمته وقدور فارغة"
+  },
+  "s3": {
+   "visible_action_t": 274.563,
+   "cue_t": 274.563,
+   "matches": true,
+   "sees": "سلمة يمشي وحده بين الرجال"
+  }
+ }
+}

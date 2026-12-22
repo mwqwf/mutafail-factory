@@ -31,6 +31,11 @@ for b in blocks:
     a = os.path.join(PROJ, "audio", b["id"] + ".wav")
     t += (dur(a) + GAP) if os.path.exists(a) else GAP
 
+# أزمنة الكتل في الفيلم نفسه تغلب: التقدير من المدد وحدها يُسقط الوقفات المقصودة، فتقدّمت فصول خيبر حتى 16 ثانية (2026-12-22)
+_bt = os.path.join(PROJ, "film_bt.json")
+if os.path.exists(_bt):
+    starts.update({k: v[0] for k, v in json.load(open(_bt, encoding="utf-8")).items()})
+
 def fmt(s):
     s = int(s); return "%d:%02d:%02d" % (s // 3600, (s % 3600) // 60, s % 60) if s >= 3600 else "%d:%02d" % (s // 60, s % 60)
 

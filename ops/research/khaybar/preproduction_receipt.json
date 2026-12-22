@@ -2,7 +2,7 @@
   "inputs": {
     "script.md": "f2b9a58ed8c22590c6827dd53722b78fff0d51c3c56faa2f351b9e6b01d6ac09",
     "blocks.json": "e4d0affbb8e275cf4c09b608c1bdd0e551347e74ff7f0fd9f2030329dcbb2816",
-    "publish.json": "e497d4321fdbd5d183bcef097a0179b3c978ec4ccb0c90c348d3eb17d8825ab0",
+    "publish.json": "5145a65bfe805001c31b5994e5c216f9aa2e76fe142cd0b4c3d7d6fb5f62a01e",
     "thumbs.json": "8be2da03374f1cf33125477771f58ebb8fff1cd49b8e4282f70b0ad4d096ccd3",
     "titles.json": "65c8f5ce1f9af5603401074609e1fb612402b2bea3007e677e4c219d13187a9b",
     "lexical_review.json": "17ab59ba1775bea7634676ee812c08085fa51e71b1441967373fd6924260574c",
@@ -93,5 +93,5 @@
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-22T19:32:55+00:00"
+  "at": "2026-12-22T19:38:55+00:00"
 }
