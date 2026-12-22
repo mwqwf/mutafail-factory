@@ -119,6 +119,9 @@ if CUES is not None:
     _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
     if _ce:
         raise SystemExit('⛔ ورقة الإشارات: ' + ' · '.join(_ce))
+if os.environ.get('MONT_CUES_ONLY') == '1':              # بعد الصوت مباشرة: الورقة على أزمنة الصوت الفعلي لا المقدّرة (خيبر 2026-12-22)
+    print('✓ ورقة الإشارات سليمة على أزمنة الصوت الفعلي')
+    raise SystemExit(0)
 voice = os.path.join(WORK, 'voice.wav')
 # سلسلة معالجة الصوت: الافتراضية، أو ما اختاره مختبر الأصوات للفيلم (publish.json: voice_filter — الأرك 2026-10-04)
 VF = 'atempo=1.05,adeclick,dynaudnorm'

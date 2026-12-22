@@ -350,6 +350,11 @@ jobs:
           python tools/asr_fill.py proj
           python tools/listen_report.py proj
 
+      # خيبر 2026-12-22: ورقة المؤثّرات اجتازت على الأزمنة المقدّرة وسقطت في المونتاج على الفعلية ⇒ تُفحص فور وجود الصوت
+      - name: ②ج ورقة المؤثّرات على أزمنة الصوت الفعلي
+        if: env.STAGE != 'preview' && env.STAGE != 'facebook' && env.STAGE != 'payload'
+        run: MONT_CUES_ONLY=1 python tools/mont_hybrid.py proj 0.30
+
       - name: ③ التحريك (Kling عبر fal بسقف الميزانية) + بوّابة صوته + العمق
         if: env.STAGE != 'audio' && env.STAGE != 'facebook' && env.STAGE != 'payload'
         env:
