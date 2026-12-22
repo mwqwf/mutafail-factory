@@ -161,6 +161,34 @@ def wav_dur(p: str) -> float:
         return w.getnframes() / float(w.getframerate())
 
 
+def montage_times(proj: str, blocks: list[dict], gap: float = 0.30, tempo: float = 1.05) -> dict | None:
+    """أزمنة الكتل كما يحسبها mont_hybrid (FILM_BT) حين يكتمل الصوت، وإلا None.
+    خيبر 2026-12-22: الفحص بلا تسريع 1.05 ولا وقفات hold أخطأ في الاتجاهين، فأجاز ما أسقطه المونتاج ورفض ما يجيزه."""
+    path = lambda i: os.path.join(proj, 'audio', i + '.wav')
+    sj = os.path.join(proj, 'shots.json')
+    blocks = [b for b in blocks if not b.get('reel_only')]
+    if not os.path.exists(sj) or not blocks or not all(os.path.exists(path(b['id'])) for b in blocks):
+        return None
+    out, t0 = {}, 0.0
+
+    def add(i):
+        nonlocal t0
+        d = wav_dur(path(i))
+        out[i] = (t0 / tempo, (t0 + d) / tempo)
+        t0 += d + gap
+    ids = {b['id'] for b in blocks}
+    for s in json.load(open(sj, encoding='utf-8')):
+        if s.get('hold') and not s.get('blocks'):
+            t0 += float(s['hold']) * tempo
+        for i in s.get('blocks') or []:
+            if i in ids and i not in out:
+                add(i)
+    for b in blocks:
+        if b['id'] not in out:
+            add(b['id'])
+    return out
+
+
 def block_times(proj: str, blocks: list[dict], gap: float = 0.25) -> dict:
     """{id: (بداية، نهاية)} من times.json إن وُجد، وإلا من ملفّات الصوت، وإلا تقديراً بعدد الكلمات."""
     tj = os.path.join(proj, 'times.json')
@@ -168,6 +196,9 @@ def block_times(proj: str, blocks: list[dict], gap: float = 0.25) -> dict:
         t = json.load(open(tj, encoding='utf-8'))
         if isinstance(t, dict) and all(isinstance(v, (list, tuple)) and len(v) >= 2 for v in t.values()):
             return {k: (float(v[0]), float(v[1])) for k, v in t.items()}
+    real = montage_times(proj, blocks)
+    if real:
+        return real
     out, t0 = {}, 0.0
     for b in blocks:
         a = os.path.join(proj, 'audio', b['id'] + '.wav')

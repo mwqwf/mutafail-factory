@@ -186,6 +186,20 @@ class Density(unittest.TestCase):
                  for i in range(60)]
         self.assertEqual(sc.density_errors(spans, bt), [])
 
+    def test_real_audio_uses_montage_timing(self):
+        # خيبر 2026-12-22: الفحص يحسب التسريع والوقفات كالمونتاج
+        import json as js, os as o, tempfile, wave as wv
+        import sfx_cues as sc
+        with tempfile.TemporaryDirectory() as d:
+            o.mkdir(o.path.join(d, 'audio'))
+            for b in ('a', 'b'):
+                with wv.open(o.path.join(d, 'audio', b + '.wav'), 'wb') as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(1000); w.writeframes(b'\0\0' * 10500)
+            js.dump([{'blocks': ['a']}, {'hold': 1.0, 'blocks': []}, {'blocks': ['b']}], open(o.path.join(d, 'shots.json'), 'w'))
+            bt = sc.block_times(d, [{'id': 'a', 'text': 'x'}, {'id': 'b', 'text': 'y'}])
+        self.assertAlmostEqual(bt['a'][1], 10.0)
+        self.assertAlmostEqual(bt['b'][0], 10.0 + 0.3 / 1.05 + 1.0)
+
     def test_short_reel_exempt(self):
         import sfx_cues as sc
         self.assertEqual(sc.density_errors([], {'b0': (0.0, 60.0)}), [])
