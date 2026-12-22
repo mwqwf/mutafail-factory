@@ -110,8 +110,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       # الحارس البصري للتصدير يحتاج NumPy وPillow حتى يعمل قبل طلب الرفع.
-      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client numpy pillow
-      - run: python -c 'import numpy; from PIL import Image'
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client numpy pillow opencv-python-headless
+      - run: python -c 'import numpy, cv2; from PIL import Image'
       # ffprobe لحارس الريلز reel_shape (عين جالوت 2026-09-29: سقط الرفع بعد الفيلم لغيابه عن العدّاء)
       - run: command -v ffprobe || { sudo rm -f /etc/apt/sources.list.d/microsoft*; sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg; }
 
@@ -120,6 +120,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          # أصل 4K نحو 3.6 غ.ب، وفكّه يحتاج ثلاث نسخ على القرص
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           mkdir -p sealed && cd sealed
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
           sed -i 's/ \*/  /' SHA256SUMS
