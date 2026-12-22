@@ -244,7 +244,7 @@
    "image": "I67",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "madar"
+   "engine": "grok"
   },
   {
    "id": "S030",
@@ -498,8 +498,8 @@
    "id": "S059",
    "image": "I68",
    "kind_now": "live",
-   "class": "camera_ambient",
-   "engine": "madar"
+   "class": "light_life",
+   "engine": "grok"
   },
   {
    "id": "S060",
@@ -520,7 +520,9 @@
    "image": "I73",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "madar"
+   "engine": "madar",
+   "clip_sha256": "411532b535310d3d013934d487765e008203dca850d74ef8805b349fcf083521",
+   "review": "الوكيل 2026-12-22: عُوينت إطاراتها: خيمة يخفق قماشها برفق وإبعاد بطيء، الظل داخلها ثابت بلا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S063",
@@ -933,7 +935,9 @@
    "image": "I69",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "madar"
+   "engine": "madar",
+   "clip_sha256": "9fee8f2ac400a7a818c4078fb072066187aa68759506519ca412fab4882bf77d",
+   "review": "الوكيل 2026-12-22: عُوينت إطاراتها: صعود بطيء فوق آثار الأقدام، قماش الخيمة والراية يتحركان برفق، بلا أشخاص ولا تشوّه"
   },
   {
    "id": "S114",

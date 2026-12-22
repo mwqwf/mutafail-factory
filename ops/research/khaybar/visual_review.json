@@ -1016,6 +1016,45 @@
    "verdict": "pass",
    "note": "مقاطع الصورة المفحوصة: S077، S078، S079، S080"
   },
+  "I39": {
+   "kind": "kb3d",
+   "asset": "images/I39.jpg",
+   "asset_sha256": "680b4197ebc4bb5b9cdc4df2cf52936c621cf7fb56b23d92a65e1098295557fc",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.33,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.25,
+     "seen": true
+    },
+    "end": {
+     "t": 6.18,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "مقاطع الصورة المفحوصة: حركة عمق أو بطاقة"
+  },
   "I42": {
    "kind": "clip",
    "asset": "clips/S093.mp4",
@@ -1288,6 +1327,123 @@
    "defects": [],
    "verdict": "pass",
    "note": "مقاطع الصورة المفحوصة: S112"
+  },
+  "I65": {
+   "kind": "kb3d",
+   "asset": "images/I65.jpg",
+   "asset_sha256": "6404a493889132e67ffe1642205f9263b6546b920069eff24d0c4879294fc19c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.21,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.1,
+     "seen": true
+    },
+    "end": {
+     "t": 3.99,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "مقاطع الصورة المفحوصة: حركة عمق أو بطاقة"
+  },
+  "I69": {
+   "kind": "clip",
+   "asset": "clips/S113.mp4",
+   "asset_sha256": "9fee8f2ac400a7a818c4078fb072066187aa68759506519ca412fab4882bf77d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.6,
+     "seen": true
+    },
+    "mid": {
+     "t": 6.03,
+     "seen": true
+    },
+    "end": {
+     "t": 11.46,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "مقاطع الصورة المفحوصة: S113"
+  },
+  "I73": {
+   "kind": "clip",
+   "asset": "clips/S062.mp4",
+   "asset_sha256": "411532b535310d3d013934d487765e008203dca850d74ef8805b349fcf083521",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.46,
+     "seen": true
+    },
+    "mid": {
+     "t": 4.59,
+     "seen": true
+    },
+    "end": {
+     "t": 8.72,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "مقاطع الصورة المفحوصة: S062"
   },
   "I51": {
    "kind": "clip",

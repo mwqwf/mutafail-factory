@@ -631,7 +631,7 @@
   "kind": "live",
   "clip": "S029",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on a shut iron-studded wooden fortress gate in a black basalt wall at dusk, steady pace; torch flames flickering, dust sifting from the wall, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow steady push-in toward the shut wooden gate; only the two torch flames flicker and thin campfire smoke rises far away, the barred gate stays fully shut and solid, the sky keeps its colours. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S030",
@@ -990,7 +990,7 @@
   "kind": "live",
   "clip": "S059",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a plain dark war banner planted upright on a sandy rise at the edge of the camp at dusk, grand and unhurried pace; sand drifting in the wind, banners stirring in the wind, cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow pull-back; the plain dark banner waves in long calm folds from its upright spear pole, the pole stays planted, thin clouds drift, the empty plain and distant tents stay still. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S060",
