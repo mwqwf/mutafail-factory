@@ -45,6 +45,24 @@ class Reviewed(unittest.TestCase):
                 master4k.from_review(d / "r.mp4", d)
 
 
+class Lift(unittest.TestCase):
+    def film(self, t, grey):
+        p = t + "/f.mp4"
+        subprocess.run([master4k.FF, "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x%02x%02x%02x:s=320x180:r=25:d=9" % ((grey,) * 3),
+                        "-pix_fmt", "yuv420p", p], check=True)
+        return p
+
+    def test_dark_film_is_lifted_and_bright_untouched(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(master4k.lift(self.film(t, 120)), 1.0)
+            g = master4k.lift(self.film(t, 75))
+            self.assertTrue(1.0 < g < 1.25, g)
+            self.assertEqual(master4k.lut(1.0), "")
+            self.assertIn("1/%.2f" % g, master4k.lut(g))
+            both = master4k.cmd("s", "a", "l", "o", "r", g=g)
+            self.assertIn("lutyuv", both[both.index("-filter_complex") + 1])
+
+
 class Chapters(unittest.TestCase):
     def test_uses_the_films_own_times(self):
         with tempfile.TemporaryDirectory() as t:
