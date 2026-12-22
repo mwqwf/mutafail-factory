@@ -60,7 +60,7 @@
     "late_guards_guard.py": "4fe7bbac3b2d108a2ff230be73204a16bdbf586427a8ce844f051e20ab519cf8",
     "fp_cards.py": "8b94a84494116f17da773ca9fb04c9959f4653c7189b38fdf50dc1e23808cd96"
   },
-  "passed": false,
+  "passed": true,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -86,12 +86,12 @@
     "sources_in_description": true,
     "publish_plan": true,
     "voice_lock": true,
-    "production_approval": false,
+    "production_approval": true,
     "montage_assets": true,
     "motion_plan": true,
     "fp_cards": true,
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-22T16:32:19+00:00"
+  "at": "2026-12-22T16:35:43+00:00"
 }
