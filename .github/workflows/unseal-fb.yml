@@ -1,0 +1,83 @@
+name: مصنع المتفائل — فضُّ ختمٍ لمسار فيسبوك
+
+run-name: 🔓 فضُّ ختم ${{ inputs.slug }} لفيسبوك
+
+# ⭐ لماذا (2026-12-22 · وادي المخازن · أمر المالك الصريح في اليوم نفسه): فيلمٌ نُشر ثم حُذف من يوتيوب
+#    لا تصل إليه جلسةُ العمل إلا من حمولته المختومة، وفضُّ الختم داخل العدّاء وحده (النصف الخاصّ
+#    سرُّ أكشنز لا ينزل إلى جلسة — tools/unseal.sh). وشوط sealed-publish يفضّ الختم لكنه ينشر على
+#    يوتيوب، وهو ما لا يريده المالك لفيلمٍ محذوف. ⇒ هذا الشوط يفضّ الختم بخطوات sealed-publish
+#    نفسها حرفيًا (جلب الأجزاء، التحقق من SHA256SUMS، ضمّ ما في القائمة فقط، tools/unseal.sh)،
+#    ومخرجه — بدل نشر يوتيوب — رفعُ film.mp4 إلى إصدار مسودةٍ خاصّ (fb-src-<slug>) لتُنزّله الجلسة
+#    وتُكمل وصفة فيسبوك الموثقة (4:5 وترجمة محروقة ونشرٌ على الصفحة وأرشفة).
+# المستودعُ عامّ ⇒ العدّاءات القياسية مجانية؛ ولا تشغيل إلا يدويًا.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "وسمُ الإصدار المسوّدة الذي يحمل الأجزاء (part_*) وkey.enc وSHA256SUMS"
+        required: true
+        type: string
+      slug:
+        description: "معرّف الفيلم (a-z0-9-) — تُبنى منه مسوّدة fb-src-<slug>"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mutafail-unseal-fb
+  cancel-in-progress: false
+
+jobs:
+  unseal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ضبطُ المدخلات
+        env:
+          IN_TAG: ${{ inputs.release_tag }}
+          IN_SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          python3 - "$IN_TAG" "$IN_SLUG" <<'PY'
+          import re, sys
+          tag, slug = sys.argv[1], sys.argv[2]
+          assert re.fullmatch(r'[A-Za-z0-9._-]+', tag), 'وسم غير صالح'
+          assert re.fullmatch(r'[a-z0-9-]+', slug), 'معرّف غير صالح'
+          PY
+          echo "TAG=$IN_TAG" >> "$GITHUB_ENV"
+          echo "SLUG=$IN_SLUG" >> "$GITHUB_ENV"
+
+      - name: جلبُ الأجزاء والتحقّق من بصماتها
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p sealed && cd sealed
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          sed -i 's/ \*/  /' SHA256SUMS
+          sha256sum -c SHA256SUMS
+          # جَرَجة 2026-11-01: جزءٌ قديمٌ بقي من ختمٍ سابق أفسد فكّ الختم، فلا يُضمّ إلا ما في SHA256SUMS
+          cat $(awk '{print $2}' SHA256SUMS | grep '^part_' | sort) > payload.enc && rm part_*
+
+      - name: فضُّ الختم
+        env:
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: bash tools/unseal.sh sealed "$PWD/proj" && rm -rf sealed && ls -la proj
+
+      - name: رفعُ الفيلم المكشوف إلى مسوّدةٍ خاصّة
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -f proj/film.mp4
+          OUT="fb-src-$SLUG"
+          if gh release view "$OUT" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$OUT" proj/film.mp4 -R "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$OUT" proj/film.mp4 -R "$GITHUB_REPOSITORY" --draft --title "مصدر فيسبوك: $SLUG" --notes "فيلمٌ مكشوف من حمولته المختومة بمسار فضّ الختم لفيسبوك (2026-12-22). مسوّدة خاصّة لا تُنشر."
+          fi
+          gh release view "$OUT" -R "$GITHUB_REPOSITORY" --json isDraft,tagName,assets --jq '{tag: .tagName, draft: .isDraft, assets: [.assets[] | {name: .name, size: .size}]}'
