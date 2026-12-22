@@ -549,6 +549,19 @@ jobs:
           fi
           # payload: حمولة النشر وحدها من الفيلم المعتمد (فصول يوتيوب من مدد الصوت كالمونتاج)
           if [ "$STAGE" = payload ]; then [ -f proj/sections.json ] && python tools/chapters.py proj proj/sections.json 0.30; fi
+          # إصلاح موضع في الفيلم المكتمل دون إعادة المونتاج (tools/film_patch.py): على أصل 4K المسمّى ببصمته وحده، ثم مخرجاته للمعاينة
+          if [ "$STAGE" = payload ] && [ -f proj/film_patch.json ]; then
+            want=$(python -c "import json;print(json.load(open('proj/film_patch.json'))['film_sha256'])")
+            if [ "$(sha256sum proj/film.mp4 | cut -d' ' -f1)" = "$want" ]; then
+              python tools/film_patch.py proj/film.mp4 proj/film_patch.json proj/film_new.mp4 && mv proj/film_new.mp4 proj/film.mp4
+            else
+              echo "الفيلم في الحمولة ليس الأصل المسمّى في film_patch.json: أُصلح من قبل أو تغيّر، فلا يُعاد إصلاحه"
+            fi
+            mkdir -p out && python tools/export_audit.py facts proj proj/film.mp4 out/export_facts.json
+            ffmpeg -v error -y -i proj/film.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
+              -c:a aac -b:a 192k -movflags +faststart out/film_full.mp4
+            gh release upload "$SLUG-out" out/export_facts.json out/film_full.mp4 -R "$GITHUB_REPOSITORY" --clobber
+          fi
 
       - name: ⑤ مخرجات المراجعة (إصدار مسوّدة خاص)
         if: always() && env.STAGE != 'facebook' && env.STAGE != 'payload'

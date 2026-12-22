@@ -34,6 +34,12 @@ class Plan(unittest.TestCase):
         shots = [self.shot('A', 'd1'), {'id': 'B', 'blocks': ['d2'], 'file': 'A.jpg'}, self.shot('C', 'd3', flash=True)]
         self.assertEqual(t.plan(shots, self.sections), [('fade', 0.64), None])
 
+    def test_no_camera_move_from_a_scene_to_itself(self):
+        # خيبر 2026-12-22: خطفة من S089 إلى S090 على الصورة نفسها رُئيت قفزة ورفضها حارس التكرار بعد المونتاج
+        for tr in ('whip', 'push', 'zoom', ['whipr', 0.4]):
+            shots = [self.shot('A', 'd1'), {'id': 'B', 'blocks': ['d2'], 'file': 'A.jpg', 'tr': tr}, self.shot('C', 'd3', tr='whip')]
+            self.assertEqual(t.plan(shots, self.sections), [('fade', 0.80), ('whip', 0.80)])
+
     def test_override_old_names_become_soft(self):
         shots = [self.shot('A', 'd1'), self.shot('B', 'd2', tr=['vertopen', 0.5]), self.shot('C', 'd3', tr='nonsense'),
                  self.shot('D', 'd4', tr='cut'), self.shot('E', 'd4b', tr='hlslice')]
