@@ -271,8 +271,8 @@ routed = {k: {"kind": "battle_map", "tool": "tools/battlemap.py", "must_show": v
 routed.update({k: {"kind": "comparison_card", "tool": "tools/cards.py", "must_show": v} for k, v in CARDS.items()})
 jw("routed_assets.json", routed)
 
-# رُفض بالعين أو تعذّر في جروك (2026-12-21): S065 S084 S085 S086 S089 تعذّرت · S075 رايات طائرة (وS108 أُعيد بجروك وقُبل 2026-12-22)
-CLIP_REJECTED = {"S065", "S075", "S084", "S085", "S086", "S089"}
+# رُفض بالعين أو تعذّر في جروك (2026-12-21): S065 S084 S085 S086 تعذّرت (وS089 قُصّ من مقطع S091 للصورة نفسها، recut.json) · S075 رايات طائرة · S058 حدّق الخصم في الكاميرا بمحاولتين 2026-12-22 (وS108 أُعيد بجروك وقُبل 2026-12-22)
+CLIP_REJECTED = {"S058", "S065", "S075", "S084", "S085", "S086"}
 # اللقطات: لقطة لكل كتلة. الحيّ (جروك) افتراضي لكل صورة؛ kb3d («مدار») للتفاصيل الساكنة التي يجيدها التحريك البرمجي.
 MOVES = ["dolly_in", "pan_right", "dolly_out", "pan_left", "tilt_up", "orbit_left"]
 base = lambda i: i if i in IMG or i in MAPS or i in CARDS else i.rstrip("bcde")
@@ -395,7 +395,7 @@ VIDEO = {
  "S067": "slow push-in; the messenger holds the tent curtain aside and leans in a little, morning light widens across the floor, the seated man stays still with his face hidden.",
  "S071": "slow push-in, low angle; the warrior raises the banner the last hand's breadth and holds it firm, the cloth opens in the wind, helmet and turban unchanged.",
  "S072": "slow lateral track to the right behind the warrior; he holds the banner steady, the cloth waves gently, the sun rises a little over the fortresses.",
- "S073": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, distant palms sway.",
+ "S073": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, the dawn light and sky colours stay exactly as bright from the first frame to the last, no darkening.",
  "S074": "slow push-in past the warrior's shoulder toward the fortress; he keeps looking ahead at it with his back to the camera, the cloth waves gently.",
  "S087": "very slow push-in; the two men stand their ground and the distance between them never changes, the banner cloth stirs, the Muslim warrior lifts his sword point a little.",
  "S088": "slow lateral drift to the left behind the Muslim warrior's shoulder; the two men stand their ground and the distance between them never changes, Marhab lifts his sword a little.",

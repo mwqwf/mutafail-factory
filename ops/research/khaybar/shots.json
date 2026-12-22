@@ -975,10 +975,11 @@
   "blocks": [
    "d_048"
   ],
-  "kind": "live",
-  "clip": "S058",
-  "tr": "whip",
-  "video_prompt": "slow push-in; the man shifts his feet and looks around uneasily, his grip tightens on the sword, the gate behind him stays shut, one torch flickers. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S059",
@@ -1158,7 +1159,7 @@
   "kind": "live",
   "clip": "S073",
   "tr": "fade",
-  "video_prompt": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, distant palms sway. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
+  "video_prompt": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, the dawn light and sky colours stay exactly as bright from the first frame to the last, no darkening. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S074",
@@ -1350,11 +1351,10 @@
   "blocks": [
    "d_077"
   ],
-  "kind": "kb3d",
-  "move3d": "truck_r",
-  "ease": "soft",
-  "energy": 1.25,
-  "tr": "whip"
+  "kind": "live",
+  "clip": "S089",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S090",

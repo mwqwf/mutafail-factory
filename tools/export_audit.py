@@ -229,9 +229,18 @@ def before(proj: Path) -> int:
         bad, miss = stale_clips(proj)
         return ["%s: المقطع ليس المقبول بالعين" % i for i in bad] + ["%s: لقطة حيّة بلا مقطع" % i for i in miss]
 
+    def draft():
+        import draft_film
+        bad = draft_film.check(proj)
+        if os.environ.get("REHEARSAL") == "1":   # وسائط التجربة المؤقتة من صورة واحدة ترجع إلى أولها حتماً
+            print("⚠ تجربة: رجوع المشاهد للإعلام فقط:", len(bad))
+            return []
+        return bad
+
     rc = report(common(proj) + [("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
                                 ("تكرار الأوصاف والمشاهد", lambda: _uniq(proj, "prompts")),
-                                ("تكرار الصور", lambda: _uniq(proj, "images"))])
+                                ("تكرار الصور", lambda: _uniq(proj, "images")),
+                                ("رجوع المشهد إلى أوله في مسودة الفيلم", draft)])
     print("ما لا يُقاس إلا على الفيلم المكتمل: ترميز 4K وصوته، والمشاهدة الآلية للسياسات والافتتاحية، وتكرار الإطارات، "
           "ومراجعة العين (%s)، وعدد رفعات القناة في 24 ساعة." % "، ".join(REVIEWS_AFTER))
     return rc

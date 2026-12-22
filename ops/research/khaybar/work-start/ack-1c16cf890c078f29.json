@@ -1,15 +1,15 @@
 {
   "worker": "Claude-khaybar",
-  "revision": "aef6569ccbdba62a0b546a8a70f26529e42f75178f2b554544344d2602cf8f64",
+  "revision": "2c83ebed1afb94015b98fccef4445474b2bcd3ec48b00a00d2c62ba27b64ffe6",
   "questions": [
-    "pledge",
-    "sources_where",
-    "death_word",
-    "paid_motion",
+    "film_size",
+    "studio_when",
+    "music",
     "own_tools",
+    "tts_official_model",
     "fp1",
     "fp2",
     "fp3"
   ],
-  "at": "2026-12-22T13:39:16+00:00"
+  "at": "2026-12-22T16:11:32+00:00"
 }

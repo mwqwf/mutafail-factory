@@ -14,11 +14,11 @@
     "queue_items.json": "0ee90bc8530074af83f18549c5df7de0a681ab9d1e520ec991a99a821b6431b1",
     "routed_assets.json": "c4ec7828937243d9253e96c096fe7d93310855a86731b1a0a172790376c3207d",
     "shotlist.json": "0ed3ad7e4e2140def9af4459499d67325f9260a49e2939fb283716c91d0de9c8",
-    "shots.json": "9a099a49049c284ea89c695051e0cc4bf25d1ceec91605c309c833dc25ad727e",
+    "shots.json": "064f591699d793ce216da961189bec9e5cef2653e6349841d8ea8c5f839eba7e",
     "style_bible.json": "cf67b5f5bb3e96e136271154dce285cf64821a1736a2095d7a0866c48b1aee09",
     "claims.json": "d212599534779848c91cb0123903262d9f433816e86992035e70b057b2aeb269",
     "sfx_cues.json": "f5b352c0e008c8a3f4b1bfa73090b0be5640a4c95827a3d496652a06d95c34c9",
-    "late_guards.json": "216dbd131d09657ea31c206284f8cb32b45400965659b2d3efed72b6aac05f5c"
+    "late_guards.json": "cf82dbbd2a80959f98416d2cf270da777a73c8f6cbb18510e6268ef1c4646a1a"
   },
   "tools": {
     "preproduction_gate.py": "a4d63e2c8a47dfa5392879f589c775eac4cb8e0f79267383d2fac2664aa0b31f",
@@ -93,5 +93,5 @@
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-22T13:39:53+00:00"
+  "at": "2026-12-22T16:13:10+00:00"
 }
