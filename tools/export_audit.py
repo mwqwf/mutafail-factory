@@ -181,9 +181,12 @@ def stale_clips(proj: Path) -> tuple[list, list]:
 
 def clips(proj: Path) -> int:
     bad, miss = stale_clips(proj)
-    for i in bad:
-        for f in (proj / "clips").glob(i + ".*"):
-            f.unlink()
+    # والمشتقات (Sxxx_reuse.mp4 من شوط سابق) تُبنى في المونتاج من المقطع المقبول، فقديمها يحمل المسحوب باسم آخر
+    keep = {s["id"] + ".mp4" for s in rd(proj / "shots.json") if s.get("kind") == "live" and s["id"] not in bad}
+    if (proj / "motion_classes.json").is_file():
+        for f in (proj / "clips").glob("*"):
+            if f.is_file() and f.name not in keep:
+                f.unlink()
     if bad:
         print("↻ مقاطع قديمة حُذفت لأنها ليست المقبولة بالعين (%d): %s" % (len(bad), " ".join(bad)))
     if bad or miss:

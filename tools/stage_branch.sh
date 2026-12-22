@@ -44,7 +44,8 @@ for s in shots:
 gone=sorted(k for k in need if not os.path.exists(os.path.join(p,'cards',k+'.png')))
 if gone: print('⛔ بطاقات يطلبها المونتاج وغائبة (أرسلها لكوديكس بـtools/cards.py):', ' · '.join('%s «%s»'%(k,need[k]) for k in gone))
 print('صور معطوبة:',bad,'| ناقصة:',miss)
-sys.exit(1 if bad or miss or (gone and os.environ.get('ALLOW_MISSING_CARDS')!='1') else 0)
+miss_blocks=miss and os.environ.get('ALLOW_MISSING_IMAGES')!='1'   # تجربة الشوط وحدها (tools/rehearsal.py) تملأ الناقص
+sys.exit(1 if bad or miss_blocks or (gone and os.environ.get('ALLOW_MISSING_CARDS')!='1') else 0)
 PY
 fi
 bash "$ROOT/tools/seal.sh" "$W/proj" "$W/sealed"

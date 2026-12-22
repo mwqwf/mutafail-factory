@@ -21,6 +21,7 @@ class T(unittest.TestCase):
         for i in ("S1", "S2"):
             (self.p / "clips").mkdir(exist_ok=True)
             (self.p / "clips" / (i + ".mp4")).write_bytes(i.encode())
+        (self.p / "clips/S1_reuse.mp4").write_bytes(b"old")
         w(self.p / "shots.json", [{"id": i, "kind": "live", "file": "I1"} for i in ("S1", "S2", "S3")])
         w(self.p / "motion_classes.json", {"shots": [
             {"id": "S1", "clip_sha256": export_audit.sha(self.p / "clips/S1.mp4")}, {"id": "S2", "clip_sha256": "0" * 64}, {"id": "S3"}]})
