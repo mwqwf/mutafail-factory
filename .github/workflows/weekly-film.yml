@@ -43,6 +43,7 @@ jobs:
       slug: ${{ steps.r.outputs.slug }}
       stage: ${{ steps.r.outputs.stage }}
       model: ${{ steps.r.outputs.model }}
+      rehearsal: ${{ steps.r.outputs.rehearsal }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -71,6 +72,9 @@ jobs:
           errs=locks.check_model(model,slug)
           assert not errs, errs
           print('slug='+slug); print('stage='+stage); print('model='+model)
+          # تجربة شوط (tools/rehearsal.py): الخطوات نفسها بوسائط مؤقتة، ومخرجاتها في <slug>-rehearsal-* ولا حمولة تُرفع
+          reh=d.get('rehearsal') is True; assert not reh or stage=='animate', 'التجربة لمرحلة animate وحدها'
+          print('rehearsal='+('1' if reh else ''))
           PY
 
   film:
@@ -81,6 +85,8 @@ jobs:
     env:
       SLUG: ${{ needs.resolve.outputs.slug }}
       STAGE: ${{ needs.resolve.outputs.stage }}
+      REHEARSAL: ${{ needs.resolve.outputs.rehearsal }}
+      OUT: ${{ needs.resolve.outputs.slug }}${{ needs.resolve.outputs.rehearsal && '-rehearsal' || '' }}   # وسم إصدارات المخرجات
       TTS_MODEL: ${{ needs.resolve.outputs.model || 'gemini-3.8-flash-tts' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -154,6 +160,19 @@ jobs:
               if [ -f "ops/research/$SLUG/$f" ]; then cp "ops/research/$SLUG/$f" "proj/$f" && echo "↻ تراكب $f من ops/research/$SLUG"; fi;;
             *) echo "::warning::تراكب مرفوض: $f";; esac
           done
+          # التجربة تأخذ نصوص الحلقة الحالية من الفرع (علنية) لا آخر ختم
+          if [ "$REHEARSAL" = 1 ]; then cp -r "ops/research/$SLUG/." proj/; fi
+          # حالة شوط سابق تحمل مقاطع سحبتها المعاينة بأسمائها ⇒ لا يبقى إلا المقبول ببصمته، والناقص من فرع الحالة
+          if [ "$STAGE" = animate ] && [ -f proj/motion_classes.json ] && ! python3 tools/export_audit.py clips proj; then
+            if git fetch -q --depth 1 origin "sealed/$SLUG-state" 2>/dev/null; then
+              rm -rf /tmp/sst /tmp/sstp && mkdir -p /tmp/sst && git archive FETCH_HEAD | tar x -C /tmp/sst
+              ( cd /tmp/sst && sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c --quiet SHA256SUMS && cat part_* > payload.enc && rm part_* )
+              bash tools/unseal.sh /tmp/sst /tmp/sstp && mkdir -p proj/clips && cp -n /tmp/sstp/clips/*.mp4 proj/clips/ || true
+              rm -rf /tmp/sst /tmp/sstp
+            fi
+            python3 tools/export_audit.py clips proj || [ "$REHEARSAL" = 1 ] || { echo "::error::لقطات حيّة بلا مقطع مقبول"; exit 1; }
+          fi
+          if [ "$REHEARSAL" = 1 ]; then python3 tools/rehearsal.py fill proj; fi
           ls proj
 
       - name: المفاتيح
@@ -537,6 +556,8 @@ jobs:
           mkdir -p out
           # ⛔ حدّ الأصل في GitHub 2 غ.ب ⇒ أجزاءٌ من 1.9 غ.ب (tools/state_fetch.sh يجمعها)
           tar czf - -C proj $(cd proj && ls -d audio audio_prev_* listen_results.json audio_checks.json audio_checks_held.json fal_ledger.json fal_pending.json clips 2>/dev/null) | split -b 1900m -d - out/state.tgz.part_
+          # التجربة تبقي الحالة على القرص (ليُختبر اتساعه كما في الشوط الحقيقي) ولا ترفعها
+          if [ "$REHEARSAL" = 1 ]; then mkdir -p reh_state && mv out/state.tgz.part_* reh_state/; fi
           cp proj/listen_report.json proj/audio_checks.json proj/audio_checks_held.json proj/film_bt.json out/ 2>/dev/null || true
           if [ -f proj/film.mp4 ]; then
             # نسخة 1080 للمراجعة وفيسبوك؛ والأصل 4K في حمولة النشر المختومة (حد الأصل 2 غ.ب)
@@ -549,19 +570,19 @@ jobs:
             # الافتتاحية القصيرة تُرفع كاملة الجودة ليحكم المالك على حركة الراوي (الزلاقة 2026-09-28)
             [ "$(stat -c%s $V)" -lt 1900000000 ] && cp $V out/film_full.mp4 || true
           fi
-          gh release view "$SLUG-out" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$SLUG-out" -R "$GITHUB_REPOSITORY" --draft --title "مخرجات $SLUG (مراجعة)" --notes "خاص — مسوّدة."
+          gh release view "$OUT-out" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$OUT-out" -R "$GITHUB_REPOSITORY" --draft --title "مخرجات $OUT (مراجعة)" --notes "خاص — مسوّدة."
           # ⛔ مؤتة 2026-10-06 (الشوط 96): ردّ GitHub بـ502 أثناء استبدال أصلٍ فسقطت الخطوة. ولو وقع على الحالة بعد حذف القديمة
           #    (--clobber يحذف ثم يرفع) لضاع صوت اليوم كلّه ⇒ إعادة الرفع حتى ثلاث مرّات، والملفّات ما زالت على العدّاء فالإعادة تستردّ ما حُذف
           up=0
           for i in 1 2 3; do
-            gh release upload "$SLUG-out" out/* -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }
+            gh release upload "$OUT-out" out/* -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }
             echo "::warning::أخفق رفع المخرجات (المحاولة $i) — إعادةٌ بعد $((i * 20)) ث"; sleep $((i * 20))
           done
           [ "$up" = 1 ] || { echo "::error::لم تُرفع المخرجات بعد ثلاث محاولات"; exit 1; }
           # بعد نجاح الرفع فقط: يُحذف ملفّ الحالة القديم الواحد وما زاد من أجزاءٍ قديمة
-          for a in $(gh release view "$SLUG-out" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -E '^state\.tgz(\.part_[0-9]+)?$'); do
-            [ -f "out/$a" ] || gh release delete-asset "$SLUG-out" "$a" -R "$GITHUB_REPOSITORY" -y
+          for a in $(gh release view "$OUT-out" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -E '^state\.tgz(\.part_[0-9]+)?$'); do
+            [ -f "out/$a" ] || gh release delete-asset "$OUT-out" "$a" -R "$GITHUB_REPOSITORY" -y
           done
 
       - name: ⑤ب نسختا فيسبوك في إصدارٍ مستقلّ يُنزَّل من المتصفّح (إلزاميّ لكل فيلم — أمر المالك 2026-12-20)
@@ -573,12 +594,12 @@ jobs:
           sudo apt-get -qq install -y fonts-noto-core >/dev/null 2>&1 || true
           [ -f proj/film_bt.json ] || [ -f proj/captions_ar.srt ] || { echo "::error::لا film_bt.json من المونتاج ولا ترجمة منشورة — لا ترجمة مضبوطة لنسختي فيسبوك"; exit 1; }
           python tools/facebook_cut.py proj fb
-          gh release view "$SLUG-facebook" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$SLUG-facebook" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $SLUG" \
+          gh release view "$OUT-facebook" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$OUT-facebook" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $OUT" \
               --notes "نسخة فيسبوك 4:5 (fb_4x5.mp4، الإطار كاملاً) وحدها بأمر المالك 2026-12-21. خاصّ — مسوّدة."
-          up=0; for i in 1 2 3; do gh release upload "$SLUG-facebook" fb/fb_4x5.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
+          up=0; for i in 1 2 3; do gh release upload "$OUT-facebook" fb/fb_4x5.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
           [ "$up" = 1 ] || { echo "::error::لم تُرفع نسخة فيسبوك"; exit 1; }
-          echo "✅ نسخة فيسبوك 4:5: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $SLUG»)"
+          echo "✅ نسخة فيسبوك 4:5: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $OUT»)"
 
       - name: ⑥ حمولة النشر المختومة (لـ sealed-publish.yml بعد المراجعة)
         if: env.STAGE != 'audio' && env.STAGE != 'facebook' && hashFiles('proj/film.mp4') != ''
@@ -593,7 +614,11 @@ jobs:
           [ -f pub/thumb-a.jpg ] || cp pub/thumb-main.jpg pub/thumb-a.jpg
           # مرحلة payload تأتي بعد مراجعة العين: لا تُختم حمولة جاهزة للرفع إلا بعد أن يقبلها كل حارس نشر
           if [ "$STAGE" = payload ] && [ -f pub/film.review.json ]; then python tools/export_audit.py after pub; fi
+          if [ "$REHEARSAL" = 1 ]; then
+            python tools/rehearsal.py reviews pub out/export_facts.json && python tools/export_audit.py after pub
+          fi
           bash tools/seal.sh pub sealed && cd sealed && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS
+          if [ "$REHEARSAL" = 1 ]; then echo "✅ التجربة بلغت آخر الشوط وخُتمت حمولتها ($(du -sh . | cut -f1))، ولا تُرفع"; exit 0; fi
           gh release view "$SLUG-payload" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$SLUG-payload" -R "$GITHUB_REPOSITORY" --draft --title "حمولة نشر $SLUG" --notes "مختومة."
           gh release upload "$SLUG-payload" key.enc SHA256SUMS part_* -R "$GITHUB_REPOSITORY" --clobber
@@ -603,7 +628,7 @@ jobs:
         # حكم المالك 2026-10-05 (مؤتة): ريلزٌ يوحي بأنّ الفيلم قادم، مختلفٌ عن ريلزات النشر، يُنشر وحده قبله ثم يُربط به.
         # publish.json: teaser ⇒ حمولةٌ reels_only بمعرّفٍ مستقلّ (<slug>-teaser) فلا تختلط حالة نشرها بحالة الفيلم.
         # نشرُه: دفع ops/publish/<slug>-teaser.json = {"release_tag":"<slug>-teaser-payload"}
-        if: env.STAGE != 'audio' && env.STAGE != 'facebook' && env.STAGE != 'payload' && hashFiles('proj/film.mp4') != ''
+        if: env.REHEARSAL != '1' && env.STAGE != 'audio' && env.STAGE != 'facebook' && env.STAGE != 'payload' && hashFiles('proj/film.mp4') != ''
         run: |
           set -euo pipefail
           python3 - <<'PY' || { echo "لا ريلز «قريباً» في هذه الحمولة"; exit 0; }

@@ -611,6 +611,14 @@ for i, (claim, book, vol, page, grade, voice) in enumerate(cards):
         "pill tag in %s with white text «%s»" % (bare(claim), ref, "muted red" if grade.startswith("ضعيف") else "dark green", grade))})
 jw("asset_items.json", ASSET_ITEMS)
 
+# مواضع البصمة ومدتها من الصوت الفعلي متى وُجد مطابقًا للنص (block_times.json)، لا من تقدير الكلمات
+import cta_gate as _cta
+_mb = _cta.film_blocks(_cta.attach_measured(P, [dict(x) for x in blocks]))
+if _mb and all("_t" in x for x in _mb):
+    _ms, RUNTIME = {x["id"]: x["_t"] for x in _mb}, round(_mb[-1]["_end"])
+    def at(voice):
+        v = plain(voice)
+        return next(round(_ms[x["id"]] + 0.5, 1) for x in blocks if v in plain(x["text"]))
 fp = {"runtime_s": RUNTIME, "kind": "battle",
       "source_cards": [{"at_s": at(v), "dur_s": 3, "claim": c, "book": bk, "volume": vo, "page": pg, "grade": g,
                         "voice": v, "asset": "cards/c%d.png" % (i + 1)} for i, (c, bk, vo, pg, g, v) in enumerate(cards)],

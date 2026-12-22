@@ -463,6 +463,8 @@ def defer(slug, film_id, what, used, left):
 
 def main():
     global STATE, STATE_FILE
+    if os.path.exists(P("REHEARSAL.json")):
+        raise SystemExit("⛔ هذه حمولة تجربة شوط بوسائط مؤقتة (tools/rehearsal.py) — لا تُرفع أبدًا")
     meta = json.load(io.open(P("publish.json"), encoding="utf-8"))
 
     # ⛔ فصولُ يوتيوب لا تعمل إلا إن كانت **داخل الوصف** بتوقيتاتها، وتوقيتاتُها

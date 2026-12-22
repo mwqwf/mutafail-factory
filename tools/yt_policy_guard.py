@@ -548,7 +548,7 @@ def check_fingerprint(proj: str, video_s: float | None = None) -> None:
     try:
         fg.check_project(proj, video_s)
     except fg.Blocked as e:
-        raise Blocked("G12", str(e.code))
+        raise Blocked("G12", str(e.args[0] if e.args else e.code))
 
 
 def plan(proj: str, meta: dict) -> None:

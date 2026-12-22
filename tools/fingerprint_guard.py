@@ -319,7 +319,14 @@ def check_project(proj, video_s: float | None = None) -> list[str]:
             v = _n(c.get("voice"))
             if v and " ".join(v.split()) not in " ".join(script.split()):
                 raise Blocked("F10", "جملة الحكم «%s» ليست في السيناريو" % c.get("voice"))
-    return check(_json(proj / FILE), plan.get("format", ""), title, desc, video_s,
+    # بعد الصوت تُقاس المدة منه لا من تقدير الكلمات: خيبر كُتبت 600 ث وفيلمها 708، فكان F9 سيرفضها عند الرفع وحده
+    measured = video_s
+    if measured is None and (proj / "blocks.json").is_file():
+        import cta_gate
+        film = cta_gate.film_blocks(cta_gate.attach_measured(proj, _json(proj / "blocks.json")))
+        if film and all("_t" in b for b in film):
+            measured = film[-1]["_end"]
+    return check(_json(proj / FILE), plan.get("format", ""), title, desc, measured,
                  proj if video_s is not None else None)
 
 

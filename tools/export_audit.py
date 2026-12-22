@@ -7,6 +7,7 @@
   python tools/export_audit.py before PROJECT          # قبل المونتاج: كل ما يُعرف بلا فيلم. يخرج 1 عند أي مانع
   python tools/export_audit.py facts PROJECT FILM OUT  # بعد المونتاج: البصمة وعدد الإطارات وسجل الحركة إلى export_facts.json
   python tools/export_audit.py pack PROJECT OUT        # حمولة النشر بكل ما تفتحه حراس الرفع، لا الفيلم ومصغّرته وحدهما
+  python tools/export_audit.py clips PROJECT           # يحذف كل مقطع لا يطابق بصمته المقبولة بالعين، ويخرج 3 إن بقي ناقص
   python tools/export_audit.py after PROJECT [FILM]    # على الحمولة نفسها: كل حراس الرفع عدا ما يحتاج حساب القناة
 
 ما لا يُقاس إلا على فيلم مكتمل يُسمّى في مخرجات before ولا يُعدّ ناجحًا.
@@ -160,6 +161,36 @@ def common(proj: Path) -> list:
     ]
 
 
+def stale_clips(proj: Path) -> tuple[list, list]:
+    """(مقاطع موجودة تخالف بصمتها المقبولة، لقطات حيّة بلا مقطع). حالة شوط سابق تحمل المقطع القديم باسمه نفسه، فيدخل الفيلم
+    ما سحبته المعاينة (خيبر 2026-12-22: 17 مقطعًا مرفوضًا في khaybar-out)."""
+    if not (proj / "motion_classes.json").is_file():
+        return [], []
+    rows = {r["id"]: r for r in rd(proj / "motion_classes.json")["shots"]}
+    bad, miss = [], []
+    for s in rd(proj / "shots.json"):
+        if s.get("kind") != "live":
+            continue
+        c, want = proj / "clips" / (s["id"] + ".mp4"), rows.get(s["id"], {}).get("clip_sha256")
+        if not c.is_file():
+            miss.append(s["id"])
+        elif sha(c) != want:
+            bad.append(s["id"])
+    return bad, miss
+
+
+def clips(proj: Path) -> int:
+    bad, miss = stale_clips(proj)
+    for i in bad:
+        for f in (proj / "clips").glob(i + ".*"):
+            f.unlink()
+    if bad:
+        print("↻ مقاطع قديمة حُذفت لأنها ليست المقبولة بالعين (%d): %s" % (len(bad), " ".join(bad)))
+    if bad or miss:
+        print("ناقص المقاطع: %d" % len(bad + miss))
+    return 3 if bad or miss else 0
+
+
 def report(steps) -> int:
     from concurrent.futures import ThreadPoolExecutor
     n = 0
@@ -191,7 +222,11 @@ def before(proj: Path) -> int:
         y.check_fingerprint(str(proj), end)
         return errs
 
-    rc = report(common(proj) + [("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
+    def accepted():
+        bad, miss = stale_clips(proj)
+        return ["%s: المقطع ليس المقبول بالعين" % i for i in bad] + ["%s: لقطة حيّة بلا مقطع" % i for i in miss]
+
+    rc = report(common(proj) + [("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
                                 ("تكرار الأوصاف والمشاهد", lambda: _uniq(proj, "prompts")),
                                 ("تكرار الصور", lambda: _uniq(proj, "images"))])
     print("ما لا يُقاس إلا على الفيلم المكتمل: ترميز 4K وصوته، والمشاهدة الآلية للسياسات والافتتاحية، وتكرار الإطارات، "
@@ -249,6 +284,8 @@ def main(argv=None) -> int:
     a = sys.argv[1:] if argv is None else argv
     if len(a) == 2 and a[0] == "before":
         return before(Path(a[1]).resolve())
+    if len(a) == 2 and a[0] == "clips":
+        return clips(Path(a[1]).resolve())
     if len(a) == 4 and a[0] == "facts":
         return facts(Path(a[1]).resolve(), Path(a[2]).resolve(), Path(a[3]).resolve())
     if len(a) == 3 and a[0] == "pack":
