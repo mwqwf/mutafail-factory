@@ -194,7 +194,7 @@ jobs:
         run: |
           set -euo pipefail
           # سجل النشر الحق على master (يقرؤه الرفع منه): فرع قديم أجاز وتيرة خيبر وعمّورية مرفوعة قبلها بيومين (2026-12-22)
-          git fetch -q origin master && for f in upload_ledger shorts_ledger published_metadata_catalog last_publish; do git checkout origin/master -- "ops/state/$f.json" 2>/dev/null || true; done
+          python tools/state_from_master.py
           python tools/locks.py audio proj --slug "$SLUG" --model "$TTS_MODEL"
           python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
 

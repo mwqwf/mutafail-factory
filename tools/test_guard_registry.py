@@ -32,7 +32,7 @@ class RepoRegistry(unittest.TestCase):
 
     def test_sealed_publish_runs_registry_and_lexical_guard(self):
         wf = (ROOT / ".github/workflows/sealed-publish.yml").read_text(encoding="utf-8")
-        self.assertIn("python tools/guard_registry.py check && python tools/lexical_guard.py proj", wf)
+        self.assertIn("\n          python tools/guard_registry.py check\n          python tools/lexical_guard.py proj\n", wf)
         self.assertLess(wf.index("tools/lexical_guard.py proj"), wf.index("python tools/publish_youtube.py proj"))
 
 
