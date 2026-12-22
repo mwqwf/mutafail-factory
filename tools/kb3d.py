@@ -246,6 +246,32 @@ def render(src, out, dur=6.0, seed=0, size=None, energy=1.0, matte=None, move=No
     return name
 
 
+def push_from(src, out, dur, rate=0.011, depth_gain=0.6):
+    """دفعة كاميرا تبدأ من الإطار نفسه بلا قفزة: عند الصفر الصورة كما هي، ثم يقترب القريب أسرع من البعيد.
+
+    تكمل المقطع الحيّ من آخر إطاره (tools/fill_plan.py)؛ وrender يقصّ 20٪ من أوّل إطار فيقفز المشهد."""
+    import cv2
+    a = cv2.resize(cv2.imread(src)[:, :, ::-1], (W, H), interpolation=cv2.INTER_AREA)
+    dp = depth_of(src)
+    d = (cv2.GaussianBlur(cv2.resize(cv2.imread(dp, 0), (W, H)), (0, 0), DEPTH_BLUR).astype(np.float32) / 255.0
+         if os.path.exists(dp) else np.zeros((H, W), np.float32))
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    cx, cy = W / 2.0 - 0.5, H / 2.0 - 0.5
+    n = max(1, int(round(FPS * dur)))
+    p = sp.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=sp.PIPE)
+    for i in range(n):
+        t = (i + 1) / FPS
+        k = rate * t * min(1.0, t / 0.8)                       # بدء لينٌ ثم سرعة ثابتة، فلا توقف عند الوصل
+        z = 1.0 + k * (1.0 + depth_gain * d)
+        p.stdin.write(cv2.remap(a, cx + (x - cx) / z, cy + (y - cy) / z, cv2.INTER_LINEAR,
+                                borderMode=cv2.BORDER_REFLECT).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError("تعذّرت تكملة " + src)
+    return out
+
+
 def clips(proj, dur=6.0):
     outdir = os.path.join(proj, "anim")
     os.makedirs(outdir, exist_ok=True)

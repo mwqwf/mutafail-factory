@@ -36,7 +36,7 @@ from PIL import Image, ImageChops  # noqa: E402
 
 W, H, FPS = 1920, 1080, 25
 TEMPO = 1.05                      # mont_hybrid يسرّع مسار الصوت كلّه 1.05
-FX_KEYS = ('kt', 'slam', 'cards', 'labels', 'name', 'date', 'flash', 'shake', 'punch', '_chapter', 'title')
+FX_KEYS = ('kt', 'slam', 'cards', 'labels', 'name', 'date', 'flash', 'shake', 'punch', '_chapter', 'title', '_fp')
 HARAKAT = re.compile('[ً-ْٰـ]')
 PUNCT = '…،,.؟?!:؛«»"“”()-—'
 PAUSE_MARKS = '…،,.؟?!:؛'
@@ -681,6 +681,33 @@ def band_el(y0: int, t0=0.0):
     return El(g, 0, int(y0), t0, 'fade', 0.3, z=0, kind='band')
 
 
+def shade_top_el(h: int, t0=0.0, t1=None, lvl=0.62):
+    """تدرّجٌ معتمٌ أعلى الإطار: عنوان الفصل الذهبيّ لا يُقرأ على سماءٍ مضيئة (خيبر 2026-12-22، «صباح المساحي»)."""
+    g = [lvl * min(1.0, 1.35 * (1 - i / h)) if i < h else 0.0 for i in range(H)]
+    return El(g, 0, 0, t0, 'fade', 0.3, t1=t1, od=0.35, z=0, kind='band')
+
+
+def fp_els(proj: str, items: list, wt: list, span: float) -> list:
+    """بطاقات البصمة (tools/fp_cards.py): المصدر ثلاث ثوانٍ عند عبارته، والمقارنة طوال لقطاتها المتتابعة."""
+    els = []
+    for c in items:
+        im = card(proj, c['key'])
+        if im is None:
+            continue
+        if c['kind'] == 'source':
+            im = fit(im, 1160, 320)
+            d = min(float(c.get('dur', 3)), max(1.5, span - 0.6))
+            t = wt[c['index']][1] if c.get('index', 0) < len(wt) else 0.3
+            t = max(0.15, min(t, span - d - 0.35))
+            els.append(El(im, W / 2 - im.width / 2, 735 - im.height, t, 'rise', 0.35, z=2, t1=t + d, ex='fade', od=0.3))
+        else:
+            im = fit(im, 1160, 560)
+            first, last = c.get('first', True), c.get('last', True)
+            els.append(El(im, W / 2 - im.width / 2, 140, 0.25 if first else 0.0, 'rise' if first else 'none', 0.4 if first else 0.0,
+                          z=2, t1=max(0.6, span - 0.35) if last else None, ex='fade', od=0.3))
+    return els
+
+
 def spread(n: int, t0: float, t1: float) -> list[float]:
     if n <= 0:
         return []
@@ -868,7 +895,7 @@ def date_els(proj: str, spec: dict, span: float | None = None) -> list:
     if im is None:
         return []
     im = fit(im, 680, 160)
-    e = El(im, W - 46 - im.width, 200, 0.25, 'stamp', 0.42, z=2, sweep=0.8)       # تحت شعار القناة (أعلى اليمين 46–166)
+    e = El(im, W - 156 - im.width, 280, 0.25, 'stamp', 0.42, z=2, sweep=0.8)       # تحت شعار القناة (film_checks.LOGO)
     if span:
         e.t1 = exit_at(span, 0.9, 0.32)
     return [e]
@@ -938,9 +965,9 @@ def chapter_els(proj: str, spec: dict, span: float) -> list:
     im = card(proj, spec['key'])
     if im is None:
         return []
-    im = fit(im, 1400, 110)
+    im = fit(im, 1400, 130)
     t1 = min(span - 0.35, 3.6)
-    return [El(im, W / 2 - im.width / 2, 60, 0.2, 'wipe', 0.8, t1=t1, ex='up', od=0.35, z=2, sweep=1.05, glow=0.35, occ=True)]
+    return [shade_top_el(300, 0.0, t1), El(im, W / 2 - im.width / 2, 60, 0.2, 'wipe', 0.8, t1=t1, ex='up', od=0.35, z=2, sweep=1.05, glow=0.35, occ=True)]
 
 
 # ══════════ الكاميرا والومضات على الإطار كلّه ══════════
@@ -1021,6 +1048,8 @@ def shot_els(proj: str, s: dict, wt: list, span: float, texts: dict | None = Non
             flashes.append((t + IMPACT_AT, 0.55, 0.08))
     if s.get('_chapter') and by('chapter'):
         els += chapter_els(proj, by('chapter')[0], span)
+    if s.get('_fp'):
+        els += fp_els(proj, s['_fp'], wt, span)
     if s.get('title') and by('title'):                 # اسم الفيلم ضربةً كبيرة لحظة نطقه (كان تلاشياً في captions)
         ti = s['title']
         t = find_word(wt, ti.get('word'), float(ti.get('at', 0.3))) if ti.get('word') else float(ti.get('at', 0.3))
@@ -1218,6 +1247,8 @@ def reuse_clip(proj: str, s: dict) -> str | None:
     src = os.path.join(proj, 'clips', '%s.mp4' % s['clip'])
     if not os.path.exists(src):
         return None
+    if s['clip'] == s['id'] and not float(s.get('clip_ss', 0.0)):          # مقطع اللقطة نفسها كاملاً: لا إعادة ترميز بلا فائدة
+        return src
     out = os.path.join(proj, 'clips', '%s_reuse.mp4' % s['id'])
     if not os.path.exists(out):
         sp.run([envpaths.FF, '-v', 'error', '-y', '-ss', '%.3f' % float(s.get('clip_ss', 0.0)), '-i', src, '-an',

@@ -152,7 +152,9 @@ def burn(cmd: list, env: dict) -> None:
 def run(proj: str, outdir: str | None = None) -> list:
     outdir = outdir or os.path.join(proj, 'facebook')
     os.makedirs(outdir, exist_ok=True)
-    film = os.path.join(proj, 'film.mp4')
+    film = os.path.join(proj, 'film_1080.mp4')           # نسخة 1080 من الإخراج نفسه: فكّ 4K بلا فائدة لإطار 1080
+    if not os.path.exists(film):
+        film = os.path.join(proj, 'film.mp4')
     sub = os.path.join(outdir, 'fb.ar.srt')
     open(sub, 'w', encoding='utf-8').write(srt(proj))
     esc = sub.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")

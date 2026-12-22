@@ -38,7 +38,8 @@ ASPECT_TOL = 0.05
 SHARP_SIZE = (1280, 720)
 REVIEW_NAME = "thumbnail_review.json"
 REQUIRED_VISUAL = ("passed", "readable_at_160", "hook", "prohibitions_ok", "no_logo", "notes")
-THUMBNAIL_CLASSES = ("وجه_خصم", "خريطة", "وثيقة", "تضاريس_وحصن", "جيشان_من_بعيد", "رمز_واحد")
+# قائمة واحدة للفئات: كان لهذا الحارس نسخة أقدم بلا «مجلس_قرار»، فتجيزه بوابة ما قبل الإنتاج ويرفضه الرفع (خيبر 2026-12-22)
+from format_structures import THUMBNAIL_CLASSES  # noqa: E402
 # بصمة إدراكية 8×8=64 بت؛ تشابه التكوين يُرفض عند مسافة هامينغ ≤10 (تشابه ≥84٪)
 AHASH_SIZE = 8
 AHASH_MAX_DISTANCE = 10

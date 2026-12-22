@@ -1292,40 +1292,6 @@
   }
  },
  {
-  "file": "images/I50.jpg",
-  "prompt": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner, the oasis below, wind in the cloth. medium shot, subject on a third line, layered foreground, midground and background for depth. low camera angle looking up, heroic scale. 35mm lens, f/2.8, shallow depth of field. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
-  "size": [
-   3344,
-   1882
-  ],
-  "accept": {
-   "must_show": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner",
-   "must_not": [
-    "any visible human face; every figure from behind, in silhouette or at distance",
-    "any woman or female figure",
-    "any prophet in any form",
-    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
-    "any text, letters, numbers, logos or watermarks",
-    "blood, gore or bodies",
-    "modern objects",
-    "extra fingers, fused hands or broken weapons"
-   ],
-   "review": [
-    "hands",
-    "weapons",
-    "protected_faces_hidden",
-    "no_crosses",
-    "no_text",
-    "era",
-    "artifacts"
-   ],
-   "max_attempts": 3,
-   "min_sharpness": 120,
-   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
-   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
-  }
- },
- {
   "file": "images/I43.jpg",
   "prompt": "Muslim warriors seen from behind pouring through an open fortress gate behind the raised dark banner, dust and light. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. over-the-shoulder from behind the figure. 24mm anamorphic lens, f/5.6, deep focus. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
   "size": [
@@ -1538,6 +1504,618 @@
   ],
   "accept": {
    "must_show": "Smoke rising over the palm groves and the opened hilltop fortresses of Khaybar at sunset",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I50.jpg",
+  "prompt": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner, the oasis below, wind in the cloth. medium shot, subject on a third line, layered foreground, midground and background for depth. low camera angle looking up, heroic scale. 35mm lens, f/2.8, shallow depth of field. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I61.jpg",
+  "prompt": "Small calm cooking fires in an open stone fortress courtyard at dusk, tired warriors seen from behind resting against the walls, the gate standing open to a quiet valley. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. high angle looking down, sense of vulnerability. 24mm anamorphic lens, f/5.6, deep focus. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "Small calm cooking fires in an open stone fortress courtyard at dusk",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I62.jpg",
+  "prompt": "A dense line of upright spears and round leather shields held by warriors seen from behind, filling a palm-lined track at first light, birds bursting out of the trees. medium shot, subject on a third line, layered foreground, midground and background for depth. low camera angle looking up, heroic scale. 35mm lens, f/2.8, shallow depth of field. blue pre-dawn light, faint warm horizon line, stars fading. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A dense line of upright spears and round leather shields held by warriors seen from behind",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I63.jpg",
+  "prompt": "A dry stony valley dotted with small separate stone fortresses, each on its own rock, with irrigation channels and date orchards between them, no person visible. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. eye-level camera. 24mm anamorphic lens, f/5.6, deep focus. hard low-angle desert sun, long shadows, warm key and cool sky fill. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A dry stony valley dotted with small separate stone fortresses",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I64.jpg",
+  "prompt": "Archers seen from behind crouching behind a low mudbrick orchard wall under a fortress, arrows arcing over the palms. medium shot, subject on a third line, layered foreground, midground and background for depth. over-the-shoulder from behind the figure. 35mm lens, f/2.8, shallow depth of field. hard low-angle desert sun, long shadows, warm key and cool sky fill. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "Archers seen from behind crouching behind a low mudbrick orchard wall under a fortress",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I65.jpg",
+  "prompt": "A steep stone stairway leading up to an abandoned fortress tower with its shutters hanging open, spears and shields left in a heap beside the steps, no person visible. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. low camera angle looking up, heroic scale. 24mm anamorphic lens, f/5.6, deep focus. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A steep stone stairway leading up to an abandoned fortress tower with its shutters hanging open",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I66.jpg",
+  "prompt": "Kneeling camels and warriors seen from behind lying down to rest among tall palm trunks at night, the dark shape of a sleeping fortress beyond the orchard, no fire lit, no central or leading figure. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. low camera angle looking up, heroic scale. 24mm anamorphic lens, f/5.6, deep focus. moonlit cool fill with a single warm firelight or oil-lamp key, deep blacks. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "Kneeling camels and warriors seen from behind lying down to rest among tall palm trunks at night",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I67.jpg",
+  "prompt": "A shut iron-studded wooden fortress gate in a black basalt wall at dusk, two wall torches burning beside it, a heavy beam across it, no person visible. medium shot, subject on a third line, layered foreground, midground and background for depth. eye-level camera. 35mm lens, f/2.8, shallow depth of field. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A shut iron-studded wooden fortress gate in a black basalt wall at dusk",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I68.jpg",
+  "prompt": "A plain dark war banner planted upright on a sandy rise at the edge of the camp at dusk, its cloth stirring in the wind, a pale sky behind, no person visible. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. low camera angle looking up, heroic scale. 24mm anamorphic lens, f/5.6, deep focus. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A plain dark war banner planted upright on a sandy rise at the edge of the camp at dusk",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I69.jpg",
+  "prompt": "A single line of footprints crossing smooth sand from a tent doorway toward a distant hill fortress in low morning light, a plain dark cloth stirring on a spear beside the doorway, no person visible. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. high angle looking down, sense of vulnerability. 24mm anamorphic lens, f/5.6, deep focus. blue pre-dawn light, faint warm horizon line, stars fading. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A single line of footprints crossing smooth sand from a tent doorway toward a distant hill fortress in low morning light",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I70.jpg",
+  "prompt": "A warrior seen from behind polishing the blade of a straight sword across his knees beside glowing coals, two companions seen from behind awake next to him. medium shot, subject on a third line, layered foreground, midground and background for depth. high angle looking down, sense of vulnerability. 35mm lens, f/2.8, shallow depth of field. moonlit cool fill with a single warm firelight or oil-lamp key, deep blacks. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A warrior seen from behind polishing the blade of a straight sword across his knees beside glowing coals",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I71.jpg",
+  "prompt": "Battle-worn round shields, dented helmets and spears stacked against a camel saddle by firelight, a row of veteran warriors seen from behind seated beyond them. medium shot, subject on a third line, layered foreground, midground and background for depth. eye-level camera. 35mm lens, f/2.8, shallow depth of field. moonlit cool fill with a single warm firelight or oil-lamp key, deep blacks. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "Battle-worn round shields",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I72.jpg",
+  "prompt": "Two ranks of tall armoured warriors seen from behind parting to open an empty lane between them, a plain dark banner waiting at the far end. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. over-the-shoulder from behind the figure. 24mm anamorphic lens, f/5.6, deep focus. golden-hour backlight, rim light on silhouettes, dust glowing in the air. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "Two ranks of tall armoured warriors seen from behind parting to open an empty lane between them",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I73.jpg",
+  "prompt": "A lone goat-hair tent standing apart in the dark at the edge of the camp, lit from inside by one lamp, the shadow of a seated man with a bowed head on its cloth wall. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. eye-level camera. 24mm anamorphic lens, f/5.6, deep focus. moonlit cool fill with a single warm firelight or oil-lamp key, deep blacks. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A lone goat-hair tent standing apart in the dark at the edge of the camp",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I74.jpg",
+  "prompt": "A messenger seen from behind holding a tent curtain aside, morning light falling on a man seated inside with his back turned and a cloth held to his brow. medium shot, subject on a third line, layered foreground, midground and background for depth. over-the-shoulder from behind the figure. 35mm lens, f/2.8, shallow depth of field. single shaft of daylight through a doorway, volumetric dust, dark falloff. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A messenger seen from behind holding a tent curtain aside",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I75.jpg",
+  "prompt": "The two leaves of a fortress gate thrown wide open from inside a dark vaulted passage, midday glare and dust pouring in, silhouettes of warriors with round shields entering. medium shot, subject on a third line, layered foreground, midground and background for depth. low camera angle looking up, heroic scale. 35mm lens, f/2.8, shallow depth of field. hard low-angle desert sun, long shadows, warm key and cool sky fill. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "The two leaves of a fortress gate thrown wide open from inside a dark vaulted passage",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I76.jpg",
+  "prompt": "A second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, seen from behind, striding out of a fortress gate with a raised spear toward a lone Muslim swordsman seen in silhouette in hard midday dust. wide establishing shot, rule-of-thirds horizon, strong leading lines into depth, foreground element for parallax. low camera angle looking up, heroic scale. 24mm anamorphic lens, f/5.6, deep focus. hard low-angle desert sun, long shadows, warm key and cool sky fill. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil",
+   "must_not": [
+    "any visible human face; every figure from behind, in silhouette or at distance",
+    "any woman or female figure",
+    "any prophet in any form",
+    "crosses, icons, domes, minarets, stirrups, curved scimitars or gunpowder",
+    "any text, letters, numbers, logos or watermarks",
+    "blood, gore or bodies",
+    "modern objects",
+    "extra fingers, fused hands or broken weapons"
+   ],
+   "review": [
+    "hands",
+    "weapons",
+    "protected_faces_hidden",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120,
+   "quality": "generate at the tool's native 16:9 size (1672x941) and save it unscaled at the item's deliver path (raw/<name>); do not upscale: the factory upscales it 2x with RealESRGAN_x2plus; no clipped highlights over 1% and no crushed shadows over 3%; key action inside the central 90% (TV safe area); same palette, lens and grain as style_bible.json",
+   "on_fail": "regenerate up to 3 times, then change the shot size or angle; never accept a weaker image"
+  }
+ },
+ {
+  "file": "images/I77.jpg",
+  "prompt": "A straight sword with a nicked bright edge held upright in the gloved fist of a warrior seen from behind, sunlight flashing along the blade. insert detail shot, tactile texture, shallow focus. low camera angle looking up, heroic scale. 100mm macro lens, f/4. hard low-angle desert sun, long shadows, warm key and cool sky fill. period details: Hijaz, 7th century CE (628 CE): the oasis of Khaybar with palm groves, irrigated fields and black volcanic lava fields (harrat), small stone and mudbrick hilltop fortresses (hisn) with thick walls, narrow wooden gates and flat roofs, Arab warriors in simple robes, turbans, mail shirts and plain iron helmets, straight swords, spears, round leather shields, camels and horses, goat-hair tents, oil lamps and campfires. cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high dynamic range, crisp micro-detail, native 16:9 composition. every Muslim figure seen from behind, in silhouette or at distance, faces never visible; no figure is shown as a central leader in camp scenes. no crosses, stars, menorahs or any religious symbol on banners, shields or buildings, no inscriptions or Quranic text, no blood or gore, no bodies, no domes, no minarets, no stirrups, no curved scimitars, no gunpowder, no modern objects, no fantasy armour, an all-male scene. No text, no letters, no captions, no watermark.",
+  "size": [
+   3344,
+   1882
+  ],
+  "accept": {
+   "must_show": "A straight sword with a nicked bright edge held upright in the gloved fist of a warrior seen from behind",
    "must_not": [
     "any visible human face; every figure from behind, in silhouette or at distance",
     "any woman or female figure",

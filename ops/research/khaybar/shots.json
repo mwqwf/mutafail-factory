@@ -140,7 +140,7 @@
  },
  {
   "id": "S013",
-  "file": "I03",
+  "file": "I06",
   "emotion": "tension",
   "blocks": [
    "d_008"
@@ -148,7 +148,7 @@
   "kind": "live",
   "clip": "S013",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the right on a young Arab warrior seen from behind sitting alone in a dim tent, taut and deliberate pace; the lamp flame trembling, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on warriors seen from behind whispering in small groups around campfires at night, taut and deliberate pace; flames flickering, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S014",
@@ -160,7 +160,7 @@
   "kind": "live",
   "clip": "S014",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the right on warriors seen from behind whispering in small groups around campfires at night, taut and deliberate pace; flames flickering, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on warriors seen from behind whispering in small groups around campfires at night, taut and deliberate pace; flames flickering, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S015",
@@ -188,81 +188,15 @@
  },
  {
   "id": "S017",
-  "file": "M01.jpg",
-  "emotion": "map",
+  "file": "I66",
+  "emotion": "revelation",
   "blocks": [
    "d_012"
   ],
-  "kind": "map",
-  "map": {
-   "engine": "remotion",
-   "focus": [
-    850,
-    317
-   ],
-   "tilt": 24,
-   "zoom": [
-    1.05,
-    1.22
-   ],
-   "layers": [
-    {
-     "file": "map/M01_march.png",
-     "kind": "arrow",
-     "tail": [
-      883,
-      731
-     ],
-     "word": "فنزل",
-     "dur": 1.6
-    },
-    {
-     "file": "map/M02_forts.png",
-     "size": [
-      1920,
-      1080
-     ],
-     "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): three thin dashed pale gold rings, one around each fortress cluster at the pixel points (760,420), (1000,640), (1300,560), radius about 110 px; nothing else, fully transparent elsewhere. No text, no letters, no captions, no watermark."
-    },
-    {
-     "file": "map/M01_ghatafan.png",
-     "kind": "arrow",
-     "tail": [
-      1426,
-      198
-     ],
-     "word": "خرجت",
-     "dur": 1.4
-    }
-   ],
-   "labels": [
-    {
-     "text": "المدينة",
-     "x": 883,
-     "y": 681
-    },
-    {
-     "text": "خيبر",
-     "x": 708,
-     "y": 238
-    },
-    {
-     "text": "الرجيع",
-     "x": 850,
-     "y": 267,
-     "word": "الرجيع"
-    },
-    {
-     "text": "غطفان",
-     "x": 1426,
-     "y": 148
-    }
-   ]
-  },
-  "move3d": "dolly_in",
-  "ease": "inout",
-  "energy": 0.4,
-  "tr": "fade"
+  "kind": "live",
+  "clip": "S017",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on kneeling camels and warriors seen from behind lying down to rest among tall palm trunks at night, slow and suspenseful pace; flames flickering, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S018",
@@ -301,7 +235,7 @@
  },
  {
   "id": "S021",
-  "file": "I13",
+  "file": "I62",
   "emotion": "revelation",
   "blocks": [
    "d_015"
@@ -309,7 +243,7 @@
   "kind": "live",
   "clip": "S021",
   "tr": "fadewhite",
-  "video_prompt": "a slow reveal drifting past the foreground on sunrise over the palm groves and black hilltop fortresses of Khaybar seen from a ridge, slow and suspenseful pace; mist rolling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on a dense line of upright spears and round leather shields held by warriors seen from behind, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S022",
@@ -324,22 +258,11 @@
   "video_prompt": "a slow reveal drifting past the foreground on men seen from behind running up a stone path into a hilltop fortress as the heavy wooden gate swings shut behind them, slow and suspenseful pace; dust swirling in the light, fine grit trickling from the stones, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
-  "id": "S023",
-  "file": "I13",
-  "emotion": "revelation",
-  "blocks": [
-   "d_017"
-  ],
-  "kind": "live",
-  "clip": "S023",
-  "tr": "fadewhite",
-  "video_prompt": "a slow reveal drifting past the foreground on sunrise over the palm groves and black hilltop fortresses of Khaybar seen from a ridge, slow and suspenseful pace; mist rolling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
- },
- {
   "id": "S024",
   "file": "M02.jpg",
   "emotion": "map",
   "blocks": [
+   "d_017",
    "d_018"
   ],
   "kind": "map",
@@ -387,112 +310,13 @@
   "tr": "fade"
  },
  {
-  "id": "S025",
-  "file": "I16",
-  "emotion": "journey",
-  "blocks": [
-   "d_019"
-  ],
-  "kind": "live",
-  "clip": "S025",
-  "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on riders and camels seen at distance streaming back across open desert at dusk, steady pace; dust swirling in the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
- },
- {
   "id": "S026",
   "file": "M01.jpg",
   "emotion": "map",
   "blocks": [
-   "d_020"
-  ],
-  "kind": "map",
-  "map": {
-   "engine": "remotion",
-   "focus": [
-    850,
-    317
-   ],
-   "tilt": 24,
-   "zoom": [
-    1.05,
-    1.22
-   ],
-   "layers": [
-    {
-     "file": "map/M01_march.png",
-     "kind": "arrow",
-     "tail": [
-      883,
-      731
-     ],
-     "word": "فنزل",
-     "dur": 1.6
-    },
-    {
-     "file": "map/M02_forts.png",
-     "size": [
-      1920,
-      1080
-     ],
-     "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): three thin dashed pale gold rings, one around each fortress cluster at the pixel points (760,420), (1000,640), (1300,560), radius about 110 px; nothing else, fully transparent elsewhere. No text, no letters, no captions, no watermark."
-    },
-    {
-     "file": "map/M01_ghatafan.png",
-     "kind": "arrow",
-     "tail": [
-      1426,
-      198
-     ],
-     "word": "خرجت",
-     "dur": 1.4
-    }
-   ],
-   "labels": [
-    {
-     "text": "المدينة",
-     "x": 883,
-     "y": 681
-    },
-    {
-     "text": "خيبر",
-     "x": 708,
-     "y": 238
-    },
-    {
-     "text": "الرجيع",
-     "x": 850,
-     "y": 267,
-     "word": "الرجيع"
-    },
-    {
-     "text": "غطفان",
-     "x": 1426,
-     "y": 148
-    }
-   ]
-  },
-  "move3d": "dolly_in",
-  "ease": "inout",
-  "energy": 0.4,
-  "tr": "fade"
- },
- {
-  "id": "S027",
-  "file": "I16",
-  "emotion": "journey",
-  "blocks": [
-   "d_021"
-  ],
-  "kind": "live",
-  "clip": "S027",
-  "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on riders and camels seen at distance streaming back across open desert at dusk, steady pace; dust swirling in the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
- },
- {
-  "id": "S028",
-  "file": "M01.jpg",
-  "emotion": "map",
-  "blocks": [
+   "d_019",
+   "d_020",
+   "d_021",
    "d_022"
   ],
   "kind": "map",
@@ -505,7 +329,7 @@
    "tilt": 24,
    "zoom": [
     1.05,
-    1.22
+    1.1
    ],
    "layers": [
     {
@@ -517,14 +341,6 @@
      ],
      "word": "فنزل",
      "dur": 1.6
-    },
-    {
-     "file": "map/M02_forts.png",
-     "size": [
-      1920,
-      1080
-     ],
-     "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): three thin dashed pale gold rings, one around each fortress cluster at the pixel points (760,420), (1000,640), (1300,560), radius about 110 px; nothing else, fully transparent elsewhere. No text, no letters, no captions, no watermark."
     },
     {
      "file": "map/M01_ghatafan.png",
@@ -539,13 +355,8 @@
    ],
    "labels": [
     {
-     "text": "المدينة",
-     "x": 883,
-     "y": 681
-    },
-    {
      "text": "خيبر",
-     "x": 708,
+     "x": 648,
      "y": 238
     },
     {
@@ -555,9 +366,19 @@
      "word": "الرجيع"
     },
     {
+     "text": "المدينة",
+     "x": 1030,
+     "y": 650
+    },
+    {
      "text": "غطفان",
-     "x": 1426,
-     "y": 148
+     "x": 1400,
+     "y": 275
+    },
+    {
+     "text": "حرّة خيبر",
+     "x": 1120,
+     "y": 420
     }
    ]
   },
@@ -568,7 +389,7 @@
  },
  {
   "id": "S029",
-  "file": "I14",
+  "file": "I67",
   "emotion": "journey",
   "blocks": [
    "d_023"
@@ -576,58 +397,19 @@
   "kind": "live",
   "clip": "S029",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the right on men seen from behind running up a stone path into a hilltop fortress as the heavy wooden gate swings shut behind them, steady pace; dust swirling in the light, fine grit trickling from the stones, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on a shut iron-studded wooden fortress gate in a black basalt wall at dusk, steady pace; torch flames flickering, dust sifting from the wall, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S030",
-  "file": "M02.jpg",
-  "emotion": "map",
+  "file": "I64",
+  "emotion": "tension",
   "blocks": [
    "d_024"
   ],
-  "kind": "map",
-  "map": {
-   "engine": "remotion",
-   "focus": [
-    1000,
-    640
-   ],
-   "tilt": 24,
-   "zoom": [
-    1.05,
-    1.2
-   ],
-   "layers": [
-    {
-     "file": "map/M02_forts.png",
-     "kind": "line"
-    }
-   ],
-   "labels": [
-    {
-     "text": "النطاة",
-     "x": 760,
-     "y": 350,
-     "word": "النطاة"
-    },
-    {
-     "text": "الشق",
-     "x": 1000,
-     "y": 570,
-     "word": "الشق"
-    },
-    {
-     "text": "الكتيبة",
-     "x": 1300,
-     "y": 490,
-     "word": "الكتيبة"
-    }
-   ]
-  },
-  "move3d": "dolly_in",
-  "ease": "inout",
-  "energy": 0.4,
-  "tr": "fade"
+  "kind": "live",
+  "clip": "S030",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on archers seen from behind crouching behind a low mudbrick orchard wall under a fortress, taut and deliberate pace; water rippling in the mud, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S031",
@@ -714,7 +496,7 @@
  },
  {
   "id": "S038",
-  "file": "I22",
+  "file": "I21",
   "emotion": "reflection",
   "blocks": [
    "d_031"
@@ -722,7 +504,7 @@
   "kind": "live",
   "clip": "S038",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on an army marching at night seen from behind under bright stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S039",
@@ -734,7 +516,7 @@
   "kind": "live",
   "clip": "S039",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on an army marching at night seen from behind under bright stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on an army marching at night seen from behind under bright stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S040",
@@ -746,7 +528,7 @@
   "kind": "live",
   "clip": "S040",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S041",
@@ -758,7 +540,7 @@
   "kind": "live",
   "clip": "S041",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S042",
@@ -770,7 +552,7 @@
   "kind": "live",
   "clip": "S042",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on the same night column at distance under a sky full of stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S043",
@@ -966,7 +748,7 @@
  },
  {
   "id": "S059",
-  "file": "I02",
+  "file": "I68",
   "emotion": "awe",
   "blocks": [
    "d_049"
@@ -974,11 +756,11 @@
   "kind": "live",
   "clip": "S059",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on a rolled dark war banner on a long spear shaft leaning against a tent pole in warm oil lamp light, grand and unhurried pace; the lamp flame trembling, banners stirring in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow pull-back on a plain dark war banner planted upright on a sandy rise at the edge of the camp at dusk, grand and unhurried pace; sand drifting in the wind, banners stirring in the wind, cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S060",
-  "file": "I06",
+  "file": "I70",
   "emotion": "awe",
   "blocks": [
    "d_050"
@@ -986,11 +768,11 @@
   "kind": "live",
   "clip": "S060",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on warriors seen from behind whispering in small groups around campfires at night, grand and unhurried pace; flames flickering, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on a warrior seen from behind polishing the blade of a straight sword across his knees beside glowing coals, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S061",
-  "file": "I31",
+  "file": "I71",
   "emotion": "awe",
   "blocks": [
    "d_051"
@@ -998,11 +780,11 @@
   "kind": "live",
   "clip": "S061",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on dawn in the camp, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow reveal drifting past the foreground on battle-worn round shields, grand and unhurried pace; flames flickering. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S062",
-  "file": "I03",
+  "file": "I73",
   "emotion": "awe",
   "blocks": [
    "d_052"
@@ -1010,7 +792,7 @@
   "kind": "live",
   "clip": "S062",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a young Arab warrior seen from behind sitting alone in a dim tent, grand and unhurried pace; the lamp flame trembling, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow pull-back on a lone goat-hair tent standing apart in the dark at the edge of the camp, grand and unhurried pace; the lamp flame trembling, cloth moving in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S063",
@@ -1059,11 +841,11 @@
   "kind": "live",
   "clip": "S066",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on dawn in the camp, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on dawn in the camp, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S067",
-  "file": "I03",
+  "file": "I74",
   "emotion": "awe",
   "blocks": [
    "d_057"
@@ -1071,7 +853,7 @@
   "kind": "live",
   "clip": "S067",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a young Arab warrior seen from behind sitting alone in a dim tent, grand and unhurried pace; the lamp flame trembling, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow reveal drifting past the foreground on a messenger seen from behind holding a tent curtain aside, grand and unhurried pace; cloth moving in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S068",
@@ -1389,7 +1171,7 @@
  },
  {
   "id": "S094",
-  "file": "I50",
+  "file": "I76",
   "emotion": "action",
   "blocks": [
    "d_080"
@@ -1397,11 +1179,11 @@
   "kind": "live",
   "clip": "S094",
   "tr": "whip",
-  "video_prompt": "a slow, steady push-in on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, brisk and energetic pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on a second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S095",
-  "file": "I50",
+  "file": "I76",
   "emotion": "action",
   "blocks": [
    "d_081"
@@ -1409,30 +1191,31 @@
   "kind": "live",
   "clip": "S095",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, brisk and energetic pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the right on a second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S096",
-  "file": "I50",
+  "file": "I77",
   "emotion": "action",
   "blocks": [
    "d_082"
   ],
-  "kind": "live",
-  "clip": "S096",
-  "tr": "whip",
-  "video_prompt": "a slow, steady push-in on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, brisk and energetic pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
  },
  {
   "id": "S097",
-  "file": "I50",
+  "file": "I77",
   "emotion": "action",
   "blocks": [],
   "hold": 1.2,
   "kind": "live",
   "clip": "S097",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, brisk and energetic pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on a straight sword with a nicked bright edge held upright in the gloved fist of a warrior seen from behind, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S098",
@@ -1448,7 +1231,7 @@
  },
  {
   "id": "S099",
-  "file": "I34",
+  "file": "I75",
   "emotion": "action",
   "blocks": [
    "d_084"
@@ -1456,7 +1239,7 @@
   "kind": "live",
   "clip": "S099",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on a warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, brisk and energetic pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a push-in with a slight upward tilt on the two leaves of a fortress gate thrown wide open from inside a dark vaulted passage, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S100",
@@ -1619,7 +1402,7 @@
  },
  {
   "id": "S113",
-  "file": "I02",
+  "file": "I69",
   "emotion": "revelation",
   "blocks": [
    "d_098"
@@ -1627,57 +1410,19 @@
   "kind": "live",
   "clip": "S113",
   "tr": "fadewhite",
-  "video_prompt": "a gentle crane up on a rolled dark war banner on a long spear shaft leaning against a tent pole in warm oil lamp light, slow and suspenseful pace; the lamp flame trembling, banners stirring in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on a single line of footprints crossing smooth sand from a tent doorway toward a distant hill fortress in low morning light, slow and suspenseful pace; sand drifting in the wind, cloth moving in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S114",
-  "file": "M02.jpg",
-  "emotion": "map",
+  "file": "I65",
+  "emotion": "awe",
   "blocks": [
    "d_099"
   ],
-  "kind": "map",
-  "map": {
-   "engine": "remotion",
-   "focus": [
-    1000,
-    640
-   ],
-   "tilt": 24,
-   "zoom": [
-    1.05,
-    1.2
-   ],
-   "layers": [
-    {
-     "file": "map/M02_forts.png",
-     "kind": "line"
-    }
-   ],
-   "labels": [
-    {
-     "text": "النطاة",
-     "x": 760,
-     "y": 350,
-     "word": "النطاة"
-    },
-    {
-     "text": "الشق",
-     "x": 1000,
-     "y": 570,
-     "word": "الشق"
-    },
-    {
-     "text": "الكتيبة",
-     "x": 1300,
-     "y": 490,
-     "word": "الكتيبة"
-    }
-   ]
-  },
-  "move3d": "dolly_in",
-  "ease": "inout",
-  "energy": 0.4,
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
   "tr": "fade"
  },
  {
@@ -1718,7 +1463,7 @@
  },
  {
   "id": "S118",
-  "file": "I01",
+  "file": "I61",
   "emotion": "awe",
   "blocks": [
    "d_103"
@@ -1726,11 +1471,11 @@
   "kind": "live",
   "clip": "S118",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on a vast night camp of goat-hair tents and campfires before dark hilltop fortresses of Khaybar, grand and unhurried pace; flames flickering, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow reveal drifting past the foreground on small calm cooking fires in an open stone fortress courtyard at dusk, grand and unhurried pace; flames flickering, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S119",
-  "file": "I01",
+  "file": "I61",
   "emotion": "awe",
   "blocks": [
    "d_104"
@@ -1738,11 +1483,11 @@
   "kind": "live",
   "clip": "S119",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a vast night camp of goat-hair tents and campfires before dark hilltop fortresses of Khaybar, grand and unhurried pace; flames flickering, tent fabric breathing in the wind, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on small calm cooking fires in an open stone fortress courtyard at dusk, grand and unhurried pace; flames flickering, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S120",
-  "file": "I31",
+  "file": "I72",
   "emotion": "awe",
   "blocks": [
    "d_105"
@@ -1750,7 +1495,7 @@
   "kind": "live",
   "clip": "S120",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on dawn in the camp, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on two ranks of tall armoured warriors seen from behind parting to open an empty lane between them, grand and unhurried pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S121",
@@ -1762,6 +1507,6 @@
   "kind": "live",
   "clip": "S121",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, grand and unhurried pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow reveal drifting past the foreground on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, grand and unhurried pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  }
 ]

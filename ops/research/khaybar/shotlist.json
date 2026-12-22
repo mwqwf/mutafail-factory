@@ -85,13 +85,6 @@
   "light": "dawn"
  },
  {
-  "id": "I16",
-  "subject": "Riders and camels seen at distance streaming back across open desert at dusk, long shadows, dust trails",
-  "size": "wide",
-  "angle": "high",
-  "light": "golden"
- },
- {
   "id": "I18",
   "subject": "A small stone fortress on a rocky hill above palm groves with its gate broken open, warriors seen at distance entering, smoke drifting",
   "size": "wide",
@@ -272,13 +265,6 @@
   "light": "day"
  },
  {
-  "id": "I50",
-  "subject": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner, the oasis below, wind in the cloth",
-  "size": "medium",
-  "angle": "low",
-  "light": "golden"
- },
- {
   "id": "I43",
   "subject": "Muslim warriors seen from behind pouring through an open fortress gate behind the raised dark banner, dust and light",
   "size": "wide",
@@ -326,6 +312,125 @@
   "size": "wide",
   "angle": "aerial",
   "light": "golden"
+ },
+ {
+  "id": "I50",
+  "subject": "A warrior seen from behind standing on a fortress wall at sunset holding the dark banner, the oasis below, wind in the cloth",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I61",
+  "subject": "Small calm cooking fires in an open stone fortress courtyard at dusk, tired warriors seen from behind resting against the walls, the gate standing open to a quiet valley",
+  "size": "wide",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I62",
+  "subject": "A dense line of upright spears and round leather shields held by warriors seen from behind, filling a palm-lined track at first light, birds bursting out of the trees",
+  "size": "medium",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I64",
+  "subject": "Archers seen from behind crouching behind a low mudbrick orchard wall under a fortress, arrows arcing over the palms",
+  "size": "medium",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I65",
+  "subject": "A steep stone stairway leading up to an abandoned fortress tower with its shutters hanging open, spears and shields left in a heap beside the steps, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I66",
+  "subject": "Kneeling camels and warriors seen from behind lying down to rest among tall palm trunks at night, the dark shape of a sleeping fortress beyond the orchard, no fire lit, no central or leading figure",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I67",
+  "subject": "A shut iron-studded wooden fortress gate in a black basalt wall at dusk, two wall torches burning beside it, a heavy beam across it, no person visible",
+  "size": "medium",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I68",
+  "subject": "A plain dark war banner planted upright on a sandy rise at the edge of the camp at dusk, its cloth stirring in the wind, a pale sky behind, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I69",
+  "subject": "A single line of footprints crossing smooth sand from a tent doorway toward a distant hill fortress in low morning light, a plain dark cloth stirring on a spear beside the doorway, no person visible",
+  "size": "wide",
+  "angle": "high",
+  "light": "dawn"
+ },
+ {
+  "id": "I70",
+  "subject": "A warrior seen from behind polishing the blade of a straight sword across his knees beside glowing coals, two companions seen from behind awake next to him",
+  "size": "medium",
+  "angle": "high",
+  "light": "night"
+ },
+ {
+  "id": "I71",
+  "subject": "Battle-worn round shields, dented helmets and spears stacked against a camel saddle by firelight, a row of veteran warriors seen from behind seated beyond them",
+  "size": "medium",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I72",
+  "subject": "Two ranks of tall armoured warriors seen from behind parting to open an empty lane between them, a plain dark banner waiting at the far end",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I73",
+  "subject": "A lone goat-hair tent standing apart in the dark at the edge of the camp, lit from inside by one lamp, the shadow of a seated man with a bowed head on its cloth wall",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I74",
+  "subject": "A messenger seen from behind holding a tent curtain aside, morning light falling on a man seated inside with his back turned and a cloth held to his brow",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior"
+ },
+ {
+  "id": "I75",
+  "subject": "The two leaves of a fortress gate thrown wide open from inside a dark vaulted passage, midday glare and dust pouring in, silhouettes of warriors with round shields entering",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I76",
+  "subject": "A second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, seen from behind, striding out of a fortress gate with a raised spear toward a lone Muslim swordsman seen in silhouette in hard midday dust",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I77",
+  "subject": "A straight sword with a nicked bright edge held upright in the gloved fist of a warrior seen from behind, sunlight flashing along the blade",
+  "size": "detail",
+  "angle": "low",
+  "light": "day"
  },
  {
   "id": "I51",

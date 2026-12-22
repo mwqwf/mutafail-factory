@@ -43,8 +43,8 @@ class Gaps(unittest.TestCase):
         (self.root / "ops/guards").mkdir(parents=True)
         (self.root / "tools/production_review.py").write_text("import a_guard\na_guard.check(root)\n", encoding="utf-8")
         (self.root / "tools/a_guard.py").write_text("", encoding="utf-8")
-        self.reg = {"guards": [{"name": "a_guard", "stage": "s", "callers": [["tools/production_review.py", "a_guard.check(root)"]]},
-                               {"name": "production_review", "stage": "s", "callers": [["tools/production_review.py", "import"]]}],
+        self.reg = {"guards": [{"name": "a_guard", "stage": "s", "phase": "early", "callers": [["tools/production_review.py", "a_guard.check(root)"]]},
+                               {"name": "production_review", "stage": "s", "phase": "early", "callers": [["tools/production_review.py", "import"]]}],
                     "pending": [{"name": "b_guard", "branch": "x", "note": "n"}]}
         self.write()
 

@@ -100,8 +100,6 @@ IMG = {
          "wide", "low", "day", None),
  "I42": ("A plain iron helmet rolling in the dust at the foot of a fortress gate, no person visible", "detail", "low",
          "day", None),
- "I50": ("A second huge armored challenger seen from the side stepping out of a black fortress gate with a raised spear, "
-         "dust in hard midday light, a Muslim warrior seen from behind waiting with a sword", "wide", "eye", "day", None),
  "I43": ("Muslim warriors seen from behind pouring through an open fortress gate behind the raised dark banner, dust and "
          "light", "wide", "over", "golden", None),
  "I44": ("A massive ancient wooden fortress door with iron studs lying flat on the ground before a broken gateway, "
@@ -118,6 +116,42 @@ IMG = {
          "distance on the walls", "wide", "aerial", "golden", None),
  "I50": ("A warrior seen from behind standing on a fortress wall at sunset holding the dark banner, the oasis below, "
          "wind in the cloth", "medium", "low", "golden", None),
+ # بدائل المشاهد التي كانت تعود (حارس عدم التكرار، 2026-12-22): صورة لكل موضع
+ "I61": ("Small calm cooking fires in an open stone fortress courtyard at dusk, tired warriors seen from behind resting "
+         "against the walls, the gate standing open to a quiet valley", "wide", "high", "golden", None),
+ "I62": ("A dense line of upright spears and round leather shields held by warriors seen from behind, filling a palm-lined "
+         "track at first light, birds bursting out of the trees", "medium", "low", "dawn", None),
+ "I63": ("A dry stony valley dotted with small separate stone fortresses, each on its own rock, with irrigation channels and "
+         "date orchards between them, no person visible", "wide", "eye", "day", None),
+ "I64": ("Archers seen from behind crouching behind a low mudbrick orchard wall under a fortress, arrows arcing over the "
+         "palms", "medium", "over", "day", None),
+ "I65": ("A steep stone stairway leading up to an abandoned fortress tower with its shutters hanging open, spears and "
+         "shields left in a heap beside the steps, no person visible", "wide", "low", "golden", None),
+ "I66": ("Kneeling camels and warriors seen from behind lying down to rest among tall palm trunks at night, the dark shape of "
+         "a sleeping fortress beyond the orchard, no fire lit, %s" % NOLEAD, "wide", "low", "night", None),
+ "I67": ("A shut iron-studded wooden fortress gate in a black basalt wall at dusk, two wall torches burning beside it, a heavy "
+         "beam across it, no person visible", "medium", "eye", "golden", None),
+ "I68": ("A plain dark war banner planted upright on a sandy rise at the edge of the camp at dusk, its cloth stirring in the "
+         "wind, a pale sky behind, no person visible", "wide", "low", "golden", None),
+ "I69": ("A single line of footprints crossing smooth sand from a tent doorway toward a distant hill fortress in low morning "
+         "light, a plain dark cloth stirring on a spear beside the doorway, no person visible", "wide", "high", "dawn", None),
+ "I70": ("A warrior seen from behind polishing the blade of a straight sword across his knees beside glowing coals, two "
+         "companions seen from behind awake next to him", "medium", "high", "night", None),
+ "I71": ("Battle-worn round shields, dented helmets and spears stacked against a camel saddle by firelight, a row of veteran "
+         "warriors seen from behind seated beyond them", "medium", "eye", "night", None),
+ "I72": ("Two ranks of tall armoured warriors seen from behind parting to open an empty lane between them, a plain dark banner "
+         "waiting at the far end", "wide", "over", "golden", None),
+ "I73": ("A lone goat-hair tent standing apart in the dark at the edge of the camp, lit from inside by one lamp, the shadow of "
+         "a seated man with a bowed head on its cloth wall", "wide", "eye", "night", None),
+ "I74": ("A messenger seen from behind holding a tent curtain aside, morning light falling on a man seated inside with his "
+         "back turned and a cloth held to his brow", "medium", "over", "interior", None),
+ "I75": ("The two leaves of a fortress gate thrown wide open from inside a dark vaulted passage, midday glare and dust pouring "
+         "in, silhouettes of warriors with round shields entering", "medium", "low", "day", None),
+ "I76": ("A second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, seen from behind, "
+         "striding out of a fortress gate with a raised spear toward a lone Muslim swordsman seen in silhouette in hard "
+         "midday dust", "wide", "low", "day", None),
+ "I77": ("A straight sword with a nicked bright edge held upright in the gloved fist of a warrior seen from behind, sunlight "
+         "flashing along the blade", "detail", "low", "day", None),
  "I51": ("A warrior seen from behind sitting by a tent, a cloth tied around his lower leg, the camp glowing behind "
          "him", "medium", "over", "golden", None),
 }
@@ -155,12 +189,11 @@ def route(name, pts, colour):
             "the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows "
             "the real places, then export the arrow alone. No text, no letters, no captions, no watermark." % (name, colour, " → ".join("(%d,%d)" % tuple(p) for p in pts)))
 MAP_SPEC = {
- "M01": {"engine": "remotion", "focus": P1["الرجيع"], "tilt": 24, "zoom": [1.05, 1.22],
+ "M01": {"engine": "remotion", "focus": P1["الرجيع"], "tilt": 24, "zoom": [1.05, 1.1],
          "layers": [{"file": "map/M01_march.png", "kind": "arrow", "tail": P1["المدينة"], "word": "فنزل", "dur": 1.6},
-                    {"file": "map/M02_forts.png", "size": [1920, 1080], "prompt": ("Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): three thin dashed pale gold rings, one around each fortress cluster at the pixel points %s, radius about 110 px; nothing else, fully transparent elsewhere. No text, no letters, no captions, no watermark." % ", ".join("(%d,%d)" % tuple(v) for v in P2.values()))},
- {"file": "map/M01_ghatafan.png", "kind": "arrow", "tail": P1["غطفان"], "word": "خرجت", "dur": 1.4}],
-         "labels": [{"text": n, "x": P1[n][0], "y": P1[n][1] - 50, **({"word": "الرجيع"} if n == "الرجيع" else {})}
-                    for n in ("المدينة", "خيبر", "الرجيع", "غطفان")]},
+                    {"file": "map/M01_ghatafan.png", "kind": "arrow", "tail": P1["غطفان"], "word": "خرجت", "dur": 1.4}],
+         "labels": [{"text": n, "x": P1[n][0] - (60 if n == "خيبر" else 0), "y": P1[n][1] - 50, **({"word": "الرجيع"} if n == "الرجيع" else {})}
+                    for n in ("خيبر", "الرجيع")] + [{"text": "المدينة", "x": 1030, "y": 650}, {"text": "غطفان", "x": 1400, "y": 275}, {"text": "حرّة خيبر", "x": 1120, "y": 420}]},
  "M02": {"engine": "remotion", "focus": P2["الشق"], "tilt": 24, "zoom": [1.05, 1.2],
          "layers": [{"file": "map/M02_forts.png", "kind": "line"}], "labels": [{"text": n, "x": v[0], "y": v[1] - 70, "word": n} for n, v in P2.items()]},
 }
@@ -297,6 +330,14 @@ for s in S:
             sh.update(kind="live", clip=sh["id"])
         shots.append(sh)
         tg += x["hold"] or words(x["text"]) * 0.46
+# كل خريطة لقطة واحدة متصلة لكتلها، فلا يُعاد رسم السهمين ولا تعود الخريطة (2026-12-22). وتبدأ من الجملة التي
+# تسمّي ما عليها («حصون متفرقة»، «حلفاء من غطفان») فتبلغ حصتها 5٪ من زمن الفيلم كما تشترط صيغته (D17)
+_by = {x["id"]: x for x in shots}
+for keep, parts in (("S024", ("S023", "S024")), ("S026", ("S025", "S026", "S027", "S028"))):
+    _by[keep]["blocks"] = [b for p_ in parts for b in _by[p_]["blocks"]]
+shots = [x for x in shots if x["id"] not in ("S023", "S025", "S027", "S028")]
+_used = {x["file"].split(".")[0] for x in shots}      # صورة لا لقطة لها لا تُطلب لها مراجعة بصرية (I16 وI63 بعد ضم الخرائط)
+jw("shotlist.json", [x for x in sl if x["id"] in _used or not x["id"].startswith("I")])
 jw("shots.json", shots)
 # الحركة من شعور الفصل (tools/motion_plan.py apply)، ثم أمر تحريك جروك لكل لقطة حيّة من وصف صورتها نفسها لا قالب واحد
 import subprocess as _sp
@@ -464,10 +505,10 @@ CTA_PCT = round(100 * at("فاشترك وفعل الجرس") / RUNTIME, 1)
 BRIDGE_PCT = round(100 * at("فشاهد أيضا فيلمنا عن الخندق") / RUNTIME, 1)
 CLS = {"وثائق_وبطاقات": {"I28", "C01", "C02", "I26", "I42", "I05", "I25"},
        "آثار_ومواقع": {"I13", "I18", "I33", "I35", "I44", "I48", "I49"},
-       "اشتباك": {"I17", "I19", "I23", "I24", "I39", "I40", "I41", "I43", "I45", "I47", "I38"},
+       "اشتباك": {"I17", "I19", "I23", "I24", "I39", "I40", "I41", "I43", "I45", "I47", "I38", "I64", "I75", "I76", "I77"},
        "خرائط": {"M01", "M02"},
-       "مجلس_قرار": {"I03", "I06", "I30", "I31", "I32", "I34", "I29", "I04", "I27", "I51", "I46", "I50", "I02", "I22", "I33", "I35", "I36", "I01"},
-       "مسير_وحركة": {"I07", "I08", "I09", "I10", "I11", "I12", "I14", "I16", "I21", "I22", "I37", "I20"}}
+       "مجلس_قرار": {"I03", "I06", "I30", "I31", "I32", "I34", "I29", "I04", "I27", "I51", "I46", "I50", "I02", "I22", "I33", "I35", "I36", "I01", "I70", "I71", "I73", "I74"},
+       "مسير_وحركة": {"I07", "I08", "I09", "I10", "I11", "I12", "I14", "I16", "I21", "I22", "I37", "I20", "I62", "I66", "I72"}}
 mixs = {k: 0.0 for k in CLS}
 mixs["طبيعة_وأجواء"] = 0.0
 for x in shots:

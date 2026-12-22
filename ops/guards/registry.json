@@ -1,6 +1,6 @@
 {
  "order": "أمر المالك 2026-12-03: كل حارس في المصنع يُستدعى من المسار نفسه؛ لا يصنع بوت فيلمًا أو ريلًا بأدواته الخاصة",
- "note": "مصدر واحد لقائمة الحراس. يفحصه tools/guard_registry.py في الاختبارات وفي بوابة النشر المختوم، ويأخذ منه work_start بصمات الحراس. حارس جديد في tools/ بلا سطر هنا يُفشل الفحص، وحارس مسجَّل لا يجد مستدعيه يُفشله.",
+ "note": "مصدر واحد لقائمة الحراس. يفحصه tools/guard_registry.py في الاختبارات وفي بوابة النشر المختوم، ويأخذ منه work_start بصمات الحراس. حارس جديد في tools/ بلا سطر هنا يُفشل الفحص، وحارس مسجَّل لا يجد مستدعيه يُفشله. وكل حارس يحمل phase؛ والمتأخر يحمل needs وearliest (tools/late_guards_guard.py).",
  "guards": [
   {
    "name": "work_start",
@@ -10,7 +10,8 @@
      "tools/production_review.py",
      "work_start.check("
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "production_review",
@@ -24,7 +25,10 @@
      "tools/publish_youtube.py",
      "production_review.check_export("
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "film.review.json: بصمة الفيلم، وسجل الحركة إطارًا بإطار، وحقول المعاينة المكتوبة (التلفاز والعلامة والمؤثرات والمزج والوجوه والذروة والافتتاح والمصغّرة)",
+   "earliest": "سجل الحركة يُولَّد من timeline.json بـtools/export_audit.py، والفحص الكامل في مرحلة payload قبل النشر"
   },
   {
    "name": "factory_ack",
@@ -34,7 +38,8 @@
      "tools/work_start.py",
      "factory_ack.require(Path(project))"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "preproduction_gate",
@@ -56,7 +61,8 @@
      ".github/workflows/weekly-film.yml",
      "python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "media4k_guard",
@@ -66,7 +72,10 @@
      "tools/production_review.py",
      "media4k_guard.require(root, media, report[\"format\"])"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "فيلم 3840×2160 بترميز tools/data/media4k_rules.json وصوت بين −18 و−11 LUFS، وكل مقطع وصورة ≥1080، وtv_layout.json لكل نص وبطاقة وشعار داخل المنطقة الآمنة وبارتفاع ≥86 بكسل",
+   "earliest": "الأصول والتخطيط في tools/film_checks.py قبل التحريك، والترميز في آخر المونتاج نفسه"
   },
   {
    "name": "lexical_guard",
@@ -80,7 +89,8 @@
      ".github/workflows/sealed-publish.yml",
      "python tools/lexical_guard.py proj"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "visual_guard",
@@ -90,7 +100,10 @@
      "tools/production_review.py",
      "visual_guard.check(root)"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "visual_review.json: لكل معرّف في shotlist.json معاينة بداية ووسط ونهاية و14 بندًا وبصمة الأصل",
+   "earliest": "تُكتب عند مراجعة المقاطع قبل المونتاج"
   },
   {
    "name": "av_sync_guard",
@@ -100,7 +113,10 @@
      "tools/production_review.py",
      "av_sync_guard.check(root"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "av_timeline.json بحدود السبق والذيل والتجمد، وav_sync_review.json بمعاينة كل جملة في أول 30 ثانية وكل كتلة مفصلية وكل مؤثر",
+   "earliest": "الحدود الآلية في tools/film_checks.py على زمن الصوت الفعلي قبل التحريك، والمعاينة بعد المونتاج"
   },
   {
    "name": "thumbnail_guard",
@@ -110,7 +126,10 @@
      "tools/production_review.py",
      "thumbnail_guard.check_project(root)"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "thumbnail_review.json لكل مصغّرة، وصور 1280×720 فأكثر بسطوع ≥65 وتباين ≥120 وحدة ≥400 وأربع كلمات على الأكثر ودون 2 م.ب",
+   "earliest": "مقاييس الصور في tools/film_checks.py قبل التحريك"
   },
   {
    "name": "title_thumb_match_guard",
@@ -120,7 +139,8 @@
      "tools/production_review.py",
      "title_thumb_match_guard.check_project(root"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "text_gate",
@@ -130,7 +150,8 @@
      "tools/pre_generate.py",
      "text_gate.check_proj("
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "thrill_gate",
@@ -140,7 +161,8 @@
      "tools/pre_generate.py",
      "thrill_gate.check("
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "cta_gate",
@@ -150,7 +172,8 @@
      "tools/thrill_gate.py",
      "cta_gate"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "meta_gate",
@@ -160,7 +183,8 @@
      "tools/precheck.py",
      "meta_gate"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "policy_gate",
@@ -174,7 +198,10 @@
      ".github/workflows/sealed-publish.yml",
      "python tools/policy_gate.py media proj"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "لا مخالفة في النص ولا في أي إطار من الفيلم والمصغّرة؛ وإيصال policy_media.pass.json ببصمة الفيلم",
+   "earliest": "النص في بوابة ما قبل الإنتاج، وكل صورة ومقطع قبل المونتاج (③)، والفيلم فور اكتماله (④أ٢) ثم قبل الرفع"
   },
   {
    "name": "opening_gate",
@@ -184,7 +211,10 @@
      ".github/workflows/sealed-publish.yml",
      "python tools/opening_gate.py proj"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "القصة ثلث أول 150 ثانية على الأقل، ولا منهج ولا طلب ولا تعريف قبل الدقيقة الرابعة، ولا تحية قبل الثانية 25، بحكم مشاهدة آلية للفيلم",
+   "earliest": "قواعده النصية في thrill_gate وformula_gate قبل الصوت، والمشاهدة فور اكتمال المونتاج (④أ٢) ثم قبل الرفع"
   },
   {
    "name": "guard_registry",
@@ -194,7 +224,8 @@
      ".github/workflows/sealed-publish.yml",
      "python tools/guard_registry.py check"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "listen_gate",
@@ -204,7 +235,10 @@
      ".github/workflows/film.yml",
      "listen_gate"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "كل كتلة صوت أُصغي إليها ونتيجتها محكّمة على بصمتها الحالية",
+   "earliest": "فور توليد الصوت"
   },
   {
    "name": "sfx_gate",
@@ -214,7 +248,10 @@
      ".github/workflows/weekly-film.yml",
      "sfx_gate"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "طبقة مؤثرات فعلية لكل لقطة مناسبة بلا موسيقى",
+   "earliest": "قبل التحريك مباشرة"
   },
   {
    "name": "shot_image_gate",
@@ -224,7 +261,10 @@
      "tools/mont_hybrid.py",
      "shot_image_gate"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "كل لقطة حية لها مقطع باسمها، ولا مقطع من صورة أخرى، والمعروض يطابق صورة الكتلة",
+   "earliest": "غياب المقاطع عند الختم (tools/seal_media.sh) وأول المونتاج، والمطابقة بعد المونتاج"
   },
   {
    "name": "tonal_gate",
@@ -234,7 +274,10 @@
      "tools/mont_hybrid.py",
      "tonal_gate"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "لا نغمة ولا لحن في مسار المؤثرات",
+   "earliest": "المكتبة تُفحص عند إضافتها، والمزج قبل التصدير"
   },
   {
    "name": "guard",
@@ -244,7 +287,8 @@
      "tools/image_prompts.py",
      "guard"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "check_film_resolution",
@@ -255,7 +299,10 @@
      "tools/production_review.py",
      "check_film_resolution(report[\"format\"]"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "الفيلم الطويل 3840×2160 بالضبط",
+   "earliest": "tools/master4k.py يخرج به، ويُقاس آخر المونتاج"
   },
   {
    "name": "appeal_gate",
@@ -269,7 +316,10 @@
      ".github/workflows/appeal-publish.yml",
      "python tools/appeal_gate.py proj"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "خاص بفيديو طلب إعادة النظر وحده: ≤5 دقائق ورابط القناة أول 30 ثانية",
+   "earliest": "قبل رفع ذلك الفيديو فقط"
   },
   {
    "name": "reel_originality_guard",
@@ -279,7 +329,8 @@
      "tools/preproduction_gate.py",
      "HERE / \"reel_originality_guard.py\""
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "yt_policy_guard",
@@ -297,7 +348,10 @@
      "tools/appeal_upload.py",
      "yt_policy_guard.before_upload("
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "publishAt يحترم الوتيرة (فيلم كل 6 أيام و3 قبل 2027-01-10 وتجميد 7–10 يناير)، وrights.json، ووصف بمصدرين وفصول أولها 0:00، ولقطات السياسات الحية مراجَعة، ورفعة واحدة في 24 ساعة للقناة",
+   "earliest": "الوتيرة والحقوق في بوابة ما قبل الإنتاج، والسياسات الحية أول الشوط، والقناة عند الرفع"
   },
   {
    "name": "film_distinct_guard",
@@ -311,7 +365,8 @@
      "tools/yt_policy_guard.py",
      "fdg.check_project("
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "fingerprint_guard",
@@ -325,7 +380,10 @@
      "tools/yt_policy_guard.py",
      "fg.check_project("
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "كل بطاقة مصدر ومقارنة معلنة تظهر في الفيلم فعلًا، وملفاتها في الحمولة، ومجموعها ≤4٪ من المدة",
+   "earliest": "ربط البطاقات بالكلام (tools/fp_cards.py) في بوابة ما قبل الإنتاج، وظهورها في film_checks"
   },
   {
    "name": "queue_contract_guard",
@@ -339,7 +397,8 @@
      "tools/codex_queue.py",
      "check_project(a.proj)"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "title_variety_guard",
@@ -353,7 +412,8 @@
      "tools/yt_policy_guard.py",
      "check_title_variety(proj)"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "honorifics_guard",
@@ -367,7 +427,8 @@
      "tools/yt_policy_guard.py",
      "hgd.require_clean(proj)"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "honorifics_spoken_guard",
@@ -377,7 +438,10 @@
      "tools/preproduction_gate.py",
      "honorifics_spoken_guard.py"
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "كل صيغة صلاة وترض وترحم مكتوبة في النص تُسمع في الصوت",
+   "earliest": "النص في بوابة ما قبل الإنتاج، والصوت فور توليده"
   },
   {
    "name": "asset_uniqueness_guard",
@@ -395,7 +459,10 @@
      "tools/production_review.py",
      "asset_uniqueness_guard.require_export("
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "لا مشهد يعود بعد أن ينقطع داخل الفيلم، ولا صورة أو وصف من فيلم سابق، ولا مقطع صوت محيط متطابق ≥3 ثوان",
+   "earliest": "الأوصاف وعودة المشاهد في shots.json قبل التوليد، والصور قبل المونتاج، والفيلم في مرحلة payload"
   },
   {
    "name": "cards_guard",
@@ -405,7 +472,10 @@
      "tools/studio_stage.py",
      "cards_guard.check("
     ]
-   ]
+   ],
+   "phase": "late",
+   "needs": "شاشة نهاية باشتراك والأفضل للمشاهد فقط، ولا مرجع لفيديو محذوف",
+   "earliest": "النص في meta_gate قبل الإنتاج، وشاشة الاستوديو بعد الرفع"
   },
   {
    "name": "locks",
@@ -419,7 +489,8 @@
      "tools/gen25.js",
      "LOCKS.tts_model"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "sfx_cues",
@@ -433,7 +504,8 @@
      "tools/mont_hybrid.py",
      "sfx_cues.lint("
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "sfx_opening",
@@ -447,7 +519,8 @@
      ".github/workflows/sealed-publish.yml",
      "sfx_opening.py record"
     ]
-   ]
+   ],
+   "phase": "early"
   },
   {
    "name": "formula_gate",
@@ -456,6 +529,18 @@
     [
      "tools/preproduction_gate.py",
      "formula_gate.py"
+    ]
+   ],
+   "phase": "early"
+  },
+  {
+   "name": "late_guards_guard",
+   "stage": "قبل أي إنتاج: العامل قرأ كل حارس لا يمكن تقديمه كاملًا وكتب خطة اجتيازه (أمر المالك 2026-12-22)",
+   "phase": "early",
+   "callers": [
+    [
+     "tools/preproduction_gate.py",
+     "late_guards_guard.py"
     ]
    ]
   }

@@ -35,7 +35,7 @@ RECEIPT = "preproduction_receipt.json"
 INPUTS = ("script.md", "script_lines.txt", "blocks.json", "publish.json", "thumbs.json", "titles.json",
           "reels.json", "lexical_review.json", "meta.md", "cards.json", "chapters.json", "sections.json", "film_plan.json",
           "fingerprint.json", "queue_items.json", "routed_assets.json", "shotlist.json", "shots.json", "style_bible.json",
-          "claims.json", "sfx_cues.json")
+          "claims.json", "sfx_cues.json", "late_guards.json")
 TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json", "text_gate.py",
          "data/text_gate_mistakes.json", "lint.py", "thrill_gate.py", "cta_gate.py", "meta_gate.py",
          "policy_gate.py", "title_thumb_match_guard.py", "reel_originality_guard.py",
@@ -46,7 +46,7 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
          "honorifics_guard.py", "data/honorifics_rules.json", "honorifics_spoken_guard.py",
          "asset_uniqueness_guard.py", "asset_index.py", "sfx_cues.py", "sfx_opening.py", "locks.py", "../ops/locks.json",
-         "../ops/state/sfx_openings.json")
+         "../ops/state/sfx_openings.json", "late_guards_guard.py", "fp_cards.py")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",
                 "صحيح البخاري", "صحيح مسلم")
@@ -248,6 +248,15 @@ def _montage_assets(root: Path) -> tuple[bool, str]:
     return (not errs, "\n".join(errs[:12]) or "كل بطاقة وخريطة لها أمر صناعة")
 
 
+def _fp_cards(root: Path) -> tuple[bool, str]:
+    if not all((root / n).exists() for n in ("fingerprint.json", "shots.json", "blocks.json")):
+        return True, "لا بصمة أو لا لقطات بعد"
+    sys.path.insert(0, str(HERE))
+    import fp_cards
+    errs = fp_cards.missing(root)
+    return (not errs, " · ".join(errs[:6]) or "كل بطاقة بصمة مربوطة بموضعها")
+
+
 def checks(root: Path) -> list[tuple[str, bool, str]]:
     root = Path(root).resolve()
     if not any((root / n).exists() for n in ("script.md", "script_lines.txt", "blocks.json")):
@@ -300,6 +309,10 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     # عمّورية 2026-12-19: لقطاتٌ بلا شعور وأمر تحريكٍ واحد لكل الصور كانت ستُكتشف عند التحريك؛ الآن قبل أي توليد
     if (root / "shots.json").exists():
         out.append(("motion_plan", *_run([HERE / "motion_plan.py", "lint", root])))
+    # أمر المالك 2026-12-22: بطاقات البصمة تُربط بكلامها الآن (لم تظهر في خيبر ولم يُعرف إلا بمشاهدة الفيلم)،
+    # وكل حارس لا يمكن تقديمه كاملًا يُقرأ وتُكتب خطة اجتيازه قبل البدء
+    out.append(("fp_cards", *_fp_cards(root)))
+    out.append(("late_guards_guard", *_run([HERE / "late_guards_guard.py", "check", root])))
     out.append(("guard_registry", *_run([HERE / "guard_registry.py", "check"])))
     return out
 

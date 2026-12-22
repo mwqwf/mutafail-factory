@@ -305,6 +305,10 @@ def run_media(a) -> int:
     srcs = sorted(glob.glob(os.path.join(a.proj, 'images', '*.jpg'))) if getattr(a, 'images', False) else []
     for t in srcs:
         tiles.append((t, 'image ' + os.path.basename(t)))
+    # والمقاطع المحرّكة كذلك (أمر المالك 2026-12-22): ما أضافه التحريك لا يُكتشف بعد ساعة مونتاج
+    if getattr(a, 'images', False):
+        for c in sorted(glob.glob(os.path.join(a.proj, 'clips', '*.mp4'))):
+            tiles += frames(c, a.every, tmp, 'clip-' + os.path.splitext(os.path.basename(c))[0])
     if not tiles:
         print('لا فيلم ولا ريلز ولا مصغّرة في المجلّد: لا بوّابة بصرية'); return 0
     shs = sheets(tiles, tmp, 'sheets')

@@ -25,7 +25,7 @@ export const MapScene: React.FC<MapProps> = ({base, layers, labels, focus, zoom,
         const s = spring({frame: f - Math.round(lb.start * fps), fps, config: {damping: 12, stiffness: 160}});
         const x = 960 + (lb.x - 960) * z + ox, y = 540 + (lb.y - 540) * z + oy;
         return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${s})`, opacity: s,
-          direction: 'rtl', fontFamily: "\"Noto Kufi Arabic\", \"Amiri\", \"Noto Sans Arabic\", sans-serif", fontWeight: 800, fontSize: 46,
+          direction: 'rtl', fontFamily: "\"Noto Kufi Arabic\", \"Amiri\", \"Noto Sans Arabic\", sans-serif", fontWeight: 800, fontSize: 52,
           color: '#fff', padding: '8px 26px', borderRadius: 40, background: 'rgba(20,18,16,0.78)',
           border: '2px solid #F7C74A', textShadow: '0 2px 6px rgba(0,0,0,.8)', whiteSpace: 'nowrap'}}>{lb.text}</div>;
       })}

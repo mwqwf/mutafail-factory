@@ -13,6 +13,8 @@ cp "$TXT"/*.json "$W/proj/"; cp "$TXT"/*.md "$W/proj/" 2>/dev/null || true; cp "
 [ -d "$TXT/work-start" ] && cp -r "$TXT/work-start" "$W/proj/work-start"   # استلام الحراس والإقرار: يفحصهما production_review.preflight في الشوط
 if [ -n "$MED" ]; then
   for d in images thumbs shorts ui audio_fix cards map clips_extra; do [ -d "$MED/$d" ] && cp -r "$MED/$d" "$W/proj/$d"; done   # map: أصول الخريطة الحيّة
+  # المصغّرات النهائية في الجذر باسمها في thumbs.json: يقيسها tools/film_checks.py قبل التحريك (خيبر 2026-12-22)
+  for t in "$MED"/thumbs/thumb-?.jpg; do [ -f "$t" ] && cp "$t" "$W/proj/"; done
   python3 - "$W/proj" <<'PY'
 import sys,os,json
 from PIL import Image

@@ -71,6 +71,8 @@ def problems(root: Path = ROOT) -> list[str]:
             out.append(f"الحارس المعلَّق {name} صار في tools/: انقله إلى guards بمستدعيه")
         elif name not in names:
             out.append(f"حارس في tools/ غير مسجَّل في ops/guards/registry.json: {f.name}")
+    import late_guards_guard
+    out += late_guards_guard.registry_problems(reg)
     skill = root / ".agents" / "skills" / "mutafail-factory" / "SKILL.md"
     if skill.exists():
         for name in sorted(set(SKILL_REF.findall(skill.read_text(encoding="utf-8")))):
