@@ -57,18 +57,14 @@
    "image": "I04",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "ce3c9516c9dfe8cd5b72cea3d45caf04d8971f146ff26d27b2ff8595112703b8",
-   "generation_id": "grok-job:khaybar/S006@ce3c9516c9dfe8cd"
+   "engine": "grok"
   },
   {
    "id": "S007",
    "image": "I04",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "839d3eed58972857a33464e15ac8158a46185f6296bb523d7319f7066c681b6f",
-   "generation_id": "grok-job:khaybar/S007@839d3eed58972857"
+   "engine": "grok"
   },
   {
    "id": "S008",
@@ -422,9 +418,7 @@
    "image": "I24",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "efa022ab740780ad07776128da58c074702f888d0a8aa8fcfa8ef021a3d9268f",
-   "generation_id": "grok-job:khaybar/S049@efa022ab740780ad"
+   "engine": "grok"
   },
   {
    "id": "S050",
@@ -465,9 +459,7 @@
    "image": "I27",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "d243f86b29c470857f25575559d14a7ad7a27a73496457caf1a1e65818afe4c8",
-   "generation_id": "grok-job:khaybar/S054@d243f86b29c47085"
+   "engine": "grok"
   },
   {
    "id": "S055",
@@ -500,9 +492,7 @@
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "d4fb035c2e50cc79728b8d699f76ed256da32a55fd2fc44a92c45f9aa4c16681",
-   "generation_id": "grok-job:khaybar/S058@d4fb035c2e50cc79"
+   "engine": "grok"
   },
   {
    "id": "S059",
@@ -606,36 +596,28 @@
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "2b07093c0d5023309d5be7679eb8b887626def8e3e72af8504132cdb49c0a9c0",
-   "generation_id": "grok-job:khaybar/S071@2b07093c0d502330"
+   "engine": "grok"
   },
   {
    "id": "S072",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "d45e4091d1d64e46bdb14d2e7dbadb0f9a6abb993765ca76de98c45b3e1632e3",
-   "generation_id": "grok-job:khaybar/S072@d45e4091d1d64e46"
+   "engine": "grok"
   },
   {
    "id": "S073",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "6cfb0ab17b5b7ca51a469745ffaa94def9ab1ef4c33acc76d7fd22e52eb1ecd0",
-   "generation_id": "grok-job:khaybar/S073@6cfb0ab17b5b7ca5"
+   "engine": "grok"
   },
   {
    "id": "S074",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "d8741af548652126d278a36d4a529a949ec0c8cd73b085b8a5a752121c5b2735",
-   "generation_id": "grok-job:khaybar/S074@d8741af548652126"
+   "engine": "grok"
   },
   {
    "id": "S075",
@@ -695,18 +677,14 @@
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "a0f05d55fd787c661fea7baf68d8408e330e7a9e6c81ef436e3968242a4ad9ad",
-   "generation_id": "grok-job:khaybar/S081@a0f05d55fd787c66"
+   "engine": "grok"
   },
   {
    "id": "S082",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok",
-   "clip_sha256": "870fec6c639fc89e32d5c76bbb3fb58ead820995769d70b239a91458636e7eaa",
-   "generation_id": "grok-job:khaybar/S082@870fec6c639fc89e"
+   "engine": "grok"
   },
   {
    "id": "S083",
@@ -722,42 +700,35 @@
    "image": "I39",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d",
-   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+   "engine": "kb3d"
   },
   {
    "id": "S085",
    "image": "I39",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d",
-   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+   "engine": "kb3d"
   },
   {
    "id": "S086",
    "image": "I39",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d",
-   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+   "engine": "kb3d"
   },
   {
    "id": "S087",
    "image": "I40",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "e80279cce1b0da4238ce3326d56e23801c8d3c9aedd5176330a114f19bcd7c9a",
-   "generation_id": "grok-job:khaybar/S087@e80279cce1b0da42"
+   "engine": "grok"
   },
   {
    "id": "S088",
    "image": "I40",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "98eb903efbf7223fb2fd10d12a9a9cba809eed85164701ad3311bd0bdf099902",
-   "generation_id": "grok-job:khaybar/S088@98eb903efbf7223f"
+   "engine": "grok"
   },
   {
    "id": "S089",
@@ -772,18 +743,14 @@
    "image": "I41",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "b75bf06f244391fbba33f5e2bf71d78c6b42eb118d9fc5401e7c4ff829c92cb9",
-   "generation_id": "grok-job:khaybar/S090@b75bf06f244391fb"
+   "engine": "grok"
   },
   {
    "id": "S091",
    "image": "I41",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "81488f2f83ffd79279be596359f3bde8687a22dc8e82ac36b85bf7f124b50431",
-   "generation_id": "grok-job:khaybar/S091@81488f2f83ffd792"
+   "engine": "grok"
   },
   {
    "id": "S092",
@@ -994,9 +961,7 @@
    "image": "I49",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "grok",
-   "clip_sha256": "97caf118b2e656aa45425850799bdc13a640542378fd85f9b41740013cfec03f",
-   "generation_id": "grok-job:khaybar/S117@97caf118b2e656aa"
+   "engine": "grok"
   },
   {
    "id": "S118",
@@ -1024,9 +989,7 @@
    "image": "I50",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "grok",
-   "clip_sha256": "2bf62c24bbec6d03e150a9dc10e069e1a6a0d6acd723a7a5e4965f5adaadffcf",
-   "generation_id": "grok-job:khaybar/S121@2bf62c24bbec6d03"
+   "engine": "grok"
   }
  ]
 }

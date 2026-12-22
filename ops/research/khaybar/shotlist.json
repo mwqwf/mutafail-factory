@@ -22,9 +22,9 @@
  },
  {
   "id": "I04",
-  "subject": "Marhab, the warrior chief of Khaybar, a towering bearded warrior in a plain iron helmet and mail, face visible and fierce, standing on the dark wall of a stone fortress at night, torchlight on his armour",
+  "subject": "Marhab, the warrior chief of Khaybar, a bulky man with an untidy black beard in a dull dented iron helmet and dark mail, no cape, leaning over the dark wall of a stone fortress at night and glaring down at the camp fires below, pale sweating skin, restless wide eyes and an ugly arrogant sneer, nothing noble or serene in his face, harsh torchlight from one side",
   "size": "medium",
-  "angle": "low",
+  "angle": "eye",
   "light": "night",
   "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
  },
@@ -165,9 +165,9 @@
  },
  {
   "id": "I29",
-  "subject": "Marhab, the warrior chief of Khaybar standing alone before his fortress gate at dusk, sword point resting on the ground, face visible and defiant",
+  "subject": "Marhab, the warrior chief of Khaybar standing before his shut fortress gate at dusk in dark mail and a dull iron helmet, gripping a bare sword and looking around uneasily, face visible, pale sweating skin, restless wide eyes and an ugly arrogant sneer, nothing noble or serene in his face",
   "size": "medium",
-  "angle": "low",
+  "angle": "eye",
   "light": "golden",
   "permitted_visible_subject": "Marhab, the warrior chief of Khaybar"
  },
@@ -201,7 +201,7 @@
  },
  {
   "id": "I34",
-  "subject": "A warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, the fortresses of Khaybar ahead",
+  "subject": "A broad-shouldered Arab man warrior seen from behind in a round iron helmet wrapped with a cream turban cloth, mail shirt, leather belt and sheathed straight sword, no cloak and no hood, raising a plain dark war banner on its spear shaft high against the sunrise, the fortresses of Khaybar ahead",
   "size": "medium",
   "angle": "low",
   "light": "dawn"
@@ -236,7 +236,7 @@
  },
  {
   "id": "I39",
-  "subject": "Close on Marhab, the warrior chief of Khaybar roaring his war chant with his sword raised high before the gate, face visible, sweat and dust on his armour",
+  "subject": "Close on Marhab, the warrior chief of Khaybar wearing on his head a Yemeni mail coif topped by a smooth hollowed dark stone cap shaped like half an egg, no turban, untidy black beard, pale sweating skin, restless wide eyes and an ugly arrogant sneer, nothing noble or serene in his face, roaring his war chant with his sword raised high before the gate, face visible, sweat and dust on his armour",
   "size": "medium",
   "angle": "low",
   "light": "day",
@@ -244,7 +244,7 @@
  },
  {
   "id": "I40",
-  "subject": "Over-the-shoulder view from behind a Muslim warrior holding a sword and the banner, facing Marhab, the warrior chief of Khaybar at ten paces before the fortress gate",
+  "subject": "Over-the-shoulder view from behind a Muslim warrior in an iron helmet wrapped with a cream turban cloth, holding a sword and the plain dark banner, facing Marhab, the warrior chief of Khaybar who wears a mail coif topped by a smooth hollowed dark stone cap shaped like half an egg, no turban, untidy black beard, restless wide eyes, both standing still at ten paces before the fortress gate",
   "size": "medium",
   "angle": "over",
   "light": "day",

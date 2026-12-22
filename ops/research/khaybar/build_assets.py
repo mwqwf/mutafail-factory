@@ -4,6 +4,7 @@
 # ⛔ لا يُصوَّر النبي ﷺ بأي هيئة: الكتل التي يتكلم فيها صورها بلا شخص مركزي ولا قائد.
 
 MARHAB = "Marhab, the warrior chief of Khaybar"
+FOE = "pale sweating skin, restless wide eyes and an ugly arrogant sneer, nothing noble or serene in his face"   # visual_guard: foe_not_glorified
 bible = {
     "look": "cinematic historical documentary still, photoreal, palette of black basalt, dusty ochre and deep palm green "
             "with one restrained accent of ember orange from fires and torches, soft 35mm film grain, gentle halation, high "
@@ -30,8 +31,9 @@ IMG = {
          "visible", "detail", "eye", "night", None),
  "I03": ("A young Arab warrior seen from behind sitting alone in a dim tent, head bowed into his hands, a single oil "
          "lamp, a sword resting beside him", "medium", "over", "interior", None),
- "I04": ("%s, a towering bearded warrior in a plain iron helmet and mail, face visible and fierce, standing on the dark "
-         "wall of a stone fortress at night, torchlight on his armour" % MARHAB, "medium", "low", "night", MARHAB),
+ "I04": ("%s, a bulky man with an untidy black beard in a dull dented iron helmet and dark mail, no cape, leaning over the dark "
+         "wall of a stone fortress at night and glaring down at the camp fires below, %s, harsh torchlight from one side"
+         % (MARHAB, FOE), "medium", "eye", "night", MARHAB),
  "I05": ("A short straight sword glinting as it spins in swirling dust in front of a fortress gate, no person visible",
          "detail", "low", "day", None),
  "I06": ("Warriors seen from behind whispering in small groups around campfires at night, sparks rising, tents behind",
@@ -72,8 +74,8 @@ IMG = {
          "behind turning to watch him", "medium", "over", "day", None),
  "I28": ("Two short straight swords crossed on a woven mat inside a tent in soft light, no person visible", "detail",
          "eye", "interior", None),
- "I29": ("%s standing alone before his fortress gate at dusk, sword point resting on the ground, face visible and "
-         "defiant" % MARHAB, "medium", "low", "golden", MARHAB),
+ "I29": ("%s standing before his shut fortress gate at dusk in dark mail and a dull iron helmet, gripping a bare sword and "
+         "looking around uneasily, face visible, %s" % (MARHAB, FOE), "medium", "eye", "golden", MARHAB),
  "I30": ("Warriors seen from behind lying awake under their cloaks in the camp at night, some sitting up looking at the "
          "rolled banner leaning by a tent", "wide", "over", "night", None),
  "I31": ("Dawn in the camp, warriors seen from behind gathering and standing in rows toward the morning light, expectant, "
@@ -82,8 +84,9 @@ IMG = {
          "with his head lowered and one hand raised to his brow", "medium", "over", "dawn", None),
  "I33": ("Bright morning sunlight breaking over the camp and the fortresses, dust glowing in the beams, no person "
          "visible", "wide", "eye", "dawn", None),
- "I34": ("A warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, the "
-         "fortresses of Khaybar ahead", "medium", "low", "dawn", None),
+ "I34": ("A broad-shouldered Arab man warrior seen from behind in a round iron helmet wrapped with a cream turban cloth, mail "
+         "shirt, leather belt and sheathed straight sword, no cloak and no hood, raising a plain dark war banner on its "
+         "spear shaft high against the sunrise, the fortresses of Khaybar ahead", "medium", "low", "dawn", None),
  "I35": ("The open ground in front of a fortress at morning, its gate shut, a banner shadow falling across the sand, "
          "no person visible", "wide", "eye", "day", None),
  "I36": ("A herd of red camels grazing among palm trees at golden hour, no person visible", "wide", "eye", "golden",
@@ -92,10 +95,13 @@ IMG = {
          "behind him", "wide", "over", "day", None),
  "I38": ("Warriors seen from behind following the banner up a rocky path toward a fortress gate, shields raised",
          "wide", "over", "day", None),
- "I39": ("Close on %s roaring his war chant with his sword raised high before the gate, face visible, sweat and dust "
-         "on his armour" % MARHAB, "medium", "low", "day", MARHAB),
- "I40": ("Over-the-shoulder view from behind a Muslim warrior holding a sword and the banner, facing %s at ten paces "
-         "before the fortress gate" % MARHAB, "medium", "over", "day", MARHAB),
+ "I39": ("Close on %s wearing on his head a Yemeni mail coif topped by a smooth hollowed dark stone cap shaped like half an "
+         "egg, no turban, untidy black beard, %s, roaring his war chant with his sword raised high before the gate, face "
+         "visible, sweat and dust on his armour" % (MARHAB, FOE), "medium", "low", "day", MARHAB),
+ "I40": ("Over-the-shoulder view from behind a Muslim warrior in an iron helmet wrapped with a cream turban cloth, holding a "
+         "sword and the plain dark banner, facing %s who wears a mail coif topped by a smooth hollowed dark stone cap "
+         "shaped like half an egg, no turban, untidy black beard, restless wide eyes, both standing still at ten paces before the fortress "
+         "gate" % MARHAB, "medium", "over", "day", MARHAB),
  "I41": ("Wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, sun behind",
          "wide", "low", "day", None),
  "I42": ("A plain iron helmet rolling in the dust at the foot of a fortress gate, no person visible", "detail", "low",
@@ -367,13 +373,49 @@ for i, sh in enumerate(shots):   # لا حركة واحدة في لقطتين م
             alt = [m for m in _mp.EMOTIONS[sh["emotion"]][0] if m not in near]
             if alt:
                 sh["move3d"] = alt[0]
+# أوامر حركة مكتوبة باليد لكل لقطة لم تُحرَّك بعد (2026-12-22): الأمر المشتق من كلمات الوصف أخرج انفجارات رمل وتراباً يتساقط من الجدران
+_END = (" One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. "
+        "Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text")
+VIDEO = {
+ "S006": "static close shot; the helmeted man on the wall narrows his eyes and leans forward slightly, torchlight flickers on his face.",
+ "S007": "slow push-in on the man leaning over the wall; he glances left and right, his breath shows in the cold air, one torch flickers, far campfires glimmer.",
+ "S049": "very slow push-in, camera stays low and wide; the Muslim warrior takes one step and lifts his short sword, the armoured man at the gate stays far away at the same distance and size, his face in the shadow of the helmet.",
+ "S054": "very slow push-in behind the walking man; he keeps exactly the same head cloth and dark tunic all along, takes calm steps toward the fortress, the cooking fire flickers.",
+ "S081": "slow pull-back behind the climbing column; the men walk up the rocky path, the banner waves, the fortress gate stays fully shut and solid with no gap or light in it.",
+ "S082": "slow lateral track to the right behind the climbing column; the men walk up the rocky path, the banner waves, the fortress gate stays fully shut and solid with no gap or light in it.",
+ "S058": "slow push-in; the man shifts his feet and looks around uneasily, his grip tightens on the sword, the gate behind him stays shut, one torch flickers.",
+ "S017": "slow push-in between the palm trunks at night; the kneeling camels chew and turn their heads slightly, the lying men breathe under their cloaks, palm fronds sway high above.",
+ "S021": "slow lateral track along the line of spears; the men shift their weight and tighten their grip, spear tips sway a little, sunlight slides over the shields.",
+ "S030": "slow push-in behind the orchard wall; the archers draw and release once, a few arrows arc away toward the fortress and leave the frame.",
+ "S038": "slow pull-back over the marching column under the stars; the camels and men keep walking forward at an even step, cloaks swaying.",
+ "S060": "very slow push-in; the man passes a cloth once along the blade across his knees, the coals beside him glow and dim.",
+ "S061": "slow lateral track across the stacked shields and helmets; firelight flickers over the dents, the seated men in the background breathe quietly.",
+ "S067": "slow push-in; the messenger holds the tent curtain aside and leans in a little, morning light widens across the floor, the seated man stays still with his face hidden.",
+ "S071": "slow push-in, low angle; the warrior raises the banner the last hand's breadth and holds it firm, the cloth opens in the wind, helmet and turban unchanged.",
+ "S072": "slow lateral track to the right behind the warrior; he holds the banner steady, the cloth waves gently, the sun rises a little over the fortresses.",
+ "S073": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, distant palms sway.",
+ "S074": "slow push-in past the warrior's shoulder toward the fortress; he turns his helmet slightly toward it, never toward the camera, the cloth waves gently.",
+ "S087": "very slow push-in; the two men stand their ground and the distance between them never changes, the banner cloth stirs, the Muslim warrior lifts his sword point a little.",
+ "S088": "slow lateral drift to the left behind the Muslim warrior's shoulder; the two men stand their ground and the distance between them never changes, Marhab raises his shield slightly.",
+ "S090": "slow push-in; the two silhouetted duelists circle each other at sword's length, one feint and one parry with clean solid blades, the onlookers stay still.",
+ "S091": "static camera; the two silhouetted duelists step toward each other once and stop with raised swords, the onlookers stay still.",
+ "S094": "slow push-in; the armoured challenger strides three steps out of the gate and lifts his spear, the lone swordsman ahead waits without moving.",
+ "S095": "slow lateral track; the lone swordsman and the armoured challenger step toward each other and stop at weapon's length, both upright, no blow lands.",
+ "S097": "static close view; the gloved fist turns the sword a little and a glint of sunlight runs along the nicked edge, the blade keeps its shape.",
+ "S099": "slow push-in through the dark passage toward the light; the two gate leaves finish swinging open and come to rest, light spreads on the floor.",
+ "S117": "very slow push-in over the valley at sunset; the thin smoke of the campfires rises, torches flicker, tiny distant people walk, the fortress walls and gate stay perfectly still.",
+ "S118": "slow push-in from above into the courtyard; the small cooking fires flicker, the resting men breathe and one of them reaches toward the fire.",
+ "S119": "slow lateral track above the courtyard; the fires flicker lower, dusk light fades gently, the resting men stay seated.",
+ "S120": "slow push-in down the empty lane between the two ranks; the men step half a pace aside and stand still, the plain banner at the far end stirs.",
+ "S121": "very slow pull-back; the warrior stands still holding the banner upright on the wall, the cloth waves gently against the sunset, campfire smoke rises far below.",
+}
 seen_live = {}
 for sh in shots:
     if sh.get("kind") == "live":
         allowed = _mp.EMOTIONS[sh["emotion"]][0]
         nth = seen_live[sh["file"]] = seen_live.get(sh["file"], -1) + 1   # الصورة المكرّرة تُحرَّك بحركةٍ أخرى في كل ظهور
         cam = allowed[(int(sh["id"][1:]) + nth) % len(allowed)]
-        sh["video_prompt"] = motion_prompt(IMG[sh["file"]][0], cam, sh.get("emotion"))
+        sh["video_prompt"] = (VIDEO[sh["id"]] + _END) if sh["id"] in VIDEO else motion_prompt(IMG[sh["file"]][0], cam, sh.get("emotion"))
 jw("shots.json", shots)
 
 dur = lambda sh: sum(words(b_["text"]) for b_ in blocks if b_["id"] in sh["blocks"]) * SEC or sh.get("hold", 0)

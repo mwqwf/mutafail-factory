@@ -66,7 +66,7 @@
   "kind": "live",
   "clip": "S006",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on marhab, taut and deliberate pace; torch flames flickering, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "static close shot; the helmeted man on the wall narrows his eyes and leans forward slightly, torchlight flickers on his face. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S007",
@@ -78,7 +78,7 @@
   "kind": "live",
   "clip": "S007",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on marhab, taut and deliberate pace; torch flames flickering, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in on the man leaning over the wall; he glances left and right, his breath shows in the cold air, one torch flickers, far campfires glimmer. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S008",
@@ -196,7 +196,7 @@
   "kind": "live",
   "clip": "S017",
   "tr": "fadewhite",
-  "video_prompt": "a gentle crane up on kneeling camels and warriors seen from behind lying down to rest among tall palm trunks at night, slow and suspenseful pace; flames flickering, starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in between the palm trunks at night; the kneeling camels chew and turn their heads slightly, the lying men breathe under their cloaks, palm fronds sway high above. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S018",
@@ -243,7 +243,7 @@
   "kind": "live",
   "clip": "S021",
   "tr": "fadewhite",
-  "video_prompt": "a slow, steady push-in on a dense line of upright spears and round leather shields held by warriors seen from behind, slow and suspenseful pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral track along the line of spears; the men shift their weight and tighten their grip, spear tips sway a little, sunlight slides over the shields. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S022",
@@ -643,7 +643,7 @@
   "kind": "live",
   "clip": "S030",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on archers seen from behind crouching behind a low mudbrick orchard wall under a fortress, taut and deliberate pace; water rippling in the mud, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in behind the orchard wall; the archers draw and release once, a few arrows arc away toward the fortress and leave the frame. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S031",
@@ -738,7 +738,7 @@
   "kind": "live",
   "clip": "S038",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on an army marching at night seen from behind under bright stars, quiet and slow pace; starlight and shadows shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow pull-back over the marching column under the stars; the camels and men keep walking forward at an even step, cloaks swaying. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S039",
@@ -869,7 +869,7 @@
   "kind": "live",
   "clip": "S049",
   "tr": "whip",
-  "video_prompt": "a slow, steady push-in on a lean Muslim warrior seen from behind stepping forward with a short sword and a round shield to face Marhab, brisk and energetic pace; the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow push-in, camera stays low and wide; the Muslim warrior takes one step and lifts his short sword, the armoured man at the gate stays far away at the same distance and size, his face in the shadow of the helmet. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S050",
@@ -930,7 +930,7 @@
   "kind": "live",
   "clip": "S054",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on a young warrior seen from behind walking fast through the camp, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow push-in behind the walking man; he keeps exactly the same head cloth and dark tunic all along, takes calm steps toward the fortress, the cooking fire flickers. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S055",
@@ -978,7 +978,7 @@
   "kind": "live",
   "clip": "S058",
   "tr": "whip",
-  "video_prompt": "a slow, steady push-in on marhab, brisk and energetic pace; the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in; the man shifts his feet and looks around uneasily, his grip tightens on the sword, the gate behind him stays shut, one torch flickers. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S059",
@@ -1002,7 +1002,7 @@
   "kind": "live",
   "clip": "S060",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on a warrior seen from behind polishing the blade of a straight sword across his knees beside glowing coals, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow push-in; the man passes a cloth once along the blade across his knees, the coals beside him glow and dim. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S061",
@@ -1014,7 +1014,7 @@
   "kind": "live",
   "clip": "S061",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on battle-worn round shields, grand and unhurried pace; flames flickering. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral track across the stacked shields and helmets; firelight flickers over the dents, the seated men in the background breathe quietly. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S062",
@@ -1087,7 +1087,7 @@
   "kind": "live",
   "clip": "S067",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on a messenger seen from behind holding a tent curtain aside, grand and unhurried pace; cloth moving in the wind, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in; the messenger holds the tent curtain aside and leans in a little, morning light widens across the floor, the seated man stays still with his face hidden. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S068",
@@ -1134,7 +1134,7 @@
   "kind": "live",
   "clip": "S071",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, grand and unhurried pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in, low angle; the warrior raises the banner the last hand's breadth and holds it firm, the cloth opens in the wind, helmet and turban unchanged. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S072",
@@ -1146,7 +1146,7 @@
   "kind": "live",
   "clip": "S072",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on a warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, grand and unhurried pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral track to the right behind the warrior; he holds the banner steady, the cloth waves gently, the sun rises a little over the fortresses. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S073",
@@ -1158,7 +1158,7 @@
   "kind": "live",
   "clip": "S073",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on a warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, grand and unhurried pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, distant palms sway. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S074",
@@ -1170,7 +1170,7 @@
   "kind": "live",
   "clip": "S074",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a warrior seen from behind raising the dark war banner on its spear shaft high against the sunrise, grand and unhurried pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in past the warrior's shoulder toward the fortress; he turns his helmet slightly toward it, never toward the camera, the cloth waves gently. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S075",
@@ -1255,7 +1255,7 @@
   "kind": "live",
   "clip": "S081",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on warriors seen from behind following the banner up a rocky path toward a fortress gate, grand and unhurried pace; banners stirring in the wind, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow pull-back behind the climbing column; the men walk up the rocky path, the banner waves, the fortress gate stays fully shut and solid with no gap or light in it. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S082",
@@ -1267,7 +1267,7 @@
   "kind": "live",
   "clip": "S082",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on warriors seen from behind following the banner up a rocky path toward a fortress gate, grand and unhurried pace; banners stirring in the wind, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral track to the right behind the climbing column; the men walk up the rocky path, the banner waves, the fortress gate stays fully shut and solid with no gap or light in it. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S083",
@@ -1329,7 +1329,7 @@
   "kind": "live",
   "clip": "S087",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on over-the-shoulder view from behind a Muslim warrior holding a sword and the banner, brisk and energetic pace; banners stirring in the wind, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow push-in; the two men stand their ground and the distance between them never changes, the banner cloth stirs, the Muslim warrior lifts his sword point a little. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S088",
@@ -1341,7 +1341,7 @@
   "kind": "live",
   "clip": "S088",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on over-the-shoulder view from behind a Muslim warrior holding a sword and the banner, brisk and energetic pace; banners stirring in the wind, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral drift to the left behind the Muslim warrior's shoulder; the two men stand their ground and the distance between them never changes, Marhab raises his shield slightly. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S089",
@@ -1366,7 +1366,7 @@
   "kind": "live",
   "clip": "S090",
   "tr": "whip",
-  "video_prompt": "a slow, steady push-in on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in; the two silhouetted duelists circle each other at sword's length, one feint and one parry with clean solid blades, the onlookers stay still. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S091",
@@ -1377,7 +1377,7 @@
   "kind": "live",
   "clip": "S091",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on wind lifting a wall of dust between two duelists seen as dark silhouettes in front of a fortress, brisk and energetic pace; dust swirling in the light, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "static camera; the two silhouetted duelists step toward each other once and stop with raised swords, the onlookers stay still. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S092",
@@ -1413,7 +1413,7 @@
   "kind": "live",
   "clip": "S094",
   "tr": "whip",
-  "video_prompt": "a slow, steady push-in on a second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in; the armoured challenger strides three steps out of the gate and lifts his spear, the lone swordsman ahead waits without moving. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S095",
@@ -1425,7 +1425,7 @@
   "kind": "live",
   "clip": "S095",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on a second armoured challenger of Khaybar in a plain iron helmet with a nose guard and a mail veil, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral track; the lone swordsman and the armoured challenger step toward each other and stop at weapon's length, both upright, no blow lands. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S096",
@@ -1449,7 +1449,7 @@
   "kind": "live",
   "clip": "S097",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on a straight sword with a nicked bright edge held upright in the gloved fist of a warrior seen from behind, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "static close view; the gloved fist turns the sword a little and a glint of sunlight runs along the nicked edge, the blade keeps its shape. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S098",
@@ -1473,7 +1473,7 @@
   "kind": "live",
   "clip": "S099",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on the two leaves of a fortress gate thrown wide open from inside a dark vaulted passage, brisk and energetic pace; dust swirling in the light, the broken gate creaking slightly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in through the dark passage toward the light; the two gate leaves finish swinging open and come to rest, light spreads on the floor. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S100",
@@ -1693,7 +1693,7 @@
   "kind": "live",
   "clip": "S117",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on smoke rising over the palm groves and the opened hilltop fortresses of Khaybar at sunset, grand and unhurried pace; smoke drifting and curling, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow push-in over the valley at sunset; the thin smoke of the campfires rises, torches flicker, tiny distant people walk, the fortress walls and gate stay perfectly still. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S118",
@@ -1705,7 +1705,7 @@
   "kind": "live",
   "clip": "S118",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on small calm cooking fires in an open stone fortress courtyard at dusk, grand and unhurried pace; flames flickering, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in from above into the courtyard; the small cooking fires flicker, the resting men breathe and one of them reaches toward the fire. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S119",
@@ -1717,7 +1717,7 @@
   "kind": "live",
   "clip": "S119",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on small calm cooking fires in an open stone fortress courtyard at dusk, grand and unhurried pace; flames flickering, fine grit trickling from the stones, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow lateral track above the courtyard; the fires flicker lower, dusk light fades gently, the resting men stay seated. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S120",
@@ -1729,7 +1729,7 @@
   "kind": "live",
   "clip": "S120",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on two ranks of tall armoured warriors seen from behind parting to open an empty lane between them, grand and unhurried pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "slow push-in down the empty lane between the two ranks; the men step half a pace aside and stand still, the plain banner at the far end stirs. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  },
  {
   "id": "S121",
@@ -1741,6 +1741,6 @@
   "kind": "live",
   "clip": "S121",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on a warrior seen from behind standing on a fortress wall at sunset holding the dark banner, grand and unhurried pace; banners stirring in the wind, cloth moving in the wind, dust sifting from the wall. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "very slow pull-back; the warrior stands still holding the banner upright on the wall, the cloth waves gently against the sunset, campfire smoke rises far below. One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from walls. Nobody and nothing new enters, everyone keeps his clothes and helmet, all Muslims keep their backs to the camera, no morphing, no shake, no text"
  }
 ]
