@@ -700,21 +700,24 @@
    "image": "I39",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
   },
   {
    "id": "S085",
    "image": "I39",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
   },
   {
    "id": "S086",
    "image": "I39",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
   },
   {
    "id": "S087",
@@ -788,7 +791,8 @@
    "image": "I77",
    "kind_now": "kb3d",
    "class": "light_life",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
   },
   {
    "id": "S097",
@@ -936,7 +940,8 @@
    "image": "I65",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
   },
   {
    "id": "S115",

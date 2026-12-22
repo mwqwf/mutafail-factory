@@ -396,7 +396,7 @@ VIDEO = {
  "S073": "slow pull-back from the warrior; he stands still holding the banner upright, the cloth waves gently, distant palms sway.",
  "S074": "slow push-in past the warrior's shoulder toward the fortress; he keeps looking ahead at it with his back to the camera, the cloth waves gently.",
  "S087": "very slow push-in; the two men stand their ground and the distance between them never changes, the banner cloth stirs, the Muslim warrior lifts his sword point a little.",
- "S088": "slow lateral drift to the left behind the Muslim warrior's shoulder; the two men stand their ground and the distance between them never changes, Marhab raises his shield slightly.",
+ "S088": "slow lateral drift to the left behind the Muslim warrior's shoulder; the two men stand their ground and the distance between them never changes, Marhab lifts his sword a little.",
  "S090": "slow push-in; the two silhouetted duelists circle each other at sword's length, one feint and one parry with clean solid blades, the onlookers stay still.",
  "S091": "static camera; the two silhouetted duelists step toward each other once and stop with raised swords, the onlookers stay still.",
  "S094": "slow push-in; the armoured challenger strides three steps out of the gate and lifts his spear, the lone swordsman ahead waits without moving.",
