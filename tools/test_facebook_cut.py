@@ -73,6 +73,24 @@ class FacebookCut(unittest.TestCase):
         self.assertEqual(o, '1080,1350')
         self.assertIn('نص قصير', open(srt, encoding='utf-8').read())
 
+    @unittest.skipUnless(shutil.which('ffmpeg'), 'ffmpeg')
+    def test_full_stop_falls_at_the_left_end(self):
+        # خيبر 2026-12-22: رُسم السطر من اليسار فوقعت النقطة أول الجملة «.يشتكي عينيه» في كل النسخ السابقة
+        import numpy as np
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
+        sp.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=640x360:r=25:d=2', '-f', 'lavfi', '-i', 'sine=d=2',
+                '-shortest', '-c:v', 'libx264', '-c:a', 'aac', os.path.join(d, 'film.mp4')], check=True)
+        json.dump([{'id': 'd_001', 'text': 'قال لا.'}], open(os.path.join(d, 'blocks.json'), 'w'), ensure_ascii=False)
+        json.dump({'d_001': [0.0, 2.0]}, open(os.path.join(d, 'film_bt.json'), 'w'))
+        tall = fb.run(d)[0]
+        raw = sp.run(['ffmpeg', '-v', 'error', '-ss', '1', '-i', tall, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
+                     check=True, capture_output=True).stdout
+        a = np.frombuffer(raw, np.uint8).reshape(1350, 1080)[1000:] > 150
+        cols = np.where(a.any(0))[0]
+        height = lambda c: np.ptp(np.where(a[:, c].any(1))[0])
+        self.assertLess(height(slice(cols[0], cols[0] + 5)), 12)              # أول ما في اليسار نقطة
+        self.assertGreater(height(slice(cols[-1] - 14, cols[-1] + 1)), 12)    # وأول ما في اليمين حرف
+
 
 if __name__ == '__main__':
     unittest.main()

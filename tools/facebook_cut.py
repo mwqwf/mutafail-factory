@@ -18,6 +18,9 @@ import re
 import subprocess as sp
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import master4k  # noqa: E402
+
 FF = os.environ.get('FFMPEG', 'ffmpeg')
 MAX_WORDS = 8                      # سطرٌ يُقرأ في لمحة على الهاتف
 FONT = os.environ.get('FB_FONT', 'Noto Kufi Arabic')
@@ -178,14 +181,16 @@ def run(proj: str, outdir: str | None = None) -> list:
         return '' if isinstance(mode, int) else ',' + sc
     dur = float(sp.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', film],
                        capture_output=True, text=True).stdout.strip() or 0)
+    lut = master4k.lut(master4k.lift(film)) if dur else ''       # الإضاءة نفسها التي يخرج بها أصل يوتيوب
+    # Encoding=-1: اتجاه السطر من نصه؛ بدونه يُرسم السطر من اليسار فتقع النقطة والنقطتان أول الجملة (خيبر 2026-12-22)
     wide = os.path.join(outdir, 'fb_wide.mp4') if os.environ.get('FB_WIDE') == '1' else None
-    style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38" % FONT
+    style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38,Encoding=-1" % FONT
     if wide:
-        fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2')] + enc(crf) + [wide], env), wide, dur)
+        fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', lut + "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2')] + enc(crf) + [wide], env), wide, dur)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
-    style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50" % FONT
-    fc = ("[0:v]split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
+    style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50,Encoding=-1" % FONT
+    fc = ("[0:v]" + lut + "split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
     fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc[:-3] + small(crf, 'scale=864:1080') + '[v]', '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall, dur)
