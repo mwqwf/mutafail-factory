@@ -42,6 +42,13 @@ class Gate(unittest.TestCase):
         d = Path(tempfile.mkdtemp())
         self.assertFalse(pg.checks(d)[0][1])
 
+    def test_map_label_outside_safe_zone_blocks_early(self):
+        with tempfile.TemporaryDirectory() as d:
+            shot = lambda y: [{"id": "S1", "map": {"focus": [960, 540], "zoom": [1.05], "labels": [{"text": "البصرة", "x": 960, "y": y}]}}]
+            for y, ok in ((500, True), (1010, False)):
+                (Path(d) / "shots.json").write_text(json.dumps(shot(y)), encoding="utf-8")
+                self.assertEqual(pg._map_labels(Path(d))[0], ok)
+
     def test_missing_receipt_fails(self):
         with self.assertRaises(ValueError):
             pg.require(project())

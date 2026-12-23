@@ -25,10 +25,10 @@ MAPS = {
  "M03": "Route of the captive from Shushtar to Medina",
 }
 CARDS = {"C01": "comparison card: the safe-conduct word (sound chain) versus the famous cup of water story"}
-# الإسقاط خطّي (طول/عرض) في إطار 1920×1080: M02 خط الطول 46–50 والعرض 30.2–32.45 ؛ M03 خط الطول 36–56 والعرض 23.8–35.05
+# الإسقاط خطّي (طول/عرض) في إطار 1920×1080: M02 خط الطول 45.4–51.09 والعرض 29.3–32.5 ؛ M03 خط الطول 31–58.4 والعرض 19.6–35.0
 def _cal(l0, l1, b0, b1):
     return (1920 / (l1 - l0), -l0 * 1920 / (l1 - l0), -1080 / (b1 - b0), b1 * 1080 / (b1 - b0))
-CAL = {"M02": _cal(46.0, 50.0, 30.2, 32.45), "M03": _cal(36.0, 56.0, 23.8, 35.05)}
+CAL = {"M02": _cal(45.4, 51.09, 29.3, 32.5), "M03": _cal(31.0, 58.4, 19.6, 35.0)}   # الجنوب أوسع: كل اسم فوق شريط العنوان في التلفاز
 def xy(lon, lat, m):
     ax, bx, ay, by = CAL[m]
     return [round(ax * lon + bx), round(ay * lat + by)]
@@ -43,12 +43,12 @@ MAP_BASE = {
          "towers drawn as small blocks around the pixel position (1060,420) of a 1920x1080 frame, a wide green river curving along its "
          "western and southern foot, a dry defensive ditch on its open eastern side, and one narrow water channel entering under the "
          "wall at pixel (700,600). Muted parchment, ochre and river teal, soft relief shading, dark vignette." + NOTEXT),
- "M02": ("Top-down antique documentary terrain map, equirectangular, covering exactly longitude 46 to 50 east and latitude 30.2 to "
-         "32.45 north: the marshes and lower Tigris on the west, the flat plain of Khuzistan with the Karun river winding down from "
-         "the north, and the first folds of the Zagros mountains in the north-east corner. Muted parchment, ochre and river teal, "
+ "M02": ("Top-down antique documentary terrain map, equirectangular, covering exactly longitude 45.4 to 51.09 east and latitude 29.3 to "
+         "32.5 north: the marshes and lower Tigris on the west, the flat plain of Khuzistan with the Karun river winding down from "
+         "the north, the head of the Persian Gulf at the bottom, and the first folds of the Zagros mountains in the north-east corner. Muted parchment, ochre and river teal, "
          "soft relief shading, dark vignette." + NOTEXT),
- "M03": ("Top-down antique documentary terrain map, equirectangular, covering exactly longitude 36 to 56 east and latitude 23.8 to "
-         "35.05 north: the Red Sea coast at the south-west corner, the wide deserts of Arabia across the middle, the Tigris and "
+ "M03": ("Top-down antique documentary terrain map, equirectangular, covering exactly longitude 31 to 58.4 east and latitude 19.6 to "
+         "35.0 north: the Red Sea on the south-west, the wide deserts of Arabia across the middle, the Tigris and "
          "Euphrates running to the head of the Persian Gulf, and the Zagros range in the north-east. Muted parchment, warm sand and "
          "slate tones, soft relief shading, dark vignette." + NOTEXT),
 }
@@ -60,14 +60,14 @@ def route(name, pts, colour):
 MAP_SPEC = {
  "M01": {"engine": "remotion", "focus": CITY["مدخل الماء"], "tilt": 24, "zoom": [1.05, 1.25],
          "layers": [{"file": "map/M01_water.png", "kind": "arrow", "tail": [420, 760], "word": "يدخلها", "dur": 1.6}],
-         "labels": [{"text": "تستر", "x": 1060, "y": 330}, {"text": "مدخل الماء", "x": 640, "y": 690, "word": "سورها"}]},
- "M02": {"engine": "remotion", "focus": P2["الأهواز"], "tilt": 24, "zoom": [1.05, 1.12],
+         "labels": [{"text": "تستر", "x": 1060, "y": 330}, {"text": "مدخل الماء", "x": 640, "y": 672, "word": "سورها"}]},
+ "M02": {"engine": "remotion", "focus": P2["الأهواز"], "tilt": 24, "zoom": [1.03, 1.08],
          "layers": [{"file": "map/M02_march.png", "kind": "arrow", "tail": P2["البصرة"], "word": "فسار", "dur": 1.8}],
-         "labels": [{"text": n, "x": P2[n][0] + (110 if n != "تستر" else 0), "y": P2[n][1] - 50, **({"word": "بالناس"} if n == "تستر" else {})}
+         "labels": [{"text": n, "x": P2[n][0] + (110 if n != "تستر" else 140), "y": P2[n][1] - (50 if n != "تستر" else 5), **({"word": "بالناس"} if n == "تستر" else {})}
                     for n in P2]},
- "M03": {"engine": "remotion", "focus": [960, 600], "tilt": 24, "zoom": [1.05, 1.1],
+ "M03": {"engine": "remotion", "focus": [960, 600], "tilt": 24, "zoom": [1.03, 1.08],
          "layers": [{"file": "map/M03_captive.png", "kind": "arrow", "tail": P3["تستر"], "word": "وبعثه", "dur": 2.4}],
-         "labels": [{"text": "تستر", "x": P3["تستر"][0], "y": P3["تستر"][1] - 50}, {"text": "المدينة", "x": P3["المدينة"][0] + 30, "y": P3["المدينة"][1] - 55, "word": "المدينة"}]},
+         "labels": [{"text": "تستر", "x": P3["تستر"][0] + 85, "y": P3["تستر"][1] - 30}, {"text": "المدينة", "x": P3["المدينة"][0] + 30, "y": P3["المدينة"][1] - 62, "word": "المدينة"}]},
 }
 ASSET_ITEMS = [{"file": "images/%s.jpg" % k, "size": [3344, 1882], "prompt": v} for k, v in MAP_BASE.items()] + [
  {"file": "map/M01_water.png", "size": [1920, 1080], "prompt": route("M01.jpg", [[420, 760], [560, 690], [700, 600]], "pale river blue")},
@@ -247,8 +247,9 @@ CHATGPT = {
       "behind in the centre with one arm flung out as a barrier; on the left a tall man in a patched wool cloak seen from behind with a "
       "drawn straight sword; on the right the crowned Persian captive kneeling, face visible and terrified. Shaft of light, dust. Put "
       "this exact Arabic text on one line at the top: «من يشهد له؟». " + TAIL,
- "c": "Using the attached film still images/I42.jpg, make a YouTube thumbnail, 1920x1080, 16:9. In the dark blue left foreground a man "
-      "in wet white clothes seen from behind grips a short dagger low; one step beyond him, through a bright golden doorway, the crowned "
+ "c": "Using the attached film still images/I42.jpg, make a YouTube thumbnail, 1920x1080, 16:9. In the dark blue left foreground a "
+      "broad-shouldered bearded man with short hair, seen from behind and cropped at the waist, in a plain loose rough wool tunic with a "
+      "leather belt (no cloak, no flowing or draped cloth), grips a short dagger low; one step beyond him, through a bright golden doorway, the crowned "
       "Persian governor sits drinking from a silver cup, unaware. Strong blue against gold contrast. Put this exact Arabic text on one "
       "line at the upper left: «خطوة واحدة». " + TAIL,
 }

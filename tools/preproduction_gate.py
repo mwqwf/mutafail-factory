@@ -248,6 +248,16 @@ def _montage_assets(root: Path) -> tuple[bool, str]:
     return (not errs, "\n".join(errs[:12]) or "كل بطاقة وخريطة لها أمر صناعة")
 
 
+def _map_labels(root: Path) -> tuple[bool, str]:
+    """أسماء الخرائط داخل المنطقة الآمنة من مواضعها وحدها (الهرمزان 2026-12-23: عُرف خروجها بعد وصول الخرائط)."""
+    import film_checks
+    import media4k_guard
+    p = root / "shots.json"
+    shots = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else []
+    errs = media4k_guard.evaluate_layout({"elements": film_checks.map_labels(shots)}, 0)
+    return not errs, "\n".join("⛔ " + e for e in errs) or "أسماء الخرائط داخل المنطقة الآمنة"
+
+
 def _fp_cards(root: Path) -> tuple[bool, str]:
     if not all((root / n).exists() for n in ("fingerprint.json", "shots.json", "blocks.json")):
         return True, "لا بصمة أو لا لقطات بعد"
@@ -295,6 +305,7 @@ def checks(root: Path) -> list[tuple[str, bool, str]]:
     out.append(("asset_uniqueness_guard", *_run([HERE / "asset_uniqueness_guard.py", root, "--stage", "prompts"])))
     # أمر المالك 2026-12-19: ورقة المؤثّرات بقواعد كلّ حدث، وتمايز افتتاحها عن الأفلام السابقة، قبل أيّ توليد لا عند المونتاج
     if (root / "blocks.json").exists():
+        out.append(("map_labels", *_map_labels(root)))
         out.append(("sfx_cues", *_run([HERE / "sfx_cues.py", "lint", root, "--no-library"])))  # المكتبة شرط المونتاج
         out.append(("sfx_opening", *_run([HERE / "sfx_opening.py", "check", root, "--slug", os.environ.get("SLUG") or root.name])))
     # أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في قناة المعارك (القناة من سجل استلام العمل)

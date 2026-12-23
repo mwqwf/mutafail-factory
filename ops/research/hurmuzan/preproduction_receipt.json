@@ -3,7 +3,7 @@
     "script.md": "342923ea1d6bb5dabc3fac9c2d9027bee6c9ecd6a9b11ccf58e6e08c4c285364",
     "blocks.json": "1ed68374253f85ed16a910e26c549786144d7a326dd98ceaad70c373cdc7384f",
     "publish.json": "f9cebb1785e870063fc419f7e6c9a4bac5b149fa9f30b80e18d5c8e6051e7a84",
-    "thumbs.json": "32617a314b6f3550f54b28938a76b27d6b982d8bd1a42e492bbc398e41e1a58d",
+    "thumbs.json": "459d52fd3dcaa706235cdcf57f089634e740ce96feb4a7a4fae7cd5658c59a47",
     "titles.json": "7d1a7772ac3295ec10ce71de02e9bae84f7843aa72f7ed1e59ad611b94578703",
     "lexical_review.json": "b4381d213eedd985aa555f54222e251df2bf60716bc5da8ad00775e5730e9225",
     "meta.md": "0a06a110a41ac768cbd4c2c9e9bcb058e1a0891e9f7b09333f1aa50c8083c34c",
@@ -14,14 +14,14 @@
     "queue_items.json": "7bd2ac092bffa51587a9e45347aefd63122a46fdee520f3affcf906124f3bc00",
     "routed_assets.json": "acbbc25aa033e9dfb020ea002479d3d3d63aa7c2e1e593948a452befbe0ce485",
     "shotlist.json": "e9eaac4a2e215f94b1bb1aa529e24c9ef57887680dd4e42b54fd0c53c26a0890",
-    "shots.json": "3870a4e573d6e6d953511c1a2f2dc4669539fc7729873a919cd85de0f361d57a",
+    "shots.json": "6f8ed72a7f133bcb9e34065f95978b810447bf20166b24d7f3cfd49d28752196",
     "style_bible.json": "8efba9e2a286ab0ce252074a5b00a873ba43563a0b11a075546d154636a0963d",
     "claims.json": "a99acc44f95e3d3ef8d01e4c76a8274a21495a3a2ed3c74b65af19c7b1989669",
     "sfx_cues.json": "2cc259b59f5a75fc8e26203a137fad2de1856de39a9e638061fd31cdcf7f475a",
     "late_guards.json": "de8dae4227786d6c9286c30e2864ddbe1c71367660155100f3a078fa505da8ba"
   },
   "tools": {
-    "preproduction_gate.py": "b08db2719cf1d0eb491db5ec8f93b8e9c2e9e732315d0fb2401942fe987c06ec",
+    "preproduction_gate.py": "872aebcf918c820fda1e1af53d28894fe94bdc6553af606b4457d0e842fa1056",
     "lexical_guard.py": "81ce36dc4a3b20add1c4a681930c452d6589b712aa2000371a134a174f643095",
     "data/lexical_rules.json": "e0083511dc2dcb6cd882dc1d41ed33e8b16c5bba2f5812ad8abfd7dc6cfc6500",
     "text_gate.py": "819333ceebeb2d5048b09b9722d9c3c8c2ca2aefee6f672253364f20c2b68369",
@@ -80,6 +80,7 @@
     "honorifics_spoken_script": true,
     "queue_contract_guard": true,
     "asset_uniqueness_guard": true,
+    "map_labels": true,
     "sfx_cues": true,
     "sfx_opening": true,
     "reels_lock": true,
@@ -94,5 +95,5 @@
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-23T10:01:54+00:00"
+  "at": "2026-12-23T10:10:43+00:00"
 }

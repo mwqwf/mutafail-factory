@@ -78,11 +78,9 @@ def ink_height(im) -> int:
     return min(runs) if runs else 0
 
 
-def layout(proj, shots, texts, wt_of, sp_, duration: float) -> dict:
-    """مربع كل كتابة وبطاقة وشعار في إطار 3840×2160، من عناصر الرسم نفسها."""
-    import kinetic
-    x, y, d = LOGO
-    els = [{"id": "logo", "kind": "logo", "box": [x * 2, y * 2, d * 2, d * 2]}]
+def map_labels(shots) -> list:
+    """مربعات أسماء الخرائط من مواضعها في shots.json وحدها، فتُقاس قبل الإنتاج (launch_check) لا بعد الصوت."""
+    els = []
     for s in shots:
         if s.get("map"):
             m = s["map"]
@@ -94,6 +92,15 @@ def layout(proj, shots, texts, wt_of, sp_, duration: float) -> dict:
                     w, h = 27 * len(lb["text"]) + 60, 96          # عرض تقديري محتاط لخط 52
                     els.append({"id": "%s:%s:%.2f" % (s["id"], lb["text"], z), "kind": "text", "text_height_px": 104,
                                 "box": [round((cx - w / 2) * 2), round((cy - h / 2) * 2), w * 2, h * 2]})
+    return els
+
+
+def layout(proj, shots, texts, wt_of, sp_, duration: float) -> dict:
+    """مربع كل كتابة وبطاقة وشعار في إطار 3840×2160، من عناصر الرسم نفسها."""
+    import kinetic
+    x, y, d = LOGO
+    els = [{"id": "logo", "kind": "logo", "box": [x * 2, y * 2, d * 2, d * 2]}] + map_labels(shots)
+    for s in shots:
         if not kinetic.has_fx(s):
             continue
         for n, e in enumerate(kinetic.shot_els(str(proj), s, wt_of(s), sp_[s["id"]], texts)[0]):
