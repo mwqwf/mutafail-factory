@@ -11,7 +11,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.9
+   "gain_db": -0.9,
+   "dur": 5.56,
+   "onsets": [
+    0.43,
+    1.4,
+    2.56,
+    3.65,
+    4.94
+   ]
   },
   "arrows_2.ogg": {
    "file": "arrows_2.ogg",
@@ -23,7 +31,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.4
+   "gain_db": 0.4,
+   "dur": 10.54,
+   "onsets": [
+    1.82,
+    3.55,
+    5.28,
+    7.08,
+    8.83
+   ]
   },
   "arrows_3.ogg": {
    "file": "arrows_3.ogg",
@@ -35,7 +51,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.3
+   "gain_db": 4.3,
+   "dur": 16.56,
+   "onsets": [
+    0.0,
+    16.12
+   ]
   },
   "arrows_4.ogg": {
    "file": "arrows_4.ogg",
@@ -47,7 +68,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 7.4
+   "gain_db": 7.4,
+   "dur": 0.92,
+   "onsets": [
+    0.2
+   ]
   },
   "banner_1.ogg": {
    "file": "banner_1.ogg",
@@ -59,7 +84,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.8
+   "gain_db": 2.8,
+   "dur": 30.0,
+   "onsets": [
+    7.4,
+    9.05,
+    10.19,
+    13.62,
+    16.3,
+    18.18
+   ]
   },
   "banner_2.ogg": {
    "file": "banner_2.ogg",
@@ -71,7 +105,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.4
+   "gain_db": 3.4,
+   "dur": 30.0,
+   "onsets": [
+    3.77,
+    4.87,
+    5.96,
+    10.15,
+    11.76,
+    12.75
+   ]
   },
   "battle_1.ogg": {
    "file": "battle_1.ogg",
@@ -83,7 +126,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -3.1
+   "gain_db": -3.1,
+   "dur": 5.42,
+   "onsets": [
+    1.29
+   ]
   },
   "battle_2.ogg": {
    "file": "battle_2.ogg",
@@ -95,7 +142,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.2
+   "gain_db": -1.2,
+   "dur": 10.12,
+   "onsets": [
+    0.0,
+    1.01,
+    1.97,
+    3.07,
+    4.59,
+    6.21
+   ]
   },
   "birds_1.ogg": {
    "file": "birds_1.ogg",
@@ -107,7 +163,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.9
+   "gain_db": 4.9,
+   "dur": 30.0,
+   "onsets": [
+    7.45,
+    9.19,
+    10.83,
+    17.14,
+    18.72,
+    23.49
+   ]
   },
   "birds_2.ogg": {
    "file": "birds_2.ogg",
@@ -119,7 +184,15 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    9.94,
+    16.03,
+    19.25,
+    26.99,
+    27.95
+   ]
   },
   "birds_3.ogg": {
    "file": "birds_3.ogg",
@@ -131,7 +204,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.7
+   "gain_db": 10.7,
+   "dur": 30.0,
+   "onsets": [
+    1.72,
+    19.64,
+    21.18,
+    23.45
+   ]
   },
   "birds_4.ogg": {
    "file": "birds_4.ogg",
@@ -143,7 +223,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 6.8
+   "gain_db": 6.8,
+   "dur": 30.0,
+   "onsets": [
+    5.98,
+    7.08,
+    8.82,
+    11.45,
+    16.73,
+    19.71
+   ]
   },
   "boom_1.ogg": {
    "file": "boom_1.ogg",
@@ -155,7 +244,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.5
+   "gain_db": 0.5,
+   "dur": 4.5,
+   "onsets": [
+    0.0
+   ]
   },
   "boom_2.ogg": {
    "file": "boom_2.ogg",
@@ -167,7 +260,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.0
+   "gain_db": -2.0,
+   "dur": 6.0,
+   "onsets": [
+    0.0,
+    0.93
+   ]
   },
   "boom_3.ogg": {
    "file": "boom_3.ogg",
@@ -179,7 +277,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.3
+   "gain_db": 2.3,
+   "dur": 3.5,
+   "onsets": [
+    0.0,
+    0.87
+   ]
   },
   "boom_4.ogg": {
    "file": "boom_4.ogg",
@@ -191,7 +294,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.9
+   "gain_db": -0.9,
+   "dur": 5.0,
+   "onsets": [
+    0.0
+   ]
   },
   "boom_5.ogg": {
    "file": "boom_5.ogg",
@@ -203,7 +310,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.7
+   "gain_db": -3.7,
+   "dur": 4.34,
+   "onsets": [
+    0.96
+   ]
   },
   "boom_6.ogg": {
    "file": "boom_6.ogg",
@@ -215,7 +326,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.0
+   "gain_db": -8.0,
+   "dur": 4.65,
+   "onsets": [
+    1.21
+   ]
   },
   "boom_7.ogg": {
    "file": "boom_7.ogg",
@@ -227,7 +342,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.6
+   "gain_db": -8.6,
+   "dur": 4.97,
+   "onsets": [
+    0.86
+   ]
   },
   "breath_1.ogg": {
    "file": "breath_1.ogg",
@@ -239,7 +358,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.2
+   "gain_db": 5.2,
+   "dur": 21.0,
+   "onsets": [
+    0.14,
+    1.14,
+    2.06,
+    3.03,
+    3.91,
+    4.86
+   ]
   },
   "camels_1.ogg": {
    "file": "camels_1.ogg",
@@ -251,7 +379,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.3
+   "gain_db": 4.3,
+   "dur": 23.0,
+   "onsets": [
+    0.08,
+    1.3,
+    2.24,
+    3.12,
+    4.04,
+    4.94
+   ]
   },
   "camels_2.ogg": {
    "file": "camels_2.ogg",
@@ -263,7 +400,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.3
+   "gain_db": 1.3,
+   "dur": 27.0,
+   "onsets": [
+    2.64,
+    3.58,
+    8.96,
+    10.13,
+    14.57,
+    15.54
+   ]
   },
   "camels_3.ogg": {
    "file": "camels_3.ogg",
@@ -275,7 +421,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.0
+   "gain_db": 0.0,
+   "dur": 14.75,
+   "onsets": [
+    0.36,
+    1.27,
+    2.17,
+    5.57,
+    6.56,
+    7.45
+   ]
   },
   "chains_1.ogg": {
    "file": "chains_1.ogg",
@@ -287,7 +442,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.1
+   "gain_db": -0.1,
+   "dur": 12.11,
+   "onsets": [
+    5.2,
+    8.78
+   ]
   },
   "chains_2.ogg": {
    "file": "chains_2.ogg",
@@ -299,7 +459,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 12.6
+   "gain_db": 12.6,
+   "dur": 4.39,
+   "onsets": [
+    1.19
+   ]
   },
   "collapse_1.ogg": {
    "file": "collapse_1.ogg",
@@ -311,7 +475,15 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.1
+   "gain_db": -2.1,
+   "dur": 27.49,
+   "onsets": [
+    14.25,
+    19.06,
+    22.42,
+    23.32,
+    25.76
+   ]
   },
   "collapse_2.ogg": {
    "file": "collapse_2.ogg",
@@ -323,7 +495,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.4
+   "gain_db": -1.4,
+   "dur": 24.0,
+   "onsets": [
+    1.86,
+    2.76,
+    3.8,
+    5.07,
+    6.29,
+    7.98
+   ]
   },
   "crowd_1.ogg": {
    "file": "crowd_1.ogg",
@@ -335,7 +516,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.9
+   "gain_db": 4.9,
+   "dur": 22.77,
+   "onsets": [
+    2.73,
+    3.63,
+    4.89,
+    6.06,
+    7.22,
+    8.13
+   ]
   },
   "crowd_2.ogg": {
    "file": "crowd_2.ogg",
@@ -347,7 +537,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.3
+   "gain_db": 4.3,
+   "dur": 12.49,
+   "onsets": [
+    0.14,
+    2.01,
+    4.6,
+    5.57,
+    6.77,
+    7.63
+   ]
   },
   "crowd_3.ogg": {
    "file": "crowd_3.ogg",
@@ -359,7 +558,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.3
+   "gain_db": 1.3,
+   "dur": 24.22,
+   "onsets": [
+    0.15,
+    1.1,
+    1.99,
+    2.98,
+    4.17,
+    5.14
+   ]
   },
   "debris_1.ogg": {
    "file": "debris_1.ogg",
@@ -371,7 +579,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 23.2
+   "gain_db": 23.2,
+   "dur": 23.9,
+   "onsets": [
+    1.07,
+    4.91,
+    8.45,
+    10.15,
+    11.96,
+    13.77
+   ]
   },
   "debris_2.ogg": {
    "file": "debris_2.ogg",
@@ -383,7 +600,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.2
+   "gain_db": 6.2,
+   "dur": 6.56,
+   "onsets": [
+    0.13,
+    1.42,
+    4.17,
+    5.37
+   ]
   },
   "eagle_1.ogg": {
    "file": "eagle_1.ogg",
@@ -395,7 +619,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.4
+   "gain_db": 8.4,
+   "dur": 2.14,
+   "onsets": [
+    0.29,
+    1.56
+   ]
   },
   "eagle_2.ogg": {
    "file": "eagle_2.ogg",
@@ -407,7 +636,12 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -6.8
+   "gain_db": -6.8,
+   "dur": 1.45,
+   "onsets": [
+    0.0,
+    0.97
+   ]
   },
   "eagle_3.ogg": {
    "file": "eagle_3.ogg",
@@ -419,7 +653,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.5
+   "gain_db": 8.5,
+   "dur": 16.33,
+   "onsets": [
+    0.18,
+    2.06,
+    2.94,
+    3.86,
+    4.81,
+    5.72
+   ]
   },
   "eagle_4.ogg": {
    "file": "eagle_4.ogg",
@@ -431,7 +674,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 6.4
+   "gain_db": 6.4,
+   "dur": 9.87,
+   "onsets": [
+    0.05,
+    1.1,
+    2.0,
+    3.52,
+    4.55,
+    5.6
+   ]
   },
   "elephants_1.ogg": {
    "file": "elephants_1.ogg",
@@ -443,7 +695,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.4
+   "gain_db": 4.4,
+   "dur": 22.4,
+   "onsets": [
+    0.21,
+    1.12,
+    3.55,
+    4.58,
+    7.42,
+    8.39
+   ]
   },
   "elephants_2.ogg": {
    "file": "elephants_2.ogg",
@@ -455,7 +716,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -6.1
+   "gain_db": -6.1,
+   "dur": 7.8,
+   "onsets": [
+    0.0,
+    4.94,
+    6.53
+   ]
   },
   "fire_1.ogg": {
    "file": "fire_1.ogg",
@@ -467,7 +734,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 11.9
+   "gain_db": 11.9,
+   "dur": 27.88,
+   "onsets": [
+    7.46,
+    12.2,
+    13.62
+   ]
   },
   "fire_2.ogg": {
    "file": "fire_2.ogg",
@@ -479,7 +752,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.7
+   "gain_db": 13.7,
+   "dur": 9.63,
+   "onsets": [
+    0.42,
+    2.0,
+    2.89,
+    3.8,
+    4.73,
+    5.83
+   ]
   },
   "fire_3.ogg": {
    "file": "fire_3.ogg",
@@ -491,7 +773,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.2
+   "gain_db": 14.2,
+   "dur": 24.5,
+   "onsets": [
+    0.84,
+    5.27,
+    6.27,
+    11.38,
+    14.47,
+    16.94
+   ]
   },
   "fire_4.ogg": {
    "file": "fire_4.ogg",
@@ -503,7 +794,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 25.93,
+   "onsets": [
+    0.0,
+    1.28,
+    2.29,
+    5.75,
+    6.73,
+    7.74
+   ]
   },
   "fire_5.ogg": {
    "file": "fire_5.ogg",
@@ -515,7 +815,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 21.7
+   "gain_db": 21.7,
+   "dur": 22.06,
+   "onsets": [
+    5.81,
+    9.99,
+    11.98,
+    19.9
+   ]
   },
   "fire_6.ogg": {
    "file": "fire_6.ogg",
@@ -527,7 +834,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.0
+   "gain_db": 20.0,
+   "dur": 8.57,
+   "onsets": [
+    0.2,
+    1.94,
+    8.34
+   ]
   },
   "fire_7.ogg": {
    "file": "fire_7.ogg",
@@ -539,7 +852,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.9
+   "gain_db": 14.9,
+   "dur": 28.14,
+   "onsets": [
+    16.02,
+    17.23,
+    23.49
+   ]
   },
   "footsteps_1.ogg": {
    "file": "footsteps_1.ogg",
@@ -551,7 +870,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    0.06,
+    1.1,
+    2.31,
+    3.77,
+    4.84,
+    5.93
+   ]
   },
   "footsteps_10.ogg": {
    "file": "footsteps_10.ogg",
@@ -563,7 +891,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.6
+   "gain_db": 6.6,
+   "dur": 12.51,
+   "onsets": [
+    0.0,
+    2.34,
+    3.98,
+    6.16,
+    11.71
+   ]
   },
   "footsteps_11.ogg": {
    "file": "footsteps_11.ogg",
@@ -575,7 +911,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 19.6
+   "gain_db": 19.6,
+   "dur": 21.63,
+   "onsets": [
+    1.41,
+    4.08,
+    5.91,
+    7.36,
+    11.42,
+    15.18
+   ]
   },
   "footsteps_12.ogg": {
    "file": "footsteps_12.ogg",
@@ -587,7 +932,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.6
+   "gain_db": 2.6,
+   "dur": 11.0,
+   "onsets": [
+    0.98,
+    1.91,
+    2.82,
+    4.45,
+    5.52,
+    6.6
+   ]
   },
   "footsteps_2.ogg": {
    "file": "footsteps_2.ogg",
@@ -599,7 +953,14 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.7
+   "gain_db": 3.7,
+   "dur": 30.0,
+   "onsets": [
+    13.07,
+    16.08,
+    17.03,
+    20.23
+   ]
   },
   "footsteps_3.ogg": {
    "file": "footsteps_3.ogg",
@@ -611,7 +972,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 15.6
+   "gain_db": 15.6,
+   "dur": 30.0,
+   "onsets": [
+    3.36,
+    5.72,
+    6.69,
+    9.78,
+    10.8,
+    11.98
+   ]
   },
   "footsteps_4.ogg": {
    "file": "footsteps_4.ogg",
@@ -623,7 +993,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.2
+   "gain_db": 10.2,
+   "dur": 13.24,
+   "onsets": [
+    1.05,
+    3.0,
+    5.48,
+    6.49,
+    8.61
+   ]
   },
   "footsteps_5.ogg": {
    "file": "footsteps_5.ogg",
@@ -635,7 +1013,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.8
+   "gain_db": 14.8,
+   "dur": 18.0,
+   "onsets": [
+    1.74,
+    3.58,
+    5.36,
+    7.71,
+    9.35,
+    10.29
+   ]
   },
   "footsteps_6.ogg": {
    "file": "footsteps_6.ogg",
@@ -647,7 +1034,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 9.2
+   "gain_db": 9.2,
+   "dur": 20.26,
+   "onsets": [
+    2.22,
+    3.24,
+    4.22,
+    5.25,
+    6.61,
+    7.53
+   ]
   },
   "footsteps_7.ogg": {
    "file": "footsteps_7.ogg",
@@ -659,7 +1055,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.2
+   "gain_db": 6.2,
+   "dur": 4.41,
+   "onsets": [
+    0.26,
+    1.49,
+    2.99,
+    4.18
+   ]
   },
   "footsteps_8.ogg": {
    "file": "footsteps_8.ogg",
@@ -671,7 +1074,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 18.12,
+   "onsets": [
+    0.38,
+    1.35,
+    2.63,
+    3.78,
+    4.79,
+    5.93
+   ]
   },
   "footsteps_9.ogg": {
    "file": "footsteps_9.ogg",
@@ -683,7 +1095,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 18.9
+   "gain_db": 18.9,
+   "dur": 9.15,
+   "onsets": [
+    0.0,
+    1.13,
+    2.26,
+    3.26,
+    4.22,
+    5.32
+   ]
   },
   "gate_1.ogg": {
    "file": "gate_1.ogg",
@@ -695,7 +1116,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 17.3
+   "gain_db": 17.3,
+   "dur": 7.81,
+   "onsets": [
+    0.7
+   ]
   },
   "gate_2.ogg": {
    "file": "gate_2.ogg",
@@ -707,7 +1132,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.2
+   "gain_db": -9.2,
+   "dur": 3.91,
+   "onsets": [
+    2.97
+   ]
   },
   "gate_3.ogg": {
    "file": "gate_3.ogg",
@@ -719,7 +1148,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 12.0
+   "gain_db": 12.0,
+   "dur": 6.83,
+   "onsets": [
+    1.63,
+    6.2
+   ]
   },
   "gate_4.ogg": {
    "file": "gate_4.ogg",
@@ -731,7 +1165,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.9
+   "gain_db": -2.9,
+   "dur": 5.1,
+   "onsets": [
+    0.76,
+    4.33
+   ]
   },
   "gate_5.ogg": {
    "file": "gate_5.ogg",
@@ -743,7 +1182,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.8
+   "gain_db": 6.8,
+   "dur": 20.9,
+   "onsets": [
+    8.33
+   ]
   },
   "groan_1.ogg": {
    "file": "groan_1.ogg",
@@ -755,7 +1198,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.4
+   "gain_db": -0.4,
+   "dur": 2.01,
+   "onsets": [
+    0.05,
+    1.09
+   ]
   },
   "groan_2.ogg": {
    "file": "groan_2.ogg",
@@ -767,7 +1215,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.8
+   "gain_db": -8.8,
+   "dur": 8.18,
+   "onsets": [
+    1.18
+   ]
   },
   "heartbeat_1.ogg": {
    "file": "heartbeat_1.ogg",
@@ -779,7 +1231,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.8
+   "gain_db": 0.8,
+   "dur": 14.63,
+   "onsets": [
+    0.0,
+    2.49,
+    5.01,
+    7.57,
+    10.13,
+    12.63
+   ]
   },
   "heartbeat_2.ogg": {
    "file": "heartbeat_2.ogg",
@@ -791,7 +1252,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.3
+   "gain_db": -9.3,
+   "dur": 16.0,
+   "onsets": [
+    1.44,
+    2.41,
+    3.37,
+    4.34,
+    5.3,
+    7.0
+   ]
   },
   "heartbeat_3.ogg": {
    "file": "heartbeat_3.ogg",
@@ -803,7 +1273,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.1
+   "gain_db": -4.1,
+   "dur": 28.24,
+   "onsets": [
+    5.82,
+    6.95,
+    8.19,
+    9.13,
+    10.16,
+    11.29
+   ]
   },
   "heartbeat_4.ogg": {
    "file": "heartbeat_4.ogg",
@@ -815,7 +1294,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.0
+   "gain_db": -3.0,
+   "dur": 3.75,
+   "onsets": [
+    0.14,
+    1.68,
+    2.71
+   ]
   },
   "hooves_1.ogg": {
    "file": "hooves_1.ogg",
@@ -827,7 +1312,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.0
+   "gain_db": 8.0,
+   "dur": 22.0,
+   "onsets": [
+    0.18,
+    1.26,
+    2.69,
+    3.79,
+    4.8,
+    5.86
+   ]
   },
   "hooves_2.ogg": {
    "file": "hooves_2.ogg",
@@ -839,7 +1333,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.1
+   "gain_db": -1.1,
+   "dur": 30.0,
+   "onsets": [
+    1.99,
+    3.52,
+    4.75,
+    6.42,
+    7.65,
+    9.18
+   ]
   },
   "hooves_3.ogg": {
    "file": "hooves_3.ogg",
@@ -851,7 +1354,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 9.2
+   "gain_db": 9.2,
+   "dur": 5.76,
+   "onsets": [
+    0.68,
+    1.79,
+    2.92,
+    4.1,
+    5.32
+   ]
   },
   "hooves_4.ogg": {
    "file": "hooves_4.ogg",
@@ -863,7 +1374,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -5.6
+   "gain_db": -5.6,
+   "dur": 9.34,
+   "onsets": [
+    0.57,
+    1.6,
+    2.57,
+    3.64,
+    4.55,
+    5.45
+   ]
   },
   "hooves_5.ogg": {
    "file": "hooves_5.ogg",
@@ -875,7 +1395,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.2
+   "gain_db": 4.2,
+   "dur": 18.45,
+   "onsets": [
+    0.49,
+    1.44,
+    6.11,
+    7.27,
+    8.23,
+    10.0
+   ]
   },
   "hooves_6.ogg": {
    "file": "hooves_6.ogg",
@@ -887,7 +1416,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.9
+   "gain_db": 13.9,
+   "dur": 18.82,
+   "onsets": [
+    8.97
+   ]
   },
   "hooves_7.ogg": {
    "file": "hooves_7.ogg",
@@ -899,7 +1432,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.1
+   "gain_db": 4.1,
+   "dur": 16.48,
+   "onsets": [
+    5.97,
+    7.03,
+    8.1,
+    9.02,
+    10.32
+   ]
   },
   "horses_1.ogg": {
    "file": "horses_1.ogg",
@@ -911,7 +1452,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.2
+   "gain_db": 0.2,
+   "dur": 11.17,
+   "onsets": [
+    0.0,
+    0.99,
+    1.96,
+    3.09,
+    4.0,
+    4.97
+   ]
   },
   "horses_10.ogg": {
    "file": "horses_10.ogg",
@@ -923,7 +1473,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.2
+   "gain_db": -3.2,
+   "dur": 6.89,
+   "onsets": [
+    2.43,
+    3.92
+   ]
   },
   "horses_11.ogg": {
    "file": "horses_11.ogg",
@@ -935,7 +1490,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.2
+   "gain_db": -9.2,
+   "dur": 2.19,
+   "onsets": [
+    0.17
+   ]
   },
   "horses_12.ogg": {
    "file": "horses_12.ogg",
@@ -947,7 +1506,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.4
+   "gain_db": 13.4,
+   "dur": 11.6,
+   "onsets": [
+    4.93,
+    9.42
+   ]
   },
   "horses_2.ogg": {
    "file": "horses_2.ogg",
@@ -959,7 +1523,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.3
+   "gain_db": -4.3,
+   "dur": 25.1,
+   "onsets": [
+    7.06,
+    8.08,
+    9.12
+   ]
   },
   "horses_3.ogg": {
    "file": "horses_3.ogg",
@@ -971,7 +1541,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.4
+   "gain_db": -1.4,
+   "dur": 13.37,
+   "onsets": [
+    0.38,
+    2.69,
+    3.99,
+    5.21,
+    6.79,
+    8.0
+   ]
   },
   "horses_4.ogg": {
    "file": "horses_4.ogg",
@@ -983,7 +1562,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.4
+   "gain_db": 3.4,
+   "dur": 12.75,
+   "onsets": [
+    5.16,
+    6.13
+   ]
   },
   "horses_5.ogg": {
    "file": "horses_5.ogg",
@@ -995,7 +1579,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -10.6
+   "gain_db": -10.6,
+   "dur": 2.28,
+   "onsets": [
+    0.46
+   ]
   },
   "horses_6.ogg": {
    "file": "horses_6.ogg",
@@ -1007,7 +1595,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.3
+   "gain_db": -3.3,
+   "dur": 10.03,
+   "onsets": [
+    0.33,
+    1.28,
+    3.42,
+    5.04
+   ]
   },
   "horses_7.ogg": {
    "file": "horses_7.ogg",
@@ -1019,7 +1614,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.4
+   "gain_db": -1.4,
+   "dur": 2.07,
+   "onsets": [
+    0.08,
+    1.03
+   ]
   },
   "horses_8.ogg": {
    "file": "horses_8.ogg",
@@ -1031,7 +1631,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -5.8
+   "gain_db": -5.8,
+   "dur": 10.95,
+   "onsets": [
+    0.44,
+    5.24,
+    9.11
+   ]
   },
   "horses_9.ogg": {
    "file": "horses_9.ogg",
@@ -1043,7 +1649,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.6
+   "gain_db": 4.6,
+   "dur": 1.47,
+   "onsets": [
+    0.44
+   ]
   },
   "horsesnort_1.ogg": {
    "file": "horsesnort_1.ogg",
@@ -1055,7 +1665,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 10.0,
+   "onsets": [
+    0.34,
+    1.82,
+    5.13,
+    7.79,
+    9.39
+   ]
   },
   "horsesnort_2.ogg": {
    "file": "horsesnort_2.ogg",
@@ -1067,7 +1685,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 22.7
+   "gain_db": 22.7,
+   "dur": 3.02,
+   "onsets": [
+    0.55,
+    1.88
+   ]
   },
   "horsesnort_3.ogg": {
    "file": "horsesnort_3.ogg",
@@ -1079,7 +1702,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.5
+   "gain_db": 5.5,
+   "dur": 2.5,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_1.ogg": {
    "file": "impact_1.ogg",
@@ -1091,7 +1718,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.8
+   "gain_db": 2.8,
+   "dur": 0.9,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_2.ogg": {
    "file": "impact_2.ogg",
@@ -1103,7 +1734,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.6
+   "gain_db": 2.6,
+   "dur": 1.2,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_3.ogg": {
    "file": "impact_3.ogg",
@@ -1115,7 +1750,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.7
+   "gain_db": 1.7,
+   "dur": 0.7,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_4.ogg": {
    "file": "impact_4.ogg",
@@ -1127,7 +1766,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.4
+   "gain_db": 5.4,
+   "dur": 1.5,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_5.ogg": {
    "file": "impact_5.ogg",
@@ -1139,7 +1782,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.5
+   "gain_db": -4.5,
+   "dur": 1.72,
+   "onsets": [
+    0.0
+   ]
   },
   "leather_1.ogg": {
    "file": "leather_1.ogg",
@@ -1151,7 +1798,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.4
+   "gain_db": -4.4,
+   "dur": 20.0,
+   "onsets": [
+    0.23,
+    1.17,
+    2.35,
+    3.29,
+    4.37,
+    5.46
+   ]
   },
   "leather_2.ogg": {
    "file": "leather_2.ogg",
@@ -1163,7 +1819,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.2
+   "gain_db": 20.2,
+   "dur": 9.0,
+   "onsets": [
+    0.67,
+    1.91,
+    6.39,
+    7.64
+   ]
   },
   "marching_1.ogg": {
    "file": "marching_1.ogg",
@@ -1175,7 +1838,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.7
+   "gain_db": 10.7,
+   "dur": 7.5,
+   "onsets": [
+    0.29,
+    1.52,
+    3.44,
+    5.2,
+    6.45
+   ]
   },
   "marching_2.ogg": {
    "file": "marching_2.ogg",
@@ -1187,7 +1858,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 19.95,
+   "onsets": [
+    0.16,
+    0.99,
+    1.97,
+    2.8,
+    3.81,
+    4.71
+   ]
   },
   "marching_3.ogg": {
    "file": "marching_3.ogg",
@@ -1199,7 +1879,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 11.0
+   "gain_db": 11.0,
+   "dur": 22.06,
+   "onsets": [
+    0.19,
+    1.4,
+    2.33,
+    3.38,
+    5.22,
+    8.45
+   ]
   },
   "night_1.ogg": {
    "file": "night_1.ogg",
@@ -1211,7 +1900,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 11.3,
+   "onsets": [
+    0.0,
+    1.1,
+    2.03,
+    3.05,
+    3.99,
+    5.03
+   ]
   },
   "night_10.ogg": {
    "file": "night_10.ogg",
@@ -1223,7 +1921,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 23.8
+   "gain_db": 23.8,
+   "dur": 16.21,
+   "onsets": [
+    0.9,
+    1.81,
+    3.0
+   ]
   },
   "night_11.ogg": {
    "file": "night_11.ogg",
@@ -1235,7 +1939,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 20.5
+   "gain_db": 20.5,
+   "dur": 13.55,
+   "onsets": [
+    0.05,
+    1.01,
+    2.74,
+    4.2,
+    5.32,
+    7.07
+   ]
   },
   "night_12.ogg": {
    "file": "night_12.ogg",
@@ -1247,7 +1960,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.0
+   "gain_db": -2.0,
+   "dur": 29.28,
+   "onsets": [
+    0.66,
+    1.6,
+    2.74,
+    4.26,
+    5.39,
+    6.27
+   ]
   },
   "night_2.ogg": {
    "file": "night_2.ogg",
@@ -1259,7 +1981,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 15.8
+   "gain_db": 15.8,
+   "dur": 12.26,
+   "onsets": [
+    0.0,
+    0.96,
+    1.86,
+    2.74,
+    3.66,
+    4.58
+   ]
   },
   "night_3.ogg": {
    "file": "night_3.ogg",
@@ -1271,7 +2002,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 10.9
+   "gain_db": 10.9,
+   "dur": 14.83,
+   "onsets": [
+    0.0,
+    0.9,
+    1.84,
+    2.88,
+    3.81,
+    4.72
+   ]
   },
   "night_4.ogg": {
    "file": "night_4.ogg",
@@ -1283,7 +2023,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.7
+   "gain_db": 3.7,
+   "dur": 29.28,
+   "onsets": [
+    0.12,
+    1.15,
+    2.07,
+    2.95,
+    3.86,
+    4.75
+   ]
   },
   "night_5.ogg": {
    "file": "night_5.ogg",
@@ -1295,7 +2044,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.1
+   "gain_db": 3.1,
+   "dur": 26.0,
+   "onsets": [
+    3.53,
+    17.79,
+    20.0,
+    20.92,
+    21.97
+   ]
   },
   "night_6.ogg": {
    "file": "night_6.ogg",
@@ -1307,7 +2064,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 10.9
+   "gain_db": 10.9,
+   "dur": 14.83,
+   "onsets": [
+    0.0,
+    0.9,
+    1.84,
+    2.88,
+    3.81,
+    4.72
+   ]
   },
   "night_7.ogg": {
    "file": "night_7.ogg",
@@ -1319,7 +2085,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 9.35,
+   "onsets": [
+    0.22,
+    1.15,
+    2.54,
+    3.49,
+    5.3,
+    6.88
+   ]
   },
   "night_8.ogg": {
    "file": "night_8.ogg",
@@ -1331,7 +2106,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.1
+   "gain_db": 20.1,
+   "dur": 19.32,
+   "onsets": [
+    1.65,
+    2.66,
+    3.93,
+    5.15,
+    6.29,
+    7.45
+   ]
   },
   "night_9.ogg": {
    "file": "night_9.ogg",
@@ -1343,7 +2127,11 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 23.67,
+   "onsets": [
+    3.74
+   ]
   },
   "page_1.ogg": {
    "file": "page_1.ogg",
@@ -1355,7 +2143,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.9
+   "gain_db": 8.9,
+   "dur": 1.9,
+   "onsets": [
+    0.09,
+    0.98
+   ]
   },
   "quill_1.ogg": {
    "file": "quill_1.ogg",
@@ -1367,7 +2160,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 12.5
+   "gain_db": 12.5,
+   "dur": 6.0,
+   "onsets": [
+    1.08,
+    2.07,
+    3.23,
+    4.1,
+    5.35
+   ]
   },
   "rain_1.ogg": {
    "file": "rain_1.ogg",
@@ -1379,7 +2180,13 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    6.51,
+    17.49,
+    18.86
+   ]
   },
   "rain_2.ogg": {
    "file": "rain_2.ogg",
@@ -1391,7 +2198,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.2
+   "gain_db": 5.2,
+   "dur": 30.0,
+   "onsets": [
+    0.44,
+    1.38,
+    2.25,
+    3.18,
+    4.07,
+    4.96
+   ]
   },
   "rain_3.ogg": {
    "file": "rain_3.ogg",
@@ -1403,7 +2219,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 21.1
+   "gain_db": 21.1,
+   "dur": 30.0,
+   "onsets": [
+    7.71,
+    8.91,
+    17.98
+   ]
   },
   "rain_4.ogg": {
    "file": "rain_4.ogg",
@@ -1415,7 +2237,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.9
+   "gain_db": 5.9,
+   "dur": 30.0,
+   "onsets": [
+    9.9
+   ]
   },
   "rain_5.ogg": {
    "file": "rain_5.ogg",
@@ -1427,7 +2253,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.6
+   "gain_db": 1.6,
+   "dur": 30.0,
+   "onsets": [
+    3.03,
+    10.57,
+    11.5,
+    16.42,
+    18.03,
+    19.24
+   ]
   },
   "rain_6.ogg": {
    "file": "rain_6.ogg",
@@ -1439,7 +2274,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    0.15,
+    1.09,
+    2.15,
+    5.12,
+    6.39,
+    7.42
+   ]
   },
   "rain_7.ogg": {
    "file": "rain_7.ogg",
@@ -1451,7 +2295,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.5
+   "gain_db": 5.5,
+   "dur": 30.0,
+   "onsets": [
+    1.77,
+    4.72,
+    6.19,
+    8.86,
+    9.8,
+    10.94
+   ]
   },
   "rain_8.ogg": {
    "file": "rain_8.ogg",
@@ -1463,7 +2316,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.2
+   "gain_db": -0.2,
+   "dur": 30.0,
+   "onsets": [
+    4.12,
+    5.06,
+    6.08
+   ]
   },
   "ram_1.ogg": {
    "file": "ram_1.ogg",
@@ -1475,7 +2334,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.1
+   "gain_db": 1.1,
+   "dur": 10.46,
+   "onsets": [
+    0.65,
+    2.2,
+    3.76,
+    5.27,
+    6.87,
+    8.28
+   ]
   },
   "raven_1.ogg": {
    "file": "raven_1.ogg",
@@ -1487,7 +2355,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 1.29,
+   "onsets": [
+    0.0
+   ]
   },
   "raven_2.ogg": {
    "file": "raven_2.ogg",
@@ -1499,7 +2371,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.6
+   "gain_db": 5.6,
+   "dur": 1.33,
+   "onsets": [
+    0.0
+   ]
   },
   "raven_3.ogg": {
    "file": "raven_3.ogg",
@@ -1511,7 +2387,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 11.6
+   "gain_db": 11.6,
+   "dur": 12.59,
+   "onsets": [
+    3.86,
+    4.95,
+    6.56,
+    7.93
+   ]
   },
   "raven_4.ogg": {
    "file": "raven_4.ogg",
@@ -1523,7 +2406,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.1
+   "gain_db": 2.1,
+   "dur": 2.66,
+   "onsets": [
+    0.34,
+    1.31,
+    2.22
+   ]
   },
   "river_1.ogg": {
    "file": "river_1.ogg",
@@ -1535,7 +2424,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 9.2
+   "gain_db": 9.2,
+   "dur": 30.0,
+   "onsets": [
+    0.74,
+    1.73,
+    2.64,
+    3.6,
+    4.52,
+    5.44
+   ]
   },
   "river_2.ogg": {
    "file": "river_2.ogg",
@@ -1547,7 +2445,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.7
+   "gain_db": 20.7,
+   "dur": 30.0,
+   "onsets": [
+    1.01,
+    1.97,
+    2.97,
+    4.01,
+    4.92,
+    5.85
+   ]
   },
   "river_3.ogg": {
    "file": "river_3.ogg",
@@ -1559,7 +2466,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.5
+   "gain_db": 20.5,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.84,
+    1.8,
+    2.67,
+    3.6,
+    4.5
+   ]
   },
   "river_4.ogg": {
    "file": "river_4.ogg",
@@ -1571,7 +2487,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 13.7
+   "gain_db": 13.7,
+   "dur": 30.0,
+   "onsets": [
+    5.35,
+    7.63,
+    14.16,
+    15.34,
+    18.61,
+    25.66
+   ]
   },
   "rumble_1.ogg": {
    "file": "rumble_1.ogg",
@@ -1583,7 +2508,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.7
+   "gain_db": -2.7,
+   "dur": 14.0,
+   "onsets": [
+    0.7,
+    1.71,
+    2.64,
+    3.54,
+    4.68,
+    5.64
+   ]
   },
   "rumble_2.ogg": {
    "file": "rumble_2.ogg",
@@ -1595,7 +2529,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.1
+   "gain_db": -4.1,
+   "dur": 18.0,
+   "onsets": [
+    1.25,
+    2.17,
+    3.42,
+    4.32,
+    5.36,
+    6.31
+   ]
   },
   "rumble_3.ogg": {
    "file": "rumble_3.ogg",
@@ -1607,7 +2550,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.7
+   "gain_db": -1.7,
+   "dur": 12.0,
+   "onsets": [
+    1.29,
+    2.96,
+    3.88,
+    4.8,
+    5.74,
+    6.64
+   ]
   },
   "rumble_4.ogg": {
    "file": "rumble_4.ogg",
@@ -1619,7 +2571,14 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -14.1
+   "gain_db": -14.1,
+   "dur": 5.65,
+   "onsets": [
+    0.43,
+    1.42,
+    2.49,
+    3.49
+   ]
   },
   "rumble_5.ogg": {
    "file": "rumble_5.ogg",
@@ -1631,7 +2590,14 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -6.4
+   "gain_db": -6.4,
+   "dur": 7.69,
+   "onsets": [
+    0.05,
+    1.02,
+    2.97,
+    4.77
+   ]
   },
   "sea_1.ogg": {
    "file": "sea_1.ogg",
@@ -1643,7 +2609,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.6
+   "gain_db": 5.6,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.89,
+    1.82,
+    2.72,
+    3.58,
+    4.51
+   ]
   },
   "sea_10.ogg": {
    "file": "sea_10.ogg",
@@ -1655,7 +2630,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.1
+   "gain_db": 2.1,
+   "dur": 10.76,
+   "onsets": [
+    4.47,
+    5.61
+   ]
   },
   "sea_11.ogg": {
    "file": "sea_11.ogg",
@@ -1667,7 +2647,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.3
+   "gain_db": -0.3,
+   "dur": 10.0,
+   "onsets": [
+    3.03,
+    4.29,
+    5.24,
+    6.29,
+    7.44
+   ]
   },
   "sea_12.ogg": {
    "file": "sea_12.ogg",
@@ -1679,7 +2667,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.2
+   "gain_db": 4.2,
+   "dur": 17.8,
+   "onsets": [
+    0.25,
+    2.01,
+    3.11,
+    4.01,
+    4.92,
+    5.85
+   ]
   },
   "sea_2.ogg": {
    "file": "sea_2.ogg",
@@ -1691,7 +2688,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.3
+   "gain_db": 2.3,
+   "dur": 30.0,
+   "onsets": [
+    2.72,
+    11.14,
+    13.65,
+    19.73,
+    20.64,
+    24.46
+   ]
   },
   "sea_3.ogg": {
    "file": "sea_3.ogg",
@@ -1703,7 +2709,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.8
+   "gain_db": -3.8,
+   "dur": 10.01,
+   "onsets": [
+    2.27,
+    3.15,
+    4.09,
+    4.99,
+    5.86,
+    6.79
+   ]
   },
   "sea_4.ogg": {
    "file": "sea_4.ogg",
@@ -1715,7 +2730,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.1
+   "gain_db": 8.1,
+   "dur": 23.59,
+   "onsets": [
+    0.92,
+    1.96,
+    19.17,
+    20.16
+   ]
   },
   "sea_5.ogg": {
    "file": "sea_5.ogg",
@@ -1727,7 +2749,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.4
+   "gain_db": 0.4,
+   "dur": 17.49,
+   "onsets": [
+    0.02,
+    1.6,
+    6.33,
+    9.4,
+    11.16,
+    12.11
+   ]
   },
   "sea_6.ogg": {
    "file": "sea_6.ogg",
@@ -1739,7 +2770,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.7
+   "gain_db": 16.7,
+   "dur": 18.9,
+   "onsets": [
+    5.69,
+    11.11,
+    17.46
+   ]
   },
   "sea_7.ogg": {
    "file": "sea_7.ogg",
@@ -1751,7 +2788,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.2
+   "gain_db": -2.2,
+   "dur": 13.01,
+   "onsets": [
+    0.0,
+    0.92,
+    1.82,
+    2.72,
+    3.61,
+    4.51
+   ]
   },
   "sea_8.ogg": {
    "file": "sea_8.ogg",
@@ -1763,7 +2809,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.8
+   "gain_db": 6.8,
+   "dur": 10.11,
+   "onsets": [
+    2.34,
+    3.27,
+    4.2,
+    8.9
+   ]
   },
   "sea_9.ogg": {
    "file": "sea_9.ogg",
@@ -1775,7 +2828,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.8
+   "gain_db": 4.8,
+   "dur": 20.62,
+   "onsets": [
+    0.0,
+    5.53,
+    7.46,
+    9.51,
+    12.16,
+    13.83
+   ]
   },
   "sigh_1.ogg": {
    "file": "sigh_1.ogg",
@@ -1787,7 +2849,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.7
+   "gain_db": 16.7,
+   "dur": 5.09,
+   "onsets": [
+    2.11
+   ]
   },
   "sigh_2.ogg": {
    "file": "sigh_2.ogg",
@@ -1799,7 +2865,13 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 6.59,
+   "onsets": [
+    0.95,
+    3.24,
+    4.47
+   ]
   },
   "sigh_3.ogg": {
    "file": "sigh_3.ogg",
@@ -1811,7 +2883,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -7.1
+   "gain_db": -7.1,
+   "dur": 4.9,
+   "onsets": [
+    1.69
+   ]
   },
   "sigh_4.ogg": {
    "file": "sigh_4.ogg",
@@ -1823,7 +2899,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -11.0
+   "gain_db": -11.0,
+   "dur": 2.06,
+   "onsets": [
+    0.0
+   ]
   },
   "sigh_5.ogg": {
    "file": "sigh_5.ogg",
@@ -1835,7 +2915,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.2
+   "gain_db": -3.2,
+   "dur": 2.23,
+   "onsets": [
+    0.0
+   ]
   },
   "sigh_6.ogg": {
    "file": "sigh_6.ogg",
@@ -1847,7 +2931,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.8
+   "gain_db": 5.8,
+   "dur": 2.59,
+   "onsets": [
+    0.13
+   ]
   },
   "sigh_7.ogg": {
    "file": "sigh_7.ogg",
@@ -1859,7 +2947,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.4
+   "gain_db": -8.4,
+   "dur": 3.13,
+   "onsets": [
+    0.76
+   ]
   },
   "sob_1.ogg": {
    "file": "sob_1.ogg",
@@ -1871,7 +2963,11 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 16.6
+   "gain_db": 16.6,
+   "dur": 8.86,
+   "onsets": [
+    2.71
+   ]
   },
   "sworddraw_1.ogg": {
    "file": "sworddraw_1.ogg",
@@ -1883,7 +2979,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -5.6
+   "gain_db": -5.6,
+   "dur": 3.04,
+   "onsets": [
+    0.27
+   ]
   },
   "sworddraw_2.ogg": {
    "file": "sworddraw_2.ogg",
@@ -1895,7 +2995,13 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -7.6
+   "gain_db": -7.6,
+   "dur": 2.8,
+   "onsets": [
+    0.22,
+    1.17,
+    2.27
+   ]
   },
   "sworddraw_3.ogg": {
    "file": "sworddraw_3.ogg",
@@ -1907,7 +3013,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -17.0
+   "gain_db": -17.0,
+   "dur": 1.67,
+   "onsets": [
+    0.08
+   ]
   },
   "sworddraw_4.ogg": {
    "file": "sworddraw_4.ogg",
@@ -1919,7 +3029,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 1.4
+   "gain_db": 1.4,
+   "dur": 1.01,
+   "onsets": [
+    0.09
+   ]
   },
   "sworddraw_5.ogg": {
    "file": "sworddraw_5.ogg",
@@ -1931,7 +3045,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 4.9
+   "gain_db": 4.9,
+   "dur": 1.69,
+   "onsets": [
+    0.0
+   ]
   },
   "sworddraw_6.ogg": {
    "file": "sworddraw_6.ogg",
@@ -1943,7 +3061,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 1.0,
+   "onsets": [
+    0.12
+   ]
   },
   "sworddraw_7.ogg": {
    "file": "sworddraw_7.ogg",
@@ -1955,7 +3077,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -13.8
+   "gain_db": -13.8,
+   "dur": 4.67,
+   "onsets": [
+    0.21
+   ]
   },
   "sworddraw_8.ogg": {
    "file": "sworddraw_8.ogg",
@@ -1967,7 +3093,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 8.3
+   "gain_db": 8.3,
+   "dur": 1.0,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_1.ogg": {
    "file": "swords_1.ogg",
@@ -1979,7 +3109,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -4.9
+   "gain_db": -4.9,
+   "dur": 10.0,
+   "onsets": [
+    1.73
+   ]
   },
   "swords_10.ogg": {
    "file": "swords_10.ogg",
@@ -1991,7 +3125,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.8
+   "gain_db": -8.8,
+   "dur": 3.0,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_11.ogg": {
    "file": "swords_11.ogg",
@@ -2003,7 +3141,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -15.4
+   "gain_db": -15.4,
+   "dur": 0.53,
+   "onsets": [
+    0.05
+   ]
   },
   "swords_12.ogg": {
    "file": "swords_12.ogg",
@@ -2015,7 +3157,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -4.6
+   "gain_db": -4.6,
+   "dur": 0.76,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_2.ogg": {
    "file": "swords_2.ogg",
@@ -2027,7 +3173,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 2.0
+   "gain_db": 2.0,
+   "dur": 1.17,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_3.ogg": {
    "file": "swords_3.ogg",
@@ -2039,7 +3189,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -9.2
+   "gain_db": -9.2,
+   "dur": 2.8,
+   "onsets": [
+    0.93
+   ]
   },
   "swords_4.ogg": {
    "file": "swords_4.ogg",
@@ -2051,7 +3205,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.9
+   "gain_db": -0.9,
+   "dur": 0.52,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_5.ogg": {
    "file": "swords_5.ogg",
@@ -2063,7 +3221,13 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 3.0
+   "gain_db": 3.0,
+   "dur": 6.49,
+   "onsets": [
+    0.49,
+    3.41,
+    4.48
+   ]
   },
   "swords_6.ogg": {
    "file": "swords_6.ogg",
@@ -2075,7 +3239,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 0.4
+   "gain_db": 0.4,
+   "dur": 8.15,
+   "onsets": [
+    0.0,
+    1.12,
+    2.66,
+    4.65,
+    6.39,
+    7.5
+   ]
   },
   "swords_7.ogg": {
    "file": "swords_7.ogg",
@@ -2087,7 +3260,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 13.2
+   "gain_db": 13.2,
+   "dur": 1.0,
+   "onsets": [
+    0.1
+   ]
   },
   "swords_8.ogg": {
    "file": "swords_8.ogg",
@@ -2099,7 +3276,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -11.2
+   "gain_db": -11.2,
+   "dur": 0.55,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_9.ogg": {
    "file": "swords_9.ogg",
@@ -2111,7 +3292,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.5
+   "gain_db": 6.5,
+   "dur": 7.02,
+   "onsets": [
+    0.36,
+    1.91,
+    3.42,
+    4.82,
+    6.05
+   ]
   },
   "tent_1.ogg": {
    "file": "tent_1.ogg",
@@ -2123,7 +3312,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    0.24,
+    1.66,
+    2.61,
+    5.84,
+    8.07,
+    13.5
+   ]
   },
   "tent_2.ogg": {
    "file": "tent_2.ogg",
@@ -2135,7 +3333,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 22.7
+   "gain_db": 22.7,
+   "dur": 30.0,
+   "onsets": [
+    2.68,
+    7.14,
+    9.62,
+    15.47
+   ]
   },
   "thunder_1.ogg": {
    "file": "thunder_1.ogg",
@@ -2147,7 +3352,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.5
+   "gain_db": 1.5,
+   "dur": 20.36,
+   "onsets": [
+    4.5,
+    5.38,
+    6.92
+   ]
   },
   "thunder_2.ogg": {
    "file": "thunder_2.ogg",
@@ -2159,7 +3370,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.0
+   "gain_db": -2.0,
+   "dur": 30.0,
+   "onsets": [
+    5.72,
+    16.97,
+    18.67,
+    21.78,
+    22.7
+   ]
   },
   "thunder_3.ogg": {
    "file": "thunder_3.ogg",
@@ -2171,7 +3390,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.1
+   "gain_db": -1.1,
+   "dur": 30.0,
+   "onsets": [
+    5.31,
+    6.76
+   ]
   },
   "thunder_4.ogg": {
    "file": "thunder_4.ogg",
@@ -2183,7 +3407,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.0
+   "gain_db": 5.0,
+   "dur": 23.79,
+   "onsets": [
+    3.12,
+    5.16,
+    8.37,
+    9.63,
+    11.3,
+    12.47
+   ]
   },
   "thunder_5.ogg": {
    "file": "thunder_5.ogg",
@@ -2195,7 +3428,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.2
+   "gain_db": 14.2,
+   "dur": 30.0,
+   "onsets": [
+    0.11,
+    1.18,
+    2.77,
+    4.34,
+    5.67,
+    10.59
+   ]
   },
   "thunder_6.ogg": {
    "file": "thunder_6.ogg",
@@ -2207,7 +3449,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.7
+   "gain_db": 4.7,
+   "dur": 30.0,
+   "onsets": [
+    4.0,
+    18.16,
+    19.25
+   ]
   },
   "thunder_7.ogg": {
    "file": "thunder_7.ogg",
@@ -2219,7 +3467,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.9
+   "gain_db": 0.9,
+   "dur": 30.0,
+   "onsets": [
+    4.74,
+    8.61
+   ]
   },
   "thunder_8.ogg": {
    "file": "thunder_8.ogg",
@@ -2231,7 +3484,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.3
+   "gain_db": -0.3,
+   "dur": 15.14,
+   "onsets": [
+    2.49,
+    3.4
+   ]
   },
   "whoosh_1.ogg": {
    "file": "whoosh_1.ogg",
@@ -2243,7 +3501,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.5
+   "gain_db": -1.5,
+   "dur": 0.55,
+   "onsets": [
+    0.13
+   ]
   },
   "whoosh_10.ogg": {
    "file": "whoosh_10.ogg",
@@ -2255,7 +3517,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -5.7
+   "gain_db": -5.7,
+   "dur": 2.42,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_11.ogg": {
    "file": "whoosh_11.ogg",
@@ -2267,7 +3533,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.1
+   "gain_db": -9.1,
+   "dur": 2.43,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_12.ogg": {
    "file": "whoosh_12.ogg",
@@ -2279,7 +3549,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.8
+   "gain_db": -8.8,
+   "dur": 2.43,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_2.ogg": {
    "file": "whoosh_2.ogg",
@@ -2291,7 +3565,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.1
+   "gain_db": -3.1,
+   "dur": 1.15,
+   "onsets": [
+    0.47
+   ]
   },
   "whoosh_3.ogg": {
    "file": "whoosh_3.ogg",
@@ -2303,7 +3581,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.4
+   "gain_db": -2.4,
+   "dur": 0.8,
+   "onsets": [
+    0.39
+   ]
   },
   "whoosh_4.ogg": {
    "file": "whoosh_4.ogg",
@@ -2315,7 +3597,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.7
+   "gain_db": -3.7,
+   "dur": 1.6,
+   "onsets": [
+    0.78
+   ]
   },
   "whoosh_5.ogg": {
    "file": "whoosh_5.ogg",
@@ -2327,7 +3613,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 3.4
+   "gain_db": 3.4,
+   "dur": 1.31,
+   "onsets": [
+    0.09
+   ]
   },
   "whoosh_6.ogg": {
    "file": "whoosh_6.ogg",
@@ -2339,7 +3629,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.9
+   "gain_db": 0.9,
+   "dur": 2.05,
+   "onsets": [
+    0.14
+   ]
   },
   "whoosh_7.ogg": {
    "file": "whoosh_7.ogg",
@@ -2351,7 +3645,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.0
+   "gain_db": 16.0,
+   "dur": 2.68,
+   "onsets": [
+    0.14
+   ]
   },
   "whoosh_8.ogg": {
    "file": "whoosh_8.ogg",
@@ -2363,7 +3661,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -11.9
+   "gain_db": -11.9,
+   "dur": 2.47,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_9.ogg": {
    "file": "whoosh_9.ogg",
@@ -2375,7 +3677,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -7.2
+   "gain_db": -7.2,
+   "dur": 2.44,
+   "onsets": [
+    0.0
+   ]
   },
   "wind_1.ogg": {
    "file": "wind_1.ogg",
@@ -2387,7 +3693,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.7
+   "gain_db": -2.7,
+   "dur": 21.56,
+   "onsets": [
+    3.83,
+    4.74,
+    5.78,
+    6.74,
+    7.67,
+    8.83
+   ]
   },
   "wind_2.ogg": {
    "file": "wind_2.ogg",
@@ -2399,7 +3714,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.1
+   "gain_db": -8.1,
+   "dur": 19.74,
+   "onsets": [
+    0.0,
+    0.97,
+    1.86,
+    2.73,
+    3.67,
+    4.57
+   ]
   },
   "wind_3.ogg": {
    "file": "wind_3.ogg",
@@ -2411,7 +3735,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.0
+   "gain_db": 16.0,
+   "dur": 30.0,
+   "onsets": [
+    0.35,
+    1.31,
+    2.28,
+    3.24,
+    4.2,
+    5.16
+   ]
   },
   "wind_4.ogg": {
    "file": "wind_4.ogg",
@@ -2423,7 +3756,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.4
+   "gain_db": 13.4,
+   "dur": 19.79,
+   "onsets": [
+    0.0,
+    0.87,
+    1.78,
+    2.68,
+    3.6,
+    4.49
+   ]
   },
   "wind_5.ogg": {
    "file": "wind_5.ogg",
@@ -2435,7 +3777,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.8
+   "gain_db": 10.8,
+   "dur": 13.66,
+   "onsets": [
+    4.64,
+    6.7,
+    7.89
+   ]
   },
   "wind_6.ogg": {
    "file": "wind_6.ogg",
@@ -2447,7 +3795,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.9
+   "gain_db": 1.9,
+   "dur": 12.52,
+   "onsets": [
+    7.85,
+    8.79,
+    9.71
+   ]
   },
   "wind_7.ogg": {
    "file": "wind_7.ogg",
@@ -2459,7 +3813,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -10.7
+   "gain_db": -10.7,
+   "dur": 7.74,
+   "onsets": [
+    0.02,
+    0.95,
+    1.86,
+    2.77,
+    4.04,
+    5.1
+   ]
   },
   "wind_8.ogg": {
    "file": "wind_8.ogg",
@@ -2471,7 +3834,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.0
+   "gain_db": 4.0,
+   "dur": 18.58,
+   "onsets": [
+    1.47,
+    3.85,
+    4.79,
+    5.81,
+    6.69,
+    8.85
+   ]
   }
  }
 }

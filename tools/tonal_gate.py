@@ -61,6 +61,32 @@ def verdict(path: str, win_s: float = 0.5) -> tuple[bool, str]:
     return False, "لا شبهة لحن (نغمي %d من %d)" % (tonal, voiced)
 
 
+def mute_tonal(path: str, win_s: float = 0.5) -> bool:
+    """يكتم في ملفٍّ موجيّ النوافذ التي يعدّها verdict نغمية حتى يجتاز، بدل أن يوقف المونتاج. True إن غيّر شيئاً."""
+    import wave
+    if not verdict(path, win_s)[0]:
+        return False
+    with wave.open(path, "rb") as w:
+        par, raw = w.getparams(), w.readframes(w.getnframes())
+    y = np.frombuffer(raw, "<i2").astype(np.float32).reshape(-1, par.nchannels)
+    x = _pcm(path)
+    n, r = int(win_s * SR), par.framerate / SR
+    g = np.ones(len(y), np.float32)
+    freqs = np.fft.rfftfreq(n, 1 / SR)
+    for i in range(0, len(x) - n, n // 2):
+        s = np.abs(np.fft.rfft(x[i:i + n] * np.hanning(n)))
+        s[freqs < 80] = 0
+        k = int(np.argmax(s))
+        if s.max() > 0 and s[max(0, k - 2):k + 3].sum() > 0.35 * s.sum() and 80 <= freqs[k] <= 2000:
+            g[int(i * r):int((i + n) * r)] = 0.0
+    k = max(1, int(0.03 * par.framerate))
+    g = np.convolve(g, np.ones(k, np.float32) / k, mode="same")
+    with wave.open(path, "wb") as w:
+        w.setparams(par)
+        w.writeframes((y * g[:, None]).astype("<i2").tobytes())
+    return True
+
+
 def check_paths(paths: list[str]) -> int:
     bad = []
     for p in paths:

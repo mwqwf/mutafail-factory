@@ -1,0 +1,662 @@
+{
+ "note": "معنى كل ملف: sound = الصوت الذي يُسمع فيه فعلاً، أو ban = سبب منعه. ملفّ بلا سطر هنا لا يدخل فيلماً. القاموس في tools/sfx_sounds.py.",
+ "files": {
+  "arrows_1.ogg": {
+   "sound": "سهم_عابر"
+  },
+  "arrows_2.ogg": {
+   "sound": "سهم_عابر"
+  },
+  "arrows_3.ogg": {
+   "sound": "سهم_عابر"
+  },
+  "arrows_4.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "banner_1.ogg": {
+   "sound": "خفق_راية"
+  },
+  "banner_2.ogg": {
+   "sound": "خفق_راية"
+  },
+  "battle_1.ogg": {
+   "sound": "التحام"
+  },
+  "battle_2.ogg": {
+   "sound": "التحام"
+  },
+  "birds_1.ogg": {
+   "sound": "عصافير_فجر"
+  },
+  "birds_2.ogg": {
+   "sound": "عصافير_فجر"
+  },
+  "birds_3.ogg": {
+   "sound": "عصافير_فجر"
+  },
+  "birds_4.ogg": {
+   "sound": "عصافير_فجر"
+  },
+  "boom_1.ogg": {
+   "sound": "دوي"
+  },
+  "boom_2.ogg": {
+   "sound": "دوي"
+  },
+  "boom_3.ogg": {
+   "sound": "دوي"
+  },
+  "boom_4.ogg": {
+   "sound": "دوي"
+  },
+  "boom_5.ogg": {
+   "sound": "هبة_ودوي"
+  },
+  "boom_6.ogg": {
+   "sound": "هبة_ودوي"
+  },
+  "boom_7.ogg": {
+   "ban": "تصاعد موسيقي الطابع"
+  },
+  "breath_1.ogg": {
+   "sound": "لهاث"
+  },
+  "camels_1.ogg": {
+   "sound": "رغاء_إبل"
+  },
+  "camels_2.ogg": {
+   "sound": "رغاء_إبل"
+  },
+  "camels_3.ogg": {
+   "sound": "رغاء_إبل"
+  },
+  "chains_1.ogg": {
+   "ban": "معدن على خرسانة"
+  },
+  "chains_2.ogg": {
+   "sound": "سلاسل"
+  },
+  "collapse_1.ogg": {
+   "sound": "انهيار_صخر"
+  },
+  "collapse_2.ogg": {
+   "ban": "حذاء رياضي على حصى"
+  },
+  "crowd_1.ogg": {
+   "sound": "صياح_رجال"
+  },
+  "crowd_2.ogg": {
+   "sound": "صياح_رجال"
+  },
+  "crowd_3.ogg": {
+   "sound": "التحام"
+  },
+  "debris_1.ogg": {
+   "sound": "حصى_متساقط"
+  },
+  "debris_2.ogg": {
+   "sound": "حصى_متساقط"
+  },
+  "eagle_1.ogg": {
+   "sound": "صيحة_جارح"
+  },
+  "eagle_2.ogg": {
+   "sound": "صيحة_جارح"
+  },
+  "eagle_3.ogg": {
+   "sound": "صيحة_جارح"
+  },
+  "eagle_4.ogg": {
+   "sound": "صيحة_جارح"
+  },
+  "elephants_1.ogg": {
+   "sound": "فيلة"
+  },
+  "elephants_2.ogg": {
+   "sound": "فيلة"
+  },
+  "fire_1.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "fire_2.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "fire_3.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "fire_4.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "fire_5.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "fire_6.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "fire_7.ogg": {
+   "sound": "نار_موقدة"
+  },
+  "footsteps_1.ogg": {
+   "sound": "خطو_رمل"
+  },
+  "footsteps_10.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "footsteps_11.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "footsteps_12.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "footsteps_2.ogg": {
+   "sound": "خطو_رمل"
+  },
+  "footsteps_3.ogg": {
+   "sound": "خطو_رمل"
+  },
+  "footsteps_4.ogg": {
+   "ban": "رصيف مدينة"
+  },
+  "footsteps_5.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "footsteps_6.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "footsteps_7.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "footsteps_8.ogg": {
+   "ban": "مدينة وخافت"
+  },
+  "footsteps_9.ogg": {
+   "sound": "خطو_حصى"
+  },
+  "gate_1.ogg": {
+   "ban": "باب غرفة حديث"
+  },
+  "gate_2.ogg": {
+   "sound": "باب_خشب"
+  },
+  "gate_3.ogg": {
+   "sound": "باب_خشب"
+  },
+  "gate_4.ogg": {
+   "sound": "باب_خشب"
+  },
+  "gate_5.ogg": {
+   "ban": "باب غرفة حديث"
+  },
+  "groan_1.ogg": {
+   "sound": "أنين"
+  },
+  "groan_2.ogg": {
+   "sound": "أنين"
+  },
+  "heartbeat_1.ogg": {
+   "sound": "نبض"
+  },
+  "heartbeat_2.ogg": {
+   "sound": "نبض"
+  },
+  "heartbeat_3.ogg": {
+   "ban": "حادث سيارة"
+  },
+  "heartbeat_4.ogg": {
+   "sound": "نبض"
+  },
+  "hooves_1.ogg": {
+   "sound": "خبب"
+  },
+  "hooves_2.ogg": {
+   "sound": "خيل_عابرة"
+  },
+  "hooves_3.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "hooves_4.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "hooves_5.ogg": {
+   "sound": "خبب"
+  },
+  "hooves_6.ogg": {
+   "sound": "خيل_عابرة"
+  },
+  "hooves_7.ogg": {
+   "sound": "خيل_عابرة"
+  },
+  "horses_1.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "horses_10.ogg": {
+   "sound": "صهيل"
+  },
+  "horses_11.ogg": {
+   "ban": "صهيل شيطاني مركّب"
+  },
+  "horses_12.ogg": {
+   "sound": "صهيل"
+  },
+  "horses_2.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "horses_3.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "horses_4.ogg": {
+   "sound": "صهيل"
+  },
+  "horses_5.ogg": {
+   "ban": "عنوانه مجهول لا يثبت أنه صهيل"
+  },
+  "horses_6.ogg": {
+   "ban": "عنوانه مجهول لا يثبت أنه صهيل"
+  },
+  "horses_7.ogg": {
+   "sound": "صهيل"
+  },
+  "horses_8.ogg": {
+   "sound": "صهيل"
+  },
+  "horses_9.ogg": {
+   "sound": "صهيل"
+  },
+  "horsesnort_1.ogg": {
+   "sound": "نخير_خيل"
+  },
+  "horsesnort_2.ogg": {
+   "sound": "نخير_خيل"
+  },
+  "horsesnort_3.ogg": {
+   "sound": "نخير_خيل"
+  },
+  "impact_1.ogg": {
+   "sound": "ارتطام_عميق"
+  },
+  "impact_2.ogg": {
+   "sound": "ارتطام_عميق"
+  },
+  "impact_3.ogg": {
+   "sound": "ارتطام_عميق"
+  },
+  "impact_4.ogg": {
+   "sound": "ارتطام_عميق"
+  },
+  "impact_5.ogg": {
+   "ban": "آلة حديثة"
+  },
+  "leather_1.ogg": {
+   "sound": "جلد_سرج"
+  },
+  "leather_2.ogg": {
+   "sound": "جلد_سرج"
+  },
+  "marching_1.ogg": {
+   "sound": "مسير_جماعة"
+  },
+  "marching_2.ogg": {
+   "sound": "مسير_جماعة"
+  },
+  "marching_3.ogg": {
+   "sound": "مسير_جماعة"
+  },
+  "night_1.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "night_10.ogg": {
+   "ban": "أجراس ريح: آلة نغمية"
+  },
+  "night_11.ogg": {
+   "ban": "نغمي"
+  },
+  "night_12.ogg": {
+   "sound": "ليل_بري"
+  },
+  "night_2.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "night_3.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "night_4.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "night_5.ogg": {
+   "ban": "ضاحية حديثة"
+  },
+  "night_6.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "night_7.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "night_8.ogg": {
+   "sound": "ليل_بري"
+  },
+  "night_9.ogg": {
+   "ban": "خافت وضجيج تسجيل"
+  },
+  "page_1.ogg": {
+   "ban": "ورق يُجعَّد لا يُقلَّب"
+  },
+  "quill_1.ogg": {
+   "sound": "كتابة_ريشة"
+  },
+  "rain_1.ogg": {
+   "sound": "مطر"
+  },
+  "rain_2.ogg": {
+   "sound": "مطر"
+  },
+  "rain_3.ogg": {
+   "sound": "مطر"
+  },
+  "rain_4.ogg": {
+   "sound": "مطر"
+  },
+  "rain_5.ogg": {
+   "sound": "مطر"
+  },
+  "rain_6.ogg": {
+   "ban": "مزراب وخافت"
+  },
+  "rain_7.ogg": {
+   "ban": "غناء طائر فوق المطر"
+  },
+  "rain_8.ogg": {
+   "sound": "مطر"
+  },
+  "ram_1.ogg": {
+   "sound": "دك_باب"
+  },
+  "raven_1.ogg": {
+   "sound": "نعيق"
+  },
+  "raven_2.ogg": {
+   "sound": "نعيق"
+  },
+  "raven_3.ogg": {
+   "sound": "نعيق"
+  },
+  "raven_4.ogg": {
+   "sound": "نعيق"
+  },
+  "river_1.ogg": {
+   "sound": "جريان_نهر"
+  },
+  "river_2.ogg": {
+   "sound": "جريان_نهر"
+  },
+  "river_3.ogg": {
+   "sound": "جريان_نهر"
+  },
+  "river_4.ogg": {
+   "sound": "جريان_نهر"
+  },
+  "rumble_1.ogg": {
+   "sound": "هدير_أرض"
+  },
+  "rumble_2.ogg": {
+   "sound": "هدير_أرض"
+  },
+  "rumble_3.ogg": {
+   "sound": "هدير_أرض"
+  },
+  "rumble_4.ogg": {
+   "sound": "هدير_أرض"
+  },
+  "rumble_5.ogg": {
+   "sound": "هدير_أرض"
+  },
+  "sea_1.ogg": {
+   "sound": "موج"
+  },
+  "sea_10.ogg": {
+   "ban": "مؤثر سحلية عملاقة"
+  },
+  "sea_11.ogg": {
+   "sound": "موج"
+  },
+  "sea_12.ogg": {
+   "sound": "موج"
+  },
+  "sea_2.ogg": {
+   "sound": "موج"
+  },
+  "sea_3.ogg": {
+   "sound": "موج"
+  },
+  "sea_4.ogg": {
+   "sound": "موج"
+  },
+  "sea_5.ogg": {
+   "sound": "موج"
+  },
+  "sea_6.ogg": {
+   "ban": "أصوات طريق"
+  },
+  "sea_7.ogg": {
+   "sound": "موج"
+  },
+  "sea_8.ogg": {
+   "sound": "موج"
+  },
+  "sea_9.ogg": {
+   "sound": "موج"
+  },
+  "sigh_1.ogg": {
+   "sound": "تنهد"
+  },
+  "sigh_2.ogg": {
+   "ban": "خافت وحكّ"
+  },
+  "sigh_3.ogg": {
+   "sound": "تنهد"
+  },
+  "sigh_4.ogg": {
+   "ban": "تأفّف لا حزن"
+  },
+  "sigh_5.ogg": {
+   "ban": "تأفّف لا حزن"
+  },
+  "sigh_6.ogg": {
+   "ban": "تأفّف لا حزن"
+  },
+  "sigh_7.ogg": {
+   "sound": "تنهد"
+  },
+  "sob_1.ogg": {
+   "ban": "نشيج أنف مرفوض بالقياس"
+  },
+  "sworddraw_1.ogg": {
+   "sound": "استلال"
+  },
+  "sworddraw_2.ogg": {
+   "sound": "استلال"
+  },
+  "sworddraw_3.ogg": {
+   "sound": "استلال"
+  },
+  "sworddraw_4.ogg": {
+   "sound": "استلال"
+  },
+  "sworddraw_5.ogg": {
+   "ban": "سكين صغير"
+  },
+  "sworddraw_6.ogg": {
+   "sound": "استلال"
+  },
+  "sworddraw_7.ogg": {
+   "ban": "تدريب لا استلال"
+  },
+  "sworddraw_8.ogg": {
+   "sound": "استلال"
+  },
+  "swords_1.ogg": {
+   "sound": "صليل"
+  },
+  "swords_10.ogg": {
+   "sound": "استلال"
+  },
+  "swords_11.ogg": {
+   "sound": "صليل"
+  },
+  "swords_12.ogg": {
+   "sound": "صليل"
+  },
+  "swords_2.ogg": {
+   "sound": "صليل"
+  },
+  "swords_3.ogg": {
+   "sound": "صليل"
+  },
+  "swords_4.ogg": {
+   "sound": "صليل"
+  },
+  "swords_5.ogg": {
+   "sound": "صليل"
+  },
+  "swords_6.ogg": {
+   "sound": "احتكاك_نصال"
+  },
+  "swords_7.ogg": {
+   "sound": "صليل"
+  },
+  "swords_8.ogg": {
+   "sound": "صليل"
+  },
+  "swords_9.ogg": {
+   "ban": "معدن على أنبوب"
+  },
+  "tent_1.ogg": {
+   "sound": "خفق_خيمة"
+  },
+  "tent_2.ogg": {
+   "sound": "خفق_خيمة"
+  },
+  "thunder_1.ogg": {
+   "sound": "رعد_بعيد"
+  },
+  "thunder_2.ogg": {
+   "ban": "ضاحية حديثة"
+  },
+  "thunder_3.ogg": {
+   "ban": "ضاحية حديثة"
+  },
+  "thunder_4.ogg": {
+   "sound": "رعد_بعيد"
+  },
+  "thunder_5.ogg": {
+   "ban": "ألعاب نارية"
+  },
+  "thunder_6.ogg": {
+   "sound": "رعد_بعيد"
+  },
+  "thunder_7.ogg": {
+   "sound": "رعد_قريب"
+  },
+  "thunder_8.ogg": {
+   "sound": "رعد_بعيد"
+  },
+  "whoosh_1.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_10.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_11.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_12.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_2.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_3.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_4.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_5.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_6.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_7.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_8.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "whoosh_9.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "wind_1.ogg": {
+   "sound": "ريح_صحراء"
+  },
+  "wind_2.ogg": {
+   "sound": "ريح_قوية"
+  },
+  "wind_3.ogg": {
+   "sound": "ريح_صحراء"
+  },
+  "wind_4.ogg": {
+   "sound": "ريح_قوية"
+  },
+  "wind_5.ogg": {
+   "ban": "ريح ومطر معاً"
+  },
+  "wind_6.ogg": {
+   "ban": "عاصفة في مدينة حديثة"
+  },
+  "wind_7.ogg": {
+   "sound": "ريح_خفيفة"
+  },
+  "wind_8.ogg": {
+   "ban": "موج بحر لا ريح"
+  },
+  "impact_p1dcda69359.ogg": {
+   "sound": "لكم_جسد"
+  },
+  "night_pdf2a2fdd15.ogg": {
+   "sound": "ليل_صراصير"
+  },
+  "page_p40cc61291e.ogg": {
+   "sound": "تقليب_صفحات"
+  },
+  "page_p90f3f42392.ogg": {
+   "sound": "تقليب_صفحات"
+  },
+  "whoosh_p68ec0cc9ea.ogg": {
+   "sound": "حفيف_سريع"
+  },
+  "breath_p95395e9444.ogg": {
+   "ban": "جهاز تنفس ومختبر"
+  },
+  "fire_p7ed2ccb37b.ogg": {
+   "ban": "مرجل ساحرة يغلي"
+  },
+  "impact_p240f8739ed.ogg": {
+   "ban": "ماء وخيال علمي"
+  },
+  "impact_p920d50ca2f.ogg": {
+   "ban": "نصل لا ارتطام"
+  },
+  "page_pfa37064244.ogg": {
+   "ban": "كتب تسقط"
+  },
+  "page_p676ab3803c.ogg": {
+   "ban": "آلة كاتبة"
+  },
+  "page_p3aa8089a34.ogg": {
+   "ban": "ورق هدايا"
+  },
+  "whoosh_pc64540f87b.ogg": {
+   "ban": "معدن يقعقع"
+  }
+ }
+}

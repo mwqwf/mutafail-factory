@@ -27,6 +27,7 @@ import urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sfx_fetch  # noqa: E402
+import sfx_sounds  # noqa: E402
 import tonal_gate  # noqa: E402
 
 SFX = sfx_fetch.SFX
@@ -113,7 +114,9 @@ def main(argv=None) -> int:
     ap.add_argument('--first', nargs='*', default=[], help='فئات تُبحث أولاً (ما يحتاجه الفيلم الجاري)')
     ap.add_argument('--budget-min', type=float, default=0, help='سقف زمني بالدقائق؛ يُحفظ المقبول ويُنهى قبله')
     ap.add_argument('--tries', type=int, default=12, help='أقصى مرشحين يُفحصون لكل فئة')
+    ap.add_argument('--shard', default='1/1', help='حصّة هذا الشوط من الفئات: 2/6 = الثانية من ستّ')
     a = ap.parse_args(argv)
+    k, of = (int(x) for x in a.shard.split('/'))
     t0 = time.monotonic()
     out_of_time = lambda: a.budget_min and (time.monotonic() - t0) > a.budget_min * 60
     spec = json.load(open(os.path.join(SFX, 'search.json'), encoding='utf-8'))
@@ -122,13 +125,19 @@ def main(argv=None) -> int:
     known = {int(e['id']) for e in cur['items']}
     lic_p = os.path.join(SFX, 'LICENSES.md')
     report = _Report()
-    cats = sorted(spec['categories'].items(), key=lambda kv: (kv[0] not in a.first, ))
+    first = a.first or spec.get('first') or []
+    cats = sorted(spec['categories'].items(), key=lambda kv: first.index(kv[0]) if kv[0] in first else len(first))[k - 1::of]
     for cat, c in cats:
         if out_of_time():
             report.append('⏱ انتهى السقف الزمني (%s د) قبل %s؛ المقبول محفوظ' % (a.budget_min, cat)); break
         if a.only and cat not in a.only:
             continue
-        have = len(glob.glob(os.path.join(SFX, '%s_*.ogg' % cat)))
+        sound = c['sound']
+        expect = c.get('expect') or list(sfx_sounds.SOUNDS[sound])
+        measured = json.load(open(os.path.join(SFX, 'manifest.json'), encoding='utf-8'))['files']
+        # المقبول وحده يُحسب: الممنوع كان يملأ العدد فلا يُبحث عن بديله
+        have = sum(1 for f, e in sfx_sounds.table(SFX).items() if e.get('sound') == sound and not e.get('ban')
+                   and os.path.exists(os.path.join(SFX, f)) and (measured.get(f) or {}).get('status') != 'reject')
         want = int(c.get('want', spec['want']))  # لكل فئة عددها (2026-12-21: الأرشيف الضخم)
         tried = 0
         for q in c['q']:
@@ -151,7 +160,10 @@ def main(argv=None) -> int:
                     report.append('%s %d: تعذّرت الصفحة %s' % (cat, sid, e)); continue
                 if not info['cc0'] or not info['preview']:
                     report.append('%s %d: ليس CC0' % (cat, sid)); continue
-                name = '%s_%d.ogg' % (cat, have + 1)
+                if sfx_sounds.TITLE_BAN.search(info.get('title') or ''):
+                    report.append('%s %d «%s»: عنوانٌ لا موضع له في فيلم تاريخي' % (cat, sid, info['title'])); continue
+                nums = [int(m.group(1)) for m in (re.search(r'_(\d+)\.ogg$', x) for x in glob.glob(os.path.join(SFX, '%s_*.ogg' % cat))) if m]
+                name = '%s_%d.ogg' % (cat, max(nums, default=0) + 1)
                 dst = os.path.join(SFX, name)
                 with tempfile.TemporaryDirectory() as td:
                     mp3 = os.path.join(td, 'p.mp3')
@@ -162,7 +174,7 @@ def main(argv=None) -> int:
                     tmp = os.path.join(td, 'x.ogg')
                     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-t', '30', '-ac', '1', '-ar', '48000',
                                     '-c:a', 'libopus', '-b:a', '96k', tmp], check=True)
-                    ok, why = verdict(tmp, c['expect'])
+                    ok, why = verdict(tmp, expect)
                     report.append('%s %d «%s»: %s' % (cat, sid, info['title'], why))
                     if not ok:
                         continue
@@ -173,6 +185,7 @@ def main(argv=None) -> int:
                 json.dump(cur, open(cur_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
                 lic = open(lic_p, encoding='utf-8').read().rstrip('\n') + '\n' + sfx_fetch.license_row(e, info, d) + '\n'
                 open(lic_p, 'w', encoding='utf-8').write(lic)
+                sfx_sounds.tag(name, sound, SFX)
                 have += 1
         report.append('— %s: %d من %d' % (cat, have, want))
     return 0

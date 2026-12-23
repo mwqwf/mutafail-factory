@@ -23,9 +23,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  expand:
+  # ستّة أشواط متوازية، لكلّ شوط سدس الفئات (2026-12-23: كان شوطاً واحداً من ساعات)
+  search:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { shard: [1, 2, 3, 4, 5, 6] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,8 +41,39 @@ jobs:
           pip install -q panns-inference librosa numpy
       - name: البحث والفحص والقبول
         env:
-          FIRST: ${{ inputs.first || 'boom impact whoosh rumble swords battle hooves crowd armor spear desert wind fire' }}
-        run: python tools/sfx_search.py --budget-min 330 --tries 25 --first $FIRST
+          FIRST: ${{ inputs.first }}   # وإلا فترتيب search.json (first)
+        run: python tools/sfx_search.py --budget-min 60 --tries 30 --shard ${{ matrix.shard }}/6 --first $FIRST
+      - name: مقبول هذا الشوط
+        if: always()
+        run: |
+          mkdir -p part && git ls-files --others assets/sfx | grep '\.ogg$' | xargs -r cp -t part
+          cp assets/sfx/sounds.json assets/sfx/curation.json assets/sfx/LICENSES.md part/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "part-${{ matrix.shard }}", path: part, retention-days: 3 }
+
+  expand:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}", fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          pip install -q panns-inference librosa numpy
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: دمج المقبول
+        run: python tools/sfx_merge.py parts && rm -rf parts
+      # خيبر 2026-12-22: العنوان لا يكفي؛ المصنّف يسمع كلّ ملفّ ويمنع ما خالف سمعُه الصوتَ المسمّى له
+      - name: سماع المكتبة كلها والتحقق من معناها
+        run: python tools/sfx_sounds.py hear && python tools/sfx_sounds.py check
       - name: قياس المكتبة والتحقق من الرخص
         run: python tools/sfx_library.py build >/dev/null && python tools/sfx_library.py check
       - name: الإيداع في الفرع نفسه
@@ -47,7 +82,7 @@ jobs:
           git config user.name  "مصنع المتفائل"
           git config user.email "factory@mutafail.local"
           git add assets/sfx
-          git commit -qm "🔊 مؤثرات جديدة مفحوصة (CC0) من توسيع 2026-12-19"
+          git commit -qm "🔊 مؤثرات جديدة مفحوصة (CC0): كل ملف بصوته المسمّى والمسموع"
           # خيبر 2026-12-21: شوط طويل (ساعات) يتعارض مع إيداعات الجلسة في manifest.json فضاع مقبوله.
           # الدمج لا إعادة الأساس: LICENSES.md يُدمج اتحاداً (.gitattributes)، وmanifest.json يُعاد بناؤه بعد الدمج.
           for i in 1 2 3; do

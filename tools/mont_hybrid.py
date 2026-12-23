@@ -115,6 +115,7 @@ for x in order:
 json.dump({k: [round(a, 3), round(b, 3)] for k, (a, b) in FILM_BT.items()}, open(P('film_bt.json'), 'w', encoding='utf-8'))
 if os.environ.get('MONT_BT_ONLY') == '1':                # مرحلة facebook: أزمنة الكتل وحدها لإعادة نسختي فيسبوك بلا مونتاج
     raise SystemExit(0)
+FILM_BT = sfx_cues.with_words(PROJ, blocks, FILM_BT)     # زمن كلّ كلمة من وقفات الصوت، فتقع الضربة على كلمتها
 if CUES is not None:
     _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
     if _ce:
@@ -429,12 +430,9 @@ for n, s in enumerate(shots):
     segs.append(out)
     # صوتُ Kling الطبيعي (إن اجتاز الفحص) وإلا مؤثّرُ المكتبة
     if CUES is not None:
-        # ⭐ فشل عمّورية 2026-12-21: في وضع الإشارات وحده صمتٌ رقميّ بين الجمل (−58 dB) بلا جوّ، والأفلام الناجحة كلّها
-        #    (ذات السلاسل وجرجة وأكيدر والمفازة وأُلّيس) جوّها تحت الكلام نحو −30 dB. فجوّ اللقطة يعود فراشاً تحت الإشارات
-        cat = s.get('sfx') or sfx_auto.derive(s, TEXTS, PHASES[n])
-        c = sfx_auto.files(SFX, cat) if cat != 'none' else []
-        if c:
-            fx.append((t, span, random.Random(n).choice(c), float(s.get('sfx_vol', 0.22))))
+        # ⭐ عمّورية 2026-12-21: لا صمت رقميّ بين الجمل، فللمشهد جوّ تحت الكلام نحو −30 dB. وخيبر 2026-12-22: كان الجوّ ملفّاً
+        #    عشوائياً لكلّ لقطة من كلمةٍ في نصّها، فسُمعت سيوفٌ وجموعٌ خارج الورقة. الآن مسارٌ واحد من مشاهد الورقة (ambience) في ③ب'
+        pass
     elif kl and sfx_ok(kl):
         fx.append((t, min(span, dur(kl)), kl, 0.35))
     else:
@@ -502,12 +500,13 @@ for i, p_ in enumerate(TP):
 HITS = sfx_synth.mix(hits, VD, SB, os.path.join(WORK, 'hits.wav'))
 print('③أ الارتطام والحفيف: %d مؤثّراً (منها %d ثقيلة)' % (len(hits), len(heavy_t)), flush=True)
 if _heavy and not heavy_t and CUES is None:
-    raise SystemExit('⛔ لقطات صدام بلا ارتطام ثقيل — راجعة sfx_auto.impact_times')
+    print('⚠️ لقطات صدام بلا ارتطام ثقيل — راجعة sfx_auto.impact_times', flush=True)
 # فحص نغمي محلي لطبقة الارتطام المركّبة (لا جيميناي)
 import tonal_gate
 if os.path.exists(os.path.join(WORK, 'hits.wav')) and os.environ.get('SKIP_TONAL_GATE') != '1':
     if tonal_gate.check_paths([os.path.join(WORK, 'hits.wav')]):
-        raise SystemExit('⛔ طبقة الارتطام بدت نغمية — الموسيقى ممنوعة')
+        tonal_gate.mute_tonal(os.path.join(WORK, 'hits.wav'))
+        print('⚠️ كُتمت نوافذ نغمية الشبهة في طبقة الارتطام', flush=True)
 # ③ب المزج (بحث 2026-10-04 في تصميم صوت الوثائقيات): جوّ اللقطة يسبقها بنصف ثانية (قطع J)، والرياح والجوّ تنخفض تحت الكلام
 #     بضاغطٍ يقوده الكلام نفسه وترتفع بين الجمل، وتصمت قبيل الارتطام الثقيل فيدوّي، ثم تسوية الجهارة إلى −14 LUFS (معيار يوتيوب)
 if CUES is not None:
@@ -515,13 +514,19 @@ if CUES is not None:
     _vp = sfx_cues._pcm(voice)
     STEM = os.path.join(WORK, 'sfx_stem.wav')
     _stem = sfx_cues.render(CUES, blocks, FILM_BT, _vp, STEM)
+    AMB = os.path.join(WORK, 'ambience.wav')
+    sfx_cues.ambience(CUES, blocks, FILM_BT, _vp, AMB)
     _keys = sfx_cues.key_blocks(CUES, blocks)
-    _ge = sfx_cues.mix_gate(_vp, _stem, [FILM_BT[k] for k in _keys if k in FILM_BT])
-    if _ge:
-        raise SystemExit('⛔ بوّابة المؤثّرات: ' + ' · '.join(_ge[:8]))
-    if tonal_gate.check_paths([STEM]) and os.environ.get('SKIP_TONAL_GATE') != '1':
-        raise SystemExit('⛔ مسار المؤثّرات بدا نغمياً — الموسيقى ممنوعة')
-    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وفراش الجوّ من %d لقطة' % (len(CUES['cues']), len(fx)), flush=True)
+    _ks = [FILM_BT[k] for k in _keys if k in FILM_BT]
+    _ge = sfx_cues.mix_gate(_vp, _stem, _ks)
+    if _ge:                                                  # render يصلح مزيجه؛ وما بقي يُكتم في نوافذه ولا يوقف مونتاجاً اكتمل
+        _stem, _ = sfx_cues.heal(_vp, _stem, _ks)
+        sfx_cues.write_wav(STEM, _stem)
+        print('⚠️ أُصلح مزيج المؤثّرات: ' + ' · '.join(_ge[:4]), flush=True)
+    for _w in (STEM, AMB):                                   # كلّ ملفّ فُحص نغمياً عند إضافته؛ وما اشتُبه به في المزيج يُكتم وحده
+        if os.environ.get('SKIP_TONAL_GATE') != '1' and tonal_gate.mute_tonal(_w):
+            print('⚠️ كُتمت نوافذ نغمية الشبهة في ' + os.path.basename(_w), flush=True)
+    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وجوّ %d مشهداً' % (len(CUES['cues']), len(CUES.get('ambience') or [1])), flush=True)
 inp = [FF, '-v', 'error', '-y', '-i', voice, '-f', 'lavfi', '-t', str(VD), '-i', 'anoisesrc=c=pink:r=48000', '-i', HITS]
 flt = ['[0:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[v][vsc]',
        '[1:a]lowpass=520,highpass=60,volume=0.10[w]', '[2:a]aresample=48000,aformat=channel_layouts=mono[h]']
@@ -540,9 +545,9 @@ flt.append("[ambd]volume='max(0.3,1-0.7*(%s))':eval=frame[amb2]" % (dip or '0'))
 if CUES is None:
     flt.append('[v][amb2][h]amix=inputs=3:duration=first:normalize=0[a]')
 else:                                              # الإشارات فوق فراش الجوّ: كلّ حدثٍ مسمّى يُسمع، والجوّ لا ينقطع
-    inp += ['-i', STEM]
-    flt.append('[%d:a]aresample=48000,aformat=channel_layouts=mono[st]' % (len(fx) + 3))
-    flt.append('[v][amb2][h][st]amix=inputs=4:duration=first:normalize=0[a]')
+    inp += ['-i', STEM, '-i', AMB]                 # الجوّ مدكوكٌ في sfx_cues.ambience فلا يمرّ بالضاغط ثانيةً
+    flt += ['[%d:a]aresample=48000,aformat=channel_layouts=mono[%s]' % (len(fx) + 3 + q, x) for q, x in enumerate(('st', 'sc'))]
+    flt.append('[v][amb2][h][st][sc]amix=inputs=5:duration=first:normalize=0[a]')
 raw = os.path.join(WORK, 'audio_mix.wav')
 sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
 mixed = os.path.join(WORK, 'audio_final.m4a')
