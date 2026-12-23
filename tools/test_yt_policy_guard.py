@@ -279,6 +279,13 @@ class Shorts(unittest.TestCase):
         g.YPP_REVIEW.unlink()
         self.bad("S1", self.m)
 
+    def test_s1_battles_only(self):
+        """أمر المالك 2026-12-23: المهلة لا تشمل قناة الحكايات، وبقية الشروط تشملها."""
+        early = dt.date(2026, 12, 23)
+        g.check_short_manifest(short(), self.TITLE, "", early, channel="hikayat")
+        self.bad("S1", g.check_short_manifest, short(), self.TITLE, "", early, channel="history")
+        self.bad("S2", g.check_short_manifest, short(voiceover=False), self.TITLE, "", early, channel="hikayat")
+
     def test_s2_narration(self):
         self.bad("S2", self.m, sh=short(voiceover=False))
         self.bad("S2", self.m, sh=short(written_for_short=False))

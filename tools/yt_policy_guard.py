@@ -184,9 +184,8 @@ def _content_words(t: str) -> set:
     return {_stem(w) for w in norm(t).split() if w not in _STOP and len(_stem(w)) >= 3}
 
 
-def check_short_manifest(sh: dict | None, title: str, film_script: str = "", today: dt.date | None = None) -> None:
-    """S1 S2 S5(نصًا) S6(تصريحًا) S8 — ما لا يحتاج الملف ولا القناة."""
-    today = today or dt.date.today()
+def check_shorts_review(today: dt.date) -> None:
+    """S1 — لا شورت في قناة المعارك قبل قرار مراجعة تحقيق الربح."""
     if today < SHORTS_FROM:
         raise Blocked("S1", "لا شورت قبل %s" % SHORTS_FROM)
     try:
@@ -196,6 +195,13 @@ def check_short_manifest(sh: dict | None, title: str, film_script: str = "", tod
         raise Blocked("S1", "لا قرار مسجّل لمراجعة تحقيق الربح في ops/state/ypp_review.json")
     if dec not in ("approved", "rejected") or at < SHORTS_FROM:
         raise Blocked("S1", "قرار مراجعة تحقيق الربح لم يصدر بعد %s" % SHORTS_FROM)
+
+
+def check_short_manifest(sh: dict | None, title: str, film_script: str = "", today: dt.date | None = None,
+                         channel: str | None = None) -> None:
+    """S1 S2 S5(نصًا) S6(تصريحًا) S8 — ما لا يحتاج الملف."""
+    if channel != "hikayat":                   # أمر المالك 2026-12-23: مهلة المراجعة لقناة المعارك وحدها
+        check_shorts_review(today or dt.date.today())
     if not isinstance(sh, dict):
         raise Blocked("S2", "الشورت بلا بيان short في ملف النشر")
     script = sh.get("script", "")
@@ -598,7 +604,7 @@ def plan(proj: str, meta: dict) -> None:
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
     for r in meta.get("reels", []) or []:
-        check_short_manifest(r.get("short"), r.get("title", ""), fs)
+        advise(check_short_manifest, r.get("short"), r.get("title", ""), fs, channel=project_channel(proj), private=private_upload())
     if (meta.get("reels_only") or os.environ.get("REELS_FOR_FILM")) and not meta.get("reels"):
         raise Blocked("G1", "طلب ريلزات بلا بيانها في ملف النشر")
         if not (meta.get("topic") or meta.get("film", {}).get("topic")):
@@ -610,7 +616,7 @@ def plan(proj: str, meta: dict) -> None:
                       or film_meta.get("publishAt") or film_meta.get("publish_at"))
         # الرفع الخاص بلا موعد يغلب موعد الحمولة (upload)، فوتيرته تنبيه
         advise(check_long_film_cadence, publish_at, long_film_history(project_channel(proj)), private=private_upload())
-    pv = private_upload() and not reels_only and not meta.get("reels")
+    pv = private_upload()
     advise(lambda: check_film_distinct(proj, reels_only), private=pv)
     if proj:
         advise(check_honorifics, proj, private=pv)
@@ -629,12 +635,13 @@ def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short
     check_body(body)
     sn = body.get("snippet", {})
     sh = is_short(path)
+    pv = private_upload(body.get("status", {}))
     if sh:
-        check_short_manifest(short, sn.get("title", ""))
-        check_short_file_and_history(path, short, channel_id)
+        name = next((k for k, v in CHANNEL_IDS.items() if v == channel_id), None)
+        advise(check_short_manifest, short, sn.get("title", ""), channel=name, private=pv)
+        advise(check_short_file_and_history, path, short or {}, channel_id, private=pv)
     elif proj and not owner_skip_active(proj):
         advise(check_fingerprint, proj, shape(path)[2], private=private_upload(body.get("status", {})))
-    pv = not sh and private_upload(body.get("status", {}))
     ups = advise(channel_uploads, svc, private=pv) or []
     advise(check_rate, ups, private=pv)
     advise(check_against_channel, ups, channel_id, sn.get("title", ""), sn.get("description", ""), topic,
