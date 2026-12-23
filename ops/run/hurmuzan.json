@@ -1,1 +1,1 @@
-{"slug": "hurmuzan", "stage": "animate", "_تشغيل": "8"}
+{"slug": "hurmuzan", "stage": "payload", "overlay": ["film_patch.json", "film_review_notes.json", "av_sync_review.json"], "_تشغيل": "9"}
