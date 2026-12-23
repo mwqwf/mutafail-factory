@@ -1,0 +1,47 @@
+name: أرشيف نسخ فيسبوك الجاهزة
+
+run-name: 📦 ${{ github.event.head_commit.message }}
+
+# أمر المالك 2026-12-23: نسخ فيسبوك للريلز في مكانها من أرشيف المستودع، أي إصدار المسوّدة <slug>-facebook كالأفلام.
+# الجلسة السحابية لا تنشئ إصدارات، فتدفع الملفات مختومة (tools/stage_facebook.sh) ثم ops/facebook/<slug>.json = {"slug","title"}.
+on:
+  push:
+    paths: ["ops/facebook/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: فكّ الختم والرفع إلى إصدار المسوّدة ثم قراءته
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/facebook/.*\.json$' | head -1 || true)
+          [ -n "$F" ] || { echo "::notice::لا طلب أرشفة في هذا الإيداع"; exit 0; }
+          SLUG=$(python3 -c "import json,re,sys;s=json.load(open(sys.argv[1]))['slug'];assert re.fullmatch(r'[a-z0-9-]+',s);print(s)" "$F")
+          TITLE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['title'])" "$F")
+          TAG="$SLUG-facebook"
+          git clone -q --depth 1 -b "sealed/$SLUG-facebook-state" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" sealed
+          (cd sealed && sha256sum -c SHA256SUMS && cat part_* > payload.enc)
+          bash tools/unseal.sh sealed "$PWD/fb"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $TITLE" --notes "نسخ جاهزة للنشر على صفحة فيسبوك، تُنزّل من المتصفح بنقرة."
+          python3 - "$TAG" <<'PY'
+          import json, os, subprocess, sys
+          tag, repo = sys.argv[1], os.environ["GITHUB_REPOSITORY"]
+          labels = json.load(open("fb/labels.json", encoding="utf-8"))
+          subprocess.run(["gh", "release", "upload", tag, *[f"fb/{f}#{t}" for f, t in labels.items()], "-R", repo, "--clobber"], check=True)
+          have = json.loads(subprocess.run(["gh", "release", "view", tag, "-R", repo, "--json", "assets"], check=True, capture_output=True, text=True).stdout)["assets"]
+          size = {a["name"]: a["size"] for a in have}
+          bad = [f for f in labels if size.get(f) != os.path.getsize("fb/" + f)]
+          print("✅ في الإصدار:", len(size), "ملفاً")
+          sys.exit("⛔ ناقص أو مختلف الحجم: " + "، ".join(bad) if bad else 0)
+          PY
