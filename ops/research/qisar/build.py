@@ -208,6 +208,11 @@ def spoken(t):
     return re.sub(r"[\u064b-\u0650\u0652]+(ا?)([.!؟]*)$", lambda m: ("\u064e" if m[1] else "\u0652") + m[1] + m[2], t)
 
 
+# أمر المالك 2026-12-23: قائمة واحدة تجمع الريلز. خاصة كالريلز نفسها حتى يقرر العلن.
+PLAYLIST = dict(title="كنوز من السنة في أقل من دقيقة", privacy="private",
+                description="أذكار وأدعية وقصص صحيحة من السنة النبوية، كل واحدة في أقل من دقيقة وبفائدة تعمل بها اليوم. المصادر ودرجاتها في وصف كل مقطع.")
+
+
 def main():
     blocks, reels, items, pub, voice, script = [], [], [], [], {}, []
     for r in REELS:
@@ -245,7 +250,7 @@ def main():
     job = dict(folder=SLUG, status="pending", created="2026-12-23T20:15Z", rules=CODEX_RULES,
                items=[{k: v for k, v in it.items() if k != "motion"} for it in items])
     out = {"codex_job.json": job, "blocks.json": blocks, "reels.json": reels, "queue_items.json": items,
-           "publish.json": dict(slug=SLUG, channel="hikayat", channel_id="UC7owFa1Z0P8vv5tSzhRYfPw", reels_only=True, topic="فوائد قصيرة", reels=pub)}
+           "publish.json": dict(slug=SLUG, channel="hikayat", channel_id="UC7owFa1Z0P8vv5tSzhRYfPw", reels_only=True, topic="فوائد قصيرة", series="فوائد قصيرة", playlistNew=PLAYLIST, reels=pub)}
     for name, data in out.items():
         (HERE / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (HERE / "script.md").write_text("\n".join(script) + "\n", encoding="utf-8")

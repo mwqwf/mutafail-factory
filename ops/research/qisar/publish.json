@@ -4,6 +4,12 @@
  "channel_id": "UC7owFa1Z0P8vv5tSzhRYfPw",
  "reels_only": true,
  "topic": "فوائد قصيرة",
+ "series": "فوائد قصيرة",
+ "playlistNew": {
+  "title": "كنوز من السنة في أقل من دقيقة",
+  "privacy": "private",
+  "description": "أذكار وأدعية وقصص صحيحة من السنة النبوية، كل واحدة في أقل من دقيقة وبفائدة تعمل بها اليوم. المصادر ودرجاتها في وصف كل مقطع."
+ },
  "reels": [
   {
    "id": "r01",

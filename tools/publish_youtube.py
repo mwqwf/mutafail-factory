@@ -285,7 +285,7 @@ def save_state(d):
         json.dumps(cur, ensure_ascii=False, indent=1))
 
 
-def _save_playlist(series, title, pid):
+def _save_playlist(series, title, pid, current=True):
     """يُسجَّل المعرّفُ الجديدُ في `ops/state/playlists.json` فورَ إنشائه.
 
     ⛔ وخطوةُ «تسجيلُ المنجَز» في `film.yml` تدفع `ops/state` كلَّه بـ`if: always()`،
@@ -298,7 +298,8 @@ def _save_playlist(series, title, pid):
         m = {}
     m.setdefault("القوائم", {})[title] = pid
     m.setdefault("السلاسل", {})[series] = pid
-    m["السلسلة_الجارية"] = series
+    if current:
+        m["السلسلة_الجارية"] = series
     os.makedirs(STATE, exist_ok=True)
     io.open(f, "w", encoding="utf-8").write(json.dumps(m, ensure_ascii=False, indent=1))
     print("✅ سُجّلت القائمةُ في playlists.json:", series, "→", pid, flush=True)
@@ -360,19 +361,20 @@ def resolve_playlist(meta, svc=None):
     nw = meta.get("playlistNew")
     if nw and nw.get("title") and series and svc is not None:
         title = nw["title"].strip()
+        film = not meta.get("reels_only")          # مجموعة ريلز لا تصير السلسلةَ الجارية للأفلام
         seen = channel_playlists(svc).get(title)
         if seen:
             print("↻ القائمةُ قائمةٌ على القناة سلفاً بعنوانها:", seen, flush=True)
-            _save_playlist(series, title, seen)
+            _save_playlist(series, title, seen, film)
             return seen
         r = svc.playlists().insert(part="snippet,status", body={
             "snippet": {"title": title[:150],
                         "description": nw.get("description", "")[:5000],
                         "defaultLanguage": "ar"},
-            "status": {"privacyStatus": "public"}}).execute()
+            "status": {"privacyStatus": nw.get("privacy", "public")}}).execute()
         pid = r["id"]
         print("✅ أُنشئت قائمةُ السلسلة:", title, "→", pid, flush=True)
-        _save_playlist(series, title, pid)
+        _save_playlist(series, title, pid, film)
         return pid
 
     raise SystemExit(
@@ -710,6 +712,12 @@ def main():
     io.open(os.path.join(STATE, "last_publish.json"), "w", encoding="utf-8").write(
         json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False, indent=1), flush=True)
+    # ⭐ أمر المالك 2026-12-23: ريلز المجموعة المستقلة تُجمع في قائمة واحدة. بعد حفظ المعرّفات، فتعثّر القائمة لا يضيّع رفعاً
+    if meta.get("reels_only") and (meta.get("playlistId") or meta.get("playlistNew")):
+        pl = resolve_playlist(meta, svc)
+        for r in reels:
+            if r.get("id"):
+                add_to_playlist(svc, pl, r["id"])
 
 
 if __name__ == "__main__":
