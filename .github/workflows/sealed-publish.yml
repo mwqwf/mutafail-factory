@@ -216,7 +216,7 @@ jobs:
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           python tools/policy_gate.py text proj --out /tmp/policy_text.json && rm -f /tmp/policy_text.json
       - name: بوّابة المخالفات (صور)
-        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
+        if: env.PRIVATE_ALL != '1'   # الرفع الخاص لا ينتظر المشاهدة الآلية؛ تجري بعده في آخر الشوط
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
@@ -247,7 +247,7 @@ jobs:
           rm -f /tmp/keys.json /tmp/policy_media.json
           exit $rc
       - name: بوّابة الافتتاحية
-        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
+        if: env.PRIVATE_ALL != '1'   # الرفع الخاص لا ينتظر المشاهدة الآلية؛ تجري بعده في آخر الشوط
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
@@ -301,3 +301,18 @@ jobs:
             sleep $(( i * 3 ))
           done
           echo "⛔ تعذّر دفعُ الحالة"; exit 1
+
+      # أمر المالك 2026-12-23: الرفع الخاص أولاً، ثم المشاهدة الآلية تنبيهاً قبل العلن (نفاد حصتها أخّر الهرمزان)
+      - name: المشاهدة الآلية بعد الرفع الخاص
+        if: env.PRIVATE_ALL == '1'
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          [ -f proj/film.mp4 ] || exit 0
+          git checkout -q "$GITHUB_SHA" -- tools ops   # «تسجيل الحالة» انتقل إلى master، والفيلم مسجَّل فيه مرفوعاً فتتخطاه البوابة
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          python tools/policy_gate.py media proj --keys /tmp/keys.json --out /tmp/policy_media.json || echo "::warning::المشاهدة الآلية للسياسات لم تجتز؛ تُراجع قبل العلن"
+          env -u FILM_VIDEO_ID python tools/opening_gate.py proj --keys /tmp/keys.json --out /tmp/opening_gate.json || echo "::warning::بوابة الافتتاحية لم تجتز؛ تُراجع قبل العلن"
+          rm -f /tmp/keys.json /tmp/policy_media.json /tmp/opening_gate.json proj/*.gate.mp4
