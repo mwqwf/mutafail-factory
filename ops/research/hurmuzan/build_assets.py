@@ -37,7 +37,7 @@ GEO = {"البصرة": (47.70, 30.39), "الأهواز": (48.68, 31.32), "تست
 P2 = {k: xy(*GEO[k], "M02") for k in ("البصرة", "الأهواز", "تستر")}
 P3 = {k: xy(*GEO[k], "M03") for k in ("البصرة", "تستر", "المدينة")}
 CITY = {"تستر": [1060, 420], "مدخل الماء": [700, 600]}
-NOTEXT = " No text, no letters, no labels, no symbols, no people, no flags, no borders, no captions, no watermark."
+NOTEXT = " No labels, no symbols, no people, no flags, no borders. No text, no letters, no captions, no watermark."
 MAP_BASE = {
  "M01": ("Top-down antique documentary plan of an ancient walled Persian city of baked brick on a rocky bluff, its walls and square "
          "towers drawn as small blocks around the pixel position (1060,420) of a 1920x1080 frame, a wide green river curving along its "

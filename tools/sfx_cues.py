@@ -330,7 +330,7 @@ def rules(sheet: dict) -> dict:
 
 
 # ── فحص الورقة ───────────────────────────────────────────────────────────────────────────────────
-def ambience_errors(sheet: dict, blocks: list[dict], named: bool, man: dict) -> list[str]:
+def ambience_errors(sheet: dict, blocks: list[dict], named: bool, man: dict, pending: set | None = None) -> list[str]:
     """جوّ المشاهد: يبدأ من أوّل كتلة، وكلّ مشهدٍ فرشٌ مسمّى بسببه، ولا جوّ يُشتقّ من الكلمات."""
     amb, errs = sheet.get('ambience') or [], []
     ids = [b['id'] for b in blocks if not b.get('reel_only')]
@@ -350,7 +350,7 @@ def ambience_errors(sheet: dict, blocks: list[dict], named: bool, man: dict) -> 
             errs.append(w + ': بلا سبب')
         if named:
             import sfx_sounds
-            e = sfx_sounds.choice_error(a['event'], a.get('sound'), True, man)
+            e = sfx_sounds.choice_error(a['event'], a.get('sound'), True, man, pending=pending)
             if e:
                 errs.append('%s: %s' % (w, e))
     return errs
@@ -367,8 +367,12 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
     if not cues:
         return ['ورقة الإشارات فارغة — طبقة المحيط إلزامية (أمر 2026-11-22) لكن بمواضع مسمّاة']
     spans, sounds_used, layered = [], set(), set()
+    pending = None
+    if named and not library:
+        import sfx_sounds
+        pending = sfx_sounds.searched()
     if v2:
-        errs += ambience_errors(sheet, blocks, named, man)
+        errs += ambience_errors(sheet, blocks, named, man, pending)
     for c in cues:
         cid = c.get('id', '?')
         ev = c.get('event')
@@ -388,7 +392,7 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
         if kind != 'silence':
             if named:
                 import sfx_sounds
-                se = sfx_sounds.choice_error(ev, c.get('sound'), v2, man)
+                se = sfx_sounds.choice_error(ev, c.get('sound'), v2, man, pending=pending)
                 if se and (v2 or library):
                     errs.append('%s: %s' % (cid, se))
                 sounds_used.add(c.get('sound') or ev)

@@ -57,6 +57,17 @@ class Meaning(unittest.TestCase):
         cue['sound'] = 'صياح_رجال'
         self.assertEqual([e for e in S.lint(sheet, bl, bt) if 'c1' in e], [])
 
+    def test_missing_file_waits_for_search_but_blocks_the_montage(self):
+        # أمر المالك 2026-12-19: ملفّات المكتبة شرط المونتاج لا الصوت ولا الصور؛ وما لا بحث له يُمنع من البداية
+        import tempfile
+        import sfx_sounds as ss
+        with tempfile.TemporaryDirectory() as empty:
+            err = lambda pending: ss.choice_error('swim', 'سباحة', True, {}, empty, pending)
+            self.assertTrue(err(None))
+            self.assertIsNone(err({'سباحة'}))
+            self.assertTrue(err({'مطر'}))
+        self.assertIn('سباحة', ss.searched())
+
     def test_titles_out_of_place_are_not_downloaded(self):
         for t in ('Demonic horse whinny sound effect', 'Night Wind Chimes', 'Storm Amy Gust in Urban Environment', 'CarCrash_heartbeat'):
             self.assertTrue(D.TITLE_BAN.search(t) or 'CarCrash' in t, t)

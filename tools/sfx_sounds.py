@@ -122,8 +122,19 @@ def files_for(event: str, sound: str | None = None, sfx_dir: str = SFX_DIR, meas
                   and (m.get(f) or {}).get('status') != 'reject')
 
 
-def choice_error(event: str, sound: str | None, strict: bool, measured: dict | None = None, sfx_dir: str = SFX_DIR) -> str | None:
-    """لماذا لا يُقبل هذا الصوت لهذا الحدث، وما المتاح بدلاً منه. None = سليم."""
+def searched(sfx_dir: str = SFX_DIR) -> set:
+    """الأصوات التي يجلبها توسيع المكتبة: لها فئة بحث في search.json."""
+    p = os.path.join(sfx_dir, 'search.json')
+    if not os.path.exists(p):
+        return set()
+    with open(p, encoding='utf-8') as f:
+        return {c.get('sound') for c in json.load(f).get('categories', {}).values()} - {None}
+
+
+def choice_error(event: str, sound: str | None, strict: bool, measured: dict | None = None, sfx_dir: str = SFX_DIR,
+                 pending: set | None = None) -> str | None:
+    """لماذا لا يُقبل هذا الصوت لهذا الحدث، وما المتاح بدلاً منه. None = سليم.
+    pending: أصوات لها بحث مكتوب في search.json؛ غياب ملفّها لا يمنع الصوت ولا الصور (أمر المالك 2026-12-19) والمونتاج يمنعه."""
     allowed = EVENT_SOUNDS.get(event, ())
     if not allowed:
         return 'الحدث %s بلا صوتٍ مسمّى في القاموس' % event
@@ -132,7 +143,7 @@ def choice_error(event: str, sound: str | None, strict: bool, measured: dict | N
         return 'الصوت «%s» ليس من أصوات %s؛ المتاح: %s' % (sound, event, avail())
     if strict and not sound and len(allowed) > 1:
         return 'الحدث %s يحتمل أصواتاً مختلفة، فسمِّ المقصود في sound: %s' % (event, avail())
-    if not files_for(event, sound, sfx_dir, measured):
+    if not files_for(event, sound, sfx_dir, measured) and not {sound, *(() if sound else allowed)} & (pending or set()):
         return 'لا ملفّ مقبولاً للصوت %s؛ المتاح: %s. وسّع assets/sfx/search.json أو اختر حدثاً آخر' % (sound or event, avail())
     return None
 

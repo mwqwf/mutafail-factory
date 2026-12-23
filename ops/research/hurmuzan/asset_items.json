@@ -5,7 +5,7 @@
    3344,
    1882
   ],
-  "prompt": "Top-down antique documentary plan of an ancient walled Persian city of baked brick on a rocky bluff, its walls and square towers drawn as small blocks around the pixel position (1060,420) of a 1920x1080 frame, a wide green river curving along its western and southern foot, a dry defensive ditch on its open eastern side, and one narrow water channel entering under the wall at pixel (700,600). Muted parchment, ochre and river teal, soft relief shading, dark vignette. No text, no letters, no labels, no symbols, no people, no flags, no borders, no captions, no watermark."
+  "prompt": "Top-down antique documentary plan of an ancient walled Persian city of baked brick on a rocky bluff, its walls and square towers drawn as small blocks around the pixel position (1060,420) of a 1920x1080 frame, a wide green river curving along its western and southern foot, a dry defensive ditch on its open eastern side, and one narrow water channel entering under the wall at pixel (700,600). Muted parchment, ochre and river teal, soft relief shading, dark vignette. No labels, no symbols, no people, no flags, no borders. No text, no letters, no captions, no watermark."
  },
  {
   "file": "images/M02.jpg",
@@ -13,7 +13,7 @@
    3344,
    1882
   ],
-  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 46 to 50 east and latitude 30.2 to 32.45 north: the marshes and lower Tigris on the west, the flat plain of Khuzistan with the Karun river winding down from the north, and the first folds of the Zagros mountains in the north-east corner. Muted parchment, ochre and river teal, soft relief shading, dark vignette. No text, no letters, no labels, no symbols, no people, no flags, no borders, no captions, no watermark."
+  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 46 to 50 east and latitude 30.2 to 32.45 north: the marshes and lower Tigris on the west, the flat plain of Khuzistan with the Karun river winding down from the north, and the first folds of the Zagros mountains in the north-east corner. Muted parchment, ochre and river teal, soft relief shading, dark vignette. No labels, no symbols, no people, no flags, no borders. No text, no letters, no captions, no watermark."
  },
  {
   "file": "images/M03.jpg",
@@ -21,7 +21,7 @@
    3344,
    1882
   ],
-  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 36 to 56 east and latitude 23.8 to 35.05 north: the Red Sea coast at the south-west corner, the wide deserts of Arabia across the middle, the Tigris and Euphrates running to the head of the Persian Gulf, and the Zagros range in the north-east. Muted parchment, warm sand and slate tones, soft relief shading, dark vignette. No text, no letters, no labels, no symbols, no people, no flags, no borders, no captions, no watermark."
+  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 36 to 56 east and latitude 23.8 to 35.05 north: the Red Sea coast at the south-west corner, the wide deserts of Arabia across the middle, the Tigris and Euphrates running to the head of the Persian Gulf, and the Zagros range in the north-east. Muted parchment, warm sand and slate tones, soft relief shading, dark vignette. No labels, no symbols, no people, no flags, no borders. No text, no letters, no captions, no watermark."
  },
  {
   "file": "map/M01_water.png",

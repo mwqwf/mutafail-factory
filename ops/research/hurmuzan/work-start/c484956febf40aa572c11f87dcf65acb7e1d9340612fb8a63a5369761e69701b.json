@@ -13,7 +13,7 @@
     "tools/pre_generate.py": "6ec025227e73a1c5fb3336f60114b96b3fa64beeeb8e727881c1e297f30051e1",
     "tools/image_prompts.py": "63c656b9b541d814ad4770ee3098e38f14f12a4fba351be855576fd756cdf4c9",
     "tools/logocheck.py": "7fb94136db862ec4fafb6953d7d33ad9789dd1839a5e0d21ca4ec2e78a5c5423",
-    "tools/sfx_cues.py": "3ef06b750a6e5a3b77a8677909dc117812e14ec1bebc57fcab7da6402e343b49",
+    "tools/sfx_cues.py": "6c078cbbe43ba37e67ad088f64a1faf053a3010a29eef4c3d9e06742f5b1d14e",
     "tools/production_review.py": "46c1653cd5b240a4063ef855001ed9dc318dc42a0312b5230503716ac451aa4f",
     "tools/envpaths.py": "47383f6e3d9025cd559e98b5f5f2c1e4ea7b44ea3d0e2809fd6e8388efdcac1b",
     "tools/guard_registry.py": "85801ea875a4ebfd62484b4fd98973b6009f25da0ae1bee96a5e147a6ef4a338",
