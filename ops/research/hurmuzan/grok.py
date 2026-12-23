@@ -11,8 +11,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 END = (" One continuous take, natural real-time speed. Any dust is only a thin even haze: no dust bursts, no explosions, no sand pouring from "
-       "walls. Nobody and nothing new enters, everyone keeps his exact clothes, headwear and position, every Muslim keeps his back to the camera "
-       "and never turns his head, no face is revealed, no morphing, no shake, no cut, no text")
+       "walls. Nobody and nothing new enters, everyone keeps his exact clothes, and headwear, every Muslim keeps his back to the camera "
+       "and never turns his head, no hidden face is revealed, no morphing, no shake, no cut, no text")
 P = {
  "I01": "slow push-in; the crowned captive shuffles one short step on foot and glances around uneasily with bound hands, the three riders walk their horses slowly away from the camera, tails swaying",
  "I02": "slow follow behind; the crowned man in gold and the two warriors walk steadily away down the lane, robes swinging with each step, the hanging lamp sways a little",
@@ -88,7 +88,8 @@ def main(media, bt_path):
     miss = [i for i in need if not any(os.path.exists(os.path.join(media, d, i + ".jpg")) for d in ("images", "raw"))]
     if miss:
         raise SystemExit("⛔ لا أمر لجروك: صور غائبة: " + " ".join(miss))
-    items = [{"clip": "clips_src/%s.mp4" % i, "image": "images/%s.jpg" % i, "seconds": 6 if t + .8 <= 6 else 10, "shots": ids[i],
+    # إبطاء حتى 15٪ لا يُرى، فلا تُدفع عشر ثوانٍ بلا حاجة
+    items = [{"clip": "clips_src/%s.mp4" % i, "image": "images/%s.jpg" % i, "seconds": 6 if t + .5 <= 6.9 else 10, "shots": ids[i],
               "prompt": P[i] + "." + END} for i, t in need.items()]
     job = {"status": "pending", "film": "hurmuzan", "tool": "Grok GenerateVideo (مدفوع)", "count": len(items),
            "note": "أمر واحد كامل لفيلم الهرمزان. الصور كلها جاهزة: خذ الصورة من images/، وإن لم تكن فيها فمن raw/ بالاسم نفسه. المقطع الواحد للصورة كلها، ثم يقصّه المصنع لقطات متصلة.",
@@ -99,7 +100,7 @@ def main(media, bt_path):
     print("✅ أمر جروك: %d مقطعاً (%d بعشر ثوانٍ)" % (len(items), sum(i["seconds"] == 10 for i in items)))
 
 
-RULES = ("حرّك كل صورة بأمرها حرفياً، بالمدة المكتوبة في seconds (إن لم تتح الأداة 10 ثوانٍ فاجعلها أطول ما تتيحه)، 16:9 بأعلى دقة متاحة "
+RULES = ("الصورة في images/، فإن غابت عنها فهي في raw/ بالاسم نفسه (تُنقل أثناء عملك لا غير). حرّك كل صورة بأمرها حرفياً، بالمدة المكتوبة في seconds (إن لم تتح الأداة 10 ثوانٍ فاجعلها أطول ما تتيحه)، 16:9 بأعلى دقة متاحة "
          "(1080p)، بلا صوت. احفظ المقطع باسمه في hurmuzan/clips_src/ وادفع إلى main كل 4 مقاطع. لا تلمس أي ملف آخر ولا أي مجلد آخر. "
          "افحص 10 إطارات من كل مقطع بعينك وأعِد ما فيه: وجه ظاهر لمسلم أو صحابي، أو التفات رأس أحدهم إلى الكاميرا، أو امرأة، أو شخص أو حيوان "
          "جديد، أو تبدّل لباس أو عمامة أو تاج، أو انفجار رمل، أو باب مغلق ينفتح، أو دم، أو تشوّه يد أو سلاح أو ارتعاش أو كتابة أو صليب. "
