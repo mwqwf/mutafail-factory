@@ -51,6 +51,21 @@ class T(unittest.TestCase):
         self.assertEqual(rehearsal.fill(self.p), 0)
         self.assertEqual(export_audit.missing_files(self.p), [])
 
+    def test_moved_map_label_keeps_rehearsal_other_change_does_not(self):
+        def shots(x, word="a"):
+            return [{"id": "S1", "map": {"labels": [{"text": "t", "x": x, "word": word}]}}]
+        w(self.p / "blocks.json", [])
+        w(self.p / "shots.json", shots(1))
+        rec = self.p / "ok.json"
+        w(rec, {"content": rehearsal.content_key(self.p)})
+        self.assertEqual(rehearsal.matches(self.p, rec), 0)
+        w(self.p / "shots.json", shots(9))
+        self.assertEqual(rehearsal.matches(self.p, rec), 1)
+        w(self.p / "rehearsed_shots.json", shots(1))
+        self.assertEqual(rehearsal.matches(self.p, rec), 0)
+        w(self.p / "shots.json", shots(9, "b"))
+        self.assertEqual(rehearsal.matches(self.p, rec), 1)
+
     def test_reviews_need_rehearsal_mark(self):
         self.assertEqual(rehearsal.reviews(self.p, self.p / "x.json"), 1)
         self.assertFalse((self.p / "film.review.json").exists())

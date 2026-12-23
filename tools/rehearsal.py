@@ -164,18 +164,32 @@ def reviews(pub: Path, facts: Path) -> int:
     return 0
 
 
-def content_key(proj: Path) -> str:
+def content_key(proj: Path, shots: Path | None = None) -> str:
     """ما تثبته التجربة: النص واللقطات والأصوات نفسها. الصور والمقاطع مؤقتة فيها، فوصولها لا يبطلها."""
     h = hashlib.sha256()
-    for n in ("blocks.json", "shots.json"):
-        h.update(json.dumps(rd(Path(proj) / n), ensure_ascii=False, sort_keys=True).encode())
+    for n in (Path(proj) / "blocks.json", shots or Path(proj) / "shots.json"):
+        h.update(json.dumps(rd(n), ensure_ascii=False, sort_keys=True).encode())
     for p in sorted((Path(proj) / "audio").glob("*.wav")):
         h.update(p.name.encode() + sha(p).encode())
     return h.hexdigest()
 
 
+def _placed(shots) -> list:
+    """اللقطات بلا موضع أسماء الخرائط: موضعها يقيسه حارس map_labels قبل الإنتاج، ولا يغيّر شيئاً مما تثبته التجربة."""
+    s = json.loads(json.dumps(shots))
+    for x in s:
+        for lb in (x.get("map") or {}).get("labels") or []:
+            lb.pop("x", None), lb.pop("y", None)
+    return s
+
+
 def matches(proj: Path, receipt: Path) -> int:
-    ok = receipt.is_file() and rd(receipt).get("content") == content_key(proj)
+    """النص والصوت واللقطات نفسها. ويُقبل فرق واحد: إزاحة أسماء الخرائط، إن حُفظت اللقطات التي جُرّبت في rehearsed_shots.json."""
+    want = rd(receipt).get("content") if receipt.is_file() else None
+    ok = want is not None and want == content_key(proj)
+    old = Path(proj) / "rehearsed_shots.json"
+    if want is not None and not ok and old.is_file():
+        ok = want == content_key(proj, old) and _placed(rd(old)) == _placed(rd(Path(proj) / "shots.json"))
     print("✅ التجربة الكاملة نجحت على هذا النص والصوت" if ok else "↻ لا تجربة ناجحة على هذا النص والصوت")
     return 0 if ok else 1
 
