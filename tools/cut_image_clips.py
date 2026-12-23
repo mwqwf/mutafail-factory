@@ -6,6 +6,7 @@
 وclip_review.json (إن وُجد) يستبعد ما لم يُقبل بالعين، وحقلاه start وend يحصران القصّ في السليم من المقطع.
 والمقطع الأقصر من كلامه يُبطَّأ كله بالتساوي حتى MAX_SLOW، وما فوقه يُسمّى ويخرج 1.
 """
+import hashlib
 import json
 import os
 import subprocess as sp
@@ -42,6 +43,8 @@ def main(media, shots_path, bt_path):
     rp = os.path.join(media, "clip_review.json")
     seen = rd(rp)["clips"] if os.path.exists(rp) else None
     os.makedirs(os.path.join(media, "clips"), exist_ok=True)
+    log = os.path.join(media, "clips_cut.json")          # ما قُصّ بالمصدر والحدود نفسها لا يُعاد
+    done = rd(log) if os.path.exists(log) else {}
     for it in rd(os.path.join(media, "grok_job.json"))["items"]:
         src = os.path.join(media, it["clip"])
         if not os.path.exists(src):
@@ -56,10 +59,18 @@ def main(media, shots_path, bt_path):
         if k > MAX_SLOW:
             bad.append("%s أقصر من كلامه (إبطاء %.2f)" % (it["clip"], k))
             continue
+        with open(src, "rb") as f:
+            sig = "%s|%.3f|%.4f|%s" % (hashlib.sha256(f.read()).hexdigest()[:16], skip, k, parts)
+        outs = [os.path.join(media, "clips", i + ".mp4") for i in it["shots"]]
+        if done.get(it["clip"]) == sig and all(map(os.path.exists, outs)):
+            continue
         for i, (st, d) in zip(it["shots"], parts):
             sp.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % (st + skip), "-t", "%.3f" % d, "-i", src, "-an", "-vf",
-                    "setpts=%.4f*(PTS-STARTPTS),scale=1920:1080:flags=lanczos,fps=25" % k, "-c:v", "libx264", "-crf", "15",
-                    "-preset", "medium", "-pix_fmt", "yuv420p", os.path.join(media, "clips", i + ".mp4")], check=True)
+                    "setpts=%.4f*(PTS-STARTPTS),scale=1920:1080:flags=lanczos,fps=25" % k, "-c:v", "libx264", "-crf", "14",
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", os.path.join(media, "clips", i + ".mp4")], check=True)
+        done[it["clip"]] = sig
+        with open(log, "w", encoding="utf-8") as f:
+            json.dump(done, f, indent=1)
         print("✂️ %s ← %s (إبطاء %.2f)" % (" ".join(it["shots"]), it["clip"], k), flush=True)
     for b in bad:
         print("⛔ " + b)
