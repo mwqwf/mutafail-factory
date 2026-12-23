@@ -84,6 +84,9 @@ jobs:
               assert fv, 'reels_for_film يحتاج film_video_id'; print('REELS_FOR_FILM=1')
           if d.get('private_all'):
               print('PRIVATE_ALL=1')   # أمر المالك 2026-10-18: الفيلم والريلزات خاصّةً بلا موعد
+          sb = d.get('sealed_branch', '')
+          if sb:
+              assert re.fullmatch(r'sealed/[a-z0-9-]+-state', sb); print('SEALED_BRANCH=' + sb)
           # أبرهة 2026-10-25: قائمةُ تشغيلٍ صريحة (playlist_id) تغلب السلسلةَ الجارية عند إعادة الرفع
           pl = d.get('playlist_id', '')
           if pl:
@@ -126,7 +129,11 @@ jobs:
           # أصل 4K نحو 3.6 غ.ب، وفكّه يحتاج ثلاث نسخ على القرص
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           mkdir -p sealed && cd sealed
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          if [ -n "${SEALED_BRANCH:-}" ]; then   # حمولة الجلسة السحابية: tools/stage_reels.sh
+            git clone -q --depth 1 -b "$SEALED_BRANCH" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" /tmp/sb && mv /tmp/sb/part_* /tmp/sb/key.enc /tmp/sb/SHA256SUMS . && rm -rf /tmp/sb
+          else
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          fi
           sed -i 's/ \*/  /' SHA256SUMS
           sha256sum -c SHA256SUMS
           # جَرَجة 2026-11-01: جزءٌ قديمٌ بقي من ختمٍ سابق (part_06) أفسد فكّ الختم، فلا يُضمّ إلا ما في SHA256SUMS
@@ -310,9 +317,9 @@ jobs:
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
-          [ -f proj/film.mp4 ] || exit 0
+          [ -f proj/film.mp4 ] || ls proj/reels/*.mp4 >/dev/null 2>&1 || exit 0
           git checkout -q "$GITHUB_SHA" -- tools ops   # «تسجيل الحالة» انتقل إلى master، والفيلم مسجَّل فيه مرفوعاً فتتخطاه البوابة
           printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
           python tools/policy_gate.py media proj --keys /tmp/keys.json --out /tmp/policy_media.json || echo "::warning::المشاهدة الآلية للسياسات لم تجتز؛ تُراجع قبل العلن"
-          env -u FILM_VIDEO_ID python tools/opening_gate.py proj --keys /tmp/keys.json --out /tmp/opening_gate.json || echo "::warning::بوابة الافتتاحية لم تجتز؛ تُراجع قبل العلن"
+          [ ! -f proj/film.mp4 ] || env -u FILM_VIDEO_ID python tools/opening_gate.py proj --keys /tmp/keys.json --out /tmp/opening_gate.json || echo "::warning::بوابة الافتتاحية لم تجتز؛ تُراجع قبل العلن"
           rm -f /tmp/keys.json /tmp/policy_media.json /tmp/opening_gate.json proj/*.gate.mp4

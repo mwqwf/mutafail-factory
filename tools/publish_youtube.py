@@ -121,7 +121,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         "status": status,
     }
     # ⛔⛔ أمر المالك 2026-12-14: حارس سياسة يوتيوب وتحقيق الربح قبل كل رفع، بلا استثناء
-    yt_policy_guard.before_upload(svc, destination, path, body, TOPIC, meta.get("short"), PROJ)
+    yt_policy_guard.before_upload(svc, destination, path, body, meta.get("topic") or TOPIC, meta.get("short"), PROJ)
     media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = svc.videos().insert(part="snippet,status", body=body, media_body=media)
     res, prog = None, 0
@@ -130,7 +130,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         if prog:
             print("  رفع %d%%" % int(prog.progress() * 100), flush=True)
     vid = res["id"]
-    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], TOPIC, meta.get("short") if yt_policy_guard.is_short(path) else None, PROJ)
+    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], meta.get("topic") or TOPIC, meta.get("short") if yt_policy_guard.is_short(path) else None, PROJ)
     quota.spend("upload", meta["title"][:40])
     print("✅ رُفع:", vid, "·", meta["title"][:50],
           "| بقي من رفعات اليوم:", quota.remaining("upload"), flush=True)

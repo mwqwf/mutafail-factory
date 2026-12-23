@@ -237,7 +237,7 @@ def main():
                           blocks=ids, imgs=list(dict.fromkeys(used)), complete=True))
         desc = (r["desc"] + "\n\n" + CLOSING + "\n\nالمصادر:\n" + "\n".join("- " + s for s in r["sources"])
                 + "\n\n" + " ".join("#" + t.replace(" ", "_") for t in r["tags"]))
-        pub.append(dict(id=r["id"], file=r["id"] + ".mp4", title=r["title"], description=desc, privacy="private", tags=r["tags"],
+        pub.append(dict(id=r["id"], file=r["id"] + ".mp4", title=r["title"], description=desc, privacy="private", tags=r["tags"], topic=r["event"],
                         short=dict(written_for_short=True, voiceover=True, script=full_script, structure=r["structure"],
                                    standalone=r["event"], text_only=False, film_seconds=0)))
         for k, (p, motion) in r["images"].items():

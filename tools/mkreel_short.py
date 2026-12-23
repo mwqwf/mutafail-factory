@@ -3,7 +3,7 @@
 
 الاستعمال: python3 tools/mkreel_short.py PROJECT WORK [r01 r02 …]
 PROJECT فيه blocks.json (id وtext وdhikr وimgs وcaption) وreels.json وsfx.json.
-WORK فيه images/<id>.jpg، وaudio/<كتلة>.wav، واختيارياً clips/<id>.mp4 (المقطع يغلب الصورة).
+WORK فيه images/<id>.jpg، وaudio/<كتلة>.wav، واختيارياً clips/<id>.mp4 (المقطع يغلب الصورة). وclip_starts.json في المشروع: ثانية بدء المقطع إن كان أوله لا يصلح.
 المخرج: WORK/out/youtube/<ريل>.mp4 وWORK/out/facebook/<ريل>.mp4 وWORK/out/<ريل>.timeline.json
 
 الذكر يُكتب كله مشكولاً من أول نطقه ويُضاء السطر المنطوق، فيُحفظ ويُصوَّر. وسائر الكلام بلا تشكيل.
@@ -165,16 +165,16 @@ def still(work, im, n, k, out, close):
     kb3d.render(str(tmp), str(out), dur=n / FPS, size=(W, H), move=MOVES[k % len(MOVES)])
 
 
-def segment(work, im, dur, k, out):
+def segment(work, im, dur, k, out, start=0.0):
     """يكتب مقطع الصورة ويعيد نوعه. الصورة الثابتة الطويلة لقطتان: واسعة ثم أقرب."""
     clip = work / "clips" / (im + ".mp4")
     n = round(dur * FPS)
     if clip.exists():
-        have = facebook_logo.probe(str(clip))[2]
+        have = facebook_logo.probe(str(clip))[2] - start
         slow = max(1.0, dur / max(0.1, have - 0.05))
         if slow > 1.35:
             raise SystemExit("⛔ %s: المقطع %.1f ث أقصر من موضعه %.1f ث" % (im, have, dur))
-        run("ffmpeg", "-v", "error", "-y", "-i", clip, "-vf",
+        run("ffmpeg", "-v", "error", "-y", "-ss", start, "-i", clip, "-vf",
             f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,"
             f"eq=gamma={lift(work, im):.3f}",
             "-frames:v", n, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out)
@@ -227,14 +227,14 @@ def logo(which, path):
     im.putalpha(m.resize((d, d), Image.LANCZOS)); im.save(path)
 
 
-def build(reel, blocks, sfx, work):
+def build(reel, blocks, sfx, work, starts):
     tmp = work / "tmp" / reel["id"]; tmp.mkdir(parents=True, exist_ok=True)
     tl, voice = timeline(reel, blocks, work)
     names, kinds = [], []
     for k, (im, s, e) in enumerate(tl["spans"]):
         seg = tmp / f"s{k}.mp4"
         dur = round(e * FPS) / FPS - round(s * FPS) / FPS
-        kind, files = segment(work, im, dur, k, seg)
+        kind, files = segment(work, im, dur, k, seg, starts.get(im, 0.0))
         kinds.append((kind, dur)); names += [f"file '{f}'" for f in files]
     (tmp / "list.txt").write_text("\n".join(names))
     tl["motion_seconds"] = round(sum(d for _, d in kinds), 2)
@@ -260,9 +260,10 @@ def main(argv):
     proj, work, only = Path(argv[0]), Path(argv[1]).resolve(), set(argv[2:])
     load = lambda n: json.loads((proj / n).read_text(encoding="utf-8"))  # noqa: E731
     blocks, sfx = {b["id"]: b for b in load("blocks.json")}, load("sfx.json")
+    starts = load("clip_starts.json") if (proj / "clip_starts.json").exists() else {}
     for r in load("reels.json"):
         if not only or r["id"] in only:
-            build(r, blocks, sfx, work)
+            build(r, blocks, sfx, work, starts)
 
 
 if __name__ == "__main__":
