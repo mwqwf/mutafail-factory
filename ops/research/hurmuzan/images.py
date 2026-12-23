@@ -76,8 +76,8 @@ IMG = {
          "brick wall with a single torch on it", "wide", "high", "night", None, R, 1),
  "I35": ("A swimmer in white seen from behind entering a half-flooded brick arch at the foot of a wall, moonlight on the water "
          "behind him, blackness ahead", "medium", "over", "night", None, R, 1),
- "I36": ("A man in wet white clothes seen from behind crawling flat on his belly through a very low flooded brick tunnel, one "
-         "faint lamp far ahead", "medium", "low", "night", None, R, 1),
+ "I36": ("A very low flooded brick tunnel, far inside it the small dark silhouette of a man under a loose heavy white cloak seen "
+         "from behind crawling low through the water toward one faint lamp", "wide", "low", "night", None, R, 1),
  "I37": ("A tall vaulted brick water channel, two men in silhouette walking upright through knee-deep water, light rippling on "
          "the walls", "wide", "eye", "night", None, R, 1),
  "I38": ("A man in wet white clothes seen from behind rising out of a stone cistern into a sleeping brick courtyard inside a "
