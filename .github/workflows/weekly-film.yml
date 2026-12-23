@@ -661,10 +661,15 @@ jobs:
           sudo apt-get -qq install -y fonts-noto-core >/dev/null 2>&1 || true
           [ -f proj/film_bt.json ] || [ -f proj/captions_ar.srt ] || { echo "::error::لا film_bt.json من المونتاج ولا ترجمة منشورة — لا ترجمة مضبوطة لنسختي فيسبوك"; exit 1; }
           python tools/facebook_cut.py proj fb
+          # الريلزات نسختها لفيسبوك بشعار الصفحة بدل شعار القناة (أمر المالك 2026-12-23)
+          for r in proj/reels/*.mp4; do
+            [ -f "$r" ] || continue
+            python tools/facebook_logo.py "$r" "fb/fb_reel_$(basename "$r")" || { rm -f "fb/fb_reel_$(basename "$r")"; echo "::warning::تعذّرت نسخة فيسبوك للريلز $(basename "$r")"; }
+          done
           gh release view "$OUT-facebook" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$OUT-facebook" -R "$GITHUB_REPOSITORY" --draft --title "فيسبوك: $OUT" \
               --notes "نسخة فيسبوك 4:5 (fb_4x5.mp4، الإطار كاملاً) وحدها بأمر المالك 2026-12-21. خاصّ — مسوّدة."
-          up=0; for i in 1 2 3; do gh release upload "$OUT-facebook" fb/fb_4x5.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
+          up=0; for i in 1 2 3; do gh release upload "$OUT-facebook" fb/*.mp4 fb/fb.ar.srt -R "$GITHUB_REPOSITORY" --clobber && { up=1; break; }; sleep $((i * 20)); done
           [ "$up" = 1 ] || { echo "::error::لم تُرفع نسخة فيسبوك"; exit 1; }
           echo "✅ نسخة فيسبوك 4:5: https://github.com/$GITHUB_REPOSITORY/releases (المسوّدة «فيسبوك: $OUT»)"
 

@@ -8,6 +8,9 @@
   fb_4x5.mp4   1080×1350 للتمرير في الهاتف: الإطار العريض **كاملاً** في الوسط بلا قصّ (الخرائط والبطاقات سليمة)،
                وما فوقه وتحته من الإطار نفسه مموّهاً، والترجمة في الشريط السفليّ خارج الصورة فلا تحجب شيئاً.
   fb.ar.srt    الترجمة مقطّعة جملاً قصيرة على أزمنة الكتل في الفيلم نفسه (film_bt.json من mont_hybrid).
+⭐ أمر المالك 2026-12-23: كل نسخة فيسبوك تحمل شعار صفحة الفيسبوك بدل شعار القناة. شعار القناة محفور في الفيلم أصلاً،
+  فيُغطّى موضعه تماماً بشعار الصفحة (tools/facebook_logo.py) قبل التمويه والترجمة، فلا يبقى له أثر حتى في الخلفية.
+  والريلز العموديّ الجاهز: python3 tools/facebook_logo.py <reel.mp4> <out.mp4>
 لماذا ترجمة محفورة: أكثر مشاهدة فيسبوك تبدأ بلا صوت، ومعدّل الإكمال يُقاس من أول ثوانيها.
 لا قصّ عموديّ للفيلم كاملاً: القصّ إلى 9:16 يبتر طرفي الخرائط، وهو ما منعه المالك.
 """
@@ -19,6 +22,7 @@ import subprocess as sp
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import facebook_logo  # noqa: E402
 import master4k  # noqa: E402
 
 FF = os.environ.get('FFMPEG', 'ffmpeg')
@@ -182,18 +186,20 @@ def run(proj: str, outdir: str | None = None) -> list:
     dur = float(sp.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', film],
                        capture_output=True, text=True).stdout.strip() or 0)
     lut = master4k.lut(master4k.lift(film)) if dur else ''       # الإضاءة نفسها التي يخرج بها أصل يوتيوب
+    logo = facebook_logo.prepare(film, outdir)                   # شعار الصفحة فوق موضع شعار القناة (أمر المالك 2026-12-23)
+    base = "[0:v]" + (lut.rstrip(',') or 'null') + "[lit];" + facebook_logo.overlay('[lit]', '[1:v]', logo) + "[src];[src]"
     # Encoding=-1: اتجاه السطر من نصه؛ بدونه يُرسم السطر من اليسار فتقع النقطة والنقطتان أول الجملة (خيبر 2026-12-22)
     wide = os.path.join(outdir, 'fb_wide.mp4') if os.environ.get('FB_WIDE') == '1' else None
     style_w = "FontName=%s,FontSize=17,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=38,Encoding=-1" % FONT
     if wide:
-        fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-vf', lut + "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2')] + enc(crf) + [wide], env), wide, dur)
+        fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-i', logo['png'], '-filter_complex', base + "subtitles='%s':fontsdir='%s':force_style='%s'" % (esc, fdir, style_w) + small(crf, 'scale=1280:-2') + '[v]', '-map', '[v]', '-map', '0:a?'] + enc(crf) + [wide], env), wide, dur)
     tall = os.path.join(outdir, 'fb_4x5.mp4')
     # 1080×1350: الإطار العريض 1080×608 في الوسط (y=371)، والخلفية الإطارُ نفسه مكبّراً مموّهاً معتماً، والترجمة تحته
     style_t = "FontName=%s,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=50,Encoding=-1" % FONT
-    fc = ("[0:v]" + lut + "split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
+    fc = (base + "split[a][b];[a]scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,"
           "boxblur=24:2,eq=brightness=-0.18[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           "subtitles='%s':fontsdir='%s':original_size=1080x1350:force_style='%s'[v]" % (esc, fdir, style_t))
-    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-filter_complex', fc[:-3] + small(crf, 'scale=864:1080') + '[v]', '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall, dur)
+    fit(lambda crf: burn([FF, '-nostats', '-v', 'info', '-y', '-i', film, '-i', logo['png'], '-filter_complex', fc[:-3] + small(crf, 'scale=864:1080') + '[v]', '-map', '[v]', '-map', '0:a?'] + enc(crf) + [tall], env), tall, dur)
     return [f for f in (wide, tall, sub) if f]
 
 
