@@ -702,7 +702,7 @@ def main():
         print("✅ موعد مقروء من الواجهة", rid, "publishAt=", r["publishAt"], "الحالة=", r["privacyStatus"], flush=True)
     out = {
         "slug": slug,
-        "film": {"id": film_id, "title": meta.get("film", {}).get("title", ""), "publishAt": when},
+        "film": {"id": film_id, "title": meta.get("film", {}).get("title", ""), "publishAt": None if yt_policy_guard.private_upload() else when},
         "reels": reels,
         "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ "
                                   "وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع.",
