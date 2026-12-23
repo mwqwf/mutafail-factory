@@ -171,6 +171,14 @@ RULES_V2 = {'density_spot': 14, 'spot_gap': 2.0, 'beds_max': 3, 'min_per_min': 1
             'min_layered': 8, 'film_max_x': 1.5, 'min_sounds': 18}
 AMB_LEVEL = -30.0       # جوّ المشهد تحت الكلام؛ ويرتفع بين الجمل AMB_LIFT
 AMB_LIFT = 7.0
+# ⭐ وقفة الراوي أوضح موضعٍ للمؤثّر (الهرمزان 2026-12-23: قيست التجربة فإذا المؤثّرات كلّها فوق أول الجملة فيغطّيها الكلام، والوقفات شبه خالية)
+PAUSE_MIN = 1.0         # وقفةٌ أطول من هذا يُسمع فيها حدث جملتها ثانيةً
+PAUSE_LEVEL = -7.0      # مستواه نسبةً للكلام
+PAUSE_REACH = 6.5       # لا يعود حدثٌ مضى عليه أكثر من هذا (ث)
+PAUSE_EVENTS = {'chains', 'footsteps', 'hooves', 'breath', 'heartbeat', 'armor', 'cloth', 'wade', 'arrows', 'leather', 'rope', 'digging', 'swim',
+                'camels', 'horse_snort', 'torch', 'crowd', 'marching', 'gallop', 'battle', 'fire', 'river', 'cave_drip', 'millstone'}  # ما يتكرّر طبعاً؛ لا ضربة مفردة
+SPOT_BOOST_V2 = 3.0     # الورقة v2: النقطة تحت الكلام أعلى بهذا، وسقفها UNDER_MAX
+AMB_LIFT_V2 = 11.0
 AMB_FADE = 2.0          # تداخل جوّ مشهدٍ في الذي بعده (ث)
 HARSH_FAIL = 0.45
 KEY_FAIL = -35.0        # فوق الجمل المفتاحية: المسار تحت هذا (نسبةً للصوت)
@@ -321,6 +329,22 @@ def expand(cues: list[dict]) -> list[dict]:
             x = {k: c[k] for k in ('block', 'anchor', 'at', 'visual', 'why') if k in c}
             x.update({k: v for k, v in w.items() if k != 'lag'})
             x.update(id='%s+%d' % (c.get('id', '?'), n), offset=float(c.get('offset', 0.0)) + float(w.get('lag', 0.0)), _layer=True)
+            out.append(x)
+    return out
+
+
+def pauses(cues: list[dict], bt: dict, by: dict, cuts: list[float] | None = None) -> list[dict]:
+    """إعادة حدث الجملة في وقفة الراوي بعدها، في الصورة نفسها وحدها: تبدّلٌ (cuts) بين الحدث والوقفة يعني مشهداً آخر فلا يعود."""
+    order, out = sorted(bt.items(), key=lambda x: x[1][0]), []
+    for (k, (a, b)), (_, (nxt, _z)) in zip(order, order[1:]):
+        t = b + 0.12
+        if nxt - b < PAUSE_MIN:
+            continue
+        near = [(cue_window(c, bt, by)[0], c) for c in cues if c.get('block') == k and c.get('event') in PAUSE_EVENTS]
+        near = [(st, c) for st, c in near if 0.8 < t - st <= PAUSE_REACH and not any(st < x < nxt - 0.3 for x in cuts or [])]
+        for st, c in sorted(near, key=lambda x: -x[0])[:2]:
+            x = {q: c[q] for q in ('id', 'block', 'event', 'sound', 'why', 'visual') if q in c}
+            x.update(id='%s~' % c.get('id', '?'), at=t - a, dur=round(nxt - t - 0.1, 2), level=-40.0, gap_level=PAUSE_LEVEL, _layer=True, _pause=True)
             out.append(x)
     return out
 
@@ -753,12 +777,14 @@ def rms_db(x: np.ndarray) -> float:
 
 
 def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: str | None = None,
-           sfx_dir: str = SFX_DIR, man: dict | None = None) -> np.ndarray:
+           sfx_dir: str = SFX_DIR, man: dict | None = None, cuts: list[float] | None = None) -> np.ndarray:
     """مسار المؤثّرات وحده: كلّ إشارة بكسبها المقيس إلى REF ثم مستواها النسبيّ للصوت، وتلاشٍ دخولاً وخروجاً،
     ودكٌّ يقوده الكلام نفسه: تحت الكلام = level، وبين الجمل = gap_level، وصمتٌ تامّ فوق الجمل المفتاحية والصمت."""
     man = manifest() if man is None else man
     by = {b['id']: b for b in blocks}
-    cues = expand(sheet.get('cues') or [])
+    cues, v2 = expand(sheet.get('cues') or []), sheet.get('v') == 2
+    if v2:
+        cues = cues + pauses(cues, bt, by, cuts)
     spans = [cue_window(c, bt, by) + (EVENTS[c['event']][1], c['event'], c.get('id', '?')) for c in cues]
     files = pick_files(cues, spans, sfx_dir, man)
     n = len(voice)
@@ -795,6 +821,8 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
         if fi: y[:fi] *= np.linspace(0, 1, fi)
         if fo: y[-fo:] *= np.linspace(1, 0, fo)
         lv = float(c.get('level', EVENTS[ev][2])); gl = float(c.get('gap_level', min(lv + 8, GAP_MAX)))
+        if v2 and kind == 'spot' and not c.get('_pause'):
+            lv = max(lv, min(lv + SPOT_BOOST_V2, UNDER_MAX))
         seg = slice(i, i + len(y))
         under[seg] += y * 10 ** (lv / 20)
         gaps[seg] += y * 10 ** (gl / 20)
@@ -811,7 +839,7 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
     k = int(0.01 * SR)
     g = np.convolve(g, np.ones(k) / k, mode='same').astype(np.float32)
     y = y * g
-    y = deharsh(voice, y)
+    y = deharsh(voice, limit(y, 10 ** (PEAK_FAIL / 20) * 0.85))
     y, healed = heal(voice, y, [bt[k] for k in keys if k in bt])
     for h in healed:
         print('↻ المزيج أصلح نفسه:', h, flush=True)
@@ -822,6 +850,18 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
     if out:
         write_wav(out, y)
     return y
+
+
+def limit(y: np.ndarray, top: float) -> np.ndarray:
+    """يخفض الذروة في موضعها وحدها. كانت ضربةٌ واحدة عالية تُخفض مؤثّرات الفيلم كلّها بفارقها (heal يضرب المسار كلّه)."""
+    H = int(0.01 * SR); n = len(y) // H + 1
+    pk = np.zeros(n + 6, np.float32)
+    pad = np.zeros(n * H, np.float32); pad[:len(y)] = np.abs(y)
+    pk[3:3 + n] = pad.reshape(n, H).max(1)
+    near = np.max([pk[i:i + n] for i in range(7)], axis=0)                 # أعلى ذروةٍ في ±30 مث
+    g = np.minimum(1.0, top / (near + 1e-9))
+    at = (np.arange(n) + 0.5) * H
+    return y * np.interp(np.arange(len(y)), at, g).astype(np.float32)
 
 
 def heal(voice: np.ndarray, stem: np.ndarray, key_spans: list | None = None, win_s: float = 0.4, rounds: int = 6) -> tuple:
@@ -905,7 +945,7 @@ def ambience(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: 
         x[:k] *= r; x[-k:] *= r[::-1]
         y[i:i + len(x)] += x
     w = np.clip(_env(voice, 0.08, 0.6) / 10 ** ((v_ref - 14) / 20), 0, 1).astype(np.float32)
-    y = np.clip(y * (w + (1 - w) * 10 ** (AMB_LIFT / 20)), -0.5, 0.5)
+    y = np.clip(y * (w + (1 - w) * 10 ** ((AMB_LIFT_V2 if sheet.get('v') == 2 else AMB_LIFT) / 20)), -0.5, 0.5)
     if out:
         write_wav(out, y)
     return y

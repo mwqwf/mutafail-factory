@@ -526,7 +526,9 @@ if CUES is not None:
     # ③ب' المزج بالإشارات: مسارٌ واحد مصيَّر مدكوكٌ تحت الكلام (sfx_cues.render) ثم بوّابته، بلا ضجيجٍ ورديّ دائم
     _vp = sfx_cues._pcm(voice)
     STEM = os.path.join(WORK, 'sfx_stem.wav')
-    _stem = sfx_cues.render(CUES, blocks, FILM_BT, _vp, STEM)
+    # مواضع تبدّل الصورة: لا يعود مؤثّرٌ في وقفةٍ تعرض مشهداً آخر
+    _cuts = [FST[i] / 25.0 for i in range(1, len(shots)) if (shots[i].get('file') or i) != shots[i - 1].get('file')]
+    _stem = sfx_cues.render(CUES, blocks, FILM_BT, _vp, STEM, cuts=_cuts)
     AMB = os.path.join(WORK, 'ambience.wav')
     sfx_cues.ambience(CUES, blocks, FILM_BT, _vp, AMB)
     _keys = sfx_cues.key_blocks(CUES, blocks)

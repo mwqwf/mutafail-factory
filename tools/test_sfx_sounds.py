@@ -198,6 +198,34 @@ class NeverStops(unittest.TestCase):
         self.assertTrue(all(S.rms_db(y[i * SR:(i + 1) * SR]) > -75 for i in range(1, 31)))
 
 
+class NarratorPause(unittest.TestCase):
+    """تجربة الهرمزان 2026-12-23: المؤثرات كلها تحت الكلام والوقفات شبه خالية."""
+    BL = [{'id': 'a', 'text': 'دخل الأسير بقيوده'}, {'id': 'b', 'text': 'فسكت الناس'}]
+    BT = {'a': (0.0, 4.0), 'b': (5.8, 8.0)}
+
+    def cue(self, ev='chains'):
+        return [{'id': 'c1', 'block': 'a', 'event': ev, 'at': 1.0, 'why': 'قيود الأسير'}]
+
+    def go(self, *a, **k):
+        return S.pauses(*a, self.BT, {b['id']: b for b in self.BL}, **k)
+
+    def test_the_sound_returns_in_the_pause_of_the_same_picture(self):
+        out = self.go(self.cue(), cuts=[5.8])
+        self.assertEqual(len(out), 1)
+        st, en = S.cue_window(out[0], self.BT, {b['id']: b for b in self.BL})
+        self.assertTrue(4.0 < st < en <= 5.8)
+
+    def test_never_over_another_picture_nor_a_single_blow(self):
+        self.assertEqual(self.go(self.cue(), cuts=[4.6]), [])
+        self.assertEqual(self.go(self.cue('boom'), cuts=[]), [])
+
+    def test_one_loud_hit_does_not_lower_the_rest(self):
+        y = np.full(SR * 4, 0.05, np.float32); y[SR:SR + 200] = 0.9
+        z = S.limit(y, 0.4)
+        self.assertLessEqual(float(np.abs(z).max()), 0.401)
+        self.assertAlmostEqual(float(z[3 * SR]), 0.05, places=4)
+
+
 class QuietFoley(unittest.TestCase):
     """ما لا يعرفه المصنّف يُقبل بعنوانه الصريح، ما لم يسمع فيه شيئاً آخر واضحاً."""
     def test_clear_title_and_nothing_else_heard(self):
