@@ -1,0 +1,737 @@
+{
+ "reviewer": "الوكيل، بمعاينة إطار الفيلم المكتمل نفسه عند كل مؤثر وجملة مفصلية، ثم إطار كل ثانيتين من أوله إلى آخره",
+ "date": "2026-12-23",
+ "speaker_actions": "n/a",
+ "sentences": {
+  "d_001": {
+   "frame_t": 2.18,
+   "sees": "الهرمزان بتاجه وديباجه موثق اليدين، وأمامه فرسان من ظهورهم يدخلون المدينة",
+   "matches": true,
+   "visible_at": 0.0,
+   "spoken_at": 0.0
+  },
+  "d_002": {
+   "frame_t": 8.13,
+   "sees": "الهرمزان بين رجلين من ظهورهم في زقاق المدينة يمشون",
+   "matches": true,
+   "visible_at": 6.238,
+   "spoken_at": 6.238
+  },
+  "d_003": {
+   "frame_t": 14.17,
+   "sees": "رجل نائم ملتف بكساء على أرض المسجد تحت ظل السعف، بلا وجه ظاهر",
+   "matches": true,
+   "visible_at": 11.705,
+   "spoken_at": 11.705
+  },
+  "d_004": {
+   "frame_t": 19.3,
+   "sees": "الهرمزان واقف موثقًا في المسجد ينظر بقلق",
+   "matches": true,
+   "visible_at": 18.314,
+   "spoken_at": 18.314
+  },
+  "d_005": {
+   "frame_t": 24.11,
+   "sees": "ذيل ثوب الديباج وحذاؤه على الأرض: واقف ساكت",
+   "matches": true,
+   "visible_at": 22.171,
+   "spoken_at": 22.171
+  },
+  "d_006": {
+   "frame_t": 28.58,
+   "sees": "وجه الهرمزان المتعرق يتكلم خائفًا",
+   "matches": true,
+   "visible_at": 26.333,
+   "spoken_at": 26.333
+  }
+ },
+ "sfx": {
+  "c001": {
+   "frame_t": 0.1,
+   "visible_action_t": 0.0,
+   "cue_t": 0.0,
+   "matches": true,
+   "sees": "حبل على معصمي الهرمزان وهو يُساق"
+  },
+  "c002": {
+   "frame_t": 6.34,
+   "visible_action_t": 6.238,
+   "cue_t": 6.238,
+   "matches": true,
+   "sees": "ثلاثة يمشون في الزقاق من ظهورهم"
+  },
+  "c003": {
+   "frame_t": 12.36,
+   "visible_action_t": 12.259,
+   "cue_t": 12.259,
+   "matches": true,
+   "sees": "النائم في ظل السعف"
+  },
+  "c004": {
+   "frame_t": 18.41,
+   "visible_action_t": 18.314,
+   "cue_t": 18.314,
+   "matches": true,
+   "sees": "حبل المعصمين في اللقطة الواسعة"
+  },
+  "c005": {
+   "frame_t": 28.74,
+   "visible_action_t": 28.635,
+   "cue_t": 28.635,
+   "matches": true,
+   "sees": "وجه الهرمزان المذعور"
+  },
+  "c006": {
+   "frame_t": 32.41,
+   "visible_action_t": 32.314,
+   "cue_t": 32.314,
+   "matches": true,
+   "sees": "نصل يُسل من غمده"
+  },
+  "c007": {
+   "frame_t": 41.75,
+   "visible_action_t": 41.645,
+   "cue_t": 41.645,
+   "matches": true,
+   "sees": "كف عمر رضي الله عنه من ظهره مرفوعة في المجلس"
+  },
+  "c008": {
+   "frame_t": 42.48,
+   "visible_action_t": 42.381,
+   "cue_t": 42.381,
+   "matches": true,
+   "sees": "الكف المرفوعة والمجلس ساكن"
+  },
+  "c009": {
+   "frame_t": 49.97,
+   "visible_action_t": 49.865,
+   "cue_t": 49.865,
+   "matches": true,
+   "sees": "رجل بثوب أبيض على باب مضيء من ظهره"
+  },
+  "c010": {
+   "frame_t": 56.98,
+   "visible_action_t": 56.876,
+   "cue_t": 56.876,
+   "matches": true,
+   "sees": "تستر على نهرها من عل (الطائر من جو المشهد لا يُرى)"
+  },
+  "c011": {
+   "frame_t": 61.63,
+   "visible_action_t": 61.527,
+   "cue_t": 61.527,
+   "matches": true,
+   "sees": "خريطة النهر حول تستر والسهم عند مدخل الماء"
+  },
+  "c012": {
+   "frame_t": 65.86,
+   "visible_action_t": 65.76,
+   "cue_t": 65.76,
+   "matches": true,
+   "sees": "رقعتا العهد الممزق والختم المكسور"
+  },
+  "c013": {
+   "frame_t": 67.66,
+   "visible_action_t": 67.562,
+   "cue_t": 67.562,
+   "matches": true,
+   "sees": "خريطة مسير الجيش من البصرة"
+  },
+  "c014": {
+   "frame_t": 70.83,
+   "visible_action_t": 70.731,
+   "cue_t": 70.731,
+   "matches": true,
+   "sees": "سهم الخريطة يبلغ تستر (صوت الركب من جو المسير)"
+  },
+  "c015": {
+   "frame_t": 75.67,
+   "visible_action_t": 75.571,
+   "cue_t": 75.571,
+   "matches": true,
+   "sees": "فارس من ظهره وترسه فيه سهم"
+  },
+  "c016": {
+   "frame_t": 79.14,
+   "visible_action_t": 79.04,
+   "cue_t": 79.04,
+   "matches": true,
+   "sees": "ترس مرفوع غرزت فيه السهام فوق المصاب"
+  },
+  "c017": {
+   "frame_t": 83.09,
+   "visible_action_t": 82.988,
+   "cue_t": 82.988,
+   "matches": true,
+   "sees": "باب تستر الخشبي يحترق ليلًا"
+  },
+  "c018": {
+   "frame_t": 86.88,
+   "visible_action_t": 86.778,
+   "cue_t": 86.778,
+   "matches": true,
+   "sees": "السور قائم بعد الحريق والنهر تحته"
+  },
+  "c019": {
+   "frame_t": 102.73,
+   "visible_action_t": 102.633,
+   "cue_t": 102.633,
+   "matches": true,
+   "sees": "الأخوان من ظهريهما على النهر وسيفاهما"
+  },
+  "c020": {
+   "frame_t": 107.84,
+   "visible_action_t": 107.745,
+   "cue_t": 107.745,
+   "matches": true,
+   "sees": "باب المدينة مفتوح والصف خارج منه"
+  },
+  "c021": {
+   "frame_t": 108.73,
+   "visible_action_t": 108.633,
+   "cue_t": 108.633,
+   "matches": true,
+   "sees": "صف الفرس يزحف بتروسه"
+  },
+  "c022": {
+   "frame_t": 113.49,
+   "visible_action_t": 113.392,
+   "cue_t": 113.392,
+   "matches": true,
+   "sees": "المسلمون من ظهورهم يتراجعون والغبار"
+  },
+  "c023": {
+   "frame_t": 114.1,
+   "visible_action_t": 114.002,
+   "cue_t": 114.002,
+   "matches": true,
+   "sees": "الجنود بتروسهم وسلاحهم في الزحف"
+  },
+  "c024": {
+   "frame_t": 116.73,
+   "visible_action_t": 116.629,
+   "cue_t": 116.629,
+   "matches": true,
+   "sees": "الناس حول البراء رضي الله عنه من ظهورهم"
+  },
+  "c025": {
+   "frame_t": 130.56,
+   "visible_action_t": 130.46,
+   "cue_t": 130.46,
+   "matches": true,
+   "sees": "حملة المسلمين تعدو"
+  },
+  "c026": {
+   "frame_t": 130.56,
+   "visible_action_t": 130.46,
+   "cue_t": 130.46,
+   "matches": true,
+   "sees": "الحملة نفسها عند انطلاقها"
+  },
+  "c027": {
+   "frame_t": 131.95,
+   "visible_action_t": 131.848,
+   "cue_t": 131.848,
+   "matches": true,
+   "sees": "الفرس يفرون في الخندق"
+  },
+  "c028": {
+   "frame_t": 134.39,
+   "visible_action_t": 134.286,
+   "cue_t": 134.286,
+   "matches": true,
+   "sees": "الفارون يبلغون باب المدينة"
+  },
+  "c029": {
+   "frame_t": 136.61,
+   "visible_action_t": 136.513,
+   "cue_t": 136.513,
+   "matches": true,
+   "sees": "سيف وكساء مطوي على التراب"
+  },
+  "c030": {
+   "frame_t": 143.77,
+   "visible_action_t": 143.668,
+   "cue_t": 143.668,
+   "matches": true,
+   "sees": "رجل من ظهره يحمل السيف على كفيه"
+  },
+  "c031": {
+   "frame_t": 148.94,
+   "visible_action_t": 148.835,
+   "cue_t": 148.835,
+   "matches": true,
+   "sees": "رجل يقترب من خيمة الأمير ليلًا"
+  },
+  "c032": {
+   "frame_t": 152.31,
+   "visible_action_t": 152.209,
+   "cue_t": 152.209,
+   "matches": true,
+   "sees": "الحارس عند الخيمة والليل"
+  },
+  "c033": {
+   "frame_t": 161.47,
+   "visible_action_t": 161.371,
+   "cue_t": 161.371,
+   "matches": true,
+   "sees": "سراج موقد بين كفين"
+  },
+  "c034": {
+   "frame_t": 173.45,
+   "visible_action_t": 173.346,
+   "cue_t": 173.346,
+   "matches": true,
+   "sees": "كفان بكمين يتقاربان على العهد"
+  },
+  "c035": {
+   "frame_t": 178.25,
+   "visible_action_t": 178.154,
+   "cue_t": 178.154,
+   "matches": true,
+   "sees": "الناس حول خيمة الأمير ليلًا"
+  },
+  "c036": {
+   "frame_t": 181.79,
+   "visible_action_t": 181.687,
+   "cue_t": 181.687,
+   "matches": true,
+   "sees": "الماء يجري تحت قنطرة السور"
+  },
+  "c037": {
+   "frame_t": 190.63,
+   "visible_action_t": 190.531,
+   "cue_t": 190.531,
+   "matches": true,
+   "sees": "رجل من ظهره يتقدم نحو السراج"
+  },
+  "c038": {
+   "frame_t": 198.22,
+   "visible_action_t": 198.124,
+   "cue_t": 198.124,
+   "matches": true,
+   "sees": "رجل يخوض الماء من ظهره"
+  },
+  "c039": {
+   "frame_t": 200.48,
+   "visible_action_t": 200.381,
+   "cue_t": 200.381,
+   "matches": true,
+   "sees": "سابحان تحت السور"
+  },
+  "c040": {
+   "frame_t": 205.39,
+   "visible_action_t": 205.286,
+   "cue_t": 205.286,
+   "matches": true,
+   "sees": "داخل إلى القنطرة في الماء"
+  },
+  "c041": {
+   "frame_t": 207.28,
+   "visible_action_t": 207.183,
+   "cue_t": 207.183,
+   "matches": true,
+   "sees": "يخوض عند فم المدخل"
+  },
+  "c042": {
+   "frame_t": 212.45,
+   "visible_action_t": 212.352,
+   "cue_t": 212.352,
+   "matches": true,
+   "sees": "نفق الماء والرجل في آخره"
+  },
+  "c043": {
+   "frame_t": 209.99,
+   "visible_action_t": 209.889,
+   "cue_t": 209.889,
+   "matches": true,
+   "sees": "ماء يقطر من حجر النفق"
+  },
+  "c044": {
+   "frame_t": 220.1,
+   "visible_action_t": 220.001,
+   "cue_t": 220.001,
+   "matches": true,
+   "sees": "رجل يخرج من البركة إلى فناء المدينة"
+  },
+  "c045": {
+   "frame_t": 222.88,
+   "visible_action_t": 222.781,
+   "cue_t": 222.781,
+   "matches": true,
+   "sees": "كرسي الملك في القاعة الخالية"
+  },
+  "c046": {
+   "frame_t": 231.3,
+   "visible_action_t": 231.203,
+   "cue_t": 231.203,
+   "matches": true,
+   "sees": "رجلان يمشيان في درب المدينة ليلًا"
+  },
+  "c047": {
+   "frame_t": 242.48,
+   "visible_action_t": 242.38,
+   "cue_t": 242.38,
+   "matches": true,
+   "sees": "مجلس الهرمزان وأصحابه"
+  },
+  "c048": {
+   "frame_t": 245.45,
+   "visible_action_t": 245.352,
+   "cue_t": 245.352,
+   "matches": true,
+   "sees": "الهرمزان يضحك وكأسه بيده"
+  },
+  "c049": {
+   "frame_t": 253.42,
+   "visible_action_t": 253.316,
+   "cue_t": 253.316,
+   "matches": true,
+   "sees": "قبضة على خنجر تقطر ماء"
+  },
+  "c050": {
+   "frame_t": 258.57,
+   "visible_action_t": 258.467,
+   "cue_t": 258.467,
+   "matches": true,
+   "sees": "رجلان عند باب القاعة والخنجر بيد أحدهما"
+  },
+  "c051": {
+   "frame_t": 266.96,
+   "visible_action_t": 266.859,
+   "cue_t": 266.859,
+   "matches": true,
+   "sees": "يد على كتف صاحبه تمنعه"
+  },
+  "c052": {
+   "frame_t": 283.36,
+   "visible_action_t": 283.264,
+   "cue_t": 283.264,
+   "matches": true,
+   "sees": "الخنجر يعود إلى غمده والكم مبلل"
+  },
+  "c053": {
+   "frame_t": 302.68,
+   "visible_action_t": 302.583,
+   "cue_t": 302.583,
+   "matches": true,
+   "sees": "رجل يمشي على ضفة النهر داخل المدينة"
+  },
+  "c054": {
+   "frame_t": 307.46,
+   "visible_action_t": 307.355,
+   "cue_t": 307.355,
+   "matches": true,
+   "sees": "الجيش من ظهوره على ضفة النهر"
+  },
+  "c055": {
+   "frame_t": 314.48,
+   "visible_action_t": 314.375,
+   "cue_t": 314.375,
+   "matches": true,
+   "sees": "الدروع والخوذ متروكة على الشاطئ"
+  },
+  "c056": {
+   "frame_t": 319.03,
+   "visible_action_t": 318.925,
+   "cue_t": 318.925,
+   "matches": true,
+   "sees": "سيف في غمده ينتقل بين يدين"
+  },
+  "c057": {
+   "frame_t": 323.79,
+   "visible_action_t": 323.685,
+   "cue_t": 323.685,
+   "matches": true,
+   "sees": "قفزة في الماء وتطاير الرشاش"
+  },
+  "c058": {
+   "frame_t": 322.84,
+   "visible_action_t": 322.741,
+   "cue_t": 322.741,
+   "matches": true,
+   "sees": "الرجال يقفزون إلى الماء"
+  },
+  "c059": {
+   "frame_t": 326.12,
+   "visible_action_t": 326.018,
+   "cue_t": 326.018,
+   "matches": true,
+   "sees": "السباحون من ظهورهم في الماء"
+  },
+  "c060": {
+   "frame_t": 331.13,
+   "visible_action_t": 331.028,
+   "cue_t": 331.028,
+   "matches": true,
+   "sees": "خيط السابحين يبلغ السور"
+  },
+  "c061": {
+   "frame_t": 335.18,
+   "visible_action_t": 335.075,
+   "cue_t": 335.075,
+   "matches": true,
+   "sees": "خمسة رجال من ظهورهم عند البركة"
+  },
+  "c062": {
+   "frame_t": 340.02,
+   "visible_action_t": 339.924,
+   "cue_t": 339.924,
+   "matches": true,
+   "sees": "الرجال الخمسة والليل"
+  },
+  "c063": {
+   "frame_t": 347.61,
+   "visible_action_t": 347.506,
+   "cue_t": 347.506,
+   "matches": true,
+   "sees": "الرجال يصعدون الدرج إلى السور"
+  },
+  "c064": {
+   "frame_t": 351.69,
+   "visible_action_t": 351.59,
+   "cue_t": 351.59,
+   "matches": true,
+   "sees": "خطوة المبارز على السور"
+  },
+  "c065": {
+   "frame_t": 354.89,
+   "visible_action_t": 354.79,
+   "cue_t": 354.79,
+   "matches": true,
+   "sees": "سيف ورمح ودرع يلتقيان على السور"
+  },
+  "c066": {
+   "frame_t": 358.58,
+   "visible_action_t": 358.476,
+   "cue_t": 358.476,
+   "matches": true,
+   "sees": "مصاب مسند إلى الجدار يشير إلى أصحابه"
+  },
+  "c067": {
+   "frame_t": 366.31,
+   "visible_action_t": 366.213,
+   "cue_t": 366.213,
+   "matches": true,
+   "sees": "الداخلون من الباب يرفعون سيوفهم"
+  },
+  "c068": {
+   "frame_t": 369.94,
+   "visible_action_t": 369.84,
+   "cue_t": 369.84,
+   "matches": true,
+   "sees": "مصراعا الباب مفتوحان والداخلون"
+  },
+  "c069": {
+   "frame_t": 373.11,
+   "visible_action_t": 373.011,
+   "cue_t": 373.011,
+   "matches": true,
+   "sees": "صفّان يتدافعان في الدرب"
+  },
+  "c070": {
+   "frame_t": 374.06,
+   "visible_action_t": 373.956,
+   "cue_t": 373.956,
+   "matches": true,
+   "sees": "السيوف مرفوعة في الدرب"
+  },
+  "c071": {
+   "frame_t": 376.29,
+   "visible_action_t": 376.19,
+   "cue_t": 376.19,
+   "matches": true,
+   "sees": "التروس تتدافع"
+  },
+  "c072": {
+   "frame_t": 381.62,
+   "visible_action_t": 381.525,
+   "cue_t": 381.525,
+   "matches": true,
+   "sees": "الهرمزان ينهض والصينية ساقطة"
+  },
+  "c073": {
+   "frame_t": 386.24,
+   "visible_action_t": 386.142,
+   "cue_t": 386.142,
+   "matches": true,
+   "sees": "القلعة مغلقة والجند حولها"
+  },
+  "c074": {
+   "frame_t": 392.02,
+   "visible_action_t": 391.915,
+   "cue_t": 391.915,
+   "matches": true,
+   "sees": "الهرمزان يشد القوس"
+  },
+  "c075": {
+   "frame_t": 395.14,
+   "visible_action_t": 395.039,
+   "cue_t": 395.039,
+   "matches": true,
+   "sees": "السهم على الوتر والهرمزان يرمي"
+  },
+  "c076": {
+   "frame_t": 399.61,
+   "visible_action_t": 399.514,
+   "cue_t": 399.514,
+   "matches": true,
+   "sees": "رجال من ظهورهم تحت تروسهم والسهام في الأرض"
+  },
+  "c077": {
+   "frame_t": 404.97,
+   "visible_action_t": 404.873,
+   "cue_t": 404.873,
+   "matches": true,
+   "sees": "القوس والكنانة على الدرج"
+  },
+  "c078": {
+   "frame_t": 407.77,
+   "visible_action_t": 407.667,
+   "cue_t": 407.667,
+   "matches": true,
+   "sees": "خريطة الطريق من تستر إلى المدينة"
+  },
+  "c079": {
+   "frame_t": 414.72,
+   "visible_action_t": 414.62,
+   "cue_t": 414.62,
+   "matches": true,
+   "sees": "الركب على الإبل ساعة الغروب"
+  },
+  "c080": {
+   "frame_t": 418.79,
+   "visible_action_t": 418.69,
+   "cue_t": 418.69,
+   "matches": true,
+   "sees": "الهرمزان موثق وسط المجلس"
+  },
+  "c081": {
+   "frame_t": 428.92,
+   "visible_action_t": 428.819,
+   "cue_t": 428.819,
+   "matches": true,
+   "sees": "الهرمزان يتكلم والمجلس أمامه"
+  },
+  "c082": {
+   "frame_t": 436.31,
+   "visible_action_t": 436.212,
+   "cue_t": 436.212,
+   "matches": true,
+   "sees": "حبل يديه وهو يحركهما"
+  },
+  "c083": {
+   "frame_t": 440.95,
+   "visible_action_t": 440.848,
+   "cue_t": 440.848,
+   "matches": true,
+   "sees": "رجلان من ظهريهما يتحاوران والضوء يدخل"
+  },
+  "c084": {
+   "frame_t": 456.88,
+   "visible_action_t": 456.776,
+   "cue_t": 456.776,
+   "matches": true,
+   "sees": "رجل وحده من ظهره في عمود الضوء"
+  },
+  "c085": {
+   "frame_t": 463.95,
+   "visible_action_t": 463.849,
+   "cue_t": 463.849,
+   "matches": true,
+   "sees": "رجل يمد ذراعه حاجزًا دون الأسير"
+  },
+  "c086": {
+   "frame_t": 467.78,
+   "visible_action_t": 467.679,
+   "cue_t": 467.679,
+   "matches": true,
+   "sees": "ظلان متقابلان على الجدار"
+  },
+  "c087": {
+   "frame_t": 472.4,
+   "visible_action_t": 472.296,
+   "cue_t": 472.296,
+   "matches": true,
+   "sees": "الناس جلوس من ظهورهم حول القائم"
+  },
+  "c088": {
+   "frame_t": 481.05,
+   "visible_action_t": 480.945,
+   "cue_t": 480.945,
+   "matches": true,
+   "sees": "الدرة والسيف على الحصير"
+  },
+  "c089": {
+   "frame_t": 482.7,
+   "visible_action_t": 482.6,
+   "cue_t": 482.6,
+   "matches": true,
+   "sees": "رجل يخرج مسرعًا من الباب"
+  },
+  "c090": {
+   "frame_t": 489.2,
+   "visible_action_t": 489.102,
+   "cue_t": 489.102,
+   "matches": true,
+   "sees": "رجلان من ظهريهما في الزقاق"
+  },
+  "c091": {
+   "frame_t": 498.73,
+   "visible_action_t": 498.629,
+   "cue_t": 498.629,
+   "matches": true,
+   "sees": "القبضة ترتخي عن مقبض السيف"
+  },
+  "c092": {
+   "frame_t": 505.22,
+   "visible_action_t": 505.121,
+   "cue_t": 505.121,
+   "matches": true,
+   "sees": "القدح مقلوب والماء على التراب"
+  },
+  "c093": {
+   "frame_t": 513.41,
+   "visible_action_t": 513.314,
+   "cue_t": 513.314,
+   "matches": true,
+   "sees": "فارس مسلم يبتعد ورجل الفرس في القصب"
+  },
+  "c094": {
+   "frame_t": 520.3,
+   "visible_action_t": 520.2,
+   "cue_t": 520.2,
+   "matches": true,
+   "sees": "رمح وسيف موضوعان على القصب"
+  },
+  "c095": {
+   "frame_t": 526.22,
+   "visible_action_t": 526.124,
+   "cue_t": 526.124,
+   "matches": true,
+   "sees": "التاج والديباج وبجواره ثوب مطوي"
+  },
+  "c096": {
+   "frame_t": 531.0,
+   "visible_action_t": 530.895,
+   "cue_t": 530.895,
+   "matches": true,
+   "sees": "سراج بين رجلين يرسمان طائرًا على الرمل"
+  },
+  "c097": {
+   "frame_t": 538.33,
+   "visible_action_t": 538.228,
+   "cue_t": 538.228,
+   "matches": true,
+   "sees": "الطائر المرسوم على الرمل"
+  },
+  "c098": {
+   "frame_t": 545.21,
+   "visible_action_t": 545.105,
+   "cue_t": 545.105,
+   "matches": true,
+   "sees": "رجل من ظهره يخرج إلى الصباح"
+  }
+ }
+}

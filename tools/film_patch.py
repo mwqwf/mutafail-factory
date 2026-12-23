@@ -24,13 +24,15 @@ from envpaths import FF, FP  # noqa: E402
 FPS = 25
 
 
-def stretch(n_src: int, n_out: int) -> list:
-    """مواضع المصدر (كسرية) لكل إطار مخرج: يبدأ بسرعته الطبيعية ويتباطأ حتى يغطي n_out إطارًا بلا توقف مفاجئ."""
-    if n_out < n_src or n_src < n_out / 2:
+def stretch(n_src: int, n_out: int, hidden: int = 0) -> list:
+    """مواضع المصدر (كسرية) لكل إطار مخرج: يبدأ بسرعته الطبيعية ويتباطأ حتى يغطي n_out إطارًا بلا توقف مفاجئ.
+    hidden: إطارات من آخره يخفيها الذوبان، فيجوز أن يثبت فيها المشهد بعد أن تباطأ (لقطات أقصر من ثانية ونصف)."""
+    if n_out < n_src or n_src < (n_out - hidden) / 2:
         raise ValueError("المصدر %d إطارًا لا يغطي %d: زد pre أو post" % (n_src, n_out))
-    span, last = n_out - 1, n_src - 1
+    last = n_src - 1
+    span = min(n_out - 1, 2 * last)
     c = (span - last) / span ** 2 if span else 0
-    return [min(last, t - c * t * t) for t in range(n_out)]
+    return [min(last, t - c * t * t) if t < span else last for t in range(n_out)]
 
 
 def check(patches: list, frames: int) -> None:
@@ -88,8 +90,8 @@ def repaired(fr: list, a: int, b: int, d: int, pre: int, post: int):
     import cv2
     import numpy as np
     A, B = fr[a - pre:a], fr[b:b + post][::-1]
-    pa = stretch(pre, b - a + pre)                      # السابقة تتباطأ حتى b
-    pb = stretch(post, post + d)[::-1]                  # اللاحقة: المرآة، فتبلغ سرعتها الطبيعية عند b+post
+    pa = stretch(pre, b - a + pre, d // 2)                      # السابقة تتباطأ حتى b
+    pb = stretch(post, post + d, d // 2)[::-1]                  # اللاحقة: المرآة، فتبلغ سرعتها الطبيعية عند b+post
     for t in range(len(fr)):
         if t < a - pre or t >= b + post:
             yield fr[t]
@@ -126,9 +128,12 @@ def run(film: str, patches: list, out: str, review: bool = False) -> None:
     for p in sorted(patches, key=lambda x: x["from"]):
         k0 = max(k for k in keys if k <= p["from"] - p["pre"])
         k1 = min([k for k in keys if k >= p["to"] + p["post"]] + [total])
-        if spans and k0 < spans[-1][1]:
-            raise ValueError("%s: القطعة تتداخل مع سابقتها" % p["id"])
-        spans.append((k0, k1, p))
+        if spans and k0 < spans[-1][1]:                 # موضعان في قطعة واحدة: تُصلح القطعة مرة واحدة
+            k0, _, ps = spans.pop()
+            spans.append((k0, k1, ps + [p]))
+        else:
+            spans.append((k0, k1, [p]))
+    for k0, k1, _ in spans:
         cuts |= {k0, k1}
     cuts = sorted(c for c in cuts if 0 < c < total)
     with tempfile.TemporaryDirectory(dir=str(Path(out).resolve().parent)) as tmp:
@@ -139,23 +144,28 @@ def run(film: str, patches: list, out: str, review: bool = False) -> None:
         edges, lst = [0] + cuts + [total], []
         for i, (x, y) in enumerate(zip(edges, edges[1:])):
             seg = tmp / ("s%02d.ts" % i)
-            p = next((q for k0, k1, q in spans if k0 == x and k1 == y), None)
-            if p:
+            ps = next((q for k0, k1, q in spans if k0 == x and k1 == y), None)
+            if ps:
+                ids = "، ".join(p["id"] for p in ps)
                 raw = sp.run([FF, "-v", "error", "-i", str(seg), "-f", "rawvideo", "-pix_fmt", "yuv420p", "-"], check=True,
                              capture_output=True).stdout
                 fr = list(np.frombuffer(raw, np.uint8).reshape(-1, h * 3 // 2, w))
                 if len(fr) != y - x:
-                    raise SystemExit("⛔ %s: قُرئ %d إطارًا من %d" % (p["id"], len(fr), y - x))
+                    raise SystemExit("⛔ %s: قُرئ %d إطارًا من %d" % (ids, len(fr), y - x))
                 new = tmp / ("n%02d.ts" % i)
                 enc = sp.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", "%dx%d" % (w, h), "-r", str(FPS),
                                 "-i", "-"] + encoder(review) + ["-an", "-f", "mpegts", str(new)], stdin=sp.PIPE)
-                for f in repaired(fr, p["from"] - x, p["to"] - x, p["dissolve"], p["pre"], p["post"]):
+                for p in ps:
+                    lo, hi = p["from"] - x - p["pre"], p["to"] - x + p["post"]
+                    fr[lo:hi] = repaired(fr[lo:hi], p["pre"], p["pre"] + p["to"] - p["from"], p["dissolve"], p["pre"], p["post"])
+                for f in fr:
                     enc.stdin.write(f.tobytes())
                 enc.stdin.close()
                 if enc.wait():
-                    raise SystemExit("⛔ تعذّر ترميز %s" % p["id"])
+                    raise SystemExit("⛔ تعذّر ترميز %s" % ids)
                 seg = new
-                print("🩹 %s: الإطارات %d–%d (%s)" % (p["id"], p["from"], p["to"], p.get("why", "")), flush=True)
+                for p in ps:
+                    print("🩹 %s: الإطارات %d–%d (%s)" % (p["id"], p["from"], p["to"], p.get("why", "")), flush=True)
             lst.append("file '%s'\nduration %.3f\n" % (seg, (y - x) / FPS))
         (tmp / "l.txt").write_text("".join(lst), "utf-8")
         sp.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "l.txt"), "-i", film, "-map", "0:v", "-map", "1:a",

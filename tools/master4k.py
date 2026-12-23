@@ -93,7 +93,30 @@ def from_review(review: Path, proj: Path) -> None:
     (proj / "master_source.json").write_text(json.dumps({"source_sha256": src, "patch_sha256": _sha(spec)}), "utf-8")
 
 
+def patch_master(proj: Path) -> bool:
+    """يصلح مواضع film_patch.json في أصل 4K المحفوظ نفسه (الهرمزان 2026-12-23): لا تكبير ثانٍ ولا إعادة مونتاج.
+
+    يعيد False إن كان الأصل مصلحًا من قبل أو لا يخصه الإصلاح."""
+    import film_patch
+    spec, film = proj / "film_patch.json", proj / "film.mp4"
+    cfg, src = json.loads(spec.read_text("utf-8")), _sha(film)
+    if src != cfg["film_sha256"]:
+        print("↻ الأصل ليس المسمّى في film_patch.json، فلا إصلاح: " + src)
+        return False
+    tmp = proj / "film_patched.mp4"
+    film_patch.run(str(film), cfg["patches"], str(tmp))
+    tmp.replace(film)
+    sp.run([FF, "-v", "error", "-y", "-i", str(film), "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(proj / "film_1080.mp4")],
+           check=True)
+    (proj / "master_source.json").write_text(json.dumps({"source_sha256": src, "patch_sha256": _sha(spec)}), "utf-8")
+    return True
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] != "from-review":
-        raise SystemExit("الاستعمال: master4k.py from-review REVIEW_1080.mp4 PROJECT")
-    from_review(Path(sys.argv[2]), Path(sys.argv[3]).resolve())
+    if len(sys.argv) == 4 and sys.argv[1] == "from-review":
+        from_review(Path(sys.argv[2]), Path(sys.argv[3]).resolve())
+    elif len(sys.argv) == 3 and sys.argv[1] == "patch":
+        raise SystemExit(0 if patch_master(Path(sys.argv[2]).resolve()) else 3)
+    else:
+        raise SystemExit("الاستعمال: master4k.py from-review REVIEW_1080.mp4 PROJECT | master4k.py patch PROJECT")

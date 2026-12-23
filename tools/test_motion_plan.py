@@ -66,6 +66,15 @@ class Clip(unittest.TestCase):
             self.assertTrue(any('تجمّد' in e for e in mp.clip_check(frz)))
 
 
+class White(unittest.TestCase):
+    def test_too_many_white_flashes_fail_unless_patched(self):
+        shots = [{'id': 'S%d' % i, 'emotion': 'revelation', 'kind': 'live', 'video_prompt': 'x', 'tr': 'fadewhite'} for i in range(3)]
+        self.assertTrue(any('ومضات' in e for e in mp.lint(shots)))
+        self.assertFalse(any('ومضات' in e for e in mp.lint(shots[:2])))
+        self.assertFalse(any('ومضات' in e for e in mp.lint(shots, None, ('S0',))))
+        self.assertEqual(mp.apply([{'id': 'a', 'emotion': 'revelation', 'kind': 'live'}])[0]['tr'], 'luma')
+
+
 class Ease(unittest.TestCase):
     def test_eases_hit_endpoints(self):
         import importlib

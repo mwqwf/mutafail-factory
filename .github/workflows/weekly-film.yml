@@ -173,7 +173,7 @@ jobs:
           fi
           # تراكب ملفات البحث المحدّثة بعد الختم (عمّورية 2026-12-21: كثافة المؤثرات) — قائمة بيضاء لملفات علنية فقط
           for f in $(python3 -c "import json,sys;print(' '.join(json.load(open(sys.argv[1],encoding='utf-8')).get('overlay',[])))" "ops/run/$SLUG.json" 2>/dev/null); do
-            case "$f" in sfx_cues.json)
+            case "$f" in sfx_cues.json|film_patch.json|film_review_notes.json|av_sync_review.json)
               if [ -f "ops/research/$SLUG/$f" ]; then cp "ops/research/$SLUG/$f" "proj/$f" && echo "↻ تراكب $f من ops/research/$SLUG"; fi;;
             *) echo "::warning::تراكب مرفوض: $f";; esac
           done
@@ -549,6 +549,16 @@ jobs:
               && bash tools/unseal.sh /tmp/pl /tmp/plp && mv /tmp/plp/film.mp4 proj/film.mp4 && for f in timeline.json av_timeline.json tv_layout.json film_bt.json film.review.json; do [ -f "/tmp/plp/$f" ] && cp "/tmp/plp/$f" proj/; done; rm -rf /tmp/pl /tmp/plp; }
             sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
             pull_payload || true
+          fi
+          # أصل 4K محفوظ وفيه موضع يُصلح (film_patch.json يسمّيه ببصمته): يُرقّع الأصل نفسه، وتُربط المراجعة به
+          if [ "$STAGE" = payload ] && [ -f proj/film.mp4 ] && [ -f proj/film_patch.json ]; then
+            rc=0; python tools/master4k.py patch proj || rc=$?
+            if [ "$rc" = 0 ]; then
+              mkdir -p out && python tools/export_audit.py facts proj proj/film.mp4 out/export_facts.json
+              python tools/export_audit.py reviewed proj out/export_facts.json
+              cp proj/film_1080.mp4 out/film_fixed.mp4
+              bash tools/retry.sh gh release upload "$SLUG-out" out/export_facts.json out/film_fixed.mp4 -R "$GITHUB_REPOSITORY" --clobber
+            elif [ "$rc" != 3 ]; then exit "$rc"; fi
           fi
           # لا أصل 4K محفوظ: يُصلح من نسخة المراجعة المسمّاة ببصمتها ويُكبَّر (tools/master4k.py from-review)، ثم تُستبدل نسخة المراجعة بالمصلحة
           if [ "$STAGE" = payload ] && [ ! -f proj/film.mp4 ] && [ -f proj/film_patch.json ]; then
