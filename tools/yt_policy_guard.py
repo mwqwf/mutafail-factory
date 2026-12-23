@@ -611,7 +611,7 @@ def plan(proj: str, meta: dict) -> None:
         # الرفع الخاص بلا موعد يغلب موعد الحمولة (upload)، فوتيرته تنبيه
         advise(check_long_film_cadence, publish_at, long_film_history(project_channel(proj)), private=private_upload())
     pv = private_upload() and not reels_only and not meta.get("reels")
-    advise(check_film_distinct, proj, reels_only, private=pv)
+    advise(lambda: check_film_distinct(proj, reels_only), private=pv)
     if proj:
         advise(check_honorifics, proj, private=pv)
     if not reels_only:
