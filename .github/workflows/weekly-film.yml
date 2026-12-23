@@ -407,6 +407,17 @@ jobs:
           python tools/asr_fill.py proj
           python tools/listen_report.py proj
 
+      # الهرمزان 2026-12-23: حكمٌ ثانٍ مستقلّ على الرايات وحدها، مجاني ولا يوقف الشوط
+      - name: تحكيم رايات الإصغاء بتفريغ مستقل (faster-whisper large-v3)
+        if: env.STAGE == 'audio'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          pip install -q 'faster-whisper==1.2.1'
+          python tools/flag_asr.py proj
+
       # خيبر 2026-12-22: ورقة المؤثّرات اجتازت على الأزمنة المقدّرة وسقطت في المونتاج على الفعلية ⇒ تُفحص فور وجود الصوت
       - name: ②ج ورقة المؤثّرات على أزمنة الصوت الفعلي
         if: env.STAGE != 'preview' && env.STAGE != 'facebook' && env.STAGE != 'payload'
@@ -604,7 +615,7 @@ jobs:
           tar czf - -C proj $(cd proj && ls -d audio audio_prev_* listen_results.json audio_checks.json audio_checks_held.json fal_ledger.json fal_pending.json clips 2>/dev/null) | split -b 1900m -d - out/state.tgz.part_
           # التجربة تبقي الحالة على القرص (ليُختبر اتساعه كما في الشوط الحقيقي) ولا ترفعها
           if [ "$REHEARSAL" = 1 ]; then mkdir -p reh_state && mv out/state.tgz.part_* reh_state/; fi
-          cp proj/listen_report.json proj/audio_checks.json proj/audio_checks_held.json proj/film_bt.json out/ 2>/dev/null || true
+          cp proj/listen_report.json proj/audio_checks.json proj/audio_checks_held.json proj/film_bt.json proj/flag_asr.json out/ 2>/dev/null || true
           if [ -f proj/film.mp4 ]; then
             # نسخة 1080 للمراجعة وفيسبوك؛ والأصل 4K في حمولة النشر المختومة (حد الأصل 2 غ.ب)
             V=proj/film.mp4; [ -f proj/film_1080.mp4 ] && V=proj/film_1080.mp4

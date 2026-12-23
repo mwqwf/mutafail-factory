@@ -120,7 +120,8 @@ if CUES is not None:
     CUES, _fit = sfx_cues.fit(CUES, blocks, FILM_BT)          # فروق التوقيت تُلاءم هنا ولا توقف الشوط (أمر المالك 2026-12-23)
     for _x in _fit:
         print('↻ ورقة الإشارات:', _x, flush=True)
-    _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
+    # مرحلة الصوت لا يوقفها ملفّ مؤثّر ما زال بحثه جارياً (أوقف شوط الهرمزان 51283368546)؛ المونتاج يفحص المكتبة كاملة
+    _ce = sfx_cues.lint(CUES, blocks, FILM_BT, library=os.environ.get('STAGE') != 'audio')
     if os.environ.get('STAGE') != 'audio':                    # في مرحلة الصوت يُصلح النقص قبل الصور؛ وبعدها يُنبَّه إليه فقط
         for _x in [e for e in _ce if sfx_cues.timing_only(e)]:
             print('⚠️ ورقة الإشارات:', _x, flush=True)
