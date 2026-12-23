@@ -12,119 +12,151 @@
    "image": "I01",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ea8303863a86d2bf4cd9c37d9590abbb5d38b09aea796a1d40f89bf232dcd425",
+   "generation_id": "grok-job:hurmuzan/S001@ea8303863a86d2bf"
   },
   {
    "id": "S002",
    "image": "I01",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "a2c811d8c782edd49dab9760ca68299257dbeb9dd0d68f2397625be2588af906",
+   "generation_id": "grok-job:hurmuzan/S002@a2c811d8c782edd4"
   },
   {
    "id": "S003",
    "image": "I02",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "4e0a63d6700c42b7cf17cf08122bfed8af033726f412d1476f1edd76062bd2fa",
+   "generation_id": "grok-job:hurmuzan/S003@4e0a63d6700c42b7"
   },
   {
    "id": "S004",
    "image": "I02",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "2d14fdc208c52004258778feda39d025bd67657e4a402faad034dab8801c53e5",
+   "generation_id": "grok-job:hurmuzan/S004@2d14fdc208c52004"
   },
   {
    "id": "S005",
    "image": "I03",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "alive.py"
+   "engine": "alive.py",
+   "clip_sha256": "2ba1b0bf8a1d224304517dda934c992beeba0d62757129d58484f93e82bcdab0",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S006",
    "image": "I03",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "alive.py"
+   "engine": "alive.py",
+   "clip_sha256": "ff6eca86831acfad85a6d5e201e0d75799466dbef4b758aa923ace40c8f1de25",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S007",
    "image": "I04",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "0f46c34c657555af8cb4a810727158ae315b644d50aa4ca01558f7d25f6032d3",
+   "generation_id": "grok-job:hurmuzan/S007@0f46c34c657555af"
   },
   {
    "id": "S008",
    "image": "I05",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S009",
    "image": "I05",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S010",
    "image": "I06",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d5a9adbefdcd92e69867ea4b2cb76dd641ec6cf78c1fef7f2e5a0c0cdc931084",
+   "generation_id": "grok-job:hurmuzan/S010@d5a9adbefdcd92e6"
   },
   {
    "id": "S011",
    "image": "I06",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "8e704094b30b0ad83c0df647e32001edbf7bf70286f683fb35b5bc69c4c1ad51",
+   "generation_id": "grok-job:hurmuzan/S011@8e704094b30b0ad8"
   },
   {
    "id": "S012",
    "image": "I07",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "0b9990fa4e5c834c9cd3eb99940702d883e8fde070aa8ea2c1cab03e98a53fbc",
+   "generation_id": "grok-job:hurmuzan/S012@0b9990fa4e5c834c"
   },
   {
    "id": "S013",
    "image": "I07",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "fb3c0d629d647c8fedc51b87b3a2af9c504a84edaf5589bbd506ca2f7fdc4c99",
+   "generation_id": "grok-job:hurmuzan/S013@fb3c0d629d647c8f"
   },
   {
    "id": "S014",
    "image": "I08",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "1f5db109895c5758da086ccc6bfa3eddcc8e7abe8f346381df0a3cccfca15b71",
+   "generation_id": "grok-job:hurmuzan/S014@1f5db109895c5758"
   },
   {
    "id": "S015",
    "image": "I08",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "51332f26ce9410984a002d2ad5e5bed8a1e9aa29ab311b9023193aa6b4b6fc98",
+   "generation_id": "grok-job:hurmuzan/S015@51332f26ce941098"
   },
   {
    "id": "S016",
    "image": "I09",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "3d197d3e0146268b7a941907b6c1f81334e020c74c85c0adb1de77d82bdd0b15",
+   "generation_id": "grok-job:hurmuzan/S016@3d197d3e0146268b"
   },
   {
    "id": "S017",
    "image": "I10",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "alive.py"
+   "engine": "alive.py",
+   "clip_sha256": "6a09f60da3651476f759e437ed344c8d784ba13f3bfb63aff6ab9f5c0ce8c673",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S018",
@@ -138,7 +170,9 @@
    "image": "I11",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "madar"
+   "engine": "madar",
+   "clip_sha256": "049a09ab898aedb0379661e03cab75a3b97349cd2ef7475e866d1a80c71968ba",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S020",
@@ -152,504 +186,629 @@
    "image": "I12",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ce3fd5ca5967b9f09a5ea54173d6804ae2c95102a81739740bd0e9949399038e",
+   "generation_id": "grok-job:hurmuzan/S021@ce3fd5ca5967b9f0"
   },
   {
    "id": "S022",
    "image": "I13",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "f59f83a7b2e9702260415b36305c583249d6d2e0441d710039c903a2c051a096",
+   "generation_id": "grok-job:hurmuzan/S022@f59f83a7b2e97022"
   },
   {
    "id": "S023",
    "image": "I14",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "80e7db1c52bfa92910f64e15da660657c106a4efea728e6961f7a3a3ce11d078",
+   "generation_id": "grok-job:hurmuzan/S023@80e7db1c52bfa929"
   },
   {
    "id": "S024",
    "image": "I14",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "cc01894a29b40914b31104a0bba1b816bb836896674df8ab270831c7b60d3e83",
+   "generation_id": "grok-job:hurmuzan/S024@cc01894a29b40914"
   },
   {
    "id": "S025",
    "image": "I15",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S026",
    "image": "I16",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S027",
    "image": "I17",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S028",
    "image": "I17",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S029",
    "image": "I18",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S030",
    "image": "I19",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "9ccc111e5e5a75ada9563fa4a6d97cfce1bc1aa7d23b80bf0be768697e4ec8b3",
+   "generation_id": "grok-job:hurmuzan/S030@9ccc111e5e5a75ad"
   },
   {
    "id": "S031",
    "image": "I19",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "880c0b07e89415407eef2730a3c48d6994941d41394297e76ae969d6983573c2",
+   "generation_id": "grok-job:hurmuzan/S031@880c0b07e8941540"
   },
   {
    "id": "S032",
    "image": "I20",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "8ad020b033bbc123598ad53e4541e0d25aa260bcdb6068c776e11e21dfb0f757",
+   "generation_id": "grok-job:hurmuzan/S032@8ad020b033bbc123"
   },
   {
    "id": "S033",
    "image": "I21",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ee5b81c4c500fdc4adae7486916d5cc97f4f8546aeba147a6468c659df5c1d9f",
+   "generation_id": "grok-job:hurmuzan/S033@ee5b81c4c500fdc4"
   },
   {
    "id": "S034",
    "image": "I22",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S035",
    "image": "I23",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "4532d720e0173fb550ce447944424259fd6e1f5d9e7e21167edcf1f976696efc",
+   "generation_id": "grok-job:hurmuzan/S035@4532d720e0173fb5"
   },
   {
    "id": "S036",
    "image": "I23",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "f2d21f0b17b230bab258112d3aefb419ede108cb943b85a67e8c7ec08393e0c6",
+   "generation_id": "grok-job:hurmuzan/S036@f2d21f0b17b230ba"
   },
   {
    "id": "S037",
    "image": "I24",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "a27448afe4cb9717f68e1e127cf82dd06e8e24b69ee92ca7db13da1a59e14da8",
+   "generation_id": "grok-job:hurmuzan/S037@a27448afe4cb9717"
   },
   {
    "id": "S038",
    "image": "I25",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S039",
    "image": "I25",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S040",
    "image": "I26",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S041",
    "image": "I27",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "5bd9c2ede82ec484403612e34e8d633e7c33f4e213f89d604f6419bb0c5676b7",
+   "generation_id": "grok-job:hurmuzan/S041@5bd9c2ede82ec484"
   },
   {
    "id": "S042",
    "image": "I28",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "8422de4404d2b46c216bb3e7869d3fa60cc74da6a361084d320cbcc40e855ea0",
+   "generation_id": "grok-job:hurmuzan/S042@8422de4404d2b46c"
   },
   {
    "id": "S043",
    "image": "I28",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "31639df30c9517e0128ce8574bc4d07021be417fe4ba7ef69720fbc2f43cd6ee",
+   "generation_id": "grok-job:hurmuzan/S043@31639df30c9517e0"
   },
   {
    "id": "S044",
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "alive.py"
+   "engine": "alive.py",
+   "clip_sha256": "22d1a501a0b0e6bf155c0d262f07aefedc13c44c529796bab3bd98950f511182",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S045",
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "alive.py"
+   "engine": "alive.py",
+   "clip_sha256": "f95bdbcf9c0e163c7ec0a59ddc8afa204cdfb7532c81b7be38947c7ed39926bd",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S046",
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "alive.py"
+   "engine": "alive.py",
+   "clip_sha256": "630b125d6e30d14cab0875675274fd2e076f68713f61a1608ccbcfcff3b8af76",
+   "review": "الوكيل 2026-12-23: إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S047",
    "image": "I30",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S048",
    "image": "I31",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S049",
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "1cbcff63b67e66ff9169b28ac6a0712d50aa213c278f45d096c3f57008eb35c0",
+   "generation_id": "grok-job:hurmuzan/S049@1cbcff63b67e66ff"
   },
   {
    "id": "S050",
    "image": "I33",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "3c28fa3fb47f01c2cb1689634b5d8255ed3930ddf9c385a40356094d9f5ca28f",
+   "generation_id": "grok-job:hurmuzan/S050@3c28fa3fb47f01c2"
   },
   {
    "id": "S051",
    "image": "I33",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "c96449d38f1bee3967331edf4811b573d63900a1f6a62304161bfedb01e65d68",
+   "generation_id": "grok-job:hurmuzan/S051@c96449d38f1bee39"
   },
   {
    "id": "S052",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "135e0b3faad045c1a0294f3eefe61ef5caac0ca5a0e7834277d60fc56a085f31",
+   "generation_id": "grok-job:hurmuzan/S052@135e0b3faad045c1"
   },
   {
    "id": "S053",
    "image": "I35",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "0c97155928f1d369ebe46afedd6eb60251c4c829e72740e5ac0e85b76eb3b7f4",
+   "generation_id": "grok-job:hurmuzan/S053@0c97155928f1d369"
   },
   {
    "id": "S054",
    "image": "I36",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "9230b15e36fdfe5b5cb7c75117682c291eb613ff2468c2bf60be9e69f6cd09a8",
+   "generation_id": "grok-job:hurmuzan/S054@9230b15e36fdfe5b"
   },
   {
    "id": "S055",
    "image": "I36",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "090a5db667dac6b2ca92ca0563dd06f381210140a684075e282d9f7a0f111136",
+   "generation_id": "grok-job:hurmuzan/S055@090a5db667dac6b2"
   },
   {
    "id": "S056",
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "616539f799f57a52fa62b4648e461776c4ac3f77c63f1039d744e9151f37a5cd",
+   "generation_id": "grok-job:hurmuzan/S056@616539f799f57a52"
   },
   {
    "id": "S057",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "47ee31734888d5dc40a45b56739fa1e010992b24f8930e390c91a5594421dc43",
+   "generation_id": "grok-job:hurmuzan/S057@47ee31734888d5dc"
   },
   {
    "id": "S058",
    "image": "I83",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S059",
    "image": "I39",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "6a8e80305fa3f2c2f68a95f461b6897b8c2346a48b400cb34ba734696b86ffa6",
+   "generation_id": "grok-job:hurmuzan/S059@6a8e80305fa3f2c2"
   },
   {
    "id": "S060",
    "image": "I40",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "a1a3804bcce508cd8462b485ff5c8331286524662beb570828876894fdaf79a1",
+   "generation_id": "grok-job:hurmuzan/S060@a1a3804bcce508cd"
   },
   {
    "id": "S061",
    "image": "I40",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "13a0d779419111533ae45c79822d537d3655308649d31e992156c98f8bee7663",
+   "generation_id": "grok-job:hurmuzan/S061@13a0d77941911153"
   },
   {
    "id": "S062",
    "image": "I41",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "26a93c1f9551e86f8407afab5157f20475bbac7f13ebc6d7d411fbd64a664fb8",
+   "generation_id": "grok-job:hurmuzan/S062@26a93c1f9551e86f"
   },
   {
    "id": "S063",
    "image": "I41",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ddac207623c384fed91028e8ebaf0aea6af3e0198f7f6e889e11dfad53f04480",
+   "generation_id": "grok-job:hurmuzan/S063@ddac207623c384fe"
   },
   {
    "id": "S064",
    "image": "I42",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "57e5b6fcd866d3c194180f3542a204db604595be532ca4b6c7b72ea97174a385",
+   "generation_id": "grok-job:hurmuzan/S064@57e5b6fcd866d3c1"
   },
   {
    "id": "S065",
    "image": "I42",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "1124671f8197c95590e8566b3b4ba3a39912f7707ee43581a71d0429dd6f838c",
+   "generation_id": "grok-job:hurmuzan/S065@1124671f8197c955"
   },
   {
    "id": "S066",
    "image": "I82",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S067",
    "image": "I44",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ba74a28c11cafb6614048ef4cb3de1c98641a7aa0d854ab47b073ada1b4da798",
+   "generation_id": "grok-job:hurmuzan/S067@ba74a28c11cafb66"
   },
   {
    "id": "S068",
    "image": "I44",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "4996fe64af123460a94cfe733de739983b022787fa43265dcefc472961b3dab6",
+   "generation_id": "grok-job:hurmuzan/S068@4996fe64af123460"
   },
   {
    "id": "S069",
    "image": "I45",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S070",
    "image": "I45",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S071",
    "image": "I46",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "1d9d31b48d4ae808e4edc6e8a763659b512d430db5d19ee363daefc9ba038aba",
+   "generation_id": "grok-job:hurmuzan/S071@1d9d31b48d4ae808"
   },
   {
    "id": "S072",
    "image": "I47",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S073",
    "image": "I48",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "b86e7044d3462592cddc2dcbf54909ad66efdc8a5d2baf648182f6c82086855c",
+   "generation_id": "grok-job:hurmuzan/S073@b86e7044d3462592"
   },
   {
    "id": "S074",
    "image": "I49",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ce5fd2540997caca240c392dab92d3e50e8b0b2714a8cb5cc14a4ddc33e76dba",
+   "generation_id": "grok-job:hurmuzan/S074@ce5fd2540997caca"
   },
   {
    "id": "S075",
    "image": "I49",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "31db992e935ae38c3104df091e63c08e3c3e83ed6315c24836120732ac77ec9d",
+   "generation_id": "grok-job:hurmuzan/S075@31db992e935ae38c"
   },
   {
    "id": "S076",
    "image": "I50",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d9e62f3abd014a0ff1582f052482466c018bfcf18a19472f9ebf031e90187c75",
+   "generation_id": "grok-job:hurmuzan/S076@d9e62f3abd014a0f"
   },
   {
    "id": "S077",
    "image": "I51",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "6a04e6c1fdc945abf01a1fe38f828604d0db6800cc85b01881046b009a55c1c9",
+   "generation_id": "grok-job:hurmuzan/S077@6a04e6c1fdc945ab"
   },
   {
    "id": "S078",
    "image": "I51",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "6a769ee5015600dc710f37f12a01c7e554c196e1e6127bc7c05bc2baa0b8d123",
+   "generation_id": "grok-job:hurmuzan/S078@6a769ee5015600dc"
   },
   {
    "id": "S079",
    "image": "I52",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "27929175ec7231ebedbfcaab520d1a39f10dc6a3d2b5876de558e59977d25e76",
+   "generation_id": "grok-job:hurmuzan/S079@27929175ec7231eb"
   },
   {
    "id": "S080",
    "image": "I53",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "51f1fd213204efaeae30d86dd8136572abb6b0090eb2f13ec57baf97878b9ba3",
+   "generation_id": "grok-job:hurmuzan/S080@51f1fd213204efae"
   },
   {
    "id": "S081",
    "image": "I53",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d5efcc79fdab028fef5450412f6644b2e872d57ee22ed4a26126486184af6ba1",
+   "generation_id": "grok-job:hurmuzan/S081@d5efcc79fdab028f"
   },
   {
    "id": "S082",
    "image": "I54",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "2c7e424cb59ab89f9bb4fce02cc9874b30f7607a85c8589d1225e058c810509a",
+   "generation_id": "grok-job:hurmuzan/S082@2c7e424cb59ab89f"
   },
   {
    "id": "S083",
    "image": "I55",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "4ee5a4aa4f9b63182fc73dee33005cf5fe5b7043fb2f7d5df6e3440ae6c1bb8b",
+   "generation_id": "grok-job:hurmuzan/S083@4ee5a4aa4f9b6318"
   },
   {
    "id": "S084",
    "image": "I55",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "f3cbedade3cd41453823d7f02e181895de5e619e07a5307290892fc3a55981d3",
+   "generation_id": "grok-job:hurmuzan/S084@f3cbedade3cd4145"
   },
   {
    "id": "S085",
    "image": "I56",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "ff61f657fa64349d94918bef0230f25fe12301b4be53d57d52122e38a62165ea",
+   "generation_id": "grok-job:hurmuzan/S085@ff61f657fa64349d"
   },
   {
    "id": "S086",
    "image": "I57",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "09b7001d5f7c6a4a240c50b9b150e45a43920a410fc6224befe9181b937cb39f",
+   "generation_id": "grok-job:hurmuzan/S086@09b7001d5f7c6a4a"
   },
   {
    "id": "S087",
    "image": "I58",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S088",
    "image": "I59",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "fed20541cb256142ba1f2edd4d028219c0d29dad2eed1ce75c6fd5855946032d",
+   "generation_id": "grok-job:hurmuzan/S088@fed20541cb256142"
   },
   {
    "id": "S089",
    "image": "I59",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "37722d851168d683fcadaea83caf7010c34e71f4fe236a389348c0b2f4a5ea7c",
+   "generation_id": "grok-job:hurmuzan/S089@37722d851168d683"
   },
   {
    "id": "S090",
    "image": "I60",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S091",
    "image": "I60",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S092",
    "image": "I61",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "de4dc8a1d8a50134907487ef390f22995d4423ef0cf3d3942a94111c0bb1ddb2",
+   "generation_id": "grok-job:hurmuzan/S092@de4dc8a1d8a50134"
   },
   {
    "id": "S093",
@@ -663,140 +822,175 @@
    "image": "I62",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "7efbae470a59af053fe03890d17ff94c2e767deeda043dc217d68291430cfa9d",
+   "generation_id": "grok-job:hurmuzan/S094@7efbae470a59af05"
   },
   {
    "id": "S095",
    "image": "I63",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S096",
    "image": "I64",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "dc3a6628f1da87b5660b0b714a0f638807d89489c351f7e7ab74fb1990da676a",
+   "generation_id": "grok-job:hurmuzan/S096@dc3a6628f1da87b5"
   },
   {
    "id": "S097",
    "image": "I64",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "7105ce04eb7ed9a0091ded00ed61ccd9ff41631bf98516ff0976406e60968444",
+   "generation_id": "grok-job:hurmuzan/S097@7105ce04eb7ed9a0"
   },
   {
    "id": "S098",
    "image": "I65",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "07bee48491d71b58c2a870c8bf03b408e0672e6333fc554bdb87abb0a58ba63d",
+   "generation_id": "grok-job:hurmuzan/S098@07bee48491d71b58"
   },
   {
    "id": "S099",
    "image": "I66",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "c4f2459500c2c744a16eefb3b771bb4a723d093338db9e99c014dc143c791e37",
+   "generation_id": "grok-job:hurmuzan/S099@c4f2459500c2c744"
   },
   {
    "id": "S100",
    "image": "I67",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "2d4178196f1a6a5751720858e5d930db4b544a51fbbe29ed4acf9eeb2da9a8fa",
+   "generation_id": "grok-job:hurmuzan/S100@2d4178196f1a6a57"
   },
   {
    "id": "S101",
    "image": "I67",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "a1f3f21ff162cec77d54cd77dd634fbe9f89b1d15d74bdba7bc8be86bf9eef84",
+   "generation_id": "grok-job:hurmuzan/S101@a1f3f21ff162cec7"
   },
   {
    "id": "S102",
    "image": "I68",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S103",
    "image": "I68",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S104",
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "8e75b89965f96f8b9c49e7163ca389ebc3f5ffe7caf390bc1a5ce12ae8f5f654",
+   "generation_id": "grok-job:hurmuzan/S104@8e75b89965f96f8b"
   },
   {
    "id": "S105",
    "image": "I70",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S106",
    "image": "I71",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "a4fb286415221a5a37b8bae5d156e88c1e095726c9a1c216b017a7c12dcacccc",
+   "generation_id": "grok-job:hurmuzan/S106@a4fb286415221a5a"
   },
   {
    "id": "S107",
    "image": "I72",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S108",
    "image": "I73",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "862c523d5e9849f23b1f1cb06500d42bb45a4e994a3b4cf351c6149ee18c7d38",
+   "generation_id": "grok-job:hurmuzan/S108@862c523d5e9849f2"
   },
   {
    "id": "S109",
    "image": "I74",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d22c0b2d3d8b87c19bdbcd5f758a9765df70b56dfad602515c840c51900daa81",
+   "generation_id": "grok-job:hurmuzan/S109@d22c0b2d3d8b87c1"
   },
   {
    "id": "S110",
    "image": "I75",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d4d0f9d407a676d1510b024495a79fe2fa3cd7737b4b95e2eaf859418cf57300",
+   "generation_id": "grok-job:hurmuzan/S110@d4d0f9d407a676d1"
   },
   {
    "id": "S111",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "164fbcef918aa8255c9fb0a69c29c230d9a91b8ca323da9db03edd3db0d2db83",
+   "generation_id": "grok-job:hurmuzan/S111@164fbcef918aa825"
   },
   {
    "id": "S112",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "3ae9ae1f4390f0837d0a7f12df5184805f37a84174634c6fe0815178bc842fcf",
+   "generation_id": "grok-job:hurmuzan/S112@3ae9ae1f4390f083"
   },
   {
    "id": "S113",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "09714d050f3953ae0edd7613c6e64cea4d951e12ae8c6c8c7a5cd20ef0298b56",
+   "generation_id": "grok-job:hurmuzan/S113@09714d050f3953ae"
   },
   {
    "id": "S114",
@@ -810,42 +1004,51 @@
    "image": "I77",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "3402bf27c86eb4ef562c88366615cb8b5fe0a42fd17a4e23cc4add413cd4f827",
+   "generation_id": "grok-job:hurmuzan/S115@3402bf27c86eb4ef"
   },
   {
    "id": "S116",
    "image": "I84",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S117",
    "image": "I78",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S118",
    "image": "I79",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "cc5bfce7d79f1cca5a379dae3861a3967979b0a734c7932a7ab5d85563f3c46e",
+   "generation_id": "grok-job:hurmuzan/S118@cc5bfce7d79f1cca"
   },
   {
    "id": "S119",
    "image": "I81",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-23: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S120",
    "image": "I80",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "fc0c7d70bbac47a937e575991b23550c32570c3bcc635c7f47d5a469df988491",
+   "generation_id": "grok-job:hurmuzan/S120@fc0c7d70bbac47a9"
   }
  ]
 }
