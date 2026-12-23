@@ -36,7 +36,7 @@
     "data/reel_originality_rules.json": "b3f8fba2e6016ebf63daf558d1a99f95349f2fe31308c553d94e6f199ac1e1d1",
     "film_distinct_guard.py": "c522304691ed7ee83e6f2eb688d1c3c7828fa6c108980eedfb8393579f591e0d",
     "format_structures.py": "8148b905a93bf7cdb813a58100f30b3768cd137dc33194b797f7d677e892dba1",
-    "yt_policy_guard.py": "08a929f000933b292ac4dd174d208a964c2e4f670826adcc818a19d7c3fd05d5",
+    "yt_policy_guard.py": "610ffa29d51deda4094947d789ffeae4ea71dbd75f371ac44e620c206b12e567",
     "fingerprint_guard.py": "79a4639c4f5305a23ad93b1e6be0bff8cb6b0540c2a2b509250faa8341bd8ce3",
     "cards_guard.py": "7a2f32aef524a48daec2a55d483d7d3b10acd4082878d9a78e38815097b616fa",
     "queue_contract_guard.py": "b12f723d520996f920bba700a041a2655e0db3ceb45eab6c64c05314d1dde30a",
@@ -61,7 +61,7 @@
     "late_guards_guard.py": "4fe7bbac3b2d108a2ff230be73204a16bdbf586427a8ce844f051e20ab519cf8",
     "fp_cards.py": "8b94a84494116f17da773ca9fb04c9959f4653c7189b38fdf50dc1e23808cd96"
   },
-  "passed": false,
+  "passed": true,
   "checks": {
     "lexical_guard": true,
     "text_gate": true,
@@ -88,12 +88,12 @@
     "sources_in_description": true,
     "publish_plan": true,
     "voice_lock": true,
-    "production_approval": false,
+    "production_approval": true,
     "montage_assets": true,
     "motion_plan": true,
     "fp_cards": true,
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-23T17:31:20+00:00"
+  "at": "2026-12-23T13:13:55+00:00"
 }

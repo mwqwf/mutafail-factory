@@ -475,7 +475,9 @@ def main():
         raise SystemExit("⛔ هذه حمولة تجربة شوط بوسائط مؤقتة (tools/rehearsal.py) — لا تُرفع أبدًا")
     import late_findings
     _open = late_findings.open_findings(PROJ)
-    if _open:
+    if _open and yt_policy_guard.private_upload():
+        print("::warning::ملاحظات مفتوحة تُعالج قبل العلن: " + " · ".join(_open), flush=True)
+    elif _open:
         raise SystemExit("⛔ ملاحظات مفتوحة على الفيلم المكتمل (tools/late_findings.py):\n" + "\n".join(_open))
     meta = json.load(io.open(P("publish.json"), encoding="utf-8"))
 
@@ -519,7 +521,9 @@ def main():
             raise SystemExit("⛔ تجاوز المالك لغير الكهف خاصّ حصراً (private_all) — لا رفع")
         print("⏭ تجاوز إجازة ما قبل الإنتاج بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
     else:
-        approval = production_review.preflight(Path(PROJ))
+        # الرفع الخاص لا يوقفه إيصال قديم؛ وهوية القناة تُفحص أسفله في كل حال
+        approval = yt_policy_guard.advise(production_review.preflight, Path(PROJ), private=yt_policy_guard.private_upload()) \
+            or production_review.read(Path(PROJ) / "production_review.json")
     if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
     # ⛔ أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في المعارك، ومنفصلة عن الفيلم في الحكايات

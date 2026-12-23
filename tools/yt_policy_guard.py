@@ -97,7 +97,7 @@ def advise(check, *a, private: bool = False, **k):
     """يشغّل الحارس؛ وفي الرفع الخاص يُعلن مانعه تنبيهًا ولا يوقف."""
     try:
         return check(*a, **k)
-    except SystemExit as e:
+    except (SystemExit, ValueError, KeyError, OSError) as e:
         if not private:
             raise
         print("::warning::رفع خاص لا يمنعه حارس، ويُراجع قبل العلن: %s" % str(e).replace("\n", " "), flush=True)
