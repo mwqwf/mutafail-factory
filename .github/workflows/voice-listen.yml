@@ -1,0 +1,46 @@
+name: إصغاء عيّنة صوت
+
+run-name: 👂 ${{ github.event.head_commit.message }}
+
+# دفع ops/listen/<slug>.json (مواصفة tools/voice_split.py) يقطّع إصدار <slug>-voice كتلاً ويصغي إليها بـtools/listen.js.
+# المخرج: listen_results.json في مسودة الإصدار نفسه. جيميناي بحصته المجانية، والعدّاد قياسي مجاني.
+on:
+  push:
+    paths: ["ops/listen/**"]
+
+permissions:
+  contents: write    # المسودات لا تُقرأ إلا بصلاحية الكتابة
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: الأدوات
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: المفاتيح
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+      - name: التقطيع
+        run: |
+          set -euo pipefail
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/listen/.*\.json$' | head -1 || true)
+          [ -n "$F" ] || { echo "::notice::لا مواصفة إصغاء في هذا الإيداع"; exit 0; }
+          SLUG=$(python3 -c "import json,sys,re;s=json.load(open(sys.argv[1]))['slug'];assert re.fullmatch(r'[a-z0-9-]+',s);print(s)" "$F")
+          mkdir -p /tmp/src /tmp/listen
+          gh release download "$SLUG-voice" -D /tmp/src --clobber
+          python3 tools/voice_split.py "$F" /tmp/src /tmp/listen
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+      - name: الإصغاء
+        if: env.SLUG != ''
+        run: node tools/listen.js /tmp/listen 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+      - name: حفظ النتيجة
+        if: always() && env.SLUG != ''
+        run: test -f /tmp/listen/listen_results.json && gh release upload "$SLUG-voice" /tmp/listen/listen_results.json --clobber
