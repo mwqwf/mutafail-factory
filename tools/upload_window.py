@@ -51,10 +51,9 @@ def line(at: dt.datetime, left: float) -> str:
 
 
 def no_new_upload(proj: str) -> bool:
-    """استئناف فيلم مرفوع سلفاً أو تجاوز موثّق للمالك: لا رفعة فيلم جديدة يحكمها الموعد."""
+    """استئناف فيلم مرفوع سلفاً: لا رفعة فيلم جديدة يحكمها الموعد."""
     import opening_gate
-    import yt_policy_guard as y
-    return bool(os.environ.get("FILM_VIDEO_ID") or opening_gate.already_up(proj) or y.owner_skip_active(proj))
+    return bool(os.environ.get("FILM_VIDEO_ID") or opening_gate.already_up(proj))
 
 
 def main(a: list) -> int:
