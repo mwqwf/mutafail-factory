@@ -198,5 +198,22 @@ class NeverStops(unittest.TestCase):
         self.assertTrue(all(S.rms_db(y[i * SR:(i + 1) * SR]) > -75 for i in range(1, 31)))
 
 
+class QuietFoley(unittest.TestCase):
+    """ما لا يعرفه المصنّف يُقبل بعنوانه الصريح، ما لم يسمع فيه شيئاً آخر واضحاً."""
+    def test_clear_title_and_nothing_else_heard(self):
+        self.assertTrue(D.quiet_match('جلد_سرج', 'Leather Movement', {'Animal': .09, 'Speech': .06}))
+
+    def test_other_sound_heard_or_vague_title_is_refused(self):
+        self.assertFalse(D.quiet_match('قعقعة_دروع', 'Heavy Armor Moving', {'Sliding door': .42}))
+        self.assertFalse(D.quiet_match('جلد_سرج', '6.wav', {'Animal': .09}))
+        self.assertFalse(D.quiet_match('صليل', 'cloth', {}))
+
+    def test_walla_only_by_title_and_not_from_a_modern_venue(self):
+        ok = lambda t: bool(D.WALLA.search(t) and not D.VENUE.search(t))
+        self.assertTrue(ok('Medium Crowd Walla'))
+        self.assertFalse(ok('crowd int murmur bar pub comedy club'))
+        self.assertFalse(ok('Indoor conversation'))
+
+
 if __name__ == '__main__':
     unittest.main()

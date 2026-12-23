@@ -60,7 +60,7 @@ def classify(path: str) -> dict:
     return best
 
 
-def verdict(path: str, expect: list[str]) -> tuple[bool, str]:
+def verdict(path: str, expect: list[str], sound: str = '', title: str = '') -> tuple[bool, str]:
     tonal, why = tonal_gate.verdict(path)
     if tonal:
         return False, 'نغمي: ' + why
@@ -69,12 +69,15 @@ def verdict(path: str, expect: list[str]) -> tuple[bool, str]:
     if m >= 0.15:
         return False, 'موسيقى/آلة %.2f' % m
     sp = max((p.get(k, 0) for k in SPEECH), default=0)
-    if sp >= 0.30:
+    walla = sound == 'همهمة_جموع' and sfx_sounds.WALLA.search(title) and not sfx_sounds.VENUE.search(title)
+    if sp >= 0.30 and not walla:
         return False, 'كلام %.2f' % sp
     fe = max((p.get(k, 0) for k in FEMALE), default=0)
     if fe >= 0.08:
         return False, 'صوت امرأة %.2f' % fe
     ex = max((p.get(k, 0) for k in expect), default=0)
+    if ex < 0.15 and sfx_sounds.quiet_match(sound, title, p):
+        return True, 'مقبول بعنوانه، ولا يُسمع فيه غيره (المتوقّع %.2f، موسيقى %.2f)' % (ex, m)
     if ex < 0.15:
         top = sorted(p.items(), key=lambda kv: -kv[1])[:3]
         return False, 'لا يُسمع المتوقّع (%.2f)؛ الأعلى: %s' % (ex, ', '.join('%s %.2f' % t for t in top))
@@ -128,12 +131,11 @@ def main(argv=None) -> int:
     lic_p = os.path.join(SFX, 'LICENSES.md')
     report = _Report()
     first = a.first or spec.get('first') or []
-    cats = sorted(spec['categories'].items(), key=lambda kv: first.index(kv[0]) if kv[0] in first else len(first))[k - 1::of]
+    only = a.only or spec.get('only') or list(spec['categories'])    # search.json: only لإكمال فئات بعينها في دقائق
+    cats = sorted(((n, c) for n, c in spec['categories'].items() if n in only), key=lambda kv: first.index(kv[0]) if kv[0] in first else len(first))[k - 1::of]
     for cat, c in cats:
         if out_of_time():
             report.append('⏱ انتهى السقف الزمني (%s د) قبل %s؛ المقبول محفوظ' % (a.budget_min, cat)); break
-        if a.only and cat not in a.only:
-            continue
         sound = c['sound']
         expect = c.get('expect') or list(sfx_sounds.SOUNDS[sound])
         measured = json.load(open(os.path.join(SFX, 'manifest.json'), encoding='utf-8'))['files']
@@ -176,7 +178,7 @@ def main(argv=None) -> int:
                     tmp = os.path.join(td, 'x.ogg')
                     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-t', '30', '-ac', '1', '-ar', '48000',
                                     '-c:a', 'libopus', '-b:a', '96k', tmp], check=True)
-                    ok, why = verdict(tmp, expect)
+                    ok, why = verdict(tmp, expect, sound, info.get('title') or '')
                     report.append('%s %d «%s»: %s' % (cat, sid, info['title'], why))
                     if not ok:
                         continue
@@ -187,7 +189,8 @@ def main(argv=None) -> int:
                 json.dump(cur, open(cur_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
                 lic = open(lic_p, encoding='utf-8').read().rstrip('\n') + '\n' + sfx_fetch.license_row(e, info, d) + '\n'
                 open(lic_p, 'w', encoding='utf-8').write(lic)
-                sfx_sounds.tag(name, sound, SFX)
+                by = {'by': 'title'} if sound in sfx_sounds.TITLE_OK else {'by': 'walla'} if sound == 'همهمة_جموع' else {}
+                sfx_sounds.tag(name, sound, SFX, **(dict(by, title=info['title']) if by else {}))
                 have += 1
         report.append('— %s: %d من %d' % (cat, have, want))
     return 0

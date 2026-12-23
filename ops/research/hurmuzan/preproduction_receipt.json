@@ -53,7 +53,7 @@
     "asset_uniqueness_guard.py": "c673d9caab4c591e79b7e20999cd6dae798b32466f21021031ea48106f36f3d9",
     "asset_index.py": "d2053e0480fafb641c8863664ae357ad0d9286869b69b4cf9c544d2c3753d187",
     "sfx_cues.py": "6c078cbbe43ba37e67ad088f64a1faf053a3010a29eef4c3d9e06742f5b1d14e",
-    "sfx_sounds.py": "d736de43e981fdbb8d5e517927343b401765ce8ed9232fe3a170c61b87141911",
+    "sfx_sounds.py": "9714418b539e5fc939d4d9b08c6e2059ebd7cbcafdb0750fdd661d05d8582012",
     "sfx_opening.py": "2c16fdc4ee9c41c5cc7f282ab06a13598cb5cf7534ad5dd810c494137a7df78d",
     "locks.py": "ec7704d3032c4f86f32b2aadd8acf9e1941ace9e4de32079becdc23c6365685b",
     "../ops/locks.json": "ad0cc44ded0584fd17182c8892e61c2b38e7f059234c2ff33f4bced495bdfdb6",
@@ -94,5 +94,5 @@
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-23T09:00:48+00:00"
+  "at": "2026-12-23T09:03:28+00:00"
 }

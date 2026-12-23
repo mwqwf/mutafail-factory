@@ -96,6 +96,29 @@ EVENT_SOUNDS = {
 # كم يسبق الصوتُ لحظةَ ضربته: الحفيف والهبّة يتصاعدان إليها، وما سواهما يبدأ معها
 LEAD = {'حفيف_سريع': 0.5, 'هبة_ودوي': 1.2, 'سهم_عابر': 0.35, 'رشقة_سهام': 0.4, 'استلال': 0.15}
 
+# أصوات خافتة لا يعرفها المصنّف (حفيف ثوب، جلد، زرد): سمع 40 مرشّحاً سليم العنوان في 2026-12-23 فلم يسمِّ واحداً منها.
+# فيكفي العنوانُ الصريح بشرط ألا يسمع المصنّف شيئاً آخر واضحاً (OTHER_MAX)
+TITLE_OK = {'حفيف_ثوب': re.compile(r'\b(cloth(es|ing)?|robes?|fabric|garment|cloak|cape|dress|linen|tunic)\b', re.I),
+            'جلد_سرج': re.compile(r'\b(leather|saddle)\b', re.I),
+            'قعقعة_دروع': re.compile(r'\b(armou?r|chain ?mail|mail shirt|knight|harness)\b', re.I),
+            'رمح': re.compile(r'\b(spear|staff|javelin|lance|pole)\b', re.I),
+            'خفق_راية': re.compile(r'\b(flag|banner)s?\b', re.I), 'خفق_خيمة': re.compile(r'\b(tent|canvas|tarp)\b', re.I)}
+# همهمة الجموع كلامٌ مختلط لا يُفهم؛ يُقبل بعنوانه وحده لا كلّ كلام
+WALLA = re.compile(r'\b(walla|murmur\w*|hubbub|mumbl\w*|crowd)\b', re.I)
+VENUE = re.compile(r'(casino|slot|gambl|dice|poker|\bbar\b|pub\b|club|restaurant|caf[eé]|dinner|cinema|movie|theat|teatro|party|school|student|'
+                   r'airport|station|museum|mall|stadium|applau|laugh|conversation|couple|tour|interval)', re.I)
+OTHER_MAX = 0.25
+_NEUTRAL = ('Silence', 'Inside, small room', 'Inside, large room or hall', 'Outside, rural or natural', 'Outside, urban or manmade', 'Animal',
+            'Foley', 'Sound effect', 'Zipper (clothing)', 'Rub', 'Rustle', 'Pink noise', 'White noise', 'Static', 'Noise')
+
+
+def quiet_match(sound: str, title: str, heard: dict) -> bool:
+    """صوتٌ خافت يشهد له عنوانه، ولم يسمع المصنّف فيه شيئاً آخر واضحاً."""
+    rx = TITLE_OK.get(sound)
+    return bool(rx and rx.search(title or '')) and not any(
+        v >= OTHER_MAX for k, v in heard.items() if k not in _NEUTRAL and k not in SOUNDS[sound])
+
+
 # عنوانٌ فيه أحد هذه لا يُنزَّل أصلاً: حديثٌ أو خياليّ أو نغميّ لا موضع له في فيلم تاريخيّ
 TITLE_BAN = re.compile(r'(demon|monster|zombie|ghost|horror|alien|creature|dragon|sci.?fi|robot|laser|urban|city|cities|suburb|traffic|street|road|car\b|cars\b|'
                        r'truck|train|engine|motor|machine|factory|chime|bell|music|melod|drum|synth|guitar|piano|violin|gong|riser|gun|pistol|rifle|bomb|'
@@ -193,6 +216,8 @@ def hear(sfx_dir: str = SFX_DIR) -> int:
         synth = 'مولَّد' if f.split('_')[0] in ('boom', 'impact', 'rumble', 'whoosh') and int(re.sub(r'\D', '', f) or 99) <= 4 else ''
         if e.get('ban') or synth:                                 # المولَّد ضجيجٌ مرشَّح صنعناه، ومعناه معلوم
             continue
+        if e.get('by') == 'title' and quiet_match(e['sound'], e.get('title'), pr) or e.get('by') == 'walla' and ex >= HEAR_MIN:
+            ex = max(ex, HEAR_MIN)
         why = ('صوت امرأة %.2f' % fe if fe >= 0.15 else 'موسيقى أو آلة %.2f' % mu if mu >= MUSIC_MAX and mu > ex
                else 'لا يُسمع فيه «%s» (%.2f)؛ المسموع: %s' % (e['sound'], ex, top[0][0]) if ex < HEAR_MIN else '')
         if why:

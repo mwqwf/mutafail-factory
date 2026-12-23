@@ -93,6 +93,7 @@ def tool(*a) -> list[str]:
 
 
 def run(root: Path, stage: str, rehearsal: bool = False) -> int:
+    no_lib = ["--no-library"] if rehearsal else []           # التجربة لا ينقصها ملف مؤثر ما زال بحثه جارياً؛ المونتاج الحقيقي يمنعه
     root = root.resolve()
     steps = [("ملفات المرحلة", lambda: files(root, stage)), ("الجهاز والمساحة", lambda: machine(stage))]
     if stage == "audio":
@@ -101,7 +102,7 @@ def run(root: Path, stage: str, rehearsal: bool = False) -> int:
                    tool(HERE / "preproduction_gate.py", root))]
     if stage == "animate":
         steps += [("الوسائط المسمّاة كلها موجودة", lambda: media(root, rehearsal)),
-                  ("المؤثرات ومعاني ملفاتها", lambda: tool(HERE / "sfx_sounds.py", "check") + tool(HERE / "sfx_cues.py", "lint", root, "--fit"))]
+                  ("المؤثرات ومعاني ملفاتها", lambda: tool(HERE / "sfx_sounds.py", "check") + tool(HERE / "sfx_cues.py", "lint", root, "--fit", *no_lib))]
     with ThreadPoolExecutor(3) as ex:
         got = [(n, ex.submit(f)) for n, f in steps]
     bad = 0

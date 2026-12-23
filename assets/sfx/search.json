@@ -210,17 +210,23 @@
   },
   "cloth": {
    "q": [
+    "clothes rustle",
+    "cloth movement foley",
+    "fabric rustle",
+    "cloak movement",
+    "clothing foley movement",
     "cloth robe movement",
-    "fabric flutter rustle"
+    "dress rustle"
    ],
    "expect": [
     "Rustle",
     "Flap",
     "Clothing"
    ],
-   "min_s": 1,
+   "min_s": 0.5,
    "max_s": 30,
-   "sound": "حفيف_ثوب"
+   "sound": "حفيف_ثوب",
+   "want": 8
   },
   "page": {
    "q": [
@@ -290,7 +296,10 @@
   "dogs": {
    "q": [
     "dogs barking distance night",
-    "guard dog bark far"
+    "guard dog bark far",
+    "dog barking distant",
+    "dog bark far away night",
+    "village dogs barking"
    ],
    "expect": [
     "Dog",
@@ -622,7 +631,10 @@
     "armour rattle",
     "chain mail jingle",
     "knight armor walk",
-    "metal armor foley"
+    "metal armor foley",
+    "chainmail shirt",
+    "armor foley",
+    "armour footsteps"
    ],
    "expect": [
     "Chink, clink",
@@ -640,7 +652,11 @@
     "spear thrust whoosh",
     "wooden staff impact",
     "spear hit wood",
-    "pole swing whoosh"
+    "pole swing whoosh",
+    "staff hit",
+    "spear impact",
+    "javelin throw",
+    "pole whoosh"
    ],
    "expect": [
     "Whoosh, swoosh, swish",
@@ -722,7 +738,9 @@
    "q": [
     "leather creak",
     "leather saddle creak",
-    "leather movement"
+    "leather movement",
+    "leather squeak",
+    "saddle"
    ],
    "expect": [
     "Creak",
@@ -802,11 +820,12 @@
   },
   "murmur": {
    "q": [
-    "crowd murmur",
-    "men murmuring crowd",
     "walla crowd murmur",
-    "people murmur hall",
-    "market crowd ambience medieval"
+    "men murmur walla",
+    "crowd murmur outdoor",
+    "murmuring people hall",
+    "hubbub crowd",
+    "crowd walla medieval"
    ],
    "sound": "همهمة_جموع",
    "min_s": 8,
@@ -1106,6 +1125,23 @@
    "min_s": 0.5,
    "max_s": 15,
    "want": 6
+  },
+  "flag": {
+   "q": [
+    "flag flapping wind",
+    "banner flapping",
+    "flag wind flutter",
+    "large flag waving"
+   ],
+   "expect": [
+    "Flap",
+    "Rustle",
+    "Wind"
+   ],
+   "min_s": 2,
+   "max_s": 40,
+   "want": 8,
+   "sound": "خفق_راية"
   }
  },
  "first": [
@@ -1139,5 +1175,35 @@
   "stonehit",
   "woodhit",
   "splash"
+ ],
+ "only": [
+  "cloth",
+  "murmur",
+  "armor",
+  "spear",
+  "dogs",
+  "leather",
+  "flag",
+  "tent",
+  "sandstorm",
+  "sob",
+  "catapult",
+  "rain",
+  "collapse",
+  "shield",
+  "eagle",
+  "boom",
+  "whoosh",
+  "hooves",
+  "battle",
+  "night",
+  "sigh",
+  "groan",
+  "horsepass",
+  "fortgate",
+  "splash",
+  "volley",
+  "bodyhit",
+  "closethunder"
  ]
 }
