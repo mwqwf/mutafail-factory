@@ -3,6 +3,7 @@
 
   python3 tools/cut_image_clips.py <مجلد الفيلم في مستودع الصور> <shots.json> <film_bt.json>
 يقرأ grok_job.json (file الصورة وshots لقطاتها)، ويكتب clips/<اللقطة>.mp4 صامتة 1080 بطول كلامها مع هامش الانتقال.
+وclip_review.json (إن وُجد) يستبعد ما لم يُقبل بالعين، وحقله start يبدأ القصّ بعد عيب في أول المقطع.
 والمقطع الأقصر من كلامه يُبطَّأ كله بالتساوي حتى MAX_SLOW، وما فوقه يُسمّى ويخرج 1.
 """
 import json
@@ -38,18 +39,25 @@ def dur(f):
 def main(media, shots_path, bt_path):
     rd = lambda p: json.load(open(p, encoding="utf-8"))
     shots, bt, bad = {s["id"]: s for s in rd(shots_path)}, rd(bt_path), []
+    rp = os.path.join(media, "clip_review.json")
+    seen = rd(rp)["clips"] if os.path.exists(rp) else None
     os.makedirs(os.path.join(media, "clips"), exist_ok=True)
     for it in rd(os.path.join(media, "grok_job.json"))["items"]:
         src = os.path.join(media, it["clip"])
         if not os.path.exists(src):
             bad.append("%s غائب" % it["clip"])
             continue
-        parts, k = plan([need(shots[i], bt) for i in it["shots"]], dur(src))
+        r = {} if seen is None else seen.get(os.path.basename(it["clip"])[:-4], {"verdict": "لم يُعاين"})
+        if r.get("verdict", "pass") != "pass":
+            bad.append("%s ليس مقبولاً بالعين (%s)" % (it["clip"], r["verdict"]))
+            continue
+        skip = float(r.get("start") or 0)
+        parts, k = plan([need(shots[i], bt) for i in it["shots"]], dur(src) - skip)
         if k > MAX_SLOW:
             bad.append("%s أقصر من كلامه (إبطاء %.2f)" % (it["clip"], k))
             continue
         for i, (st, d) in zip(it["shots"], parts):
-            sp.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % st, "-t", "%.3f" % d, "-i", src, "-an", "-vf",
+            sp.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % (st + skip), "-t", "%.3f" % d, "-i", src, "-an", "-vf",
                     "setpts=%.4f*(PTS-STARTPTS),scale=1920:1080:flags=lanczos,fps=25" % k, "-c:v", "libx264", "-crf", "15",
                     "-preset", "medium", "-pix_fmt", "yuv420p", os.path.join(media, "clips", i + ".mp4")], check=True)
         print("✂️ %s ← %s (إبطاء %.2f)" % (" ".join(it["shots"]), it["clip"], k), flush=True)
