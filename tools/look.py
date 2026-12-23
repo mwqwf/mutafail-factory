@@ -67,3 +67,55 @@ class Look:
         self.i = j
         pos, neg = self.grain[j]
         return cv2.subtract(cv2.add(out, pos), neg)
+
+
+# ── تعريض كلّ صورةٍ قبل التدريج (الهرمزان 2026-12-23) ────────────────────────────────────────────────────────────────
+# قيست مقاطع الفيلم الحقيقية قبل المونتاج فإذا وسيط سطوعها 0.24 وتباينها 0.15، وحارس التلفاز يطلب 0.30 و0.18: كان الفيلم سيُرفض
+# بعد ساعتي تصيير. الرفع الموحّد (master4k.lift) لا يرفع التباين؛ وهذا يمدّ مدى كلّ صورةٍ وحدها ثم يرفع الداكن، فيبقى الليل ليلاً مقروءاً.
+EXPO_MEAN, EXPO_GAIN, EXPO_GAMMA = 0.38, 1.7, 1.6
+
+
+def exposure_lut(gray: np.ndarray) -> np.ndarray:
+    """جدول تعريضٍ لصورة من عيّنات رماديّة (0–1): نقطة سوداء، ومدٌّ للضوء بسقف، ثم رفعٌ حتى متوسّطٍ مقروء. المضيء لا يُمسّ متوسّطه."""
+    lo, hi = np.percentile(gray, [1, 99.5])
+    lo = min(float(lo), 0.06)
+    k = min(EXPO_GAIN, max(1.0, 0.95 / (hi - lo))) if hi > lo + 0.05 else 1.0
+    x = np.arange(256) / 255.0
+    y = np.clip((x - lo) * k, 0, None)
+    y = np.where(y > 0.85, 0.85 + 0.15 * np.tanh((y - 0.85) / 0.15), y)      # كتفٌ ناعم فلا يحترق الضوء
+    z, g = np.interp(gray, x, y), 1.0
+    while g < EXPO_GAMMA and float((z ** (1 / g)).mean()) < EXPO_MEAN:
+        g += 0.02
+    return np.clip(y ** (1 / g) * 255.0, 0, 255).astype(np.uint8)
+
+
+def sample(path: str, ff: str = 'ffmpeg') -> np.ndarray:
+    """إطارات ملوّنة مصغّرة من مقطع أو صورة، إطارٌ كلّ ثانية."""
+    import subprocess
+    vf = 'scale=480:270' if str(path).lower().endswith(('.jpg', '.png')) else 'fps=1:round=up,scale=480:270'
+    raw = subprocess.run([ff, '-v', 'error', '-i', str(path), '-an', '-vf', vf, '-frames:v', '5', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, 270, 480, 3)
+
+
+def exposures(paths: list, keys: list, ff: str = 'ffmpeg') -> list:
+    """جدولٌ لكلّ لقطة، واحدٌ لكلّ لقطات الصورة نفسها (keys) فلا يقفز الضوء بينها."""
+    import cv2
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        got = list(ex.map(lambda p: sample(p, ff), paths))
+    by = {}
+    for k, fr in zip(keys, got):
+        by.setdefault(k, []).extend(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY)[::4, ::4] / 255.0 for f in fr)
+    lut = {k: exposure_lut(np.asarray(v)) if v else None for k, v in by.items()}
+    return [lut[k] for k in keys]
+
+
+class Exposed:
+    """تعريض اللقطة ثم نظرة فصلها."""
+    def __init__(self, base, lut):
+        self.base, self.lut = base, lut
+
+    def __call__(self, fr):
+        import cv2
+        return self.base(fr if self.lut is None else cv2.LUT(fr, self.lut))

@@ -216,6 +216,34 @@ def missing_files(proj: Path) -> list:
     return out
 
 
+def tv_light(proj: Path) -> list:
+    """سطوع الفيلم وتباينه كما سيخرجان من المونتاج (تعريض كل صورة ثم نظرة فصلها)، بحدود حارس التلفاز نفسها.
+    الهرمزان 2026-12-23: مقاطعه دون الحد، وكان ذلك لا يُعرف إلا على أصل 4K بعد ساعتي تصيير."""
+    import cv2
+    import look
+    import media4k_guard
+    import transitions
+    shots, tl = rd(proj / "shots.json"), {}
+    if (proj / "av_timeline.json").is_file():
+        tl = {x["id"]: x["end"] - x["start"] for x in rd(proj / "av_timeline.json")["shots"]}
+    paths = []
+    for s in shots:
+        c, stem = proj / "clips" / (s["id"] + ".mp4"), s["file"].rsplit(".", 1)[0]
+        paths.append(c if s.get("kind") == "live" and c.is_file() else
+                     next((q for e in (".jpg", ".png") if (q := proj / "images" / (stem + e)).is_file()), None))
+    if None in paths:
+        return []                                        # الغائب يسمّيه missing_files
+    secs = transitions.sections_of(shots, rd(proj / "sections.json"))
+    luts = look.exposures(paths, [s["file"] for s in shots])
+    looks, out = {k: look.Look(k, (480, 270)) for k in set(secs)}, []
+    for s, p, sec, lut in zip(shots, paths, secs, luts):
+        fr = look.sample(p)
+        if len(fr):
+            g = cv2.cvtColor(look.Exposed(looks[sec], lut)(fr[len(fr) // 2]), cv2.COLOR_RGB2GRAY) / 255.0
+            out += [(float(g.mean()), float(g.std()))] * max(1, round(tl.get(s["id"], 4)))
+    return media4k_guard.evaluate_luma(out)
+
+
 def report(steps) -> int:
     from concurrent.futures import ThreadPoolExecutor
     n = 0
@@ -259,7 +287,8 @@ def before(proj: Path) -> int:
             return []
         return bad
 
-    rc = report(common(proj, uploading=False) + [("ملفات اللقطات والخرائط حاضرة", lambda: missing_files(proj)), ("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
+    rc = report(common(proj, uploading=False) + [("ملفات اللقطات والخرائط حاضرة", lambda: missing_files(proj)), ("سطوع الفيلم وتباينه على التلفاز", lambda: tv_light(proj)),
+                                ("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
                                 ("تكرار الأوصاف والمشاهد", lambda: _uniq(proj, "prompts")),
                                 ("تكرار الصور", lambda: _uniq(proj, "images")),
                                 ("رجوع المشهد إلى أوله في مسودة الفيلم", draft)])

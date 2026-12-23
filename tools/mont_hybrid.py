@@ -465,6 +465,7 @@ silent = os.path.join(WORK, 'video_silent.mp4')
 # التدريج السينمائيّ بحسب الفصل (tools/look.py) على كلّ إطار — والنسخة النظيفة للريلزات بالتدريج نفسه
 _lk = {}
 LOOKS = [_lk.setdefault(sec, look.Look(sec)) for sec in SECS]
+LOOKS = [look.Exposed(a, b) for a, b in zip(LOOKS, look.exposures(clean, [s.get('file') or s['id'] for s in shots], FF))]
 nv = transitions.assemble(segs, NF, TP, silent, ENC, looks=LOOKS)
 nc = transitions.assemble(clean, NF, TP, os.path.join(WORK, 'video_clean.mp4'), ENC, looks=LOOKS)
 assert nv == nc == sum(NF), 'عدد إطارات الفيلم لا يساوي مجموع اللقطات (%d، %d، %d)' % (nv, nc, sum(NF))

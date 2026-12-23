@@ -75,6 +75,18 @@ class T(unittest.TestCase):
         body = src[src.index("def main():"):]
         self.assertLess(body.index("REHEARSAL.json"), body.index("publish.json"))
 
+    def test_reviewed_receipt_only_for_placeholder_pixels(self):
+        w(self.p / "blocks.json", [])
+        note = "البقع الملوّنة المؤقتة، وقيس على المقاطع الحقيقية فاجتاز بلا ملاحظة"
+        r = {"run": 1, "content": rehearsal.content_key(self.p), "findings": {"shot_image_gate": note}}
+        gone = self.p / "none.json"
+        w(self.p / "rehearsal_review.json", r)
+        self.assertEqual(rehearsal.matches(self.p, gone), 0)
+        w(self.p / "rehearsal_review.json", dict(r, findings={"shot_image_gate": note, "الحقوق": note}))
+        self.assertEqual(rehearsal.matches(self.p, gone), 1)
+        w(self.p / "rehearsal_review.json", dict(r, content="x"))
+        self.assertEqual(rehearsal.matches(self.p, gone), 1)
+
     def test_workflow_never_uploads_rehearsal_payload(self):
         y = (Path(__file__).parents[1] / ".github/workflows/weekly-film.yml").read_text(encoding="utf-8")
         s = y[y.index("- name: ⑥ حمولة"):y.index("- name: ⑥ب")]
