@@ -6,6 +6,8 @@
 حسابيًا (لا تصلح لفيلم، ولا تُرى إلا في التجربة)، ثم تُفحص الحمولة بكل حراس الرفع على الفيلم الناتج.
 
   python tools/rehearsal.py fill PROJECT                 # يملأ الناقص ويضع علامة REHEARSAL.json
+  python tools/rehearsal.py passed PROJECT OUT           # إيصال نجاح التجربة على هذا النص والصوت
+  python tools/rehearsal.py matches PROJECT RECEIPT      # هل سبقت تجربةٌ ناجحة المونتاجَ الحقيقي؟
   python tools/rehearsal.py reviews PAYLOAD FACTS.json   # مراجعات عين مؤقتة ليصل الفحص إلى قياسات الفيلم نفسها
 
 ⛔ ما يحمل REHEARSAL.json يرفضه publish_youtube.py، وسير العمل لا يرفع حمولة للتجربة أصلًا.
@@ -140,8 +142,29 @@ def reviews(pub: Path, facts: Path) -> int:
     return 0
 
 
+def content_key(proj: Path) -> str:
+    """ما تثبته التجربة: النص واللقطات والأصوات نفسها. الصور والمقاطع مؤقتة فيها، فوصولها لا يبطلها."""
+    h = hashlib.sha256()
+    for n in ("blocks.json", "shots.json"):
+        h.update(json.dumps(rd(Path(proj) / n), ensure_ascii=False, sort_keys=True).encode())
+    for p in sorted((Path(proj) / "audio").glob("*.wav")):
+        h.update(p.name.encode() + sha(p).encode())
+    return h.hexdigest()
+
+
+def matches(proj: Path, receipt: Path) -> int:
+    ok = receipt.is_file() and rd(receipt).get("content") == content_key(proj)
+    print("✅ التجربة الكاملة نجحت على هذا النص والصوت" if ok else "↻ لا تجربة ناجحة على هذا النص والصوت")
+    return 0 if ok else 1
+
+
 def main(argv=None) -> int:
     a = sys.argv[1:] if argv is None else argv
+    if len(a) == 3 and a[0] == "matches":
+        return matches(Path(a[1]), Path(a[2]))
+    if len(a) == 3 and a[0] == "passed":
+        wr(a[2], {"content": content_key(Path(a[1]))})
+        return 0
     if len(a) == 2 and a[0] == "fill":
         return fill(Path(a[1]).resolve())
     if len(a) == 3 and a[0] == "reviews":

@@ -45,7 +45,7 @@ TOOLS = ("preproduction_gate.py", "lexical_guard.py", "data/lexical_rules.json",
          "../ops/state/deletion_cleanup.json", "../ops/state/ypp_review.json", "image_prompts.py",
          "title_variety_guard.py", "../ops/state/published_metadata_catalog.json",
          "honorifics_guard.py", "data/honorifics_rules.json", "honorifics_spoken_guard.py",
-         "asset_uniqueness_guard.py", "asset_index.py", "sfx_cues.py", "sfx_opening.py", "locks.py", "../ops/locks.json",
+         "asset_uniqueness_guard.py", "asset_index.py", "sfx_cues.py", "sfx_sounds.py", "sfx_opening.py", "locks.py", "../ops/locks.json",
          "../ops/state/sfx_openings.json", "late_guards_guard.py", "fp_cards.py")
 SOURCE_WORDS = ("رواه", "أخرجه", "اخرجه", "المصدر", "مصادر", "المصادر", "صححه", "حسنه", "إسناده", "اسناده",
                 "بسند", "الألباني", "الالباني", "تاريخ الطبري", "البداية والنهاية", "سير أعلام النبلاء",

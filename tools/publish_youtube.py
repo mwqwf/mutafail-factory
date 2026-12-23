@@ -465,6 +465,10 @@ def main():
     global STATE, STATE_FILE
     if os.path.exists(P("REHEARSAL.json")):
         raise SystemExit("⛔ هذه حمولة تجربة شوط بوسائط مؤقتة (tools/rehearsal.py) — لا تُرفع أبدًا")
+    import late_findings
+    _open = late_findings.open_findings(PROJ)
+    if _open:
+        raise SystemExit("⛔ ملاحظات مفتوحة على الفيلم المكتمل (tools/late_findings.py):\n" + "\n".join(_open))
     meta = json.load(io.open(P("publish.json"), encoding="utf-8"))
 
     # ⛔ فصولُ يوتيوب لا تعمل إلا إن كانت **داخل الوصف** بتوقيتاتها، وتوقيتاتُها

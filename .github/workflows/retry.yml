@@ -13,7 +13,10 @@ on:
     workflows:
       - "مصنع المتفائل — إنتاج حلقة"
       - "مصنع المتفائل — إتمامُ نشرٍ ناقص"
+      - "مصنع المتفائل — الفيلم الأسبوعي (سحابيّ كلّه)"
     types: [completed]
+  schedule:
+    - cron: "20 8,14 * * *"      # بعد تجدّد حصة الصوت (07:00–08:00Z)، ومرة ثانية بعد الظهر
 
 permissions:
   actions: write
@@ -22,6 +25,7 @@ permissions:
 jobs:
   retry:
     if: >
+      github.event_name == 'workflow_run' && github.event.workflow_run.name != 'مصنع المتفائل — الفيلم الأسبوعي (سحابيّ كلّه)' &&
       github.event.workflow_run.conclusion == 'failure' &&
       github.event.workflow_run.run_attempt < 3
     runs-on: ubuntu-latest
@@ -71,8 +75,50 @@ jobs:
           echo "✅ أُعيدت الأشواط الساقطة"
 
   # ⛔ عند استنفاد السقف: لا صمت — يُكتب الخبرُ ليقرأه الدماغ
+  # فيلم الأسبوع (أمر المالك 2026-12-23): عطل البنية يُعاد فوراً، ونفاد الحصة تعيده الجدولة بعد التجدد، وخطأ المحتوى لا يُعاد
+  film:
+    if: >
+      github.event_name == 'schedule' ||
+      (github.event.workflow_run.conclusion == 'failure' && startsWith(github.event.workflow_run.name, 'مصنع المتفائل — الفيلم الأسبوعي'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      EVENT_RUN: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -uo pipefail
+          R="repos/$GITHUB_REPOSITORY"
+          if [ -n "${EVENT_RUN:-}" ]; then RUNS=$EVENT_RUN; WANT=now
+          else   # الجدولة: ما سقط لنفاد الحصة في آخر 30 ساعة ولم يُطلق بعده شوطٌ للفرع نفسه
+            WANT=quota
+            RUNS=$(gh api "$R/actions/workflows/weekly-film.yml/runs?per_page=40" | python3 -c "
+          import json,sys,datetime as d
+          rs=json.load(sys.stdin)['workflow_runs']; seen=set(); now=d.datetime.now(d.timezone.utc)
+          for r in rs:
+              b=r['head_branch']
+              if b in seen: continue
+              seen.add(b)
+              if r['conclusion']=='failure' and (now-d.datetime.fromisoformat(r['updated_at'].replace('Z','+00:00'))).total_seconds()<108000: print(r['id'])")
+          fi
+          for run in $RUNS; do
+            n=$(gh api "$R/actions/runs/$run" -q .run_attempt); [ "$n" -lt 4 ] || { echo "⏹ $run بلغ أربع محاولات"; continue; }
+            rm -rf /tmp/l && mkdir -p /tmp/l
+            for j in $(gh api "$R/actions/runs/$run/jobs?filter=latest&per_page=100" -q '.jobs[]|select(.conclusion=="failure")|.id'); do
+              gh api "$R/actions/jobs/$j/logs" > "/tmp/l/$j.log" 2>/dev/null || true
+            done
+            ls /tmp/l/*.log >/dev/null 2>&1 || continue
+            v=$(python3 tools/film_retry.py classify /tmp/l/*.log); echo "$run · المحاولة $n · الحكم: $v"
+            if [ "$v" = "$WANT" ]; then
+              [ "$WANT" = now ] && sleep $((n * 60))
+              gh api -X POST "$R/actions/runs/$run/rerun-failed-jobs" && echo "🛟 أُعيد الشوط $run من حيث وقف"
+            fi
+          done
+
   exhausted:
     if: >
+      github.event_name == 'workflow_run' && github.event.workflow_run.name != 'مصنع المتفائل — الفيلم الأسبوعي (سحابيّ كلّه)' &&
       github.event.workflow_run.conclusion == 'failure' &&
       github.event.workflow_run.run_attempt >= 3
     runs-on: ubuntu-latest

@@ -19,6 +19,8 @@ on:
         default: all
         type: choice
         options: [all, audio, animate, clips, visuals, preview, facebook, payload]
+      rehearsal: { description: "تجربة الشوط كاملاً بوسائط مؤقتة (animate وحدها)", required: false, default: false, type: boolean }
+      then_real: { description: "بعد نجاح التجربة يُطلق المونتاج الحقيقي من نفسه", required: false, default: false, type: boolean }
   # ⭐ الزناد الجذري (2026-09-27): الجلسة السحابية لا تملك تشغيل workflow_dispatch،
   #    لكنها تملك الدفع. فدفعُ ملفٍّ ops/run/<slug>.json = {"slug":"…","stage":"audio|animate|all"}
   #    على أيّ فرعٍ يُطلق هذا الشوط بنفسه، بلا يد المالك.
@@ -27,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  actions: write    # التجربة تُطلق نفسها بعد الصوت، والمونتاج الحقيقي بعدها (أمر المالك 2026-12-23)
   statuses: write   # نبض «تقدّم الصوت» في الخطوة ①: عددٌ وحده يُقرأ أثناء الشوط
 
 concurrency:
@@ -51,10 +54,13 @@ jobs:
         env:
           IN_SLUG: ${{ inputs.slug }}
           IN_STAGE: ${{ inputs.stage }}
+          IN_REH: ${{ inputs.rehearsal && inputs.stage == 'animate' && '1' || '' }}
         run: |
           set -euo pipefail
           if [ -n "$IN_SLUG" ]; then
-            echo "slug=$IN_SLUG" >> "$GITHUB_OUTPUT"; echo "stage=${IN_STAGE:-all}" >> "$GITHUB_OUTPUT"; exit 0
+            echo "slug=$IN_SLUG" >> "$GITHUB_OUTPUT"; echo "stage=${IN_STAGE:-all}" >> "$GITHUB_OUTPUT"
+            echo "model=$(python3 -c "import sys;sys.path.insert(0,'tools');import locks;print(locks.load()['tts_model'])")" >> "$GITHUB_OUTPUT"
+            echo "rehearsal=$IN_REH" >> "$GITHUB_OUTPUT"; exit 0
           fi
           F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/run/.*\.json$' | head -1 || true)   # ⛔ بلا «|| true» يُسقط pipefail الخطوةَ حين لا ملف
           # ⭐ دفعٌ لم يحمل إيداعُه الأخير ملفَّ أمر (فرعٌ جديد أو دمج) ⇒ يُتخطّى بهدوء (أمر المالك 2026-10-01)
@@ -80,7 +86,11 @@ jobs:
       # السياسات الحية أول الشوط، قبل تنزيل أي شيء: تغيّر صفحة يظهر في ثوانٍ لا بعد ثماني دقائق (خيبر 2026-12-22)
       - name: ⓪ السياسات الحية
         if: steps.r.outputs.slug != '' && steps.r.outputs.stage != 'facebook'
-        run: python3 -c "import sys;sys.path.insert(0,'tools');import yt_policy_guard as y;y.check_live_policies()"
+        # تنبيه لا مانع (2026-12-23): تغيّر صفحة في موقع يوتيوب أو تعذّر جلبها لا صلة له بصحة الصوت والصورة، وقد أسقط شوطين من خيبر.
+        # والرفع نفسه يبقى ممنوعاً حتى تُراجع (before_upload في yt_policy_guard)
+        run: |
+          python3 -c "import sys;sys.path.insert(0,'tools');import yt_policy_guard as y;y.check_live_policies()" \
+            || echo "::warning::السياسات الحية تحتاج مراجعة قبل الرفع (الفرق أعلاه) — الإنتاج يكمل"
 
   film:
     needs: resolve
@@ -91,6 +101,7 @@ jobs:
       SLUG: ${{ needs.resolve.outputs.slug }}
       STAGE: ${{ needs.resolve.outputs.stage }}
       REHEARSAL: ${{ needs.resolve.outputs.rehearsal }}
+      THEN_REAL: ${{ inputs.then_real }}
       OUT: ${{ needs.resolve.outputs.slug }}${{ needs.resolve.outputs.rehearsal && '-rehearsal' || '' }}   # وسم إصدارات المخرجات
       TTS_MODEL: ${{ needs.resolve.outputs.model || 'gemini-3.8-flash-tts' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -102,9 +113,10 @@ jobs:
         with: { node-version: "20" }
       - name: الأدوات
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-hosny-amiri >/dev/null
-          pip install -q pillow numpy opencv-python-headless requests arabic-reshaper python-bidi google-auth google-api-python-client
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers
+          bash tools/retry.sh sudo apt-get -qq update && bash tools/retry.sh sudo apt-get -qq install -y ffmpeg fonts-hosny-amiri >/dev/null
+          bash tools/retry.sh pip install -q pillow numpy opencv-python-headless requests arabic-reshaper python-bidi google-auth google-api-python-client
+          bash tools/retry.sh pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          bash tools/retry.sh pip install -q transformers
 
       - name: جلبُ المصدر المختوم وفكّه
         env:
@@ -197,6 +209,25 @@ jobs:
           python tools/state_from_master.py
           python tools/locks.py audio proj --slug "$SLUG" --model "$TTS_MODEL"
           python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
+
+      # أمر المالك 2026-12-23: كل ما أسقط شوطاً من قبل يُجمع في قائمة واحدة في أول دقيقة، لا مانعاً بعد مانع
+      - name: ⓪ج فحص الإطلاق (كل الموانع المعروفة دفعة واحدة)
+        if: env.STAGE == 'audio' || env.STAGE == 'all' || env.STAGE == 'animate'
+        run: python tools/launch_check.py proj "$([ "$STAGE" = animate ] && echo animate || echo audio)"
+
+      # لا مونتاج حقيقياً قبل تجربة كاملة ناجحة على النص والأزمنة نفسها. وإن غابت أُطلقت من نفسها ثم يُطلق المونتاج بعدها بلا تدخل
+      - name: ⓪د التجربة الكاملة سبقت المونتاج
+        id: reh
+        if: env.STAGE == 'animate' && env.REHEARSAL != '1'
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/rok && mkdir -p /tmp/rok
+          gh release download "$SLUG-rehearsal-out" -R "$GITHUB_REPOSITORY" -p rehearsal_ok.json -D /tmp/rok 2>/dev/null || true
+          if python tools/rehearsal.py matches proj /tmp/rok/rehearsal_ok.json; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh workflow run weekly-film.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f slug="$SLUG" -f stage=animate -f rehearsal=true -f then_real=true
+          echo "::notice::لا تجربة ناجحة على هذا النص: أُطلقت الآن، ويُطلق المونتاج الحقيقي بعدها من نفسه"
+          # هذا الشوط يُلغى (لا يُعدّ فاشلاً فلا يُعاد)، ولا يرفع حالة
+          echo "STAGE=deferred" >> "$GITHUB_ENV"; gh run cancel "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY"; sleep 180
 
       - name: ① الصوت (${{ env.TTS_MODEL }}) + الفحوص الآلية — حتى ست جولات
         # visuals (الأرك 2026-10-04): لا توليد صوت — حين تنفد حصّته يُحرَّك ما لا يحتاجه وتُصنع عيّنةٌ مما اكتمل صوته
@@ -414,12 +445,15 @@ jobs:
           fi
           # ⛔ أمر المالك 2026-12-19: مخالفات الصور المصدرية والمصغّرات تُكشف هنا قبل المونتاج، لا عند النشر المختوم وحده
           if ls proj/images/*.jpg >/dev/null 2>&1; then
-            python tools/policy_gate.py media proj --images --keys /tmp/keys.json --out /tmp/policy_images.json
+            python tools/policy_gate.py media proj --images --keys /tmp/keys.json --out /tmp/policy_images.json || {
+              # 1 = مخالفة مؤكدة في صورة: توقف قبل المونتاج. 2 = نفدت حصة الفاحص: يكمل، والفيلم المكتمل يُفحص (④أ٢) ثم قبل الرفع
+              [ $? = 2 ] || exit 1
+              echo "::warning::تعذّر فحص الصور لنفاد الحصة — يُعاد على الفيلم المكتمل وقبل الرفع"; }
           fi
           mkdir -p proj/img && cp proj/images/*.jpg proj/img/ 2>/dev/null || true
           # صورتا الشورتين العموديتان (كوديكس) تدخلان img/ باسم v_<id> ليُحسب عمقهما ويستعملهما reels.json
           for f in proj/shorts/*.jpg; do [ -f "$f" ] && cp "$f" "proj/img/v_$(basename "$f")"; done; true
-          python tools/kb3d.py depth proj
+          bash tools/retry.sh python tools/kb3d.py depth proj
 
       - name: ④أ محرّك Remotion للخرائط (فقط إن طلبته لقطة — أمر المالك 2026-12-19)
         if: env.STAGE != 'audio' && env.STAGE != 'clips' && env.STAGE != 'facebook' && env.STAGE != 'payload'
@@ -562,7 +596,7 @@ jobs:
           if [ "$STAGE" = payload ]; then [ -f proj/sections.json ] && python tools/chapters.py proj proj/sections.json 0.30; fi
 
       - name: ⑤ مخرجات المراجعة (إصدار مسوّدة خاص)
-        if: always() && env.STAGE != 'facebook' && env.STAGE != 'payload'
+        if: always() && env.STAGE != 'facebook' && env.STAGE != 'payload' && env.STAGE != 'deferred'
         run: |
           set -euo pipefail
           mkdir -p out
@@ -629,10 +663,16 @@ jobs:
             python tools/rehearsal.py reviews pub out/export_facts.json && python tools/export_audit.py after pub
           fi
           bash tools/seal.sh pub sealed && cd sealed && split -b 90m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS
-          if [ "$REHEARSAL" = 1 ]; then echo "✅ التجربة بلغت آخر الشوط وخُتمت حمولتها ($(du -sh . | cut -f1))، ولا تُرفع"; exit 0; fi
+          if [ "$REHEARSAL" = 1 ]; then echo "✅ التجربة بلغت آخر الشوط وخُتمت حمولتها ($(du -sh . | cut -f1))، ولا تُرفع"
+            cd .. && python tools/rehearsal.py passed proj rehearsal_ok.json && bash tools/retry.sh gh release upload "$OUT-out" rehearsal_ok.json -R "$GITHUB_REPOSITORY" --clobber
+            if [ "$THEN_REAL" = true ]; then
+              gh workflow run weekly-film.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f slug="$SLUG" -f stage=animate && echo "▶️ أُطلق المونتاج الحقيقي"
+            fi
+            exit 0
+          fi
           gh release view "$SLUG-payload" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$SLUG-payload" -R "$GITHUB_REPOSITORY" --draft --title "حمولة نشر $SLUG" --notes "مختومة."
-          gh release upload "$SLUG-payload" key.enc SHA256SUMS part_* -R "$GITHUB_REPOSITORY" --clobber
+          bash ../tools/retry.sh gh release upload "$SLUG-payload" key.enc SHA256SUMS part_* -R "$GITHUB_REPOSITORY" --clobber
           cd ..
           # بعد مراجعة العين يحكم كل حارس نشر على الحمولة. الحفظ قبل الحكم: رفض حارس كان يضيّع نصف ساعة من ترميز 4K (خيبر 2026-12-22)،
           # والرفع نفسه يعيد الحراس كلها في sealed-publish فلا تمر حمولة مرفوضة
@@ -663,3 +703,12 @@ jobs:
             gh release create "$SLUG-teaser-payload" -R "$GITHUB_REPOSITORY" --draft --title "حمولة ريلز «قريباً» $SLUG" --notes "مختومة."
           gh release upload "$SLUG-teaser-payload" key.enc SHA256SUMS part_* -R "$GITHUB_REPOSITORY" --clobber
           echo "✅ جاهز: ops/publish/$SLUG-teaser.json = {\"release_tag\":\"$SLUG-teaser-payload\"}"
+
+      # الصوت اجتاز ⇒ التجربة تبدأ من نفسها أثناء صنع الصور، فتُعرف موانع المونتاج والحمولة قبل وصولها (أمر المالك 2026-12-23)
+      - name: ⑦ إطلاق التجربة الكاملة بعد الصوت
+        if: success() && env.STAGE == 'audio' && !contains(github.event.head_commit.message, '[موازٍ]')
+        run: |
+          if [ -f "ops/research/$SLUG/motion_classes.json" ]; then
+            gh workflow run weekly-film.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f slug="$SLUG" -f stage=animate -f rehearsal=true \
+              || echo "::warning::لم تُطلق التجربة الآن؛ يُطلقها المونتاج نفسه قبل بدئه"
+          else echo "::notice::لا motion_classes.json بعد: تُطلق التجربة عند المونتاج"; fi

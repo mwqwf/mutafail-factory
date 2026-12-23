@@ -440,6 +440,98 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
     return errs
 
 
+def fit(sheet: dict, blocks: list[dict], bt: dict) -> tuple[dict, list[str]]:
+    """يلائم الورقة مع أزمنة الصوت الفعلي بدل أن توقف المونتاج (خمسة أشواط من خيبر وعمّورية سقطت لأجل ثانية أو ثانيتين).
+
+    الورقة تُكتب على أزمنة مقدّرة، فيزحف مؤثّرٌ على جملةٍ مفتاحية أو يتزاحم فرشان أو نقطتان. هذه فروق توقيت لا فروق معنى:
+    يُقصّر ما يزحف، ويُؤخّر المتزاحم داخل جملته أو يُحذف، ويُمدّ الفرش ليسدّ الفراغ. يعيد (ورقةً جديدة، ما غُيّر)."""
+    import copy
+    s, log = copy.deepcopy(sheet), []
+    by, R = {b['id']: b for b in blocks}, rules(sheet)
+    keys = sorted(bt[k] for k in key_blocks(s, blocks) if k in bt)
+    cues = [c for c in s.get('cues') or [] if c.get('event') in EVENTS and c.get('block') in by and c['block'] in bt]
+    kind = lambda c: EVENTS[c['event']][1]
+    win = lambda c: cue_window(c, bt, by)
+    say = lambda c, w: log.append('%s (%s): %s' % (c.get('id', '?'), c['event'], w))
+    out = []
+    for c in cues:
+        a, b = bt[c['block']]
+        st, en = win(c)
+        if not a <= st <= b:                                            # خارج جملته
+            c['offset'] = float(c.get('offset', 0.0)) + (min(max(st, a), b - 0.2) - st)
+            st, en = win(c); say(c, 'أُعيد إلى جملته')
+        if kind(c) != 'silence':
+            hit = next(((x, y) for x, y in keys if st < y - 0.05 and en > x + 0.05), None)
+            if hit and hit[0] - 0.1 - st >= 0.6:
+                c['dur'] = round(hit[0] - 0.1 - st, 2); say(c, 'قُصّر قبل جملة مفتاحية')
+            elif hit:
+                say(c, 'حُذف لأنه فوق جملة مفتاحية'); continue
+            keep = []
+            for w in c.get('with') or []:
+                x = expand([dict(c, **{'with': [w]})])[1]
+                x0, x1 = win(x)
+                if any(x0 < y - 0.05 and x1 > z + 0.05 for z, y in keys):
+                    room = min((z - 0.1 - x0 for z, y in keys if x1 > z and x0 < y), default=0)
+                    if room < 0.4:
+                        continue
+                    w['dur'] = round(room, 2)
+                keep.append(w)
+            if c.get('with'):
+                c['with'] = keep
+        out.append(c)
+    # النقاط: فاصلٌ أدنى، وتكرارٌ وكثافةٌ في الدقيقة، وفاصل الحدث نفسه. الدويّ أهمّها فلا يُحذف لأجل غيره
+    done, dropped = [], set()
+    for c in sorted((c for c in out if kind(c) == 'spot'), key=lambda c: win(c)[0]):
+        st = win(c)[0]
+        if done and st - win(done[-1])[0] < R['spot_gap']:
+            need = R['spot_gap'] - (st - win(done[-1])[0]) + 0.02
+            clear = not any(st + need < y and win(c)[1] + need > x for x, y in keys)
+            if st + need <= bt[c['block']][1] - 0.2 and need <= 0.8 and clear:
+                c['offset'] = float(c.get('offset', 0.0)) + need; st += need; say(c, 'أُخّر %.1f ث عن الذي قبله' % need)
+            else:
+                lose = done.pop() if c['event'] == 'boom' and done[-1]['event'] != 'boom' else c
+                dropped.add(id(lose)); say(lose, 'حُذف لتزاحمه')
+                if lose is c:
+                    continue
+        r = EVENT_RULES.get(c['event']) or {}
+        same = [x for x in done if x['event'] == c['event']]
+        cap = int((r.get('film_max') or 0) * R['film_max_x'])
+        if (same and r.get('min_gap') and st - win(same[-1])[0] < r['min_gap']) or (cap and len(same) >= cap) or \
+                sum(1 for x in same if st - win(x)[0] < 60) >= REPEAT_MAX or \
+                sum(1 for x in done if st - win(x)[0] < 60) >= R['density_spot']:
+            dropped.add(id(c)); say(c, 'حُذف لكثرته في موضعه'); continue
+        done.append(c)
+    out = [c for c in out if id(c) not in dropped]
+    # الفرش: لا يزيد المتزامن على الحدّ، ثم يُمدّ آخرها ليسدّ الفراغ
+    beds = sorted((c for c in out if kind(c) == 'bed'), key=lambda c: win(c)[0])
+    for n, c in enumerate(beds):
+        st = win(c)[0]
+        live = [x for x in beds[:n] if win(x)[1] > st]
+        while len(live) >= R['beds_max']:
+            x = min(live, key=lambda q: win(q)[1])
+            x['dur'] = round(max(0.5, st - win(x)[0] - 0.01), 2); say(x, 'انتهى قبل الفرش التالي')
+            live = [q for q in live if win(q)[1] > st and q is not x]
+    end = max((v[1] for v in bt.values()), default=0)
+    if end >= 240:
+        for _ in range(200):
+            sp = sorted(((*win(c), c) for c in expand(out) if kind(c) != 'silence'), key=lambda x: x[0])
+            t, fixed = 0.0, False
+            for a, b, c in sp + [(end, end, None)]:
+                if a - t > R['max_bare']:
+                    prev = [x for x in beds if x in out and win(x)[1] <= t + 0.05 and win(x)[1] > t - 20]
+                    if prev:
+                        x = max(prev, key=lambda q: win(q)[1]); x0, x1 = win(x)
+                        stop = min([a - R['max_bare'] / 2] + [z - 0.1 for z, y in keys if z >= x1 - 0.1])
+                        if stop > x1 + 1:
+                            x['dur'] = round(stop - x0, 2); say(x, 'مُدّ ليسدّ فراغاً'); fixed = True
+                            break
+                t = max(t, a + 1.5, b)
+            if not fixed:
+                break
+    s['cues'] = out
+    return s, log
+
+
 def density_errors(spans: list, bt: dict, R: dict = RULES_V1) -> list[str]:
     """الكثافة الدنيا: عدد الإشارات في الدقيقة، وأطول فراغٍ بلا مؤثّر حيّ، والضربات المهيبة (أمر المالك 2026-12-21)."""
     if not bt:
@@ -912,6 +1004,26 @@ def _pcm(p: str) -> np.ndarray:
     return np.frombuffer(raw, np.float32)
 
 
+V1_FILMS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ops', 'state', 'sfx_v1_films.json')   # أوراق خُتمت قبل الإصدار الثاني
+
+
+def slug_of(proj: str) -> str:
+    for n in ('film_plan.json', 'publish.json'):
+        p = os.path.join(proj, n)
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                s = json.load(fh).get('slug')
+            if s:
+                return s
+    return os.path.basename(os.path.abspath(proj))
+
+
+def timing_only(e: str) -> bool:
+    """خطأ كمّ أو توقيت لا خطأ معنى: يُطبع في المونتاج ولا يوقفه، وقد أُوقف عليه قبل الصور في مرحلة الصوت."""
+    return e.startswith(('كثافة', 'فراغ', 'المهيب', 'الطبقات', 'التنوّع', 'تكرار')) or 'متقاربتان' in e or 'متزامن' in e or \
+        'مرّتين بينهما' in e or 'مرّة في الفيلم' in e
+
+
 def main(argv=None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
     if len(a) < 2:
@@ -919,7 +1031,10 @@ def main(argv=None) -> int:
     # أمر المالك 2026-12-19: توفّر ملفات المكتبة شرطُ المونتاج لا الصوت ولا الصور؛ فبوابة ما قبل الإنتاج
     # تفحص قواعد الورقة بـ--no-library، والمونتاج (mont_hybrid) يفحص المكتبة كاملة قبل المزج.
     library = '--no-library' not in a
-    a = [x for x in a if x != '--no-library']
+    # --fit: ما يُصلحه fit من فروق التوقيت وحدها لا يُعدّ مانعاً (المونتاج يلائم الورقة بنفسه)
+    fitted = '--fit' in a
+
+    a = [x for x in a if x not in ('--no-library', '--fit')]
     cmd, proj = a[0], a[1]
     if cmd in ('render', 'gate') and len(a) < 4:
         print('الاستعمال: sfx_cues.py %s <proj> <voice.wav> <sfx_stem.wav>' % cmd); return 2
@@ -931,7 +1046,15 @@ def main(argv=None) -> int:
         return 1
     sheet = json.load(open(os.path.join(proj, 'sfx_cues.json'), encoding='utf-8'))
     bt = block_times(proj, blocks)
+    if fitted:
+        sheet, log = fit(sheet, blocks, bt)
+        for x in log:
+            print('↻', x)
     errs = lint(sheet, blocks, bt, library=library)
+    if fitted:
+        errs = [e for e in errs if not timing_only(e)]
+    if cmd == 'lint' and int(sheet.get('v') or 1) < 2 and slug_of(proj) not in json.load(open(V1_FILMS, encoding='utf-8'))['films']:
+        errs.append('الورقة بالإصدار الأول: اجعلها "v": 2 باسم الصوت (sound) وجوّ المشاهد (ambience) والطبقات (with)')
     if cmd in ('render', 'gate') and not errs:
         by = {b['id']: b for b in blocks}
         cues = expand(sheet.get('cues') or [])

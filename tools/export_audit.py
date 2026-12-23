@@ -137,7 +137,16 @@ def _uniq(proj: Path, stage: str):
     return _tool("asset_uniqueness_guard.py", proj, "--stage", stage, "--no-log")
 
 
-def common(proj: Path) -> list:
+def _policies_notice(y) -> list:
+    """قبل المونتاج: تغيّر صفحة سياسات أو تعذّر جلبها يُنبَّه إليه ولا يوقفه، والرفع يمنعه (أمر المالك 2026-12-23)."""
+    try:
+        y.check_live_policies()
+    except Exception as e:                               # noqa: BLE001
+        print("::warning::السياسات الحية تحتاج مراجعة قبل الرفع:", e, flush=True)
+    return []
+
+
+def common(proj: Path, uploading: bool = True) -> list:
     """حراس النشر التي لا تحتاج الفيلم."""
     import production_review
     import visual_guard
@@ -156,7 +165,7 @@ def common(proj: Path) -> list:
         ("تميّز الفيلم", lambda: y.check_film_distinct(p, False)),
         ("صيغ الصلاة والترضي", lambda: y.check_honorifics(p)),
         ("تنوّع العناوين", lambda: y.check_title_variety(p)),
-        ("السياسات الحية", y.check_live_policies),
+        ("السياسات الحية", y.check_live_policies if uploading else lambda: _policies_notice(y)),
         ("قائمة التشغيل", lambda: _playlist(proj)),
         ("العنوان والوصف", lambda: _body(proj)),
     ]
@@ -238,7 +247,7 @@ def before(proj: Path) -> int:
             return []
         return bad
 
-    rc = report(common(proj) + [("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
+    rc = report(common(proj, uploading=False) + [("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
                                 ("تكرار الأوصاف والمشاهد", lambda: _uniq(proj, "prompts")),
                                 ("تكرار الصور", lambda: _uniq(proj, "images")),
                                 ("رجوع المشهد إلى أوله في مسودة الفيلم", draft)])
@@ -303,7 +312,9 @@ def after(proj: Path, film: Path) -> int:
         pr.check_export(proj, film, r, pr.preflight(proj)["channel_id"])
         return []
 
-    return report(common(proj) + [("تقرير التصدير وكل ما يتفرع عنه", export),
+    import late_findings
+    return report(common(proj) + [("ملاحظات المونتاج المتأخرة", lambda: late_findings.open_findings(proj)),
+                                  ("تقرير التصدير وكل ما يتفرع عنه", export),
                                   ("البصمة على مدة الفيلم", lambda: y.check_fingerprint(str(proj), y.shape(str(film))[2]) or [])])
 
 
