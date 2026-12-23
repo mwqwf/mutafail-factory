@@ -86,10 +86,11 @@
   "emotion": "tension",
   "blocks": [],
   "hold": 1.6,
-  "kind": "live",
-  "clip": "S008",
-  "tr": "fade",
-  "video_prompt": "a slow, steady push-in on the hem of a stiff brown and gold brocade robe with winged-bird medallions, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
  },
  {
   "id": "S009",
@@ -98,10 +99,11 @@
   "blocks": [
    "d_005"
   ],
-  "kind": "live",
-  "clip": "S009",
-  "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on the hem of a stiff brown and gold brocade robe with winged-bird medallions, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
  },
  {
   "id": "S010",
@@ -770,10 +772,11 @@
   "blocks": [
    "d_046"
   ],
-  "kind": "live",
-  "clip": "S058",
-  "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on an abandoned Persian throne hall of tall brick arches at dawn, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
  },
  {
   "id": "S059",
@@ -865,10 +868,11 @@
   "blocks": [
    "d_053"
   ],
-  "kind": "live",
-  "clip": "S066",
-  "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on a hand under a brown wool sleeve resting firmly on the wrist of another hand under a white linen sleeve that holds a short dagger lowered, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
  },
  {
   "id": "S067",
@@ -1373,10 +1377,11 @@
   "blocks": [
    "d_085"
   ],
-  "kind": "live",
-  "clip": "S105",
-  "tr": "fade",
-  "video_prompt": "a push-in with a slight upward tilt on the soft shadows of two upright men in plain robes and turbans side by side on a mudbrick wall, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
  },
  {
   "id": "S106",
@@ -1505,10 +1510,11 @@
   "blocks": [
    "d_094"
   ],
-  "kind": "live",
-  "clip": "S116",
-  "tr": "fade",
-  "video_prompt": "a slow pull-back on a Persian spear and a plain Arab straight sword in its scabbard laid down side by side on a reed bank beside quiet water, grand and unhurried pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
  },
  {
   "id": "S117",
@@ -1518,7 +1524,7 @@
    "d_095"
   ],
   "kind": "kb3d",
-  "move3d": "crane_up",
+  "move3d": "reveal",
   "ease": "out",
   "energy": 0.8,
   "tr": "fade"

@@ -14,7 +14,7 @@
     "queue_items.json": "7bd2ac092bffa51587a9e45347aefd63122a46fdee520f3affcf906124f3bc00",
     "routed_assets.json": "acbbc25aa033e9dfb020ea002479d3d3d63aa7c2e1e593948a452befbe0ce485",
     "shotlist.json": "e9eaac4a2e215f94b1bb1aa529e24c9ef57887680dd4e42b54fd0c53c26a0890",
-    "shots.json": "eecf206e0b7621ee9194bad01afd1868c7eecac6c1e9f112d9172afb734035f5",
+    "shots.json": "3870a4e573d6e6d953511c1a2f2dc4669539fc7729873a919cd85de0f361d57a",
     "style_bible.json": "8efba9e2a286ab0ce252074a5b00a873ba43563a0b11a075546d154636a0963d",
     "claims.json": "a99acc44f95e3d3ef8d01e4c76a8274a21495a3a2ed3c74b65af19c7b1989669",
     "sfx_cues.json": "fe556d9eb1da868c1efabae68130537737a979f198e2cb1f339112b1d5635160",
@@ -94,5 +94,5 @@
     "late_guards_guard": true,
     "guard_registry": true
   },
-  "at": "2026-12-23T09:06:26+00:00"
+  "at": "2026-12-23T09:42:11+00:00"
 }

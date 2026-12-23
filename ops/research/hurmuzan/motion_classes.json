@@ -39,15 +39,15 @@
    "id": "S005",
    "image": "I03",
    "kind_now": "live",
-   "class": "light_life",
-   "engine": "madar"
+   "class": "camera_ambient",
+   "engine": "alive.py"
   },
   {
    "id": "S006",
    "image": "I03",
    "kind_now": "live",
-   "class": "light_life",
-   "engine": "madar"
+   "class": "camera_ambient",
+   "engine": "alive.py"
   },
   {
    "id": "S007",
@@ -59,16 +59,16 @@
   {
    "id": "S008",
    "image": "I05",
-   "kind_now": "live",
-   "class": "light_life",
-   "engine": "madar"
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
   },
   {
    "id": "S009",
    "image": "I05",
-   "kind_now": "live",
-   "class": "light_life",
-   "engine": "madar"
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
   },
   {
    "id": "S010",
@@ -124,7 +124,7 @@
    "image": "I10",
    "kind_now": "live",
    "class": "camera_ambient",
-   "engine": "madar"
+   "engine": "alive.py"
   },
   {
    "id": "S018",
@@ -409,9 +409,9 @@
   {
    "id": "S058",
    "image": "I83",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "madar"
+   "engine": "kb3d"
   },
   {
    "id": "S059",
@@ -465,9 +465,9 @@
   {
    "id": "S066",
    "image": "I82",
-   "kind_now": "live",
-   "class": "light_life",
-   "engine": "madar"
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
   },
   {
    "id": "S067",
@@ -738,9 +738,9 @@
   {
    "id": "S105",
    "image": "I70",
-   "kind_now": "live",
-   "class": "light_life",
-   "engine": "madar"
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
   },
   {
    "id": "S106",
@@ -815,9 +815,9 @@
   {
    "id": "S116",
    "image": "I84",
-   "kind_now": "live",
+   "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "madar"
+   "engine": "kb3d"
   },
   {
    "id": "S117",

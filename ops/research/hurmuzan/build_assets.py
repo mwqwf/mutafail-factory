@@ -158,6 +158,8 @@ def motion_prompt(subject, move, emotion):
                ", ".join(acts[:3]) or "subtle natural motion in the light and air"))
 
 
+# صور ساكنة لا عنصر حيّاً كبيراً فيها (تجربة مدار 2026-12-23: قناع فارغ أو موج مصطنع) ⇒ حركة العمق، ولو في الدقيقة الأولى
+STILL = {"I05", "I70", "I82", "I83", "I84"}
 shots, tg = [], 0.0
 for s in S:
     for x in s["blocks"]:
@@ -171,7 +173,7 @@ for s in S:
             sh.update(kind="map", file=img + ".jpg", map=MAP_SPEC[img], emotion="map")
         elif img.startswith("C"):
             sh["kind"] = "compare"
-        elif IMG[img][6] or tg < 60.0:      # حركة أجسام أو الدقيقة الأولى ⇒ مقطع حيّ من جروك؛ والساكن لحركة العمق البرمجية
+        elif (IMG[img][6] or tg < 60.0) and img not in STILL:      # حركة أجسام أو الدقيقة الأولى ⇒ مقطع حيّ من جروك؛ والساكن لحركة العمق البرمجية
             sh.update(kind="live", clip=sh["id"])
         else:
             sh["kind"] = "kb3d"
