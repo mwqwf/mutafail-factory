@@ -15,6 +15,7 @@
 جدولةَ مهمّةٍ متكرّرة فهذا الأمر نفسُه يُجدوَل مرّةً واحدة، ولا يعود المالك إليه.
 
     python3 tools/codex_queue.py write  <مستودع_الصور> <المجلد> <prompts.json> [--rules ملف] [--size 3344x1882]
+    python3 tools/codex_queue.py film   <مستودع_الصور> <المجلد> <مجلد_الحلقة> [--rules ملف] [--items-only]   # أمر الفيلم كله دفعة واحدة
     python3 tools/codex_queue.py status <مستودع_الصور> <المجلد>     # خروج 0 = اكتمل · 3 = ناقص (غائب أو تالف أو بمقاسٍ آخر)
     python3 tools/codex_queue.py shard  <مستودع_الصور> <المجلد> <k> <n>   # ما يخصّ الجزء k من n (للفحص)
 
@@ -178,6 +179,53 @@ def cmd_write(a) -> int:
     return 0
 
 
+_NO_FACES = ["any woman or female figure", "any visible Muslim face", "crosses, stars or religious symbols", "blood or gore"]
+
+
+def asset_accept(it: dict) -> dict:
+    """شرط قبول للأصول غير الصور (خرائط وطبقاتها وبطاقات ومصغّرات): كان يُكتب باليد لكل فيلم فيُنسى."""
+    f = it["file"]
+    lettered = f.startswith(("cards/", "thumbs/"))
+    kind = ("thumbnail" if f.startswith("thumbs/") else "text card" if lettered else
+            "map arrow layer" if f.startswith("map/") else "map base" if f.startswith("images/M") else "background plate")
+    return {"must_show": it["prompt"][:240],
+            "must_not": _NO_FACES + ["diacritics or misspelled Arabic letters" if lettered else
+                                     "any text, letters, numbers, logos or watermarks"],
+            "review": ["no_crosses", "era", "artifacts", "arabic_text_exact" if lettered else "no_text"],
+            "max_attempts": 3, "on_fail": "regenerate up to 3 times; never accept a weaker image", "kind": kind}
+
+
+def film_items(proj: Path) -> list[dict]:
+    """كل ما يرسمه كوديكس للفيلم في قائمة واحدة (أمر المالك 2026-12-20): الصور والأصول وبطاقات المونتاج وعناوين الفصول."""
+    import cards
+    man = cards.manifest(proj)
+    (proj / "cards.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    read = lambda n: json.loads((proj / n).read_text(encoding="utf-8")) if (proj / n).exists() else []
+    out, seen = [], set()
+    for it in read("queue_items.json") + read("asset_items.json") + \
+            [{k: c[k] for k in ("file", "prompt", "size")} for c in man.values()]:
+        if it["file"] not in seen:
+            seen.add(it["file"])
+            out.append({**it, "accept": it.get("accept") or asset_accept(it)})
+    return out
+
+
+def cmd_film(a) -> int:
+    """يجمع أمر الفيلم كاملاً في ملف واحد ثم يدفعه بكل حراس write."""
+    import tempfile
+    items = film_items(Path(a.proj))
+    if a.items_only:
+        print(f"✅ {len(items)} بنداً، وبطاقات المونتاج في cards.json")
+        return 0
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as f:
+        json.dump(items, f, ensure_ascii=False)
+    try:
+        return cmd_write(argparse.Namespace(media=a.media, folder=a.folder, prompts=f.name, rules=a.rules, size="3344x1882",
+                                            proj=a.proj))
+    finally:
+        os.unlink(f.name)
+
+
 def read_job(media: Path, folder: str) -> dict:
     p = media / folder / JOB
     if not p.exists():
@@ -217,11 +265,14 @@ def main() -> int:
     w.add_argument("media"); w.add_argument("folder"); w.add_argument("prompts")
     w.add_argument("--rules"); w.add_argument("--size", default="3344x1882")
     w.add_argument("--proj", help="مجلد الحلقة: يُشغَّل عليه tools/queue_contract_guard.py قبل الدفع")
+    f = sub.add_parser("film")
+    f.add_argument("media"); f.add_argument("folder"); f.add_argument("proj")
+    f.add_argument("--rules"); f.add_argument("--items-only", action="store_true", help="يكتب cards.json ويعدّ البنود قبل البوابة")
     s = sub.add_parser("status"); s.add_argument("media"); s.add_argument("folder")
     h = sub.add_parser("shard"); h.add_argument("media"); h.add_argument("folder")
     h.add_argument("k", type=int); h.add_argument("n", type=int)
     a = ap.parse_args()
-    return {"write": cmd_write, "status": cmd_status, "shard": cmd_shard}[a.cmd](a)
+    return {"write": cmd_write, "film": cmd_film, "status": cmd_status, "shard": cmd_shard}[a.cmd](a)
 
 
 if __name__ == "__main__":

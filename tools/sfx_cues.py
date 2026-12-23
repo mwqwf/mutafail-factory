@@ -431,7 +431,7 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
         live = sum(1 for x in beds if x[0] <= s[0] < x[1])
         if live > R['beds_max']:
             errs.append('%s: %d فرشٍ متزامن (الحدّ %d)' % (s[4], live, R['beds_max'])); break
-    errs += density_errors(spans, bt, R)
+    errs += density_errors(spans, bt, R, sorted(bt[k] for k in keys if k in bt) if R is RULES_V2 else ())
     if v2 and bt and max(v[1] for v in bt.values()) >= 240:
         if len(layered) < R['min_layered']:
             errs.append('الطبقات: %d فقط (الحدّ %d) — الضربات الكبرى تُسمع بأكثر من صوت (with)' % (len(layered), R['min_layered']))
@@ -532,8 +532,9 @@ def fit(sheet: dict, blocks: list[dict], bt: dict) -> tuple[dict, list[str]]:
     return s, log
 
 
-def density_errors(spans: list, bt: dict, R: dict = RULES_V1) -> list[str]:
-    """الكثافة الدنيا: عدد الإشارات في الدقيقة، وأطول فراغٍ بلا مؤثّر حيّ، والضربات المهيبة (أمر المالك 2026-12-21)."""
+def density_errors(spans: list, bt: dict, R: dict = RULES_V1, silent: list = ()) -> list[str]:
+    """الكثافة الدنيا: عدد الإشارات في الدقيقة، وأطول فراغٍ بلا مؤثّر حيّ، والضربات المهيبة (أمر المالك 2026-12-21).
+    silent: أزمنة الجمل المفتاحية؛ صمتها مفروض (كلام النبي ﷺ والدعاء) فلا يُحسب من الفراغ."""
     if not bt:
         return []
     end = max(v[1] for v in bt.values())
@@ -546,13 +547,14 @@ def density_errors(spans: list, bt: dict, R: dict = RULES_V1) -> list[str]:
         errs.append('كثافة دنيا: %.1f إشارة في الدقيقة (الحدّ %.0f) — %d إشارة لفيلم %.1f د تحتاج %d على الأقل'
                     % (per_min, R['min_per_min'], len(live), end / 60, int(R['min_per_min'] * end / 60 + 0.999)))
     cover = sorted((max(0.0, a), max(a + 1.5, b)) for a, b, *_r in live)
+    bare = lambda x, y: (y - x) - sum(max(0.0, min(y, z) - max(x, k)) for k, z in silent)
     t, worst, at = 0.0, 0.0, 0.0
     for a, b in cover:
-        if a - t > worst:
-            worst, at = a - t, t
+        if a > t and bare(t, a) > worst:
+            worst, at = bare(t, a), t
         t = max(t, b)
-    if end - t > worst:
-        worst, at = end - t, t
+    if end > t and bare(t, end) > worst:
+        worst, at = bare(t, end), t
     if worst > R['max_bare']:
         errs.append('فراغ: %.0f ث بلا أيّ مؤثّر حيّ من %.0f ث (الحدّ %.0f) — أضف فرشاً أو حدثاً في موضعه' % (worst, at, R['max_bare']))
     if sum(1 for s in live if s[3] == 'boom') < R['min_boom']:

@@ -1,0 +1,55 @@
+{
+ "music": "none",
+ "images": [
+  {
+   "file": "images/*",
+   "license": "generated-by-us",
+   "tool": "كوديكس بأمر من المصنع"
+  }
+ ],
+ "clips": [
+  {
+   "file": "clips/*",
+   "license": "generated-by-us",
+   "tool": "تحريك جروك المدفوع وحركة العمق البرمجية"
+  }
+ ],
+ "maps": [
+  {
+   "file": "M01",
+   "license": "generated-by-us",
+   "tool": "tools/battlemap.py"
+  },
+  {
+   "file": "M02",
+   "license": "generated-by-us",
+   "tool": "tools/battlemap.py"
+  },
+  {
+   "file": "M03",
+   "license": "generated-by-us",
+   "tool": "tools/battlemap.py"
+  },
+  {
+   "file": "C01",
+   "license": "generated-by-us",
+   "tool": "tools/cards.py"
+  }
+ ],
+ "voices": [
+  {
+   "file": "audio/*",
+   "license": "generated-by-us",
+   "tool": "gemini-3.8-flash-tts بصوت Charon"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "assets/sfx/*",
+   "license": "cc0",
+   "source": "https://freesound.org",
+   "note": "كل ملف برابطه في assets/sfx/LICENSES.md، والمركّب بأداة المصنع"
+  }
+ ],
+ "fonts": []
+}

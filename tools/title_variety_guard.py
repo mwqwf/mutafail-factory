@@ -102,6 +102,10 @@ def classify_title(t: str) -> str:
     first_word = norm(s).split()[:1]
     if m and len(s[m.end():].strip()) <= 45 and first_word and first_word[0] in _QUESTION_START:
         return "سؤال"
+    # عقد الطابور (Q4) يمنع علامات الترقيم، فكان السؤال بلا «؟» يُعدّ خبراً، ولا يبقى عنوان يقبله الحارسان معاً بعد ثلاثة
+    # أفلام بصيغ مختلفة (الهرمزان 2026-12-23). هذه الأدوات لا تفتتح إلا سؤالاً
+    if first_word and first_word[0] in {"هل", "كيف", "لماذا"}:
+        return "سؤال"
     m = _SEP.search(s)
     if m and 0 < len(s[:m.start()].split()) <= 6 and "«" not in s[:m.start()]:
         head = norm(s[:m.start()]).split()

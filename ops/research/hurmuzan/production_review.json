@@ -1,0 +1,17 @@
+{
+ "decision": "approved",
+ "channel": "history",
+ "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
+ "sha256": {
+  "script.md": "342923ea1d6bb5dabc3fac9c2d9027bee6c9ecd6a9b11ccf58e6e08c4c285364",
+  "blocks.json": "1ed68374253f85ed16a910e26c549786144d7a326dd98ceaad70c373cdc7384f",
+  "publish.json": "f9cebb1785e870063fc419f7e6c9a4bac5b149fa9f30b80e18d5c8e6051e7a84",
+  "choice.md": "5e63c975ef0d486acc9077d575e7dc9197d8f65688468558be643cb7c08e94be",
+  "meta.md": "0a06a110a41ac768cbd4c2c9e9bcb058e1a0891e9f7b09333f1aa50c8083c34c",
+  "production_plan.md": "2ce592195f51b94852155dff5cf0e38e1123ae3d450991154ab205a70532cb26",
+  "thumbs.json": "32617a314b6f3550f54b28938a76b27d6b982d8bd1a42e492bbc398e41e1a58d",
+  "editor_review.md": "037f4f43d4d1ae6c7acfbb2e4221a830d883517d898b22e50e7a2e5048fc8a26",
+  "shotlist.json": "c5868bb427c106379d075be44f8351c59007980d5356f07ba5559f8290088206"
+ },
+ "approved_by": "الوكيل بعد مراجعته المستقلة (editor_review.md)؛ الموضوع بموافقة المالك 2026-12-23، وجولات مساعد يوتيوب ملغاة بأمره 2026-12-19"
+}

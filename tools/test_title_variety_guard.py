@@ -101,6 +101,12 @@ class Classification(unittest.TestCase):
         for form, o in OPEN_SAMPLES.items():
             self.assertEqual(g.classify_opening(o), form, o)
 
+    def test_question_without_mark_is_question(self):
+        # عقد الطابور يمنع «؟» في العناوين الثلاثة، فالسؤال يُعرف بأداته
+        self.assertEqual(g.classify_title("هل ينجو الأسير من سيف القائد"), "سؤال")
+        self.assertEqual(g.classify_title("كيف فُتحت المدينة من تحت الماء"), "سؤال")
+        self.assertEqual(g.classify_title("كتابٌ في كنانته لم يقرأه على أحد"), "خبرية")
+
     def test_quote_question_is_quote(self):
         self.assertEqual(g.classify_title("«هل أنزل الله على نبيّكم سيفاً من السماء؟» سؤال جَرَجة"), "اقتباس_أولاً")
 

@@ -1,0 +1,15 @@
+{
+  "worker": "Claude-hurmuzan",
+  "revision": "2c83ebed1afb94015b98fccef4445474b2bcd3ec48b00a00d2c62ba27b64ffe6",
+  "questions": [
+    "music",
+    "death_word",
+    "sources_where",
+    "film_size",
+    "own_tools",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-23T08:00:33+00:00"
+}

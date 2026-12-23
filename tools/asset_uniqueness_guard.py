@@ -286,6 +286,21 @@ class PromptModel:
 def _toks(t):
     return re.findall(r"[a-z0-9'-]+", (t or "").lower())
 
+def similarity_bound(model, a, b, _cache={}):
+    """أعلى تشابه ممكن بين وصفين من عدد الكلمات المشتركة وحده (لا يقلّ أبدًا عن prompt_similarity).
+    يغني عن المقارنة الكاملة حين لا يمكنها تغيير النتيجة: كان فحص 120 وصفًا أمام الأرشيف يستغرق دقائق."""
+    import collections
+    def bags(t):
+        key = (id(model), len(model.boiler), t)
+        if key not in _cache:
+            c, f = _toks(model.content(t)), _toks(t)
+            _cache[key] = (collections.Counter(c), len(c), collections.Counter(f), len(f))
+        return _cache[key]
+    ca, na, fa, la = bags(a)
+    cb, nb, fb, lb = bags(b)
+    x, y, n = (fa, fb, la + lb) if min(na, nb) < PROMPT_MIN_WORDS else (ca, cb, na + nb)
+    return 2.0 * sum((x & y).values()) / n if n else 1.0
+
 def prompt_similarity(model, a, b):
     ca, cb = _toks(model.content(a)), _toks(model.content(b))
     full = difflib.SequenceMatcher(None, _toks(a), _toks(b), autojunk=False).ratio()
@@ -504,6 +519,9 @@ def check_prompts(proj, film, res, exclude_films=()):
     for i, (k, t) in enumerate(P):
         best = None
         for r in arch:
+            bound = similarity_bound(model, t, r["text"])
+            if best is not None and bound <= best[0] and bound < PROMPT_SIM:
+                continue
             rep, s, how = prompt_repeat(model, t, r["text"], k, r["id"])
             if best is None or s > best[0]:
                 best = (s, r, how)
@@ -516,6 +534,8 @@ def check_prompts(proj, film, res, exclude_films=()):
                                  "التشابه": round(s, 3), "القرار": "رفض", "الإصلاح": "وصف جديد بمشهد وتكوين مختلفين"})
         for j in range(i):
             k2, t2 = P[j]
+            if similarity_bound(model, t, t2) < PROMPT_SIM:
+                continue
             rep, s, how = prompt_repeat(model, t, t2, k, k2)
             if rep:
                 hits += 1

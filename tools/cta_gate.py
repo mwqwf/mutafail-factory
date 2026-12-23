@@ -25,7 +25,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HARAKAT = re.compile(r"[\u064B-\u0652ٰـ]")
-SEC_PER_WORD = 0.46  # يطابق tools/thrill_gate.py
+SEC_PER_WORD = 0.60  # يطابق tools/thrill_gate.py (قياس خيبر الفعلي؛ كان 0.46 تقديراً يقصّر الفيلم)
 
 
 def plain(t: str) -> str:
