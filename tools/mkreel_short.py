@@ -27,6 +27,7 @@ import kb3d  # noqa: E402
 
 ROOT = HERE.parent
 W, H, FPS, SR = 1080, 1920, 25, 48000
+LONG_STILL = 5.5                            # فوقها تُقسم الصورة الثابتة لقطتين
 GAP, TAIL = 0.14, 0.55                      # سكتة بين الكتل، وذيل قصير بلا بطاقة ختام
 LOGO = (60, 150, 128)                       # أعلى اليسار، خارج أزرار المنصّتين
 TEXT_Y, TEXT_W = 1330, 900                  # فوق وصف المنصّة وأزرارها
@@ -144,7 +145,28 @@ def caption_png(cap, path):
     im.save(path)
 
 
+def lift(work, im):
+    """معامل غاما يرفع المشهد المعتم إلى حد يُقرأ على الهاتف في الضوء، بسقف لا يغسل الليل."""
+    mean = float(np.asarray(Image.open(work / "images" / (im + ".jpg")).convert("L").resize((90, 160))).mean())
+    return min(1.35, max(1.0, 1 + (46 - mean) / 60))
+
+
+def still(work, im, n, k, out, close):
+    """صورة ثابتة بحركة عمق؛ close قصّة أقرب لنصفها الثاني."""
+    src = Image.open(work / "images" / (im + ".jpg")).convert("RGB")
+    if close:
+        w, h = src.size
+        src = src.crop((round(w * .12), round(h * .08), round(w * .88), round(h * .84)))
+    g = lift(work, im)
+    if g > 1:
+        src = src.point([round(255 * (v / 255) ** (1 / g)) for v in range(256)] * 3)
+    tmp = out.with_suffix(".jpg")
+    src.save(tmp, quality=95)
+    kb3d.render(str(tmp), str(out), dur=n / FPS, size=(W, H), move=MOVES[k % len(MOVES)])
+
+
 def segment(work, im, dur, k, out):
+    """يكتب مقطع الصورة ويعيد نوعه. الصورة الثابتة الطويلة لقطتان: واسعة ثم أقرب."""
     clip = work / "clips" / (im + ".mp4")
     n = round(dur * FPS)
     if clip.exists():
@@ -153,11 +175,17 @@ def segment(work, im, dur, k, out):
         if slow > 1.35:
             raise SystemExit("⛔ %s: المقطع %.1f ث أقصر من موضعه %.1f ث" % (im, have, dur))
         run("ffmpeg", "-v", "error", "-y", "-i", clip, "-vf",
-            f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1",
+            f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,"
+            f"eq=gamma={lift(work, im):.3f}",
             "-frames:v", n, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out)
-        return "clip"
-    kb3d.render(str(work / "images" / (im + ".jpg")), str(out), dur=n / FPS, size=(W, H), energy=1.0, move=MOVES[k % len(MOVES)])
-    return "still"
+        return "clip", [out]
+    if dur <= LONG_STILL:
+        still(work, im, n, k, out, False)
+        return "still", [out]
+    second = out.with_name(out.stem + "b.mp4")
+    still(work, im, n // 2, k, out, False)
+    still(work, im, n - n // 2, k + 3, second, True)
+    return "still", [out, second]
 
 
 def mix(tl, voice, sfx, out):
@@ -206,7 +234,8 @@ def build(reel, blocks, sfx, work):
     for k, (im, s, e) in enumerate(tl["spans"]):
         seg = tmp / f"s{k}.mp4"
         dur = round(e * FPS) / FPS - round(s * FPS) / FPS
-        kinds.append((segment(work, im, dur, k, seg), dur)); names.append(f"file '{seg}'")
+        kind, files = segment(work, im, dur, k, seg)
+        kinds.append((kind, dur)); names += [f"file '{f}'" for f in files]
     (tmp / "list.txt").write_text("\n".join(names))
     tl["motion_seconds"] = round(sum(d for _, d in kinds), 2)
     tl["clip_seconds"] = round(sum(d for k, d in kinds if k == "clip"), 2)
