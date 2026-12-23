@@ -203,6 +203,7 @@ jobs:
       # ⛔⛔ أمر المالك 2026-12-03: كل حارس في المصنع مستدعًى من المسار، والحارس اللفظي يرفض اللفظ الموهم
       #    («مات رسول الله»، تسمية مدّعي النبوة نبيًّا، «فبايعه عمر») في السيناريو والعناوين والأوصاف والبطاقات والمصغّرات.
       - name: سجل الحراس والحارس اللفظي وإيصال ما قبل الإنتاج
+        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
         run: |
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           python tools/guard_registry.py check
@@ -210,10 +211,12 @@ jobs:
           # الإيصال المطابق يكفي؛ وإن سُجّل شيء على master بعد ختم الحمولة أُعيدت البوابة كاملةً على حالته الآن بدل إسقاط فيلم مكتمل (خيبر 2026-12-22)
           python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
       - name: بوّابة المخالفات (نصّ)
+        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
         run: |
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           python tools/policy_gate.py text proj --out /tmp/policy_text.json && rm -f /tmp/policy_text.json
       - name: بوّابة المخالفات (صور)
+        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
@@ -244,6 +247,7 @@ jobs:
           rm -f /tmp/keys.json /tmp/policy_media.json
           exit $rc
       - name: بوّابة الافتتاحية
+        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |

@@ -83,6 +83,26 @@ _DIAC = re.compile(r"[ً-ْٰـ]")
 OWNER_SKIP_SLUGS = {"hikayat-kahf", "amorium"}
 
 
+def private_upload(status: dict | None = None) -> bool:
+    """أمر المالك 2026-12-23: «الرفع نفسه خاصا يجب أن لا يمنع بأي حارس، المهم التأكد أنه رفع خاصا».
+
+    يسري على كل فيلم يُرفع خاصًا بلا موعد (private_all في ملف النشر). ما كان يمنع يصير تنبيهًا ظاهرًا في السجل
+    يُراجع قبل العلن؛ والعلن والجدولة على حراسهما كما كانت."""
+    if os.environ.get("PRIVATE_ALL") != "1" or os.environ.get("PUBLISH_AT"):
+        return False
+    return status is None or (status.get("privacyStatus") == "private" and not status.get("publishAt"))
+
+
+def advise(check, *a, private: bool = False, **k):
+    """يشغّل الحارس؛ وفي الرفع الخاص يُعلن مانعه تنبيهًا ولا يوقف."""
+    try:
+        return check(*a, **k)
+    except SystemExit as e:
+        if not private:
+            raise
+        print("::warning::رفع خاص لا يمنعه حارس، ويُراجع قبل العلن: %s" % str(e).replace("\n", " "), flush=True)
+
+
 def owner_skip_active(proj) -> bool:
     """أمر المالك الصريح 2026-12-19 لفيلم «أين الكهف؟» وحده: تجاوز حراس النشر لهذا الفيلم.
 
@@ -390,14 +410,20 @@ def long_film_history(channel: str | None = None) -> list[dt.datetime]:
 
 
 # ---------- G3 G4 G5 G6 ----------
-def check_against_channel(uploads: list[dict], channel_id: str, title: str, desc: str, topic: str,
-                          now: dt.datetime | None = None, short: bool = False) -> None:
+def check_rate(uploads: list[dict], now: dt.datetime | None = None) -> None:
     now = now or dt.datetime.now(dt.timezone.utc)
     times = [t for t in (_ts(u["at"]) for u in uploads) if t]
     if sum(1 for t in times if now - t < dt.timedelta(days=1)) >= DAY_CAP:
         raise Blocked("G3", "رُفع إلى القناة فيديو خلال آخر 24 ساعة")
     if sum(1 for t in times if now - t < dt.timedelta(days=7)) >= WEEK_CAP:
         raise Blocked("G3", "بلغت القناة %d رفعات في 7 أيام" % WEEK_CAP)
+
+
+def check_against_channel(uploads: list[dict], channel_id: str, title: str, desc: str, topic: str,
+                          now: dt.datetime | None = None, short: bool = False, rate: bool = True) -> None:
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if rate:
+        check_rate(uploads, now)
 
     if not topic or len(norm(topic)) < 3:
         raise Blocked("G4", "حقل topic (الموضوع: المعركة أو الشخصية أو الحدث) فارغ")
@@ -582,17 +608,19 @@ def plan(proj: str, meta: dict) -> None:
         film_meta = meta.get("film") or {}
         publish_at = (meta.get("publishAt") or meta.get("publish_at")
                       or film_meta.get("publishAt") or film_meta.get("publish_at"))
-        check_long_film_cadence(publish_at, long_film_history(project_channel(proj)))
-    check_film_distinct(proj, reels_only)
+        # الرفع الخاص بلا موعد يغلب موعد الحمولة (upload)، فوتيرته تنبيه
+        advise(check_long_film_cadence, publish_at, long_film_history(project_channel(proj)), private=private_upload())
+    pv = private_upload() and not reels_only and not meta.get("reels")
+    advise(check_film_distinct, proj, reels_only, private=pv)
     if proj:
-        check_honorifics(proj)
+        advise(check_honorifics, proj, private=pv)
     if not reels_only:
-        check_title_variety(proj)
+        advise(lambda: check_title_variety(proj), private=pv)
     if not reels_only:
-        check_fingerprint(proj)
-    check_rights(proj)
-    check_policy_gates(proj)
-    check_live_policies()
+        advise(check_fingerprint, proj, private=pv)
+    advise(check_rights, proj, private=pv)
+    advise(check_policy_gates, proj, private=pv)
+    advise(check_live_policies, private=pv)
 
 
 def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short: dict | None = None,
@@ -605,8 +633,12 @@ def before_upload(svc, channel_id: str, path: str, body: dict, topic: str, short
         check_short_manifest(short, sn.get("title", ""))
         check_short_file_and_history(path, short, channel_id)
     elif proj and not owner_skip_active(proj):
-        check_fingerprint(proj, shape(path)[2])
-    check_against_channel(channel_uploads(svc), channel_id, sn.get("title", ""), sn.get("description", ""), topic, short=sh)
+        advise(check_fingerprint, proj, shape(path)[2], private=private_upload(body.get("status", {})))
+    pv = not sh and private_upload(body.get("status", {}))
+    ups = advise(channel_uploads, svc, private=pv) or []
+    advise(check_rate, ups, private=pv)
+    advise(check_against_channel, ups, channel_id, sn.get("title", ""), sn.get("description", ""), topic,
+           short=sh, rate=False, private=pv)
     print("✅ حارس سياسة يوتيوب: اجتاز%s" % (" (شروط الشورت التسعة)" if sh else ""), flush=True)
 
 

@@ -90,11 +90,14 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
     if yt_policy_guard.owner_skip_active(PROJ):
         print("⏭ تجاوز فحص التصدير بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
     else:
-        report = production_review.read(media_path.with_suffix(".review.json"))
         expected_format = "film" if media_path == Path(P("film.mp4")) else "reel"
-        if report.get("format") != expected_format:
-            raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
-        production_review.check_export(Path(PROJ), media_path, report, destination)
+
+        def export_check():
+            report = production_review.read(media_path.with_suffix(".review.json"))
+            if report.get("format") != expected_format:
+                raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
+            production_review.check_export(Path(PROJ), media_path, report, destination)
+        yt_policy_guard.advise(export_check, private=expected_format == "film" and yt_policy_guard.private_upload())
     # ⭐ أمر المالك 2026-10-18 (أُلّيس): «ارفعها خاصّة كلّها» ⇒ PRIVATE_ALL=1 يرفع الفيلم والريلزات خاصّةً بلا موعد،
     #    ويغلب publicNow وpublishAt في الحمولة وفي ملفّ النشر؛ والمالك يعرضها بنفسه من الاستوديو بعد مراجعتها.
     if private_all(public_requested=bool(public_now or publish_at)):
@@ -153,6 +156,11 @@ def verify(svc, vid):
         raise SystemExit("⛔ صُنّف للأطفال على الخادم: " + json.dumps(st))
     if kids is None and declared is None:
         raise SystemExit("⛔ لا حقلَ أطفالٍ في الردّ أصلاً: " + json.dumps(st))
+    # أمر المالك 2026-12-23: «المهم التأكد أنه رفع خاصا» — تُقرأ الخصوصية من يوتيوب نفسه بعد الرفع
+    if yt_policy_guard.private_upload():
+        if st.get("privacyStatus") != "private" or st.get("publishAt"):
+            raise SystemExit("⛔ الفيديو %s ليس خاصًا بلا موعد على يوتيوب: %s" % (vid, json.dumps(st)))
+        print("🔒 يوتيوب يقول:", vid, "خاص بلا موعد", flush=True)
     synth = st.get("containsSyntheticMedia")
     print("✅ تحقّق", vid, "| للأطفال=False | وسمُ الذكاء الاصطناعي:",
           "true" if synth is True else "أُرسل ولا تُرجعه الواجهة (يُراجَع في الاستوديو)",

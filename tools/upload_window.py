@@ -57,6 +57,10 @@ def no_new_upload(proj: str) -> bool:
 
 
 def main(a: list) -> int:
+    import yt_policy_guard
+    if yt_policy_guard.private_upload():
+        print("🔒 رفع خاص: لا ينتظر موعدًا ولا يمنعه حدّ (أمر المالك 2026-12-23)")
+        return 0
     if no_new_upload(a[0]):
         print("↻ لا رفعة فيلم جديدة: لا موعد يُنتظر")
         return 0
