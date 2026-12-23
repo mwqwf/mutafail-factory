@@ -96,3 +96,6 @@ print("✅ %d كتلة · %d فصل · %d ث (%.1f د) · %d كلمة" % (len(bl
 if "--script-only" in sys.argv:
     raise SystemExit(0)
 exec((HERE / "build_assets.py").read_text(encoding="utf-8"))
+sys.path.insert(0, str(HERE))
+import motion  # noqa: E402
+motion.main()

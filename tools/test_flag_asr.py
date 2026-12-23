@@ -12,12 +12,15 @@ class FlagAsr(unittest.TestCase):
     def test_diacritics_spelling_and_joined_words_match(self):
         self.assertTrue(f.compare('مَا تَقُولُ يَا أَنَسْ؟', 'ما تقول يا انس')['match'])
         self.assertTrue(f.compare('فَلَا بَأْسْ', 'فلا بأس.')['match'])
+        self.assertTrue(f.compare('مِنْهُ مَا لَقُوا', 'منهما لقو')['match'])
+        self.assertTrue(f.compare('وَالرَّأْسُ كِسْرَى', 'والرأس كسرا')['match'])
         self.assertTrue(f.compare('مِنْ مَالِكْ', 'منمالك')['match'])
 
     def test_dropped_word_is_reported(self):
         r = f.compare('قَالَ مَجْزَأَةُ: أَهَذَا الْهُرْمُزَانْ؟', 'قال أهذا الهرمزان')
         self.assertFalse(r['match'])
         self.assertEqual(r['diffs'], [{'written': 'مجزاه', 'heard': ''}])
+        self.assertFalse(f.compare('يَفْعَلُ بِي مَا يَشَاءْ', 'يفعل بما يشاء')['match'])
 
     def test_empty_transcript_never_matches(self):
         self.assertFalse(f.compare('قَالَ', '')['match'])

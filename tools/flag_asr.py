@@ -22,7 +22,8 @@ SWAP = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي'
 
 def words(text: str) -> list[str]:
     text = re.sub(r'[\u064b-\u065f\u0670\u0640]', '', text)
-    return re.sub(r'[^\u0621-\u064a ]', ' ', text).translate(SWAP).split()
+    text = re.sub(r'[^\u0621-\u064a ]', ' ', text).translate(SWAP)
+    return [re.sub(r'ي$', 'ا', re.sub(r'وا$', 'و', w)) for w in text.split()]     # «لقوا/لقو» و«كسرى/كسرا» لفظٌ واحد
 
 
 def compare(written: str, heard: str) -> dict:
