@@ -428,6 +428,9 @@ def add_to_playlist(svc, pl, vid):
                 "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
             break
         except HttpError as e:
+            # qisar 2026-12-23: ردّ 409 alreadyExists على قائمة أُنشئت للتوّ؛ الإدراج واقع، والحكم للقراءة أدناه
+            if getattr(e.resp, "status", None) == 409:
+                break
             if not _is_404(e):
                 raise
             print("… القائمةُ لم تظهر للخادم بعدُ، إعادةُ الإدراج", flush=True)

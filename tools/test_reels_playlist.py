@@ -27,6 +27,16 @@ class ReelsPlaylist(unittest.TestCase):
         svc.playlists().insert.assert_called_once()
         self.assertEqual(svc.playlists().insert.call_args.kwargs["body"]["status"], {"privacyStatus": "private"})
 
+    def test_409_is_read_back_not_fatal(self):
+        class Dup(Exception):
+            resp = mock.Mock(status=409)
+        svc = mock.Mock()
+        svc.playlistItems().insert.return_value.execute.side_effect = Dup
+        with mock.patch.object(p, "HttpError", Dup), mock.patch.object(p.quota, "spend"), \
+                mock.patch.object(p, "playlist_ids", side_effect=[[], ["v1"]]) as ids:
+            p.add_to_playlist(svc, "PLx", "v1")
+        self.assertEqual(ids.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
