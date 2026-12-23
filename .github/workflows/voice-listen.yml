@@ -40,7 +40,13 @@ jobs:
           echo "SLUG=$SLUG" >> "$GITHUB_ENV"
       - name: الإصغاء
         if: env.SLUG != ''
-        run: node tools/listen.js /tmp/listen 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch 4
+        # النتائج السابقة تُستأنف (المفحوص الذي لم يتغيّر صوته لا يُعاد)، وما رُدّ تجميعه يُعاد فرادى
+        run: |
+          [ ! -f /tmp/src/listen_results.json ] || cp /tmp/src/listen_results.json /tmp/listen/
+          for B in 4 2 1; do
+            node tools/listen.js /tmp/listen 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch "$B" && exit 0
+          done
+          exit 1
       - name: حفظ النتيجة
         if: always() && env.SLUG != ''
         run: test -f /tmp/listen/listen_results.json && gh release upload "$SLUG-voice" /tmp/listen/listen_results.json --clobber
