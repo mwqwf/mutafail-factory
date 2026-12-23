@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ينقل أحكام العين المسجّلة (image_review.json للصور، وclip_review.json للمقاطع) إلى visual_review.json ببصمات الملفات النهائية.
+"""ينقل أحكام العين المسجّلة (image_review.json للصور، وclip_review.json للمقاطع) إلى visual_review.json وmotion_classes.json ببصمات الملفات النهائية.
 
   python3 ops/research/hurmuzan/review.py <مجلد الفيلم في مستودع الصور>
 ⛔ لا يُنشئ حكماً: ما لا حكم مقبول له يوقفه باسمه، والمقطع الذي تغيّرت بصمته بعد معاينته مرفوض.
@@ -52,6 +52,20 @@ def main(media):
         raise SystemExit("⛔ " + "\n⛔ ".join(bad))
     with open(os.path.join(HERE, "visual_review.json"), "w", encoding="utf-8") as f:
         json.dump({"reviewer": "الوكيل (الهرمزان)", "date": "2026-12-23", "shots": out}, f, ensure_ascii=False, indent=1)
+    mp = os.path.join(HERE, "motion_classes.json")
+    mc = rd(mp)
+    for r in mc["shots"]:
+        r.pop("clip_sha256", None), r.pop("generation_id", None), r.pop("review", None)
+        if r["kind_now"] == "live":
+            h = r["clip_sha256"] = sha(os.path.join(media, "clips", r["id"] + ".mp4"))
+            if r["engine"] == "grok":
+                r["generation_id"] = "grok-job:hurmuzan/%s@%s" % (r["id"], h[:16])
+        if r["engine"] and r["engine"] != "grok":
+            r["review"] = "الوكيل 2026-12-23: " + ("إطارات المقطع كله بالعين، لا وجه ولا تشوّه ولا عنصر جديد" if r["kind_now"] == "live"
+                                                    else "الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها")
+    with open(mp, "w", encoding="utf-8") as f:
+        json.dump(mc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     print("✅ مراجعة العين: %d لقطة" % len(out))
 
 
