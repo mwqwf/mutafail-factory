@@ -26,6 +26,60 @@
    ]
   ]
  },
+ "armor_2.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Crack",
+    0.12
+   ],
+   [
+    "Crushing",
+    0.06
+   ],
+   [
+    "Tearing",
+    0.05
+   ],
+   [
+    "Crunch",
+    0.05
+   ],
+   [
+    "Crumpling, crinkling",
+    0.04
+   ]
+  ]
+ },
+ "armor_3.ogg": {
+  "expected": 0.04,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Keys jangling",
+    0.16
+   ],
+   [
+    "Vehicle",
+    0.12
+   ],
+   [
+    "Glass",
+    0.05
+   ],
+   [
+    "Inside, small room",
+    0.05
+   ],
+   [
+    "Chink, clink",
+    0.04
+   ]
+  ]
+ },
  "arrowhit_1.ogg": {
   "expected": 0.92,
   "female": 0.0,
@@ -782,6 +836,87 @@
    ]
   ]
  },
+ "bodyhit_4.ogg": {
+  "expected": 0.16,
+  "female": 0.0,
+  "music": 0.06,
+  "top": [
+   [
+    "Slap, smack",
+    0.16
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Sound effect",
+    0.05
+   ],
+   [
+    "Whip",
+    0.04
+   ],
+   [
+    "Whack, thwack",
+    0.03
+   ]
+  ]
+ },
+ "bodyhit_5.ogg": {
+  "expected": 0.24,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Finger snapping",
+    0.44
+   ],
+   [
+    "Slap, smack",
+    0.24
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Whip",
+    0.03
+   ],
+   [
+    "Inside, small room",
+    0.03
+   ]
+  ]
+ },
+ "bodyhit_6.ogg": {
+  "expected": 0.29,
+  "female": 0.0,
+  "music": 0.13,
+  "top": [
+   [
+    "Thump, thud",
+    0.29
+   ],
+   [
+    "Speech",
+    0.17
+   ],
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Shatter",
+    0.12
+   ],
+   [
+    "Inside, large room or hall",
+    0.09
+   ]
+  ]
+ },
  "boom_1.ogg": {
   "expected": 0.06,
   "female": 0.0,
@@ -1106,6 +1241,33 @@
    ]
   ]
  },
+ "catapult_1.ogg": {
+  "expected": 0.54,
+  "female": 0.0,
+  "music": 0.07,
+  "top": [
+   [
+    "Thunk",
+    0.54
+   ],
+   [
+    "Door",
+    0.14
+   ],
+   [
+    "Inside, small room",
+    0.07
+   ],
+   [
+    "Slam",
+    0.07
+   ],
+   [
+    "Arrow",
+    0.07
+   ]
+  ]
+ },
  "cavedrip_1.ogg": {
   "expected": 0.23,
   "female": 0.0,
@@ -1373,6 +1535,357 @@
    [
     "Cutlery, silverware",
     0.08
+   ]
+  ]
+ },
+ "closethunder_1.ogg": {
+  "expected": 0.87,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Thunder",
+    0.87
+   ],
+   [
+    "Thunderstorm",
+    0.76
+   ],
+   [
+    "Rain",
+    0.7
+   ],
+   [
+    "Rain on surface",
+    0.32
+   ],
+   [
+    "Raindrop",
+    0.25
+   ]
+  ]
+ },
+ "closethunder_2.ogg": {
+  "expected": 0.93,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Thunder",
+    0.93
+   ],
+   [
+    "Thunderstorm",
+    0.87
+   ],
+   [
+    "Rain",
+    0.81
+   ],
+   [
+    "Rain on surface",
+    0.45
+   ],
+   [
+    "Raindrop",
+    0.38
+   ]
+  ]
+ },
+ "closethunder_3.ogg": {
+  "expected": 0.87,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Thunder",
+    0.87
+   ],
+   [
+    "Thunderstorm",
+    0.79
+   ],
+   [
+    "Rain",
+    0.67
+   ],
+   [
+    "Rain on surface",
+    0.43
+   ],
+   [
+    "Raindrop",
+    0.38
+   ]
+  ]
+ },
+ "closethunder_4.ogg": {
+  "expected": 0.63,
+  "female": 0.0,
+  "music": 0.05,
+  "top": [
+   [
+    "Thunder",
+    0.63
+   ],
+   [
+    "Thunderstorm",
+    0.47
+   ],
+   [
+    "Silence",
+    0.24
+   ],
+   [
+    "Rain",
+    0.18
+   ],
+   [
+    "Vehicle",
+    0.12
+   ]
+  ]
+ },
+ "closethunder_5.ogg": {
+  "expected": 0.88,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Thunder",
+    0.88
+   ],
+   [
+    "Thunderstorm",
+    0.78
+   ],
+   [
+    "Rain",
+    0.55
+   ],
+   [
+    "Rain on surface",
+    0.16
+   ],
+   [
+    "Raindrop",
+    0.14
+   ]
+  ]
+ },
+ "cloth_1.ogg": {
+  "expected": 0.02,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Animal",
+    0.12
+   ],
+   [
+    "Clip-clop",
+    0.06
+   ],
+   [
+    "Horse",
+    0.06
+   ],
+   [
+    "Speech",
+    0.06
+   ],
+   [
+    "Walk, footsteps",
+    0.05
+   ]
+  ]
+ },
+ "cloth_2.ogg": {
+  "expected": 0.02,
+  "female": 0.0,
+  "music": 0.05,
+  "top": [
+   [
+    "Silence",
+    0.26
+   ],
+   [
+    "Inside, small room",
+    0.15
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Speech",
+    0.05
+   ],
+   [
+    "Writing",
+    0.03
+   ]
+  ]
+ },
+ "cloth_3.ogg": {
+  "expected": 0.02,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Patter",
+    0.07
+   ],
+   [
+    "Silence",
+    0.07
+   ],
+   [
+    "Inside, small room",
+    0.07
+   ],
+   [
+    "Animal",
+    0.06
+   ],
+   [
+    "Speech",
+    0.05
+   ]
+  ]
+ },
+ "cloth_4.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Walk, footsteps",
+    0.04
+   ],
+   [
+    "Vehicle",
+    0.04
+   ],
+   [
+    "Drawer open or close",
+    0.04
+   ],
+   [
+    "Inside, small room",
+    0.04
+   ]
+  ]
+ },
+ "cloth_5.ogg": {
+  "expected": 0.02,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Inside, small room",
+    0.1
+   ],
+   [
+    "Animal",
+    0.08
+   ],
+   [
+    "Thunk",
+    0.05
+   ],
+   [
+    "Walk, footsteps",
+    0.04
+   ],
+   [
+    "Silence",
+    0.04
+   ]
+  ]
+ },
+ "cloth_6.ogg": {
+  "expected": 0.0,
+  "female": 0.0,
+  "music": 0.05,
+  "top": [
+   [
+    "Inside, small room",
+    0.11
+   ],
+   [
+    "Door",
+    0.08
+   ],
+   [
+    "Thunk",
+    0.08
+   ],
+   [
+    "Silence",
+    0.07
+   ],
+   [
+    "Music",
+    0.05
+   ]
+  ]
+ },
+ "cloth_7.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Firecracker",
+    0.13
+   ],
+   [
+    "Gunshot, gunfire",
+    0.11
+   ],
+   [
+    "Machine gun",
+    0.1
+   ],
+   [
+    "Fireworks",
+    0.08
+   ],
+   [
+    "Vehicle",
+    0.04
+   ]
+  ]
+ },
+ "cloth_8.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Sound effect",
+    0.05
+   ],
+   [
+    "Biting",
+    0.04
+   ],
+   [
+    "Walk, footsteps",
+    0.03
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Scrape",
+    0.03
    ]
   ]
  },
@@ -1751,6 +2264,114 @@
    [
     "Scissors",
     0.19
+   ]
+  ]
+ },
+ "dogs_1.ogg": {
+  "expected": 0.68,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Animal",
+    0.68
+   ],
+   [
+    "Dog",
+    0.58
+   ],
+   [
+    "Domestic animals, pets",
+    0.55
+   ],
+   [
+    "Bow-wow",
+    0.46
+   ],
+   [
+    "Bark",
+    0.41
+   ]
+  ]
+ },
+ "dogs_2.ogg": {
+  "expected": 0.51,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Dog",
+    0.51
+   ],
+   [
+    "Animal",
+    0.47
+   ],
+   [
+    "Bow-wow",
+    0.43
+   ],
+   [
+    "Domestic animals, pets",
+    0.39
+   ],
+   [
+    "Bark",
+    0.29
+   ]
+  ]
+ },
+ "dogs_3.ogg": {
+  "expected": 0.79,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Animal",
+    0.79
+   ],
+   [
+    "Dog",
+    0.74
+   ],
+   [
+    "Domestic animals, pets",
+    0.72
+   ],
+   [
+    "Bow-wow",
+    0.62
+   ],
+   [
+    "Whimper (dog)",
+    0.43
+   ]
+  ]
+ },
+ "dogs_4.ogg": {
+  "expected": 0.55,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Animal",
+    0.55
+   ],
+   [
+    "Dog",
+    0.41
+   ],
+   [
+    "Domestic animals, pets",
+    0.38
+   ],
+   [
+    "Environmental noise",
+    0.32
+   ],
+   [
+    "Bow-wow",
+    0.29
    ]
   ]
  },
@@ -2156,6 +2777,87 @@
    [
     "Vehicle",
     0.07
+   ]
+  ]
+ },
+ "flag_1.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.05,
+  "top": [
+   [
+    "Silence",
+    0.23
+   ],
+   [
+    "Walk, footsteps",
+    0.22
+   ],
+   [
+    "Inside, small room",
+    0.15
+   ],
+   [
+    "Animal",
+    0.11
+   ],
+   [
+    "Patter",
+    0.1
+   ]
+  ]
+ },
+ "flag_2.ogg": {
+  "expected": 0.04,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Animal",
+    0.16
+   ],
+   [
+    "Walk, footsteps",
+    0.1
+   ],
+   [
+    "Clip-clop",
+    0.09
+   ],
+   [
+    "Speech",
+    0.08
+   ],
+   [
+    "Horse",
+    0.08
+   ]
+  ]
+ },
+ "flag_3.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Walk, footsteps",
+    0.21
+   ],
+   [
+    "Animal",
+    0.16
+   ],
+   [
+    "Patter",
+    0.12
+   ],
+   [
+    "Vehicle",
+    0.11
+   ],
+   [
+    "Outside, rural or natural",
+    0.09
    ]
   ]
  },
@@ -2942,6 +3644,33 @@
    ]
   ]
  },
+ "groan_3.ogg": {
+  "expected": 0.38,
+  "female": 0.01,
+  "music": 0.03,
+  "top": [
+   [
+    "Groan",
+    0.38
+   ],
+   [
+    "Gasp",
+    0.18
+   ],
+   [
+    "Wail, moan",
+    0.09
+   ],
+   [
+    "Sneeze",
+    0.07
+   ],
+   [
+    "Inside, small room",
+    0.06
+   ]
+  ]
+ },
  "heartbeat_1.ogg": {
   "expected": 0.43,
   "female": 0.0,
@@ -3235,6 +3964,60 @@
    ],
    [
     "Rain on surface",
+    0.17
+   ]
+  ]
+ },
+ "horsepass_1.ogg": {
+  "expected": 0.9,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Clip-clop",
+    0.9
+   ],
+   [
+    "Horse",
+    0.85
+   ],
+   [
+    "Animal",
+    0.78
+   ],
+   [
+    "Neigh, whinny",
+    0.3
+   ],
+   [
+    "Speech",
+    0.19
+   ]
+  ]
+ },
+ "horsepass_2.ogg": {
+  "expected": 0.93,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Clip-clop",
+    0.93
+   ],
+   [
+    "Animal",
+    0.92
+   ],
+   [
+    "Horse",
+    0.91
+   ],
+   [
+    "Livestock, farm animals, working animals",
+    0.38
+   ],
+   [
+    "Neigh, whinny",
     0.17
    ]
   ]
@@ -3860,6 +4643,33 @@
    ]
   ]
  },
+ "leather_10.ogg": {
+  "expected": 0.0,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Fart",
+    0.15
+   ],
+   [
+    "Animal",
+    0.1
+   ],
+   [
+    "Zipper (clothing)",
+    0.06
+   ],
+   [
+    "Inside, small room",
+    0.06
+   ],
+   [
+    "Pig",
+    0.04
+   ]
+  ]
+ },
  "leather_2.ogg": {
   "expected": 0.01,
   "female": 0.0,
@@ -3884,6 +4694,195 @@
    [
     "Scrape",
     0.03
+   ]
+  ]
+ },
+ "leather_3.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.07,
+  "top": [
+   [
+    "Music",
+    0.07
+   ],
+   [
+    "Snort",
+    0.05
+   ],
+   [
+    "Speech",
+    0.04
+   ],
+   [
+    "Silence",
+    0.04
+   ],
+   [
+    "Animal",
+    0.03
+   ]
+  ]
+ },
+ "leather_4.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Animal",
+    0.15
+   ],
+   [
+    "Vehicle",
+    0.08
+   ],
+   [
+    "Mouse",
+    0.07
+   ],
+   [
+    "Outside, rural or natural",
+    0.06
+   ],
+   [
+    "Speech",
+    0.05
+   ]
+  ]
+ },
+ "leather_5.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Animal",
+    0.09
+   ],
+   [
+    "Walk, footsteps",
+    0.09
+   ],
+   [
+    "Speech",
+    0.06
+   ],
+   [
+    "Outside, rural or natural",
+    0.05
+   ],
+   [
+    "Music",
+    0.04
+   ]
+  ]
+ },
+ "leather_6.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Silence",
+    0.15
+   ],
+   [
+    "Inside, small room",
+    0.05
+   ],
+   [
+    "Speech",
+    0.04
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Animal",
+    0.03
+   ]
+  ]
+ },
+ "leather_7.ogg": {
+  "expected": 0.08,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Rain",
+    0.23
+   ],
+   [
+    "Rain on surface",
+    0.21
+   ],
+   [
+    "Raindrop",
+    0.13
+   ],
+   [
+    "Crackle",
+    0.13
+   ],
+   [
+    "Tearing",
+    0.08
+   ]
+  ]
+ },
+ "leather_8.ogg": {
+  "expected": 0.02,
+  "female": 0.0,
+  "music": 0.05,
+  "top": [
+   [
+    "Thunk",
+    0.23
+   ],
+   [
+    "Noise",
+    0.12
+   ],
+   [
+    "Sound effect",
+    0.12
+   ],
+   [
+    "Scrape",
+    0.1
+   ],
+   [
+    "Fart",
+    0.08
+   ]
+  ]
+ },
+ "leather_9.ogg": {
+  "expected": 0.01,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Inside, small room",
+    0.14
+   ],
+   [
+    "Silence",
+    0.14
+   ],
+   [
+    "Clicking",
+    0.07
+   ],
+   [
+    "Writing",
+    0.06
+   ],
+   [
+    "Patter",
+    0.05
    ]
   ]
  },
@@ -4103,6 +5102,222 @@
    ]
   ]
  },
+ "murmur_1.ogg": {
+  "expected": 0.81,
+  "female": 0.02,
+  "music": 0.07,
+  "top": [
+   [
+    "Speech",
+    0.81
+   ],
+   [
+    "Chatter",
+    0.16
+   ],
+   [
+    "Run",
+    0.14
+   ],
+   [
+    "Animal",
+    0.11
+   ],
+   [
+    "Outside, urban or manmade",
+    0.1
+   ]
+  ]
+ },
+ "murmur_2.ogg": {
+  "expected": 0.93,
+  "female": 0.03,
+  "music": 0.04,
+  "top": [
+   [
+    "Speech",
+    0.93
+   ],
+   [
+    "Chatter",
+    0.83
+   ],
+   [
+    "Outside, urban or manmade",
+    0.17
+   ],
+   [
+    "Inside, large room or hall",
+    0.11
+   ],
+   [
+    "Inside, public space",
+    0.1
+   ]
+  ]
+ },
+ "murmur_3.ogg": {
+  "expected": 0.85,
+  "female": 0.07,
+  "music": 0.08,
+  "top": [
+   [
+    "Speech",
+    0.85
+   ],
+   [
+    "Chatter",
+    0.3
+   ],
+   [
+    "Inside, public space",
+    0.19
+   ],
+   [
+    "Inside, large room or hall",
+    0.15
+   ],
+   [
+    "Music",
+    0.08
+   ]
+  ]
+ },
+ "murmur_4.ogg": {
+  "expected": 0.87,
+  "female": 0.05,
+  "music": 0.05,
+  "top": [
+   [
+    "Speech",
+    0.87
+   ],
+   [
+    "Chatter",
+    0.56
+   ],
+   [
+    "Outside, urban or manmade",
+    0.16
+   ],
+   [
+    "Crowd",
+    0.12
+   ],
+   [
+    "Inside, public space",
+    0.12
+   ]
+  ]
+ },
+ "murmur_5.ogg": {
+  "expected": 0.91,
+  "female": 0.04,
+  "music": 0.06,
+  "top": [
+   [
+    "Speech",
+    0.91
+   ],
+   [
+    "Chatter",
+    0.84
+   ],
+   [
+    "Outside, urban or manmade",
+    0.2
+   ],
+   [
+    "Inside, large room or hall",
+    0.12
+   ],
+   [
+    "Crowd",
+    0.12
+   ]
+  ]
+ },
+ "murmur_6.ogg": {
+  "expected": 0.9,
+  "female": 0.02,
+  "music": 0.05,
+  "top": [
+   [
+    "Speech",
+    0.9
+   ],
+   [
+    "Chatter",
+    0.43
+   ],
+   [
+    "Outside, urban or manmade",
+    0.2
+   ],
+   [
+    "Crowd",
+    0.14
+   ],
+   [
+    "Run",
+    0.09
+   ]
+  ]
+ },
+ "murmur_7.ogg": {
+  "expected": 0.89,
+  "female": 0.04,
+  "music": 0.04,
+  "top": [
+   [
+    "Speech",
+    0.89
+   ],
+   [
+    "Chatter",
+    0.55
+   ],
+   [
+    "Inside, public space",
+    0.16
+   ],
+   [
+    "Animal",
+    0.12
+   ],
+   [
+    "Outside, urban or manmade",
+    0.1
+   ]
+  ]
+ },
+ "murmur_8.ogg": {
+  "expected": 0.73,
+  "female": 0.04,
+  "music": 0.06,
+  "top": [
+   [
+    "Speech",
+    0.73
+   ],
+   [
+    "Vehicle",
+    0.13
+   ],
+   [
+    "Train",
+    0.13
+   ],
+   [
+    "Mouse",
+    0.11
+   ],
+   [
+    "Animal",
+    0.08
+   ]
+  ]
+ },
  "night_1.ogg": {
   "expected": 0.9,
   "female": 0.0,
@@ -4208,6 +5423,195 @@
    [
     "Outside, rural or natural",
     0.02
+   ]
+  ]
+ },
+ "night_13.ogg": {
+  "expected": 0.54,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Cricket",
+    0.54
+   ],
+   [
+    "Insect",
+    0.4
+   ],
+   [
+    "Animal",
+    0.17
+   ],
+   [
+    "Environmental noise",
+    0.08
+   ],
+   [
+    "Outside, rural or natural",
+    0.06
+   ]
+  ]
+ },
+ "night_14.ogg": {
+  "expected": 0.5,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Cricket",
+    0.5
+   ],
+   [
+    "Insect",
+    0.43
+   ],
+   [
+    "Animal",
+    0.1
+   ],
+   [
+    "Environmental noise",
+    0.07
+   ],
+   [
+    "Outside, rural or natural",
+    0.05
+   ]
+  ]
+ },
+ "night_15.ogg": {
+  "expected": 0.67,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Cricket",
+    0.67
+   ],
+   [
+    "Insect",
+    0.53
+   ],
+   [
+    "Buzz",
+    0.03
+   ],
+   [
+    "Animal",
+    0.03
+   ],
+   [
+    "Music",
+    0.03
+   ]
+  ]
+ },
+ "night_16.ogg": {
+  "expected": 0.19,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Cricket",
+    0.19
+   ],
+   [
+    "Insect",
+    0.15
+   ],
+   [
+    "Vehicle",
+    0.08
+   ],
+   [
+    "Outside, rural or natural",
+    0.07
+   ],
+   [
+    "Snake",
+    0.06
+   ]
+  ]
+ },
+ "night_17.ogg": {
+  "expected": 0.86,
+  "female": 0.0,
+  "music": 0.08,
+  "top": [
+   [
+    "Cricket",
+    0.86
+   ],
+   [
+    "Insect",
+    0.78
+   ],
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Speech",
+    0.08
+   ],
+   [
+    "Frog",
+    0.03
+   ]
+  ]
+ },
+ "night_18.ogg": {
+  "expected": 0.89,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Cricket",
+    0.89
+   ],
+   [
+    "Insect",
+    0.8
+   ],
+   [
+    "Bird vocalization, bird call, bird song",
+    0.1
+   ],
+   [
+    "Bird",
+    0.09
+   ],
+   [
+    "Chirp, tweet",
+    0.07
+   ]
+  ]
+ },
+ "night_19.ogg": {
+  "expected": 0.55,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Cricket",
+    0.55
+   ],
+   [
+    "Insect",
+    0.54
+   ],
+   [
+    "Vehicle",
+    0.12
+   ],
+   [
+    "Sigh",
+    0.07
+   ],
+   [
+    "Train",
+    0.07
    ]
   ]
  },
@@ -4697,6 +6101,60 @@
    ]
   ]
  },
+ "rain_10.ogg": {
+  "expected": 0.74,
+  "female": 0.0,
+  "music": 0.01,
+  "top": [
+   [
+    "Rain on surface",
+    0.74
+   ],
+   [
+    "Raindrop",
+    0.72
+   ],
+   [
+    "Rain",
+    0.72
+   ],
+   [
+    "Animal",
+    0.05
+   ],
+   [
+    "Speech",
+    0.04
+   ]
+  ]
+ },
+ "rain_11.ogg": {
+  "expected": 0.34,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Train",
+    0.76
+   ],
+   [
+    "Rail transport",
+    0.72
+   ],
+   [
+    "Railroad car, train wagon",
+    0.64
+   ],
+   [
+    "Clickety-clack",
+    0.42
+   ],
+   [
+    "Vehicle",
+    0.38
+   ]
+  ]
+ },
  "rain_2.ogg": {
   "expected": 0.74,
   "female": 0.0,
@@ -4883,6 +6341,33 @@
    [
     "Raindrop",
     0.4
+   ]
+  ]
+ },
+ "rain_9.ogg": {
+  "expected": 0.87,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Thunder",
+    0.89
+   ],
+   [
+    "Rain",
+    0.87
+   ],
+   [
+    "Thunderstorm",
+    0.86
+   ],
+   [
+    "Rain on surface",
+    0.69
+   ],
+   [
+    "Raindrop",
+    0.53
    ]
   ]
  },

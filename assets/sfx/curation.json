@@ -2086,6 +2086,391 @@
    "file": "underwater_6.ogg",
    "start": 0,
    "dur": 30.0
+  },
+  {
+   "id": 334219,
+   "category": "cloth",
+   "file": "cloth_1.ogg",
+   "start": 0,
+   "dur": 1.7
+  },
+  {
+   "id": 475440,
+   "category": "cloth",
+   "file": "cloth_2.ogg",
+   "start": 0,
+   "dur": 15.6
+  },
+  {
+   "id": 641380,
+   "category": "cloth",
+   "file": "cloth_3.ogg",
+   "start": 0,
+   "dur": 4.8
+  },
+  {
+   "id": 641387,
+   "category": "cloth",
+   "file": "cloth_4.ogg",
+   "start": 0,
+   "dur": 4.7
+  },
+  {
+   "id": 641383,
+   "category": "cloth",
+   "file": "cloth_5.ogg",
+   "start": 0,
+   "dur": 8.4
+  },
+  {
+   "id": 641382,
+   "category": "cloth",
+   "file": "cloth_6.ogg",
+   "start": 0,
+   "dur": 5.6
+  },
+  {
+   "id": 624478,
+   "category": "cloth",
+   "file": "cloth_7.ogg",
+   "start": 0,
+   "dur": 7.6
+  },
+  {
+   "id": 494796,
+   "category": "cloth",
+   "file": "cloth_8.ogg",
+   "start": 0,
+   "dur": 1.0
+  },
+  {
+   "id": 257706,
+   "category": "groan",
+   "file": "groan_3.ogg",
+   "start": 0,
+   "dur": 4.0
+  },
+  {
+   "id": 637466,
+   "category": "murmur",
+   "file": "murmur_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 867051,
+   "category": "murmur",
+   "file": "murmur_2.ogg",
+   "start": 0,
+   "dur": 21.0
+  },
+  {
+   "id": 757318,
+   "category": "murmur",
+   "file": "murmur_3.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 634880,
+   "category": "murmur",
+   "file": "murmur_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 834339,
+   "category": "murmur",
+   "file": "murmur_5.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 405308,
+   "category": "murmur",
+   "file": "murmur_6.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 196099,
+   "category": "murmur",
+   "file": "murmur_7.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 504648,
+   "category": "murmur",
+   "file": "murmur_8.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 266366,
+   "category": "horsepass",
+   "file": "horsepass_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 182504,
+   "category": "horsepass",
+   "file": "horsepass_2.ogg",
+   "start": 0,
+   "dur": 29.4
+  },
+  {
+   "id": 384901,
+   "category": "armor",
+   "file": "armor_2.ogg",
+   "start": 0,
+   "dur": 1.0
+  },
+  {
+   "id": 770065,
+   "category": "armor",
+   "file": "armor_3.ogg",
+   "start": 0,
+   "dur": 16.9
+  },
+  {
+   "id": 243614,
+   "category": "closethunder",
+   "file": "closethunder_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 567945,
+   "category": "closethunder",
+   "file": "closethunder_2.ogg",
+   "start": 0,
+   "dur": 15.6
+  },
+  {
+   "id": 840628,
+   "category": "closethunder",
+   "file": "closethunder_3.ogg",
+   "start": 0,
+   "dur": 14.0
+  },
+  {
+   "id": 717907,
+   "category": "closethunder",
+   "file": "closethunder_4.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 534023,
+   "category": "closethunder",
+   "file": "closethunder_5.ogg",
+   "start": 0,
+   "dur": 13.5
+  },
+  {
+   "id": 846342,
+   "category": "dogs",
+   "file": "dogs_1.ogg",
+   "start": 0,
+   "dur": 12.3
+  },
+  {
+   "id": 581478,
+   "category": "dogs",
+   "file": "dogs_2.ogg",
+   "start": 0,
+   "dur": 2.5
+  },
+  {
+   "id": 450180,
+   "category": "dogs",
+   "file": "dogs_3.ogg",
+   "start": 0,
+   "dur": 17.3
+  },
+  {
+   "id": 737196,
+   "category": "dogs",
+   "file": "dogs_4.ogg",
+   "start": 0,
+   "dur": 19.0
+  },
+  {
+   "id": 248103,
+   "category": "night",
+   "file": "night_13.ogg",
+   "start": 0,
+   "dur": 19.5
+  },
+  {
+   "id": 883298,
+   "category": "night",
+   "file": "night_14.ogg",
+   "start": 0,
+   "dur": 9.1
+  },
+  {
+   "id": 268960,
+   "category": "night",
+   "file": "night_15.ogg",
+   "start": 0,
+   "dur": 29.3
+  },
+  {
+   "id": 827357,
+   "category": "night",
+   "file": "night_16.ogg",
+   "start": 0,
+   "dur": 10.5
+  },
+  {
+   "id": 668939,
+   "category": "night",
+   "file": "night_17.ogg",
+   "start": 0,
+   "dur": 20.7
+  },
+  {
+   "id": 482118,
+   "category": "night",
+   "file": "night_18.ogg",
+   "start": 0,
+   "dur": 19.1
+  },
+  {
+   "id": 717450,
+   "category": "night",
+   "file": "night_19.ogg",
+   "start": 0,
+   "dur": 20.8
+  },
+  {
+   "id": 86344,
+   "category": "rain",
+   "file": "rain_10.ogg",
+   "start": 0,
+   "dur": 22.5
+  },
+  {
+   "id": 673784,
+   "category": "rain",
+   "file": "rain_11.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 447809,
+   "category": "rain",
+   "file": "rain_9.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 467125,
+   "category": "flag",
+   "file": "flag_1.ogg",
+   "start": 0,
+   "dur": 25.1
+  },
+  {
+   "id": 448975,
+   "category": "flag",
+   "file": "flag_2.ogg",
+   "start": 0,
+   "dur": 23.0
+  },
+  {
+   "id": 78966,
+   "category": "flag",
+   "file": "flag_3.ogg",
+   "start": 0,
+   "dur": 6.8
+  },
+  {
+   "id": 127555,
+   "category": "leather",
+   "file": "leather_10.ogg",
+   "start": 0,
+   "dur": 7.8
+  },
+  {
+   "id": 501015,
+   "category": "leather",
+   "file": "leather_3.ogg",
+   "start": 0,
+   "dur": 1.7
+  },
+  {
+   "id": 481831,
+   "category": "leather",
+   "file": "leather_4.ogg",
+   "start": 0,
+   "dur": 5.1
+  },
+  {
+   "id": 536087,
+   "category": "leather",
+   "file": "leather_5.ogg",
+   "start": 0,
+   "dur": 4.7
+  },
+  {
+   "id": 664927,
+   "category": "leather",
+   "file": "leather_6.ogg",
+   "start": 0,
+   "dur": 2.5
+  },
+  {
+   "id": 649756,
+   "category": "leather",
+   "file": "leather_7.ogg",
+   "start": 0,
+   "dur": 11.4
+  },
+  {
+   "id": 426337,
+   "category": "leather",
+   "file": "leather_8.ogg",
+   "start": 0,
+   "dur": 7.2
+  },
+  {
+   "id": 593145,
+   "category": "leather",
+   "file": "leather_9.ogg",
+   "start": 0,
+   "dur": 4.2
+  },
+  {
+   "id": 484020,
+   "category": "bodyhit",
+   "file": "bodyhit_4.ogg",
+   "start": 0,
+   "dur": 1.0
+  },
+  {
+   "id": 539163,
+   "category": "bodyhit",
+   "file": "bodyhit_5.ogg",
+   "start": 0,
+   "dur": 1.4
+  },
+  {
+   "id": 675930,
+   "category": "bodyhit",
+   "file": "bodyhit_6.ogg",
+   "start": 0,
+   "dur": 1.7
+  },
+  {
+   "id": 876481,
+   "category": "catapult",
+   "file": "catapult_1.ogg",
+   "start": 0,
+   "dur": 4.5
   }
  ]
 }
