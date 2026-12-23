@@ -34,6 +34,15 @@ class T(unittest.TestCase):
         self.assertEqual(export_audit.clips(self.p), 3)
         self.assertEqual([x.name for x in (self.p / "clips").iterdir()], ["S1.mp4"])
 
+    def test_fill_makes_missing_fingerprint_cards(self):
+        w(self.p / "shots.json", [])
+        w(self.p / "motion_classes.json", {"shots": []})
+        w(self.p / "shotlist.json", [])
+        w(self.p / "fingerprint.json", {"source_cards": [{"asset": "cards/c1.png"}, {"asset": ""}]})
+        self.assertEqual(rehearsal.fill(self.p), 0)
+        self.assertTrue((self.p / "cards/c1.png").is_file())
+        self.assertEqual(json.loads((self.p / rehearsal.MARK).read_text())["cards"], ["cards/c1.png"])
+
     def test_reviews_need_rehearsal_mark(self):
         self.assertEqual(rehearsal.reviews(self.p, self.p / "x.json"), 1)
         self.assertFalse((self.p / "film.review.json").exists())

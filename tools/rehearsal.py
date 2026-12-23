@@ -96,6 +96,14 @@ def fill(proj: Path) -> int:
         if r.get("engine") != "grok" and not r.get("review"):
             r["review"] = NOTE
     wr(proj / "motion_classes.json", mc)
+    # بطاقات البصمة التي لم تصل (الهرمزان 2026-12-23: حارس البصمة F9 أوقف التجربة لغيابها)
+    fp = rd(proj / "fingerprint.json") if (proj / "fingerprint.json").is_file() else {}
+    made["cards"] = []
+    for e in [*fp.get("source_cards", []), *fp.get("comparisons", []), *fp.get("maps", []), *fp.get("early_visual", [])]:
+        a = str(e.get("asset") or "").strip()
+        if a and not (proj / a).is_file():
+            pattern(Path(a).stem, proj / a, (1920, 1080))
+            made["cards"].append(a)
     vp = proj / "visual_review.json"
     rv = rd(vp) if vp.is_file() else {"reviewer": NOTE, "date": "2026-01-01", "shots": {}}
     for x in rd(proj / "shotlist.json"):
