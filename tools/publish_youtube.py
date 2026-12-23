@@ -584,7 +584,7 @@ def main():
             reschedule(svc, film_id, when)
 
         # ─── المصغّرة: لازمة، ولا تُتخطّى ───
-        thumb = P("thumb-a.jpg")
+        thumb = P(os.environ.get("MAIN_THUMB") or "thumb-a.jpg")
         if not os.path.exists(thumb):
             raise SystemExit("⛔ لا مصغّرة — لا يُنشر فيلمٌ بلا مصغّرة")
         try:

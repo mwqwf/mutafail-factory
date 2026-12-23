@@ -293,7 +293,9 @@ def before(proj: Path) -> int:
                                 ("تكرار الصور", lambda: _uniq(proj, "images")),
                                 ("رجوع المشهد إلى أوله في مسودة الفيلم", draft)])
     print("ما لا يُقاس إلا على الفيلم المكتمل: ترميز 4K وصوته، والمشاهدة الآلية للسياسات والافتتاحية، وتكرار الإطارات، "
-          "ومراجعة العين (%s)، وعدد رفعات القناة في 24 ساعة." % "، ".join(REVIEWS_AFTER))
+          "ومراجعة العين (%s)." % "، ".join(REVIEWS_AFTER))
+    import upload_window
+    print(upload_window.line(*upload_window.for_project(str(proj))))
     return rc
 
 

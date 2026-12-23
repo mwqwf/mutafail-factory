@@ -49,7 +49,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -88,6 +88,9 @@ jobs:
           pl = d.get('playlist_id', '')
           if pl:
               assert re.fullmatch(r'[A-Za-z0-9_-]{10,50}', pl); print('PLAYLIST_ID=' + pl)
+          mt = d.get('main_thumb')          # المصغّرة التي اختارها المالك من مصغّرات الحمولة نفسها
+          if mt:
+              assert re.fullmatch(r'thumb-[abc]\.jpg', mt); print('MAIN_THUMB=' + mt)
           ft = d.get('film_title')
           if ft:
               assert isinstance(ft, str) and 0 < len(ft.strip()) <= 100; print('FILM_TITLE=' + ft.strip())
@@ -182,6 +185,12 @@ jobs:
       - name: حالةُ النشر من master
         run: python tools/state_from_master.py && head -40 ops/state/last_publish.json
 
+      # حدّ رفعة كل 24 ساعة يُقال هنا لا بعد عشرين دقيقة (الهرمزان 2026-12-23)؛ القريب يُنتظر قبل الرفع والبعيد يُرد الآن
+      - name: موعد باب الرفع
+        run: |
+          if [ -n "${MAIN_THUMB:-}" ] && [ ! -s "proj/$MAIN_THUMB" ]; then echo "::error::المصغّرة المختارة $MAIN_THUMB ليست في الحمولة"; exit 1; fi
+          python tools/upload_window.py proj --max-wait 90
+
       # ⭐ بوّابة الافتتاحية قبل النشر (خطّة مؤتة §١٢، وحكم المالك 2026-10-05 بإلغاء طقوس الافتتاحية القديمة دائماً):
       #    يشاهد جيميناي أوّل أربع دقائق من الفيلم النهائيّ بمعيار تشريح الافتتاحيات (tools/opening_gate.py).
       #    القصّة دون ثلث أوّل 150 ث، أو منهجٌ أو طلبٌ أو تعريفٌ بالقناة قبل الدقيقة الرابعة، أو تحيّةٌ في الافتتاح البارد ⇒ لا نشر.
@@ -247,7 +256,7 @@ jobs:
       - name: النشر (الفيلم ثم المصغّرة ثم القائمة ثم الريلزان)
         env:
           YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
-        run: python tools/publish_youtube.py proj
+        run: python tools/upload_window.py proj --wait && python tools/publish_youtube.py proj
 
       - name: تسجيل بصمة افتتاح المؤثّرات (لتمايز الأفلام التالية — أمر المالك 2026-12-19)
         run: |
