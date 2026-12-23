@@ -50,6 +50,8 @@ def classify(path: str) -> dict:
     if _SED is None:
         _SED = AudioTagging(checkpoint_path=None, device='cpu')
     y, _sr = librosa.load(path, sr=32000, mono=True)
+    if len(y) < 32000:                     # ضربة دون ثلث ثانية تُسقط المصنّف كله (الشوط 51276791472)
+        y = np.pad(y, (0, 32000 - len(y)))
     best = {}
     for i in range(0, max(1, len(y) - 32000 * 5 + 1), 32000 * 5):          # نوافذ 10 ث بخطوة 5
         clip, _emb = _SED.inference(y[None, i:i + 32000 * 10])
