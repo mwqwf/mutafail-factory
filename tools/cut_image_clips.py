@@ -3,7 +3,7 @@
 
   python3 tools/cut_image_clips.py <مجلد الفيلم في مستودع الصور> <shots.json> <film_bt.json>
 يقرأ grok_job.json (file الصورة وshots لقطاتها)، ويكتب clips/<اللقطة>.mp4 صامتة 1080 بطول كلامها مع هامش الانتقال.
-وclip_review.json (إن وُجد) يستبعد ما لم يُقبل بالعين، وحقله start يبدأ القصّ بعد عيب في أول المقطع.
+وclip_review.json (إن وُجد) يستبعد ما لم يُقبل بالعين، وحقلاه start وend يحصران القصّ في السليم من المقطع.
 والمقطع الأقصر من كلامه يُبطَّأ كله بالتساوي حتى MAX_SLOW، وما فوقه يُسمّى ويخرج 1.
 """
 import json
@@ -52,7 +52,7 @@ def main(media, shots_path, bt_path):
             bad.append("%s ليس مقبولاً بالعين (%s)" % (it["clip"], r["verdict"]))
             continue
         skip = float(r.get("start") or 0)
-        parts, k = plan([need(shots[i], bt) for i in it["shots"]], dur(src) - skip)
+        parts, k = plan([need(shots[i], bt) for i in it["shots"]], float(r.get("end") or dur(src)) - skip)
         if k > MAX_SLOW:
             bad.append("%s أقصر من كلامه (إبطاء %.2f)" % (it["clip"], k))
             continue

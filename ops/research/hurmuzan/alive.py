@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""حياة هادئة برمجية لصورتين في الدقيقة الأولى لم تصلح فيهما مدار (قناع فارغ أو موج مصطنع): ماء I10 يجري، وسعف I03 يتمايل وغبار
-الضوء ينساب. ⛔ لا جسم يتحرك هنا؛ الجسد لجروك وحده.
+"""حياة هادئة برمجية لصور لم تصلح فيها مدار (قناع فارغ، أو موج مصطنع، أو قناع على اليد لا اللهب): ماء I10 يجري، وسعف I03 يتمايل وغبار
+الضوء ينساب، ولهب سراج I29 يرتعش ويخفق ضوؤه على الخشب. ⛔ لا جسم يتحرك هنا؛ الجسد لجروك وحده.
 
-  python3 ops/research/hurmuzan/alive.py I10|I03 <الصورة> <المخرج.mp4> <الثواني>
+  python3 ops/research/hurmuzan/alive.py I10|I03|I29 <الصورة> <المخرج.mp4> <الثواني>
 """
 import math
 import subprocess as sp
@@ -75,7 +75,24 @@ def fronds(im):
     return frame
 
 
-KIND = {"I10": (water, (.62, .55)), "I03": (fronds, (.66, .60))}
+def lamp(im):
+    """اللهب يميل ويطول ويقصر حول فتيله، وضوؤه يخفق على ما حوله بالإيقاع نفسه."""
+    fx, base_y, tip = .530 * W, .656 * H, 122.0
+    up = np.clip((base_y - Y) / tip, 0, 1.9)
+    m = np.exp(-(((X - fx) / 52) ** 4)) * np.clip(up * 5, 0, 1) * np.clip((1.85 - up) / .5, 0, 1)
+    glow = np.exp(-(((X - fx) / (.34 * W)) ** 2 + ((Y - .66 * H) / (.42 * H)) ** 2))
+    base = im.astype(np.float32)
+
+    def frame(t):
+        n = .5 * math.sin(5.3 * t) + .3 * math.sin(9.1 * t + 1.3) + .2 * math.sin(14.7 * t + .4)
+        lean = .6 * math.sin(2.1 * t) + .4 * math.sin(6.4 * t + 2)
+        dx = -m * (15 * lean * up ** 1.6 + 2.5 * np.sin(9 * up - 11 * t) * up)
+        dy = m * up * tip * .13 * n
+        return warp(base, dx, dy) * (1 + (glow * (.075 * n - .02))[..., None])
+    return frame
+
+
+KIND = {"I10": (water, (.62, .55)), "I03": (fronds, (.66, .60)), "I29": (lamp, (.53, .60))}
 
 
 def main(key, src, out, secs):

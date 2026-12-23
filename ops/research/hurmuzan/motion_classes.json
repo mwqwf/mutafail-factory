@@ -313,21 +313,21 @@
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "madar"
+   "engine": "alive.py"
   },
   {
    "id": "S045",
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "madar"
+   "engine": "alive.py"
   },
   {
    "id": "S046",
    "image": "I29",
    "kind_now": "live",
    "class": "light_life",
-   "engine": "madar"
+   "engine": "alive.py"
   },
   {
    "id": "S047",

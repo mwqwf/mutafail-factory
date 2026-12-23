@@ -9,7 +9,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "motion_classes.json")
 # اللقطات الحيّة التي لا يتحرك فيها جسم؛ وكل حيّة سواها حركة أجسام
-FREE = {"I29": ("light_life", "madar"), "I11": ("camera_ambient", "madar"),      # لهب سراج، وغبار ضوء: عبرا حارس مدار وعُوينا
+FREE = {"I29": ("light_life", "alive.py"), "I11": ("camera_ambient", "madar"),   # لهب سراج: وقع قناع مدار على اليد؛ وغبار ضوء: عبر حارس مدار وعُوين
         "I03": ("camera_ambient", "alive.py"), "I10": ("camera_ambient", "alive.py")}  # سعف وضوء، وجريان ماء: أخفقت فيهما مدار
 KEEP = ("clip_sha256", "generation_id", "review")
 TRIAL = {"status": "passed", "ref": "khaybar-madar-trial-2026-12-21", "sample_passed": "6 من 11",

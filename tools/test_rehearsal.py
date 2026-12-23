@@ -43,6 +43,14 @@ class T(unittest.TestCase):
         self.assertTrue((self.p / "cards/c1.png").is_file())
         self.assertEqual(json.loads((self.p / rehearsal.MARK).read_text())["cards"], ["cards/c1.png"])
 
+    def test_fill_makes_missing_map_layers(self):
+        w(self.p / "shots.json", [{"id": "S1", "kind": "map", "file": "M1.jpg", "map": {"layers": [{"file": "map/a.png", "tail": [100, 900]}]}}])
+        w(self.p / "motion_classes.json", {"shots": [{"id": "S1"}]})
+        w(self.p / "shotlist.json", [])
+        self.assertEqual(len(export_audit.missing_files(self.p)), 2)
+        self.assertEqual(rehearsal.fill(self.p), 0)
+        self.assertEqual(export_audit.missing_files(self.p), [])
+
     def test_reviews_need_rehearsal_mark(self):
         self.assertEqual(rehearsal.reviews(self.p, self.p / "x.json"), 1)
         self.assertFalse((self.p / "film.review.json").exists())

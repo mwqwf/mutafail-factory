@@ -28,8 +28,8 @@ P = {
  "I20": "handheld-smooth track; the warriors step back slowly under their shields away from the city, the fallen banner ripples on the ground, the horse walks on, all backs to the camera",
  "I21": "slow push-in toward the bareheaded man in the middle; the four warriors around him lean in slightly and shift their weight, sleeves and tent cloth stir in the wind",
  "I23": "energetic forward follow; the wall of warriors runs away from the camera across the field toward the distant line, banners streaming, swords held low, robes flying",
- "I24": "slow crane up; the armoured soldiers run away from the camera down the ditch toward the narrow gate, stumbling in haste, spears bobbing, the dropped shields stay on the ground",
- "I27": "slow follow; the cloaked man takes two careful steps toward the lamp-lit tent and stops as the guard in silhouette lowers his spear across the way, the lamp flame trembles, tent ropes sway",
+ "I24": "static camera, crisp clear air over dry firm ground; the armoured soldiers jog away from the camera toward the narrow gate at the far end, each stays sharply visible the whole time and grows smaller with distance, spears held upright, the wicker shields lie still",
+ "I27": "nearly static camera; only the lamp flame and the tent ropes and cloth edges move; the pure black silhouette in the tent stays exactly where he stands, a flat black shape with no features, his spear stays lowered across the entrance in the same hand without moving, the cloaked man in front takes a slow breath and shifts his weight",
  "I28": "very slow push-in; the old man in the embroidered coat leans forward slightly and speaks with a small movement of his shoulders, the lamp flame trembles, the dark seated figure stays completely still",
  "I32": "slow push-in; the broad-shouldered man steps forward out of the line toward the lamp and presses his hand to his chest, the other men stay in place, the lamp flame flickers",
  "I33": "slow push-in; the man in white wades away from the camera deeper into the moonlit river, ripples widening around him, reeds swaying on the far bank",
@@ -47,15 +47,15 @@ P = {
  "I48": "slow lateral track; the hands on the left lower the sheathed sword into the open hands on the right, which close around it, the lamp flame trembles",
  "I49": "energetic; the man in white lands in the river and wades forward away from the camera, dozens of men plunge in around him, spray flying in the moonlight",
  "I50": "slow high drift forward; the long line of tiny swimmers moves steadily across the dark water toward the black opening in the wall, thin wakes trailing behind them",
- "I51": "slow push-in; the five cloaked men stand at the rim of the pool, the man in white leans forward to look into the empty water, wet cloaks dripping, moonlight trembling on the water",
+ "I51": "very slow push-in that stays far behind the five men; all five stand still side by side with the backs of their heads to the camera, water drips from their cloak hems, soft moonlight ripples gently on the pool, the pool surface stays smooth and natural",
  "I52": "slow crane; the warriors run away from the camera, one group toward the barred gate and one group up the stairway, the gate stays shut",
- "I53": "energetic; the warrior in white seen from behind swings his sword to parry as the helmeted guard thrusts his short spear downward, they strain against each other, no blow lands, no blood",
- "I54": "slow push-in; the man on the ground keeps his arm stretched out pointing the way while the three men run on away from the camera along the wall, his blanket stirring in the wind",
+ "I53": "static camera; the warrior in white seen from behind brings his one sword down once and the guard blocks it with the shaft of his one spear, they push against each other and hold; exactly one sword and one spear in the whole scene, each keeps its shape, each man has two hands, the warrior never shows his face, no blood",
+ "I54": "slow push-in; the man on the ground keeps his arm stretched out pointing the way and stays still, his heavy blanket lies flat and motionless on him, the three men run on away from the camera along the wall and grow smaller",
  "I55": "low angle hold; the dark silhouettes run in through the open gate toward the camera with raised swords and stay pure black silhouettes against the dawn sky, the open doors stay still",
  "I56": "slow push forward; the warriors press their round shields against the armoured guards and drive them back step by step under the arches, shafts of sunlight through thin smoke, no blood",
  "I57": "slow push-in; the crowned man starts up from the bench in alarm, eyes searching the ceiling, one hand reaching out, the overturned silver table rocks and settles, the lamp flickers",
  "I59": "slow push-in; the crowned archer draws the bow harder, arms trembling, eyes darting along the walls, sweat on his face, he does not release the arrow",
- "I61": "slow high push-in; the bow and the quiver settle on the stone steps, a few arrows slide out, the two hands in gold cuffs come together slowly beside the rope",
+ "I61": "slow high push-in; the bow and the quiver come to rest on the stone steps and stay still, all the arrows stay inside the open top of the quiver, the golden rounded bottom of the quiver stays closed, the two hands in gold cuffs come together slowly beside the rope, clear air",
  "I62": "slow follow; the small caravan of camels walks away from the camera across the red desert at an even step, robes and fringes swaying, the captive sits bound",
  "I64": "slow push-in; the captive speaks with bound hands spread, his lips and hands moving, eyes restless, the dark shoulder in the foreground stays still",
  "I65": "slow push-in; the tall man in the patched cloak turns his shoulders slightly toward the young man in white, both still with their backs to the camera, dust drifting in the light",
@@ -67,10 +67,16 @@ P = {
  "I74": "slow push-in; the young man in white takes one step toward the broad warrior in the yellow turban, who straightens up from the wall, both keep their backs to the camera",
  "I75": "slow push-in; the two men walk side by side away from the camera into the dark palm-roofed hall, light flooding past them",
  "I76": "very slow push-in; the hand under the patched brown sleeve pushes the straight sword the last short way into its scabbard and rests on the hilt, dust floating in the light",
- "I77": "slow push-in; the Persian soldier lowers his spear until the point touches the ground, the distant rider raises his open empty hand, reeds swaying, the stream flowing",
+ "I77": "slow push-in; the Persian soldier stands still from behind and holds the same spear pointing down to the ground without moving it for the whole clip, the distant rider keeps his open empty hand raised, only the reeds sway and the stream flows and the horse flicks its tail",
  "I79": "slow push-in; the finger of the man in brown moves slowly along the wing of the bird drawn in the sand, the drawing stays unchanged, the lamp flame trembles",
  "I80": "slow push-in; the man in white walks calmly away from the camera out through the doorway into the sunset light, his long shadow stretching over the floor",
 }
+
+
+# الجولة الثانية (2026-12-23): ذكر الغبار في الذيل نفسه كان يستدعيه، فالمُعاد له ذيل بلا ذكره
+REDO = ("I24", "I27", "I51", "I53", "I54", "I61", "I77")
+END2 = (" One continuous take, natural real-time speed, perfectly clear clean air. Nobody and nothing new enters, everyone keeps his exact clothes and headwear, "
+        "every man keeps his back to the camera and never turns his head, no hidden face is revealed, no morphing, no shake, no cut, no text")
 
 
 def main(media, bt_path):
@@ -90,7 +96,7 @@ def main(media, bt_path):
         raise SystemExit("⛔ لا أمر لجروك: صور غائبة: " + " ".join(miss))
     # إبطاء حتى 15٪ لا يُرى، فلا تُدفع عشر ثوانٍ بلا حاجة
     items = [{"clip": "clips_src/%s.mp4" % i, "image": "images/%s.jpg" % i, "seconds": 6 if t + .5 <= 6.9 else 10, "shots": ids[i],
-              "prompt": P[i] + "." + END} for i, t in need.items()]
+              "prompt": P[i] + "." + (END2 if i in REDO else END)} for i, t in need.items()]
     job = {"status": "pending", "film": "hurmuzan", "tool": "Grok GenerateVideo (مدفوع)", "count": len(items),
            "note": "أمر واحد كامل لفيلم الهرمزان. الصور كلها جاهزة: خذ الصورة من images/، وإن لم تكن فيها فمن raw/ بالاسم نفسه. المقطع الواحد للصورة كلها، ثم يقصّه المصنع لقطات متصلة.",
            "rules": RULES, "items": items}

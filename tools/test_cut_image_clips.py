@@ -27,7 +27,7 @@ class CutTest(unittest.TestCase):
             self.assertEqual(c.main(d, d + "/shots.json", d + "/bt.json"), 0)
             self.assertAlmostEqual(c.dur(d + "/clips/S1.mp4"), 2.8, delta=.1)
             self.assertAlmostEqual(c.dur(d + "/clips/S2.mp4"), 3.5, delta=.1)
-            for r, code in (({"verdict": "pass", "start": .5}, 0), ({"verdict": "reject"}, 1)):
+            for r, code in (({"verdict": "pass", "start": .5}, 0), ({"verdict": "pass", "end": .5}, 1), ({"verdict": "reject"}, 1)):
                 w("clip_review.json", {"clips": {"I01": r}})
                 self.assertEqual(c.main(d, d + "/shots.json", d + "/bt.json"), code)
             w("grok_job.json", {"items": [{"clip": "clips_src/I02.mp4", "shots": ["S1"]}]})

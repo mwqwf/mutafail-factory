@@ -204,6 +204,18 @@ def clips(proj: Path) -> int:
     return 3 if bad or miss else 0
 
 
+def missing_files(proj: Path) -> list:
+    """كل ملف تطلبه اللقطات: صورتها، وطبقات خريطتها (الهرمزان 2026-12-23: غياب طبقة سهم أسقط المونتاج في لقطته العشرين)."""
+    out = []
+    for s in rd(proj / "shots.json"):
+        stem = s["file"].rsplit(".", 1)[0]
+        if not any((proj / "images" / (stem + e)).is_file() for e in (".jpg", ".png")):
+            out.append("%s: الصورة %s غائبة" % (s["id"], s["file"]))
+        out += ["%s: طبقة الخريطة %s غائبة" % (s["id"], x["file"]) for x in (s.get("map") or {}).get("layers", [])
+                if x.get("file") and not (proj / x["file"]).is_file()]
+    return out
+
+
 def report(steps) -> int:
     from concurrent.futures import ThreadPoolExecutor
     n = 0
@@ -247,7 +259,7 @@ def before(proj: Path) -> int:
             return []
         return bad
 
-    rc = report(common(proj, uploading=False) + [("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
+    rc = report(common(proj, uploading=False) + [("ملفات اللقطات والخرائط حاضرة", lambda: missing_files(proj)), ("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
                                 ("تكرار الأوصاف والمشاهد", lambda: _uniq(proj, "prompts")),
                                 ("تكرار الصور", lambda: _uniq(proj, "images")),
                                 ("رجوع المشهد إلى أوله في مسودة الفيلم", draft)])

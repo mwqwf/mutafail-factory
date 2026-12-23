@@ -54,6 +54,16 @@ def pattern(key: str, out: Path, size=(3344, 1882)):
     Image.blend(Image.blend(soft, mid, .3), fine, .12).save(out, quality=88)
 
 
+def overlay(out: Path, tail):
+    """طبقة سهم مؤقتة: خط أحمر من ذيله على خلفية شفافة، ليسير كشف السهم في المونتاج كما يسير بالحقيقي."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (1920, 1080))
+    x, y = tail or (300, 800)
+    ImageDraw.Draw(im).line([(x, y), (960, 540)], fill=(200, 30, 30, 255), width=40)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
+
+
 def clip(img: Path, out: Path, seconds=6.0):
     out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "24", "-i", str(img), "-t", str(seconds), "-vf",
@@ -72,13 +82,17 @@ def fill(proj: Path) -> int:
     shots = rd(proj / "shots.json")
     mc = rd(proj / "motion_classes.json")
     rows = {r["id"]: r for r in mc["shots"]}
-    made, jobs = {"images": [], "clips": []}, []
+    made, jobs = {"images": [], "clips": [], "layers": []}, []
     for s in shots:
         img, stem = _image(proj, s["file"])
         if img is None:
             img = proj / "images" / (stem + ".jpg")
             pattern(stem, img)
             made["images"].append(stem)
+        for ly in (s.get("map") or {}).get("layers", []):
+            if ly.get("file") and not (proj / ly["file"]).is_file():
+                overlay(proj / ly["file"], ly.get("tail"))
+                made["layers"].append(ly["file"])
         if s.get("kind") == "live":
             c, r = proj / "clips" / (s["id"] + ".mp4"), rows[s["id"]]
             if not (c.is_file() and r.get("clip_sha256") == sha(c)):     # الغائب، والقديم الذي سُحب بعد المعاينة
