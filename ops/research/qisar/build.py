@@ -26,7 +26,7 @@ REELS = [
           ("قُلْهَا كُلَّ مَسَاءٍ.", ["d"])],
   images=dict(
    a=("A man in a wide wool cloak recoiling and grabbing his own foot beside a small campfire at night, his back to the camera, one sandal off, a dark scorpion with raised tail on the sand in the sharp foreground.", "grok"),
-   b=("Extreme close view of a single live scorpion with raised tail crossing rippled desert sand at night, moonlight on its shell, tiny campfire glow far behind.", "grok"),
+   b=("Extreme close view of a single live scorpion with raised tail crossing rippled desert sand at night, moonlight on its shell, one small unattended campfire glowing far behind, completely empty desert, no person anywhere.", "grok"),
    c=("A lone traveller in a wide cloak and turban walking away from camera at first light toward a small mudbrick oasis town with palm trees, long footprints behind him on the sand.", "free"),
    d=("Dusk over a calm desert camp: one goat-hair tent with a clay oil lamp glowing at its opening, first stars above a deep indigo sky, a man seated in the distance with his back to camera, large empty sky in the middle of the frame.", "free")),
   desc="رجل لدغته عقرب فاشتكى إلى النبي ﷺ، فدلّه على كلمات تُقال في المساء. ذكر قصير يحفظه كل أحد ويقوله كل ليلة قبل أن ينام.\nالذكر تحصين، ومن لُدغ فليطلب العلاج فوراً.",
@@ -57,7 +57,7 @@ REELS = [
           ("ثُلُثٌ لِلَّهِ،| فَسُقِيَتْ أَرْضُهُ مِنَ السَّمَاءِ.", ["e"])],
   images=dict(
    a=("A lone traveller seen from behind in a vast dry desert looking up, one hand shading his brow, at a single huge dark rain cloud hanging low above him, dramatic light around the cloud's edge.", "grok"),
-   b=("Heavy rain from one dark cloud pouring onto a black stony plain, all the water gathering into one narrow rushing channel that runs toward the camera, dry desert everywhere else.", "grok"),
+   b=("Heavy rain from one dark cloud pouring onto a black stony plain, all the water gathering into one narrow rushing channel that runs toward the camera, dry empty desert everywhere else, no village and no person anywhere.", "grok"),
    c=("A farmer in a wide loose robe and turban, his back to camera, guiding bright running water with a simple wooden-handled spade into rows of young date palms in a green walled garden, desert beyond.", "grok"),
    d=("Three equal heaps of fresh dates on a woven palm mat in golden light, one heap already placed inside a basket ready to be given away, no person.", "free"),
    e=("A lush green orchard of date palms glowing after rain in the middle of an empty desert, sun breaking under one departing cloud, wide view, no person.", "free")),
@@ -88,7 +88,7 @@ REELS = [
           ("اُدْعُ بِهَا،| وَاسْعَ فِي السَّدَادِ.", ["d"])],
   images=dict(
    a=("A small man in a worn wide robe, seen from behind, bent under a heavy tied sack on his back, climbing a path at the foot of one enormous dark mountain that fills the frame above him.", "grok"),
-   b=("Two robed men seated on a mat in a plain mudbrick courtyard seen from far behind, faces fully hidden, one leaning forward with bowed head, late sunlight between palm trunks.", "free"),
+   b=("Two broad-shouldered men in wool robes seated side by side on a mat in a plain mudbrick courtyard seen from far behind, each wearing a tightly wound turban that leaves his ears, short beard line and thick neck visible, never a draped cloth or hood, one leaning forward with bowed head, late sunlight between palm trunks.", "free"),
    c=("Two open hands raised in supplication seen from behind the man's shoulder against a bright dawn sky, wide loose sleeves, face not visible.", "free"),
    d=("Close view of a craftsman's strong hands shaping a wooden bowl with a simple hand tool, curls of wood on the bench, a few plain unmarked silver coins beside him, face out of frame.", "grok")),
   desc="جاء رجل إلى علي رضي الله عنه وقد عجز عن أداء ما عليه، فعلّمه كلمات علّمه إياهن رسول الله ﷺ، وقال: لو كان عليك مثل جبل صِير ديناً أداه الله عنك.",
@@ -117,7 +117,7 @@ REELS = [
           ("وَعَلَى الشَّاطِئِ الآخَرِ| أَخَذَ الدَّائِنُ خَشَبَةً لِيُوقِدَ بِهَا،| فَلَمَّا نَشَرَهَا| وَجَدَ مَالَهُ كَامِلًا.", ["c", "d"]),
           ("مَنْ أَخَذَ أَمْوَالَ النَّاسِ| يُرِيدُ أَدَاءَهَا،| أَدَّى اللهُ عَنْهُ.", ["e"])],
   images=dict(
-   a=("A man in a wide cloak seen from behind on wave-washed rocks, both arms throwing a thick rough wooden log out toward a stormy sea, spray in the air, grey dramatic sky.", "grok"),
+   a=("A strong broad-shouldered man in a dark navy wool cloak seen from behind on wave-washed rocks, wearing a tightly wound turban that leaves his ears, short beard line and thick neck visible, never a draped cloth or hood, feet planted wide in leather sandals, both arms fully extended throwing a thick rough wooden log out toward a stormy sea, spray in the air, grey dramatic sky.", "grok"),
    b=("A man seen from behind standing alone on an empty old wooden jetty searching the horizon, no ship anywhere on the wide grey sea.", "free"),
    c=("A thick rough log washed up on a quiet sandy shore in warm evening light, a man in a wide robe seen from behind bending to lift it.", "grok"),
    d=("Close view of a split wooden log on a workbench with a hollow full of plain unmarked gold coins spilling out, a hand saw beside it, sawdust, warm lamplight, no person.", "free"),
@@ -134,7 +134,7 @@ REELS = [
           ("[ذ]آمِينَ،| وَلَكَ بِمِثْلٍ.", ["c"]),
           ("تَذَكَّرِ الآنَ شَخْصًا وَاحِدًا،| وَادْعُ لَهُ.", ["d"])],
   images=dict(
-   a=("Close view from behind of a man's two open hands raised in supplication at night toward a sky with one bright opening of soft light between clouds, wide sleeves, face not visible.", "grok"),
+   a=("Seen from behind, a broad-shouldered man wearing a tightly wound turban that leaves his ears, short beard line and thick neck visible, never a draped cloth or hood, two open hands raised in supplication at night toward a sky with one bright opening of soft light between clouds, wide wool sleeves, face not visible.", "grok"),
    b=("Through the doorway of a dim room, a man seen from behind sits on a mat with raised open hands, while outside in sunlight a distant friend walks away unaware along a path.", "free"),
    c=("Soft shafts of light breaking through high clouds over quiet desert hills before sunrise, no person, no figure, no wings, no shape of any being.", "free"),
    d=("Two men in wide robes seen from behind walking side by side toward the sunrise on a palm-lined path, one hand resting on the other's shoulder.", "grok")),
@@ -148,7 +148,7 @@ REELS = [
           ("[ذ]سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ،| أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ،| أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.", ["b"]),
           (f"قَالَ النَّبِيُّ {NABI}| فِيمَنْ قَالَهَا قَبْلَ أَنْ يَقُومَ:| غُفِرَ لَهُ مَا كَانَ فِي مَجْلِسِهِ ذَلِكَ.", ["c"])],
   images=dict(
-   a=("A circle of men in wide robes seated on cushions around a low copper tray of coffee cups in a lamplit majlis, all seen from behind, one man in the foreground halfway through standing up, one hand on the floor.", "grok"),
+   a=("View from behind the backs of three men in wide robes and wound turbans seated in a row on cushions in a lamplit room, a low copper tray of coffee cups beyond them, the middle man just beginning to rise, one hand pressing on his own knee, natural anatomy with two arms and two legs, nobody facing the camera, the far side of the room empty.", "grok"),
    b=("The same kind of lamplit room now quiet, one man seated alone seen from behind with head lowered, empty cups on the copper tray, soft window moonlight.", "free"),
    c=("An empty clean majlis at first light, cushions in order, a gentle curtain moved by the breeze, bright open doorway, no person.", "free")),
   desc="من جلس في مجلس فكثر فيه لغطه، فقال هذا الذكر قبل أن يقوم، غُفر له ما كان في مجلسه ذلك. ذكر ينتهي به كل لقاء.",
@@ -189,6 +189,7 @@ CODEX_RULES = "\n".join([
     "الثلث الأسفل هادئ قليل التفاصيل لأن الكتابة تُركَّب فوقه، والعنصر الرئيس في الثلث الأوسط واضح بنظرة واحدة على شاشة هاتف.",
     "الصورة a من كل ريل هي أول ما يراه المشاهد: فعل واضح في لحظة ذروته، لا وقفة ساكنة. والثياب واسعة لا تصف الجسد.",
     "الشخص الواحد يبقى بزيّه نفسه في صور ريله: صاحب العقرب r01 بعباءة صوفية بنية وعمامة رملية، والمسافر r03a بعباءة رمادية، والفلاح r03c بثوب ترابي، وصاحب الخشبة r07a وr07b بعباءة كحلية، والدائن r07c بثوب أبيض عاجي.",
+    "إعادة (2026-12-23 مساءً): حُذفت من raw ست صور قُرئ فيها ما يخالف، فولّدها بوصفها الجديد مع ما بقي ناقصاً: r01b وr03b وr05b وr07a وr08a وr09a. السبب: رؤوس مغطاة بقماش منسدل توهم نساءً، وشخص بعيد كذلك، ويد مشوهة. الرجل يُعرف من ظهره بعمامة ملفوفة تظهر الأذنين والعنق.",
     "افحص كل صورة بعينك على accept قبل تسليمها، وأعد المخالف حتى ثلاث محاولات، ثم غيّر الزاوية.",
 ])
 
