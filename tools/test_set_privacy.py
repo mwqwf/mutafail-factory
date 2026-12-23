@@ -97,5 +97,77 @@ class LagTest(unittest.TestCase):
         self.assertFalse(yt.deleted)
 
 
+class _R:
+    def __init__(self, v):
+        self.v = v
+
+    def execute(self):
+        return self.v
+
+
+class FakeChannel:
+    """قناة فيها قائمة خاصّة وثلاثة ريلز خاصّة."""
+    def __init__(self, cid):
+        self.cid, self.writes = cid, []
+        self.vids = {v: {'privacyStatus': 'private', 'embeddable': True} for v in ('a', 'b', 'c')}
+        self.pl = {'id': 'PL1', 'snippet': {'title': 'كنوز', 'description': 'وصف', 'defaultLanguage': 'ar'},
+                   'status': {'privacyStatus': 'private'}}
+
+    def channels(self):
+        return unittest.mock.Mock(list=lambda **k: _R({'items': [{'id': self.cid}]}))
+
+    def playlistItems(self):
+        return unittest.mock.Mock(list=lambda **k: _R({'items': [{'contentDetails': {'videoId': v}} for v in self.vids]}))
+
+    def playlists(self):
+        def update(part, body):
+            self.writes.append(body['id'])
+            self.pl.update(snippet=body['snippet'], status=body['status']); return _R(body)
+        return unittest.mock.Mock(list=lambda **k: _R({'items': [json.loads(json.dumps(self.pl))]}), update=update)
+
+    def videos(self):
+        def update(part, body):
+            self.writes.append(body['id']); self.vids[body['id']].update(body['status']); return _R(body)
+        return unittest.mock.Mock(update=update, list=lambda part, id: _R({'items': [
+            {'id': v, 'status': dict(self.vids[v]), 'snippet': {'title': v}} for v in id.split(',')]}))
+
+
+class PlaylistTest(unittest.TestCase):
+    """أمر المالك 2026-12-23: القائمة عامّة وريل واحد فقط عامّ في قناة الحكايات."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.cwd = os.getcwd(); os.chdir(self.d); os.makedirs(sp.PENDING)
+        self.p = unittest.mock.patch.object(sp, 'SLEEP', lambda s: None); self.p.start()
+        self.put('PL1', {'channel': 'hikayat', 'kind': 'playlist', 'privacy': 'public', 'public_members': ['b']})
+        self.put('b', {'channel': 'hikayat', 'privacy': 'public'})
+
+    def tearDown(self):
+        self.p.stop(); os.chdir(self.cwd)
+
+    def put(self, name, req):
+        with open(os.path.join(sp.PENDING, name + '.json'), 'w') as f:
+            json.dump(req, f)
+
+    def test_one_reel_and_playlist_public_rest_private(self):
+        yt = FakeChannel(sp.CHANNELS['hikayat'])
+        self.assertEqual(sp.run(yt), 0)
+        self.assertEqual(yt.writes, ['b', 'PL1'])
+        self.assertEqual([v['privacyStatus'] for v in yt.vids.values()], ['private', 'public', 'private'])
+        self.assertEqual(yt.pl['snippet'], {'title': 'كنوز', 'description': 'وصف', 'defaultLanguage': 'ar'})
+        self.assertEqual(os.listdir(sp.PENDING), [])
+
+    def test_unexpected_public_member_fails(self):
+        yt = FakeChannel(sp.CHANNELS['hikayat']); yt.vids['c']['privacyStatus'] = 'public'
+        self.assertEqual(sp.run(yt), 1)
+
+    def test_wrong_account_or_mixed_channels_write_nothing(self):
+        yt = FakeChannel(sp.CHANNELS['history'])
+        with self.assertRaises(SystemExit):
+            sp.run(yt)
+        self.assertEqual(yt.writes, [])
+        self.put('x', {'privacy': 'public'})
+        with self.assertRaises(SystemExit):
+            sp.batch_channel(sp.pending())
+
+
 if __name__ == '__main__':
     unittest.main()
