@@ -408,10 +408,10 @@
   },
   {
    "id": "S058",
-   "image": "I38",
+   "image": "I83",
    "kind_now": "live",
-   "class": "body",
-   "engine": "grok"
+   "class": "camera_ambient",
+   "engine": "madar"
   },
   {
    "id": "S059",
@@ -464,10 +464,10 @@
   },
   {
    "id": "S066",
-   "image": "I42",
+   "image": "I82",
    "kind_now": "live",
-   "class": "body",
-   "engine": "grok"
+   "class": "light_life",
+   "engine": "madar"
   },
   {
    "id": "S067",
@@ -814,10 +814,10 @@
   },
   {
    "id": "S116",
-   "image": "I77",
+   "image": "I84",
    "kind_now": "live",
-   "class": "body",
-   "engine": "grok"
+   "class": "camera_ambient",
+   "engine": "madar"
   },
   {
    "id": "S117",

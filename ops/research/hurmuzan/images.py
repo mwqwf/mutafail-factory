@@ -14,8 +14,9 @@ IMG = {
          "the rough hood of the cloak, shafts of light through a palm-frond roof, nobody guarding him", "wide", "high", "interior", None, M, 0),
  "I04": ("%s, %s, standing silent with lowered chin in a dim palm-roofed hall, %s, bound hands before his belt"
          % (HU, LOOK, FOE), "medium", "eye", "interior", HU, M, 0),
- "I05": ("The long shadow of a tall standing man falling across a sandy floor toward two jeweled Persian boots, no person visible "
-         "above the knees", "detail", "high", "interior", None, M, 0),
+ "I05": ("The hem of a stiff brown and gold brocade robe with winged-bird medallions, exactly the robe of I06, over plain Persian boots, "
+         "and the long shadow of a tall standing man falling across the sandy floor toward them, no person visible above the knees",
+         "detail", "high", "interior", None, M, 0),
  "I06": ("%s seen very close, cracked lips just parted to speak, a bead of sweat under the edge of his gold crown, %s"
          % (HU, FOE), "close", "eye", "interior", HU, M, 1),
  "I07": ("A straight plain sword half drawn from a worn leather scabbard, sunlight running along the blade, only a hand and a wool "
@@ -82,8 +83,8 @@ IMG = {
          "the walls", "wide", "eye", "night", None, R, 1),
  "I38": ("A man in wet white clothes seen from behind rising out of a stone cistern into a sleeping brick courtyard inside a "
          "Persian city, a bright moon above the roofs", "wide", "low", "night", None, R, 1),
- "I39": ("Two hooded men in silhouette keeping to the shadow of a narrow brick street, one pointing up at the battlements and the "
-         "stairway of a great gate", "wide", "eye", "night", None, R, 1),
+ "I39": ("Two men in plain robes and turbans seen from behind at distance in the shadow of a narrow brick street, one in white "
+         "and one in brown, the battlements and the stairway of a great gate ahead of them", "wide", "eye", "night", None, R, 1),
  "I40": ("%s, %s, lounging on cushions among his nobles in a bright lamp-lit hall, a silver cup in his hand, laughing coarsely, %s, "
          "seen through a carved wooden lattice" % (HU, LOOK, FOE), "wide", "high", "interior", HU, M, 1),
  "I41": ("A wet hand closing around the handle of a short dagger in the dark, stripes of lamplight falling through a lattice across "
@@ -92,8 +93,8 @@ IMG = {
          "in silhouette gripping his arm", "medium", "over", "night", None, C, 1),
  "I44": ("A dagger sliding back into its plain sheath in the dark, water dripping from the sleeve, no person visible", "detail",
          "low", "night", None, D, 1),
- "I45": ("A man in white seen from behind walking away along a dark canal between brick houses, the bright windows of a feast far "
-         "behind him across the water", "wide", "eye", "night", None, R, 0),
+ "I45": ("A bareheaded man with short dark hair in plain loose white clothes seen from behind walking away along a dark canal between "
+         "brick houses, the bright windows of a feast far behind him across the water", "wide", "eye", "night", None, R, 0),
  "I46": ("Hundreds of lightly dressed warriors seen from behind standing up together on a dark river bank at nightfall, one "
          "torch", "wide", "over", "night", None, R, 1),
  "I47": ("Mail shirts, helmets and round shields left in a long heap on the river sand by torchlight, bare footprints leading to "
@@ -142,8 +143,8 @@ IMG = {
          "darkness", "wide", "high", "interior", None, M, 0),
  "I69": ("A young man in white seen from behind stepping between a tall cloaked man in silhouette and a kneeling crowned captive "
          "in a gold robe, one arm out as a barrier", "wide", "eye", "interior", None, M, 1),
- "I70": ("Two shadows on a mudbrick wall, a tall one leaning over a smaller one, dust in the light, no person visible", "medium",
-         "eye", "interior", None, M, 1),
+ "I70": ("The soft shadows of two upright men in plain robes and turbans side by side on a mudbrick wall, broad blurred shapes without "
+         "any profile, no crown, dust in the light, no person visible", "medium", "eye", "interior", None, M, 1),
  "I71": ("Rows of seated men in plain robes seen from behind, all turning toward a standing young man in white at distance",
          "wide", "over", "interior", None, M, 1),
  "I72": ("A leather whip handle and a plain sword on a woven palm mat, a man's shadow falling over both, no person visible",
@@ -154,8 +155,8 @@ IMG = {
          "facing him with his back to the viewer in shadow", "medium", "eye", "day", None, M, 1),
  "I75": ("Two men seen from behind, one in a yellow turban and one in white, entering a dark palm-roofed hall together, light "
          "flooding in around them", "wide", "low", "interior", None, M, 1),
- "I76": ("A plain straight sword being pushed slowly back into its worn scabbard, a wool sleeve, dust floating in one shaft of "
-         "light, no person visible", "detail", "eye", "interior", None, D, 1),
+ "I76": ("A plain straight sword resting almost fully in its worn scabbard, held by one hand under a rough patched brown wool sleeve, "
+         "the same cloak as in I67, dust floating in one shaft of light, no person visible", "detail", "eye", "interior", None, D, 1),
  "I77": ("A Persian soldier seen from behind lowering his spear in a reed field while an Arab rider at distance raises an open "
          "empty hand", "wide", "eye", "golden", None, C, 1),
  "I78": ("A gold crown lying on a woven palm mat beside a folded plain white robe, soft morning light, no person visible", "detail",
@@ -166,4 +167,10 @@ IMG = {
          "detail", "high", "golden", None, D, 0),
  "I80": ("An open palm-trunk doorway at sunset seen from inside a dark simple hall, bright empty light on the floor, a man in a "
          "plain white robe seen from behind walking free into it", "wide", "eye", "golden", None, N, 1),
+ "I82": ("A hand under a brown wool sleeve resting firmly on the wrist of another hand under a white linen sleeve that holds a short "
+         "dagger lowered, dark brick behind, no person visible", "close", "eye", "night", None, M, 1),
+ "I83": ("An abandoned Persian throne hall of tall brick arches at dawn, an empty gilded throne under dust, a torn plain curtain, "
+         "light through a broken wall, no person visible", "wide", "low", "dawn", None, N, 1),
+ "I84": ("A Persian spear and a plain Arab straight sword in its scabbard laid down side by side on a reed bank beside quiet water, "
+         "no person visible", "detail", "high", "golden", None, D, 1),
 }

@@ -10,7 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "motion_classes.json")
 # اللقطات الحيّة التي لا يتحرك فيها جسم؛ وكل حيّة سواها حركة أجسام
 MADAR = {"I03": "light_life", "I05": "light_life", "I10": "camera_ambient", "I11": "camera_ambient", "I29": "light_life",
-         "I70": "light_life"}
+         "I70": "light_life", "I82": "light_life", "I83": "camera_ambient",
+         "I84": "camera_ambient"}
 KEEP = ("clip_sha256", "generation_id", "review")
 TRIAL = {"status": "passed", "ref": "khaybar-madar-trial-2026-12-21", "sample_passed": "6 من 11",
          "approved_by": "المالك فوّض القرار 2026-12-21، والتجربة نفسها في ops/research/khaybar/madar_trial.md؛ وكل لقطة هنا تُراجع بالعين"}

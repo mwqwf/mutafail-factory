@@ -89,7 +89,7 @@
   "kind": "live",
   "clip": "S008",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on the long shadow of a tall standing man falling across a sandy floor toward two jeweled Persian boots, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on the hem of a stiff brown and gold brocade robe with winged-bird medallions, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S009",
@@ -101,7 +101,7 @@
   "kind": "live",
   "clip": "S009",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the left on the long shadow of a tall standing man falling across a sandy floor toward two jeweled Persian boots, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on the hem of a stiff brown and gold brocade robe with winged-bird medallions, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S010",
@@ -765,7 +765,7 @@
  },
  {
   "id": "S058",
-  "file": "I38",
+  "file": "I83",
   "emotion": "tension",
   "blocks": [
    "d_046"
@@ -773,7 +773,7 @@
   "kind": "live",
   "clip": "S058",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the right on a man in wet white clothes seen from behind rising out of a stone cistern into a sleeping brick courtyard inside a Persian city, taut and deliberate pace; cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on an abandoned Persian throne hall of tall brick arches at dawn, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S059",
@@ -785,7 +785,7 @@
   "kind": "live",
   "clip": "S059",
   "tr": "fade",
-  "video_prompt": "a slow lateral track to the right on two hooded men in silhouette keeping to the shadow of a narrow brick street, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the right on two men in plain robes and turbans seen from behind at distance in the shadow of a narrow brick street, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S060",
@@ -860,7 +860,7 @@
  },
  {
   "id": "S066",
-  "file": "I42",
+  "file": "I82",
   "emotion": "tension",
   "blocks": [
    "d_053"
@@ -868,7 +868,7 @@
   "kind": "live",
   "clip": "S066",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on a man in white seen from behind pressed against a dark wall one step from a bright doorway, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on a hand under a brown wool sleeve resting firmly on the wrist of another hand under a white linen sleeve that holds a short dagger lowered, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S067",
@@ -1376,7 +1376,7 @@
   "kind": "live",
   "clip": "S105",
   "tr": "fade",
-  "video_prompt": "a push-in with a slight upward tilt on two shadows on a mudbrick wall, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a push-in with a slight upward tilt on the soft shadows of two upright men in plain robes and turbans side by side on a mudbrick wall, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S106",
@@ -1448,7 +1448,7 @@
   "kind": "live",
   "clip": "S111",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on a plain straight sword being pushed slowly back into its worn scabbard, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a gentle crane up on a plain straight sword resting almost fully in its worn scabbard, grand and unhurried pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S112",
@@ -1460,7 +1460,7 @@
   "kind": "live",
   "clip": "S112",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a plain straight sword being pushed slowly back into its worn scabbard, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow pull-back on a plain straight sword resting almost fully in its worn scabbard, grand and unhurried pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S113",
@@ -1471,7 +1471,7 @@
   "kind": "live",
   "clip": "S113",
   "tr": "fade",
-  "video_prompt": "a slow reveal drifting past the foreground on a plain straight sword being pushed slowly back into its worn scabbard, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow reveal drifting past the foreground on a plain straight sword resting almost fully in its worn scabbard, grand and unhurried pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S114",
@@ -1500,7 +1500,7 @@
  },
  {
   "id": "S116",
-  "file": "I77",
+  "file": "I84",
   "emotion": "awe",
   "blocks": [
    "d_094"
@@ -1508,7 +1508,7 @@
   "kind": "live",
   "clip": "S116",
   "tr": "fade",
-  "video_prompt": "a gentle crane up on a Persian soldier seen from behind lowering his spear in a reed field while an Arab rider at distance raises an open empty hand, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow pull-back on a Persian spear and a plain Arab straight sword in its scabbard laid down side by side on a reed bank beside quiet water, grand and unhurried pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S117",

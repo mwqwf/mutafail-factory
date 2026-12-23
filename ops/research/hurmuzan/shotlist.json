@@ -31,7 +31,7 @@
  },
  {
   "id": "I05",
-  "subject": "The long shadow of a tall standing man falling across a sandy floor toward two jeweled Persian boots, no person visible above the knees",
+  "subject": "The hem of a stiff brown and gold brocade robe with winged-bird medallions, exactly the robe of I06, over plain Persian boots, and the long shadow of a tall standing man falling across the sandy floor toward them, no person visible above the knees",
   "size": "detail",
   "angle": "high",
   "light": "interior"
@@ -270,7 +270,7 @@
  },
  {
   "id": "I39",
-  "subject": "Two hooded men in silhouette keeping to the shadow of a narrow brick street, one pointing up at the battlements and the stairway of a great gate",
+  "subject": "Two men in plain robes and turbans seen from behind at distance in the shadow of a narrow brick street, one in white and one in brown, the battlements and the stairway of a great gate ahead of them",
   "size": "wide",
   "angle": "eye",
   "light": "night"
@@ -306,7 +306,7 @@
  },
  {
   "id": "I45",
-  "subject": "A man in white seen from behind walking away along a dark canal between brick houses, the bright windows of a feast far behind him across the water",
+  "subject": "A bareheaded man with short dark hair in plain loose white clothes seen from behind walking away along a dark canal between brick houses, the bright windows of a feast far behind him across the water",
   "size": "wide",
   "angle": "eye",
   "light": "night"
@@ -484,7 +484,7 @@
  },
  {
   "id": "I70",
-  "subject": "Two shadows on a mudbrick wall, a tall one leaning over a smaller one, dust in the light, no person visible",
+  "subject": "The soft shadows of two upright men in plain robes and turbans side by side on a mudbrick wall, broad blurred shapes without any profile, no crown, dust in the light, no person visible",
   "size": "medium",
   "angle": "eye",
   "light": "interior"
@@ -526,7 +526,7 @@
  },
  {
   "id": "I76",
-  "subject": "A plain straight sword being pushed slowly back into its worn scabbard, a wool sleeve, dust floating in one shaft of light, no person visible",
+  "subject": "A plain straight sword resting almost fully in its worn scabbard, held by one hand under a rough patched brown wool sleeve, the same cloak as in I67, dust floating in one shaft of light, no person visible",
   "size": "detail",
   "angle": "eye",
   "light": "interior"
@@ -564,6 +564,27 @@
   "subject": "An open palm-trunk doorway at sunset seen from inside a dark simple hall, bright empty light on the floor, a man in a plain white robe seen from behind walking free into it",
   "size": "wide",
   "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I82",
+  "subject": "A hand under a brown wool sleeve resting firmly on the wrist of another hand under a white linen sleeve that holds a short dagger lowered, dark brick behind, no person visible",
+  "size": "close",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I83",
+  "subject": "An abandoned Persian throne hall of tall brick arches at dawn, an empty gilded throne under dust, a torn plain curtain, light through a broken wall, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I84",
+  "subject": "A Persian spear and a plain Arab straight sword in its scabbard laid down side by side on a reed bank beside quiet water, no person visible",
+  "size": "detail",
+  "angle": "high",
   "light": "golden"
  }
 ]
