@@ -562,6 +562,21 @@
     ]
    ],
    "phase": "early"
+  },
+  {
+   "name": "reel_sfx",
+   "stage": "مؤثرات الريلز: كل ضربة على كلمتها أو على فعل رُئي في مقطعها، والصراخ وأصوات الحيوان لا تُسمع إلا وفي الكلام ما يدلّ عليها (أمر المالك 2026-12-24)",
+   "callers": [
+    [
+     "tools/mkreel_short.py",
+     "reel_sfx.sheet_errors("
+    ],
+    [
+     "tools/mkreel_short.py",
+     "reel_sfx.place("
+    ]
+   ],
+   "phase": "early"
   }
  ],
  "pending": [

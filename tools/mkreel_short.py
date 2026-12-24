@@ -22,7 +22,8 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
-import facebook_logo  # noqa: E402
+import facebook_logo
+import reel_sfx  # noqa: E402
 import kb3d  # noqa: E402
 
 ROOT = HERE.parent
@@ -189,15 +190,33 @@ def still(work, im, n, k, out, close):
     kb3d.render(str(tmp), str(out), dur=n / FPS, size=(W, H), move=MOVES[k % len(MOVES)])
 
 
-def segment(work, im, dur, k, out, start=0.0):
+def slowdown(work, im, dur, start):
+    """معامل إبطاء مقطع أقصر من موضعه."""
+    have = facebook_logo.probe(str(work / "clips" / (im + ".mp4")))[2] - start
+    slow = max(1.0, dur / max(0.1, have - 0.05))
+    if slow > 1.35:
+        raise SystemExit("⛔ %s: المقطع %.1f ث أقصر من موضعه %.1f ث" % (im, have, dur))
+    return slow
+
+
+def shots(tl, work, starts):
+    """لكل ظهور: (بداية المقطع المستعملة، معامل الإبطاء)، أو None لصورة ثابتة. قائمة البدايات: بداية لكل ظهور فلا يتكرر مشهد بعينه."""
+    out = []
+    for k, (im, s, e) in enumerate(tl["spans"]):
+        start = starts.get(im, 0.0)
+        if isinstance(start, list):
+            start = start[min(sum(x[0] == im for x in tl["spans"][:k]), len(start) - 1)]
+        dur = round(e * FPS) / FPS - round(s * FPS) / FPS
+        out.append((start, slowdown(work, im, dur, start)) if (work / "clips" / (im + ".mp4")).exists() else None)
+    return out
+
+
+def segment(work, im, dur, k, out, shot=None):
     """يكتب مقطع الصورة ويعيد نوعه. الصورة الثابتة الطويلة لقطتان: واسعة ثم أقرب."""
     clip = work / "clips" / (im + ".mp4")
     n = round(dur * FPS)
-    if clip.exists():
-        have = facebook_logo.probe(str(clip))[2] - start
-        slow = max(1.0, dur / max(0.1, have - 0.05))
-        if slow > 1.35:
-            raise SystemExit("⛔ %s: المقطع %.1f ث أقصر من موضعه %.1f ث" % (im, have, dur))
+    if shot:
+        start, slow = shot
         run("ffmpeg", "-v", "error", "-y", "-ss", start, "-i", clip, "-vf",
             f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,"
             f"eq=gamma={lift(work, im):.3f}",
@@ -212,25 +231,12 @@ def segment(work, im, dur, k, out, start=0.0):
     return "still", [out, second]
 
 
-def mix(tl, voice, sfx, out):
+def mix(tl, voice, fx, out):
     n = int(tl["total"] * SR)
-    v, fx = np.zeros(n, np.float32), np.zeros(n, np.float32)
+    v = np.zeros(n, np.float32)
     for t, a in voice:
         i = int(t * SR); a = a[:n - i]; v[i:i + len(a)] += a
     v *= 0.12 / max(1e-6, np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)))
-    for im, s, e in tl["spans"]:
-        for c in sfx.get(im, []):
-            a = read_audio(SFX / c["file"])[int(c.get("skip", 0) * SR):]
-            i = int((s + c.get("at", 0)) * SR)
-            m = int(min(c.get("dur", 99), e - s - c.get("at", 0) + 0.25) * SR)
-            if c.get("loop"):
-                a = np.tile(a, m // max(1, len(a)) + 1)
-            a = a[:min(m, n - i)]
-            r = np.sqrt(np.mean(a ** 2)) + 1e-6
-            fade = min(len(a) // 3, int((0.2 if c.get("loop") else 0.04) * SR))
-            env = np.ones(len(a), np.float32)
-            env[:fade], env[len(a) - fade:] = np.linspace(0, 1, fade), np.linspace(1, 0, fade)
-            fx[i:i + len(a)] += a * env * (0.12 * 10 ** (c["db"] / 20) / r)
     raw = out.with_suffix(".raw.wav")
     p = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(raw)], stdin=sp.PIPE)
     p.communicate(np.clip(v + fx, -1, 1).tobytes())
@@ -254,19 +260,21 @@ def logo(which, path):
 def build(reel, blocks, sfx, work, starts):
     tmp = work / "tmp" / reel["id"]; tmp.mkdir(parents=True, exist_ok=True)
     tl, voice = timeline(reel, blocks, work)
+    cuts = shots(tl, work, starts)
+    events, bad = reel_sfx.place(tl, voice, reel, blocks, sfx, cuts)      # قبل أي ترميز: ضربة بلا موضعها توقف هنا
+    if bad:
+        raise SystemExit("⛔ مؤثرات في غير موضعها:\n" + "\n".join(bad))
     names, kinds = [], []
     for k, (im, s, e) in enumerate(tl["spans"]):
         seg = tmp / f"s{k}.mp4"
         dur = round(e * FPS) / FPS - round(s * FPS) / FPS
-        start = starts.get(im, 0.0)          # قائمة: بداية مختلفة لكل ظهور للمقطع نفسه فلا يتكرر مشهد بعينه
-        if isinstance(start, list):
-            start = start[min(sum(x[0] == im for x in tl["spans"][:k]), len(start) - 1)]
-        kind, files = segment(work, im, dur, k, seg, start)
+        kind, files = segment(work, im, dur, k, seg, cuts[k])
         kinds.append((kind, dur)); names += [f"file '{f}'" for f in files]
     (tmp / "list.txt").write_text("\n".join(names))
     tl["motion_seconds"] = round(sum(d for _, d in kinds), 2)
     tl["clip_seconds"] = round(sum(d for k, d in kinds if k == "clip"), 2)
-    mix(tl, voice, sfx, tmp / "mix.wav")
+    mix(tl, voice, reel_sfx.track(events, tl["total"]), tmp / "mix.wav")
+    tl["sfx"] = [dict(t=round(x["t"], 2), image=x["image"], sound=x["sound"], on=x.get("word") or x["what"]) for x in events if not x.get("loop")]
     inputs, chain, last = [], [], "0:v"
     for k, c in enumerate(tl["caps"]):
         caption_png(c, tmp / f"c{k}.png")
@@ -291,6 +299,9 @@ def main(argv):
     load = lambda n: json.loads((proj / n).read_text(encoding="utf-8"))  # noqa: E731
     blocks, sfx = {b["id"]: b for b in load("blocks.json")}, load("sfx.json")
     starts = load("clip_starts.json") if (proj / "clip_starts.json").exists() else {}
+    bad = reel_sfx.sheet_errors(sfx, blocks, load("reels.json"))
+    if bad:
+        raise SystemExit("⛔ ورقة المؤثرات:\n" + "\n".join(bad))
     for r in load("reels.json"):
         if not only or r["id"] in only:
             build(r, blocks, sfx, work, starts)
