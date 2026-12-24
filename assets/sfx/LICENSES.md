@@ -420,3 +420,11 @@
 | sheep_1.ogg | sheep | 1.8 | bah bala oveja/baa bleat sheep.WAV | SergioJbs | https://freesound.org/people/SergioJbs/sounds/669872/ | CC0 1.0 Universal (Public Domain Dedication) |
 | sheep_2.ogg | sheep | 30.0 | sheep bleat outdoors | Yuval | https://freesound.org/people/Yuval/sounds/210511/ | CC0 1.0 Universal (Public Domain Dedication) |
 | sheep_3.ogg | sheep | 6.9 | Sheep | TomoMugen | https://freesound.org/people/TomoMugen/sounds/751090/ | CC0 1.0 Universal (Public Domain Dedication) |
+| gallopclean_1.ogg | gallopclean | 22.6 | SlowFX_Horse_Gallop.wav | Lydmakeren | https://freesound.org/people/Lydmakeren/sounds/510914/ | CC0 1.0 Universal (Public Domain Dedication) |
+| gallopclean_2.ogg | gallopclean | 11.5 | SRS_Foley_Horse_Galloping.wav | StephenSaldanha | https://freesound.org/people/StephenSaldanha/sounds/165532/ | CC0 1.0 Universal (Public Domain Dedication) |
+| gallopclean_3.ogg | gallopclean | 9.9 | R13-32-Horse in Tall Grass.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/479704/ | CC0 1.0 Universal (Public Domain Dedication) |
+| gallopclean_4.ogg | gallopclean | 6.0 | Horse gallop with breaths POV processed | mondofred | https://freesound.org/people/mondofred/sounds/336701/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wind_9.ogg | wind | 13.8 | Cliff top waves.m4a | Otterfox | https://freesound.org/people/Otterfox/sounds/699358/ | CC0 1.0 Universal (Public Domain Dedication) |
+| desert_1.ogg | desert | 21.6 | S41-20 Gusty desert wind.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675710/ | CC0 1.0 Universal (Public Domain Dedication) |
+| camels_4.ogg | camels | 1.1 | Camelids - Dromedary; Single; Close Perspective | TheKingOfGeeks360 | https://freesound.org/people/TheKingOfGeeks360/sounds/801959/ | CC0 1.0 Universal (Public Domain Dedication) |
+| horsesnort_4.ogg | horsesnort | 11.9 | ezel gesnuif.aif | eliasheuninck | https://freesound.org/people/eliasheuninck/sounds/25518/ | CC0 1.0 Universal (Public Domain Dedication) |

@@ -1355,6 +1355,31 @@
   },
   "sheep_3.ogg": {
    "sound": "ثغاء_غنم"
+  },
+  "gallopclean_1.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "gallopclean_2.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "gallopclean_3.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "gallopclean_4.ogg": {
+   "sound": "عدو_خيل"
+  },
+  "wind_9.ogg": {
+   "sound": "ريح_قوية"
+  },
+  "desert_1.ogg": {
+   "sound": "ريح_صحراء"
+  },
+  "camels_4.ogg": {
+   "sound": "رغاء_إبل",
+   "ban": "سمع المصنّف: فيه صوت بشر: Grunt 0.62"
+  },
+  "horsesnort_4.ogg": {
+   "sound": "نخير_خيل"
   }
  }
 }

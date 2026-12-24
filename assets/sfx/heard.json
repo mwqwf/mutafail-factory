@@ -1241,6 +1241,33 @@
    ]
   ]
  },
+ "camels_4.ogg": {
+  "expected": 0.26,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Grunt",
+    0.62
+   ],
+   [
+    "Animal",
+    0.26
+   ],
+   [
+    "Dog",
+    0.16
+   ],
+   [
+    "Domestic animals, pets",
+    0.16
+   ],
+   [
+    "Growling",
+    0.08
+   ]
+  ]
+ },
  "catapult_1.ogg": {
   "expected": 0.54,
   "female": 0.0,
@@ -2129,6 +2156,33 @@
    [
     "Crushing",
     0.04
+   ]
+  ]
+ },
+ "desert_1.ogg": {
+  "expected": 0.43,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Waves, surf",
+    0.56
+   ],
+   [
+    "Ocean",
+    0.52
+   ],
+   [
+    "Wind noise (microphone)",
+    0.43
+   ],
+   [
+    "Wind",
+    0.38
+   ],
+   [
+    "Vehicle",
+    0.22
    ]
   ]
  },
@@ -3455,6 +3509,114 @@
    ]
   ]
  },
+ "gallopclean_1.ogg": {
+  "expected": 0.53,
+  "female": 0.0,
+  "music": 0.06,
+  "top": [
+   [
+    "Animal",
+    0.53
+   ],
+   [
+    "Horse",
+    0.43
+   ],
+   [
+    "Clip-clop",
+    0.41
+   ],
+   [
+    "Eruption",
+    0.21
+   ],
+   [
+    "Thunder",
+    0.19
+   ]
+  ]
+ },
+ "gallopclean_2.ogg": {
+  "expected": 0.6,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Clip-clop",
+    0.6
+   ],
+   [
+    "Horse",
+    0.56
+   ],
+   [
+    "Animal",
+    0.5
+   ],
+   [
+    "Speech",
+    0.14
+   ],
+   [
+    "Gunshot, gunfire",
+    0.14
+   ]
+  ]
+ },
+ "gallopclean_3.ogg": {
+  "expected": 0.67,
+  "female": 0.0,
+  "music": 0.07,
+  "top": [
+   [
+    "Clip-clop",
+    0.67
+   ],
+   [
+    "Horse",
+    0.58
+   ],
+   [
+    "Animal",
+    0.52
+   ],
+   [
+    "Neigh, whinny",
+    0.09
+   ],
+   [
+    "Music",
+    0.07
+   ]
+  ]
+ },
+ "gallopclean_4.ogg": {
+  "expected": 0.95,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Clip-clop",
+    0.95
+   ],
+   [
+    "Horse",
+    0.87
+   ],
+   [
+    "Animal",
+    0.65
+   ],
+   [
+    "Neigh, whinny",
+    0.58
+   ],
+   [
+    "Speech",
+    0.14
+   ]
+  ]
+ },
  "gate_1.ogg": {
   "expected": 0.0,
   "female": 0.01,
@@ -4451,6 +4613,33 @@
    [
     "Inside, small room",
     0.03
+   ]
+  ]
+ },
+ "horsesnort_4.ogg": {
+  "expected": 0.26,
+  "female": 0.0,
+  "music": 0.01,
+  "top": [
+   [
+    "Snort",
+    0.26
+   ],
+   [
+    "Animal",
+    0.22
+   ],
+   [
+    "Sigh",
+    0.15
+   ],
+   [
+    "Breathing",
+    0.13
+   ],
+   [
+    "Stomach rumble",
+    0.07
    ]
   ]
  },
@@ -10661,6 +10850,33 @@
    [
     "Boat, Water vehicle",
     0.17
+   ]
+  ]
+ },
+ "wind_9.ogg": {
+  "expected": 0.46,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Waves, surf",
+    0.69
+   ],
+   [
+    "Ocean",
+    0.63
+   ],
+   [
+    "Wind",
+    0.46
+   ],
+   [
+    "Wind noise (microphone)",
+    0.41
+   ],
+   [
+    "Vehicle",
+    0.16
    ]
   ]
  },
