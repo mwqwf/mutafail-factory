@@ -543,6 +543,25 @@
      "late_guards_guard.py"
     ]
    ]
+  },
+  {
+   "name": "reels_text_gate",
+   "stage": "ريلز مستقلة: كل حراس النص والبيانات (الترضي والترحم، والإملاء، واللفظ، والسياسة، وبيان الشورت، والتشابه) قبل أول صوت أو صورة وقبل الختم (أمر المالك 2026-12-24)",
+   "callers": [
+    [
+     ".github/workflows/voice-sample.yml",
+     "tools/reels_text_gate.py --voice"
+    ],
+    [
+     "ops/research/qisar/build.py",
+     "\"reels_text_gate.py\""
+    ],
+    [
+     "tools/stage_reels.sh",
+     "tools/reels_text_gate.py"
+    ]
+   ],
+   "phase": "early"
   }
  ],
  "pending": [
