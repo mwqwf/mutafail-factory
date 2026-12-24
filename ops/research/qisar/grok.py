@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "tools"))
 import mkreel_short as m  # noqa: E402
 
+SLUG = "qisar"
 END = (". One continuous take, natural real-time speed, the action starts in the very first frame. Nobody and nothing new enters, every man keeps "
        "his back to the camera and never turns his head, no face is revealed, clothes and headwear stay the same, hands keep five fingers, "
        "no morphing, no shake, no cut, no text")
@@ -52,9 +53,9 @@ def main(media, work):
     blocks, spans = {b["id"]: b for b in load("blocks.json")}, {}
     for r in load("reels.json"):
         for i, s, e in m.timeline(r, blocks, Path(work))[0]["spans"]:
-            spans[i] = e - s
+            spans[i] = max(spans.get(i, 0), e - s)
     items = [dict(clip=f"clips_src/{k}.mp4", image=f"raw/{k}.jpg", seconds=6 if spans[k] <= 6 * 1.3 else 10, prompt=v + END) for k, v in P.items()]
-    job = dict(status="pending", film="qisar", tool="Grok GenerateVideo", count=len(items), rules=RULES, items=items)
+    job = dict(status="pending", film=SLUG, tool="Grok GenerateVideo", count=len(items), rules=RULES, items=items)
     (media / "grok_job.json").write_text(json.dumps(job, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(len(items), "مقطعاً؛ ثوانٍ:", sum(i["seconds"] for i in items), {k: round(spans[k], 1) for k in P})
 
