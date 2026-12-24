@@ -1,0 +1,590 @@
+[
+ {
+  "id": "I01",
+  "subject": "Hormuzan, the captive Persian governor, a heavy middle-aged man with a curled black beard, a small gold crown set with red stones and a stiff gold brocade robe, hands bound in front of him, led on foot into a mudbrick oasis town at sunrise, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face, escort riders seen from behind",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I02",
+  "subject": "A narrow mudbrick lane with plain low houses and palm-trunk doors, a man in a gold brocade robe seen from behind walking between two warriors seen from behind, turning his head in search of a palace that is not there",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I03",
+  "subject": "A man in a plain patched wool cloak asleep on bare ground beside a palm-trunk pillar, seen from behind, his head covered by the rough hood of the cloak, shafts of light through a palm-frond roof, nobody guarding him",
+  "size": "wide",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I04",
+  "subject": "Hormuzan, the captive Persian governor, a heavy middle-aged man with a curled black beard, a small gold crown set with red stones and a stiff gold brocade robe, standing silent with lowered chin in a dim palm-roofed hall, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face, bound hands before his belt",
+  "size": "medium",
+  "angle": "eye",
+  "light": "interior",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I05",
+  "subject": "The hem of a stiff brown and gold brocade robe with winged-bird medallions, exactly the robe of I06, over plain Persian boots, and the long shadow of a tall standing man falling across the sandy floor toward them, no person visible above the knees",
+  "size": "detail",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I06",
+  "subject": "Hormuzan, the captive Persian governor seen very close, cracked lips just parted to speak, a bead of sweat under the edge of his gold crown, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face",
+  "size": "close",
+  "angle": "eye",
+  "light": "interior",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I07",
+  "subject": "A straight plain sword half drawn from a worn leather scabbard, sunlight running along the blade, only a hand and a wool sleeve in the frame, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "interior"
+ },
+ {
+  "id": "I08",
+  "subject": "A tall man in a patched wool cloak seen from behind, one open palm lifted in the gesture of speak, a crowned captive small and blurred at distance in front of him, seated men in silhouette",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior"
+ },
+ {
+  "id": "I09",
+  "subject": "A lone young man in a travel-stained white robe seen from behind standing in a sunlit doorway, a sheathed sword on his belt, his shadow stretching into the dark hall",
+  "size": "wide",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I10",
+  "subject": "A great walled Persian city of pale baked brick on a rocky bank above a wide green river, tall towers and a citadel over it, no person visible",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "golden"
+ },
+ {
+  "id": "I11",
+  "subject": "A parchment treaty torn in two on a carved cedar table, a cracked clay seal beside it, no person visible, no readable writing",
+  "size": "detail",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I12",
+  "subject": "A mounted Arab commander seen from behind at the moment an arrow strikes his round shield and throws him back in the saddle, high brick walls beyond",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I13",
+  "subject": "A warrior seen from behind crouching over a fallen man, holding a round leather shield above him as arrows stick in it, both faces hidden",
+  "size": "medium",
+  "angle": "high",
+  "light": "day"
+ },
+ {
+  "id": "I14",
+  "subject": "A massive wooden city gate burning in the night, flames climbing between its iron bands, a single warrior in silhouette with a torch walking away from it",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I15",
+  "subject": "A blackened charred gateway bricked up from inside at dawn, thin smoke, the huge wall above it still whole, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I16",
+  "subject": "An army camp of goat-hair tents on a river plain before a distant walled city, small groups of warriors seen from behind, no central or leading figure",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "day"
+ },
+ {
+  "id": "I17",
+  "subject": "A lean man in two worn dusty cloths sitting alone at the edge of the camp seen from behind, uncombed hair in the wind, other warriors at distance passing without noticing him",
+  "size": "medium",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I18",
+  "subject": "Two brothers in arms seen from behind sitting side by side on a river bank at dusk, their two plain swords laid on the ground between them",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I19",
+  "subject": "Ranks of armoured Persian infantry with tall wicker shields pouring out of a city gate, seen from the side at distance, spears lowered, faces in shadow",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I20",
+  "subject": "A broken Arab battle line stepping back through haze, warriors seen from behind, shields raised, a fallen plain banner in the foreground",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I21",
+  "subject": "Several warriors seen from behind turning toward one man in worn cloths who stands still among them, his back to the viewer",
+  "size": "medium",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I22",
+  "subject": "A man in worn dusty cloths seen from behind on open ground, both hands raised to a stormy sky with one break of light, a straight sword planted in the ground beside him",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I23",
+  "subject": "A wall of Arab warriors seen from behind charging as one across a dry field toward a Persian line, plain banners streaming",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I24",
+  "subject": "Persian soldiers seen from behind at distance scrambling down into a long defensive ditch and running for a narrow gate, dropped wicker shields",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "day"
+ },
+ {
+  "id": "I25",
+  "subject": "A straight sword lying alone on trampled ground beside a folded worn cloth at sunset, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I26",
+  "subject": "A kneeling young man in a white robe seen from behind, holding a plain sword flat across his palms, the walled city dark at distance under the last light",
+  "size": "medium",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I27",
+  "subject": "A cloaked man seen from behind slipping between tents at night toward a lamp-lit tent, a guard in silhouette lowering his spear to stop him",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I28",
+  "subject": "An older Persian townsman in a dark embroidered coat seen from behind, kneeling on a mat in a lamp-lit tent before a seated commander who is only a silhouette",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I29",
+  "subject": "Two hands facing each other across a low table with an oil lamp, one in an embroidered Persian cuff and one in a plain wool sleeve, no person visible",
+  "size": "close",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I30",
+  "subject": "Warriors standing around a tent at night seen from behind, all listening, lamplight leaking through the open flap, stars above",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I31",
+  "subject": "A dark river running under the foot of a high brick wall at night, a low black opening where the water goes in, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I32",
+  "subject": "A broad-shouldered warrior seen from behind stepping out of a line of standing men toward a lamp, his hand on his own chest",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I33",
+  "subject": "A man in white clothes with a short dagger tied at his belt seen from behind, wading waist deep into a moonlit river, ripples spreading",
+  "size": "wide",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I34",
+  "subject": "Two swimmers seen from behind at distance, one in white and one in dark clothes, crossing black water toward a tall brick wall with a single torch on it",
+  "size": "wide",
+  "angle": "high",
+  "light": "night"
+ },
+ {
+  "id": "I35",
+  "subject": "A swimmer in white seen from behind entering a half-flooded brick arch at the foot of a wall, moonlight on the water behind him, blackness ahead",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I36",
+  "subject": "A very low flooded brick tunnel, far inside it the small dark silhouette of a man under a loose heavy white cloak seen from behind crawling low through the water toward one faint lamp",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I37",
+  "subject": "A tall vaulted brick water channel, two men in silhouette walking upright through knee-deep water, light rippling on the walls",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I38",
+  "subject": "A man in wet white clothes seen from behind rising out of a stone cistern into a sleeping brick courtyard inside a Persian city, a bright moon above the roofs",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I39",
+  "subject": "Two men in plain robes and turbans seen from behind at distance in the shadow of a narrow brick street, one in white and one in brown, the battlements and the stairway of a great gate ahead of them",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I40",
+  "subject": "Hormuzan, the captive Persian governor, a heavy middle-aged man with a curled black beard, a small gold crown set with red stones and a stiff gold brocade robe, lounging on cushions among his nobles in a bright lamp-lit hall, a silver cup in his hand, laughing coarsely, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face, seen through a carved wooden lattice",
+  "size": "wide",
+  "angle": "high",
+  "light": "interior",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I41",
+  "subject": "A wet hand closing around the handle of a short dagger in the dark, stripes of lamplight falling through a lattice across the blade, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I42",
+  "subject": "A man in white seen from behind pressed against a dark wall one step from a bright doorway, dagger held low, a companion in silhouette gripping his arm",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I44",
+  "subject": "A dagger sliding back into its plain sheath in the dark, water dripping from the sleeve, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I45",
+  "subject": "A bareheaded man with short dark hair in plain loose white clothes seen from behind walking away along a dark canal between brick houses, the bright windows of a feast far behind him across the water",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I46",
+  "subject": "Hundreds of lightly dressed warriors seen from behind standing up together on a dark river bank at nightfall, one torch",
+  "size": "wide",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I47",
+  "subject": "Mail shirts, helmets and round shields left in a long heap on the river sand by torchlight, bare footprints leading to the water, no person visible",
+  "size": "wide",
+  "angle": "high",
+  "light": "night"
+ },
+ {
+  "id": "I48",
+  "subject": "Two hands passing a plain straight sword in its scabbard to two open hands by lamplight, wool sleeves only, no person visible",
+  "size": "close",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I49",
+  "subject": "A warrior in white seen from behind leaping from a bank into a dark river, dozens of men in silhouette leaping after him, spray lit by the moon",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I50",
+  "subject": "A long line of swimmers' heads seen from above at distance crossing moonlit water toward a black opening in a city wall, wakes trailing like birds on a lake",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "night"
+ },
+ {
+  "id": "I51",
+  "subject": "A small group of soaked warriors in silhouette standing in a stone cistern court, one man in white seen from behind looking back at the empty dark water",
+  "size": "wide",
+  "angle": "high",
+  "light": "night"
+ },
+ {
+  "id": "I52",
+  "subject": "Warriors in silhouette splitting at a dark brick crossroads, some running toward a barred gate and some up a wall stairway",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "night"
+ },
+ {
+  "id": "I53",
+  "subject": "A warrior in white seen from behind on top of a city wall raising a sword against an armoured Persian guard who thrusts down with a short spear, stars behind them",
+  "size": "medium",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I54",
+  "subject": "A man lying in shadow at the foot of battlements under a saddle blanket, one arm lifted and pointing the others onward, warriors seen from behind running past",
+  "size": "wide",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I55",
+  "subject": "A huge city gate swinging open from inside at first light, a flood of warriors in silhouette pouring through with raised swords",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I56",
+  "subject": "Close fighting in a brick street at sunrise, warriors seen from behind pressing Persian guards back under arches, shafts of sun through smoke",
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I57",
+  "subject": "Hormuzan, the captive Persian governor, a heavy middle-aged man with a curled black beard, a small gold crown set with red stones and a stiff gold brocade robe, starting up from a bench beside an overturned silver table and staring at the ceiling, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face",
+  "size": "medium",
+  "angle": "low",
+  "light": "dawn",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I58",
+  "subject": "A round brick citadel ringed by warriors seen from behind at distance, archers' slits dark, dust in hard daylight",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "day"
+ },
+ {
+  "id": "I59",
+  "subject": "Hormuzan, the captive Persian governor, a heavy middle-aged man with a curled black beard, a small gold crown set with red stones and a stiff gold brocade robe, on a citadel roof drawing a tall Persian bow at the viewer's left, a full quiver beside him, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face",
+  "size": "medium",
+  "angle": "low",
+  "light": "day",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I60",
+  "subject": "Warriors seen from behind looking up at a citadel parapet, round shields held over their heads, two spent arrows in the ground before them",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I61",
+  "subject": "A tall Persian bow and a quiver of arrows falling onto stone steps, two hands in gold brocade cuffs held out toward a rope, no person visible above the arms",
+  "size": "detail",
+  "angle": "high",
+  "light": "day"
+ },
+ {
+  "id": "I62",
+  "subject": "A small camel caravan crossing a red desert, a crowned captive in a gold robe on one camel and a young rider in white right behind him, both seen from behind",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I63",
+  "subject": "A crowned captive in a gold robe seen from behind, standing small in the middle of a palm-roofed hall, a ring of seated men in silhouette around him",
+  "size": "wide",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I64",
+  "subject": "Hormuzan, the captive Persian governor, a heavy middle-aged man with a curled black beard, a small gold crown set with red stones and a stiff gold brocade robe, speaking with bound hands spread, pale sweating skin, restless wide eyes and a sly uneasy look, nothing noble or serene in his face, a dark blurred shoulder of a listener in the foreground",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior",
+  "permitted_visible_subject": "Hormuzan, the captive Persian governor"
+ },
+ {
+  "id": "I65",
+  "subject": "A tall man in a patched wool cloak in silhouette against a bright doorway, turning toward a young man in white who is seen from behind",
+  "size": "medium",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I66",
+  "subject": "A young man in a white robe seen from behind, one hand held out as he explains, a tall cloaked man in silhouette listening beside a palm-trunk pillar",
+  "size": "medium",
+  "angle": "low",
+  "light": "interior"
+ },
+ {
+  "id": "I67",
+  "subject": "A clenched fist tightening around the hilt of a plain sword against a patched wool cloak, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I68",
+  "subject": "A young man in a white robe seen from behind alone in a shaft of light, head bowed, the hall around him sunk in darkness",
+  "size": "wide",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I69",
+  "subject": "A young man in white seen from behind stepping between a tall cloaked man in silhouette and a kneeling crowned captive in a gold robe, one arm out as a barrier",
+  "size": "wide",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I70",
+  "subject": "The soft shadows of two upright men in plain robes and turbans side by side on a mudbrick wall, broad blurred shapes without any profile, no crown, dust in the light, no person visible",
+  "size": "medium",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I71",
+  "subject": "Rows of seated men in plain robes seen from behind, all turning toward a standing young man in white at distance",
+  "size": "wide",
+  "angle": "over",
+  "light": "interior"
+ },
+ {
+  "id": "I72",
+  "subject": "A leather whip handle and a plain sword on a woven palm mat, a man's shadow falling over both, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I73",
+  "subject": "A young man in white seen from behind hurrying out through a palm-trunk doorway into blinding noon light and an empty lane",
+  "size": "medium",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I74",
+  "subject": "A tall broad warrior in a yellow turban seen from behind at the corner of a sunlit mudbrick lane, a young man in white facing him with his back to the viewer in shadow",
+  "size": "medium",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I75",
+  "subject": "Two men seen from behind, one in a yellow turban and one in white, entering a dark palm-roofed hall together, light flooding in around them",
+  "size": "wide",
+  "angle": "low",
+  "light": "interior"
+ },
+ {
+  "id": "I76",
+  "subject": "A plain straight sword resting almost fully in its worn scabbard, held by one hand under a rough patched brown wool sleeve, the same cloak as in I67, dust floating in one shaft of light, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I77",
+  "subject": "A Persian soldier seen from behind lowering his spear in a reed field while an Arab rider at distance raises an open empty hand",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I78",
+  "subject": "A gold crown lying on a woven palm mat beside a folded plain white robe, soft morning light, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I79",
+  "subject": "Two men in plain robes seen from behind sitting together over a drawing in the sand at dusk, one of them pointing, an oil lamp between them",
+  "size": "medium",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I81",
+  "subject": "A simple drawing of a bird with spread wings traced by a finger in smooth sand, warm low light, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I80",
+  "subject": "An open palm-trunk doorway at sunset seen from inside a dark simple hall, bright empty light on the floor, a man in a plain white robe seen from behind walking free into it",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I82",
+  "subject": "A hand under a brown wool sleeve resting firmly on the wrist of another hand under a white linen sleeve that holds a short dagger lowered, dark brick behind, no person visible",
+  "size": "close",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I83",
+  "subject": "An abandoned Persian throne hall of tall brick arches at dawn, an empty gilded throne under dust, a torn plain curtain, light through a broken wall, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I84",
+  "subject": "A Persian spear and a plain Arab straight sword in its scabbard laid down side by side on a reed bank beside quiet water, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "golden"
+ }
+]

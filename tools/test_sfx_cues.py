@@ -189,6 +189,17 @@ class Density(unittest.TestCase):
         self.assertTrue(any('فراغ' in e for e in errs))
         self.assertTrue(any('المهيب' in e for e in errs))
 
+    def test_mandatory_silence_is_not_a_gap(self):
+        # صمت الجمل المفتاحية مفروض، فلا يرفضه حدّ الفراغ؛ والفراغ حولها يبقى محسوباً
+        import sfx_cues as sc
+        bt = {'b%d' % i: (i * 10.0, i * 10.0 + 9.0) for i in range(60)}
+        spans = [(i * 5.0, i * 5.0 + 5, 'bed', 'boom' if i % 30 == 0 else 'wind', 'c%d' % i)
+                 for i in range(120) if not 20 <= i < 24]                       # فراغ 100–120 ث
+        gap = lambda silent: [e for e in sc.density_errors(spans, bt, sc.RULES_V2, silent) if e.startswith('فراغ')]
+        self.assertTrue(gap(()))
+        self.assertFalse(gap([(100.0, 109.0)]))
+        self.assertTrue(gap([(100.0, 105.0)]))
+
     def test_dense_film_passes(self):
         import sfx_cues as sc
         bt = {'b%d' % i: (i * 10.0, i * 10.0 + 9.0) for i in range(60)}

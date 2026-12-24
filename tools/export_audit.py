@@ -137,7 +137,16 @@ def _uniq(proj: Path, stage: str):
     return _tool("asset_uniqueness_guard.py", proj, "--stage", stage, "--no-log")
 
 
-def common(proj: Path) -> list:
+def _policies_notice(y) -> list:
+    """قبل المونتاج: تغيّر صفحة سياسات أو تعذّر جلبها يُنبَّه إليه ولا يوقفه، والرفع يمنعه (أمر المالك 2026-12-23)."""
+    try:
+        y.check_live_policies()
+    except Exception as e:                               # noqa: BLE001
+        print("::warning::السياسات الحية تحتاج مراجعة قبل الرفع:", e, flush=True)
+    return []
+
+
+def common(proj: Path, uploading: bool = True) -> list:
     """حراس النشر التي لا تحتاج الفيلم."""
     import production_review
     import visual_guard
@@ -156,7 +165,7 @@ def common(proj: Path) -> list:
         ("تميّز الفيلم", lambda: y.check_film_distinct(p, False)),
         ("صيغ الصلاة والترضي", lambda: y.check_honorifics(p)),
         ("تنوّع العناوين", lambda: y.check_title_variety(p)),
-        ("السياسات الحية", y.check_live_policies),
+        ("السياسات الحية", y.check_live_policies if uploading else lambda: _policies_notice(y)),
         ("قائمة التشغيل", lambda: _playlist(proj)),
         ("العنوان والوصف", lambda: _body(proj)),
     ]
@@ -193,6 +202,46 @@ def clips(proj: Path) -> int:
     if bad or miss:
         print("ناقص المقاطع: %d" % len(bad + miss))
     return 3 if bad or miss else 0
+
+
+def missing_files(proj: Path) -> list:
+    """كل ملف تطلبه اللقطات: صورتها، وطبقات خريطتها (الهرمزان 2026-12-23: غياب طبقة سهم أسقط المونتاج في لقطته العشرين)."""
+    out = []
+    for s in rd(proj / "shots.json"):
+        stem = s["file"].rsplit(".", 1)[0]
+        if not any((proj / "images" / (stem + e)).is_file() for e in (".jpg", ".png")):
+            out.append("%s: الصورة %s غائبة" % (s["id"], s["file"]))
+        out += ["%s: طبقة الخريطة %s غائبة" % (s["id"], x["file"]) for x in (s.get("map") or {}).get("layers", [])
+                if x.get("file") and not (proj / x["file"]).is_file()]
+    return out
+
+
+def tv_light(proj: Path) -> list:
+    """سطوع الفيلم وتباينه كما سيخرجان من المونتاج (تعريض كل صورة ثم نظرة فصلها)، بحدود حارس التلفاز نفسها.
+    الهرمزان 2026-12-23: مقاطعه دون الحد، وكان ذلك لا يُعرف إلا على أصل 4K بعد ساعتي تصيير."""
+    import cv2
+    import look
+    import media4k_guard
+    import transitions
+    shots, tl = rd(proj / "shots.json"), {}
+    if (proj / "av_timeline.json").is_file():
+        tl = {x["id"]: x["end"] - x["start"] for x in rd(proj / "av_timeline.json")["shots"]}
+    paths = []
+    for s in shots:
+        c, stem = proj / "clips" / (s["id"] + ".mp4"), s["file"].rsplit(".", 1)[0]
+        paths.append(c if s.get("kind") == "live" and c.is_file() else
+                     next((q for e in (".jpg", ".png") if (q := proj / "images" / (stem + e)).is_file()), None))
+    if None in paths:
+        return []                                        # الغائب يسمّيه missing_files
+    secs = transitions.sections_of(shots, rd(proj / "sections.json"))
+    luts = look.exposures(paths, [s["file"] for s in shots])
+    looks, out = {k: look.Look(k, (480, 270)) for k in set(secs)}, []
+    for s, p, sec, lut in zip(shots, paths, secs, luts):
+        fr = look.sample(p)
+        if len(fr):
+            g = cv2.cvtColor(look.Exposed(looks[sec], lut)(fr[len(fr) // 2]), cv2.COLOR_RGB2GRAY) / 255.0
+            out += [(float(g.mean()), float(g.std()))] * max(1, round(tl.get(s["id"], 4)))
+    return media4k_guard.evaluate_luma(out)
 
 
 def report(steps) -> int:
@@ -238,12 +287,15 @@ def before(proj: Path) -> int:
             return []
         return bad
 
-    rc = report(common(proj) + [("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
+    rc = report(common(proj, uploading=False) + [("ملفات اللقطات والخرائط حاضرة", lambda: missing_files(proj)), ("سطوع الفيلم وتباينه على التلفاز", lambda: tv_light(proj)),
+                                ("المقاطع هي المقبولة بالعين", accepted), ("سجل الحركة والبصمة والمدة على زمن الصوت", planned),
                                 ("تكرار الأوصاف والمشاهد", lambda: _uniq(proj, "prompts")),
                                 ("تكرار الصور", lambda: _uniq(proj, "images")),
                                 ("رجوع المشهد إلى أوله في مسودة الفيلم", draft)])
     print("ما لا يُقاس إلا على الفيلم المكتمل: ترميز 4K وصوته، والمشاهدة الآلية للسياسات والافتتاحية، وتكرار الإطارات، "
-          "ومراجعة العين (%s)، وعدد رفعات القناة في 24 ساعة." % "، ".join(REVIEWS_AFTER))
+          "ومراجعة العين (%s)." % "، ".join(REVIEWS_AFTER))
+    import upload_window
+    print(upload_window.line(*upload_window.for_project(str(proj))))
     return rc
 
 
@@ -303,7 +355,9 @@ def after(proj: Path, film: Path) -> int:
         pr.check_export(proj, film, r, pr.preflight(proj)["channel_id"])
         return []
 
-    return report(common(proj) + [("تقرير التصدير وكل ما يتفرع عنه", export),
+    import late_findings
+    return report(common(proj) + [("ملاحظات المونتاج المتأخرة", lambda: late_findings.open_findings(proj)),
+                                  ("تقرير التصدير وكل ما يتفرع عنه", export),
                                   ("البصمة على مدة الفيلم", lambda: y.check_fingerprint(str(proj), y.shape(str(film))[2]) or [])])
 
 

@@ -1,5 +1,5 @@
 {
- "note": "فئات توسيع 2026-12-19 (ops/research/sfx-expansion-2026-12-19.md). لكل فئة: عبارات بحث في Freesound برخصة CC0 وحدها، والأصناف المتوقّعة من AudioSet التي يجب أن يسمعها المصنّف، وحدود المدّة، والعدد المطلوب. impact وwhoosh وrumble مولَّدة برمجياً (tools/sfx_synth.py library) فليست هنا. توسيع 2026-12-21 (أمر المالك: أرشيف ضخم ومؤثرات مهيبة): فئات المعارك والمهابة بعدد 12 لكل فئة، لأن حزم Sonniss ترفض التنزيل الآلي من خوادم GitHub (403).",
+ "note": "فئات توسيع 2026-12-19 (ops/research/sfx-expansion-2026-12-19.md). لكل فئة: عبارات بحث في Freesound برخصة CC0 وحدها، والأصناف المتوقّعة من AudioSet التي يجب أن يسمعها المصنّف، وحدود المدّة، والعدد المطلوب. impact وwhoosh وrumble مولَّدة برمجياً (tools/sfx_synth.py library) فليست هنا. توسيع 2026-12-21 (أمر المالك: أرشيف ضخم ومؤثرات مهيبة): فئات المعارك والمهابة بعدد 12 لكل فئة، لأن حزم Sonniss ترفض التنزيل الآلي من خوادم GitHub (403). توسيع 2026-12-23 (أمر المالك: زيادة الكمية والجودة، وكل مؤثر في مكانه): لكل فئة sound هو الصوت الواحد الذي تحمله (tools/sfx_sounds.py) ويجب أن يسمعه المصنّف، والعدد want يُحسب من المقبول وحده.",
  "want": 4,
  "categories": {
   "thunder": {
@@ -13,7 +13,8 @@
    ],
    "min_s": 4,
    "max_s": 60,
-   "want": 8
+   "want": 8,
+   "sound": "رعد_بعيد"
   },
   "rain": {
    "q": [
@@ -27,7 +28,8 @@
    ],
    "min_s": 10,
    "max_s": 120,
-   "want": 8
+   "want": 8,
+   "sound": "مطر"
   },
   "sandstorm": {
    "q": [
@@ -40,7 +42,9 @@
     "Rustle"
    ],
    "min_s": 10,
-   "max_s": 120
+   "max_s": 120,
+   "sound": "عاصفة_رمل",
+   "want": 4
   },
   "heartbeat": {
    "q": [
@@ -51,12 +55,15 @@
     "Heart sounds, heartbeat"
    ],
    "min_s": 3,
-   "max_s": 60
+   "max_s": 60,
+   "sound": "نبض"
   },
   "chains": {
    "q": [
-    "chains rattle metal",
-    "shackles chain drag"
+    "chains rattle",
+    "shackles chain drag",
+    "iron chain movement",
+    "chain rattling metal"
    ],
    "expect": [
     "Chink, clink",
@@ -66,7 +73,8 @@
    ],
    "min_s": 1,
    "max_s": 30,
-   "want": 8
+   "want": 8,
+   "sound": "سلاسل"
   },
   "gate": {
    "q": [
@@ -81,7 +89,8 @@
    ],
    "min_s": 1,
    "max_s": 30,
-   "want": 8
+   "want": 8,
+   "sound": "باب_خشب"
   },
   "collapse": {
    "q": [
@@ -97,7 +106,8 @@
    ],
    "min_s": 1,
    "max_s": 30,
-   "want": 8
+   "want": 8,
+   "sound": "انهيار_صخر"
   },
   "debris": {
    "q": [
@@ -116,15 +126,16 @@
    ],
    "min_s": 1,
    "max_s": 30,
-   "want": 8
+   "want": 8,
+   "sound": "حصى_متساقط"
   },
   "catapult": {
    "q": [
-    "trebuchet release wood",
-    "catapult launch wooden",
-    "wooden lever creak release",
-    "medieval siege engine wood",
-    "rope release wood thud"
+    "trebuchet",
+    "catapult",
+    "siege engine",
+    "heavy wooden mechanism",
+    "wooden lever creak"
    ],
    "expect": [
     "Wood",
@@ -138,7 +149,8 @@
    ],
    "min_s": 1,
    "max_s": 20,
-   "want": 8
+   "want": 8,
+   "sound": "منجنيق"
   },
   "ram": {
    "q": [
@@ -154,12 +166,16 @@
    ],
    "min_s": 1,
    "max_s": 20,
-   "want": 8
+   "want": 8,
+   "sound": "دك_باب"
   },
   "bowstring": {
    "q": [
-    "bow string release arrow",
-    "longbow shot"
+    "bow release",
+    "bow shot",
+    "longbow",
+    "archery shot",
+    "bow string twang"
    ],
    "expect": [
     "Bow and arrow",
@@ -169,12 +185,16 @@
    ],
    "min_s": 0.5,
    "max_s": 15,
-   "want": 8
+   "want": 8,
+   "sound": "وتر_قوس"
   },
   "shield": {
    "q": [
-    "wooden shield hit sword",
-    "shield impact block"
+    "shield hit",
+    "shield block",
+    "shield bash",
+    "sword hits wooden shield",
+    "wood shield impact"
    ],
    "expect": [
     "Thump, thud",
@@ -185,25 +205,35 @@
    ],
    "min_s": 0.5,
    "max_s": 15,
-   "want": 8
+   "want": 8,
+   "sound": "ضربة_ترس"
   },
   "cloth": {
    "q": [
+    "clothes rustle",
+    "cloth movement foley",
+    "fabric rustle",
+    "cloak movement",
+    "clothing foley movement",
     "cloth robe movement",
-    "fabric flutter rustle"
+    "dress rustle"
    ],
    "expect": [
     "Rustle",
     "Flap",
     "Clothing"
    ],
-   "min_s": 1,
-   "max_s": 30
+   "min_s": 0.5,
+   "max_s": 30,
+   "sound": "حفيف_ثوب",
+   "want": 8
   },
   "page": {
    "q": [
-    "old book page turn",
-    "parchment paper handling"
+    "page turn",
+    "old book page",
+    "parchment paper",
+    "turning pages book"
    ],
    "expect": [
     "Rustle",
@@ -213,12 +243,15 @@
     "Tearing"
    ],
    "min_s": 0.5,
-   "max_s": 20
+   "max_s": 20,
+   "sound": "تقليب_صفحات"
   },
   "quill": {
    "q": [
-    "quill pen writing paper",
-    "pen scratching parchment"
+    "quill writing",
+    "feather pen writing",
+    "pen scratching paper",
+    "writing on parchment"
    ],
    "expect": [
     "Writing",
@@ -228,7 +261,8 @@
     "Sanding"
    ],
    "min_s": 1,
-   "max_s": 30
+   "max_s": 30,
+   "sound": "كتابة_ريشة"
   },
   "eagle": {
    "q": [
@@ -242,7 +276,8 @@
     "Eagle"
    ],
    "min_s": 1,
-   "max_s": 20
+   "max_s": 20,
+   "sound": "صيحة_جارح"
   },
   "raven": {
    "q": [
@@ -255,12 +290,16 @@
     "Bird"
    ],
    "min_s": 1,
-   "max_s": 20
+   "max_s": 20,
+   "sound": "نعيق"
   },
   "dogs": {
    "q": [
     "dogs barking distance night",
-    "guard dog bark far"
+    "guard dog bark far",
+    "dog barking distant",
+    "dog bark far away night",
+    "village dogs barking"
    ],
    "expect": [
     "Dog",
@@ -268,7 +307,8 @@
     "Bow-wow"
    ],
    "min_s": 1,
-   "max_s": 30
+   "max_s": 30,
+   "sound": "نباح_بعيد"
   },
   "river": {
    "q": [
@@ -283,7 +323,8 @@
     "Pour"
    ],
    "min_s": 10,
-   "max_s": 120
+   "max_s": 120,
+   "sound": "جريان_نهر"
   },
   "torch": {
    "q": [
@@ -297,7 +338,8 @@
     "Burning"
    ],
    "min_s": 5,
-   "max_s": 60
+   "max_s": 60,
+   "sound": "نار_موقدة"
   },
   "birds": {
    "q": [
@@ -310,7 +352,8 @@
     "Chirp, tweet"
    ],
    "min_s": 10,
-   "max_s": 120
+   "max_s": 120,
+   "sound": "عصافير_فجر"
   },
   "boom": {
    "q": [
@@ -330,7 +373,8 @@
    ],
    "min_s": 1,
    "max_s": 15,
-   "want": 12
+   "want": 12,
+   "sound": "دوي"
   },
   "impact": {
    "q": [
@@ -349,7 +393,8 @@
    ],
    "min_s": 0.3,
    "max_s": 8,
-   "want": 12
+   "want": 12,
+   "sound": "ارتطام_عميق"
   },
   "whoosh": {
    "q": [
@@ -365,7 +410,8 @@
    ],
    "min_s": 0.3,
    "max_s": 6,
-   "want": 12
+   "want": 12,
+   "sound": "حفيف_سريع"
   },
   "rumble": {
    "q": [
@@ -382,14 +428,15 @@
    ],
    "min_s": 3,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "هدير_أرض"
   },
   "wind": {
    "q": [
-    "wind howling desert",
     "strong wind gusts",
-    "wind mountain cold",
-    "wind ambience loop"
+    "wind howling",
+    "storm wind mountain",
+    "wind mountain cold"
    ],
    "expect": [
     "Wind",
@@ -398,14 +445,14 @@
    ],
    "min_s": 5,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "ريح_قوية"
   },
   "fire": {
    "q": [
     "campfire crackle",
     "fire burning wood",
-    "large fire roar",
-    "torch fire burning"
+    "bonfire crackling"
    ],
    "expect": [
     "Fire",
@@ -414,7 +461,8 @@
    ],
    "min_s": 4,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "نار_موقدة"
   },
   "swords": {
    "q": [
@@ -432,7 +480,8 @@
    ],
    "min_s": 0.3,
    "max_s": 10,
-   "want": 12
+   "want": 12,
+   "sound": "صليل"
   },
   "sworddraw": {
    "q": [
@@ -449,14 +498,14 @@
    ],
    "min_s": 0.3,
    "max_s": 5,
-   "want": 12
+   "want": 12,
+   "sound": "استلال"
   },
   "hooves": {
    "q": [
-    "horse hooves gallop",
-    "horse galloping dirt",
     "horse trot ground",
-    "cavalry galloping"
+    "horse walk hooves dirt",
+    "horse walking gravel"
    ],
    "expect": [
     "Clip-clop",
@@ -465,13 +514,14 @@
    ],
    "min_s": 2,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "خبب"
   },
   "horses": {
    "q": [
     "horse neigh",
     "horse whinny",
-    "horses snort neigh"
+    "stallion neigh"
    ],
    "expect": [
     "Horse",
@@ -481,14 +531,15 @@
    ],
    "min_s": 1,
    "max_s": 15,
-   "want": 12
+   "want": 12,
+   "sound": "صهيل"
   },
   "crowd": {
    "q": [
-    "crowd shouting angry",
+    "men shouting angry crowd",
     "army shout battle cry",
     "crowd roar men",
-    "crowd murmur outdoor"
+    "warriors yell charge"
    ],
    "expect": [
     "Crowd",
@@ -500,7 +551,8 @@
    ],
    "min_s": 3,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "صياح_رجال"
   },
   "battle": {
    "q": [
@@ -519,7 +571,8 @@
    ],
    "min_s": 5,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "التحام"
   },
   "arrows": {
    "q": [
@@ -535,7 +588,8 @@
    ],
    "min_s": 0.3,
    "max_s": 8,
-   "want": 12
+   "want": 12,
+   "sound": "سهم_عابر"
   },
   "marching": {
    "q": [
@@ -551,13 +605,14 @@
    ],
    "min_s": 4,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "مسير_جماعة"
   },
   "footsteps": {
    "q": [
     "footsteps gravel",
-    "footsteps sand",
-    "footsteps stone"
+    "footsteps dirt path walking",
+    "footsteps rocky ground"
    ],
    "expect": [
     "Walk, footsteps",
@@ -566,13 +621,20 @@
    ],
    "min_s": 2,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "خطو_حصى"
   },
   "armor": {
    "q": [
-    "chainmail armor movement",
-    "armor rattle metal",
-    "chain mail jingle"
+    "chainmail",
+    "armor movement",
+    "armour rattle",
+    "chain mail jingle",
+    "knight armor walk",
+    "metal armor foley",
+    "chainmail shirt",
+    "armor foley",
+    "armour footsteps"
    ],
    "expect": [
     "Chink, clink",
@@ -582,14 +644,19 @@
    ],
    "min_s": 1,
    "max_s": 20,
-   "want": 12
+   "want": 12,
+   "sound": "قعقعة_دروع"
   },
   "spear": {
    "q": [
     "spear thrust whoosh",
     "wooden staff impact",
     "spear hit wood",
-    "pole swing whoosh"
+    "pole swing whoosh",
+    "staff hit",
+    "spear impact",
+    "javelin throw",
+    "pole whoosh"
    ],
    "expect": [
     "Whoosh, swoosh, swish",
@@ -599,13 +666,15 @@
    ],
    "min_s": 0.3,
    "max_s": 8,
-   "want": 12
+   "want": 12,
+   "sound": "رمح"
   },
   "desert": {
    "q": [
     "desert wind ambience",
     "sand wind blowing",
-    "dry desert ambience"
+    "dry desert ambience",
+    "sahara wind"
    ],
    "expect": [
     "Wind",
@@ -614,7 +683,8 @@
    ],
    "min_s": 5,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "ريح_صحراء"
   },
   "sea": {
    "q": [
@@ -630,13 +700,14 @@
    ],
    "min_s": 5,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "موج"
   },
   "night": {
    "q": [
     "night crickets ambience",
-    "night desert insects",
-    "night ambience quiet"
+    "night insects field recording",
+    "crickets quiet night"
    ],
    "expect": [
     "Insect",
@@ -645,7 +716,8 @@
    ],
    "min_s": 5,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "ليل_صراصير"
   },
   "tent": {
    "q": [
@@ -659,13 +731,16 @@
    ],
    "min_s": 3,
    "max_s": 30,
-   "want": 12
+   "want": 12,
+   "sound": "خفق_خيمة"
   },
   "leather": {
    "q": [
     "leather creak",
     "leather saddle creak",
-    "leather movement"
+    "leather movement",
+    "leather squeak",
+    "saddle"
    ],
    "expect": [
     "Creak",
@@ -674,7 +749,8 @@
    ],
    "min_s": 0.5,
    "max_s": 15,
-   "want": 12
+   "want": 12,
+   "sound": "جلد_سرج"
   },
   "camels": {
    "q": [
@@ -688,7 +764,8 @@
    ],
    "min_s": 1,
    "max_s": 20,
-   "want": 12
+   "want": 12,
+   "sound": "رغاء_إبل"
   },
   "sigh": {
    "q": [
@@ -704,14 +781,15 @@
    ],
    "min_s": 0.5,
    "max_s": 8,
-   "want": 10
+   "want": 10,
+   "sound": "تنهد"
   },
   "groan": {
    "q": [
     "man groan pain",
-    "male groan hurt",
-    "wounded man groan",
-    "man moan pain"
+    "male groan",
+    "man hurt grunt",
+    "male pain moan"
    ],
    "expect": [
     "Groan",
@@ -721,7 +799,8 @@
    ],
    "min_s": 0.5,
    "max_s": 10,
-   "want": 10
+   "want": 10,
+   "sound": "أنين"
   },
   "sob": {
    "q": [
@@ -736,7 +815,463 @@
    ],
    "min_s": 1,
    "max_s": 20,
+   "want": 6,
+   "sound": "نشيج"
+  },
+  "murmur": {
+   "q": [
+    "walla crowd murmur",
+    "men murmur walla",
+    "crowd murmur outdoor",
+    "murmuring people hall",
+    "hubbub crowd",
+    "crowd walla medieval"
+   ],
+   "sound": "همهمة_جموع",
+   "min_s": 8,
+   "max_s": 180,
+   "want": 8
+  },
+  "gallop": {
+   "q": [
+    "horses gallop herd",
+    "cavalry gallop",
+    "horse galloping dirt",
+    "horses galloping pass by"
+   ],
+   "sound": "عدو_خيل",
+   "min_s": 3,
+   "max_s": 90,
+   "want": 8
+  },
+  "horsepass": {
+   "q": [
+    "horse pass by gallop",
+    "horses passing",
+    "rider pass by horse"
+   ],
+   "sound": "خيل_عابرة",
+   "min_s": 2,
+   "max_s": 60,
    "want": 6
+  },
+  "fortgate": {
+   "q": [
+    "castle gate",
+    "heavy wooden gate open",
+    "large wooden door creak",
+    "medieval gate",
+    "iron gate heavy open",
+    "old barn door heavy"
+   ],
+   "sound": "بوابة_حصن",
+   "min_s": 2,
+   "max_s": 40,
+   "want": 8
+  },
+  "softwind": {
+   "q": [
+    "gentle wind",
+    "light breeze ambience",
+    "soft wind grass",
+    "quiet wind field"
+   ],
+   "sound": "ريح_خفيفة",
+   "min_s": 10,
+   "max_s": 180,
+   "want": 8
+  },
+  "swim": {
+   "q": [
+    "swimming water",
+    "swimming strokes",
+    "person swimming lake",
+    "water splashing swimming"
+   ],
+   "sound": "سباحة",
+   "min_s": 3,
+   "max_s": 120,
+   "want": 8
+  },
+  "wade": {
+   "q": [
+    "wading water",
+    "walking in water",
+    "footsteps in water",
+    "footsteps shallow stream"
+   ],
+   "sound": "خوض_ماء",
+   "min_s": 3,
+   "max_s": 90,
+   "want": 8
+  },
+  "cavedrip": {
+   "q": [
+    "cave water drip",
+    "dripping water cave",
+    "tunnel water dripping",
+    "cave ambience"
+   ],
+   "sound": "قطرات_نفق",
+   "min_s": 6,
+   "max_s": 180,
+   "want": 8
+  },
+  "underwater": {
+   "q": [
+    "underwater ambience",
+    "underwater bubbles",
+    "diving underwater",
+    "submerge water"
+   ],
+   "sound": "غمر_تحت_الماء",
+   "min_s": 4,
+   "max_s": 120,
+   "want": 6
+  },
+  "splash": {
+   "q": [
+    "splash into water",
+    "jump into water",
+    "body splash water"
+   ],
+   "sound": "خوض_ماء",
+   "min_s": 1,
+   "max_s": 20,
+   "want": 6
+  },
+  "volley": {
+   "q": [
+    "arrows volley",
+    "many arrows",
+    "arrow barrage",
+    "arrows flying"
+   ],
+   "sound": "رشقة_سهام",
+   "min_s": 1,
+   "max_s": 30,
+   "want": 6
+  },
+  "arrowhit": {
+   "q": [
+    "arrow impact",
+    "arrow hit wood",
+    "arrow hits target",
+    "arrow thud"
+   ],
+   "sound": "وقع_سهم",
+   "min_s": 0.3,
+   "max_s": 15,
+   "want": 8
+  },
+  "bodyhit": {
+   "q": [
+    "body hit punch",
+    "punch impact body",
+    "body blow hit"
+   ],
+   "sound": "لكم_جسد",
+   "min_s": 0.3,
+   "max_s": 10,
+   "want": 8
+  },
+  "bodyfall": {
+   "q": [
+    "body fall",
+    "body fall dirt",
+    "falling body ground",
+    "body drop thud"
+   ],
+   "sound": "سقوط_جسد",
+   "min_s": 0.5,
+   "max_s": 12,
+   "want": 8
+  },
+  "stonehit": {
+   "q": [
+    "stone impact",
+    "rock hit rock",
+    "heavy stone drop",
+    "boulder impact"
+   ],
+   "sound": "ارتطام_حجر",
+   "min_s": 0.5,
+   "max_s": 20,
+   "want": 8
+  },
+  "woodhit": {
+   "q": [
+    "wood impact heavy",
+    "wooden hit",
+    "log drop thud",
+    "wood thud"
+   ],
+   "sound": "ارتطام_خشب",
+   "min_s": 0.3,
+   "max_s": 15,
+   "want": 8
+  },
+  "stonestep": {
+   "q": [
+    "footsteps stone floor",
+    "footsteps on stone",
+    "footsteps stairs stone",
+    "footsteps castle"
+   ],
+   "sound": "خطو_حجر",
+   "min_s": 3,
+   "max_s": 60,
+   "want": 8
+  },
+  "sandstep": {
+   "q": [
+    "footsteps sand",
+    "walking on sand",
+    "footsteps dry sand"
+   ],
+   "sound": "خطو_رمل",
+   "min_s": 3,
+   "max_s": 60,
+   "want": 8
+  },
+  "crowdmarch": {
+   "q": [
+    "soldiers marching gravel",
+    "many footsteps",
+    "group walking gravel",
+    "army marching"
+   ],
+   "sound": "مسير_جماعة",
+   "min_s": 4,
+   "max_s": 90,
+   "want": 8
+  },
+  "bigfire": {
+   "q": [
+    "large fire roar",
+    "house fire burning",
+    "big bonfire roar",
+    "wildfire burning"
+   ],
+   "sound": "نار_عظيمة",
+   "min_s": 6,
+   "max_s": 120,
+   "want": 6
+  },
+  "millstone": {
+   "q": [
+    "millstone",
+    "stone grinding",
+    "stone mill grinding",
+    "grinding stone"
+   ],
+   "sound": "رحى",
+   "min_s": 3,
+   "max_s": 90,
+   "want": 6
+  },
+  "rope": {
+   "q": [
+    "rope creak",
+    "rope stretch",
+    "rope tension",
+    "tying rope"
+   ],
+   "sound": "حبل_مشدود",
+   "min_s": 1,
+   "max_s": 40,
+   "want": 6
+  },
+  "digging": {
+   "q": [
+    "digging dirt shovel",
+    "digging soil",
+    "shovel dig earth"
+   ],
+   "sound": "حفر_تراب",
+   "min_s": 2,
+   "max_s": 60,
+   "want": 6
+  },
+  "wildnight": {
+   "q": [
+    "night nature ambience",
+    "night desert ambience",
+    "owl night forest quiet"
+   ],
+   "sound": "ليل_بري",
+   "min_s": 10,
+   "max_s": 180,
+   "want": 6
+  },
+  "closethunder": {
+   "q": [
+    "thunder crack close",
+    "thunderclap",
+    "lightning strike thunder"
+   ],
+   "sound": "رعد_قريب",
+   "min_s": 3,
+   "max_s": 60,
+   "want": 6
+  },
+  "swordscrape": {
+   "q": [
+    "sword scrape",
+    "blade scraping blade",
+    "metal blade slide"
+   ],
+   "sound": "احتكاك_نصال",
+   "min_s": 0.5,
+   "max_s": 15,
+   "want": 6
+  },
+  "flag": {
+   "q": [
+    "flag flapping wind",
+    "banner flapping",
+    "flag wind flutter",
+    "large flag waving"
+   ],
+   "expect": [
+    "Flap",
+    "Rustle",
+    "Wind"
+   ],
+   "min_s": 2,
+   "max_s": 40,
+   "want": 8,
+   "sound": "خفق_راية"
+  },
+  "lion": {
+   "q": [
+    "lion growl",
+    "lion roar",
+    "lion purr growl low",
+    "big cat growl"
+   ],
+   "expect": [
+    "Roar",
+    "Growling",
+    "Roaring cats (lions, tigers)"
+   ],
+   "min_s": 1,
+   "max_s": 40,
+   "sound": "زمجرة_أسد",
+   "want": 4
+  },
+  "wings": {
+   "q": [
+    "pigeon wings flap",
+    "dove take off wings",
+    "bird wings flapping"
+   ],
+   "expect": [
+    "Bird flight, flapping wings",
+    "Pigeon, dove",
+    "Flap"
+   ],
+   "min_s": 0.5,
+   "max_s": 20,
+   "sound": "رفرفة_طائر",
+   "want": 3
+  },
+  "wolf": {
+   "q": [
+    "wolf growl",
+    "wolf snarl",
+    "wolf growling close"
+   ],
+   "expect": [
+    "Growling",
+    "Canidae, dogs, wolves"
+   ],
+   "min_s": 1,
+   "max_s": 30,
+   "sound": "زمجرة_ذئب",
+   "want": 3
+  },
+  "wolfhowl": {
+   "q": [
+    "wolf howl",
+    "lone wolf howling"
+   ],
+   "expect": [
+    "Howl",
+    "Canidae, dogs, wolves"
+   ],
+   "min_s": 1.5,
+   "max_s": 30,
+   "sound": "عواء_ذئب",
+   "want": 2
+  },
+  "sheep": {
+   "q": [
+    "sheep bleating",
+    "flock of sheep",
+    "sheep bells herd bleat"
+   ],
+   "expect": [
+    "Sheep",
+    "Bleat"
+   ],
+   "min_s": 1,
+   "max_s": 60,
+   "sound": "ثغاء_غنم",
+   "want": 3
+  },
+  "shipcreak": {
+   "q": [
+    "wooden ship creak",
+    "ship hull creaking",
+    "old wood creaking boat"
+   ],
+   "expect": [
+    "Creak",
+    "Squeak"
+   ],
+   "min_s": 1.5,
+   "max_s": 60,
+   "sound": "صرير_سفينة",
+   "want": 3
   }
- }
+ },
+ "first": [
+  "murmur",
+  "fortgate",
+  "swim",
+  "wade",
+  "cavedrip",
+  "underwater",
+  "armor",
+  "shield",
+  "chains",
+  "rope",
+  "crowd",
+  "swords",
+  "bowstring",
+  "volley",
+  "arrowhit",
+  "softwind",
+  "desert",
+  "wind",
+  "bodyfall",
+  "bodyhit",
+  "sandstep",
+  "stonestep",
+  "gallop",
+  "crowdmarch",
+  "page",
+  "groan",
+  "bigfire",
+  "stonehit",
+  "woodhit",
+  "splash"
+ ],
+ "only": [
+  "wolf",
+  "wolfhowl",
+  "sheep",
+  "shipcreak"
+ ]
 }

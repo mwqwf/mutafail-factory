@@ -1,0 +1,48 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "لا بأس"
+   ],
+   "source_asset": "images/I06.jpg",
+   "concept": "الهرمزان أسير بتاج ذهبي وثياب ديباج، وجهه ظاهر خائف متعرق، ويداه مقيدتان، ونصل سيف يعبر المقدمة قريبا من عنقه",
+   "evidence": [
+    "وجه خصم منفعل (ذات السلاسل وجرجة والخندق)",
+    "تاج ذهبي على ظلام: تباين لوني لم يتكرر في آخر الأفلام",
+    "كلمتان هما عقدة القصة"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I06.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Close view of the captive Persian governor on the right, gold crown with red stones, gold brocade robe, bound hands, sweating, eyes wide with fear, looking at a bright straight sword blade that crosses the left foreground, only a hand and a wool sleeve holding it. Dark palm-roofed hall, one hard shaft of light. Put this exact Arabic text on one line at the upper left: «لا بأس». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "من يشهد له؟"
+   ],
+   "source_asset": "images/I69.jpg",
+   "concept": "رجل بثوب أبيض من ظهره يفتح ذراعه حاجزا بين رجل طويل بعباءة صوف يمسك سيفا من ظهره وأسير متوج راكع خائف",
+   "evidence": [
+    "مواجهة بثلاثة أطراف تفهم في ثانية",
+    "المفارقة في العنوان"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I69.jpg, make a YouTube thumbnail, 1920x1080, 16:9. A young man in a white robe seen from behind in the centre with one arm flung out as a barrier; on the left a tall man in a patched wool cloak seen from behind with a drawn straight sword; on the right the crowned Persian captive kneeling, face visible and terrified. Shaft of light, dust. Put this exact Arabic text on one line at the top: «من يشهد له؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "خطوة واحدة"
+   ],
+   "source_asset": "images/I42.jpg",
+   "concept": "رجل مبتل بثوب أبيض من ظهره في الظلام يقبض على خنجر، وأمامه قاعة مضيئة يجلس فيها الهرمزان بتاجه يشرب ولا يراه",
+   "evidence": [
+    "توتر التسلل",
+    "ظلام أزرق أمام ضوء ذهبي",
+    "رجل في فعل واحد واضح"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I42.jpg, make a YouTube thumbnail, 1920x1080, 16:9. In the dark blue left foreground a broad-shouldered bearded man with short hair, seen from behind and cropped at the waist, in a plain loose rough wool tunic with a leather belt (no cloak, no flowing or draped cloth), grips a short dagger low; one step beyond him, through a bright golden doorway, the crowned Persian governor sits drinking from a silver cup, unaware. Strong blue against gold contrast. Put this exact Arabic text on one line at the upper left: «خطوة واحدة». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  }
+ ]
+}

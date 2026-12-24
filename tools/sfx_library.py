@@ -64,11 +64,38 @@ def harsh_share(x: np.ndarray) -> float:
     return float(band / tot) if tot else 0.0
 
 
+ONSET_AT = 0.5            # بداية الضربة: أوّل بلوغٍ لنصف ذروة الملفّ
+
+
+def onsets(x: np.ndarray, top: int = 6, gap: float = 0.9) -> list[float]:
+    """لحظات الضربات داخل الملفّ (ث). خيبر 2026-12-22: ملفّاتٌ تبدأ ضربتها بعد 1–8 ثوانٍ، والمصيِّر يأخذ أوّل
+    1.6 ث من الملفّ، فلم تُسمع الضربة أصلاً أو جاءت متأخرة عن كلمتها. الآن تُقاس ويُحاذيها المصيِّر على الكلمة."""
+    h = SR // 100
+    if len(x) < h:
+        return [0.0]
+    e = np.sqrt(np.mean(x[:len(x) // h * h].reshape(-1, h) ** 2, axis=1))
+    e = np.convolve(e, np.ones(3) / 3, mode='same')
+    thr, out, i = ONSET_AT * float(e.max()), [], 0
+    if thr <= 1e-6:
+        return [0.0]
+    while i < len(e) and len(out) < top:
+        if e[i] >= thr:
+            j = i                                             # رجوعٌ إلى أوّل صعود الضربة
+            while j > 0 and i - j < 15 and e[j - 1] < e[j]:
+                j -= 1
+            out.append(round(j / 100.0, 2))
+            i += int(gap * 100)
+        else:
+            i += 1
+    return out or [0.0]
+
+
 def measure(path: str) -> dict:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import tonal_gate
     lufs, peak = loudness(path)
-    hs = harsh_share(pcm(path))
+    x = pcm(path)
+    hs = harsh_share(x)
     tonal, _why = tonal_gate.verdict(path)
     status, eq = 'ok', None
     if hs > HARSH_MAX:
@@ -83,13 +110,16 @@ def measure(path: str) -> dict:
     gain = float(np.clip(REF_LUFS - lufs_eq, -24.0, 24.0))
     return {'file': os.path.basename(path), 'category': os.path.basename(path).rsplit('_', 1)[0],
             'lufs': round(lufs, 1), 'peak_dbfs': round(peak, 1), 'harsh_2_6k': round(hs, 2), 'tonal': bool(tonal),
-            'clipped_source': peak > -0.1, 'status': status, 'eq': eq, 'gain_db': round(gain, 1)}
+            'clipped_source': peak > -0.1, 'status': status, 'eq': eq, 'gain_db': round(gain, 1),
+            'dur': round(len(x) / SR, 2), 'onsets': onsets(x)}
 
 
 def build() -> dict:
     out = {'ref_lufs': REF_LUFS, 'files': {}}
-    for p in sorted(glob.glob(os.path.join(SFX, '*.ogg'))):
-        m = measure(p)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
+        rows = list(ex.map(measure, sorted(glob.glob(os.path.join(SFX, '*.ogg')))))
+    for m in rows:
         out['files'][m['file']] = m
         print('%-18s %-6s %6.1f LUFS  ذروة %5.1f  حدّة %.2f  %s' % (m['file'], m['status'], m['lufs'], m['peak_dbfs'], m['harsh_2_6k'],
                                                                'نغمي!' if m['tonal'] else ''))
@@ -104,7 +134,8 @@ def load() -> dict:
 def check() -> int:
     lic = open(os.path.join(SFX, 'LICENSES.md'), encoding='utf-8').read()
     man = load()['files'] if os.path.exists(MANIFEST) else {}
-    errs = []
+    import sfx_sounds
+    errs = sfx_sounds.check(SFX)
     for p in sorted(glob.glob(os.path.join(SFX, '*.ogg'))):
         b = os.path.basename(p)
         if '| %s |' % b not in lic:
@@ -118,4 +149,5 @@ def check() -> int:
 
 if __name__ == '__main__':
     cmd = (sys.argv[1:] or ['check'])[0]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     sys.exit(0 if cmd == 'build' and build() else check())

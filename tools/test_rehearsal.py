@@ -34,6 +34,38 @@ class T(unittest.TestCase):
         self.assertEqual(export_audit.clips(self.p), 3)
         self.assertEqual([x.name for x in (self.p / "clips").iterdir()], ["S1.mp4"])
 
+    def test_fill_makes_missing_fingerprint_cards(self):
+        w(self.p / "shots.json", [])
+        w(self.p / "motion_classes.json", {"shots": []})
+        w(self.p / "shotlist.json", [])
+        w(self.p / "fingerprint.json", {"source_cards": [{"asset": "cards/c1.png"}, {"asset": ""}]})
+        self.assertEqual(rehearsal.fill(self.p), 0)
+        self.assertTrue((self.p / "cards/c1.png").is_file())
+        self.assertEqual(json.loads((self.p / rehearsal.MARK).read_text())["cards"], ["cards/c1.png"])
+
+    def test_fill_makes_missing_map_layers(self):
+        w(self.p / "shots.json", [{"id": "S1", "kind": "map", "file": "M1.jpg", "map": {"layers": [{"file": "map/a.png", "tail": [100, 900]}]}}])
+        w(self.p / "motion_classes.json", {"shots": [{"id": "S1"}]})
+        w(self.p / "shotlist.json", [])
+        self.assertEqual(len(export_audit.missing_files(self.p)), 2)
+        self.assertEqual(rehearsal.fill(self.p), 0)
+        self.assertEqual(export_audit.missing_files(self.p), [])
+
+    def test_moved_map_label_keeps_rehearsal_other_change_does_not(self):
+        def shots(x, word="a"):
+            return [{"id": "S1", "map": {"labels": [{"text": "t", "x": x, "word": word}]}}]
+        w(self.p / "blocks.json", [])
+        w(self.p / "shots.json", shots(1))
+        rec = self.p / "ok.json"
+        w(rec, {"content": rehearsal.content_key(self.p)})
+        self.assertEqual(rehearsal.matches(self.p, rec), 0)
+        w(self.p / "shots.json", shots(9))
+        self.assertEqual(rehearsal.matches(self.p, rec), 1)
+        w(self.p / "rehearsed_shots.json", shots(1))
+        self.assertEqual(rehearsal.matches(self.p, rec), 0)
+        w(self.p / "shots.json", shots(9, "b"))
+        self.assertEqual(rehearsal.matches(self.p, rec), 1)
+
     def test_reviews_need_rehearsal_mark(self):
         self.assertEqual(rehearsal.reviews(self.p, self.p / "x.json"), 1)
         self.assertFalse((self.p / "film.review.json").exists())
@@ -42,6 +74,18 @@ class T(unittest.TestCase):
         src = (Path(__file__).parent / "publish_youtube.py").read_text(encoding="utf-8")
         body = src[src.index("def main():"):]
         self.assertLess(body.index("REHEARSAL.json"), body.index("publish.json"))
+
+    def test_reviewed_receipt_only_for_placeholder_pixels(self):
+        w(self.p / "blocks.json", [])
+        note = "البقع الملوّنة المؤقتة، وقيس على المقاطع الحقيقية فاجتاز بلا ملاحظة"
+        r = {"run": 1, "content": rehearsal.content_key(self.p), "findings": {"shot_image_gate": note}}
+        gone = self.p / "none.json"
+        w(self.p / "rehearsal_review.json", r)
+        self.assertEqual(rehearsal.matches(self.p, gone), 0)
+        w(self.p / "rehearsal_review.json", dict(r, findings={"shot_image_gate": note, "الحقوق": note}))
+        self.assertEqual(rehearsal.matches(self.p, gone), 1)
+        w(self.p / "rehearsal_review.json", dict(r, content="x"))
+        self.assertEqual(rehearsal.matches(self.p, gone), 1)
 
     def test_workflow_never_uploads_rehearsal_payload(self):
         y = (Path(__file__).parents[1] / ".github/workflows/weekly-film.yml").read_text(encoding="utf-8")

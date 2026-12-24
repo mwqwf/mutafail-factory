@@ -1,0 +1,46 @@
+[
+ {
+  "id": "d_001",
+  "title": "كلام حي أم كلام ميت"
+ },
+ {
+  "id": "d_011",
+  "title": "أسوار تستر",
+  "phase": "setup"
+ },
+ {
+  "id": "d_019",
+  "title": "لو أقسم على الله",
+  "phase": "battle"
+ },
+ {
+  "id": "d_031",
+  "title": "عهد على مدخل",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_042",
+  "title": "مدخل الماء",
+  "phase": "battle"
+ },
+ {
+  "id": "d_057",
+  "title": "كأنهم البط",
+  "phase": "battle"
+ },
+ {
+  "id": "d_070",
+  "title": "مئة سهم",
+  "phase": "battle"
+ },
+ {
+  "id": "d_077",
+  "title": "ليس إلى قتله سبيل",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_089",
+  "title": "الشاهد",
+  "phase": "aftermath"
+ }
+]

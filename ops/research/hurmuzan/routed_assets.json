@@ -1,0 +1,22 @@
+{
+ "M01": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Plan of Shushtar seen from above: the walled city, the river along it and the water inlet under the wall"
+ },
+ "M02": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Route of the army from Basra north to Shushtar in Khuzistan"
+ },
+ "M03": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Route of the captive from Shushtar to Medina"
+ },
+ "C01": {
+  "kind": "comparison_card",
+  "tool": "tools/cards.py",
+  "must_show": "comparison card: the safe-conduct word (sound chain) versus the famous cup of water story"
+ }
+}

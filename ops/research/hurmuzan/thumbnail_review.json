@@ -1,0 +1,39 @@
+{
+ "inspector": "الوكيل (معاينة بالعين بالحجم الكامل وبعرض 160 بكسل)",
+ "inspected_at": "2026-12-23",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "hook": "نصل لامع يمتد نحو وجه الأسير المتوّج، وعيناه زائغتان ويداه موثقتان، وفوقه «لا بأس»: مفارقة تُقرأ في ثانية",
+   "notes": "النص «لا بأس» قُرئ حرفًا حرفًا وبعرض 160 بكسل؛ الظاهر وجه الهرمزان وحده، مذعورًا متعرقًا؛ من المسلم كفّ وكمّ فقط؛ لا دم ولا امرأة ولا صليب",
+   "passed": true,
+   "readable_at_160": true,
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  },
+  {
+   "file": "thumb-b.jpg",
+   "hook": "شاب بثوب أبيض من ظهره يمد ذراعه حاجزًا بين صاحب السيف والأسير الراكع",
+   "notes": "النص «من يشهد له؟» مقروء بعرض 160 بكسل؛ الرجلان المسلمان من ظهريهما بلا وجه؛ وجه الخصم وحده ظاهر خائفًا",
+   "passed": true,
+   "readable_at_160": true,
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  },
+  {
+   "file": "thumb-c.jpg",
+   "hook": "رجل من ظهره يقبض خنجرًا على بعد خطوة من الهرمزان الذي يشرب ولا يراه: أزرق الليل أمام ذهب القاعة",
+   "notes": "أُعيد توليدها 2026-12-23: النص «خطوة واحدة» قُرئ حرفًا حرفًا ومقروء مصغّرًا؛ الرجل من ظهره بثوب صوف وحزام وشعر قصير وذراع رجل، بلا عباءة توهم؛ ووجه الهرمزان وحده ظاهر متوجسًا",
+   "passed": true,
+   "readable_at_160": true,
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  }
+ ]
+}

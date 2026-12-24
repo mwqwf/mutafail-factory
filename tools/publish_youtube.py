@@ -90,11 +90,14 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
     if yt_policy_guard.owner_skip_active(PROJ):
         print("⏭ تجاوز فحص التصدير بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
     else:
-        report = production_review.read(media_path.with_suffix(".review.json"))
         expected_format = "film" if media_path == Path(P("film.mp4")) else "reel"
-        if report.get("format") != expected_format:
-            raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
-        production_review.check_export(Path(PROJ), media_path, report, destination)
+
+        def export_check():
+            report = production_review.read(media_path.with_suffix(".review.json"))
+            if report.get("format") != expected_format:
+                raise SystemExit("⛔ نوع تقرير المراجعة يخالف ملف الرفع")
+            production_review.check_export(Path(PROJ), media_path, report, destination)
+        yt_policy_guard.advise(export_check, private=yt_policy_guard.private_upload())
     # ⭐ أمر المالك 2026-10-18 (أُلّيس): «ارفعها خاصّة كلّها» ⇒ PRIVATE_ALL=1 يرفع الفيلم والريلزات خاصّةً بلا موعد،
     #    ويغلب publicNow وpublishAt في الحمولة وفي ملفّ النشر؛ والمالك يعرضها بنفسه من الاستوديو بعد مراجعتها.
     if private_all(public_requested=bool(public_now or publish_at)):
@@ -118,7 +121,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         "status": status,
     }
     # ⛔⛔ أمر المالك 2026-12-14: حارس سياسة يوتيوب وتحقيق الربح قبل كل رفع، بلا استثناء
-    yt_policy_guard.before_upload(svc, destination, path, body, TOPIC, meta.get("short"), PROJ)
+    yt_policy_guard.before_upload(svc, destination, path, body, meta.get("topic") or TOPIC, meta.get("short"), PROJ)
     media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = svc.videos().insert(part="snippet,status", body=body, media_body=media)
     res, prog = None, 0
@@ -127,7 +130,7 @@ def upload(svc, path, meta, destination, publish_at=None, public_now=False):
         if prog:
             print("  رفع %d%%" % int(prog.progress() * 100), flush=True)
     vid = res["id"]
-    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], TOPIC, meta.get("short") if yt_policy_guard.is_short(path) else None, PROJ)
+    yt_policy_guard.after_upload(svc, destination, vid, meta["title"][:100], meta.get("topic") or TOPIC, meta.get("short") if yt_policy_guard.is_short(path) else None, PROJ)
     quota.spend("upload", meta["title"][:40])
     print("✅ رُفع:", vid, "·", meta["title"][:50],
           "| بقي من رفعات اليوم:", quota.remaining("upload"), flush=True)
@@ -153,6 +156,11 @@ def verify(svc, vid):
         raise SystemExit("⛔ صُنّف للأطفال على الخادم: " + json.dumps(st))
     if kids is None and declared is None:
         raise SystemExit("⛔ لا حقلَ أطفالٍ في الردّ أصلاً: " + json.dumps(st))
+    # أمر المالك 2026-12-23: «المهم التأكد أنه رفع خاصا» — تُقرأ الخصوصية من يوتيوب نفسه بعد الرفع
+    if yt_policy_guard.private_upload():
+        if st.get("privacyStatus") != "private" or st.get("publishAt"):
+            raise SystemExit("⛔ الفيديو %s ليس خاصًا بلا موعد على يوتيوب: %s" % (vid, json.dumps(st)))
+        print("🔒 يوتيوب يقول:", vid, "خاص بلا موعد", flush=True)
     synth = st.get("containsSyntheticMedia")
     print("✅ تحقّق", vid, "| للأطفال=False | وسمُ الذكاء الاصطناعي:",
           "true" if synth is True else "أُرسل ولا تُرجعه الواجهة (يُراجَع في الاستوديو)",
@@ -277,7 +285,7 @@ def save_state(d):
         json.dumps(cur, ensure_ascii=False, indent=1))
 
 
-def _save_playlist(series, title, pid):
+def _save_playlist(series, title, pid, current=True):
     """يُسجَّل المعرّفُ الجديدُ في `ops/state/playlists.json` فورَ إنشائه.
 
     ⛔ وخطوةُ «تسجيلُ المنجَز» في `film.yml` تدفع `ops/state` كلَّه بـ`if: always()`،
@@ -290,7 +298,8 @@ def _save_playlist(series, title, pid):
         m = {}
     m.setdefault("القوائم", {})[title] = pid
     m.setdefault("السلاسل", {})[series] = pid
-    m["السلسلة_الجارية"] = series
+    if current:
+        m["السلسلة_الجارية"] = series
     os.makedirs(STATE, exist_ok=True)
     io.open(f, "w", encoding="utf-8").write(json.dumps(m, ensure_ascii=False, indent=1))
     print("✅ سُجّلت القائمةُ في playlists.json:", series, "→", pid, flush=True)
@@ -352,19 +361,20 @@ def resolve_playlist(meta, svc=None):
     nw = meta.get("playlistNew")
     if nw and nw.get("title") and series and svc is not None:
         title = nw["title"].strip()
+        film = not meta.get("reels_only")          # مجموعة ريلز لا تصير السلسلةَ الجارية للأفلام
         seen = channel_playlists(svc).get(title)
         if seen:
             print("↻ القائمةُ قائمةٌ على القناة سلفاً بعنوانها:", seen, flush=True)
-            _save_playlist(series, title, seen)
+            _save_playlist(series, title, seen, film)
             return seen
         r = svc.playlists().insert(part="snippet,status", body={
             "snippet": {"title": title[:150],
                         "description": nw.get("description", "")[:5000],
                         "defaultLanguage": "ar"},
-            "status": {"privacyStatus": "public"}}).execute()
+            "status": {"privacyStatus": nw.get("privacy", "public")}}).execute()
         pid = r["id"]
         print("✅ أُنشئت قائمةُ السلسلة:", title, "→", pid, flush=True)
-        _save_playlist(series, title, pid)
+        _save_playlist(series, title, pid, film)
         return pid
 
     raise SystemExit(
@@ -418,6 +428,9 @@ def add_to_playlist(svc, pl, vid):
                 "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
             break
         except HttpError as e:
+            # qisar 2026-12-23: ردّ 409 alreadyExists على قائمة أُنشئت للتوّ؛ الإدراج واقع، والحكم للقراءة أدناه
+            if getattr(e.resp, "status", None) == 409:
+                break
             if not _is_404(e):
                 raise
             print("… القائمةُ لم تظهر للخادم بعدُ، إعادةُ الإدراج", flush=True)
@@ -428,7 +441,8 @@ def add_to_playlist(svc, pl, vid):
     #    ثمّ قراءةُ القائمة **فورَ الإضافة** لم تجد الفيلم فسقط الشوط بعد رفعٍ صحيح.
     #    والسببُ أنّ قراءةَ القائمة عند يوتيوب لا تتّسق فورَ الكتابة.
     #    ⇒ الإعلانُ يبقى غيرَ أثر، لكنّ الأثرَ يُطلب بمهلةٍ متدرّجة لا بنظرةٍ واحدة.
-    for wait in (0, 3, 5, 8, 13, 21):
+    #    عجائب 2026-12-24: قائمة أُنشئت للتوّ تأخّر ظهور أول عنصر فيها أكثر من 50 ثانية، فزيدت قراءتان
+    for wait in (0, 3, 5, 8, 13, 21, 34, 55):
         if wait:
             time.sleep(wait)
         cur = playlist_ids(svc, pl, tolerate_missing=True)
@@ -436,7 +450,7 @@ def add_to_playlist(svc, pl, vid):
             print("✅ أُضيف إلى القائمة وتحقَّق بعد %d ثانية" % wait, flush=True)
             return
         print("… لم يظهر في القائمة بعدُ، إعادةُ القراءة", flush=True)
-    raise SystemExit("⛔ الفيلم لم يدخل القائمة %s بعد ستّ قراءاتٍ — الشوطُ فاشل" % pl)
+    raise SystemExit("⛔ الفيلم لم يدخل القائمة %s بعد ثماني قراءاتٍ — الشوطُ فاشل" % pl)
 
 
 def defer(slug, film_id, what, used, left):
@@ -465,6 +479,12 @@ def main():
     global STATE, STATE_FILE
     if os.path.exists(P("REHEARSAL.json")):
         raise SystemExit("⛔ هذه حمولة تجربة شوط بوسائط مؤقتة (tools/rehearsal.py) — لا تُرفع أبدًا")
+    import late_findings
+    _open = late_findings.open_findings(PROJ)
+    if _open and yt_policy_guard.private_upload():
+        print("::warning::ملاحظات مفتوحة تُعالج قبل العلن: " + " · ".join(_open), flush=True)
+    elif _open:
+        raise SystemExit("⛔ ملاحظات مفتوحة على الفيلم المكتمل (tools/late_findings.py):\n" + "\n".join(_open))
     meta = json.load(io.open(P("publish.json"), encoding="utf-8"))
 
     # ⛔ فصولُ يوتيوب لا تعمل إلا إن كانت **داخل الوصف** بتوقيتاتها، وتوقيتاتُها
@@ -507,7 +527,9 @@ def main():
             raise SystemExit("⛔ تجاوز المالك لغير الكهف خاصّ حصراً (private_all) — لا رفع")
         print("⏭ تجاوز إجازة ما قبل الإنتاج بأمر المالك 2026-12-19 لفيلم الكهف وحده", flush=True)
     else:
-        approval = production_review.preflight(Path(PROJ))
+        # الرفع الخاص لا يوقفه إيصال قديم؛ وهوية القناة تُفحص أسفله في كل حال
+        approval = yt_policy_guard.advise(production_review.preflight, Path(PROJ), private=yt_policy_guard.private_upload()) \
+            or production_review.read(Path(PROJ) / "production_review.json")
     if _ch != approval["channel_id"]:
         raise SystemExit("⛔ تفويض يوتيوب لقناةٍ غير قناة المتفائل (%s) — لا رفع" % _ch)
     # ⛔ أمر المالك 2026-12-19: الريلز مجمّدة نهائياً في المعارك، ومنفصلة عن الفيلم في الحكايات
@@ -580,7 +602,7 @@ def main():
             reschedule(svc, film_id, when)
 
         # ─── المصغّرة: لازمة، ولا تُتخطّى ───
-        thumb = P("thumb-a.jpg")
+        thumb = P(os.environ.get("MAIN_THUMB") or "thumb-a.jpg")
         if not os.path.exists(thumb):
             raise SystemExit("⛔ لا مصغّرة — لا يُنشر فيلمٌ بلا مصغّرة")
         try:
@@ -686,7 +708,7 @@ def main():
         print("✅ موعد مقروء من الواجهة", rid, "publishAt=", r["publishAt"], "الحالة=", r["privacyStatus"], flush=True)
     out = {
         "slug": slug,
-        "film": {"id": film_id, "title": meta.get("film", {}).get("title", ""), "publishAt": when},
+        "film": {"id": film_id, "title": meta.get("film", {}).get("title", ""), "publishAt": None if yt_policy_guard.private_upload() else when},
         "reels": reels,
         "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ "
                                   "وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع.",
@@ -694,6 +716,12 @@ def main():
     io.open(os.path.join(STATE, "last_publish.json"), "w", encoding="utf-8").write(
         json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False, indent=1), flush=True)
+    # ⭐ أمر المالك 2026-12-23: ريلز المجموعة المستقلة تُجمع في قائمة واحدة. بعد حفظ المعرّفات، فتعثّر القائمة لا يضيّع رفعاً
+    if meta.get("reels_only") and (meta.get("playlistId") or meta.get("playlistNew")):
+        pl = resolve_playlist(meta, svc)
+        for r in reels:
+            if r.get("id"):
+                add_to_playlist(svc, pl, r["id"])
 
 
 if __name__ == "__main__":

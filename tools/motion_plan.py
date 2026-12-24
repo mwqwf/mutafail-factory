@@ -31,11 +31,12 @@ EMOTIONS = {
     'journey':    (['truck_r', 'truck_l', 'dolly_in'], 'soft', 0.8, ['fade', 'luma', 'push', None]),
     'reflection': (['dolly_in', 'dolly_out'], 'inout', 0.55, ['fade', 'luma', 'blur', 'fadeblack', None]),
     'grief':      (['dolly_out', 'crane_up'], 'inout', 0.5, ['fade', 'fadeblack', 'luma', None]),
-    'revelation': (['dolly_in', 'reveal', 'crane_up'], 'out', 0.75, ['fadewhite', 'luma', 'fade', None]),
+    'revelation': (['dolly_in', 'reveal', 'crane_up'], 'out', 0.75, ['luma', 'fadewhite', 'fade', None]),
     'aftermath':  (['dolly_out', 'crane_up', 'truck_l'], 'inout', 0.6, ['fade', 'fadeblack', 'luma', None]),
     'map':        (['dolly_in'], 'inout', 0.4, ['fade', None]),
 }
 LIVE_FIRST_S = 30.0          # كلّ لقطةٍ تبدأ قبل الثانية 30 مهمّة (الافتتاح يمسك المشاهد)
+WHITE_MAX = 2                # ومضات بيضاء كاملة في الفيلم كله (الهرمزان 2026-12-23: 12 ومضة في 52 ثانية من مشاهد الليل)
 JERK_P95_MAX = 0.35          # بكسل/إطار² على صورةٍ عرضها 480 — فوقه رعشة مرئية (kb3d المقيس في أجنادين ≤ 0.03)
 # المقاطع الحيّة (جروك): المقيس في أجنادين وسيط ~0.1، وما فوق 2 كان كلّه «handheld/fast push» وأسوؤها 5.4 في لقطةٍ هادئة.
 LIVE_P95_MAX = 1.0           # مقطعٌ حيّ في شعورٍ غير القتال
@@ -67,7 +68,7 @@ def important(s: dict, start: float | None) -> bool:
     return bool(s.get('key') or s.get('climax') or s.get('hook') or (start is not None and start < LIVE_FIRST_S))
 
 
-def lint(shots: list, starts: list | None = None) -> list[str]:
+def lint(shots: list, starts: list | None = None, patched: tuple = ()) -> list[str]:
     errs = []
     prev = None
     for i, s in enumerate(shots):
@@ -98,6 +99,10 @@ def lint(shots: list, starts: list | None = None) -> list[str]:
         if i > 0 and tr != 'auto' and name not in trs:
             errs.append('%s: الانتقال «%s» غير مسوَّغ لشعور %s (المسموح: %s)' % (sid, name or 'cut', em,
                                                                           ' '.join(x or 'cut' for x in trs)))
+    white = [s.get('id', '?') for s in shots if (s['tr'][0] if isinstance(s.get('tr'), (list, tuple)) and s['tr'] else s.get('tr'))
+             in ('fadewhite', 'flash') and s.get('id') not in patched]
+    if len(white) > WHITE_MAX:
+        errs.append('ومضات بيضاء كثيرة (%d، والحد %d): %s — اجعل ما زاد ذوبانًا (luma أو fade)' % (len(white), WHITE_MAX, ' '.join(white)))
     return errs
 
 
@@ -161,7 +166,9 @@ def main(argv=None) -> int:
         if os.path.exists(tl):
             t = json.load(open(tl, encoding='utf-8'))
             starts = [t.get(s['id'], [None])[0] for s in shots]
-        errs = lint(shots, starts)
+        pf = os.path.join(a[1], 'film_patch.json')     # ومضات أُبدلت ذوبانًا في الفيلم المكتمل نفسه
+        patched = tuple(x['id'] for x in json.load(open(pf, encoding='utf-8'))['patches']) if os.path.exists(pf) else ()
+        errs = lint(shots, starts, patched)
     for e in errs:
         print('⛔', e)
     if not errs:

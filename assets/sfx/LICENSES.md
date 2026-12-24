@@ -219,3 +219,204 @@
 | groan_1.ogg | groan | 2.0 | groans.wav | iggy1345 | https://freesound.org/people/iggy1345/sounds/103072/ | CC0 1.0 Universal (Public Domain Dedication) |
 | groan_2.ogg | groan | 8.2 | Pain part 1: groan, torture, suffering, despair, man, male | kentspublicdomain | https://freesound.org/people/kentspublicdomain/sounds/344682/ | CC0 1.0 Universal (Public Domain Dedication) |
 | sob_1.ogg | sob | 8.9 | Man Sniffling | SteveOShore | https://freesound.org/people/SteveOShore/sounds/157163/ | CC0 1.0 Universal (Public Domain Dedication) |
+| armor_1.ogg | armor | 10.5 | Accessories Walking 2 | isalreky | https://freesound.org/people/isalreky/sounds/877791/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_1.ogg | bodyfall | 9.4 | Body - Fall, heavy dangerous | Vrymaa | https://freesound.org/people/Vrymaa/sounds/734629/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_2.ogg | bodyfall | 1.8 | Body fall.wav | DylanTheFish | https://freesound.org/people/DylanTheFish/sounds/417994/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_3.ogg | bodyfall | 1.6 | Melee Weapon hit with male moan & body fall  | Paul368 | https://freesound.org/people/Paul368/sounds/264062/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_4.ogg | bodyfall | 4.9 | Body falls into debris | leonelmail | https://freesound.org/people/leonelmail/sounds/461697/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_5.ogg | bodyfall | 8.7 | body fall.wav | filmfan87 | https://freesound.org/people/filmfan87/sounds/108393/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_6.ogg | bodyfall | 3.0 | Thump 4 | stewadosan | https://freesound.org/people/stewadosan/sounds/841145/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_7.ogg | bodyfall | 1.6 | Body fall_01.wav | deleted_user_2104797 | https://freesound.org/people/deleted_user_2104797/sounds/346695/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyfall_8.ogg | bodyfall | 11.8 | wet slop plop.wav | Eneasz | https://freesound.org/people/Eneasz/sounds/194456/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bowstring_1.ogg | bowstring | 1.1 | Bow_release.wav | PorkMuncher | https://freesound.org/people/PorkMuncher/sounds/263675/ | CC0 1.0 Universal (Public Domain Dedication) |
+| horses_13.ogg | horses | 12.5 | R13-03-Horse Whinny Loop.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/479675/ | CC0 1.0 Universal (Public Domain Dedication) |
+| impact_6.ogg | impact | 3.2 | Sound Design Elements Impact SFX PS 107 | AudioPapkin | https://freesound.org/people/AudioPapkin/sounds/827566/ | CC0 1.0 Universal (Public Domain Dedication) |
+| page_2.ogg | page | 9.9 | pages turning | barrygusey | https://freesound.org/people/barrygusey/sounds/134918/ | CC0 1.0 Universal (Public Domain Dedication) |
+| page_3.ogg | page | 16.0 | Book_Turning_Pages_01.wav | moai15 | https://freesound.org/people/moai15/sounds/336374/ | CC0 1.0 Universal (Public Domain Dedication) |
+| page_4.ogg | page | 3.6 | Page Turn.wav | mmaruska | https://freesound.org/people/mmaruska/sounds/177867/ | CC0 1.0 Universal (Public Domain Dedication) |
+| page_5.ogg | page | 1.7 | Page Turn 05 | LilMati | https://freesound.org/people/LilMati/sounds/397552/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sea_13.ogg | sea | 29.7 | The Black Sea - waves' rustle | tomattka | https://freesound.org/people/tomattka/sounds/400660/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sea_14.ogg | sea | 13.3 | sea-waves-design-04 | Patitodilluvio_ | https://freesound.org/people/Patitodilluvio_/sounds/881589/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swordscrape_1.ogg | swordscrape | 6.8 | Stylized Sword Scraping Sounds 01 (OLD) | MalikArsYasakani | https://freesound.org/people/MalikArsYasakani/sounds/882875/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swordscrape_2.ogg | swordscrape | 1.8 | Schwing 1 | magnuswaker | https://freesound.org/people/magnuswaker/sounds/524215/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swordscrape_3.ogg | swordscrape | 2.5 | Knife.wav | C-V | https://freesound.org/people/C-V/sounds/592022/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swordscrape_4.ogg | swordscrape | 12.2 | Fight sword (rubbing) | xkeril | https://freesound.org/people/xkeril/sounds/815765/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swordscrape_5.ogg | swordscrape | 4.4 | Knives.wav | C-V | https://freesound.org/people/C-V/sounds/592021/ | CC0 1.0 Universal (Public Domain Dedication) |
+| thunder_10.ogg | thunder | 30.0 | 26.08.03- Spectacular thunder clap | Valerie-Vivegnis | https://freesound.org/people/Valerie-Vivegnis/sounds/865693/ | CC0 1.0 Universal (Public Domain Dedication) |
+| thunder_11.ogg | thunder | 30.0 | Stage Sound Rainstorm | Haleymepham18 | https://freesound.org/people/Haleymepham18/sounds/339698/ | CC0 1.0 Universal (Public Domain Dedication) |
+| thunder_12.ogg | thunder | 10.0 | Single Thunder in Sao Paulo with light rain in background | felix.blume | https://freesound.org/people/felix.blume/sounds/455087/ | CC0 1.0 Universal (Public Domain Dedication) |
+| thunder_9.ogg | thunder | 16.8 | distant rumble of thunder.wav | freemanwalking | https://freesound.org/people/freemanwalking/sounds/570334/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyhit_2.ogg | bodyhit | 5.9 | Face Punch, Body Impact, 4x | Kinoton | https://freesound.org/people/Kinoton/sounds/503277/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyhit_3.ogg | bodyhit | 1.0 | Punch | danlucaz | https://freesound.org/people/danlucaz/sounds/517744/ | CC0 1.0 Universal (Public Domain Dedication) |
+| fortgate_1.ogg | fortgate | 15.5 | big wooden door open close.wav | Denis Chapon | https://freesound.org/people/Denis%20Chapon/sounds/191814/ | CC0 1.0 Universal (Public Domain Dedication) |
+| fortgate_2.ogg | fortgate | 12.1 | EarlyFiles-TSR-Wood Gate Open 1 | CAT-FOX_ALEX | https://freesound.org/people/CAT-FOX_ALEX/sounds/853503/ | CC0 1.0 Universal (Public Domain Dedication) |
+| fortgate_3.ogg | fortgate | 6.5 | Big door creak.wav | jemburyturner | https://freesound.org/people/jemburyturner/sounds/273466/ | CC0 1.0 Universal (Public Domain Dedication) |
+| fortgate_4.ogg | fortgate | 8.5 | Door opening and closing with creaking - Tascam DR1 Stereo.wav | evsecrets | https://freesound.org/people/evsecrets/sounds/337153/ | CC0 1.0 Universal (Public Domain Dedication) |
+| shield_1.ogg | shield | 0.8 | shield guard | nekoninja | https://freesound.org/people/nekoninja/sounds/370203/ | CC0 1.0 Universal (Public Domain Dedication) |
+| shield_2.ogg | shield | 9.9 | Sword Espada.wav | marchelonia | https://freesound.org/people/marchelonia/sounds/587436/ | CC0 1.0 Universal (Public Domain Dedication) |
+| shield_3.ogg | shield | 2.4 | Attack Blocked.wav | LilMati | https://freesound.org/people/LilMati/sounds/523760/ | CC0 1.0 Universal (Public Domain Dedication) |
+| volley_1.ogg | volley | 16.6 | Arrowflying.mp3 | Smokey9977 | https://freesound.org/people/Smokey9977/sounds/569681/ | CC0 1.0 Universal (Public Domain Dedication) |
+| volley_2.ogg | volley | 1.4 | Arrow Flyby | modusmogulus | https://freesound.org/people/modusmogulus/sounds/789389/ | CC0 1.0 Universal (Public Domain Dedication) |
+| arrowhit_1.ogg | arrowhit | 5.6 | hit-tap-strike-cardboard-box-13-times.wav | newagesoup | https://freesound.org/people/newagesoup/sounds/364932/ | CC0 1.0 Universal (Public Domain Dedication) |
+| arrowhit_2.ogg | arrowhit | 7.0 | arrow_.hits_target.wav | cyoung510 | https://freesound.org/people/cyoung510/sounds/521242/ | CC0 1.0 Universal (Public Domain Dedication) |
+| arrowhit_3.ogg | arrowhit | 6.0 | Love Arrow.wav | ATG65 | https://freesound.org/people/ATG65/sounds/621470/ | CC0 1.0 Universal (Public Domain Dedication) |
+| arrowhit_4.ogg | arrowhit | 1.2 | Arrow Release and Hit.wav | calvarychurchatlanta | https://freesound.org/people/calvarychurchatlanta/sounds/179996/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bigfire_1.ogg | bigfire | 15.7 | Fireplace in a forest house | OK_Selekta | https://freesound.org/people/OK_Selekta/sounds/630599/ | CC0 1.0 Universal (Public Domain Dedication) |
+| millstone_1.ogg | millstone | 30.0 | Cast Iron Pepper and Spice Grinder Bowl | qubodup | https://freesound.org/people/qubodup/sounds/742655/ | CC0 1.0 Universal (Public Domain Dedication) |
+| millstone_2.ogg | millstone | 30.0 | Stone or Brick Chisel Writing | black_trillium | https://freesound.org/people/black_trillium/sounds/718918/ | CC0 1.0 Universal (Public Domain Dedication) |
+| millstone_3.ogg | millstone | 10.2 | Stone scratching over rock (close up), back and forth, H6.wav | Bini_trns | https://freesound.org/people/Bini_trns/sounds/354093/ | CC0 1.0 Universal (Public Domain Dedication) |
+| millstone_4.ogg | millstone | 30.0 | small marble cutting boards | viertelnachvier | https://freesound.org/people/viertelnachvier/sounds/166081/ | CC0 1.0 Universal (Public Domain Dedication) |
+| millstone_5.ogg | millstone | 18.8 | cinderblock scrape 5.wav | patchytherat | https://freesound.org/people/patchytherat/sounds/530990/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sandstep_1.ogg | sandstep | 30.0 | footsteps in wet coarse sand.wav | bruno.auzet | https://freesound.org/people/bruno.auzet/sounds/539175/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sandstep_2.ogg | sandstep | 26.9 | sand_fs.wav | jerry.berumen | https://freesound.org/people/jerry.berumen/sounds/511781/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sandstep_3.ogg | sandstep | 29.8 | walking on sand.wav | wniebelski | https://freesound.org/people/wniebelski/sounds/695981/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sandstep_4.ogg | sandstep | 5.0 | Crunchy cookie eating.wav | Morgan169 | https://freesound.org/people/Morgan169/sounds/362024/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sandstep_5.ogg | sandstep | 7.2 | Walking on coarse sand | ishaanbidaye01 | https://freesound.org/people/ishaanbidaye01/sounds/790040/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sandstep_6.ogg | sandstep | 18.6 | steps, sand, river, NY.wav | labanca | https://freesound.org/people/labanca/sounds/529153/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_1.ogg | swim | 30.0 | water movements swimming around various splashes random.flac | kyles | https://freesound.org/people/kyles/sounds/637958/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_2.ogg | swim | 30.0 | fish_swim2 | Rayo75 | https://freesound.org/people/Rayo75/sounds/768868/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_3.ogg | swim | 9.0 | S21-29 Swimming in pool.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675570/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_4.ogg | swim | 16.9 | POOL SWIMMING R-L | tbsounddesigns | https://freesound.org/people/tbsounddesigns/sounds/530158/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_5.ogg | swim | 13.5 | Water Splash | felix.blume | https://freesound.org/people/felix.blume/sounds/434978/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_6.ogg | swim | 22.6 | dive.wav | bruno.auzet | https://freesound.org/people/bruno.auzet/sounds/529793/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_7.ogg | swim | 6.6 | Fish swimming away | adviseme333 | https://freesound.org/people/adviseme333/sounds/679402/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swim_8.ogg | swim | 30.0 | Swim Meet.WAV | megmcduffee | https://freesound.org/people/megmcduffee/sounds/342376/ | CC0 1.0 Universal (Public Domain Dedication) |
+| digging_1.ogg | digging | 18.1 | Digging with shovel.m4a | guyburns | https://freesound.org/people/guyburns/sounds/558413/ | CC0 1.0 Universal (Public Domain Dedication) |
+| digging_2.ogg | digging | 13.7 | Shovelling Dirt.mp3 | Yin_Yang_Jake007 | https://freesound.org/people/Yin_Yang_Jake007/sounds/415303/ | CC0 1.0 Universal (Public Domain Dedication) |
+| digging_3.ogg | digging | 25.9 | Digging a Hole and Shovelling Soil/Dirt | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384361/ | CC0 1.0 Universal (Public Domain Dedication) |
+| digging_4.ogg | digging | 27.3 | Digging a Hole and Shovelling Soil/Dirt 2 | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384362/ | CC0 1.0 Universal (Public Domain Dedication) |
+| digging_5.ogg | digging | 30.0 | Digging in stoney dirt | innov8_Music | https://freesound.org/people/innov8_Music/sounds/871629/ | CC0 1.0 Universal (Public Domain Dedication) |
+| fire_8.ogg | fire | 19.3 | Fire, Campfire, Bonfire | yaros_nov | https://freesound.org/people/yaros_nov/sounds/434026/ | CC0 1.0 Universal (Public Domain Dedication) |
+| fire_9.ogg | fire | 23.2 | Bonfire CU with hiss.aif | surrey_film | https://freesound.org/people/surrey_film/sounds/86342/ | CC0 1.0 Universal (Public Domain Dedication) |
+| rope_1.ogg | rope | 13.4 | Tied up and struggling | greenlinker | https://freesound.org/people/greenlinker/sounds/484995/ | CC0 1.0 Universal (Public Domain Dedication) |
+| softwind_1.ogg | softwind | 30.0 | Trees in Wind, Soft Sea Currents, Pink Noise | thisusernameis | https://freesound.org/people/thisusernameis/sounds/830335/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_1.ogg | stonehit | 10.6 | FX SaSc Heavy Impact Stone Glass Tiles Jump Walk Footstep.wav | Profispiesser | https://freesound.org/people/Profispiesser/sounds/583064/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_2.ogg | stonehit | 12.0 | Foley_Impact_Stones_Strong_Debris_Stereo_DS.wav | Nox_Sound | https://freesound.org/people/Nox_Sound/sounds/554148/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_3.ogg | stonehit | 11.7 | SFX_wood_stone_floor_scraping_pile_01.wav | EricsSoundschmiede | https://freesound.org/people/EricsSoundschmiede/sounds/669466/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_4.ogg | stonehit | 1.1 | impact-stone-heavy.wav | kasparsj | https://freesound.org/people/kasparsj/sounds/513694/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_5.ogg | stonehit | 2.5 | Stone crash | discofield | https://freesound.org/people/discofield/sounds/711657/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_6.ogg | stonehit | 1.0 | Stone Impact Rubble Debris 14 | Sheyvan | https://freesound.org/people/Sheyvan/sounds/569510/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_7.ogg | stonehit | 17.7 | Stone on Stone Hit | xtra1 | https://freesound.org/people/xtra1/sounds/858891/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonehit_8.ogg | stonehit | 9.6 | rock hit bushes brush land in leaves.flac | kyles | https://freesound.org/people/kyles/sounds/637791/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_1.ogg | stonestep | 7.1 | footsteps shoes walk hard floor stone patio nice.flac | kyles | https://freesound.org/people/kyles/sounds/637555/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_2.ogg | stonestep | 21.0 | Walking down the hallway.wav | brainwaves8 | https://freesound.org/people/brainwaves8/sounds/216004/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_3.ogg | stonestep | 6.3 | Walking On Gravel.wav | Lucas_Schacht | https://freesound.org/people/Lucas_Schacht/sounds/534917/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_4.ogg | stonestep | 4.2 | Footsteps stone floor | HenKonen | https://freesound.org/people/HenKonen/sounds/757207/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_5.ogg | stonestep | 4.6 | Dry Footsteps Loop | qubodup | https://freesound.org/people/qubodup/sounds/816017/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_6.ogg | stonestep | 4.6 | FPS Footsteps Loop | qubodup | https://freesound.org/people/qubodup/sounds/816019/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_7.ogg | stonestep | 4.6 | Footsteps w Clothes Loop | qubodup | https://freesound.org/people/qubodup/sounds/816018/ | CC0 1.0 Universal (Public Domain Dedication) |
+| stonestep_8.ogg | stonestep | 30.0 | walking down the stairs.wav | Jess_Weddle_6121 | https://freesound.org/people/Jess_Weddle_6121/sounds/695935/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_1.ogg | wade | 26.4 | Wading in Shallow Water.wav | ryansitz | https://freesound.org/people/ryansitz/sounds/342932/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_2.ogg | wade | 29.0 | Shaking Water Bottle | orion.ibert | https://freesound.org/people/orion.ibert/sounds/527388/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_3.ogg | wade | 8.1 | Walking through water | rosenberg3 | https://freesound.org/people/rosenberg3/sounds/627004/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_4.ogg | wade | 30.0 | wet footsteps.mp3 | Bia12 | https://freesound.org/people/Bia12/sounds/583756/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_5.ogg | wade | 20.2 | Wading in a shallow river | macdaddyno1 | https://freesound.org/people/macdaddyno1/sounds/321594/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_6.ogg | wade | 8.9 | Splashing Footsteps Shallow Water | ChristopherJngs | https://freesound.org/people/ChristopherJngs/sounds/861369/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wade_7.ogg | wade | 30.0 | Footsteps at the edge of the sea.wav | Daphne_in_Wonderland | https://freesound.org/people/Daphne_in_Wonderland/sounds/383489/ | CC0 1.0 Universal (Public Domain Dedication) |
+| birds_5.ogg | birds | 30.0 | 04 - Birds_stereo | Nordliecht | https://freesound.org/people/Nordliecht/sounds/855955/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_1.ogg | cavedrip | 30.0 | Water dripping after the rain | xkeril | https://freesound.org/people/xkeril/sounds/628404/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_2.ogg | cavedrip | 6.1 | Water_Spashing_One_Shot.wav | IPaddeh | https://freesound.org/people/IPaddeh/sounds/422872/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_3.ogg | cavedrip | 30.0 | Ambiance_Atmosphere_Cave_Loop_Stereo.ogg | Nox_Sound | https://freesound.org/people/Nox_Sound/sounds/553080/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_4.ogg | cavedrip | 30.0 | cave 01 | rucisko | https://freesound.org/people/rucisko/sounds/343742/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_5.ogg | cavedrip | 19.7 | Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac | corkob | https://freesound.org/people/corkob/sounds/392668/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_6.ogg | cavedrip | 30.0 | WATER DRIPPING ECHO HIGH PITCH.wav | mlsprovideos | https://freesound.org/people/mlsprovideos/sounds/135410/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_7.ogg | cavedrip | 23.0 | water drops in cave.wav | banasz | https://freesound.org/people/banasz/sounds/583804/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cavedrip_8.ogg | cavedrip | 30.0 | Water Through Drain (With Reverb).wav | clif_creates | https://freesound.org/people/clif_creates/sounds/381418/ | CC0 1.0 Universal (Public Domain Dedication) |
+| footsteps_13.ogg | footsteps | 13.2 | footsteps head off to the left on gravel | PostProdDog | https://freesound.org/people/PostProdDog/sounds/537836/ | CC0 1.0 Universal (Public Domain Dedication) |
+| footsteps_14.ogg | footsteps | 15.6 | Footsteps on gravel light | SduggySounds | https://freesound.org/people/SduggySounds/sounds/721620/ | CC0 1.0 Universal (Public Domain Dedication) |
+| footsteps_15.ogg | footsteps | 21.5 | Footsteps_Gravel_01.wav | BenDrain | https://freesound.org/people/BenDrain/sounds/488075/ | CC0 1.0 Universal (Public Domain Dedication) |
+| footsteps_16.ogg | footsteps | 9.0 | Footsteps_On_Rough_Gravel.wav | purplewalrus23 | https://freesound.org/people/purplewalrus23/sounds/267499/ | CC0 1.0 Universal (Public Domain Dedication) |
+| footsteps_17.ogg | footsteps | 18.0 | 8. Footsteps, fast, gravel | mathiaslyhne1 | https://freesound.org/people/mathiaslyhne1/sounds/760993/ | CC0 1.0 Universal (Public Domain Dedication) |
+| gallop_1.ogg | gallop | 3.8 | HorseGallop1.wav | gbnelso | https://freesound.org/people/gbnelso/sounds/684446/ | CC0 1.0 Universal (Public Domain Dedication) |
+| quill_2.ogg | quill | 18.5 | Fake writing sounds | microman502 | https://freesound.org/people/microman502/sounds/615343/ | CC0 1.0 Universal (Public Domain Dedication) |
+| quill_3.ogg | quill | 9.7 | writing - pen - wide 01.wav | Anthousai | https://freesound.org/people/Anthousai/sounds/337087/ | CC0 1.0 Universal (Public Domain Dedication) |
+| quill_4.ogg | quill | 2.5 | PEN SIGNATURE SIGNING 2.wav | ListenTonyBoy | https://freesound.org/people/ListenTonyBoy/sounds/326961/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wildnight_1.ogg | wildnight | 15.7 | Ambience : Night in nature (South of France) - 2 | SamuelGremaud | https://freesound.org/people/SamuelGremaud/sounds/436999/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wildnight_2.ogg | wildnight | 30.0 | Ambience : Night in nature (South of France) - 7 | SamuelGremaud | https://freesound.org/people/SamuelGremaud/sounds/437004/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wildnight_3.ogg | wildnight | 30.0 | Ambience : Night in nature (South of France) - 4 | SamuelGremaud | https://freesound.org/people/SamuelGremaud/sounds/437001/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wildnight_4.ogg | wildnight | 30.0 | Ambience : Night in nature (South of France) - 1 | SamuelGremaud | https://freesound.org/people/SamuelGremaud/sounds/436998/ | CC0 1.0 Universal (Public Domain Dedication) |
+| woodhit_1.ogg | woodhit | 4.1 | door wood old heavy kick open good impact 1 with rattle 1 without.wav | kyles | https://freesound.org/people/kyles/sounds/452609/ | CC0 1.0 Universal (Public Domain Dedication) |
+| woodhit_2.ogg | woodhit | 1.3 | drop-item-heavy2.mp3 | rottako | https://freesound.org/people/rottako/sounds/693582/ | CC0 1.0 Universal (Public Domain Dedication) |
+| woodhit_3.ogg | woodhit | 14.8 | big log on dirt throwing.wav | KrystianPawlowski | https://freesound.org/people/KrystianPawlowski/sounds/584891/ | CC0 1.0 Universal (Public Domain Dedication) |
+| woodhit_4.ogg | woodhit | 8.8 | Coupla thuds | edenrosesound | https://freesound.org/people/edenrosesound/sounds/835073/ | CC0 1.0 Universal (Public Domain Dedication) |
+| crowdmarch_1.ogg | crowdmarch | 22.1 | Group Walking, Group Footsteps | beautifuldaymonster1968 | https://freesound.org/people/beautifuldaymonster1968/sounds/758223/ | CC0 1.0 Universal (Public Domain Dedication) |
+| crowdmarch_2.ogg | crowdmarch | 9.0 | Footsteps_On_Dirt.wav | lzmraul | https://freesound.org/people/lzmraul/sounds/389454/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swords_13.ogg | swords | 2.1 | Swords Clash - High Quality #3 | Christopherderp | https://freesound.org/people/Christopherderp/sounds/364531/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swords_14.ogg | swords | 1.2 | Sword_Clash (46).wav | JohnBuhr | https://freesound.org/people/JohnBuhr/sounds/326795/ | CC0 1.0 Universal (Public Domain Dedication) |
+| swords_15.ogg | swords | 1.3 | Sword_Clash (35).wav | JohnBuhr | https://freesound.org/people/JohnBuhr/sounds/326797/ | CC0 1.0 Universal (Public Domain Dedication) |
+| underwater_1.ogg | underwater | 30.0 | Underwater Ambience | Fission9 | https://freesound.org/people/Fission9/sounds/504641/ | CC0 1.0 Universal (Public Domain Dedication) |
+| underwater_2.ogg | underwater | 30.0 | WATRUndwtr_Underwater Bubble Flow Loop_KOLBYR_FREE SOUNDS | KolbyRFX | https://freesound.org/people/KolbyRFX/sounds/852478/ | CC0 1.0 Universal (Public Domain Dedication) |
+| underwater_3.ogg | underwater | 30.0 | Underwater Ambience.wav | Tim_Verberne | https://freesound.org/people/Tim_Verberne/sounds/482167/ | CC0 1.0 Universal (Public Domain Dedication) |
+| underwater_4.ogg | underwater | 30.0 | 13 Stream, Vast Ditch, Spacious, Flat, Bright, Trickling, Eerie, Flowing, Underwater, Dive Deep 2 Freebie.wav | hisoul | https://freesound.org/people/hisoul/sounds/493079/ | CC0 1.0 Universal (Public Domain Dedication) |
+| underwater_5.ogg | underwater | 25.3 | Ambience, designed, deep, muffled, wavy, underwater, dream, memory, loop | Oldome | https://freesound.org/people/Oldome/sounds/862788/ | CC0 1.0 Universal (Public Domain Dedication) |
+| underwater_6.ogg | underwater | 30.0 | abyss_ambience5.wav | krotlitn | https://freesound.org/people/krotlitn/sounds/568122/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_1.ogg | cloth | 1.7 | Clothes Rustling 1 | WasabiWielder | https://freesound.org/people/WasabiWielder/sounds/334219/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_2.ogg | cloth | 15.6 | Cloth_1(rustle, fabric, clothes).WAV | o_ciz | https://freesound.org/people/o_ciz/sounds/475440/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_3.ogg | cloth | 4.8 | Clothing Ruffle 03-2.wav | WhiteFire43 | https://freesound.org/people/WhiteFire43/sounds/641380/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_4.ogg | cloth | 4.7 | Clothing Ruffle 04.wav | WhiteFire43 | https://freesound.org/people/WhiteFire43/sounds/641387/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_5.ogg | cloth | 8.4 | Clothing Ruffle 01.wav | WhiteFire43 | https://freesound.org/people/WhiteFire43/sounds/641383/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_6.ogg | cloth | 5.6 | Clothing Ruffle 02.wav | WhiteFire43 | https://freesound.org/people/WhiteFire43/sounds/641382/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_7.ogg | cloth | 7.6 | Cloth - heavy - shake - run - trouser.wav | ValentinPetiteau | https://freesound.org/people/ValentinPetiteau/sounds/624478/ | CC0 1.0 Universal (Public Domain Dedication) |
+| cloth_8.ogg | cloth | 1.0 | Jacket/Cloth Rustle 10 | brandondelehoy | https://freesound.org/people/brandondelehoy/sounds/494796/ | CC0 1.0 Universal (Public Domain Dedication) |
+| groan_3.ogg | groan | 4.0 | GROANING.wav | vmgraw | https://freesound.org/people/vmgraw/sounds/257706/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_1.ogg | murmur | 30.0 | crowd int show movement walla murmur active whispers no steps nice smooth detailed sweetener.flac | kyles | https://freesound.org/people/kyles/sounds/637466/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_2.ogg | murmur | 21.0 | Medium Crowd Walla | IENBA | https://freesound.org/people/IENBA/sounds/867051/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_3.ogg | murmur | 30.0 | Generic Interior Walla | brunoboselli | https://freesound.org/people/brunoboselli/sounds/757318/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_4.ogg | murmur | 30.0 | Generic Exterior Walla | brunoboselli | https://freesound.org/people/brunoboselli/sounds/634880/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_5.ogg | murmur | 30.0 | Outdoors Walla | IENBA | https://freesound.org/people/IENBA/sounds/834339/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_6.ogg | murmur | 30.0 | outdoor community festival crowd ext medium meal time active walla german and english voices eating spoons hit metal bowls3 calm murmur.wav | kyles | https://freesound.org/people/kyles/sounds/405308/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_7.ogg | murmur | 30.0 | General murmur, echoey space | peridactyloptrix | https://freesound.org/people/peridactyloptrix/sounds/196099/ | CC0 1.0 Universal (Public Domain Dedication) |
+| murmur_8.ogg | murmur | 30.0 | The hubbub of the crowd before the concert.wav | tosha73 | https://freesound.org/people/tosha73/sounds/504648/ | CC0 1.0 Universal (Public Domain Dedication) |
+| horsepass_1.ogg | horsepass | 30.0 | Horses | vincentmalstaf | https://freesound.org/people/vincentmalstaf/sounds/266366/ | CC0 1.0 Universal (Public Domain Dedication) |
+| horsepass_2.ogg | horsepass | 29.4 | Horse Clip Clopping Downhill (stereo) | swiftoid | https://freesound.org/people/swiftoid/sounds/182504/ | CC0 1.0 Universal (Public Domain Dedication) |
+| armor_2.ogg | armor | 1.0 | Knight Left Footstep Forest/Grass 5 (With Chainmail) | Ali_6868 | https://freesound.org/people/Ali_6868/sounds/384901/ | CC0 1.0 Universal (Public Domain Dedication) |
+| armor_3.ogg | armor | 16.9 | Footstep Armor - Knight | Vrymaa | https://freesound.org/people/Vrymaa/sounds/770065/ | CC0 1.0 Universal (Public Domain Dedication) |
+| closethunder_1.ogg | closethunder | 30.0 | Thunderstorm lightning strike | foad | https://freesound.org/people/foad/sounds/243614/ | CC0 1.0 Universal (Public Domain Dedication) |
+| closethunder_2.ogg | closethunder | 15.6 | 200817 Thunder, pretty close crack 4pm.flac | TRP | https://freesound.org/people/TRP/sounds/567945/ | CC0 1.0 Universal (Public Domain Dedication) |
+| closethunder_3.ogg | closethunder | 14.0 | Closeup Thunder Strike 01 | loganzsound | https://freesound.org/people/loganzsound/sounds/840628/ | CC0 1.0 Universal (Public Domain Dedication) |
+| closethunder_4.ogg | closethunder | 30.0 | 230713 Thunder, close crack crash big, mixpre6 AT875r EM272s, Stratford ON 2am | TRP | https://freesound.org/people/TRP/sounds/717907/ | CC0 1.0 Universal (Public Domain Dedication) |
+| closethunder_5.ogg | closethunder | 13.5 | Thunderclap | Fission9 | https://freesound.org/people/Fission9/sounds/534023/ | CC0 1.0 Universal (Public Domain Dedication) |
+| dogs_1.ogg | dogs | 12.3 | Dogs - Two Small Dogs Barking, Distant | TheKingOfGeeks360 | https://freesound.org/people/TheKingOfGeeks360/sounds/846342/ | CC0 1.0 Universal (Public Domain Dedication) |
+| dogs_2.ogg | dogs | 2.5 | Dogs Barking in Distance_Rural.wav | rvandemark | https://freesound.org/people/rvandemark/sounds/581478/ | CC0 1.0 Universal (Public Domain Dedication) |
+| dogs_3.ogg | dogs | 17.3 | sled dog bark whine distant echo.flac | kyles | https://freesound.org/people/kyles/sounds/450180/ | CC0 1.0 Universal (Public Domain Dedication) |
+| dogs_4.ogg | dogs | 19.0 | Rural Distant Dog barks | Sadiquecat | https://freesound.org/people/Sadiquecat/sounds/737196/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_13.ogg | night | 19.5 | Night Ambiance - 44.1k, 16-Bit Depth.aif | DidntGoToFilmSchool | https://freesound.org/people/DidntGoToFilmSchool/sounds/248103/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_14.ogg | night | 9.1 | Fall night cricket sounds | yellowdogcc | https://freesound.org/people/yellowdogcc/sounds/883298/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_15.ogg | night | 29.3 | Cicada Insects 8_25_13 9_55 PM.wav | harryScary | https://freesound.org/people/harryScary/sounds/268960/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_16.ogg | night | 10.5 | Grasshoppers and crickets chirp in a field | cregstorm | https://freesound.org/people/cregstorm/sounds/827357/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_17.ogg | night | 20.7 | Night in the fields.m4a | KarimeTo96 | https://freesound.org/people/KarimeTo96/sounds/668939/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_18.ogg | night | 19.1 | Ambience_Night_Loop_Stereo.wav | Nox_Sound | https://freesound.org/people/Nox_Sound/sounds/482118/ | CC0 1.0 Universal (Public Domain Dedication) |
+| night_19.ogg | night | 20.8 | SD mosquito effect night ambience | TRP | https://freesound.org/people/TRP/sounds/717450/ | CC0 1.0 Universal (Public Domain Dedication) |
+| rain_10.ogg | rain | 22.5 | Rain rec inside Laurel 2.aif | surrey_film | https://freesound.org/people/surrey_film/sounds/86344/ | CC0 1.0 Universal (Public Domain Dedication) |
+| rain_11.ogg | rain | 30.0 | heavy_rain.wav | decembered | https://freesound.org/people/decembered/sounds/673784/ | CC0 1.0 Universal (Public Domain Dedication) |
+| rain_9.ogg | rain | 30.0 | Light Rain and Thunder.wav | florianreichelt | https://freesound.org/people/florianreichelt/sounds/447809/ | CC0 1.0 Universal (Public Domain Dedication) |
+| flag_1.ogg | flag | 25.1 | Flags Flapping.wav | CalGre | https://freesound.org/people/CalGre/sounds/467125/ | CC0 1.0 Universal (Public Domain Dedication) |
+| flag_2.ogg | flag | 23.0 | flag.wav | GeorgeHopkins | https://freesound.org/people/GeorgeHopkins/sounds/448975/ | CC0 1.0 Universal (Public Domain Dedication) |
+| flag_3.ogg | flag | 6.8 | Bike Flag.wav | RoofDog | https://freesound.org/people/RoofDog/sounds/78966/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_10.ogg | leather | 7.8 | Leather.wav | romulofs | https://freesound.org/people/romulofs/sounds/127555/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_3.ogg | leather | 1.7 | Leather Stress 1 (Short) | Crinkem | https://freesound.org/people/Crinkem/sounds/501015/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_4.ogg | leather | 5.1 | R12-63-Sitting Down on Horse Saddle.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/481831/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_5.ogg | leather | 4.7 | Leather Movement | EminYILDIRIM | https://freesound.org/people/EminYILDIRIM/sounds/536087/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_6.ogg | leather | 2.5 | sitting on leather sofa.wav | vestibule-door | https://freesound.org/people/vestibule-door/sounds/664927/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_7.ogg | leather | 11.4 | squishing leather.m4a | hemogobblin | https://freesound.org/people/hemogobblin/sounds/649756/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_8.ogg | leather | 7.2 | Leather.wav | MootMcnoodles | https://freesound.org/people/MootMcnoodles/sounds/426337/ | CC0 1.0 Universal (Public Domain Dedication) |
+| leather_9.ogg | leather | 4.2 | Sitting On A Leather Couch.wav | 21100375 | https://freesound.org/people/21100375/sounds/593145/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyhit_4.ogg | bodyhit | 1.0 | Hand Smack 1_5 | Joao_Janz | https://freesound.org/people/Joao_Janz/sounds/484020/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyhit_5.ogg | bodyhit | 1.4 | Slap hit on the face or shoulder | khenshom | https://freesound.org/people/khenshom/sounds/539163/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bodyhit_6.ogg | bodyhit | 1.7 | S03-14 Punch & body fall; short.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675930/ | CC0 1.0 Universal (Public Domain Dedication) |
+| catapult_1.ogg | catapult | 4.5 | Heavy door closing | Kawahira_sounds | https://freesound.org/people/Kawahira_sounds/sounds/876481/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_1.ogg | lion | 4.0 | Lion Growl.wav | LilMati | https://freesound.org/people/LilMati/sounds/516829/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_2.ogg | lion | 5.0 | lion_growls.wav | stratcat322 | https://freesound.org/people/stratcat322/sounds/270383/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_3.ogg | lion | 23.6 | Manticore growls and snarls | Ovkovko | https://freesound.org/people/Ovkovko/sounds/826787/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_4.ogg | lion | 2.8 | elaine-growl.wav | Miselaineous | https://freesound.org/people/Miselaineous/sounds/63668/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wings_1.ogg | wings | 3.8 | pigeons flying wings noise.wav | 5ro4 | https://freesound.org/people/5ro4/sounds/701283/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wings_2.ogg | wings | 4.2 | pigeons_fly away_ wing flaps_CsG | csaszi | https://freesound.org/people/csaszi/sounds/528250/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wings_3.ogg | wings | 5.6 | Pigeons flying | mcmikai | https://freesound.org/people/mcmikai/sounds/532180/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolf_1.ogg | wolf | 19.5 | Imitation of wolf growls | Ovkovko | https://freesound.org/people/Ovkovko/sounds/826786/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolf_2.ogg | wolf | 17.1 | Beast growl | Tesseract31246 | https://freesound.org/people/Tesseract31246/sounds/796440/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolf_3.ogg | wolf | 24.4 | Supermarket Dog | qubodup | https://freesound.org/people/qubodup/sounds/183992/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolfhowl_1.ogg | wolfhowl | 4.8 | wolf 2.wav | genel | https://freesound.org/people/genel/sounds/399186/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolfhowl_2.ogg | wolfhowl | 24.7 | howl.wav | taure | https://freesound.org/people/taure/sounds/369589/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sheep_1.ogg | sheep | 1.8 | bah bala oveja/baa bleat sheep.WAV | SergioJbs | https://freesound.org/people/SergioJbs/sounds/669872/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sheep_2.ogg | sheep | 30.0 | sheep bleat outdoors | Yuval | https://freesound.org/people/Yuval/sounds/210511/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sheep_3.ogg | sheep | 6.9 | Sheep | TomoMugen | https://freesound.org/people/TomoMugen/sounds/751090/ | CC0 1.0 Universal (Public Domain Dedication) |

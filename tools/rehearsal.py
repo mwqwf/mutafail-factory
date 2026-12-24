@@ -6,6 +6,8 @@
 حسابيًا (لا تصلح لفيلم، ولا تُرى إلا في التجربة)، ثم تُفحص الحمولة بكل حراس الرفع على الفيلم الناتج.
 
   python tools/rehearsal.py fill PROJECT                 # يملأ الناقص ويضع علامة REHEARSAL.json
+  python tools/rehearsal.py passed PROJECT OUT           # إيصال نجاح التجربة على هذا النص والصوت
+  python tools/rehearsal.py matches PROJECT RECEIPT      # هل سبقت تجربةٌ ناجحة المونتاجَ الحقيقي؟
   python tools/rehearsal.py reviews PAYLOAD FACTS.json   # مراجعات عين مؤقتة ليصل الفحص إلى قياسات الفيلم نفسها
 
 ⛔ ما يحمل REHEARSAL.json يرفضه publish_youtube.py، وسير العمل لا يرفع حمولة للتجربة أصلًا.
@@ -49,7 +51,19 @@ def pattern(key: str, out: Path, size=(3344, 1882)):
     mid = Image.fromarray(r.integers(0, 255, (60, 106, 3), dtype=np.uint8)).resize(size, Image.BICUBIC)
     fine = Image.fromarray(r.integers(0, 255, (size[1] // 2, size[0] // 2), dtype=np.uint8)).resize(size, Image.NEAREST).convert("RGB")
     out.parent.mkdir(parents=True, exist_ok=True)
-    Image.blend(Image.blend(soft, mid, .3), fine, .12).save(out, quality=88)
+    im = np.asarray(Image.blend(Image.blend(soft, mid, .3), fine, .12), np.float32)
+    im = np.clip(120 + (im - 115) * 2.6, 0, 255)                  # تباين صورة حقيقية: حارس التلفاز رفض البقع الباهتة (الهرمزان)
+    Image.fromarray(im.astype(np.uint8)).save(out, quality=88)
+
+
+def overlay(out: Path, tail):
+    """طبقة سهم مؤقتة: خط أحمر من ذيله على خلفية شفافة، ليسير كشف السهم في المونتاج كما يسير بالحقيقي."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (1920, 1080))
+    x, y = tail or (300, 800)
+    ImageDraw.Draw(im).line([(x, y), (960, 540)], fill=(200, 30, 30, 255), width=40)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
 
 
 def clip(img: Path, out: Path, seconds=6.0):
@@ -70,13 +84,17 @@ def fill(proj: Path) -> int:
     shots = rd(proj / "shots.json")
     mc = rd(proj / "motion_classes.json")
     rows = {r["id"]: r for r in mc["shots"]}
-    made, jobs = {"images": [], "clips": []}, []
+    made, jobs = {"images": [], "clips": [], "layers": []}, []
     for s in shots:
         img, stem = _image(proj, s["file"])
         if img is None:
             img = proj / "images" / (stem + ".jpg")
             pattern(stem, img)
             made["images"].append(stem)
+        for ly in (s.get("map") or {}).get("layers", []):
+            if ly.get("file") and not (proj / ly["file"]).is_file():
+                overlay(proj / ly["file"], ly.get("tail"))
+                made["layers"].append(ly["file"])
         if s.get("kind") == "live":
             c, r = proj / "clips" / (s["id"] + ".mp4"), rows[s["id"]]
             if not (c.is_file() and r.get("clip_sha256") == sha(c)):     # الغائب، والقديم الذي سُحب بعد المعاينة
@@ -94,6 +112,14 @@ def fill(proj: Path) -> int:
         if r.get("engine") != "grok" and not r.get("review"):
             r["review"] = NOTE
     wr(proj / "motion_classes.json", mc)
+    # بطاقات البصمة التي لم تصل (الهرمزان 2026-12-23: حارس البصمة F9 أوقف التجربة لغيابها)
+    fp = rd(proj / "fingerprint.json") if (proj / "fingerprint.json").is_file() else {}
+    made["cards"] = []
+    for e in [*fp.get("source_cards", []), *fp.get("comparisons", []), *fp.get("maps", []), *fp.get("early_visual", [])]:
+        a = str(e.get("asset") or "").strip()
+        if a and not (proj / a).is_file():
+            pattern(Path(a).stem, proj / a, (1920, 1080))
+            made["cards"].append(a)
     vp = proj / "visual_review.json"
     rv = rd(vp) if vp.is_file() else {"reviewer": NOTE, "date": "2026-01-01", "shots": {}}
     for x in rd(proj / "shotlist.json"):
@@ -137,11 +163,63 @@ def reviews(pub: Path, facts: Path) -> int:
             continue
         rv["sfx"][c["id"]] = {"visible_action_t": c["action_t"], "cue_t": c["t"], "matches": True, "sees": NOTE}
     wr(pub / "av_sync_review.json", rv)
+    if (pub / "late_findings.json").is_file():              # شبه صورة مؤقتة بأخرى لا يقول شيئاً عن صور الفيلم
+        import late_findings
+        if "shot_image_gate" in rd(pub / "late_findings.json"):
+            late_findings.resolve(pub, "shot_image_gate", "بقع ملوّنة مؤقتة تشابهت مصادفة، ويحكم الحارس على صور الفيلم في المونتاج")
     return 0
+
+
+def content_key(proj: Path, shots: Path | None = None) -> str:
+    """ما تثبته التجربة: النص واللقطات والأصوات نفسها. الصور والمقاطع مؤقتة فيها، فوصولها لا يبطلها."""
+    h = hashlib.sha256()
+    for n in (Path(proj) / "blocks.json", shots or Path(proj) / "shots.json"):
+        h.update(json.dumps(rd(n), ensure_ascii=False, sort_keys=True).encode())
+    for p in sorted((Path(proj) / "audio").glob("*.wav")):
+        h.update(p.name.encode() + sha(p).encode())
+    return h.hexdigest()
+
+
+def _placed(shots) -> list:
+    """اللقطات بلا موضع أسماء الخرائط: موضعها يقيسه حارس map_labels قبل الإنتاج، ولا يغيّر شيئاً مما تثبته التجربة."""
+    s = json.loads(json.dumps(shots))
+    for x in s:
+        for lb in (x.get("map") or {}).get("labels") or []:
+            lb.pop("x", None), lb.pop("y", None)
+    return s
+
+
+PIXELS_ONLY = {"shot_image_gate", "media4k_contrast"}   # حكمان على بكسلات الصور المؤقتة وحدها
+
+
+def reviewed_receipt(proj: Path) -> dict:
+    """تجربة بلغت آخر الشوط ولم يبقَ فيها إلا حكم على ألوان الصور المؤقتة: لا تُعاد ساعة وربعاً لأجله.
+    rehearsal_review.json يسمّي الشوط وما بقي وبمَ قيس على المقاطع الحقيقية؛ وأي مانع آخر فيه يبطله."""
+    p = Path(proj) / "rehearsal_review.json"
+    r = rd(p) if p.is_file() else {}
+    f = r.get("findings") or {}
+    good = r.get("run") and f and set(f) <= PIXELS_ONLY and all(len(str(v)) >= 40 for v in f.values())
+    return r if good else {}
+
+
+def matches(proj: Path, receipt: Path) -> int:
+    """النص والصوت واللقطات نفسها. ويُقبل فرق واحد: إزاحة أسماء الخرائط، إن حُفظت اللقطات التي جُرّبت في rehearsed_shots.json."""
+    want = rd(receipt).get("content") if receipt.is_file() else reviewed_receipt(proj).get("content")
+    ok = want is not None and want == content_key(proj)
+    old = Path(proj) / "rehearsed_shots.json"
+    if want is not None and not ok and old.is_file():
+        ok = want == content_key(proj, old) and _placed(rd(old)) == _placed(rd(Path(proj) / "shots.json"))
+    print("✅ التجربة الكاملة نجحت على هذا النص والصوت" if ok else "↻ لا تجربة ناجحة على هذا النص والصوت")
+    return 0 if ok else 1
 
 
 def main(argv=None) -> int:
     a = sys.argv[1:] if argv is None else argv
+    if len(a) == 3 and a[0] == "matches":
+        return matches(Path(a[1]), Path(a[2]))
+    if len(a) == 3 and a[0] == "passed":
+        wr(a[2], {"content": content_key(Path(a[1]))})
+        return 0
     if len(a) == 2 and a[0] == "fill":
         return fill(Path(a[1]).resolve())
     if len(a) == 3 and a[0] == "reviews":

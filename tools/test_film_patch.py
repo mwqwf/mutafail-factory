@@ -30,7 +30,28 @@ class Numbers(unittest.TestCase):
             f.check([PATCH], 80)
 
 
+    def test_short_shot_holds_only_where_the_dissolve_hides_it(self):
+        p = f.stretch(12, 29, 7)
+        self.assertEqual((len(p), p[0], p[-1]), (29, 0, 11))
+        self.assertTrue(all(b >= a for a, b in zip(p, p[1:])))
+        with self.assertRaises(ValueError):
+            f.stretch(12, 29)
+
+
 class Film(unittest.TestCase):
+    def test_two_places_in_one_segment(self):
+        import numpy as np
+        with tempfile.TemporaryDirectory() as d:
+            src, out = d + "/a.mp4", d + "/b.mp4"
+            sp.run([f.FF, "-v", "error", "-f", "lavfi", "-i", "color=c=0x404040:s=320x180:r=25:d=6", "-f", "lavfi", "-i",
+                    "sine=f=300:d=6", "-vf", "drawbox=c=white:t=fill:enable='between(n,60,69)+between(n,95,104)'", "-c:v", "libx264",
+                    "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", src], check=True)
+            f.run(src, [dict(PATCH, post=8, pre=12), dict(PATCH, id="Y", pre=12, post=12, **{"from": 95, "to": 105})], out, review=True)
+            b = np.frombuffer(sp.run([f.FF, "-v", "error", "-i", out, "-f", "rawvideo", "-pix_fmt", "gray", "-"], check=True,
+                                     capture_output=True).stdout, np.uint8)
+            self.assertEqual(len(b), 150 * 180 * 320)
+            self.assertLess(b.max(), 90)
+
     def test_replaces_only_the_bad_frames(self):
         import numpy as np
         with tempfile.TemporaryDirectory() as d:

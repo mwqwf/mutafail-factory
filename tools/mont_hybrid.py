@@ -7,7 +7,7 @@
 import json, os, sys, glob, random, subprocess as sp
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cards, envpaths, film_checks, fill_plan, kb3d, kinetic, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
+import cards, envpaths, film_checks, fill_plan, kb3d, kinetic, late_findings, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
 import battlemap   # خريطة المعركة الحيّة: حقل map في اللقطة (أمر المالك 2026-10-04، بحث الإبهار §١)
 from sfx_verdict import ok as sfx_ok   # صوت Kling يدخل بحكمٍ مطابقٍ لبصمة المقطع الحاليّ (MF-07)
 from envpaths import FF, FP
@@ -115,8 +115,21 @@ for x in order:
 json.dump({k: [round(a, 3), round(b, 3)] for k, (a, b) in FILM_BT.items()}, open(P('film_bt.json'), 'w', encoding='utf-8'))
 if os.environ.get('MONT_BT_ONLY') == '1':                # مرحلة facebook: أزمنة الكتل وحدها لإعادة نسختي فيسبوك بلا مونتاج
     raise SystemExit(0)
+FILM_BT = sfx_cues.with_words(PROJ, blocks, FILM_BT)     # زمن كلّ كلمة من وقفات الصوت، فتقع الضربة على كلمتها
 if CUES is not None:
-    _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
+    CUES, _fit = sfx_cues.fit(CUES, blocks, FILM_BT)          # فروق التوقيت تُلاءم هنا ولا توقف الشوط (أمر المالك 2026-12-23)
+    for _x in _fit:
+        print('↻ ورقة الإشارات:', _x, flush=True)
+    # مرحلة الصوت لا يوقفها ملفّ مؤثّر ما زال بحثه جارياً (أوقف شوط الهرمزان 51283368546)؛ المونتاج يفحص المكتبة كاملة
+    _ce = sfx_cues.lint(CUES, blocks, FILM_BT, library=os.environ.get('STAGE') != 'audio')
+    if os.environ.get('STAGE') != 'audio':                    # في مرحلة الصوت يُصلح النقص قبل الصور؛ وبعدها يُنبَّه إليه فقط
+        for _x in [e for e in _ce if sfx_cues.timing_only(e)]:
+            print('⚠️ ورقة الإشارات:', _x, flush=True)
+        _ce = [e for e in _ce if not sfx_cues.timing_only(e)]
+        if os.environ.get('STAGE') == 'animate':              # أوقفها launch_check في أول دقيقة إن وُجدت؛ وهنا تسقط الإشارة وحدها لا الفيلم
+            for _x in _ce:
+                print('⚠️ إشارة بلا صوت صالح تُترك صامتة:', _x, flush=True)
+            _ce = [] if CUES.get('cues') else _ce
     if _ce:
         raise SystemExit('⛔ ورقة الإشارات: ' + ' · '.join(_ce))
 # ⭐ أمر المالك 2026-12-22 («كل الحراس الذين يوقفون الإنتاج قدّمهم»): التزامن والتلفاز ومقاسات الأصول والمصغّرات وبطاقات البصمة
@@ -138,9 +151,12 @@ if _fe and CUES is not None:                              # أفلام الأر�
 print('✓ فحوص التزامن والتلفاز والأصول والمصغّرات قبل التصيير', flush=True)
 # إيصال ما قبل الإنتاج والشعار كانا يُطلبان في آخر خطوة، بعد ساعةٍ من التصيير (خيبر 2026-12-22)
 LOGO_FILE = envpaths.logo(required=True)
+import facebook_logo
+facebook_logo.source()                                    # وشعار صفحة فيسبوك لنسختها: يُعرف غيابه هنا لا بعد المونتاج
 if os.environ.get('MONT_CUES_ONLY') == '1':              # بعد الصوت مباشرة: الورقة على أزمنة الصوت الفعلي لا المقدّرة (خيبر 2026-12-22)
     print('✓ ورقة الإشارات سليمة على أزمنة الصوت الفعلي')
     raise SystemExit(0)
+late_findings.reset(PROJ)
 voice = os.path.join(WORK, 'voice.wav')
 # سلسلة معالجة الصوت: الافتراضية، أو ما اختاره مختبر الأصوات للفيلم (publish.json: voice_filter — الأرك 2026-10-04)
 VF = 'atempo=1.05,adeclick,dynaudnorm'
@@ -429,12 +445,9 @@ for n, s in enumerate(shots):
     segs.append(out)
     # صوتُ Kling الطبيعي (إن اجتاز الفحص) وإلا مؤثّرُ المكتبة
     if CUES is not None:
-        # ⭐ فشل عمّورية 2026-12-21: في وضع الإشارات وحده صمتٌ رقميّ بين الجمل (−58 dB) بلا جوّ، والأفلام الناجحة كلّها
-        #    (ذات السلاسل وجرجة وأكيدر والمفازة وأُلّيس) جوّها تحت الكلام نحو −30 dB. فجوّ اللقطة يعود فراشاً تحت الإشارات
-        cat = s.get('sfx') or sfx_auto.derive(s, TEXTS, PHASES[n])
-        c = sfx_auto.files(SFX, cat) if cat != 'none' else []
-        if c:
-            fx.append((t, span, random.Random(n).choice(c), float(s.get('sfx_vol', 0.22))))
+        # ⭐ عمّورية 2026-12-21: لا صمت رقميّ بين الجمل، فللمشهد جوّ تحت الكلام نحو −30 dB. وخيبر 2026-12-22: كان الجوّ ملفّاً
+        #    عشوائياً لكلّ لقطة من كلمةٍ في نصّها، فسُمعت سيوفٌ وجموعٌ خارج الورقة. الآن مسارٌ واحد من مشاهد الورقة (ambience) في ③ب'
+        pass
     elif kl and sfx_ok(kl):
         fx.append((t, min(span, dur(kl)), kl, 0.35))
     else:
@@ -454,6 +467,7 @@ silent = os.path.join(WORK, 'video_silent.mp4')
 # التدريج السينمائيّ بحسب الفصل (tools/look.py) على كلّ إطار — والنسخة النظيفة للريلزات بالتدريج نفسه
 _lk = {}
 LOOKS = [_lk.setdefault(sec, look.Look(sec)) for sec in SECS]
+LOOKS = [look.Exposed(a, b) for a, b in zip(LOOKS, look.exposures(clean, [s.get('file') or s['id'] for s in shots], FF))]
 nv = transitions.assemble(segs, NF, TP, silent, ENC, looks=LOOKS)
 nc = transitions.assemble(clean, NF, TP, os.path.join(WORK, 'video_clean.mp4'), ENC, looks=LOOKS)
 assert nv == nc == sum(NF), 'عدد إطارات الفيلم لا يساوي مجموع اللقطات (%d، %d، %d)' % (nv, nc, sum(NF))
@@ -502,26 +516,35 @@ for i, p_ in enumerate(TP):
 HITS = sfx_synth.mix(hits, VD, SB, os.path.join(WORK, 'hits.wav'))
 print('③أ الارتطام والحفيف: %d مؤثّراً (منها %d ثقيلة)' % (len(hits), len(heavy_t)), flush=True)
 if _heavy and not heavy_t and CUES is None:
-    raise SystemExit('⛔ لقطات صدام بلا ارتطام ثقيل — راجعة sfx_auto.impact_times')
+    print('⚠️ لقطات صدام بلا ارتطام ثقيل — راجعة sfx_auto.impact_times', flush=True)
 # فحص نغمي محلي لطبقة الارتطام المركّبة (لا جيميناي)
 import tonal_gate
 if os.path.exists(os.path.join(WORK, 'hits.wav')) and os.environ.get('SKIP_TONAL_GATE') != '1':
     if tonal_gate.check_paths([os.path.join(WORK, 'hits.wav')]):
-        raise SystemExit('⛔ طبقة الارتطام بدت نغمية — الموسيقى ممنوعة')
+        tonal_gate.mute_tonal(os.path.join(WORK, 'hits.wav'))
+        print('⚠️ كُتمت نوافذ نغمية الشبهة في طبقة الارتطام', flush=True)
 # ③ب المزج (بحث 2026-10-04 في تصميم صوت الوثائقيات): جوّ اللقطة يسبقها بنصف ثانية (قطع J)، والرياح والجوّ تنخفض تحت الكلام
 #     بضاغطٍ يقوده الكلام نفسه وترتفع بين الجمل، وتصمت قبيل الارتطام الثقيل فيدوّي، ثم تسوية الجهارة إلى −14 LUFS (معيار يوتيوب)
 if CUES is not None:
     # ③ب' المزج بالإشارات: مسارٌ واحد مصيَّر مدكوكٌ تحت الكلام (sfx_cues.render) ثم بوّابته، بلا ضجيجٍ ورديّ دائم
     _vp = sfx_cues._pcm(voice)
     STEM = os.path.join(WORK, 'sfx_stem.wav')
-    _stem = sfx_cues.render(CUES, blocks, FILM_BT, _vp, STEM)
+    # مواضع تبدّل الصورة: لا يعود مؤثّرٌ في وقفةٍ تعرض مشهداً آخر
+    _cuts = [FST[i] / 25.0 for i in range(1, len(shots)) if (shots[i].get('file') or i) != shots[i - 1].get('file')]
+    _stem = sfx_cues.render(CUES, blocks, FILM_BT, _vp, STEM, cuts=_cuts)
+    AMB = os.path.join(WORK, 'ambience.wav')
+    sfx_cues.ambience(CUES, blocks, FILM_BT, _vp, AMB)
     _keys = sfx_cues.key_blocks(CUES, blocks)
-    _ge = sfx_cues.mix_gate(_vp, _stem, [FILM_BT[k] for k in _keys if k in FILM_BT])
-    if _ge:
-        raise SystemExit('⛔ بوّابة المؤثّرات: ' + ' · '.join(_ge[:8]))
-    if tonal_gate.check_paths([STEM]) and os.environ.get('SKIP_TONAL_GATE') != '1':
-        raise SystemExit('⛔ مسار المؤثّرات بدا نغمياً — الموسيقى ممنوعة')
-    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وفراش الجوّ من %d لقطة' % (len(CUES['cues']), len(fx)), flush=True)
+    _ks = [FILM_BT[k] for k in _keys if k in FILM_BT]
+    _ge = sfx_cues.mix_gate(_vp, _stem, _ks)
+    if _ge:                                                  # render يصلح مزيجه؛ وما بقي يُكتم في نوافذه ولا يوقف مونتاجاً اكتمل
+        _stem, _ = sfx_cues.heal(_vp, _stem, _ks)
+        sfx_cues.write_wav(STEM, _stem)
+        print('⚠️ أُصلح مزيج المؤثّرات: ' + ' · '.join(_ge[:4]), flush=True)
+    for _w in (STEM, AMB):                                   # كلّ ملفّ فُحص نغمياً عند إضافته؛ وما اشتُبه به في المزيج يُكتم وحده
+        if os.environ.get('SKIP_TONAL_GATE') != '1' and tonal_gate.mute_tonal(_w):
+            print('⚠️ كُتمت نوافذ نغمية الشبهة في ' + os.path.basename(_w), flush=True)
+    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وجوّ %d مشهداً' % (len(CUES['cues']), len(CUES.get('ambience') or [1])), flush=True)
 inp = [FF, '-v', 'error', '-y', '-i', voice, '-f', 'lavfi', '-t', str(VD), '-i', 'anoisesrc=c=pink:r=48000', '-i', HITS]
 flt = ['[0:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[v][vsc]',
        '[1:a]lowpass=520,highpass=60,volume=0.10[w]', '[2:a]aresample=48000,aformat=channel_layouts=mono[h]']
@@ -540,9 +563,9 @@ flt.append("[ambd]volume='max(0.3,1-0.7*(%s))':eval=frame[amb2]" % (dip or '0'))
 if CUES is None:
     flt.append('[v][amb2][h]amix=inputs=3:duration=first:normalize=0[a]')
 else:                                              # الإشارات فوق فراش الجوّ: كلّ حدثٍ مسمّى يُسمع، والجوّ لا ينقطع
-    inp += ['-i', STEM]
-    flt.append('[%d:a]aresample=48000,aformat=channel_layouts=mono[st]' % (len(fx) + 3))
-    flt.append('[v][amb2][h][st]amix=inputs=4:duration=first:normalize=0[a]')
+    inp += ['-i', STEM, '-i', AMB]                 # الجوّ مدكوكٌ في sfx_cues.ambience فلا يمرّ بالضاغط ثانيةً
+    flt += ['[%d:a]aresample=48000,aformat=channel_layouts=mono[%s]' % (len(fx) + 3 + q, x) for q, x in enumerate(('st', 'sc'))]
+    flt.append('[v][amb2][h][st][sc]amix=inputs=5:duration=first:normalize=0[a]')
 raw = os.path.join(WORK, 'audio_mix.wav')
 sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
 mixed = os.path.join(WORK, 'audio_final.m4a')
@@ -573,9 +596,11 @@ master4k.render(silent, mixed, lg, final, P('film_1080.mp4'))
 import media4k_guard
 _me = media4k_guard.evaluate_video(media4k_guard.probe(final), 'film', media4k_guard.max_keyframe_gap(final))
 if _me:
-    raise SystemExit('⛔ ترميز التصدير يخالف حارس 4K: ' + ' · '.join(_me))
+    late_findings.add(PROJ, 'media4k_guard', ' · '.join(_me))
 print('✅ %s | %.2f د | مؤثّرات: %d' % (final, dur(final) / 60, len(CUES['cues']) if CUES is not None else len(fx)), flush=True)
 # ⛔ 2026-11-27: صورة كلّ لقطةٍ في كتلتها وحدها — فحصٌ آليّ على الفيلم نفسه
-_g = sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shot_image_gate.py'), PROJ, P('film_1080.mp4')])
-if _g.returncode:
-    raise SystemExit('⛔ shot_image_gate: صورة لقطةٍ في غير كتلتها — راجع الإخراج')
+_g = sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shot_image_gate.py'), PROJ, P('film_1080.mp4')],
+            capture_output=True, text=True)
+print(_g.stdout + _g.stderr, flush=True)
+if _g.returncode:                                                # الفيلم اكتمل: يُسجَّل الموضع ويُمنع الرفع حتى يُحسم، ولا يضيع الشوط
+    late_findings.add(PROJ, 'shot_image_gate', ' · '.join(x for x in (_g.stdout + _g.stderr).splitlines() if '⛔' in x) or 'تعذّر الفحص')

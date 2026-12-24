@@ -1,0 +1,1569 @@
+[
+ {
+  "id": "S001",
+  "file": "I01",
+  "emotion": "tension",
+  "blocks": [
+   "d_001"
+  ],
+  "kind": "live",
+  "clip": "S001",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S002",
+  "file": "I01",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.6,
+  "kind": "live",
+  "clip": "S002",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S003",
+  "file": "I02",
+  "emotion": "tension",
+  "blocks": [
+   "d_002"
+  ],
+  "kind": "live",
+  "clip": "S003",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a narrow mudbrick lane with plain low houses and palm-trunk doors, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S004",
+  "file": "I02",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S004",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a narrow mudbrick lane with plain low houses and palm-trunk doors, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S005",
+  "file": "I03",
+  "emotion": "tension",
+  "blocks": [
+   "d_003"
+  ],
+  "kind": "live",
+  "clip": "S005",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a man in a plain patched wool cloak asleep on bare ground beside a palm-trunk pillar, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S006",
+  "file": "I03",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S006",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a man in a plain patched wool cloak asleep on bare ground beside a palm-trunk pillar, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S007",
+  "file": "I04",
+  "emotion": "tension",
+  "blocks": [
+   "d_004"
+  ],
+  "kind": "live",
+  "clip": "S007",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S008",
+  "file": "I05",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.6,
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S009",
+  "file": "I05",
+  "emotion": "tension",
+  "blocks": [
+   "d_005"
+  ],
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S010",
+  "file": "I06",
+  "emotion": "tension",
+  "blocks": [
+   "d_006"
+  ],
+  "kind": "live",
+  "clip": "S010",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on hormuzan, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S011",
+  "file": "I06",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S011",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on hormuzan, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S012",
+  "file": "I07",
+  "emotion": "tension",
+  "blocks": [
+   "d_007"
+  ],
+  "kind": "live",
+  "clip": "S012",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a straight plain sword half drawn from a worn leather scabbard, taut and deliberate pace; light shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S013",
+  "file": "I07",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S013",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a straight plain sword half drawn from a worn leather scabbard, taut and deliberate pace; light shifting faintly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S014",
+  "file": "I08",
+  "emotion": "tension",
+  "blocks": [
+   "d_008"
+  ],
+  "kind": "live",
+  "clip": "S014",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a tall man in a patched wool cloak seen from behind, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S015",
+  "file": "I08",
+  "emotion": "tension",
+  "blocks": [
+   "d_009"
+  ],
+  "kind": "live",
+  "clip": "S015",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a tall man in a patched wool cloak seen from behind, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S016",
+  "file": "I09",
+  "emotion": "tension",
+  "blocks": [
+   "d_010"
+  ],
+  "kind": "live",
+  "clip": "S016",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a lone young man in a travel-stained white robe seen from behind standing in a sunlit doorway, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S017",
+  "file": "I10",
+  "emotion": "tension",
+  "blocks": [
+   "d_011"
+  ],
+  "kind": "live",
+  "clip": "S017",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a great walled Persian city of pale baked brick on a rocky bank above a wide green river, taut and deliberate pace; the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S018",
+  "file": "M01.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_012"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    700,
+    600
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.05,
+    1.25
+   ],
+   "layers": [
+    {
+     "file": "map/M01_water.png",
+     "kind": "arrow",
+     "tail": [
+      420,
+      760
+     ],
+     "word": "يدخلها",
+     "dur": 1.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "تستر",
+     "x": 1060,
+     "y": 330
+    },
+    {
+     "text": "مدخل الماء",
+     "x": 640,
+     "y": 672,
+     "word": "سورها"
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S019",
+  "file": "I11",
+  "emotion": "tension",
+  "blocks": [
+   "d_013"
+  ],
+  "kind": "live",
+  "clip": "S019",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a parchment treaty torn in two on a carved cedar table, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S020",
+  "file": "M02.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_014"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    1107,
+    398
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.03,
+    1.08
+   ],
+   "layers": [
+    {
+     "file": "map/M02_march.png",
+     "kind": "arrow",
+     "tail": [
+      776,
+      712
+     ],
+     "word": "فسار",
+     "dur": 1.8
+    }
+   ],
+   "labels": [
+    {
+     "text": "البصرة",
+     "x": 626,
+     "y": 662
+    },
+    {
+     "text": "الأهواز",
+     "x": 1282,
+     "y": 378
+    },
+    {
+     "text": "تستر",
+     "x": 1308,
+     "y": 147,
+     "word": "بالناس"
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S021",
+  "file": "I12",
+  "emotion": "tension",
+  "blocks": [
+   "d_015"
+  ],
+  "kind": "live",
+  "clip": "S021",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a mounted Arab commander seen from behind at the moment an arrow strikes his round shield and throws him back in the saddle, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S022",
+  "file": "I13",
+  "emotion": "tension",
+  "blocks": [
+   "d_016"
+  ],
+  "kind": "live",
+  "clip": "S022",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a warrior seen from behind crouching over a fallen man, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S023",
+  "file": "I14",
+  "emotion": "tension",
+  "blocks": [
+   "d_017"
+  ],
+  "kind": "live",
+  "clip": "S023",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a massive wooden city gate burning in the night, taut and deliberate pace; torch flames flickering, flames climbing slowly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S024",
+  "file": "I14",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S024",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a massive wooden city gate burning in the night, taut and deliberate pace; torch flames flickering, flames climbing slowly. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S025",
+  "file": "I15",
+  "emotion": "tension",
+  "blocks": [
+   "d_018"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S026",
+  "file": "I16",
+  "emotion": "action",
+  "blocks": [
+   "d_019"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S027",
+  "file": "I17",
+  "emotion": "action",
+  "blocks": [
+   "d_020"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_l",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S028",
+  "file": "I17",
+  "emotion": "action",
+  "blocks": [
+   "d_021"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S029",
+  "file": "I18",
+  "emotion": "action",
+  "blocks": [
+   "d_022"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_l",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S030",
+  "file": "I19",
+  "emotion": "action",
+  "blocks": [
+   "d_023"
+  ],
+  "kind": "live",
+  "clip": "S030",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on ranks of armoured Persian infantry with tall wicker shields pouring out of a city gate, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S031",
+  "file": "I19",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S031",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on ranks of armoured Persian infantry with tall wicker shields pouring out of a city gate, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S032",
+  "file": "I20",
+  "emotion": "action",
+  "blocks": [
+   "d_024"
+  ],
+  "kind": "live",
+  "clip": "S032",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a broken Arab battle line stepping back through haze, brisk and energetic pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S033",
+  "file": "I21",
+  "emotion": "action",
+  "blocks": [
+   "d_025"
+  ],
+  "kind": "live",
+  "clip": "S033",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on several warriors seen from behind turning toward one man in worn cloths who stands still among them, brisk and energetic pace; cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S034",
+  "file": "I22",
+  "emotion": "action",
+  "blocks": [
+   "d_026"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S035",
+  "file": "I23",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S035",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on a wall of Arab warriors seen from behind charging as one across a dry field toward a Persian line, brisk and energetic pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S036",
+  "file": "I23",
+  "emotion": "action",
+  "blocks": [
+   "d_027"
+  ],
+  "kind": "live",
+  "clip": "S036",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on a wall of Arab warriors seen from behind charging as one across a dry field toward a Persian line, brisk and energetic pace; banners stirring in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S037",
+  "file": "I24",
+  "emotion": "action",
+  "blocks": [
+   "d_028"
+  ],
+  "kind": "live",
+  "clip": "S037",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on persian soldiers seen from behind at distance scrambling down into a long defensive ditch and running for a narrow gate, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S038",
+  "file": "I25",
+  "emotion": "action",
+  "blocks": [
+   "d_029"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S039",
+  "file": "I25",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.6,
+  "kind": "kb3d",
+  "move3d": "truck_l",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S040",
+  "file": "I26",
+  "emotion": "action",
+  "blocks": [
+   "d_030"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S041",
+  "file": "I27",
+  "emotion": "revelation",
+  "blocks": [
+   "d_031"
+  ],
+  "kind": "live",
+  "clip": "S041",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on a cloaked man seen from behind slipping between tents at night toward a lamp-lit tent, slow and suspenseful pace; the lamp flame trembling, the cloak edge swaying, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S042",
+  "file": "I28",
+  "emotion": "revelation",
+  "blocks": [
+   "d_032"
+  ],
+  "kind": "live",
+  "clip": "S042",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on an older Persian townsman in a dark embroidered coat seen from behind, slow and suspenseful pace; the lamp flame trembling, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S043",
+  "file": "I28",
+  "emotion": "revelation",
+  "blocks": [
+   "d_033"
+  ],
+  "kind": "live",
+  "clip": "S043",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on an older Persian townsman in a dark embroidered coat seen from behind, slow and suspenseful pace; the lamp flame trembling, tent fabric breathing in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S044",
+  "file": "I29",
+  "emotion": "revelation",
+  "blocks": [
+   "d_034"
+  ],
+  "kind": "live",
+  "clip": "S044",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on two hands facing each other across a low table with an oil lamp, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S045",
+  "file": "I29",
+  "emotion": "revelation",
+  "blocks": [
+   "d_035"
+  ],
+  "kind": "live",
+  "clip": "S045",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on two hands facing each other across a low table with an oil lamp, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S046",
+  "file": "I29",
+  "emotion": "revelation",
+  "blocks": [
+   "d_036"
+  ],
+  "kind": "live",
+  "clip": "S046",
+  "tr": "fadewhite",
+  "video_prompt": "a slow, steady push-in on two hands facing each other across a low table with an oil lamp, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S047",
+  "file": "I30",
+  "emotion": "revelation",
+  "blocks": [
+   "d_037"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S048",
+  "file": "I31",
+  "emotion": "revelation",
+  "blocks": [
+   "d_038"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.75,
+  "tr": "fadewhite"
+ },
+ {
+  "id": "S049",
+  "file": "I32",
+  "emotion": "revelation",
+  "blocks": [
+   "d_039"
+  ],
+  "kind": "live",
+  "clip": "S049",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on a broad-shouldered warrior seen from behind stepping out of a line of standing men toward a lamp, slow and suspenseful pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S050",
+  "file": "I33",
+  "emotion": "revelation",
+  "blocks": [
+   "d_040"
+  ],
+  "kind": "live",
+  "clip": "S050",
+  "tr": "fadewhite",
+  "video_prompt": "a gentle crane up on a man in white clothes with a short dagger tied at his belt seen from behind, slow and suspenseful pace; cloth moving in the wind, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S051",
+  "file": "I33",
+  "emotion": "revelation",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S051",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on a man in white clothes with a short dagger tied at his belt seen from behind, slow and suspenseful pace; cloth moving in the wind, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S052",
+  "file": "I34",
+  "emotion": "revelation",
+  "blocks": [
+   "d_041"
+  ],
+  "kind": "live",
+  "clip": "S052",
+  "tr": "fadewhite",
+  "video_prompt": "a slow reveal drifting past the foreground on two swimmers seen from behind at distance, slow and suspenseful pace; torch flames flickering, cloth moving in the wind, water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S053",
+  "file": "I35",
+  "emotion": "tension",
+  "blocks": [
+   "d_042"
+  ],
+  "kind": "live",
+  "clip": "S053",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a swimmer in white seen from behind entering a half-flooded brick arch at the foot of a wall, taut and deliberate pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S054",
+  "file": "I36",
+  "emotion": "tension",
+  "blocks": [
+   "d_043"
+  ],
+  "kind": "live",
+  "clip": "S054",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a very low flooded brick tunnel, taut and deliberate pace; the lamp flame trembling, the cloak edge swaying, water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S055",
+  "file": "I36",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S055",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a very low flooded brick tunnel, taut and deliberate pace; the lamp flame trembling, the cloak edge swaying, water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S056",
+  "file": "I37",
+  "emotion": "tension",
+  "blocks": [
+   "d_044"
+  ],
+  "kind": "live",
+  "clip": "S056",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a tall vaulted brick water channel, taut and deliberate pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S057",
+  "file": "I38",
+  "emotion": "tension",
+  "blocks": [
+   "d_045"
+  ],
+  "kind": "live",
+  "clip": "S057",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a man in wet white clothes seen from behind rising out of a stone cistern into a sleeping brick courtyard inside a Persian city, taut and deliberate pace; cloth moving in the wind. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S058",
+  "file": "I83",
+  "emotion": "tension",
+  "blocks": [
+   "d_046"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S059",
+  "file": "I39",
+  "emotion": "tension",
+  "blocks": [
+   "d_047"
+  ],
+  "kind": "live",
+  "clip": "S059",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on two men in plain robes and turbans seen from behind at distance in the shadow of a narrow brick street, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S060",
+  "file": "I40",
+  "emotion": "tension",
+  "blocks": [
+   "d_048"
+  ],
+  "kind": "live",
+  "clip": "S060",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on hormuzan, taut and deliberate pace; the lamp flame trembling, robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S061",
+  "file": "I40",
+  "emotion": "tension",
+  "blocks": [
+   "d_049"
+  ],
+  "kind": "live",
+  "clip": "S061",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on hormuzan, taut and deliberate pace; the lamp flame trembling, robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S062",
+  "file": "I41",
+  "emotion": "tension",
+  "blocks": [
+   "d_050"
+  ],
+  "kind": "live",
+  "clip": "S062",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a wet hand closing around the handle of a short dagger in the dark, taut and deliberate pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S063",
+  "file": "I41",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S063",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a wet hand closing around the handle of a short dagger in the dark, taut and deliberate pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S064",
+  "file": "I42",
+  "emotion": "tension",
+  "blocks": [
+   "d_051"
+  ],
+  "kind": "live",
+  "clip": "S064",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a man in white seen from behind pressed against a dark wall one step from a bright doorway, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S065",
+  "file": "I42",
+  "emotion": "tension",
+  "blocks": [
+   "d_052"
+  ],
+  "kind": "live",
+  "clip": "S065",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a man in white seen from behind pressed against a dark wall one step from a bright doorway, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S066",
+  "file": "I82",
+  "emotion": "tension",
+  "blocks": [
+   "d_053"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S067",
+  "file": "I44",
+  "emotion": "tension",
+  "blocks": [
+   "d_054"
+  ],
+  "kind": "live",
+  "clip": "S067",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a dagger sliding back into its plain sheath in the dark, taut and deliberate pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S068",
+  "file": "I44",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S068",
+  "tr": "fade",
+  "video_prompt": "a push-in with a slight upward tilt on a dagger sliding back into its plain sheath in the dark, taut and deliberate pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S069",
+  "file": "I45",
+  "emotion": "tension",
+  "blocks": [
+   "d_055"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S070",
+  "file": "I45",
+  "emotion": "tension",
+  "blocks": [
+   "d_056"
+  ],
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S071",
+  "file": "I46",
+  "emotion": "action",
+  "blocks": [
+   "d_057"
+  ],
+  "kind": "live",
+  "clip": "S071",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on hundreds of lightly dressed warriors seen from behind standing up together on a dark river bank at nightfall, brisk and energetic pace; torch flames flickering, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S072",
+  "file": "I47",
+  "emotion": "action",
+  "blocks": [
+   "d_058"
+  ],
+  "kind": "kb3d",
+  "move3d": "truck_r",
+  "ease": "soft",
+  "energy": 1.25,
+  "tr": "whip"
+ },
+ {
+  "id": "S073",
+  "file": "I48",
+  "emotion": "action",
+  "blocks": [
+   "d_059"
+  ],
+  "kind": "live",
+  "clip": "S073",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on two hands passing a plain straight sword in its scabbard to two open hands by lamplight, brisk and energetic pace; the lamp flame trembling. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S074",
+  "file": "I49",
+  "emotion": "action",
+  "blocks": [
+   "d_060"
+  ],
+  "kind": "live",
+  "clip": "S074",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on a warrior in white seen from behind leaping from a bank into a dark river, brisk and energetic pace; the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S075",
+  "file": "I49",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.6,
+  "kind": "live",
+  "clip": "S075",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a warrior in white seen from behind leaping from a bank into a dark river, brisk and energetic pace; the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S076",
+  "file": "I50",
+  "emotion": "action",
+  "blocks": [
+   "d_061"
+  ],
+  "kind": "live",
+  "clip": "S076",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a long line of swimmers' heads seen from above at distance crossing moonlit water toward a black opening in a city wall, brisk and energetic pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S077",
+  "file": "I51",
+  "emotion": "action",
+  "blocks": [
+   "d_062"
+  ],
+  "kind": "live",
+  "clip": "S077",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on a small group of soaked warriors in silhouette standing in a stone cistern court, brisk and energetic pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S078",
+  "file": "I51",
+  "emotion": "action",
+  "blocks": [
+   "d_063"
+  ],
+  "kind": "live",
+  "clip": "S078",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on a small group of soaked warriors in silhouette standing in a stone cistern court, brisk and energetic pace; water rippling and catching the light. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S079",
+  "file": "I52",
+  "emotion": "action",
+  "blocks": [
+   "d_064"
+  ],
+  "kind": "live",
+  "clip": "S079",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on warriors in silhouette splitting at a dark brick crossroads, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S080",
+  "file": "I53",
+  "emotion": "action",
+  "blocks": [
+   "d_065"
+  ],
+  "kind": "live",
+  "clip": "S080",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the right on a warrior in white seen from behind on top of a city wall raising a sword against an armoured Persian guard who thrusts down with a short spear, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S081",
+  "file": "I53",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S081",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on a warrior in white seen from behind on top of a city wall raising a sword against an armoured Persian guard who thrusts down with a short spear, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S082",
+  "file": "I54",
+  "emotion": "action",
+  "blocks": [
+   "d_066"
+  ],
+  "kind": "live",
+  "clip": "S082",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on a man lying in shadow at the foot of battlements under a saddle blanket, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S083",
+  "file": "I55",
+  "emotion": "action",
+  "blocks": [
+   "d_067"
+  ],
+  "kind": "live",
+  "clip": "S083",
+  "tr": "whip",
+  "video_prompt": "a push-in with a slight upward tilt on a huge city gate swinging open from inside at first light, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S084",
+  "file": "I55",
+  "emotion": "action",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S084",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on a huge city gate swinging open from inside at first light, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S085",
+  "file": "I56",
+  "emotion": "action",
+  "blocks": [
+   "d_068"
+  ],
+  "kind": "live",
+  "clip": "S085",
+  "tr": "whip",
+  "video_prompt": "a slow lateral track to the left on close fighting in a brick street at sunrise, brisk and energetic pace; thin smoke drifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S086",
+  "file": "I57",
+  "emotion": "action",
+  "blocks": [
+   "d_069"
+  ],
+  "kind": "live",
+  "clip": "S086",
+  "tr": "whip",
+  "video_prompt": "a slow, steady push-in on hormuzan, brisk and energetic pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S087",
+  "file": "I58",
+  "emotion": "tension",
+  "blocks": [
+   "d_070"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S088",
+  "file": "I59",
+  "emotion": "tension",
+  "blocks": [
+   "d_071"
+  ],
+  "kind": "live",
+  "clip": "S088",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S089",
+  "file": "I59",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "live",
+  "clip": "S089",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S090",
+  "file": "I60",
+  "emotion": "tension",
+  "blocks": [
+   "d_072"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S091",
+  "file": "I60",
+  "emotion": "tension",
+  "blocks": [
+   "d_073"
+  ],
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S092",
+  "file": "I61",
+  "emotion": "tension",
+  "blocks": [
+   "d_074"
+  ],
+  "kind": "live",
+  "clip": "S092",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a tall Persian bow and a quiver of arrows falling onto stone steps, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S093",
+  "file": "M03.jpg",
+  "emotion": "map",
+  "blocks": [
+   "d_075"
+  ],
+  "kind": "map",
+  "map": {
+   "engine": "remotion",
+   "focus": [
+    960,
+    600
+   ],
+   "tilt": 24,
+   "zoom": [
+    1.03,
+    1.08
+   ],
+   "layers": [
+    {
+     "file": "map/M03_captive.png",
+     "kind": "arrow",
+     "tail": [
+      1252,
+      207
+     ],
+     "word": "وبعثه",
+     "dur": 2.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "تستر",
+     "x": 1337,
+     "y": 177
+    },
+    {
+     "text": "المدينة",
+     "x": 498,
+     "y": 683,
+     "word": "المدينة"
+    }
+   ]
+  },
+  "move3d": "dolly_in",
+  "ease": "inout",
+  "energy": 0.4,
+  "tr": "fade"
+ },
+ {
+  "id": "S094",
+  "file": "I62",
+  "emotion": "tension",
+  "blocks": [
+   "d_076"
+  ],
+  "kind": "live",
+  "clip": "S094",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a small camel caravan crossing a red desert, taut and deliberate pace; robe folds shifting, camels walking at an even step. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S095",
+  "file": "I63",
+  "emotion": "tension",
+  "blocks": [
+   "d_077"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S096",
+  "file": "I64",
+  "emotion": "tension",
+  "blocks": [
+   "d_078"
+  ],
+  "kind": "live",
+  "clip": "S096",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S097",
+  "file": "I64",
+  "emotion": "tension",
+  "blocks": [
+   "d_079"
+  ],
+  "kind": "live",
+  "clip": "S097",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on hormuzan, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S098",
+  "file": "I65",
+  "emotion": "tension",
+  "blocks": [
+   "d_080"
+  ],
+  "kind": "live",
+  "clip": "S098",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a tall man in a patched wool cloak in silhouette against a bright doorway, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S099",
+  "file": "I66",
+  "emotion": "tension",
+  "blocks": [
+   "d_081"
+  ],
+  "kind": "live",
+  "clip": "S099",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the right on a young man in a white robe seen from behind, taut and deliberate pace; the cloak edge swaying, robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S100",
+  "file": "I67",
+  "emotion": "tension",
+  "blocks": [
+   "d_082"
+  ],
+  "kind": "live",
+  "clip": "S100",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a clenched fist tightening around the hilt of a plain sword against a patched wool cloak, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S101",
+  "file": "I67",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.8,
+  "kind": "live",
+  "clip": "S101",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on a clenched fist tightening around the hilt of a plain sword against a patched wool cloak, taut and deliberate pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S102",
+  "file": "I68",
+  "emotion": "tension",
+  "blocks": [
+   "d_083"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S103",
+  "file": "I68",
+  "emotion": "tension",
+  "blocks": [],
+  "hold": 1.2,
+  "kind": "kb3d",
+  "move3d": "push_tilt",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S104",
+  "file": "I69",
+  "emotion": "tension",
+  "blocks": [
+   "d_084"
+  ],
+  "kind": "live",
+  "clip": "S104",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a young man in white seen from behind stepping between a tall cloaked man in silhouette and a kneeling crowned captive in a gold robe, taut and deliberate pace; the cloak edge swaying, robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S105",
+  "file": "I70",
+  "emotion": "tension",
+  "blocks": [
+   "d_085"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S106",
+  "file": "I71",
+  "emotion": "tension",
+  "blocks": [
+   "d_086"
+  ],
+  "kind": "live",
+  "clip": "S106",
+  "tr": "fade",
+  "video_prompt": "a slow lateral track to the left on rows of seated men in plain robes seen from behind, taut and deliberate pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S107",
+  "file": "I72",
+  "emotion": "tension",
+  "blocks": [
+   "d_087"
+  ],
+  "kind": "kb3d",
+  "move3d": "dolly_in",
+  "ease": "in",
+  "energy": 0.9,
+  "tr": "fade"
+ },
+ {
+  "id": "S108",
+  "file": "I73",
+  "emotion": "tension",
+  "blocks": [
+   "d_088"
+  ],
+  "kind": "live",
+  "clip": "S108",
+  "tr": "fade",
+  "video_prompt": "a slow, steady push-in on a young man in white seen from behind hurrying out through a palm-trunk doorway into blinding noon light and an empty lane, taut and deliberate pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S109",
+  "file": "I74",
+  "emotion": "awe",
+  "blocks": [
+   "d_089"
+  ],
+  "kind": "live",
+  "clip": "S109",
+  "tr": "fade",
+  "video_prompt": "a slow reveal drifting past the foreground on a tall broad warrior in a yellow turban seen from behind at the corner of a sunlit mudbrick lane, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S110",
+  "file": "I75",
+  "emotion": "awe",
+  "blocks": [
+   "d_090"
+  ],
+  "kind": "live",
+  "clip": "S110",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on two men seen from behind, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S111",
+  "file": "I76",
+  "emotion": "awe",
+  "blocks": [],
+  "hold": 1.4,
+  "kind": "live",
+  "clip": "S111",
+  "tr": "fade",
+  "video_prompt": "a gentle crane up on a plain straight sword resting almost fully in its worn scabbard, grand and unhurried pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S112",
+  "file": "I76",
+  "emotion": "awe",
+  "blocks": [
+   "d_091"
+  ],
+  "kind": "live",
+  "clip": "S112",
+  "tr": "fade",
+  "video_prompt": "a slow pull-back on a plain straight sword resting almost fully in its worn scabbard, grand and unhurried pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S113",
+  "file": "I76",
+  "emotion": "awe",
+  "blocks": [],
+  "hold": 1.6,
+  "kind": "live",
+  "clip": "S113",
+  "tr": "fade",
+  "video_prompt": "a slow reveal drifting past the foreground on a plain straight sword resting almost fully in its worn scabbard, grand and unhurried pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S114",
+  "file": "C01",
+  "emotion": "awe",
+  "blocks": [
+   "d_092"
+  ],
+  "kind": "compare",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S115",
+  "file": "I77",
+  "emotion": "awe",
+  "blocks": [
+   "d_093"
+  ],
+  "kind": "live",
+  "clip": "S115",
+  "tr": "fade",
+  "video_prompt": "a slow reveal drifting past the foreground on a Persian soldier seen from behind lowering his spear in a reed field while an Arab rider at distance raises an open empty hand, grand and unhurried pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S116",
+  "file": "I84",
+  "emotion": "awe",
+  "blocks": [
+   "d_094"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S117",
+  "file": "I78",
+  "emotion": "awe",
+  "blocks": [
+   "d_095"
+  ],
+  "kind": "kb3d",
+  "move3d": "reveal",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S118",
+  "file": "I79",
+  "emotion": "awe",
+  "blocks": [
+   "d_096"
+  ],
+  "kind": "live",
+  "clip": "S118",
+  "tr": "fade",
+  "video_prompt": "a slow reveal drifting past the foreground on two men in plain robes seen from behind sitting together over a drawing in the sand at dusk, grand and unhurried pace; the lamp flame trembling, robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ },
+ {
+  "id": "S119",
+  "file": "I81",
+  "emotion": "awe",
+  "blocks": [
+   "d_097"
+  ],
+  "kind": "kb3d",
+  "move3d": "crane_up",
+  "ease": "out",
+  "energy": 0.8,
+  "tr": "fade"
+ },
+ {
+  "id": "S120",
+  "file": "I80",
+  "emotion": "awe",
+  "blocks": [
+   "d_098"
+  ],
+  "kind": "live",
+  "clip": "S120",
+  "tr": "fade",
+  "video_prompt": "a gentle crane up on an open palm-trunk doorway at sunset seen from inside a dark simple hall, grand and unhurried pace; robe folds shifting. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+ }
+]

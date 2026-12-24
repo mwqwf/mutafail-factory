@@ -1,6 +1,134 @@
 {
  "ref_lufs": -23.0,
  "files": {
+  "armor_1.ogg": {
+   "file": "armor_1.ogg",
+   "category": "armor",
+   "lufs": -36.9,
+   "peak_dbfs": -15.1,
+   "harsh_2_6k": 0.92,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 21.0,
+   "dur": 10.47,
+   "onsets": [
+    0.05,
+    1.72,
+    3.35,
+    4.26,
+    6.1,
+    7.39
+   ]
+  },
+  "armor_2.ogg": {
+   "file": "armor_2.ogg",
+   "category": "armor",
+   "lufs": -31.2,
+   "peak_dbfs": -6.8,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 8.2,
+   "dur": 1.0,
+   "onsets": [
+    0.22
+   ]
+  },
+  "armor_3.ogg": {
+   "file": "armor_3.ogg",
+   "category": "armor",
+   "lufs": -33.3,
+   "peak_dbfs": -8.6,
+   "harsh_2_6k": 0.35,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.3,
+   "dur": 16.89,
+   "onsets": [
+    0.49,
+    1.95,
+    3.71,
+    5.2,
+    6.64,
+    8.13
+   ]
+  },
+  "arrowhit_1.ogg": {
+   "file": "arrowhit_1.ogg",
+   "category": "arrowhit",
+   "lufs": -16.7,
+   "peak_dbfs": 3.5,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -6.3,
+   "dur": 5.63,
+   "onsets": [
+    0.0,
+    1.11,
+    2.13,
+    3.37,
+    4.62
+   ]
+  },
+  "arrowhit_2.ogg": {
+   "file": "arrowhit_2.ogg",
+   "category": "arrowhit",
+   "lufs": -23.3,
+   "peak_dbfs": 3.0,
+   "harsh_2_6k": 0.14,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.3,
+   "dur": 6.98,
+   "onsets": [
+    0.23,
+    2.85,
+    6.15
+   ]
+  },
+  "arrowhit_3.ogg": {
+   "file": "arrowhit_3.ogg",
+   "category": "arrowhit",
+   "lufs": -17.8,
+   "peak_dbfs": -3.0,
+   "harsh_2_6k": 0.38,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -5.2,
+   "dur": 5.94,
+   "onsets": [
+    0.06
+   ]
+  },
+  "arrowhit_4.ogg": {
+   "file": "arrowhit_4.ogg",
+   "category": "arrowhit",
+   "lufs": -20.3,
+   "peak_dbfs": 2.6,
+   "harsh_2_6k": 0.23,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.7,
+   "dur": 1.2,
+   "onsets": [
+    0.21
+   ]
+  },
   "arrows_1.ogg": {
    "file": "arrows_1.ogg",
    "category": "arrows",
@@ -11,7 +139,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.9
+   "gain_db": -0.9,
+   "dur": 5.56,
+   "onsets": [
+    0.43,
+    1.4,
+    2.56,
+    3.65,
+    4.94
+   ]
   },
   "arrows_2.ogg": {
    "file": "arrows_2.ogg",
@@ -23,7 +159,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.4
+   "gain_db": 0.4,
+   "dur": 10.54,
+   "onsets": [
+    1.82,
+    3.55,
+    5.28,
+    7.08,
+    8.83
+   ]
   },
   "arrows_3.ogg": {
    "file": "arrows_3.ogg",
@@ -35,7 +179,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.3
+   "gain_db": 4.3,
+   "dur": 16.56,
+   "onsets": [
+    0.0,
+    16.12
+   ]
   },
   "arrows_4.ogg": {
    "file": "arrows_4.ogg",
@@ -47,7 +196,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 7.4
+   "gain_db": 7.4,
+   "dur": 0.92,
+   "onsets": [
+    0.2
+   ]
   },
   "banner_1.ogg": {
    "file": "banner_1.ogg",
@@ -59,7 +212,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.8
+   "gain_db": 2.8,
+   "dur": 30.0,
+   "onsets": [
+    7.4,
+    9.05,
+    10.19,
+    13.62,
+    16.3,
+    18.18
+   ]
   },
   "banner_2.ogg": {
    "file": "banner_2.ogg",
@@ -71,7 +233,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.4
+   "gain_db": 3.4,
+   "dur": 30.0,
+   "onsets": [
+    3.77,
+    4.87,
+    5.96,
+    10.15,
+    11.76,
+    12.75
+   ]
   },
   "battle_1.ogg": {
    "file": "battle_1.ogg",
@@ -83,7 +254,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -3.1
+   "gain_db": -3.1,
+   "dur": 5.42,
+   "onsets": [
+    1.29
+   ]
   },
   "battle_2.ogg": {
    "file": "battle_2.ogg",
@@ -95,7 +270,33 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.2
+   "gain_db": -1.2,
+   "dur": 10.12,
+   "onsets": [
+    0.0,
+    1.01,
+    1.97,
+    3.07,
+    4.59,
+    6.21
+   ]
+  },
+  "bigfire_1.ogg": {
+   "file": "bigfire_1.ogg",
+   "category": "bigfire",
+   "lufs": -27.0,
+   "peak_dbfs": 2.4,
+   "harsh_2_6k": 0.47,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 10.2,
+   "dur": 15.74,
+   "onsets": [
+    6.85,
+    13.17
+   ]
   },
   "birds_1.ogg": {
    "file": "birds_1.ogg",
@@ -107,7 +308,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.9
+   "gain_db": 4.9,
+   "dur": 30.0,
+   "onsets": [
+    7.45,
+    9.19,
+    10.83,
+    17.14,
+    18.72,
+    23.49
+   ]
   },
   "birds_2.ogg": {
    "file": "birds_2.ogg",
@@ -119,7 +329,15 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    9.94,
+    16.03,
+    19.25,
+    26.99,
+    27.95
+   ]
   },
   "birds_3.ogg": {
    "file": "birds_3.ogg",
@@ -131,7 +349,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.7
+   "gain_db": 10.7,
+   "dur": 30.0,
+   "onsets": [
+    1.72,
+    19.64,
+    21.18,
+    23.45
+   ]
   },
   "birds_4.ogg": {
    "file": "birds_4.ogg",
@@ -143,7 +368,255 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 6.8
+   "gain_db": 6.8,
+   "dur": 30.0,
+   "onsets": [
+    5.98,
+    7.08,
+    8.82,
+    11.45,
+    16.73,
+    19.71
+   ]
+  },
+  "birds_5.ogg": {
+   "file": "birds_5.ogg",
+   "category": "birds",
+   "lufs": -23.6,
+   "peak_dbfs": -5.1,
+   "harsh_2_6k": 0.84,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 6.5,
+   "dur": 30.0,
+   "onsets": [
+    2.46,
+    5.0,
+    8.41,
+    9.47,
+    12.78,
+    18.64
+   ]
+  },
+  "bodyfall_1.ogg": {
+   "file": "bodyfall_1.ogg",
+   "category": "bodyfall",
+   "lufs": -24.4,
+   "peak_dbfs": -1.2,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 1.4,
+   "dur": 9.43,
+   "onsets": [
+    0.44,
+    2.88,
+    4.15
+   ]
+  },
+  "bodyfall_2.ogg": {
+   "file": "bodyfall_2.ogg",
+   "category": "bodyfall",
+   "lufs": -21.0,
+   "peak_dbfs": 0.9,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.0,
+   "dur": 1.78,
+   "onsets": [
+    0.39
+   ]
+  },
+  "bodyfall_3.ogg": {
+   "file": "bodyfall_3.ogg",
+   "category": "bodyfall",
+   "lufs": -15.8,
+   "peak_dbfs": 2.2,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -7.2,
+   "dur": 1.6,
+   "onsets": [
+    0.0
+   ]
+  },
+  "bodyfall_4.ogg": {
+   "file": "bodyfall_4.ogg",
+   "category": "bodyfall",
+   "lufs": -26.7,
+   "peak_dbfs": -3.6,
+   "harsh_2_6k": 0.39,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.7,
+   "dur": 4.87,
+   "onsets": [
+    0.11,
+    1.48
+   ]
+  },
+  "bodyfall_5.ogg": {
+   "file": "bodyfall_5.ogg",
+   "category": "bodyfall",
+   "lufs": -40.8,
+   "peak_dbfs": -20.1,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 17.8,
+   "dur": 8.67,
+   "onsets": [
+    1.33,
+    2.72,
+    4.99,
+    6.57
+   ]
+  },
+  "bodyfall_6.ogg": {
+   "file": "bodyfall_6.ogg",
+   "category": "bodyfall",
+   "lufs": -15.3,
+   "peak_dbfs": 1.0,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -7.7,
+   "dur": 2.94,
+   "onsets": [
+    0.22
+   ]
+  },
+  "bodyfall_7.ogg": {
+   "file": "bodyfall_7.ogg",
+   "category": "bodyfall",
+   "lufs": -23.8,
+   "peak_dbfs": -3.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.8,
+   "dur": 1.57,
+   "onsets": [
+    0.6
+   ]
+  },
+  "bodyfall_8.ogg": {
+   "file": "bodyfall_8.ogg",
+   "category": "bodyfall",
+   "lufs": -35.3,
+   "peak_dbfs": -5.8,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 12.3,
+   "dur": 11.75,
+   "onsets": [
+    0.38,
+    2.63
+   ]
+  },
+  "bodyhit_2.ogg": {
+   "file": "bodyhit_2.ogg",
+   "category": "bodyhit",
+   "lufs": -13.8,
+   "peak_dbfs": 1.5,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -9.2,
+   "dur": 5.87,
+   "onsets": [
+    0.22,
+    1.85,
+    3.4,
+    5.06
+   ]
+  },
+  "bodyhit_3.ogg": {
+   "file": "bodyhit_3.ogg",
+   "category": "bodyhit",
+   "lufs": -18.8,
+   "peak_dbfs": 2.9,
+   "harsh_2_6k": 0.28,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -4.2,
+   "dur": 1.01,
+   "onsets": [
+    0.37
+   ]
+  },
+  "bodyhit_4.ogg": {
+   "file": "bodyhit_4.ogg",
+   "category": "bodyhit",
+   "lufs": -32.0,
+   "peak_dbfs": -1.4,
+   "harsh_2_6k": 0.17,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 9.0,
+   "dur": 0.97,
+   "onsets": [
+    0.0
+   ]
+  },
+  "bodyhit_5.ogg": {
+   "file": "bodyhit_5.ogg",
+   "category": "bodyhit",
+   "lufs": -25.4,
+   "peak_dbfs": 0.0,
+   "harsh_2_6k": 0.48,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 8.5,
+   "dur": 1.42,
+   "onsets": [
+    0.15
+   ]
+  },
+  "bodyhit_6.ogg": {
+   "file": "bodyhit_6.ogg",
+   "category": "bodyhit",
+   "lufs": -27.2,
+   "peak_dbfs": -6.9,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 4.2,
+   "dur": 1.74,
+   "onsets": [
+    0.0
+   ]
   },
   "boom_1.ogg": {
    "file": "boom_1.ogg",
@@ -155,7 +628,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.5
+   "gain_db": 0.5,
+   "dur": 4.5,
+   "onsets": [
+    0.0
+   ]
   },
   "boom_2.ogg": {
    "file": "boom_2.ogg",
@@ -167,7 +644,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.0
+   "gain_db": -2.0,
+   "dur": 6.0,
+   "onsets": [
+    0.0,
+    0.93
+   ]
   },
   "boom_3.ogg": {
    "file": "boom_3.ogg",
@@ -179,7 +661,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.3
+   "gain_db": 2.3,
+   "dur": 3.5,
+   "onsets": [
+    0.0,
+    0.87
+   ]
   },
   "boom_4.ogg": {
    "file": "boom_4.ogg",
@@ -191,7 +678,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.9
+   "gain_db": -0.9,
+   "dur": 5.0,
+   "onsets": [
+    0.0
+   ]
   },
   "boom_5.ogg": {
    "file": "boom_5.ogg",
@@ -203,7 +694,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.7
+   "gain_db": -3.7,
+   "dur": 4.34,
+   "onsets": [
+    0.96
+   ]
   },
   "boom_6.ogg": {
    "file": "boom_6.ogg",
@@ -215,7 +710,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.0
+   "gain_db": -8.0,
+   "dur": 4.65,
+   "onsets": [
+    1.21
+   ]
   },
   "boom_7.ogg": {
    "file": "boom_7.ogg",
@@ -227,7 +726,27 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.6
+   "gain_db": -8.6,
+   "dur": 4.97,
+   "onsets": [
+    0.86
+   ]
+  },
+  "bowstring_1.ogg": {
+   "file": "bowstring_1.ogg",
+   "category": "bowstring",
+   "lufs": -21.1,
+   "peak_dbfs": 0.7,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -1.9,
+   "dur": 1.05,
+   "onsets": [
+    0.1
+   ]
   },
   "breath_1.ogg": {
    "file": "breath_1.ogg",
@@ -239,7 +758,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.2
+   "gain_db": 5.2,
+   "dur": 21.0,
+   "onsets": [
+    0.14,
+    1.14,
+    2.06,
+    3.03,
+    3.91,
+    4.86
+   ]
   },
   "camels_1.ogg": {
    "file": "camels_1.ogg",
@@ -251,7 +779,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.3
+   "gain_db": 4.3,
+   "dur": 23.0,
+   "onsets": [
+    0.08,
+    1.3,
+    2.24,
+    3.12,
+    4.04,
+    4.94
+   ]
   },
   "camels_2.ogg": {
    "file": "camels_2.ogg",
@@ -263,7 +800,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.3
+   "gain_db": 1.3,
+   "dur": 27.0,
+   "onsets": [
+    2.64,
+    3.58,
+    8.96,
+    10.13,
+    14.57,
+    15.54
+   ]
   },
   "camels_3.ogg": {
    "file": "camels_3.ogg",
@@ -275,7 +821,195 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.0
+   "gain_db": 0.0,
+   "dur": 14.75,
+   "onsets": [
+    0.36,
+    1.27,
+    2.17,
+    5.57,
+    6.56,
+    7.45
+   ]
+  },
+  "catapult_1.ogg": {
+   "file": "catapult_1.ogg",
+   "category": "catapult",
+   "lufs": -11.7,
+   "peak_dbfs": 2.3,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -11.3,
+   "dur": 4.48,
+   "onsets": [
+    2.58
+   ]
+  },
+  "cavedrip_1.ogg": {
+   "file": "cavedrip_1.ogg",
+   "category": "cavedrip",
+   "lufs": -44.1,
+   "peak_dbfs": -24.1,
+   "harsh_2_6k": 0.25,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 21.1,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.88,
+    1.81,
+    2.92,
+    3.85,
+    4.75
+   ]
+  },
+  "cavedrip_2.ogg": {
+   "file": "cavedrip_2.ogg",
+   "category": "cavedrip",
+   "lufs": -55.7,
+   "peak_dbfs": -29.9,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 6.14,
+   "onsets": [
+    2.35
+   ]
+  },
+  "cavedrip_3.ogg": {
+   "file": "cavedrip_3.ogg",
+   "category": "cavedrip",
+   "lufs": -41.7,
+   "peak_dbfs": -17.5,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 18.7,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.9,
+    1.84,
+    3.8,
+    5.15,
+    8.54
+   ]
+  },
+  "cavedrip_4.ogg": {
+   "file": "cavedrip_4.ogg",
+   "category": "cavedrip",
+   "lufs": -50.1,
+   "peak_dbfs": -23.2,
+   "harsh_2_6k": 0.24,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    2.0,
+    3.0,
+    4.48,
+    8.53,
+    10.02,
+    14.06
+   ]
+  },
+  "cavedrip_5.ogg": {
+   "file": "cavedrip_5.ogg",
+   "category": "cavedrip",
+   "lufs": -43.5,
+   "peak_dbfs": -13.9,
+   "harsh_2_6k": 0.39,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 20.5,
+   "dur": 19.73,
+   "onsets": [
+    2.87,
+    3.82,
+    4.72,
+    5.65,
+    6.67,
+    8.24
+   ]
+  },
+  "cavedrip_6.ogg": {
+   "file": "cavedrip_6.ogg",
+   "category": "cavedrip",
+   "lufs": -22.7,
+   "peak_dbfs": 3.9,
+   "harsh_2_6k": 0.35,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.3,
+   "dur": 30.0,
+   "onsets": [
+    0.41,
+    2.71,
+    12.0,
+    13.72,
+    15.64,
+    18.81
+   ]
+  },
+  "cavedrip_7.ogg": {
+   "file": "cavedrip_7.ogg",
+   "category": "cavedrip",
+   "lufs": -13.6,
+   "peak_dbfs": 3.0,
+   "harsh_2_6k": 0.7,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -4.8,
+   "dur": 23.01,
+   "onsets": [
+    0.0,
+    1.42,
+    2.96,
+    3.89,
+    4.82,
+    6.11
+   ]
+  },
+  "cavedrip_8.ogg": {
+   "file": "cavedrip_8.ogg",
+   "category": "cavedrip",
+   "lufs": -20.1,
+   "peak_dbfs": 0.1,
+   "harsh_2_6k": 0.19,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.9,
+   "dur": 30.0,
+   "onsets": [
+    0.16,
+    1.07,
+    1.94,
+    2.88,
+    3.78,
+    4.69
+   ]
   },
   "chains_1.ogg": {
    "file": "chains_1.ogg",
@@ -287,7 +1021,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.1
+   "gain_db": -0.1,
+   "dur": 12.11,
+   "onsets": [
+    5.2,
+    8.78
+   ]
   },
   "chains_2.ogg": {
    "file": "chains_2.ogg",
@@ -299,7 +1038,231 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 12.6
+   "gain_db": 12.6,
+   "dur": 4.39,
+   "onsets": [
+    1.19
+   ]
+  },
+  "closethunder_1.ogg": {
+   "file": "closethunder_1.ogg",
+   "category": "closethunder",
+   "lufs": -11.5,
+   "peak_dbfs": 4.4,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -11.5,
+   "dur": 30.0,
+   "onsets": [
+    7.44,
+    8.4,
+    9.54,
+    10.56
+   ]
+  },
+  "closethunder_2.ogg": {
+   "file": "closethunder_2.ogg",
+   "category": "closethunder",
+   "lufs": -23.8,
+   "peak_dbfs": 0.4,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.8,
+   "dur": 15.62,
+   "onsets": [
+    1.77,
+    6.47
+   ]
+  },
+  "closethunder_3.ogg": {
+   "file": "closethunder_3.ogg",
+   "category": "closethunder",
+   "lufs": -15.9,
+   "peak_dbfs": 3.4,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -7.1,
+   "dur": 14.0,
+   "onsets": [
+    0.61
+   ]
+  },
+  "closethunder_4.ogg": {
+   "file": "closethunder_4.ogg",
+   "category": "closethunder",
+   "lufs": -24.8,
+   "peak_dbfs": 0.9,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 1.8,
+   "dur": 30.0,
+   "onsets": [
+    0.68,
+    4.6
+   ]
+  },
+  "closethunder_5.ogg": {
+   "file": "closethunder_5.ogg",
+   "category": "closethunder",
+   "lufs": -26.5,
+   "peak_dbfs": 2.6,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.5,
+   "dur": 13.47,
+   "onsets": [
+    0.94,
+    2.13,
+    3.35,
+    6.32
+   ]
+  },
+  "cloth_1.ogg": {
+   "file": "cloth_1.ogg",
+   "category": "cloth",
+   "lufs": -45.7,
+   "peak_dbfs": -21.0,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 22.7,
+   "dur": 1.72,
+   "onsets": [
+    0.0
+   ]
+  },
+  "cloth_2.ogg": {
+   "file": "cloth_2.ogg",
+   "category": "cloth",
+   "lufs": -63.4,
+   "peak_dbfs": -38.1,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 15.59,
+   "onsets": [
+    1.13
+   ]
+  },
+  "cloth_3.ogg": {
+   "file": "cloth_3.ogg",
+   "category": "cloth",
+   "lufs": -44.2,
+   "peak_dbfs": -14.2,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 21.2,
+   "dur": 4.84,
+   "onsets": [
+    0.0,
+    4.69
+   ]
+  },
+  "cloth_4.ogg": {
+   "file": "cloth_4.ogg",
+   "category": "cloth",
+   "lufs": -23.1,
+   "peak_dbfs": 0.0,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.1,
+   "dur": 4.7,
+   "onsets": [
+    3.34
+   ]
+  },
+  "cloth_5.ogg": {
+   "file": "cloth_5.ogg",
+   "category": "cloth",
+   "lufs": -30.5,
+   "peak_dbfs": -0.3,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.5,
+   "dur": 8.38,
+   "onsets": [
+    6.32
+   ]
+  },
+  "cloth_6.ogg": {
+   "file": "cloth_6.ogg",
+   "category": "cloth",
+   "lufs": -37.6,
+   "peak_dbfs": -14.0,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 14.6,
+   "dur": 5.64,
+   "onsets": [
+    0.0,
+    3.39
+   ]
+  },
+  "cloth_7.ogg": {
+   "file": "cloth_7.ogg",
+   "category": "cloth",
+   "lufs": -24.1,
+   "peak_dbfs": -1.2,
+   "harsh_2_6k": 0.11,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 1.1,
+   "dur": 7.61,
+   "onsets": [
+    1.18,
+    2.28,
+    4.61
+   ]
+  },
+  "cloth_8.ogg": {
+   "file": "cloth_8.ogg",
+   "category": "cloth",
+   "lufs": -23.7,
+   "peak_dbfs": -1.1,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.7,
+   "dur": 0.97,
+   "onsets": [
+    0.29
+   ]
   },
   "collapse_1.ogg": {
    "file": "collapse_1.ogg",
@@ -311,7 +1274,15 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.1
+   "gain_db": -2.1,
+   "dur": 27.49,
+   "onsets": [
+    14.25,
+    19.06,
+    22.42,
+    23.32,
+    25.76
+   ]
   },
   "collapse_2.ogg": {
    "file": "collapse_2.ogg",
@@ -323,7 +1294,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.4
+   "gain_db": -1.4,
+   "dur": 24.0,
+   "onsets": [
+    1.86,
+    2.76,
+    3.8,
+    5.07,
+    6.29,
+    7.98
+   ]
   },
   "crowd_1.ogg": {
    "file": "crowd_1.ogg",
@@ -335,7 +1315,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.9
+   "gain_db": 4.9,
+   "dur": 22.77,
+   "onsets": [
+    2.73,
+    3.63,
+    4.89,
+    6.06,
+    7.22,
+    8.13
+   ]
   },
   "crowd_2.ogg": {
    "file": "crowd_2.ogg",
@@ -347,7 +1336,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.3
+   "gain_db": 4.3,
+   "dur": 12.49,
+   "onsets": [
+    0.14,
+    2.01,
+    4.6,
+    5.57,
+    6.77,
+    7.63
+   ]
   },
   "crowd_3.ogg": {
    "file": "crowd_3.ogg",
@@ -359,7 +1357,56 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.3
+   "gain_db": 1.3,
+   "dur": 24.22,
+   "onsets": [
+    0.15,
+    1.1,
+    1.99,
+    2.98,
+    4.17,
+    5.14
+   ]
+  },
+  "crowdmarch_1.ogg": {
+   "file": "crowdmarch_1.ogg",
+   "category": "crowdmarch",
+   "lufs": -34.0,
+   "peak_dbfs": -2.8,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.0,
+   "dur": 22.06,
+   "onsets": [
+    0.19,
+    1.4,
+    2.33,
+    3.38,
+    5.22,
+    8.45
+   ]
+  },
+  "crowdmarch_2.ogg": {
+   "file": "crowdmarch_2.ogg",
+   "category": "crowdmarch",
+   "lufs": -45.3,
+   "peak_dbfs": -18.1,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 22.3,
+   "dur": 9.0,
+   "onsets": [
+    0.73,
+    1.74,
+    5.25,
+    7.4
+   ]
   },
   "debris_1.ogg": {
    "file": "debris_1.ogg",
@@ -371,7 +1418,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 23.2
+   "gain_db": 23.2,
+   "dur": 23.9,
+   "onsets": [
+    1.07,
+    4.91,
+    8.45,
+    10.15,
+    11.96,
+    13.77
+   ]
   },
   "debris_2.ogg": {
    "file": "debris_2.ogg",
@@ -383,7 +1439,182 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.2
+   "gain_db": 6.2,
+   "dur": 6.56,
+   "onsets": [
+    0.13,
+    1.42,
+    4.17,
+    5.37
+   ]
+  },
+  "digging_1.ogg": {
+   "file": "digging_1.ogg",
+   "category": "digging",
+   "lufs": -26.3,
+   "peak_dbfs": 0.5,
+   "harsh_2_6k": 0.38,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.3,
+   "dur": 18.14,
+   "onsets": [
+    0.35,
+    2.03,
+    5.36,
+    8.63,
+    11.18,
+    15.15
+   ]
+  },
+  "digging_2.ogg": {
+   "file": "digging_2.ogg",
+   "category": "digging",
+   "lufs": -21.0,
+   "peak_dbfs": 0.4,
+   "harsh_2_6k": 0.74,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 3.1,
+   "dur": 13.66,
+   "onsets": [
+    0.47,
+    4.5,
+    6.94,
+    7.9,
+    10.24,
+    11.29
+   ]
+  },
+  "digging_3.ogg": {
+   "file": "digging_3.ogg",
+   "category": "digging",
+   "lufs": -29.1,
+   "peak_dbfs": -1.4,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.1,
+   "dur": 25.94,
+   "onsets": [
+    8.34,
+    12.34,
+    16.3,
+    20.35
+   ]
+  },
+  "digging_4.ogg": {
+   "file": "digging_4.ogg",
+   "category": "digging",
+   "lufs": -30.5,
+   "peak_dbfs": -3.9,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.5,
+   "dur": 27.31,
+   "onsets": [
+    8.1,
+    12.24,
+    16.94,
+    23.96
+   ]
+  },
+  "digging_5.ogg": {
+   "file": "digging_5.ogg",
+   "category": "digging",
+   "lufs": -32.4,
+   "peak_dbfs": 1.2,
+   "harsh_2_6k": 0.31,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 9.4,
+   "dur": 30.0,
+   "onsets": [
+    4.33,
+    6.76,
+    14.32,
+    25.98
+   ]
+  },
+  "dogs_1.ogg": {
+   "file": "dogs_1.ogg",
+   "category": "dogs",
+   "lufs": -30.2,
+   "peak_dbfs": -9.6,
+   "harsh_2_6k": 0.06,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.2,
+   "dur": 12.34,
+   "onsets": [
+    0.92,
+    4.43,
+    6.65
+   ]
+  },
+  "dogs_2.ogg": {
+   "file": "dogs_2.ogg",
+   "category": "dogs",
+   "lufs": -45.1,
+   "peak_dbfs": -20.6,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 22.1,
+   "dur": 2.5,
+   "onsets": [
+    1.77
+   ]
+  },
+  "dogs_3.ogg": {
+   "file": "dogs_3.ogg",
+   "category": "dogs",
+   "lufs": -14.2,
+   "peak_dbfs": 1.4,
+   "harsh_2_6k": 0.12,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.8,
+   "dur": 17.31,
+   "onsets": [
+    1.14,
+    2.1
+   ]
+  },
+  "dogs_4.ogg": {
+   "file": "dogs_4.ogg",
+   "category": "dogs",
+   "lufs": -32.9,
+   "peak_dbfs": -7.1,
+   "harsh_2_6k": 0.1,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 9.9,
+   "dur": 18.99,
+   "onsets": [
+    5.19,
+    8.39,
+    10.02
+   ]
   },
   "eagle_1.ogg": {
    "file": "eagle_1.ogg",
@@ -395,7 +1626,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.4
+   "gain_db": 8.4,
+   "dur": 2.14,
+   "onsets": [
+    0.29,
+    1.56
+   ]
   },
   "eagle_2.ogg": {
    "file": "eagle_2.ogg",
@@ -407,7 +1643,12 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -6.8
+   "gain_db": -6.8,
+   "dur": 1.45,
+   "onsets": [
+    0.0,
+    0.97
+   ]
   },
   "eagle_3.ogg": {
    "file": "eagle_3.ogg",
@@ -419,7 +1660,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.5
+   "gain_db": 8.5,
+   "dur": 16.33,
+   "onsets": [
+    0.18,
+    2.06,
+    2.94,
+    3.86,
+    4.81,
+    5.72
+   ]
   },
   "eagle_4.ogg": {
    "file": "eagle_4.ogg",
@@ -431,7 +1681,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 6.4
+   "gain_db": 6.4,
+   "dur": 9.87,
+   "onsets": [
+    0.05,
+    1.1,
+    2.0,
+    3.52,
+    4.55,
+    5.6
+   ]
   },
   "elephants_1.ogg": {
    "file": "elephants_1.ogg",
@@ -443,7 +1702,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.4
+   "gain_db": 4.4,
+   "dur": 22.4,
+   "onsets": [
+    0.21,
+    1.12,
+    3.55,
+    4.58,
+    7.42,
+    8.39
+   ]
   },
   "elephants_2.ogg": {
    "file": "elephants_2.ogg",
@@ -455,7 +1723,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -6.1
+   "gain_db": -6.1,
+   "dur": 7.8,
+   "onsets": [
+    0.0,
+    4.94,
+    6.53
+   ]
   },
   "fire_1.ogg": {
    "file": "fire_1.ogg",
@@ -467,7 +1741,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 11.9
+   "gain_db": 11.9,
+   "dur": 27.88,
+   "onsets": [
+    7.46,
+    12.2,
+    13.62
+   ]
   },
   "fire_2.ogg": {
    "file": "fire_2.ogg",
@@ -479,7 +1759,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.7
+   "gain_db": 13.7,
+   "dur": 9.63,
+   "onsets": [
+    0.42,
+    2.0,
+    2.89,
+    3.8,
+    4.73,
+    5.83
+   ]
   },
   "fire_3.ogg": {
    "file": "fire_3.ogg",
@@ -491,7 +1780,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.2
+   "gain_db": 14.2,
+   "dur": 24.5,
+   "onsets": [
+    0.84,
+    5.27,
+    6.27,
+    11.38,
+    14.47,
+    16.94
+   ]
   },
   "fire_4.ogg": {
    "file": "fire_4.ogg",
@@ -503,7 +1801,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 25.93,
+   "onsets": [
+    0.0,
+    1.28,
+    2.29,
+    5.75,
+    6.73,
+    7.74
+   ]
   },
   "fire_5.ogg": {
    "file": "fire_5.ogg",
@@ -515,7 +1822,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 21.7
+   "gain_db": 21.7,
+   "dur": 22.06,
+   "onsets": [
+    5.81,
+    9.99,
+    11.98,
+    19.9
+   ]
   },
   "fire_6.ogg": {
    "file": "fire_6.ogg",
@@ -527,7 +1841,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.0
+   "gain_db": 20.0,
+   "dur": 8.57,
+   "onsets": [
+    0.2,
+    1.94,
+    8.34
+   ]
   },
   "fire_7.ogg": {
    "file": "fire_7.ogg",
@@ -539,7 +1859,108 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.9
+   "gain_db": 14.9,
+   "dur": 28.14,
+   "onsets": [
+    16.02,
+    17.23,
+    23.49
+   ]
+  },
+  "fire_8.ogg": {
+   "file": "fire_8.ogg",
+   "category": "fire",
+   "lufs": -29.6,
+   "peak_dbfs": 6.0,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.6,
+   "dur": 19.32,
+   "onsets": [
+    1.73,
+    3.81,
+    5.79,
+    7.55,
+    10.58,
+    11.94
+   ]
+  },
+  "fire_9.ogg": {
+   "file": "fire_9.ogg",
+   "category": "fire",
+   "lufs": -54.7,
+   "peak_dbfs": -19.6,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 23.2,
+   "onsets": [
+    1.32,
+    2.65,
+    5.11
+   ]
+  },
+  "flag_1.ogg": {
+   "file": "flag_1.ogg",
+   "category": "flag",
+   "lufs": -61.5,
+   "peak_dbfs": -31.4,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 25.07,
+   "onsets": [
+    11.92,
+    17.3,
+    18.55,
+    22.2
+   ]
+  },
+  "flag_2.ogg": {
+   "file": "flag_2.ogg",
+   "category": "flag",
+   "lufs": -29.7,
+   "peak_dbfs": 2.5,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.7,
+   "dur": 23.03,
+   "onsets": [
+    0.11,
+    1.94,
+    9.25,
+    10.8,
+    12.43,
+    14.58
+   ]
+  },
+  "flag_3.ogg": {
+   "file": "flag_3.ogg",
+   "category": "flag",
+   "lufs": -56.3,
+   "peak_dbfs": -24.9,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 6.75,
+   "onsets": [
+    4.66
+   ]
   },
   "footsteps_1.ogg": {
    "file": "footsteps_1.ogg",
@@ -551,7 +1972,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    0.06,
+    1.1,
+    2.31,
+    3.77,
+    4.84,
+    5.93
+   ]
   },
   "footsteps_10.ogg": {
    "file": "footsteps_10.ogg",
@@ -563,7 +1993,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.6
+   "gain_db": 6.6,
+   "dur": 12.51,
+   "onsets": [
+    0.0,
+    2.34,
+    3.98,
+    6.16,
+    11.71
+   ]
   },
   "footsteps_11.ogg": {
    "file": "footsteps_11.ogg",
@@ -575,7 +2013,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 19.6
+   "gain_db": 19.6,
+   "dur": 21.63,
+   "onsets": [
+    1.41,
+    4.08,
+    5.91,
+    7.36,
+    11.42,
+    15.18
+   ]
   },
   "footsteps_12.ogg": {
    "file": "footsteps_12.ogg",
@@ -587,7 +2034,110 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.6
+   "gain_db": 2.6,
+   "dur": 11.0,
+   "onsets": [
+    0.98,
+    1.91,
+    2.82,
+    4.45,
+    5.52,
+    6.6
+   ]
+  },
+  "footsteps_13.ogg": {
+   "file": "footsteps_13.ogg",
+   "category": "footsteps",
+   "lufs": -35.5,
+   "peak_dbfs": -7.7,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 12.5,
+   "dur": 13.23,
+   "onsets": [
+    0.68
+   ]
+  },
+  "footsteps_14.ogg": {
+   "file": "footsteps_14.ogg",
+   "category": "footsteps",
+   "lufs": -44.0,
+   "peak_dbfs": -11.7,
+   "harsh_2_6k": 0.2,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 21.0,
+   "dur": 15.55,
+   "onsets": [
+    6.61,
+    7.8,
+    8.98,
+    10.46,
+    11.46
+   ]
+  },
+  "footsteps_15.ogg": {
+   "file": "footsteps_15.ogg",
+   "category": "footsteps",
+   "lufs": -28.9,
+   "peak_dbfs": 2.5,
+   "harsh_2_6k": 0.24,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 5.9,
+   "dur": 21.5,
+   "onsets": [
+    7.18,
+    18.63,
+    20.13
+   ]
+  },
+  "footsteps_16.ogg": {
+   "file": "footsteps_16.ogg",
+   "category": "footsteps",
+   "lufs": -47.9,
+   "peak_dbfs": -16.3,
+   "harsh_2_6k": 0.26,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 8.96,
+   "onsets": [
+    1.13,
+    2.35,
+    4.16,
+    7.18
+   ]
+  },
+  "footsteps_17.ogg": {
+   "file": "footsteps_17.ogg",
+   "category": "footsteps",
+   "lufs": -43.2,
+   "peak_dbfs": -17.2,
+   "harsh_2_6k": 0.15,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 20.2,
+   "dur": 18.0,
+   "onsets": [
+    0.98,
+    2.12,
+    3.14,
+    4.26,
+    5.23,
+    6.37
+   ]
   },
   "footsteps_2.ogg": {
    "file": "footsteps_2.ogg",
@@ -599,7 +2149,14 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.7
+   "gain_db": 3.7,
+   "dur": 30.0,
+   "onsets": [
+    13.07,
+    16.08,
+    17.03,
+    20.23
+   ]
   },
   "footsteps_3.ogg": {
    "file": "footsteps_3.ogg",
@@ -611,7 +2168,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 15.6
+   "gain_db": 15.6,
+   "dur": 30.0,
+   "onsets": [
+    3.36,
+    5.72,
+    6.69,
+    9.78,
+    10.8,
+    11.98
+   ]
   },
   "footsteps_4.ogg": {
    "file": "footsteps_4.ogg",
@@ -623,7 +2189,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.2
+   "gain_db": 10.2,
+   "dur": 13.24,
+   "onsets": [
+    1.05,
+    3.0,
+    5.48,
+    6.49,
+    8.61
+   ]
   },
   "footsteps_5.ogg": {
    "file": "footsteps_5.ogg",
@@ -635,7 +2209,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.8
+   "gain_db": 14.8,
+   "dur": 18.0,
+   "onsets": [
+    1.74,
+    3.58,
+    5.36,
+    7.71,
+    9.35,
+    10.29
+   ]
   },
   "footsteps_6.ogg": {
    "file": "footsteps_6.ogg",
@@ -647,7 +2230,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 9.2
+   "gain_db": 9.2,
+   "dur": 20.26,
+   "onsets": [
+    2.22,
+    3.24,
+    4.22,
+    5.25,
+    6.61,
+    7.53
+   ]
   },
   "footsteps_7.ogg": {
    "file": "footsteps_7.ogg",
@@ -659,7 +2251,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.2
+   "gain_db": 6.2,
+   "dur": 4.41,
+   "onsets": [
+    0.26,
+    1.49,
+    2.99,
+    4.18
+   ]
   },
   "footsteps_8.ogg": {
    "file": "footsteps_8.ogg",
@@ -671,7 +2270,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 18.12,
+   "onsets": [
+    0.38,
+    1.35,
+    2.63,
+    3.78,
+    4.79,
+    5.93
+   ]
   },
   "footsteps_9.ogg": {
    "file": "footsteps_9.ogg",
@@ -683,7 +2291,107 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 18.9
+   "gain_db": 18.9,
+   "dur": 9.15,
+   "onsets": [
+    0.0,
+    1.13,
+    2.26,
+    3.26,
+    4.22,
+    5.32
+   ]
+  },
+  "fortgate_1.ogg": {
+   "file": "fortgate_1.ogg",
+   "category": "fortgate",
+   "lufs": -17.6,
+   "peak_dbfs": 3.3,
+   "harsh_2_6k": 0.22,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -5.4,
+   "dur": 15.45,
+   "onsets": [
+    2.23,
+    11.99,
+    12.86
+   ]
+  },
+  "fortgate_2.ogg": {
+   "file": "fortgate_2.ogg",
+   "category": "fortgate",
+   "lufs": -22.4,
+   "peak_dbfs": -2.5,
+   "harsh_2_6k": 0.16,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.6,
+   "dur": 12.11,
+   "onsets": [
+    0.22,
+    2.79
+   ]
+  },
+  "fortgate_3.ogg": {
+   "file": "fortgate_3.ogg",
+   "category": "fortgate",
+   "lufs": -33.9,
+   "peak_dbfs": -9.8,
+   "harsh_2_6k": 0.14,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.9,
+   "dur": 6.48,
+   "onsets": [
+    1.33,
+    2.35,
+    3.29
+   ]
+  },
+  "fortgate_4.ogg": {
+   "file": "fortgate_4.ogg",
+   "category": "fortgate",
+   "lufs": -32.2,
+   "peak_dbfs": -6.7,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 9.2,
+   "dur": 8.45,
+   "onsets": [
+    0.14,
+    1.07,
+    2.14,
+    3.48,
+    4.52,
+    5.71
+   ]
+  },
+  "gallop_1.ogg": {
+   "file": "gallop_1.ogg",
+   "category": "gallop",
+   "lufs": -52.6,
+   "peak_dbfs": -24.3,
+   "harsh_2_6k": 0.44,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 3.84,
+   "onsets": [
+    0.2,
+    1.08
+   ]
   },
   "gate_1.ogg": {
    "file": "gate_1.ogg",
@@ -695,7 +2403,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 17.3
+   "gain_db": 17.3,
+   "dur": 7.81,
+   "onsets": [
+    0.7
+   ]
   },
   "gate_2.ogg": {
    "file": "gate_2.ogg",
@@ -707,7 +2419,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.2
+   "gain_db": -9.2,
+   "dur": 3.91,
+   "onsets": [
+    2.97
+   ]
   },
   "gate_3.ogg": {
    "file": "gate_3.ogg",
@@ -719,7 +2435,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 12.0
+   "gain_db": 12.0,
+   "dur": 6.83,
+   "onsets": [
+    1.63,
+    6.2
+   ]
   },
   "gate_4.ogg": {
    "file": "gate_4.ogg",
@@ -731,7 +2452,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.9
+   "gain_db": -2.9,
+   "dur": 5.1,
+   "onsets": [
+    0.76,
+    4.33
+   ]
   },
   "gate_5.ogg": {
    "file": "gate_5.ogg",
@@ -743,7 +2469,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.8
+   "gain_db": 6.8,
+   "dur": 20.9,
+   "onsets": [
+    8.33
+   ]
   },
   "groan_1.ogg": {
    "file": "groan_1.ogg",
@@ -755,7 +2485,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.4
+   "gain_db": -0.4,
+   "dur": 2.01,
+   "onsets": [
+    0.05,
+    1.09
+   ]
   },
   "groan_2.ogg": {
    "file": "groan_2.ogg",
@@ -767,7 +2502,27 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.8
+   "gain_db": -8.8,
+   "dur": 8.18,
+   "onsets": [
+    1.18
+   ]
+  },
+  "groan_3.ogg": {
+   "file": "groan_3.ogg",
+   "category": "groan",
+   "lufs": -40.0,
+   "peak_dbfs": -19.2,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 17.0,
+   "dur": 3.96,
+   "onsets": [
+    1.33
+   ]
   },
   "heartbeat_1.ogg": {
    "file": "heartbeat_1.ogg",
@@ -779,7 +2534,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.8
+   "gain_db": 0.8,
+   "dur": 14.63,
+   "onsets": [
+    0.0,
+    2.49,
+    5.01,
+    7.57,
+    10.13,
+    12.63
+   ]
   },
   "heartbeat_2.ogg": {
    "file": "heartbeat_2.ogg",
@@ -791,7 +2555,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.3
+   "gain_db": -9.3,
+   "dur": 16.0,
+   "onsets": [
+    1.44,
+    2.41,
+    3.37,
+    4.34,
+    5.3,
+    7.0
+   ]
   },
   "heartbeat_3.ogg": {
    "file": "heartbeat_3.ogg",
@@ -803,7 +2576,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.1
+   "gain_db": -4.1,
+   "dur": 28.24,
+   "onsets": [
+    5.82,
+    6.95,
+    8.19,
+    9.13,
+    10.16,
+    11.29
+   ]
   },
   "heartbeat_4.ogg": {
    "file": "heartbeat_4.ogg",
@@ -815,7 +2597,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.0
+   "gain_db": -3.0,
+   "dur": 3.75,
+   "onsets": [
+    0.14,
+    1.68,
+    2.71
+   ]
   },
   "hooves_1.ogg": {
    "file": "hooves_1.ogg",
@@ -827,7 +2615,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.0
+   "gain_db": 8.0,
+   "dur": 22.0,
+   "onsets": [
+    0.18,
+    1.26,
+    2.69,
+    3.79,
+    4.8,
+    5.86
+   ]
   },
   "hooves_2.ogg": {
    "file": "hooves_2.ogg",
@@ -839,7 +2636,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.1
+   "gain_db": -1.1,
+   "dur": 30.0,
+   "onsets": [
+    1.99,
+    3.52,
+    4.75,
+    6.42,
+    7.65,
+    9.18
+   ]
   },
   "hooves_3.ogg": {
    "file": "hooves_3.ogg",
@@ -851,7 +2657,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 9.2
+   "gain_db": 9.2,
+   "dur": 5.76,
+   "onsets": [
+    0.68,
+    1.79,
+    2.92,
+    4.1,
+    5.32
+   ]
   },
   "hooves_4.ogg": {
    "file": "hooves_4.ogg",
@@ -863,7 +2677,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -5.6
+   "gain_db": -5.6,
+   "dur": 9.34,
+   "onsets": [
+    0.57,
+    1.6,
+    2.57,
+    3.64,
+    4.55,
+    5.45
+   ]
   },
   "hooves_5.ogg": {
    "file": "hooves_5.ogg",
@@ -875,7 +2698,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.2
+   "gain_db": 4.2,
+   "dur": 18.45,
+   "onsets": [
+    0.49,
+    1.44,
+    6.11,
+    7.27,
+    8.23,
+    10.0
+   ]
   },
   "hooves_6.ogg": {
    "file": "hooves_6.ogg",
@@ -887,7 +2719,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.9
+   "gain_db": 13.9,
+   "dur": 18.82,
+   "onsets": [
+    8.97
+   ]
   },
   "hooves_7.ogg": {
    "file": "hooves_7.ogg",
@@ -899,7 +2735,55 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.1
+   "gain_db": 4.1,
+   "dur": 16.48,
+   "onsets": [
+    5.97,
+    7.03,
+    8.1,
+    9.02,
+    10.32
+   ]
+  },
+  "horsepass_1.ogg": {
+   "file": "horsepass_1.ogg",
+   "category": "horsepass",
+   "lufs": -19.9,
+   "peak_dbfs": 0.6,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.1,
+   "dur": 30.0,
+   "onsets": [
+    6.72,
+    7.7,
+    8.64,
+    9.56,
+    10.56,
+    11.44
+   ]
+  },
+  "horsepass_2.ogg": {
+   "file": "horsepass_2.ogg",
+   "category": "horsepass",
+   "lufs": -34.8,
+   "peak_dbfs": -0.1,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.8,
+   "dur": 29.41,
+   "onsets": [
+    7.23,
+    8.68,
+    9.83,
+    10.9
+   ]
   },
   "horses_1.ogg": {
    "file": "horses_1.ogg",
@@ -911,7 +2795,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.2
+   "gain_db": 0.2,
+   "dur": 11.17,
+   "onsets": [
+    0.0,
+    0.99,
+    1.96,
+    3.09,
+    4.0,
+    4.97
+   ]
   },
   "horses_10.ogg": {
    "file": "horses_10.ogg",
@@ -923,7 +2816,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.2
+   "gain_db": -3.2,
+   "dur": 6.89,
+   "onsets": [
+    2.43,
+    3.92
+   ]
   },
   "horses_11.ogg": {
    "file": "horses_11.ogg",
@@ -935,7 +2833,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.2
+   "gain_db": -9.2,
+   "dur": 2.19,
+   "onsets": [
+    0.17
+   ]
   },
   "horses_12.ogg": {
    "file": "horses_12.ogg",
@@ -947,7 +2849,33 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.4
+   "gain_db": 13.4,
+   "dur": 11.6,
+   "onsets": [
+    4.93,
+    9.42
+   ]
+  },
+  "horses_13.ogg": {
+   "file": "horses_13.ogg",
+   "category": "horses",
+   "lufs": -27.8,
+   "peak_dbfs": -18.4,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 4.8,
+   "dur": 12.47,
+   "onsets": [
+    0.57,
+    1.47,
+    2.39,
+    3.29,
+    4.79,
+    5.72
+   ]
   },
   "horses_2.ogg": {
    "file": "horses_2.ogg",
@@ -959,7 +2887,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.3
+   "gain_db": -4.3,
+   "dur": 25.1,
+   "onsets": [
+    7.06,
+    8.08,
+    9.12
+   ]
   },
   "horses_3.ogg": {
    "file": "horses_3.ogg",
@@ -971,7 +2905,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.4
+   "gain_db": -1.4,
+   "dur": 13.37,
+   "onsets": [
+    0.38,
+    2.69,
+    3.99,
+    5.21,
+    6.79,
+    8.0
+   ]
   },
   "horses_4.ogg": {
    "file": "horses_4.ogg",
@@ -983,7 +2926,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.4
+   "gain_db": 3.4,
+   "dur": 12.75,
+   "onsets": [
+    5.16,
+    6.13
+   ]
   },
   "horses_5.ogg": {
    "file": "horses_5.ogg",
@@ -995,7 +2943,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -10.6
+   "gain_db": -10.6,
+   "dur": 2.28,
+   "onsets": [
+    0.46
+   ]
   },
   "horses_6.ogg": {
    "file": "horses_6.ogg",
@@ -1007,7 +2959,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.3
+   "gain_db": -3.3,
+   "dur": 10.03,
+   "onsets": [
+    0.33,
+    1.28,
+    3.42,
+    5.04
+   ]
   },
   "horses_7.ogg": {
    "file": "horses_7.ogg",
@@ -1019,7 +2978,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.4
+   "gain_db": -1.4,
+   "dur": 2.07,
+   "onsets": [
+    0.08,
+    1.03
+   ]
   },
   "horses_8.ogg": {
    "file": "horses_8.ogg",
@@ -1031,7 +2995,13 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -5.8
+   "gain_db": -5.8,
+   "dur": 10.95,
+   "onsets": [
+    0.44,
+    5.24,
+    9.11
+   ]
   },
   "horses_9.ogg": {
    "file": "horses_9.ogg",
@@ -1043,7 +3013,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.6
+   "gain_db": 4.6,
+   "dur": 1.47,
+   "onsets": [
+    0.44
+   ]
   },
   "horsesnort_1.ogg": {
    "file": "horsesnort_1.ogg",
@@ -1055,7 +3029,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 10.0,
+   "onsets": [
+    0.34,
+    1.82,
+    5.13,
+    7.79,
+    9.39
+   ]
   },
   "horsesnort_2.ogg": {
    "file": "horsesnort_2.ogg",
@@ -1067,7 +3049,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 22.7
+   "gain_db": 22.7,
+   "dur": 3.02,
+   "onsets": [
+    0.55,
+    1.88
+   ]
   },
   "horsesnort_3.ogg": {
    "file": "horsesnort_3.ogg",
@@ -1079,7 +3066,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.5
+   "gain_db": 5.5,
+   "dur": 2.5,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_1.ogg": {
    "file": "impact_1.ogg",
@@ -1091,7 +3082,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.8
+   "gain_db": 2.8,
+   "dur": 0.9,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_2.ogg": {
    "file": "impact_2.ogg",
@@ -1103,7 +3098,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.6
+   "gain_db": 2.6,
+   "dur": 1.2,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_3.ogg": {
    "file": "impact_3.ogg",
@@ -1115,7 +3114,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.7
+   "gain_db": 1.7,
+   "dur": 0.7,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_4.ogg": {
    "file": "impact_4.ogg",
@@ -1127,7 +3130,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.4
+   "gain_db": 5.4,
+   "dur": 1.5,
+   "onsets": [
+    0.0
+   ]
   },
   "impact_5.ogg": {
    "file": "impact_5.ogg",
@@ -1139,7 +3146,27 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.5
+   "gain_db": -4.5,
+   "dur": 1.72,
+   "onsets": [
+    0.0
+   ]
+  },
+  "impact_6.ogg": {
+   "file": "impact_6.ogg",
+   "category": "impact",
+   "lufs": -11.7,
+   "peak_dbfs": 2.9,
+   "harsh_2_6k": 0.06,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -11.3,
+   "dur": 3.23,
+   "onsets": [
+    0.0
+   ]
   },
   "leather_1.ogg": {
    "file": "leather_1.ogg",
@@ -1151,7 +3178,33 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.4
+   "gain_db": -4.4,
+   "dur": 20.0,
+   "onsets": [
+    0.23,
+    1.17,
+    2.35,
+    3.29,
+    4.37,
+    5.46
+   ]
+  },
+  "leather_10.ogg": {
+   "file": "leather_10.ogg",
+   "category": "leather",
+   "lufs": -25.8,
+   "peak_dbfs": -3.3,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 2.8,
+   "dur": 7.77,
+   "onsets": [
+    3.52,
+    4.53
+   ]
   },
   "leather_2.ogg": {
    "file": "leather_2.ogg",
@@ -1163,7 +3216,211 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.2
+   "gain_db": 20.2,
+   "dur": 9.0,
+   "onsets": [
+    0.67,
+    1.91,
+    6.39,
+    7.64
+   ]
+  },
+  "leather_3.ogg": {
+   "file": "leather_3.ogg",
+   "category": "leather",
+   "lufs": -22.4,
+   "peak_dbfs": -0.1,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.6,
+   "dur": 1.67,
+   "onsets": [
+    0.54
+   ]
+  },
+  "leather_4.ogg": {
+   "file": "leather_4.ogg",
+   "category": "leather",
+   "lufs": -27.4,
+   "peak_dbfs": -9.6,
+   "harsh_2_6k": 0.24,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 4.4,
+   "dur": 5.1,
+   "onsets": [
+    1.7,
+    2.7,
+    3.74
+   ]
+  },
+  "leather_5.ogg": {
+   "file": "leather_5.ogg",
+   "category": "leather",
+   "lufs": -37.4,
+   "peak_dbfs": -12.9,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 14.4,
+   "dur": 4.67,
+   "onsets": [
+    0.32,
+    1.66,
+    2.98,
+    4.35
+   ]
+  },
+  "leather_6.ogg": {
+   "file": "leather_6.ogg",
+   "category": "leather",
+   "lufs": -69.5,
+   "peak_dbfs": -45.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 2.47,
+   "onsets": [
+    0.18,
+    1.41
+   ]
+  },
+  "leather_7.ogg": {
+   "file": "leather_7.ogg",
+   "category": "leather",
+   "lufs": -40.8,
+   "peak_dbfs": -13.0,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 17.8,
+   "dur": 11.4,
+   "onsets": [
+    0.52,
+    1.81,
+    2.98,
+    4.12,
+    5.08,
+    6.25
+   ]
+  },
+  "leather_8.ogg": {
+   "file": "leather_8.ogg",
+   "category": "leather",
+   "lufs": -37.4,
+   "peak_dbfs": -14.3,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 14.4,
+   "dur": 7.17,
+   "onsets": [
+    1.67,
+    2.58,
+    3.64,
+    6.15
+   ]
+  },
+  "leather_9.ogg": {
+   "file": "leather_9.ogg",
+   "category": "leather",
+   "lufs": -51.6,
+   "peak_dbfs": -26.1,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 4.2,
+   "onsets": [
+    0.53,
+    1.74
+   ]
+  },
+  "lion_1.ogg": {
+   "file": "lion_1.ogg",
+   "category": "lion",
+   "lufs": -11.1,
+   "peak_dbfs": 2.8,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -11.9,
+   "dur": 4.0,
+   "onsets": [
+    1.24
+   ]
+  },
+  "lion_2.ogg": {
+   "file": "lion_2.ogg",
+   "category": "lion",
+   "lufs": -16.2,
+   "peak_dbfs": 0.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -6.8,
+   "dur": 4.97,
+   "onsets": [
+    3.92
+   ]
+  },
+  "lion_3.ogg": {
+   "file": "lion_3.ogg",
+   "category": "lion",
+   "lufs": -18.6,
+   "peak_dbfs": -0.2,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -4.4,
+   "dur": 23.63,
+   "onsets": [
+    4.09,
+    7.57,
+    8.49,
+    14.07,
+    16.6,
+    18.41
+   ]
+  },
+  "lion_4.ogg": {
+   "file": "lion_4.ogg",
+   "category": "lion",
+   "lufs": -22.7,
+   "peak_dbfs": -2.3,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.3,
+   "dur": 2.83,
+   "onsets": [
+    0.09,
+    1.57
+   ]
   },
   "marching_1.ogg": {
    "file": "marching_1.ogg",
@@ -1175,7 +3432,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.7
+   "gain_db": 10.7,
+   "dur": 7.5,
+   "onsets": [
+    0.29,
+    1.52,
+    3.44,
+    5.2,
+    6.45
+   ]
   },
   "marching_2.ogg": {
    "file": "marching_2.ogg",
@@ -1187,7 +3452,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 19.95,
+   "onsets": [
+    0.16,
+    0.99,
+    1.97,
+    2.8,
+    3.81,
+    4.71
+   ]
   },
   "marching_3.ogg": {
    "file": "marching_3.ogg",
@@ -1199,7 +3473,282 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 11.0
+   "gain_db": 11.0,
+   "dur": 22.06,
+   "onsets": [
+    0.19,
+    1.4,
+    2.33,
+    3.38,
+    5.22,
+    8.45
+   ]
+  },
+  "millstone_1.ogg": {
+   "file": "millstone_1.ogg",
+   "category": "millstone",
+   "lufs": -21.8,
+   "peak_dbfs": 0.0,
+   "harsh_2_6k": 0.47,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 3.6,
+   "dur": 30.0,
+   "onsets": [
+    6.18,
+    7.76,
+    13.2,
+    16.46,
+    19.19
+   ]
+  },
+  "millstone_2.ogg": {
+   "file": "millstone_2.ogg",
+   "category": "millstone",
+   "lufs": -29.5,
+   "peak_dbfs": -0.2,
+   "harsh_2_6k": 0.53,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 14.1,
+   "dur": 30.0,
+   "onsets": [
+    3.68,
+    6.68,
+    7.93,
+    9.0,
+    12.38,
+    13.44
+   ]
+  },
+  "millstone_3.ogg": {
+   "file": "millstone_3.ogg",
+   "category": "millstone",
+   "lufs": -29.8,
+   "peak_dbfs": -9.9,
+   "harsh_2_6k": 0.46,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 12.2,
+   "dur": 10.16,
+   "onsets": [
+    0.57,
+    3.01,
+    4.62,
+    5.82,
+    7.54,
+    9.85
+   ]
+  },
+  "millstone_4.ogg": {
+   "file": "millstone_4.ogg",
+   "category": "millstone",
+   "lufs": -23.9,
+   "peak_dbfs": 2.3,
+   "harsh_2_6k": 0.32,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.9,
+   "dur": 30.0,
+   "onsets": [
+    14.28,
+    19.93
+   ]
+  },
+  "millstone_5.ogg": {
+   "file": "millstone_5.ogg",
+   "category": "millstone",
+   "lufs": -33.6,
+   "peak_dbfs": -10.3,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.6,
+   "dur": 18.84,
+   "onsets": [
+    2.3,
+    3.46,
+    5.77,
+    14.75,
+    15.89
+   ]
+  },
+  "murmur_1.ogg": {
+   "file": "murmur_1.ogg",
+   "category": "murmur",
+   "lufs": -33.6,
+   "peak_dbfs": -16.8,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.6,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.88,
+    1.81,
+    2.71,
+    3.58,
+    4.51
+   ]
+  },
+  "murmur_2.ogg": {
+   "file": "murmur_2.ogg",
+   "category": "murmur",
+   "lufs": -33.7,
+   "peak_dbfs": -15.2,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.7,
+   "dur": 21.03,
+   "onsets": [
+    1.71,
+    6.75,
+    7.67,
+    9.29,
+    10.26,
+    11.24
+   ]
+  },
+  "murmur_3.ogg": {
+   "file": "murmur_3.ogg",
+   "category": "murmur",
+   "lufs": -34.7,
+   "peak_dbfs": -16.8,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.7,
+   "dur": 30.0,
+   "onsets": [
+    1.13,
+    2.37,
+    3.76,
+    4.75,
+    5.63,
+    7.64
+   ]
+  },
+  "murmur_4.ogg": {
+   "file": "murmur_4.ogg",
+   "category": "murmur",
+   "lufs": -39.1,
+   "peak_dbfs": -20.9,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 16.1,
+   "dur": 30.0,
+   "onsets": [
+    4.71,
+    5.76,
+    6.72,
+    8.12,
+    9.36,
+    10.98
+   ]
+  },
+  "murmur_5.ogg": {
+   "file": "murmur_5.ogg",
+   "category": "murmur",
+   "lufs": -34.1,
+   "peak_dbfs": -15.0,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.1,
+   "dur": 30.0,
+   "onsets": [
+    1.14,
+    4.41,
+    8.38,
+    11.12,
+    20.44,
+    25.06
+   ]
+  },
+  "murmur_6.ogg": {
+   "file": "murmur_6.ogg",
+   "category": "murmur",
+   "lufs": -31.5,
+   "peak_dbfs": -14.0,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 8.5,
+   "dur": 30.0,
+   "onsets": [
+    4.48,
+    8.35,
+    9.39,
+    10.43,
+    11.56,
+    12.61
+   ]
+  },
+  "murmur_7.ogg": {
+   "file": "murmur_7.ogg",
+   "category": "murmur",
+   "lufs": -33.5,
+   "peak_dbfs": -9.0,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.5,
+   "dur": 30.0,
+   "onsets": [
+    10.44,
+    11.96,
+    16.84,
+    17.9,
+    22.18
+   ]
+  },
+  "murmur_8.ogg": {
+   "file": "murmur_8.ogg",
+   "category": "murmur",
+   "lufs": -36.0,
+   "peak_dbfs": -20.3,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 13.0,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.92,
+    1.81,
+    2.72,
+    3.61,
+    4.51
+   ]
   },
   "night_1.ogg": {
    "file": "night_1.ogg",
@@ -1211,7 +3760,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 11.3,
+   "onsets": [
+    0.0,
+    1.1,
+    2.03,
+    3.05,
+    3.99,
+    5.03
+   ]
   },
   "night_10.ogg": {
    "file": "night_10.ogg",
@@ -1223,7 +3781,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 23.8
+   "gain_db": 23.8,
+   "dur": 16.21,
+   "onsets": [
+    0.9,
+    1.81,
+    3.0
+   ]
   },
   "night_11.ogg": {
    "file": "night_11.ogg",
@@ -1235,7 +3799,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 20.5
+   "gain_db": 20.5,
+   "dur": 13.55,
+   "onsets": [
+    0.05,
+    1.01,
+    2.74,
+    4.2,
+    5.32,
+    7.07
+   ]
   },
   "night_12.ogg": {
    "file": "night_12.ogg",
@@ -1247,7 +3820,160 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.0
+   "gain_db": -2.0,
+   "dur": 29.28,
+   "onsets": [
+    0.66,
+    1.6,
+    2.74,
+    4.26,
+    5.39,
+    6.27
+   ]
+  },
+  "night_13.ogg": {
+   "file": "night_13.ogg",
+   "category": "night",
+   "lufs": -52.4,
+   "peak_dbfs": -39.3,
+   "harsh_2_6k": 0.76,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 24.0,
+   "dur": 19.5,
+   "onsets": [
+    0.0,
+    0.91,
+    1.8,
+    2.68,
+    3.61,
+    4.51
+   ]
+  },
+  "night_14.ogg": {
+   "file": "night_14.ogg",
+   "category": "night",
+   "lufs": -41.0,
+   "peak_dbfs": -26.7,
+   "harsh_2_6k": 0.14,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 18.0,
+   "dur": 9.07,
+   "onsets": [
+    0.0,
+    1.04,
+    2.25,
+    3.26,
+    4.19,
+    5.09
+   ]
+  },
+  "night_15.ogg": {
+   "file": "night_15.ogg",
+   "category": "night",
+   "lufs": -33.6,
+   "peak_dbfs": -21.4,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.6,
+   "dur": 29.28,
+   "onsets": [
+    0.0,
+    0.91,
+    1.81,
+    2.71,
+    3.61,
+    4.53
+   ]
+  },
+  "night_16.ogg": {
+   "file": "night_16.ogg",
+   "category": "night",
+   "lufs": -49.5,
+   "peak_dbfs": -35.9,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 10.51,
+   "onsets": [
+    0.0,
+    0.92,
+    1.82,
+    2.81,
+    3.72,
+    4.6
+   ]
+  },
+  "night_17.ogg": {
+   "file": "night_17.ogg",
+   "category": "night",
+   "lufs": -41.7,
+   "peak_dbfs": -27.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 18.7,
+   "dur": 20.74,
+   "onsets": [
+    0.0,
+    0.93,
+    1.83,
+    2.73,
+    3.64,
+    4.52
+   ]
+  },
+  "night_18.ogg": {
+   "file": "night_18.ogg",
+   "category": "night",
+   "lufs": -38.4,
+   "peak_dbfs": -13.1,
+   "harsh_2_6k": 0.85,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 24.0,
+   "dur": 19.05,
+   "onsets": [
+    3.46,
+    10.77,
+    17.95
+   ]
+  },
+  "night_19.ogg": {
+   "file": "night_19.ogg",
+   "category": "night",
+   "lufs": -31.2,
+   "peak_dbfs": -12.2,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 8.2,
+   "dur": 20.77,
+   "onsets": [
+    1.23,
+    2.57,
+    3.5,
+    4.52,
+    5.51,
+    6.51
+   ]
   },
   "night_2.ogg": {
    "file": "night_2.ogg",
@@ -1259,7 +3985,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 15.8
+   "gain_db": 15.8,
+   "dur": 12.26,
+   "onsets": [
+    0.0,
+    0.96,
+    1.86,
+    2.74,
+    3.66,
+    4.58
+   ]
   },
   "night_3.ogg": {
    "file": "night_3.ogg",
@@ -1271,7 +4006,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 10.9
+   "gain_db": 10.9,
+   "dur": 14.83,
+   "onsets": [
+    0.0,
+    0.9,
+    1.84,
+    2.88,
+    3.81,
+    4.72
+   ]
   },
   "night_4.ogg": {
    "file": "night_4.ogg",
@@ -1283,7 +4027,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.7
+   "gain_db": 3.7,
+   "dur": 29.28,
+   "onsets": [
+    0.12,
+    1.15,
+    2.07,
+    2.95,
+    3.86,
+    4.75
+   ]
   },
   "night_5.ogg": {
    "file": "night_5.ogg",
@@ -1295,7 +4048,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 3.1
+   "gain_db": 3.1,
+   "dur": 26.0,
+   "onsets": [
+    3.53,
+    17.79,
+    20.0,
+    20.92,
+    21.97
+   ]
   },
   "night_6.ogg": {
    "file": "night_6.ogg",
@@ -1307,7 +4068,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 10.9
+   "gain_db": 10.9,
+   "dur": 14.83,
+   "onsets": [
+    0.0,
+    0.9,
+    1.84,
+    2.88,
+    3.81,
+    4.72
+   ]
   },
   "night_7.ogg": {
    "file": "night_7.ogg",
@@ -1319,7 +4089,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 9.35,
+   "onsets": [
+    0.22,
+    1.15,
+    2.54,
+    3.49,
+    5.3,
+    6.88
+   ]
   },
   "night_8.ogg": {
    "file": "night_8.ogg",
@@ -1331,7 +4110,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.1
+   "gain_db": 20.1,
+   "dur": 19.32,
+   "onsets": [
+    1.65,
+    2.66,
+    3.93,
+    5.15,
+    6.29,
+    7.45
+   ]
   },
   "night_9.ogg": {
    "file": "night_9.ogg",
@@ -1343,7 +4131,11 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 23.67,
+   "onsets": [
+    3.74
+   ]
   },
   "page_1.ogg": {
    "file": "page_1.ogg",
@@ -1355,7 +4147,83 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.9
+   "gain_db": 8.9,
+   "dur": 1.9,
+   "onsets": [
+    0.09,
+    0.98
+   ]
+  },
+  "page_2.ogg": {
+   "file": "page_2.ogg",
+   "category": "page",
+   "lufs": -45.1,
+   "peak_dbfs": -13.9,
+   "harsh_2_6k": 0.08,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 22.1,
+   "dur": 9.93,
+   "onsets": [
+    2.17,
+    4.74
+   ]
+  },
+  "page_3.ogg": {
+   "file": "page_3.ogg",
+   "category": "page",
+   "lufs": -42.8,
+   "peak_dbfs": -16.0,
+   "harsh_2_6k": 0.15,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 19.8,
+   "dur": 16.03,
+   "onsets": [
+    5.11,
+    8.74,
+    10.53,
+    12.45
+   ]
+  },
+  "page_4.ogg": {
+   "file": "page_4.ogg",
+   "category": "page",
+   "lufs": -49.4,
+   "peak_dbfs": -31.0,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 3.57,
+   "onsets": [
+    0.0,
+    0.9,
+    1.83,
+    2.78
+   ]
+  },
+  "page_5.ogg": {
+   "file": "page_5.ogg",
+   "category": "page",
+   "lufs": -37.9,
+   "peak_dbfs": -6.0,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 14.9,
+   "dur": 1.72,
+   "onsets": [
+    0.4
+   ]
   },
   "quill_1.ogg": {
    "file": "quill_1.ogg",
@@ -1367,7 +4235,70 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 12.5
+   "gain_db": 12.5,
+   "dur": 6.0,
+   "onsets": [
+    1.08,
+    2.07,
+    3.23,
+    4.1,
+    5.35
+   ]
+  },
+  "quill_2.ogg": {
+   "file": "quill_2.ogg",
+   "category": "quill",
+   "lufs": -58.2,
+   "peak_dbfs": -28.2,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 18.44,
+   "onsets": [
+    5.64,
+    13.83
+   ]
+  },
+  "quill_3.ogg": {
+   "file": "quill_3.ogg",
+   "category": "quill",
+   "lufs": -44.0,
+   "peak_dbfs": -21.5,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 21.0,
+   "dur": 9.65,
+   "onsets": [
+    1.46,
+    2.68,
+    4.09,
+    5.11,
+    6.18,
+    7.25
+   ]
+  },
+  "quill_4.ogg": {
+   "file": "quill_4.ogg",
+   "category": "quill",
+   "lufs": -39.8,
+   "peak_dbfs": -17.1,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 16.8,
+   "dur": 2.54,
+   "onsets": [
+    0.0,
+    1.5
+   ]
   },
   "rain_1.ogg": {
    "file": "rain_1.ogg",
@@ -1379,7 +4310,55 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    6.51,
+    17.49,
+    18.86
+   ]
+  },
+  "rain_10.ogg": {
+   "file": "rain_10.ogg",
+   "category": "rain",
+   "lufs": -56.8,
+   "peak_dbfs": -29.5,
+   "harsh_2_6k": 0.41,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 22.48,
+   "onsets": [
+    4.11,
+    7.4,
+    8.86,
+    14.18,
+    16.99,
+    21.15
+   ]
+  },
+  "rain_11.ogg": {
+   "file": "rain_11.ogg",
+   "category": "rain",
+   "lufs": -26.2,
+   "peak_dbfs": -11.3,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.2,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.88,
+    1.81,
+    2.71,
+    3.61,
+    4.51
+   ]
   },
   "rain_2.ogg": {
    "file": "rain_2.ogg",
@@ -1391,7 +4370,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.2
+   "gain_db": 5.2,
+   "dur": 30.0,
+   "onsets": [
+    0.44,
+    1.38,
+    2.25,
+    3.18,
+    4.07,
+    4.96
+   ]
   },
   "rain_3.ogg": {
    "file": "rain_3.ogg",
@@ -1403,7 +4391,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 21.1
+   "gain_db": 21.1,
+   "dur": 30.0,
+   "onsets": [
+    7.71,
+    8.91,
+    17.98
+   ]
   },
   "rain_4.ogg": {
    "file": "rain_4.ogg",
@@ -1415,7 +4409,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.9
+   "gain_db": 5.9,
+   "dur": 30.0,
+   "onsets": [
+    9.9
+   ]
   },
   "rain_5.ogg": {
    "file": "rain_5.ogg",
@@ -1427,7 +4425,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.6
+   "gain_db": 1.6,
+   "dur": 30.0,
+   "onsets": [
+    3.03,
+    10.57,
+    11.5,
+    16.42,
+    18.03,
+    19.24
+   ]
   },
   "rain_6.ogg": {
    "file": "rain_6.ogg",
@@ -1439,7 +4446,16 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    0.15,
+    1.09,
+    2.15,
+    5.12,
+    6.39,
+    7.42
+   ]
   },
   "rain_7.ogg": {
    "file": "rain_7.ogg",
@@ -1451,7 +4467,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.5
+   "gain_db": 5.5,
+   "dur": 30.0,
+   "onsets": [
+    1.77,
+    4.72,
+    6.19,
+    8.86,
+    9.8,
+    10.94
+   ]
   },
   "rain_8.ogg": {
    "file": "rain_8.ogg",
@@ -1463,7 +4488,32 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.2
+   "gain_db": -0.2,
+   "dur": 30.0,
+   "onsets": [
+    4.12,
+    5.06,
+    6.08
+   ]
+  },
+  "rain_9.ogg": {
+   "file": "rain_9.ogg",
+   "category": "rain",
+   "lufs": -29.1,
+   "peak_dbfs": -10.5,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.1,
+   "dur": 30.0,
+   "onsets": [
+    5.27,
+    6.37,
+    7.62,
+    8.84
+   ]
   },
   "ram_1.ogg": {
    "file": "ram_1.ogg",
@@ -1475,7 +4525,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.1
+   "gain_db": 1.1,
+   "dur": 10.46,
+   "onsets": [
+    0.65,
+    2.2,
+    3.76,
+    5.27,
+    6.87,
+    8.28
+   ]
   },
   "raven_1.ogg": {
    "file": "raven_1.ogg",
@@ -1487,7 +4546,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 1.29,
+   "onsets": [
+    0.0
+   ]
   },
   "raven_2.ogg": {
    "file": "raven_2.ogg",
@@ -1499,7 +4562,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.6
+   "gain_db": 5.6,
+   "dur": 1.33,
+   "onsets": [
+    0.0
+   ]
   },
   "raven_3.ogg": {
    "file": "raven_3.ogg",
@@ -1511,7 +4578,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 11.6
+   "gain_db": 11.6,
+   "dur": 12.59,
+   "onsets": [
+    3.86,
+    4.95,
+    6.56,
+    7.93
+   ]
   },
   "raven_4.ogg": {
    "file": "raven_4.ogg",
@@ -1523,7 +4597,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.1
+   "gain_db": 2.1,
+   "dur": 2.66,
+   "onsets": [
+    0.34,
+    1.31,
+    2.22
+   ]
   },
   "river_1.ogg": {
    "file": "river_1.ogg",
@@ -1535,7 +4615,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 9.2
+   "gain_db": 9.2,
+   "dur": 30.0,
+   "onsets": [
+    0.74,
+    1.73,
+    2.64,
+    3.6,
+    4.52,
+    5.44
+   ]
   },
   "river_2.ogg": {
    "file": "river_2.ogg",
@@ -1547,7 +4636,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.7
+   "gain_db": 20.7,
+   "dur": 30.0,
+   "onsets": [
+    1.01,
+    1.97,
+    2.97,
+    4.01,
+    4.92,
+    5.85
+   ]
   },
   "river_3.ogg": {
    "file": "river_3.ogg",
@@ -1559,7 +4657,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 20.5
+   "gain_db": 20.5,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.84,
+    1.8,
+    2.67,
+    3.6,
+    4.5
+   ]
   },
   "river_4.ogg": {
    "file": "river_4.ogg",
@@ -1571,7 +4678,34 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 13.7
+   "gain_db": 13.7,
+   "dur": 30.0,
+   "onsets": [
+    5.35,
+    7.63,
+    14.16,
+    15.34,
+    18.61,
+    25.66
+   ]
+  },
+  "rope_1.ogg": {
+   "file": "rope_1.ogg",
+   "category": "rope",
+   "lufs": -43.9,
+   "peak_dbfs": -10.0,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 20.9,
+   "dur": 13.42,
+   "onsets": [
+    5.09,
+    6.27,
+    7.68
+   ]
   },
   "rumble_1.ogg": {
    "file": "rumble_1.ogg",
@@ -1583,7 +4717,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.7
+   "gain_db": -2.7,
+   "dur": 14.0,
+   "onsets": [
+    0.7,
+    1.71,
+    2.64,
+    3.54,
+    4.68,
+    5.64
+   ]
   },
   "rumble_2.ogg": {
    "file": "rumble_2.ogg",
@@ -1595,7 +4738,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -4.1
+   "gain_db": -4.1,
+   "dur": 18.0,
+   "onsets": [
+    1.25,
+    2.17,
+    3.42,
+    4.32,
+    5.36,
+    6.31
+   ]
   },
   "rumble_3.ogg": {
    "file": "rumble_3.ogg",
@@ -1607,7 +4759,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.7
+   "gain_db": -1.7,
+   "dur": 12.0,
+   "onsets": [
+    1.29,
+    2.96,
+    3.88,
+    4.8,
+    5.74,
+    6.64
+   ]
   },
   "rumble_4.ogg": {
    "file": "rumble_4.ogg",
@@ -1619,7 +4780,14 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -14.1
+   "gain_db": -14.1,
+   "dur": 5.65,
+   "onsets": [
+    0.43,
+    1.42,
+    2.49,
+    3.49
+   ]
   },
   "rumble_5.ogg": {
    "file": "rumble_5.ogg",
@@ -1631,7 +4799,125 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -6.4
+   "gain_db": -6.4,
+   "dur": 7.69,
+   "onsets": [
+    0.05,
+    1.02,
+    2.97,
+    4.77
+   ]
+  },
+  "sandstep_1.ogg": {
+   "file": "sandstep_1.ogg",
+   "category": "sandstep",
+   "lufs": -36.7,
+   "peak_dbfs": -6.7,
+   "harsh_2_6k": 0.12,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 13.7,
+   "dur": 30.0,
+   "onsets": [
+    1.87,
+    7.41,
+    11.49,
+    16.4,
+    17.35,
+    26.67
+   ]
+  },
+  "sandstep_2.ogg": {
+   "file": "sandstep_2.ogg",
+   "category": "sandstep",
+   "lufs": -62.5,
+   "peak_dbfs": -29.1,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 26.91,
+   "onsets": [
+    0.55,
+    1.96,
+    17.06,
+    18.46
+   ]
+  },
+  "sandstep_3.ogg": {
+   "file": "sandstep_3.ogg",
+   "category": "sandstep",
+   "lufs": -43.7,
+   "peak_dbfs": -4.1,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 20.7,
+   "dur": 29.76,
+   "onsets": [
+    2.64,
+    4.99,
+    6.25,
+    7.9,
+    9.3,
+    10.32
+   ]
+  },
+  "sandstep_4.ogg": {
+   "file": "sandstep_4.ogg",
+   "category": "sandstep",
+   "lufs": -29.5,
+   "peak_dbfs": -0.4,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.5,
+   "dur": 4.99,
+   "onsets": [
+    0.2
+   ]
+  },
+  "sandstep_5.ogg": {
+   "file": "sandstep_5.ogg",
+   "category": "sandstep",
+   "lufs": -29.7,
+   "peak_dbfs": -9.8,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.7,
+   "dur": 7.15,
+   "onsets": [
+    1.45,
+    5.56,
+    6.45
+   ]
+  },
+  "sandstep_6.ogg": {
+   "file": "sandstep_6.ogg",
+   "category": "sandstep",
+   "lufs": -33.0,
+   "peak_dbfs": -2.6,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.0,
+   "dur": 18.55,
+   "onsets": [
+    8.72
+   ]
   },
   "sea_1.ogg": {
    "file": "sea_1.ogg",
@@ -1643,7 +4929,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.6
+   "gain_db": 5.6,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.89,
+    1.82,
+    2.72,
+    3.58,
+    4.51
+   ]
   },
   "sea_10.ogg": {
    "file": "sea_10.ogg",
@@ -1655,7 +4950,12 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.1
+   "gain_db": 2.1,
+   "dur": 10.76,
+   "onsets": [
+    4.47,
+    5.61
+   ]
   },
   "sea_11.ogg": {
    "file": "sea_11.ogg",
@@ -1667,7 +4967,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.3
+   "gain_db": -0.3,
+   "dur": 10.0,
+   "onsets": [
+    3.03,
+    4.29,
+    5.24,
+    6.29,
+    7.44
+   ]
   },
   "sea_12.ogg": {
    "file": "sea_12.ogg",
@@ -1679,7 +4987,56 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.2
+   "gain_db": 4.2,
+   "dur": 17.8,
+   "onsets": [
+    0.25,
+    2.01,
+    3.11,
+    4.01,
+    4.92,
+    5.85
+   ]
+  },
+  "sea_13.ogg": {
+   "file": "sea_13.ogg",
+   "category": "sea",
+   "lufs": -21.0,
+   "peak_dbfs": -0.0,
+   "harsh_2_6k": 0.21,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.0,
+   "dur": 29.65,
+   "onsets": [
+    3.3,
+    5.07,
+    11.96,
+    18.38,
+    21.92,
+    22.85
+   ]
+  },
+  "sea_14.ogg": {
+   "file": "sea_14.ogg",
+   "category": "sea",
+   "lufs": -26.6,
+   "peak_dbfs": -9.2,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.6,
+   "dur": 13.27,
+   "onsets": [
+    3.65,
+    4.62,
+    5.72,
+    6.64
+   ]
   },
   "sea_2.ogg": {
    "file": "sea_2.ogg",
@@ -1691,7 +5048,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 2.3
+   "gain_db": 2.3,
+   "dur": 30.0,
+   "onsets": [
+    2.72,
+    11.14,
+    13.65,
+    19.73,
+    20.64,
+    24.46
+   ]
   },
   "sea_3.ogg": {
    "file": "sea_3.ogg",
@@ -1703,7 +5069,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.8
+   "gain_db": -3.8,
+   "dur": 10.01,
+   "onsets": [
+    2.27,
+    3.15,
+    4.09,
+    4.99,
+    5.86,
+    6.79
+   ]
   },
   "sea_4.ogg": {
    "file": "sea_4.ogg",
@@ -1715,7 +5090,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 8.1
+   "gain_db": 8.1,
+   "dur": 23.59,
+   "onsets": [
+    0.92,
+    1.96,
+    19.17,
+    20.16
+   ]
   },
   "sea_5.ogg": {
    "file": "sea_5.ogg",
@@ -1727,7 +5109,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.4
+   "gain_db": 0.4,
+   "dur": 17.49,
+   "onsets": [
+    0.02,
+    1.6,
+    6.33,
+    9.4,
+    11.16,
+    12.11
+   ]
   },
   "sea_6.ogg": {
    "file": "sea_6.ogg",
@@ -1739,7 +5130,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.7
+   "gain_db": 16.7,
+   "dur": 18.9,
+   "onsets": [
+    5.69,
+    11.11,
+    17.46
+   ]
   },
   "sea_7.ogg": {
    "file": "sea_7.ogg",
@@ -1751,7 +5148,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.2
+   "gain_db": -2.2,
+   "dur": 13.01,
+   "onsets": [
+    0.0,
+    0.92,
+    1.82,
+    2.72,
+    3.61,
+    4.51
+   ]
   },
   "sea_8.ogg": {
    "file": "sea_8.ogg",
@@ -1763,7 +5169,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.8
+   "gain_db": 6.8,
+   "dur": 10.11,
+   "onsets": [
+    2.34,
+    3.27,
+    4.2,
+    8.9
+   ]
   },
   "sea_9.ogg": {
    "file": "sea_9.ogg",
@@ -1775,7 +5188,124 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.8
+   "gain_db": 4.8,
+   "dur": 20.62,
+   "onsets": [
+    0.0,
+    5.53,
+    7.46,
+    9.51,
+    12.16,
+    13.83
+   ]
+  },
+  "sheep_1.ogg": {
+   "file": "sheep_1.ogg",
+   "category": "sheep",
+   "lufs": -16.0,
+   "peak_dbfs": -3.3,
+   "harsh_2_6k": 0.41,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -7.0,
+   "dur": 1.78,
+   "onsets": [
+    1.07
+   ]
+  },
+  "sheep_2.ogg": {
+   "file": "sheep_2.ogg",
+   "category": "sheep",
+   "lufs": -26.2,
+   "peak_dbfs": -9.9,
+   "harsh_2_6k": 0.36,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.2,
+   "dur": 30.0,
+   "onsets": [
+    1.24,
+    5.94,
+    12.9,
+    21.56,
+    28.77
+   ]
+  },
+  "sheep_3.ogg": {
+   "file": "sheep_3.ogg",
+   "category": "sheep",
+   "lufs": -26.7,
+   "peak_dbfs": -10.9,
+   "harsh_2_6k": 0.17,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.7,
+   "dur": 6.88,
+   "onsets": [
+    0.0,
+    0.9,
+    2.67,
+    3.59,
+    4.57
+   ]
+  },
+  "shield_1.ogg": {
+   "file": "shield_1.ogg",
+   "category": "shield",
+   "lufs": -18.2,
+   "peak_dbfs": 3.0,
+   "harsh_2_6k": 0.47,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -4.0,
+   "dur": 0.82,
+   "onsets": [
+    0.0
+   ]
+  },
+  "shield_2.ogg": {
+   "file": "shield_2.ogg",
+   "category": "shield",
+   "lufs": -14.5,
+   "peak_dbfs": 3.8,
+   "harsh_2_6k": 0.31,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.5,
+   "dur": 9.88,
+   "onsets": [
+    0.23,
+    2.45,
+    4.36,
+    6.67,
+    8.77
+   ]
+  },
+  "shield_3.ogg": {
+   "file": "shield_3.ogg",
+   "category": "shield",
+   "lufs": -10.4,
+   "peak_dbfs": 2.6,
+   "harsh_2_6k": 0.53,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -4.7,
+   "dur": 2.42,
+   "onsets": [
+    0.0
+   ]
   },
   "sigh_1.ogg": {
    "file": "sigh_1.ogg",
@@ -1787,7 +5317,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.7
+   "gain_db": 16.7,
+   "dur": 5.09,
+   "onsets": [
+    2.11
+   ]
   },
   "sigh_2.ogg": {
    "file": "sigh_2.ogg",
@@ -1799,7 +5333,13 @@
    "clipped_source": false,
    "status": "reject",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 6.59,
+   "onsets": [
+    0.95,
+    3.24,
+    4.47
+   ]
   },
   "sigh_3.ogg": {
    "file": "sigh_3.ogg",
@@ -1811,7 +5351,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -7.1
+   "gain_db": -7.1,
+   "dur": 4.9,
+   "onsets": [
+    1.69
+   ]
   },
   "sigh_4.ogg": {
    "file": "sigh_4.ogg",
@@ -1823,7 +5367,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -11.0
+   "gain_db": -11.0,
+   "dur": 2.06,
+   "onsets": [
+    0.0
+   ]
   },
   "sigh_5.ogg": {
    "file": "sigh_5.ogg",
@@ -1835,7 +5383,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.2
+   "gain_db": -3.2,
+   "dur": 2.23,
+   "onsets": [
+    0.0
+   ]
   },
   "sigh_6.ogg": {
    "file": "sigh_6.ogg",
@@ -1847,7 +5399,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.8
+   "gain_db": 5.8,
+   "dur": 2.59,
+   "onsets": [
+    0.13
+   ]
   },
   "sigh_7.ogg": {
    "file": "sigh_7.ogg",
@@ -1859,7 +5415,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.4
+   "gain_db": -8.4,
+   "dur": 3.13,
+   "onsets": [
+    0.76
+   ]
   },
   "sob_1.ogg": {
    "file": "sob_1.ogg",
@@ -1871,7 +5431,484 @@
    "clipped_source": false,
    "status": "reject",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 16.6
+   "gain_db": 16.6,
+   "dur": 8.86,
+   "onsets": [
+    2.71
+   ]
+  },
+  "softwind_1.ogg": {
+   "file": "softwind_1.ogg",
+   "category": "softwind",
+   "lufs": -51.3,
+   "peak_dbfs": -34.9,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    1.5,
+    2.49,
+    3.46,
+    4.35,
+    5.28,
+    6.28
+   ]
+  },
+  "stonehit_1.ogg": {
+   "file": "stonehit_1.ogg",
+   "category": "stonehit",
+   "lufs": -33.9,
+   "peak_dbfs": -7.6,
+   "harsh_2_6k": 0.25,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.9,
+   "dur": 10.58,
+   "onsets": [
+    0.09,
+    1.27,
+    4.92,
+    6.22,
+    9.34
+   ]
+  },
+  "stonehit_2.ogg": {
+   "file": "stonehit_2.ogg",
+   "category": "stonehit",
+   "lufs": -26.6,
+   "peak_dbfs": 1.1,
+   "harsh_2_6k": 0.38,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.6,
+   "dur": 12.0,
+   "onsets": [
+    0.0,
+    3.96,
+    7.96
+   ]
+  },
+  "stonehit_3.ogg": {
+   "file": "stonehit_3.ogg",
+   "category": "stonehit",
+   "lufs": -26.1,
+   "peak_dbfs": -3.0,
+   "harsh_2_6k": 0.26,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.1,
+   "dur": 11.71,
+   "onsets": [
+    1.52,
+    3.34,
+    7.19,
+    8.72,
+    10.29
+   ]
+  },
+  "stonehit_4.ogg": {
+   "file": "stonehit_4.ogg",
+   "category": "stonehit",
+   "lufs": -27.3,
+   "peak_dbfs": -3.4,
+   "harsh_2_6k": 0.1,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 4.3,
+   "dur": 1.1,
+   "onsets": [
+    0.0
+   ]
+  },
+  "stonehit_5.ogg": {
+   "file": "stonehit_5.ogg",
+   "category": "stonehit",
+   "lufs": -21.6,
+   "peak_dbfs": 2.4,
+   "harsh_2_6k": 0.18,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -1.4,
+   "dur": 2.5,
+   "onsets": [
+    0.0
+   ]
+  },
+  "stonehit_6.ogg": {
+   "file": "stonehit_6.ogg",
+   "category": "stonehit",
+   "lufs": -21.6,
+   "peak_dbfs": -0.4,
+   "harsh_2_6k": 0.27,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -1.4,
+   "dur": 1.0,
+   "onsets": [
+    0.0
+   ]
+  },
+  "stonehit_7.ogg": {
+   "file": "stonehit_7.ogg",
+   "category": "stonehit",
+   "lufs": -18.1,
+   "peak_dbfs": 3.0,
+   "harsh_2_6k": 0.49,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -0.7,
+   "dur": 17.69,
+   "onsets": [
+    0.02,
+    1.37,
+    2.46,
+    3.46,
+    4.54,
+    6.28
+   ]
+  },
+  "stonehit_8.ogg": {
+   "file": "stonehit_8.ogg",
+   "category": "stonehit",
+   "lufs": -37.7,
+   "peak_dbfs": -5.9,
+   "harsh_2_6k": 0.25,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 14.7,
+   "dur": 9.59,
+   "onsets": [
+    3.44,
+    5.86
+   ]
+  },
+  "stonestep_1.ogg": {
+   "file": "stonestep_1.ogg",
+   "category": "stonestep",
+   "lufs": -48.2,
+   "peak_dbfs": -19.9,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 7.07,
+   "onsets": [
+    0.37,
+    1.4,
+    2.39
+   ]
+  },
+  "stonestep_2.ogg": {
+   "file": "stonestep_2.ogg",
+   "category": "stonestep",
+   "lufs": -48.6,
+   "peak_dbfs": -19.9,
+   "harsh_2_6k": 0.1,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 20.98,
+   "onsets": [
+    0.0,
+    0.97,
+    2.18,
+    3.31,
+    4.45,
+    5.48
+   ]
+  },
+  "stonestep_3.ogg": {
+   "file": "stonestep_3.ogg",
+   "category": "stonestep",
+   "lufs": -30.1,
+   "peak_dbfs": -4.8,
+   "harsh_2_6k": 0.17,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.1,
+   "dur": 6.33,
+   "onsets": [
+    1.52,
+    2.96,
+    4.28,
+    5.67
+   ]
+  },
+  "stonestep_4.ogg": {
+   "file": "stonestep_4.ogg",
+   "category": "stonestep",
+   "lufs": -29.9,
+   "peak_dbfs": -1.6,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.9,
+   "dur": 4.19,
+   "onsets": [
+    0.54,
+    1.75,
+    2.95
+   ]
+  },
+  "stonestep_5.ogg": {
+   "file": "stonestep_5.ogg",
+   "category": "stonestep",
+   "lufs": -29.9,
+   "peak_dbfs": -4.6,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.9,
+   "dur": 4.63,
+   "onsets": [
+    0.0,
+    1.01,
+    1.99,
+    2.99,
+    3.99
+   ]
+  },
+  "stonestep_6.ogg": {
+   "file": "stonestep_6.ogg",
+   "category": "stonestep",
+   "lufs": -28.2,
+   "peak_dbfs": -2.7,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 5.2,
+   "dur": 4.63,
+   "onsets": [
+    0.03,
+    1.01,
+    1.99,
+    2.99,
+    3.99
+   ]
+  },
+  "stonestep_7.ogg": {
+   "file": "stonestep_7.ogg",
+   "category": "stonestep",
+   "lufs": -30.7,
+   "peak_dbfs": -0.5,
+   "harsh_2_6k": 0.05,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.7,
+   "dur": 4.63,
+   "onsets": [
+    0.03,
+    1.34,
+    2.33,
+    3.33,
+    4.33
+   ]
+  },
+  "stonestep_8.ogg": {
+   "file": "stonestep_8.ogg",
+   "category": "stonestep",
+   "lufs": -52.1,
+   "peak_dbfs": -22.3,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "reject",
+   "eq": null,
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    3.78,
+    12.38,
+    19.48,
+    23.72,
+    29.19
+   ]
+  },
+  "swim_1.ogg": {
+   "file": "swim_1.ogg",
+   "category": "swim",
+   "lufs": -36.7,
+   "peak_dbfs": -12.3,
+   "harsh_2_6k": 0.25,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 13.7,
+   "dur": 30.0,
+   "onsets": [
+    5.16,
+    9.75,
+    22.32
+   ]
+  },
+  "swim_2.ogg": {
+   "file": "swim_2.ogg",
+   "category": "swim",
+   "lufs": -34.7,
+   "peak_dbfs": -3.5,
+   "harsh_2_6k": 0.34,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.7,
+   "dur": 30.0,
+   "onsets": [
+    0.53,
+    1.91,
+    5.88,
+    7.45,
+    10.66,
+    21.61
+   ]
+  },
+  "swim_3.ogg": {
+   "file": "swim_3.ogg",
+   "category": "swim",
+   "lufs": -24.2,
+   "peak_dbfs": -9.2,
+   "harsh_2_6k": 0.41,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 1.2,
+   "dur": 8.95,
+   "onsets": [
+    0.69,
+    1.64,
+    2.56,
+    3.46,
+    5.79,
+    7.05
+   ]
+  },
+  "swim_4.ogg": {
+   "file": "swim_4.ogg",
+   "category": "swim",
+   "lufs": -29.2,
+   "peak_dbfs": 0.3,
+   "harsh_2_6k": 0.18,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.2,
+   "dur": 16.85,
+   "onsets": [
+    3.45,
+    4.33,
+    5.64,
+    8.67
+   ]
+  },
+  "swim_5.ogg": {
+   "file": "swim_5.ogg",
+   "category": "swim",
+   "lufs": -14.9,
+   "peak_dbfs": 1.8,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.1,
+   "dur": 13.48,
+   "onsets": [
+    0.06,
+    1.02
+   ]
+  },
+  "swim_6.ogg": {
+   "file": "swim_6.ogg",
+   "category": "swim",
+   "lufs": -34.3,
+   "peak_dbfs": -1.0,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.3,
+   "dur": 22.57,
+   "onsets": [
+    0.31,
+    1.48,
+    9.44
+   ]
+  },
+  "swim_7.ogg": {
+   "file": "swim_7.ogg",
+   "category": "swim",
+   "lufs": -26.7,
+   "peak_dbfs": 1.7,
+   "harsh_2_6k": 0.52,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 8.4,
+   "dur": 6.64,
+   "onsets": [
+    0.65,
+    1.76
+   ]
+  },
+  "swim_8.ogg": {
+   "file": "swim_8.ogg",
+   "category": "swim",
+   "lufs": -20.0,
+   "peak_dbfs": -0.2,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.0,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    0.92,
+    1.82,
+    2.71,
+    3.6,
+    4.53
+   ]
   },
   "sworddraw_1.ogg": {
    "file": "sworddraw_1.ogg",
@@ -1883,7 +5920,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -5.6
+   "gain_db": -5.6,
+   "dur": 3.04,
+   "onsets": [
+    0.27
+   ]
   },
   "sworddraw_2.ogg": {
    "file": "sworddraw_2.ogg",
@@ -1895,7 +5936,13 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -7.6
+   "gain_db": -7.6,
+   "dur": 2.8,
+   "onsets": [
+    0.22,
+    1.17,
+    2.27
+   ]
   },
   "sworddraw_3.ogg": {
    "file": "sworddraw_3.ogg",
@@ -1907,7 +5954,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -17.0
+   "gain_db": -17.0,
+   "dur": 1.67,
+   "onsets": [
+    0.08
+   ]
   },
   "sworddraw_4.ogg": {
    "file": "sworddraw_4.ogg",
@@ -1919,7 +5970,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 1.4
+   "gain_db": 1.4,
+   "dur": 1.01,
+   "onsets": [
+    0.09
+   ]
   },
   "sworddraw_5.ogg": {
    "file": "sworddraw_5.ogg",
@@ -1931,7 +5986,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 4.9
+   "gain_db": 4.9,
+   "dur": 1.69,
+   "onsets": [
+    0.0
+   ]
   },
   "sworddraw_6.ogg": {
    "file": "sworddraw_6.ogg",
@@ -1943,7 +6002,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 0.7
+   "gain_db": 0.7,
+   "dur": 1.0,
+   "onsets": [
+    0.12
+   ]
   },
   "sworddraw_7.ogg": {
    "file": "sworddraw_7.ogg",
@@ -1955,7 +6018,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -13.8
+   "gain_db": -13.8,
+   "dur": 4.67,
+   "onsets": [
+    0.21
+   ]
   },
   "sworddraw_8.ogg": {
    "file": "sworddraw_8.ogg",
@@ -1967,7 +6034,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 8.3
+   "gain_db": 8.3,
+   "dur": 1.0,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_1.ogg": {
    "file": "swords_1.ogg",
@@ -1979,7 +6050,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -4.9
+   "gain_db": -4.9,
+   "dur": 10.0,
+   "onsets": [
+    1.73
+   ]
   },
   "swords_10.ogg": {
    "file": "swords_10.ogg",
@@ -1991,7 +6066,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.8
+   "gain_db": -8.8,
+   "dur": 3.0,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_11.ogg": {
    "file": "swords_11.ogg",
@@ -2003,7 +6082,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -15.4
+   "gain_db": -15.4,
+   "dur": 0.53,
+   "onsets": [
+    0.05
+   ]
   },
   "swords_12.ogg": {
    "file": "swords_12.ogg",
@@ -2015,7 +6098,59 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -4.6
+   "gain_db": -4.6,
+   "dur": 0.76,
+   "onsets": [
+    0.0
+   ]
+  },
+  "swords_13.ogg": {
+   "file": "swords_13.ogg",
+   "category": "swords",
+   "lufs": -14.7,
+   "peak_dbfs": 2.8,
+   "harsh_2_6k": 0.47,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 0.8,
+   "dur": 2.09,
+   "onsets": [
+    0.0
+   ]
+  },
+  "swords_14.ogg": {
+   "file": "swords_14.ogg",
+   "category": "swords",
+   "lufs": -14.9,
+   "peak_dbfs": 0.0,
+   "harsh_2_6k": 0.65,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 3.5,
+   "dur": 1.18,
+   "onsets": [
+    0.0
+   ]
+  },
+  "swords_15.ogg": {
+   "file": "swords_15.ogg",
+   "category": "swords",
+   "lufs": -22.7,
+   "peak_dbfs": 0.6,
+   "harsh_2_6k": 0.35,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.3,
+   "dur": 1.32,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_2.ogg": {
    "file": "swords_2.ogg",
@@ -2027,7 +6162,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 2.0
+   "gain_db": 2.0,
+   "dur": 1.17,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_3.ogg": {
    "file": "swords_3.ogg",
@@ -2039,7 +6178,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -9.2
+   "gain_db": -9.2,
+   "dur": 2.8,
+   "onsets": [
+    0.93
+   ]
   },
   "swords_4.ogg": {
    "file": "swords_4.ogg",
@@ -2051,7 +6194,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.9
+   "gain_db": -0.9,
+   "dur": 0.52,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_5.ogg": {
    "file": "swords_5.ogg",
@@ -2063,7 +6210,13 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 3.0
+   "gain_db": 3.0,
+   "dur": 6.49,
+   "onsets": [
+    0.49,
+    3.41,
+    4.48
+   ]
   },
   "swords_6.ogg": {
    "file": "swords_6.ogg",
@@ -2075,7 +6228,16 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 0.4
+   "gain_db": 0.4,
+   "dur": 8.15,
+   "onsets": [
+    0.0,
+    1.12,
+    2.66,
+    4.65,
+    6.39,
+    7.5
+   ]
   },
   "swords_7.ogg": {
    "file": "swords_7.ogg",
@@ -2087,7 +6249,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 13.2
+   "gain_db": 13.2,
+   "dur": 1.0,
+   "onsets": [
+    0.1
+   ]
   },
   "swords_8.ogg": {
    "file": "swords_8.ogg",
@@ -2099,7 +6265,11 @@
    "clipped_source": true,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": -11.2
+   "gain_db": -11.2,
+   "dur": 0.55,
+   "onsets": [
+    0.0
+   ]
   },
   "swords_9.ogg": {
    "file": "swords_9.ogg",
@@ -2111,7 +6281,107 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 6.5
+   "gain_db": 6.5,
+   "dur": 7.02,
+   "onsets": [
+    0.36,
+    1.91,
+    3.42,
+    4.82,
+    6.05
+   ]
+  },
+  "swordscrape_1.ogg": {
+   "file": "swordscrape_1.ogg",
+   "category": "swordscrape",
+   "lufs": -8.4,
+   "peak_dbfs": 6.2,
+   "harsh_2_6k": 0.38,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -14.6,
+   "dur": 6.82,
+   "onsets": [
+    0.36,
+    1.32,
+    2.28,
+    3.19,
+    4.13,
+    4.99
+   ]
+  },
+  "swordscrape_2.ogg": {
+   "file": "swordscrape_2.ogg",
+   "category": "swordscrape",
+   "lufs": -13.4,
+   "peak_dbfs": -0.6,
+   "harsh_2_6k": 0.58,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -0.9,
+   "dur": 1.8,
+   "onsets": [
+    0.0
+   ]
+  },
+  "swordscrape_3.ogg": {
+   "file": "swordscrape_3.ogg",
+   "category": "swordscrape",
+   "lufs": -22.9,
+   "peak_dbfs": -4.6,
+   "harsh_2_6k": 0.57,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": 7.1,
+   "dur": 2.46,
+   "onsets": [
+    0.43,
+    1.41
+   ]
+  },
+  "swordscrape_4.ogg": {
+   "file": "swordscrape_4.ogg",
+   "category": "swordscrape",
+   "lufs": -14.4,
+   "peak_dbfs": 0.1,
+   "harsh_2_6k": 0.76,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -3.6,
+   "dur": 12.23,
+   "onsets": [
+    0.0,
+    0.96,
+    2.45,
+    3.58,
+    6.04,
+    9.66
+   ]
+  },
+  "swordscrape_5.ogg": {
+   "file": "swordscrape_5.ogg",
+   "category": "swordscrape",
+   "lufs": -23.7,
+   "peak_dbfs": -2.3,
+   "harsh_2_6k": 0.1,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.7,
+   "dur": 4.42,
+   "onsets": [
+    2.3,
+    3.84
+   ]
   },
   "tent_1.ogg": {
    "file": "tent_1.ogg",
@@ -2123,7 +6393,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 24.0
+   "gain_db": 24.0,
+   "dur": 30.0,
+   "onsets": [
+    0.24,
+    1.66,
+    2.61,
+    5.84,
+    8.07,
+    13.5
+   ]
   },
   "tent_2.ogg": {
    "file": "tent_2.ogg",
@@ -2135,7 +6414,14 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 22.7
+   "gain_db": 22.7,
+   "dur": 30.0,
+   "onsets": [
+    2.68,
+    7.14,
+    9.62,
+    15.47
+   ]
   },
   "thunder_1.ogg": {
    "file": "thunder_1.ogg",
@@ -2147,7 +6433,68 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.5
+   "gain_db": 1.5,
+   "dur": 20.36,
+   "onsets": [
+    4.5,
+    5.38,
+    6.92
+   ]
+  },
+  "thunder_10.ogg": {
+   "file": "thunder_10.ogg",
+   "category": "thunder",
+   "lufs": -14.8,
+   "peak_dbfs": 1.9,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -8.2,
+   "dur": 30.0,
+   "onsets": [
+    2.17,
+    3.21,
+    4.16,
+    5.37,
+    8.68,
+    9.78
+   ]
+  },
+  "thunder_11.ogg": {
+   "file": "thunder_11.ogg",
+   "category": "thunder",
+   "lufs": -22.9,
+   "peak_dbfs": 1.7,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.1,
+   "dur": 30.0,
+   "onsets": [
+    21.16
+   ]
+  },
+  "thunder_12.ogg": {
+   "file": "thunder_12.ogg",
+   "category": "thunder",
+   "lufs": -8.9,
+   "peak_dbfs": 2.5,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -14.1,
+   "dur": 10.03,
+   "onsets": [
+    0.5,
+    1.44,
+    2.4
+   ]
   },
   "thunder_2.ogg": {
    "file": "thunder_2.ogg",
@@ -2159,7 +6506,15 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.0
+   "gain_db": -2.0,
+   "dur": 30.0,
+   "onsets": [
+    5.72,
+    16.97,
+    18.67,
+    21.78,
+    22.7
+   ]
   },
   "thunder_3.ogg": {
    "file": "thunder_3.ogg",
@@ -2171,7 +6526,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.1
+   "gain_db": -1.1,
+   "dur": 30.0,
+   "onsets": [
+    5.31,
+    6.76
+   ]
   },
   "thunder_4.ogg": {
    "file": "thunder_4.ogg",
@@ -2183,7 +6543,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 5.0
+   "gain_db": 5.0,
+   "dur": 23.79,
+   "onsets": [
+    3.12,
+    5.16,
+    8.37,
+    9.63,
+    11.3,
+    12.47
+   ]
   },
   "thunder_5.ogg": {
    "file": "thunder_5.ogg",
@@ -2195,7 +6564,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 14.2
+   "gain_db": 14.2,
+   "dur": 30.0,
+   "onsets": [
+    0.11,
+    1.18,
+    2.77,
+    4.34,
+    5.67,
+    10.59
+   ]
   },
   "thunder_6.ogg": {
    "file": "thunder_6.ogg",
@@ -2207,7 +6585,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.7
+   "gain_db": 4.7,
+   "dur": 30.0,
+   "onsets": [
+    4.0,
+    18.16,
+    19.25
+   ]
   },
   "thunder_7.ogg": {
    "file": "thunder_7.ogg",
@@ -2219,7 +6603,12 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.9
+   "gain_db": 0.9,
+   "dur": 30.0,
+   "onsets": [
+    4.74,
+    8.61
+   ]
   },
   "thunder_8.ogg": {
    "file": "thunder_8.ogg",
@@ -2231,7 +6620,332 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -0.3
+   "gain_db": -0.3,
+   "dur": 15.14,
+   "onsets": [
+    2.49,
+    3.4
+   ]
+  },
+  "thunder_9.ogg": {
+   "file": "thunder_9.ogg",
+   "category": "thunder",
+   "lufs": -29.1,
+   "peak_dbfs": -5.7,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.1,
+   "dur": 16.79,
+   "onsets": [
+    0.03,
+    2.03,
+    3.13,
+    4.34,
+    6.38,
+    10.79
+   ]
+  },
+  "underwater_1.ogg": {
+   "file": "underwater_1.ogg",
+   "category": "underwater",
+   "lufs": -32.5,
+   "peak_dbfs": -13.3,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 9.5,
+   "dur": 30.0,
+   "onsets": [
+    0.0,
+    1.01,
+    2.28,
+    4.35,
+    6.1,
+    7.16
+   ]
+  },
+  "underwater_2.ogg": {
+   "file": "underwater_2.ogg",
+   "category": "underwater",
+   "lufs": -25.0,
+   "peak_dbfs": -2.5,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 2.0,
+   "dur": 30.0,
+   "onsets": [
+    0.34,
+    1.25,
+    2.8,
+    4.21,
+    5.35,
+    6.48
+   ]
+  },
+  "underwater_3.ogg": {
+   "file": "underwater_3.ogg",
+   "category": "underwater",
+   "lufs": -29.0,
+   "peak_dbfs": -11.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.0,
+   "dur": 30.0,
+   "onsets": [
+    1.66,
+    2.82,
+    3.75,
+    5.33,
+    6.28,
+    7.25
+   ]
+  },
+  "underwater_4.ogg": {
+   "file": "underwater_4.ogg",
+   "category": "underwater",
+   "lufs": -19.5,
+   "peak_dbfs": -0.4,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.5,
+   "dur": 30.0,
+   "onsets": [
+    1.6,
+    2.6,
+    3.53,
+    4.52,
+    5.73,
+    6.74
+   ]
+  },
+  "underwater_5.ogg": {
+   "file": "underwater_5.ogg",
+   "category": "underwater",
+   "lufs": -31.9,
+   "peak_dbfs": -11.4,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 8.9,
+   "dur": 25.3,
+   "onsets": [
+    1.15,
+    4.21,
+    6.46,
+    7.55,
+    9.44,
+    12.69
+   ]
+  },
+  "underwater_6.ogg": {
+   "file": "underwater_6.ogg",
+   "category": "underwater",
+   "lufs": -33.9,
+   "peak_dbfs": -7.8,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.9,
+   "dur": 30.0,
+   "onsets": [
+    14.11,
+    15.11,
+    16.12,
+    17.12,
+    18.78,
+    20.44
+   ]
+  },
+  "volley_1.ogg": {
+   "file": "volley_1.ogg",
+   "category": "volley",
+   "lufs": -27.3,
+   "peak_dbfs": 4.0,
+   "harsh_2_6k": 0.08,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 4.3,
+   "dur": 16.56,
+   "onsets": [
+    0.0,
+    16.12
+   ]
+  },
+  "volley_2.ogg": {
+   "file": "volley_2.ogg",
+   "category": "volley",
+   "lufs": -9.8,
+   "peak_dbfs": 4.8,
+   "harsh_2_6k": 0.78,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "tamed",
+   "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
+   "gain_db": -8.5,
+   "dur": 1.38,
+   "onsets": [
+    0.0
+   ]
+  },
+  "wade_1.ogg": {
+   "file": "wade_1.ogg",
+   "category": "wade",
+   "lufs": -24.0,
+   "peak_dbfs": 3.6,
+   "harsh_2_6k": 0.17,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 1.0,
+   "dur": 26.4,
+   "onsets": [
+    0.19,
+    4.8,
+    6.38,
+    7.31,
+    9.12,
+    10.51
+   ]
+  },
+  "wade_2.ogg": {
+   "file": "wade_2.ogg",
+   "category": "wade",
+   "lufs": -33.8,
+   "peak_dbfs": -9.7,
+   "harsh_2_6k": 0.43,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.8,
+   "dur": 29.02,
+   "onsets": [
+    0.34,
+    1.95,
+    3.8,
+    5.75,
+    18.93,
+    25.19
+   ]
+  },
+  "wade_3.ogg": {
+   "file": "wade_3.ogg",
+   "category": "wade",
+   "lufs": -34.1,
+   "peak_dbfs": -12.5,
+   "harsh_2_6k": 0.1,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.1,
+   "dur": 8.06,
+   "onsets": [
+    3.88,
+    4.9
+   ]
+  },
+  "wade_4.ogg": {
+   "file": "wade_4.ogg",
+   "category": "wade",
+   "lufs": -40.4,
+   "peak_dbfs": -6.5,
+   "harsh_2_6k": 0.16,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 17.4,
+   "dur": 30.0,
+   "onsets": [
+    0.51,
+    2.8,
+    15.18,
+    16.49,
+    20.43,
+    22.56
+   ]
+  },
+  "wade_5.ogg": {
+   "file": "wade_5.ogg",
+   "category": "wade",
+   "lufs": -17.6,
+   "peak_dbfs": 2.7,
+   "harsh_2_6k": 0.08,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -5.4,
+   "dur": 20.18,
+   "onsets": [
+    0.72,
+    1.65,
+    2.56,
+    3.47,
+    4.4,
+    5.72
+   ]
+  },
+  "wade_6.ogg": {
+   "file": "wade_6.ogg",
+   "category": "wade",
+   "lufs": -30.8,
+   "peak_dbfs": -4.0,
+   "harsh_2_6k": 0.18,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.8,
+   "dur": 8.87,
+   "onsets": [
+    0.93,
+    3.54,
+    4.76
+   ]
+  },
+  "wade_7.ogg": {
+   "file": "wade_7.ogg",
+   "category": "wade",
+   "lufs": -36.9,
+   "peak_dbfs": -14.0,
+   "harsh_2_6k": 0.16,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 13.9,
+   "dur": 30.0,
+   "onsets": [
+    0.89,
+    2.6,
+    3.53,
+    4.58,
+    5.5,
+    7.05
+   ]
   },
   "whoosh_1.ogg": {
    "file": "whoosh_1.ogg",
@@ -2243,7 +6957,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -1.5
+   "gain_db": -1.5,
+   "dur": 0.55,
+   "onsets": [
+    0.13
+   ]
   },
   "whoosh_10.ogg": {
    "file": "whoosh_10.ogg",
@@ -2255,7 +6973,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -5.7
+   "gain_db": -5.7,
+   "dur": 2.42,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_11.ogg": {
    "file": "whoosh_11.ogg",
@@ -2267,7 +6989,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -9.1
+   "gain_db": -9.1,
+   "dur": 2.43,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_12.ogg": {
    "file": "whoosh_12.ogg",
@@ -2279,7 +7005,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.8
+   "gain_db": -8.8,
+   "dur": 2.43,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_2.ogg": {
    "file": "whoosh_2.ogg",
@@ -2291,7 +7021,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.1
+   "gain_db": -3.1,
+   "dur": 1.15,
+   "onsets": [
+    0.47
+   ]
   },
   "whoosh_3.ogg": {
    "file": "whoosh_3.ogg",
@@ -2303,7 +7037,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.4
+   "gain_db": -2.4,
+   "dur": 0.8,
+   "onsets": [
+    0.39
+   ]
   },
   "whoosh_4.ogg": {
    "file": "whoosh_4.ogg",
@@ -2315,7 +7053,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -3.7
+   "gain_db": -3.7,
+   "dur": 1.6,
+   "onsets": [
+    0.78
+   ]
   },
   "whoosh_5.ogg": {
    "file": "whoosh_5.ogg",
@@ -2327,7 +7069,11 @@
    "clipped_source": false,
    "status": "tamed",
    "eq": "lowpass=f=4200,equalizer=f=3200:t=q:w=1.2:g=-6",
-   "gain_db": 3.4
+   "gain_db": 3.4,
+   "dur": 1.31,
+   "onsets": [
+    0.09
+   ]
   },
   "whoosh_6.ogg": {
    "file": "whoosh_6.ogg",
@@ -2339,7 +7085,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 0.9
+   "gain_db": 0.9,
+   "dur": 2.05,
+   "onsets": [
+    0.14
+   ]
   },
   "whoosh_7.ogg": {
    "file": "whoosh_7.ogg",
@@ -2351,7 +7101,11 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.0
+   "gain_db": 16.0,
+   "dur": 2.68,
+   "onsets": [
+    0.14
+   ]
   },
   "whoosh_8.ogg": {
    "file": "whoosh_8.ogg",
@@ -2363,7 +7117,11 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -11.9
+   "gain_db": -11.9,
+   "dur": 2.47,
+   "onsets": [
+    0.0
+   ]
   },
   "whoosh_9.ogg": {
    "file": "whoosh_9.ogg",
@@ -2375,7 +7133,95 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -7.2
+   "gain_db": -7.2,
+   "dur": 2.44,
+   "onsets": [
+    0.0
+   ]
+  },
+  "wildnight_1.ogg": {
+   "file": "wildnight_1.ogg",
+   "category": "wildnight",
+   "lufs": -23.3,
+   "peak_dbfs": -10.1,
+   "harsh_2_6k": 0.07,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 0.3,
+   "dur": 15.73,
+   "onsets": [
+    0.43,
+    1.52,
+    2.44,
+    3.34,
+    4.35,
+    5.82
+   ]
+  },
+  "wildnight_2.ogg": {
+   "file": "wildnight_2.ogg",
+   "category": "wildnight",
+   "lufs": -19.1,
+   "peak_dbfs": -5.4,
+   "harsh_2_6k": 0.13,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -3.9,
+   "dur": 30.0,
+   "onsets": [
+    1.88,
+    3.84,
+    6.42,
+    7.37,
+    8.29,
+    9.19
+   ]
+  },
+  "wildnight_3.ogg": {
+   "file": "wildnight_3.ogg",
+   "category": "wildnight",
+   "lufs": -22.1,
+   "peak_dbfs": -7.0,
+   "harsh_2_6k": 0.02,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.9,
+   "dur": 30.0,
+   "onsets": [
+    2.41,
+    3.39,
+    4.89,
+    6.33,
+    9.82,
+    10.8
+   ]
+  },
+  "wildnight_4.ogg": {
+   "file": "wildnight_4.ogg",
+   "category": "wildnight",
+   "lufs": -21.1,
+   "peak_dbfs": -7.7,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -1.9,
+   "dur": 30.0,
+   "onsets": [
+    0.75,
+    1.64,
+    2.57,
+    3.46,
+    4.37,
+    5.27
+   ]
   },
   "wind_1.ogg": {
    "file": "wind_1.ogg",
@@ -2387,7 +7233,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -2.7
+   "gain_db": -2.7,
+   "dur": 21.56,
+   "onsets": [
+    3.83,
+    4.74,
+    5.78,
+    6.74,
+    7.67,
+    8.83
+   ]
   },
   "wind_2.ogg": {
    "file": "wind_2.ogg",
@@ -2399,7 +7254,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": -8.1
+   "gain_db": -8.1,
+   "dur": 19.74,
+   "onsets": [
+    0.0,
+    0.97,
+    1.86,
+    2.73,
+    3.67,
+    4.57
+   ]
   },
   "wind_3.ogg": {
    "file": "wind_3.ogg",
@@ -2411,7 +7275,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 16.0
+   "gain_db": 16.0,
+   "dur": 30.0,
+   "onsets": [
+    0.35,
+    1.31,
+    2.28,
+    3.24,
+    4.2,
+    5.16
+   ]
   },
   "wind_4.ogg": {
    "file": "wind_4.ogg",
@@ -2423,7 +7296,16 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 13.4
+   "gain_db": 13.4,
+   "dur": 19.79,
+   "onsets": [
+    0.0,
+    0.87,
+    1.78,
+    2.68,
+    3.6,
+    4.49
+   ]
   },
   "wind_5.ogg": {
    "file": "wind_5.ogg",
@@ -2435,7 +7317,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 10.8
+   "gain_db": 10.8,
+   "dur": 13.66,
+   "onsets": [
+    4.64,
+    6.7,
+    7.89
+   ]
   },
   "wind_6.ogg": {
    "file": "wind_6.ogg",
@@ -2447,7 +7335,13 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 1.9
+   "gain_db": 1.9,
+   "dur": 12.52,
+   "onsets": [
+    7.85,
+    8.79,
+    9.71
+   ]
   },
   "wind_7.ogg": {
    "file": "wind_7.ogg",
@@ -2459,7 +7353,16 @@
    "clipped_source": true,
    "status": "ok",
    "eq": null,
-   "gain_db": -10.7
+   "gain_db": -10.7,
+   "dur": 7.74,
+   "onsets": [
+    0.02,
+    0.95,
+    1.86,
+    2.77,
+    4.04,
+    5.1
+   ]
   },
   "wind_8.ogg": {
    "file": "wind_8.ogg",
@@ -2471,7 +7374,235 @@
    "clipped_source": false,
    "status": "ok",
    "eq": null,
-   "gain_db": 4.0
+   "gain_db": 4.0,
+   "dur": 18.58,
+   "onsets": [
+    1.47,
+    3.85,
+    4.79,
+    5.81,
+    6.69,
+    8.85
+   ]
+  },
+  "wings_1.ogg": {
+   "file": "wings_1.ogg",
+   "category": "wings",
+   "lufs": -26.0,
+   "peak_dbfs": -0.0,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.0,
+   "dur": 3.76,
+   "onsets": [
+    0.12,
+    2.69
+   ]
+  },
+  "wings_2.ogg": {
+   "file": "wings_2.ogg",
+   "category": "wings",
+   "lufs": -34.4,
+   "peak_dbfs": -4.0,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.4,
+   "dur": 4.24,
+   "onsets": [
+    0.24,
+    1.33,
+    2.27
+   ]
+  },
+  "wings_3.ogg": {
+   "file": "wings_3.ogg",
+   "category": "wings",
+   "lufs": -33.3,
+   "peak_dbfs": -3.5,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.3,
+   "dur": 5.64,
+   "onsets": [
+    1.03,
+    2.04
+   ]
+  },
+  "wolf_1.ogg": {
+   "file": "wolf_1.ogg",
+   "category": "wolf",
+   "lufs": -20.3,
+   "peak_dbfs": -1.6,
+   "harsh_2_6k": 0.1,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -2.7,
+   "dur": 19.51,
+   "onsets": [
+    1.51,
+    2.55,
+    4.22,
+    5.64,
+    7.11,
+    8.13
+   ]
+  },
+  "wolf_2.ogg": {
+   "file": "wolf_2.ogg",
+   "category": "wolf",
+   "lufs": -30.9,
+   "peak_dbfs": -11.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 7.9,
+   "dur": 17.1,
+   "onsets": [
+    0.63,
+    2.4,
+    5.41,
+    6.37,
+    7.33,
+    8.3
+   ]
+  },
+  "wolf_3.ogg": {
+   "file": "wolf_3.ogg",
+   "category": "wolf",
+   "lufs": -16.0,
+   "peak_dbfs": 1.8,
+   "harsh_2_6k": 0.01,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -7.0,
+   "dur": 24.44,
+   "onsets": [
+    1.33,
+    4.4,
+    9.49,
+    14.53,
+    19.41,
+    20.99
+   ]
+  },
+  "wolfhowl_1.ogg": {
+   "file": "wolfhowl_1.ogg",
+   "category": "wolfhowl",
+   "lufs": -17.7,
+   "peak_dbfs": -3.3,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -5.3,
+   "dur": 4.77,
+   "onsets": [
+    0.0,
+    1.46,
+    2.42
+   ]
+  },
+  "wolfhowl_2.ogg": {
+   "file": "wolfhowl_2.ogg",
+   "category": "wolfhowl",
+   "lufs": -42.3,
+   "peak_dbfs": -24.3,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 19.3,
+   "dur": 24.74,
+   "onsets": [
+    0.28,
+    1.38,
+    6.05,
+    12.14,
+    15.73
+   ]
+  },
+  "woodhit_1.ogg": {
+   "file": "woodhit_1.ogg",
+   "category": "woodhit",
+   "lufs": -17.6,
+   "peak_dbfs": 1.2,
+   "harsh_2_6k": 0.03,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -5.4,
+   "dur": 4.09,
+   "onsets": [
+    0.0,
+    2.09
+   ]
+  },
+  "woodhit_2.ogg": {
+   "file": "woodhit_2.ogg",
+   "category": "woodhit",
+   "lufs": -18.4,
+   "peak_dbfs": -1.4,
+   "harsh_2_6k": 0.06,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -4.6,
+   "dur": 1.3,
+   "onsets": [
+    0.02
+   ]
+  },
+  "woodhit_3.ogg": {
+   "file": "woodhit_3.ogg",
+   "category": "woodhit",
+   "lufs": -29.2,
+   "peak_dbfs": -1.4,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.2,
+   "dur": 14.75,
+   "onsets": [
+    3.88,
+    7.26
+   ]
+  },
+  "woodhit_4.ogg": {
+   "file": "woodhit_4.ogg",
+   "category": "woodhit",
+   "lufs": -29.3,
+   "peak_dbfs": -4.4,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 6.3,
+   "dur": 8.78,
+   "onsets": [
+    4.0
+   ]
   }
  }
 }

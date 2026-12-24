@@ -49,7 +49,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -84,10 +84,16 @@ jobs:
               assert fv, 'reels_for_film يحتاج film_video_id'; print('REELS_FOR_FILM=1')
           if d.get('private_all'):
               print('PRIVATE_ALL=1')   # أمر المالك 2026-10-18: الفيلم والريلزات خاصّةً بلا موعد
+          sb = d.get('sealed_branch', '')
+          if sb:
+              assert re.fullmatch(r'sealed/[a-z0-9-]+-state', sb); print('SEALED_BRANCH=' + sb)
           # أبرهة 2026-10-25: قائمةُ تشغيلٍ صريحة (playlist_id) تغلب السلسلةَ الجارية عند إعادة الرفع
           pl = d.get('playlist_id', '')
           if pl:
               assert re.fullmatch(r'[A-Za-z0-9_-]{10,50}', pl); print('PLAYLIST_ID=' + pl)
+          mt = d.get('main_thumb')          # المصغّرة التي اختارها المالك من مصغّرات الحمولة نفسها
+          if mt:
+              assert re.fullmatch(r'thumb-[abc]\.jpg', mt); print('MAIN_THUMB=' + mt)
           ft = d.get('film_title')
           if ft:
               assert isinstance(ft, str) and 0 < len(ft.strip()) <= 100; print('FILM_TITLE=' + ft.strip())
@@ -123,7 +129,11 @@ jobs:
           # أصل 4K نحو 3.6 غ.ب، وفكّه يحتاج ثلاث نسخ على القرص
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           mkdir -p sealed && cd sealed
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          if [ -n "${SEALED_BRANCH:-}" ]; then   # حمولة الجلسة السحابية: tools/stage_reels.sh
+            git clone -q --depth 1 -b "$SEALED_BRANCH" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" /tmp/sb && mv /tmp/sb/part_* /tmp/sb/key.enc /tmp/sb/SHA256SUMS . && rm -rf /tmp/sb
+          else
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
+          fi
           sed -i 's/ \*/  /' SHA256SUMS
           sha256sum -c SHA256SUMS
           # جَرَجة 2026-11-01: جزءٌ قديمٌ بقي من ختمٍ سابق (part_06) أفسد فكّ الختم، فلا يُضمّ إلا ما في SHA256SUMS
@@ -182,6 +192,12 @@ jobs:
       - name: حالةُ النشر من master
         run: python tools/state_from_master.py && head -40 ops/state/last_publish.json
 
+      # حدّ رفعة كل 24 ساعة يُقال هنا لا بعد عشرين دقيقة (الهرمزان 2026-12-23)؛ القريب يُنتظر قبل الرفع والبعيد يُرد الآن
+      - name: موعد باب الرفع
+        run: |
+          if [ -n "${MAIN_THUMB:-}" ] && [ ! -s "proj/$MAIN_THUMB" ]; then echo "::error::المصغّرة المختارة $MAIN_THUMB ليست في الحمولة"; exit 1; fi
+          python tools/upload_window.py proj --max-wait 90
+
       # ⭐ بوّابة الافتتاحية قبل النشر (خطّة مؤتة §١٢، وحكم المالك 2026-10-05 بإلغاء طقوس الافتتاحية القديمة دائماً):
       #    يشاهد جيميناي أوّل أربع دقائق من الفيلم النهائيّ بمعيار تشريح الافتتاحيات (tools/opening_gate.py).
       #    القصّة دون ثلث أوّل 150 ث، أو منهجٌ أو طلبٌ أو تعريفٌ بالقناة قبل الدقيقة الرابعة، أو تحيّةٌ في الافتتاح البارد ⇒ لا نشر.
@@ -194,6 +210,7 @@ jobs:
       # ⛔⛔ أمر المالك 2026-12-03: كل حارس في المصنع مستدعًى من المسار، والحارس اللفظي يرفض اللفظ الموهم
       #    («مات رسول الله»، تسمية مدّعي النبوة نبيًّا، «فبايعه عمر») في السيناريو والعناوين والأوصاف والبطاقات والمصغّرات.
       - name: سجل الحراس والحارس اللفظي وإيصال ما قبل الإنتاج
+        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
         run: |
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           python tools/guard_registry.py check
@@ -201,10 +218,12 @@ jobs:
           # الإيصال المطابق يكفي؛ وإن سُجّل شيء على master بعد ختم الحمولة أُعيدت البوابة كاملةً على حالته الآن بدل إسقاط فيلم مكتمل (خيبر 2026-12-22)
           python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
       - name: بوّابة المخالفات (نصّ)
+        continue-on-error: ${{ env.PRIVATE_ALL == '1' }}   # أمر المالك 2026-12-23: الرفع الخاص لا يمنعه حارس، والمانع تنبيه قبل العلن
         run: |
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
           python tools/policy_gate.py text proj --out /tmp/policy_text.json && rm -f /tmp/policy_text.json
       - name: بوّابة المخالفات (صور)
+        if: env.PRIVATE_ALL != '1'   # الرفع الخاص لا ينتظر المشاهدة الآلية؛ تجري بعده في آخر الشوط
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
@@ -235,6 +254,7 @@ jobs:
           rm -f /tmp/keys.json /tmp/policy_media.json
           exit $rc
       - name: بوّابة الافتتاحية
+        if: env.PRIVATE_ALL != '1'   # الرفع الخاص لا ينتظر المشاهدة الآلية؛ تجري بعده في آخر الشوط
         env:
           GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
         run: |
@@ -247,7 +267,7 @@ jobs:
       - name: النشر (الفيلم ثم المصغّرة ثم القائمة ثم الريلزان)
         env:
           YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
-        run: python tools/publish_youtube.py proj
+        run: python tools/upload_window.py proj --wait && python tools/publish_youtube.py proj
 
       - name: تسجيل بصمة افتتاح المؤثّرات (لتمايز الأفلام التالية — أمر المالك 2026-12-19)
         run: |
@@ -288,3 +308,18 @@ jobs:
             sleep $(( i * 3 ))
           done
           echo "⛔ تعذّر دفعُ الحالة"; exit 1
+
+      # أمر المالك 2026-12-23: الرفع الخاص أولاً، ثم المشاهدة الآلية تنبيهاً قبل العلن (نفاد حصتها أخّر الهرمزان)
+      - name: المشاهدة الآلية بعد الرفع الخاص
+        if: env.PRIVATE_ALL == '1'
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          [ -f proj/film.mp4 ] || ls proj/reels/*.mp4 >/dev/null 2>&1 || exit 0
+          git checkout -q "$GITHUB_SHA" -- tools ops   # «تسجيل الحالة» انتقل إلى master، والفيلم مسجَّل فيه مرفوعاً فتتخطاه البوابة
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          python tools/policy_gate.py media proj --keys /tmp/keys.json --out /tmp/policy_media.json || echo "::warning::المشاهدة الآلية للسياسات لم تجتز؛ تُراجع قبل العلن"
+          [ ! -f proj/film.mp4 ] || env -u FILM_VIDEO_ID python tools/opening_gate.py proj --keys /tmp/keys.json --out /tmp/opening_gate.json || echo "::warning::بوابة الافتتاحية لم تجتز؛ تُراجع قبل العلن"
+          rm -f /tmp/keys.json /tmp/policy_media.json /tmp/opening_gate.json proj/*.gate.mp4

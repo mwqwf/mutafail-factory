@@ -96,6 +96,27 @@ class CodexQueueTests(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("accept", r.stderr + r.stdout)
 
+    def test_film_order_is_one_batch_with_acceptance_for_every_item(self):
+        # أمر المالك 2026-12-20: الصور والخرائط والبطاقات وعناوين الفصول والمصغّرات في أمر واحد، ولكل بند شرط قبول
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            dump = lambda n, v: (p / n).write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+            dump("blocks.json", [{"id": "b1", "text": "سار الجيش."}, {"id": "b2", "text": "وصل الجيش."}])
+            dump("shots.json", [{"id": "S1", "file": "I01", "blocks": ["b1"], "kind": "live"},
+                                {"id": "S2", "file": "I02", "blocks": ["b2"], "kind": "live"}])
+            dump("sections.json", [{"id": "b1", "title": "المسير"}, {"id": "b2", "title": "الوصول"}])
+            dump("queue_items.json", [{"file": "images/I01.jpg", "prompt": "x", "size": [3344, 1882], "accept": {"kind": "own"}}])
+            dump("asset_items.json", [{"file": "images/M01.jpg", "prompt": "map", "size": [3344, 1882]},
+                                      {"file": "map/M01_a.png", "prompt": "arrow", "size": [1920, 1080]},
+                                      {"file": "thumbs/a.jpg", "prompt": "thumb", "size": [1920, 1080]}])
+            items = codex_queue.film_items(p)
+            by = {i["file"]: i for i in items}
+            self.assertEqual(by["images/I01.jpg"]["accept"], {"kind": "own"})
+            self.assertTrue(all(i.get("accept") for i in items))
+            self.assertTrue(any(f.startswith("cards/chapter_") for f in by), sorted(by))
+            self.assertIn("arabic_text_exact", by["thumbs/a.jpg"]["accept"]["review"])
+            self.assertIn("no_text", by["map/M01_a.png"]["accept"]["review"])
+
     def test_list_form_keeps_custom_sizes_and_rejects_duplicates(self):
         self.prompts.write_text(json.dumps([{"file": "thumbs/x-A.png", "prompt": "t", "size": [1280, 720], "accept": ACC}]), encoding="utf-8")
         self.assertEqual(run("write", self.tmp, "film", self.prompts).returncode, 0)

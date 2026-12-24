@@ -22,6 +22,14 @@
     أو حدّةٌ (2–6 كيلوهرتز) فوق 0.45 في النوافذ المسموعة، أو مؤثّرٌ مسموعٌ فوق جملةٍ مفتاحية.
 ⛔ لا موسيقى ولا آلات ولا طبول: الأحداث كلّها أصواتٌ طبيعية من `assets/sfx` (CC0) وتمرّ بـ`tonal_gate`.
 
+⭐ الإصدار الثاني (أمر المالك 2026-12-23: «خطأ المؤثر في غير مكانه تكرر… والمؤثرات تحتاج زيادة في الكمية والجودة»).
+الورقة الجديدة تحمل "v": 2، ومعها:
+  • "sound" في كلّ إشارةٍ يحتمل حدثُها أكثر من صوت (crowd: همهمة_جموع لا صياح_رجال). معاني الملفّات في sfx_sounds.py.
+  • "with": [{"event","sound","lag","level"}] طبقاتٌ تُسمع مع الضربة نفسها (صليل + ارتطام + قعقعة دروع).
+  • "ambience": [{"from": كتلة, "event", "sound", "why"}] جوّ كلّ مشهدٍ من أوّل الفيلم إلى آخره، بدل الجوّ العشوائي لكلّ لقطة.
+  • لحظة الضربة داخل الملفّ مقيسة فتقع على الكلمة نفسها، وزمن الكلمة من وقفات الصوت الفعليّ لا من عددها.
+  • كثافةٌ أعلى (RULES_V2). والمصيِّر يصلح مزيجه بنفسه (heal) فلا يوقف المونتاج في آخره.
+
     python3 tools/sfx_cues.py lint   <proj>                 # فحص الورقة
     python3 tools/sfx_cues.py draft  <proj>                 # مسودّة إشاراتٍ من الكلمات (اقتراحٌ يُراجَع، لا يُستعمل كما هو)
     python3 tools/sfx_cues.py render <proj> <voice.wav> <out.wav>   # يصيّر المسار المدكوك تحت الكلام
@@ -73,7 +81,15 @@ EVENTS = {
     # ⭐ الحزن والألم (أمر المالك 2026-12-21: «الآهات غير المخالفة للشريعة والأنين الحزين عند موقف حزين»):
     # أصوات رجال وحدها، بلا ترنّم ولا غناء ولا صوت امرأة أو طفل (يرفضها sfx_search.verdict والحارس النغمي).
     'sigh': ('sigh', 'spot', -21), 'groan': ('groan', 'spot', -21), 'sob': ('sob', 'spot', -23),
+    # ⭐ توسيع 2026-12-23 (أمر المالك: «استعمال الكثير من الأصوات والمؤثرات»)
+    'neigh': ('horses', 'spot', -20), 'millstone': ('millstone', 'bed', -23), 'rope': ('rope', 'spot', -22),
+    'digging': ('digging', 'spot', -22), 'swim': ('swim', 'bed', -22), 'wade': ('wade', 'spot', -21),
+    'cave_drip': ('cavedrip', 'bed', -23), 'underwater': ('underwater', 'bed', -22),
 }
+# طول الحدث النقطيّ حين لا تحدّده الورقة: الدويّ والرعد والانهيار تُسمع كاملة، ولا تُبتر عند 1.6 ث
+SPOT_DUR = {'boom': 4.0, 'thunder': 5.0, 'collapse': 4.0, 'gate': 3.0, 'neigh': 2.2, 'horse_snort': 2.0, 'debris': 2.5, 'ram': 2.5,
+            'groan': 2.2, 'sigh': 2.4, 'footsteps': 3.0, 'hooves': 3.0, 'camels': 2.5, 'chains': 2.2, 'wade': 2.5, 'digging': 2.5,
+            'eagle': 2.0, 'raven': 2.0}
 
 # قاعدة كلّ حدثٍ جديد: stems = لا يُستعمل إلا إن كان في نصّ الكتلة أو الوصف البصريّ ما يسوّغه (جذورٌ بلا تشكيل)،
 # film_max = أقصى مرّاتٍ في الفيلم كلّه (فلا يصير توقيعاً صوتياً مكرّراً)، min_gap = أدنى فاصلٍ بين مرّتين منه (ث).
@@ -121,6 +137,13 @@ EVENT_RULES = {
     'sigh': {'stems': _SAD, 'film_max': 4, 'min_gap': 45},
     'groan': {'stems': _PAIN, 'film_max': 4, 'min_gap': 45},
     'sob': {'stems': _SAD, 'film_max': 2, 'min_gap': 120},
+    'neigh': {'film_max': 5, 'min_gap': 20},
+    'millstone': {'stems': ('رحى', 'الرحى', 'طحن', 'يطحن'), 'film_max': 2},
+    'swim': {'stems': ('سبح', 'سباح', 'يسبح', 'ماء', 'نهر'), 'film_max': 3},
+    'underwater': {'stems': ('سبح', 'سباح', 'ماء', 'غاص', 'نفق'), 'film_max': 2},
+    'cave_drip': {'stems': ('نفق', 'كهف', 'غار', 'سرب', 'مدخل', 'قناة', 'ماء'), 'film_max': 3},
+    'digging': {'stems': ('حفر', 'خندق', 'يحفر', 'تراب', 'دفن', 'قبر'), 'film_max': 4},
+    'rope': {'stems': ('حبل', 'حبال', 'قيد', 'وثاق', 'موثق', 'اسير', 'ربط', 'شد'), 'film_max': 4},
 }
 UNDER_MAX = -14.0       # أعلى مستوى لأيّ مؤثّر تحت الكلام (نسبةً للصوت) — رُفع 2026-12-21: مؤثرات عمّورية لم تُسمع
 BED_UNDER_MAX = -20.0   # أعلى مستوى للفرش تحت الكلام
@@ -141,6 +164,22 @@ PEAK_FAIL = -6.0        # dBFS للمسار
 MIN_PER_MIN = 5.0
 MAX_BARE = 25.0
 MIN_BOOM = 2           # المهيب: ضربتان عميقتان على الأقل في الفيلم الطويل (للكشف والقرار والمصرع)
+# الورقة "v": 2 — أمر المالك 2026-12-23: زيادة الكمية والجودة. الطبقات (with) تُحسب في الكثافة ولا تُحسب نقاطاً متزاحمة.
+RULES_V1 = {'density_spot': DENSITY_SPOT, 'spot_gap': SPOT_GAP, 'beds_max': BEDS_MAX, 'min_per_min': MIN_PER_MIN, 'max_bare': MAX_BARE,
+            'min_boom': MIN_BOOM, 'min_layered': 0, 'film_max_x': 1.0, 'min_sounds': 0}
+RULES_V2 = {'density_spot': 14, 'spot_gap': 2.0, 'beds_max': 3, 'min_per_min': 10.0, 'max_bare': 12.0, 'min_boom': 3,
+            'min_layered': 8, 'film_max_x': 1.5, 'min_sounds': 18}
+AMB_LEVEL = -30.0       # جوّ المشهد تحت الكلام؛ ويرتفع بين الجمل AMB_LIFT
+AMB_LIFT = 7.0
+# ⭐ وقفة الراوي أوضح موضعٍ للمؤثّر (الهرمزان 2026-12-23: قيست التجربة فإذا المؤثّرات كلّها فوق أول الجملة فيغطّيها الكلام، والوقفات شبه خالية)
+PAUSE_MIN = 1.0         # وقفةٌ أطول من هذا يُسمع فيها حدث جملتها ثانيةً
+PAUSE_LEVEL = -7.0      # مستواه نسبةً للكلام
+PAUSE_REACH = 6.5       # لا يعود حدثٌ مضى عليه أكثر من هذا (ث)
+PAUSE_EVENTS = {'chains', 'footsteps', 'hooves', 'breath', 'heartbeat', 'armor', 'cloth', 'wade', 'arrows', 'leather', 'rope', 'digging', 'swim',
+                'camels', 'horse_snort', 'torch', 'crowd', 'marching', 'gallop', 'battle', 'fire', 'river', 'cave_drip', 'millstone'}  # ما يتكرّر طبعاً؛ لا ضربة مفردة
+SPOT_BOOST_V2 = 3.0     # الورقة v2: النقطة تحت الكلام أعلى بهذا، وسقفها UNDER_MAX
+AMB_LIFT_V2 = 11.0
+AMB_FADE = 2.0          # تداخل جوّ مشهدٍ في الذي بعده (ث)
 HARSH_FAIL = 0.45
 KEY_FAIL = -35.0        # فوق الجمل المفتاحية: المسار تحت هذا (نسبةً للصوت)
 # كلام النبي ﷺ المنقول (قال/يقول قبل ذكره، أو «:»/قال بعده قريباً)، والشهادة — لا مجرّد ذكره في السرد
@@ -160,6 +199,29 @@ def words(t: str) -> list[str]:
 def wav_dur(p: str) -> float:
     with wave.open(p, 'rb') as w:
         return w.getnframes() / float(w.getframerate())
+
+
+class Times(dict):
+    """أزمنة الكتل، ومعها أزمنة كلماتها من وقفات الصوت الفعليّ: words = {كتلة: [(كلمة، بداية، نهاية)]} على زمن الفيلم."""
+    words: dict = {}
+
+
+def with_words(proj: str, blocks: list[dict], bt: dict, tempo: float = 1.05) -> Times:
+    """يُرفق زمن كلّ كلمة. كان زمن المرساة يُقدَّر بترتيب الكلمة وحده، فتسبق الضربةُ كلمتها أو تتأخر بثانية وأكثر في
+    الجمل ذات الوقفات الطويلة. kinetic.block_word_times يربط علامات الوقف بصمت الصوت نفسه."""
+    out = Times(bt); out.words = {}
+    try:
+        import kinetic
+    except ImportError:                                 # جلسةٌ بلا مكتبات الصورة: يبقى التقدير بالحروف
+        return out
+    for b in blocks:
+        w = os.path.join(proj, 'audio', b['id'] + '.wav')
+        if b['id'] in bt and os.path.exists(w):
+            d, t0 = wav_dur(w), bt[b['id']][0]
+            span = bt[b['id']][1] - t0
+            k = span / d if d else 1 / tempo
+            out.words[b['id']] = [(x, t0 + a * k, t0 + z * k) for x, a, z in kinetic.block_word_times(b['text'], w, d)]
+    return out
 
 
 def montage_times(proj: str, blocks: list[dict], gap: float = 0.30, tempo: float = 1.05) -> dict | None:
@@ -199,7 +261,7 @@ def block_times(proj: str, blocks: list[dict], gap: float = 0.25) -> dict:
             return {k: (float(v[0]), float(v[1])) for k, v in t.items()}
     real = montage_times(proj, blocks)
     if real:
-        return real
+        return with_words(proj, blocks, real)
     out, t0 = {}, 0.0
     for b in blocks:
         a = os.path.join(proj, 'audio', b['id'] + '.wav')
@@ -217,31 +279,124 @@ def key_blocks(sheet: dict, blocks: list[dict]) -> set:
     return ks
 
 
+def anchor_index(text: str, anchor: str) -> int | None:
+    """موضع أوّل كلمةٍ من المرساة في النصّ: مطابقةٌ تامّة أوّلاً، ثم كلمةٌ تنتهي بها (سوابق و/ف/ب/ل/ال)."""
+    ws, an = words(text), words(anchor)
+    if not an:
+        return None
+    n = len(an)
+    hit = next((i for i in range(len(ws)) if ws[i:i + n] == an), None)
+    if hit is None:
+        ends = lambda i: i + n <= len(ws) and all(ws[i + j].endswith(a) and len(ws[i + j]) - len(a) <= 4 for j, a in enumerate(an))
+        hit = next((i for i in range(len(ws)) if ends(i)), None)
+    return hit
+
+
+def word_time(bid: str, text: str, idx: int, bt: dict) -> float:
+    """بداية الكلمة: من الصوت الفعليّ إن وُجد، وإلا بنسبة الحروف قبلها."""
+    a, b = bt[bid]
+    ws, real = words(text), getattr(bt, 'words', {}).get(bid)
+    if real:
+        ks = [i for i, (w, _a, _z) in enumerate(real) if words(w)]
+        flat = [(i, x) for i in ks for x in words(real[i][0])]      # كلمةٌ مطبوعة قد تكون كلمتين بعد التنقية
+        if len(flat) == len(ws):
+            return real[flat[idx][0]][1]
+    total = sum(len(w) + 1 for w in ws) or 1
+    return a + (b - a) * sum(len(w) + 1 for w in ws[:idx]) / total
+
+
 def cue_window(c: dict, bt: dict, by: dict) -> tuple[float, float]:
+    """(لحظة وقوع الصوت، نهايته). للنقطة: لحظة الضربة نفسها، والمصيِّر يسبقها بما في الملفّ قبلها."""
     a, b = bt[c['block']]
     st = a
     if c.get('at') is not None:
         st = a + float(c['at'])
     elif c.get('anchor'):
-        ws = words(by[c['block']]['text'])
-        an = words(c['anchor'])
-        idx = next((i for i in range(len(ws)) if ws[i:i + len(an)] == an or (an and ws[i].endswith(an[0]))), 0)
-        st = a + (b - a) * idx / max(1, len(ws))
+        text = by[c['block']]['text']
+        st = word_time(c['block'], text, anchor_index(text, c['anchor']) or 0, bt)
     st += float(c.get('offset', 0.0))
     kind = EVENTS.get(c.get('event'), (None, 'spot', 0))[1]
-    d = float(c.get('dur') or (1.6 if kind == 'spot' else 6.0))
+    d = float(c.get('dur') or (SPOT_DUR.get(c.get('event'), 1.6) if kind == 'spot' else 6.0))
     return st, st + d
 
 
+def expand(cues: list[dict]) -> list[dict]:
+    """الإشارات ومعها طبقاتها (with) إشاراتٍ مستقلّة بعلامة _layer: الموضع نفسه، ومعها lag إن وُجد."""
+    out = []
+    for c in cues:
+        out.append(c)
+        for n, w in enumerate(c.get('with') or [], 1):
+            x = {k: c[k] for k in ('block', 'anchor', 'at', 'visual', 'why') if k in c}
+            x.update({k: v for k, v in w.items() if k != 'lag'})
+            x.update(id='%s+%d' % (c.get('id', '?'), n), offset=float(c.get('offset', 0.0)) + float(w.get('lag', 0.0)), _layer=True)
+            out.append(x)
+    return out
+
+
+def pauses(cues: list[dict], bt: dict, by: dict, cuts: list[float] | None = None) -> list[dict]:
+    """إعادة حدث الجملة في وقفة الراوي بعدها، في الصورة نفسها وحدها: تبدّلٌ (cuts) بين الحدث والوقفة يعني مشهداً آخر فلا يعود."""
+    order, out = sorted(bt.items(), key=lambda x: x[1][0]), []
+    for (k, (a, b)), (_, (nxt, _z)) in zip(order, order[1:]):
+        t = b + 0.12
+        if nxt - b < PAUSE_MIN:
+            continue
+        near = [(cue_window(c, bt, by)[0], c) for c in cues if c.get('block') == k and c.get('event') in PAUSE_EVENTS]
+        near = [(st, c) for st, c in near if 0.8 < t - st <= PAUSE_REACH and not any(st < x < nxt - 0.3 for x in cuts or [])]
+        for st, c in sorted(near, key=lambda x: -x[0])[:2]:
+            x = {q: c[q] for q in ('id', 'block', 'event', 'sound', 'why', 'visual') if q in c}
+            x.update(id='%s~' % c.get('id', '?'), at=t - a, dur=round(nxt - t - 0.1, 2), level=-40.0, gap_level=PAUSE_LEVEL, _layer=True, _pause=True)
+            out.append(x)
+    return out
+
+
+def rules(sheet: dict) -> dict:
+    return RULES_V2 if int(sheet.get('v') or 1) >= 2 else RULES_V1
+
+
 # ── فحص الورقة ───────────────────────────────────────────────────────────────────────────────────
+def ambience_errors(sheet: dict, blocks: list[dict], named: bool, man: dict, pending: set | None = None) -> list[str]:
+    """جوّ المشاهد: يبدأ من أوّل كتلة، وكلّ مشهدٍ فرشٌ مسمّى بسببه، ولا جوّ يُشتقّ من الكلمات."""
+    amb, errs = sheet.get('ambience') or [], []
+    ids = [b['id'] for b in blocks if not b.get('reel_only')]
+    if not amb or not ids or amb[0].get('from') != ids[0]:
+        return ['جوّ المشاهد (ambience) لا يبدأ من أوّل كتلة: لكلّ مشهدٍ {"from","event","sound","why"}']
+    last = -1
+    for a in amb:
+        w = 'الجوّ من %s' % a.get('from')
+        if a.get('from') not in ids:
+            errs.append(w + ': كتلة غير موجودة'); continue
+        if ids.index(a['from']) <= last:
+            errs.append(w + ': المشاهد ليست بترتيب الفيلم')
+        last = ids.index(a['from'])
+        if EVENTS.get(a.get('event'), (None, None))[1] != 'bed':
+            errs.append('%s: «%s» ليس فرش مكان' % (w, a.get('event'))); continue
+        if len((a.get('why') or '').strip()) < 6:
+            errs.append(w + ': بلا سبب')
+        if named:
+            import sfx_sounds
+            e = sfx_sounds.choice_error(a['event'], a.get('sound'), True, man, pending=pending)
+            if e:
+                errs.append('%s: %s' % (w, e))
+    return errs
+
+
 def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, library: bool = True) -> list[str]:
     errs = []
     by = {b['id']: b for b in blocks}
     keys = key_blocks(sheet, blocks)
-    cues = sheet.get('cues') or []
+    cues = expand(sheet.get('cues') or [])
+    R, v2 = rules(sheet), int(sheet.get('v') or 1) >= 2
+    named = os.path.abspath(sfx_dir) == os.path.abspath(SFX_DIR)     # مكتبة المصنع: المعاني معروفة فتُفحص قبل أيّ توليد
+    man = manifest() if named else {}
     if not cues:
         return ['ورقة الإشارات فارغة — طبقة المحيط إلزامية (أمر 2026-11-22) لكن بمواضع مسمّاة']
-    spans = []
+    spans, sounds_used, layered = [], set(), set()
+    pending = None
+    if named and not library:
+        import sfx_sounds
+        pending = sfx_sounds.searched()
+    if v2:
+        errs += ambience_errors(sheet, blocks, named, man, pending)
     for c in cues:
         cid = c.get('id', '?')
         ev = c.get('event')
@@ -253,14 +408,19 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
             errs.append('%s: بلا سبب (why) — المؤثّر بلا دافعٍ في القصة حشو' % cid)
         anc, vis = (c.get('anchor') or '').strip(), (c.get('visual') or '').strip()
         if anc:
-            if not all(w in words(by[c['block']]['text']) or any(x.endswith(w) for x in words(by[c['block']]['text']))
-                       for w in words(anc)):
+            if anchor_index(by[c['block']]['text'], anc) is None:
                 errs.append('%s: المرساة «%s» ليست في نصّ %s — غير مُسوَّغ' % (cid, anc, c['block']))
         elif len(vis) < 10 and c.get('at') is None:
             errs.append('%s: لا مرساة في النصّ ولا وصف بصريّ (visual) — المؤثّر بلا مكانٍ مسمّى' % cid)
         cat, kind, lvl0 = EVENTS[ev]
         if kind != 'silence':
-            if library and cat and not cat_files(sfx_dir, cat) and cat not in pro_categories():
+            if named:
+                import sfx_sounds
+                se = sfx_sounds.choice_error(ev, c.get('sound'), v2, man, pending=pending)
+                if se and (v2 or library):
+                    errs.append('%s: %s' % (cid, se))
+                sounds_used.add(c.get('sound') or ev)
+            elif library and cat and not cat_files(sfx_dir, cat) and cat not in pro_categories():
                 errs.append('%s: لا ملفّ للصنف %s في المكتبة' % (cid, cat))
             lvl = float(c.get('level', lvl0))
             cap = BED_UNDER_MAX if kind == 'bed' else UNDER_MAX
@@ -271,6 +431,8 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
                 errs.append('%s: المستوى بين الجمل %+.0f dB أعلى من %+.0f' % (cid, gl, GAP_MAX))
         st, en = cue_window(c, bt, by)
         spans.append((st, en, kind, ev, cid))
+        if c.get('_layer'):
+            layered.add(cid)
         # الإزاحة لا تُخرج المؤثّر من جملته: وقعَ صوتُ باب خيبر فوق اللقطة التالية (خيبر 2026-12-22، c81)
         ba, bb = bt[c['block']]
         if not ba - CUE_OUT <= st <= bb + CUE_OUT:
@@ -279,15 +441,15 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
             for k in keys:
                 if k in bt and st < bt[k][1] - 0.05 and en > bt[k][0] + 0.05:
                     errs.append('%s: %s فوق جملةٍ مفتاحية %s — لا مؤثّر فوقها إلا الصمت' % (cid, ev, k))
-    errs += rule_errors(cues, spans, by)
-    spots = sorted(s for s in spans if s[2] == 'spot')
+    errs += rule_errors(cues, spans, by, R['film_max_x'])
+    spots = sorted(s for s in spans if s[2] == 'spot' and s[4] not in layered)
     for i, s in enumerate(spots):
         win = [x for x in spots if s[0] <= x[0] < s[0] + 60]
-        if len(win) > DENSITY_SPOT:
-            errs.append('كثافة: %d نقطة في الدقيقة من %.0f ث (الحدّ %d)' % (len(win), s[0], DENSITY_SPOT)); break
+        if len(win) > R['density_spot']:
+            errs.append('كثافة: %d نقطة في الدقيقة من %.0f ث (الحدّ %d)' % (len(win), s[0], R['density_spot'])); break
     for a, b in zip(spots, spots[1:]):
-        if b[0] - a[0] < SPOT_GAP:
-            errs.append('%s و%s: نقطتان متقاربتان (%.1f ث < %.0f)' % (a[4], b[4], b[0] - a[0], SPOT_GAP))
+        if b[0] - a[0] < R['spot_gap']:
+            errs.append('%s و%s: نقطتان متقاربتان (%.1f ث < %.0f)' % (a[4], b[4], b[0] - a[0], R['spot_gap']))
     for s in spots:
         same = [x for x in spots if x[3] == s[3] and s[0] <= x[0] < s[0] + 60]
         if len(same) > REPEAT_MAX:
@@ -295,14 +457,112 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
     beds = [s for s in spans if s[2] == 'bed']
     for s in beds:
         live = sum(1 for x in beds if x[0] <= s[0] < x[1])
-        if live > BEDS_MAX:
-            errs.append('%s: %d فرشٍ متزامن (الحدّ %d)' % (s[4], live, BEDS_MAX)); break
-    errs += density_errors(spans, bt)
+        if live > R['beds_max']:
+            errs.append('%s: %d فرشٍ متزامن (الحدّ %d)' % (s[4], live, R['beds_max'])); break
+    errs += density_errors(spans, bt, R, sorted(bt[k] for k in keys if k in bt) if R is RULES_V2 else ())
+    if v2 and bt and max(v[1] for v in bt.values()) >= 240:
+        if len(layered) < R['min_layered']:
+            errs.append('الطبقات: %d فقط (الحدّ %d) — الضربات الكبرى تُسمع بأكثر من صوت (with)' % (len(layered), R['min_layered']))
+        if named and len(sounds_used) < R['min_sounds']:
+            errs.append('التنوّع: %d صوتاً مختلفاً فقط (الحدّ %d)' % (len(sounds_used), R['min_sounds']))
     return errs
 
 
-def density_errors(spans: list, bt: dict) -> list[str]:
-    """الكثافة الدنيا: عدد الإشارات في الدقيقة، وأطول فراغٍ بلا مؤثّر حيّ، والضربات المهيبة (أمر المالك 2026-12-21)."""
+def fit(sheet: dict, blocks: list[dict], bt: dict) -> tuple[dict, list[str]]:
+    """يلائم الورقة مع أزمنة الصوت الفعلي بدل أن توقف المونتاج (خمسة أشواط من خيبر وعمّورية سقطت لأجل ثانية أو ثانيتين).
+
+    الورقة تُكتب على أزمنة مقدّرة، فيزحف مؤثّرٌ على جملةٍ مفتاحية أو يتزاحم فرشان أو نقطتان. هذه فروق توقيت لا فروق معنى:
+    يُقصّر ما يزحف، ويُؤخّر المتزاحم داخل جملته أو يُحذف، ويُمدّ الفرش ليسدّ الفراغ. يعيد (ورقةً جديدة، ما غُيّر)."""
+    import copy
+    s, log = copy.deepcopy(sheet), []
+    by, R = {b['id']: b for b in blocks}, rules(sheet)
+    keys = sorted(bt[k] for k in key_blocks(s, blocks) if k in bt)
+    cues = [c for c in s.get('cues') or [] if c.get('event') in EVENTS and c.get('block') in by and c['block'] in bt]
+    kind = lambda c: EVENTS[c['event']][1]
+    win = lambda c: cue_window(c, bt, by)
+    say = lambda c, w: log.append('%s (%s): %s' % (c.get('id', '?'), c['event'], w))
+    out = []
+    for c in cues:
+        a, b = bt[c['block']]
+        st, en = win(c)
+        if not a <= st <= b:                                            # خارج جملته
+            c['offset'] = float(c.get('offset', 0.0)) + (min(max(st, a), b - 0.2) - st)
+            st, en = win(c); say(c, 'أُعيد إلى جملته')
+        if kind(c) != 'silence':
+            hit = next(((x, y) for x, y in keys if st < y - 0.05 and en > x + 0.05), None)
+            if hit and hit[0] - 0.1 - st >= 0.6:
+                c['dur'] = round(hit[0] - 0.1 - st, 2); say(c, 'قُصّر قبل جملة مفتاحية')
+            elif hit:
+                say(c, 'حُذف لأنه فوق جملة مفتاحية'); continue
+            keep = []
+            for w in c.get('with') or []:
+                x = expand([dict(c, **{'with': [w]})])[1]
+                x0, x1 = win(x)
+                if any(x0 < y - 0.05 and x1 > z + 0.05 for z, y in keys):
+                    room = min((z - 0.1 - x0 for z, y in keys if x1 > z and x0 < y), default=0)
+                    if room < 0.4:
+                        continue
+                    w['dur'] = round(room, 2)
+                keep.append(w)
+            if c.get('with'):
+                c['with'] = keep
+        out.append(c)
+    # النقاط: فاصلٌ أدنى، وتكرارٌ وكثافةٌ في الدقيقة، وفاصل الحدث نفسه. الدويّ أهمّها فلا يُحذف لأجل غيره
+    done, dropped = [], set()
+    for c in sorted((c for c in out if kind(c) == 'spot'), key=lambda c: win(c)[0]):
+        st = win(c)[0]
+        if done and st - win(done[-1])[0] < R['spot_gap']:
+            need = R['spot_gap'] - (st - win(done[-1])[0]) + 0.02
+            clear = not any(st + need < y and win(c)[1] + need > x for x, y in keys)
+            if st + need <= bt[c['block']][1] - 0.2 and need <= 0.8 and clear:
+                c['offset'] = float(c.get('offset', 0.0)) + need; st += need; say(c, 'أُخّر %.1f ث عن الذي قبله' % need)
+            else:
+                lose = done.pop() if c['event'] == 'boom' and done[-1]['event'] != 'boom' else c
+                dropped.add(id(lose)); say(lose, 'حُذف لتزاحمه')
+                if lose is c:
+                    continue
+        r = EVENT_RULES.get(c['event']) or {}
+        same = [x for x in done if x['event'] == c['event']]
+        cap = int((r.get('film_max') or 0) * R['film_max_x'])
+        if (same and r.get('min_gap') and st - win(same[-1])[0] < r['min_gap']) or (cap and len(same) >= cap) or \
+                sum(1 for x in same if st - win(x)[0] < 60) >= REPEAT_MAX or \
+                sum(1 for x in done if st - win(x)[0] < 60) >= R['density_spot']:
+            dropped.add(id(c)); say(c, 'حُذف لكثرته في موضعه'); continue
+        done.append(c)
+    out = [c for c in out if id(c) not in dropped]
+    # الفرش: لا يزيد المتزامن على الحدّ، ثم يُمدّ آخرها ليسدّ الفراغ
+    beds = sorted((c for c in out if kind(c) == 'bed'), key=lambda c: win(c)[0])
+    for n, c in enumerate(beds):
+        st = win(c)[0]
+        live = [x for x in beds[:n] if win(x)[1] > st]
+        while len(live) >= R['beds_max']:
+            x = min(live, key=lambda q: win(q)[1])
+            x['dur'] = round(max(0.5, st - win(x)[0] - 0.01), 2); say(x, 'انتهى قبل الفرش التالي')
+            live = [q for q in live if win(q)[1] > st and q is not x]
+    end = max((v[1] for v in bt.values()), default=0)
+    if end >= 240:
+        for _ in range(200):
+            sp = sorted(((*win(c), c) for c in expand(out) if kind(c) != 'silence'), key=lambda x: x[0])
+            t, fixed = 0.0, False
+            for a, b, c in sp + [(end, end, None)]:
+                if a - t > R['max_bare']:
+                    prev = [x for x in beds if x in out and win(x)[1] <= t + 0.05 and win(x)[1] > t - 20]
+                    if prev:
+                        x = max(prev, key=lambda q: win(q)[1]); x0, x1 = win(x)
+                        stop = min([a - R['max_bare'] / 2] + [z - 0.1 for z, y in keys if z >= x1 - 0.1])
+                        if stop > x1 + 1:
+                            x['dur'] = round(stop - x0, 2); say(x, 'مُدّ ليسدّ فراغاً'); fixed = True
+                            break
+                t = max(t, a + 1.5, b)
+            if not fixed:
+                break
+    s['cues'] = out
+    return s, log
+
+
+def density_errors(spans: list, bt: dict, R: dict = RULES_V1, silent: list = ()) -> list[str]:
+    """الكثافة الدنيا: عدد الإشارات في الدقيقة، وأطول فراغٍ بلا مؤثّر حيّ، والضربات المهيبة (أمر المالك 2026-12-21).
+    silent: أزمنة الجمل المفتاحية؛ صمتها مفروض (كلام النبي ﷺ والدعاء) فلا يُحسب من الفراغ."""
     if not bt:
         return []
     end = max(v[1] for v in bt.values())
@@ -311,25 +571,26 @@ def density_errors(spans: list, bt: dict) -> list[str]:
     errs = []
     live = [s for s in spans if s[2] != 'silence']
     per_min = len(live) / (end / 60.0)
-    if per_min < MIN_PER_MIN:
+    if per_min < R['min_per_min']:
         errs.append('كثافة دنيا: %.1f إشارة في الدقيقة (الحدّ %.0f) — %d إشارة لفيلم %.1f د تحتاج %d على الأقل'
-                    % (per_min, MIN_PER_MIN, len(live), end / 60, int(MIN_PER_MIN * end / 60 + 0.999)))
+                    % (per_min, R['min_per_min'], len(live), end / 60, int(R['min_per_min'] * end / 60 + 0.999)))
     cover = sorted((max(0.0, a), max(a + 1.5, b)) for a, b, *_r in live)
+    bare = lambda x, y: (y - x) - sum(max(0.0, min(y, z) - max(x, k)) for k, z in silent)
     t, worst, at = 0.0, 0.0, 0.0
     for a, b in cover:
-        if a - t > worst:
-            worst, at = a - t, t
+        if a > t and bare(t, a) > worst:
+            worst, at = bare(t, a), t
         t = max(t, b)
-    if end - t > worst:
-        worst, at = end - t, t
-    if worst > MAX_BARE:
-        errs.append('فراغ: %.0f ث بلا أيّ مؤثّر حيّ من %.0f ث (الحدّ %.0f) — أضف فرشاً أو حدثاً في موضعه' % (worst, at, MAX_BARE))
-    if sum(1 for s in live if s[3] == 'boom') < MIN_BOOM:
-        errs.append('المهيب: أقلّ من %d ضربة عميقة (boom) في الفيلم — للكشف الكبير والقرار والمصرع' % MIN_BOOM)
+    if end > t and bare(t, end) > worst:
+        worst, at = bare(t, end), t
+    if worst > R['max_bare']:
+        errs.append('فراغ: %.0f ث بلا أيّ مؤثّر حيّ من %.0f ث (الحدّ %.0f) — أضف فرشاً أو حدثاً في موضعه' % (worst, at, R['max_bare']))
+    if sum(1 for s in live if s[3] == 'boom') < R['min_boom']:
+        errs.append('المهيب: أقلّ من %d ضربة عميقة (boom) في الفيلم — للكشف الكبير والقرار والمصرع' % R['min_boom'])
     return errs
 
 
-def rule_errors(cues: list[dict], spans: list, by: dict) -> list[str]:
+def rule_errors(cues: list[dict], spans: list, by: dict, x: float = 1.0) -> list[str]:
     """قواعد الأحداث الموسّعة (EVENT_RULES): التسويغ بالنصّ، والسقف في الفيلم، والفاصل بين المرّتين."""
     errs, seen = [], {}
     for c in cues:
@@ -349,8 +610,9 @@ def rule_errors(cues: list[dict], spans: list, by: dict) -> list[str]:
         seen.setdefault(ev, []).append((st, cid))
     for ev, hits in seen.items():
         r = EVENT_RULES[ev]
-        if r.get('film_max') and len(hits) > r['film_max']:
-            errs.append('%s: %d مرّة في الفيلم (الحدّ %d) — الكثرة تجعله توقيعاً مكرّراً' % (ev, len(hits), r['film_max']))
+        cap = int((r.get('film_max') or 0) * x)
+        if cap and len(hits) > cap:
+            errs.append('%s: %d مرّة في الفيلم (الحدّ %d) — الكثرة تجعله توقيعاً مكرّراً' % (ev, len(hits), cap))
         for (a, ca), (b, cb) in zip(hits, hits[1:]):
             if r.get('min_gap') and b - a < r['min_gap']:
                 errs.append('%s و%s: %s مرّتين بينهما %.0f ث (الحدّ %d)' % (ca, cb, ev, b - a, r['min_gap']))
@@ -387,34 +649,57 @@ def manifest() -> dict:
     return out
 
 
+def candidates(c: dict, sfx_dir: str, man: dict) -> list[str]:
+    """ملفّات الإشارة: في مكتبة المصنع بالصوت المسمّى وحده، وفي غيرها (اختبار) بصنف الحدث."""
+    import sfx_sounds
+    ev = c['event']
+    if sfx_sounds.table(sfx_dir):
+        fs = [os.path.join(sfx_dir, f) for f in sfx_sounds.files_for(ev, c.get('sound'), sfx_dir, man)]
+        fs = [f for f in fs if os.path.exists(f)]            # الأرشيف الاحترافي قد لا يُفكّ في هذه الجلسة
+    else:
+        fs = [f for f in cat_files(sfx_dir, EVENTS[ev][0]) if (man.get(os.path.basename(f)) or {}).get('status') != 'reject']
+    if c.get('file'):
+        fs = [f for f in fs if f.endswith(os.sep + c['file'])] or fs
+    return fs
+
+
+def file_dur(f: str, man: dict) -> float:
+    d = (man.get(os.path.basename(f)) or {}).get('dur')
+    if d:
+        return float(d)
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def lead_of(f: str) -> float:
+    import sfx_sounds
+    return sfx_sounds.LEAD.get((sfx_sounds.table(os.path.dirname(f)).get(os.path.basename(f)) or {}).get('sound'), 0.06)
+
+
 def pick_files(cues: list[dict], spans: list, sfx_dir: str = SFX_DIR, man: dict | None = None) -> list:
-    """لكلّ إشارةٍ (ملفّ، بداية داخل الملفّ): تناوبٌ يتجنّب الملفّ نفسه قبل REUSE_S، وبدايةٌ مختلفة كلّ مرّة."""
+    """لكلّ إشارةٍ (ملفّ، بداية داخل الملفّ): تناوبٌ يتجنّب الملفّ نفسه قبل REUSE_S، والنقطة تبدأ من ضربةٍ مقيسة في الملفّ
+    (onsets) لا من أوّله، وفي كلّ مرّةٍ من ضربةٍ أخرى."""
     man = manifest() if man is None else man
-    last, used_off, out = {}, {}, []
+    last, used, out = {}, {}, []
     for c, (st, en, kind, ev, cid) in zip(cues, spans):
-        cat = EVENTS[ev][0]
-        if kind == 'silence' or not cat:
-            out.append((None, 0.0)); continue
-        fs = [f for f in cat_files(sfx_dir, cat) if (man.get(os.path.basename(f)) or {}).get('status') != 'reject']
-        if c.get('file') and os.path.exists(os.path.join(sfx_dir, c['file'])):
-            fs = [os.path.join(sfx_dir, c['file'])] + [f for f in fs if not f.endswith(c['file'])]
+        fs = [] if kind == 'silence' else candidates(c, sfx_dir, man)
         # الأقدم استعمالاً أوّلاً، ثم ترتيبٌ ثابت من سبب الإشارة نفسها: أرشيفٌ كبير لا يُعيد أوّل ملفّ في كلّ فيلم
         salt = (c.get('why') or '') + (c.get('block') or '')
         fs.sort(key=lambda f: (last.get(f, -1e9), hashlib.md5((salt + os.path.basename(f)).encode()).hexdigest()))
-        f = fs[0] if fs else None
-        if f:
-            last[f] = st
-            n = used_off.get(f, 0); used_off[f] = n + 1
-            try:
-                fd = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f],
-                                          capture_output=True, text=True).stdout.strip())
-            except ValueError:
-                fd = 0.0
-            room = max(0.0, fd - (en - st))
-            off = 0.0 if kind == 'spot' and n == 0 else (room * ((n * 0.37) % 1.0) if room > 0 else 0.0)
-            out.append((f, round(off, 2)))
+        if not fs:
+            out.append((None, 0.0)); continue
+        f = fs[0]; last[f] = st
+        n = used.get(f, 0); used[f] = n + 1
+        if kind == 'spot':
+            on = (man.get(os.path.basename(f)) or {}).get('onsets') or [0.0]
+            off = max(0.0, on[n % len(on)] - lead_of(f)) + 0.01 * (n // len(on))
         else:
-            out.append((None, 0.0))
+            room = max(0.0, file_dur(f, man) - (en - st))
+            off = room * ((n * 0.37) % 1.0)
+        out.append((f, round(off, 2)))
     return out
 
 
@@ -435,6 +720,18 @@ def _load(f: str, off: float, dur: float, eq: str | None) -> np.ndarray:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-t', '%.3f' % dur, '-i', f, '-ac', '1',
                           '-af', ','.join(af), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
+
+
+def loop_to(y: np.ndarray, n: int, fade_s: float = 0.6) -> np.ndarray:
+    """يمدّ الفرش القصير إلى n عيّنةً بتداخلٍ عند كلّ وصلة. كان الفرش ينقطع في وسط مشهده حين يقصر ملفّه (خيبر c10)."""
+    k = min(int(fade_s * SR), len(y) // 3)
+    if len(y) >= n or k < 1:
+        return y[:n]
+    r = np.sin(np.linspace(0, np.pi / 2, k)).astype(np.float32)
+    out = y.copy()
+    while len(out) < n:
+        out = np.concatenate([out[:-k], out[-k:] * r[::-1] + y[:k] * r, y[k:]])
+    return out[:n]
 
 
 def _env(x: np.ndarray, att: float, rel: float, hop: int = 480) -> np.ndarray:
@@ -469,17 +766,25 @@ def active_db(x: np.ndarray, floor: float, win_s: float = 0.4) -> float:
     return rms_db(np.concatenate(act)) if act else rms_db(x)
 
 
+def write_wav(path: str, y: np.ndarray) -> None:
+    with wave.open(path, 'wb') as wv:
+        wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR)
+        wv.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
+
+
 def rms_db(x: np.ndarray) -> float:
     return float(20 * np.log10(np.sqrt(np.mean(x * x)) + 1e-9))
 
 
 def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: str | None = None,
-           sfx_dir: str = SFX_DIR, man: dict | None = None) -> np.ndarray:
+           sfx_dir: str = SFX_DIR, man: dict | None = None, cuts: list[float] | None = None) -> np.ndarray:
     """مسار المؤثّرات وحده: كلّ إشارة بكسبها المقيس إلى REF ثم مستواها النسبيّ للصوت، وتلاشٍ دخولاً وخروجاً،
     ودكٌّ يقوده الكلام نفسه: تحت الكلام = level، وبين الجمل = gap_level، وصمتٌ تامّ فوق الجمل المفتاحية والصمت."""
     man = manifest() if man is None else man
     by = {b['id']: b for b in blocks}
-    cues = sheet.get('cues') or []
+    cues, v2 = expand(sheet.get('cues') or []), sheet.get('v') == 2
+    if v2:
+        cues = cues + pauses(cues, bt, by, cuts)
     spans = [cue_window(c, bt, by) + (EVENTS[c['event']][1], c['event'], c.get('id', '?')) for c in cues]
     files = pick_files(cues, spans, sfx_dir, man)
     n = len(voice)
@@ -492,9 +797,12 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
             i, j = int(max(0, bt[k][0] - 0.2) * SR), int(min(n / SR, bt[k][1] + 0.2) * SR)
             mute[i:j] = 0.0
     for c, (st, en, kind, ev, cid), (f, off) in zip(cues, spans, files):
-        i, j = int(max(0, st) * SR), int(min(n / SR, en) * SR)
         if kind == 'silence':
-            mute[i:j] = 0.0; continue
+            mute[int(max(0, st) * SR):int(min(n / SR, en) * SR)] = 0.0; continue
+        if kind == 'spot' and f:                              # الملفّ يبدأ قبل ضربته، فيُقدَّم حتى تقع الضربة على st
+            on = [o for o in (man.get(os.path.basename(f)) or {}).get('onsets') or [0.0] if o >= off - 0.02]
+            st -= (on[0] - off) if on else 0.0
+        i, j = int(max(0, st) * SR), int(min(n / SR, en) * SR)
         if not f or j <= i:
             continue
         m = man.get(os.path.basename(f)) or {}
@@ -504,6 +812,8 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
         import sfx_library
         if not m.get('eq') and max_harsh(y) > 0.40:                     # مقطعٌ حادّ ولو في لحظة ⇒ يُروَّض قبل الدخول
             y = _load(f, off, (j - i) / SR, sfx_library.TAME)
+        if kind == 'bed':
+            y = loop_to(y, j - i)
         y = y / (10 ** (active_db(y, -60.0) / 20))          # المؤثّر بجهارته الفعلية = 0 dB، ثم مستواه النسبيّ للكلام
         y = y * 10 ** (v_ref / 20)
         fi = int((0.02 if kind == 'spot' else 0.8) * SR); fo = int((0.3 if kind == 'spot' else 1.2) * SR)
@@ -511,6 +821,8 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
         if fi: y[:fi] *= np.linspace(0, 1, fi)
         if fo: y[-fo:] *= np.linspace(1, 0, fo)
         lv = float(c.get('level', EVENTS[ev][2])); gl = float(c.get('gap_level', min(lv + 8, GAP_MAX)))
+        if v2 and kind == 'spot' and not c.get('_pause'):
+            lv = max(lv, min(lv + SPOT_BOOST_V2, UNDER_MAX))
         seg = slice(i, i + len(y))
         under[seg] += y * 10 ** (lv / 20)
         gaps[seg] += y * 10 ** (gl / 20)
@@ -527,15 +839,115 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
     k = int(0.01 * SR)
     g = np.convolve(g, np.ones(k) / k, mode='same').astype(np.float32)
     y = y * g
-    y = deharsh(voice, y)
+    y = deharsh(voice, limit(y, 10 ** (PEAK_FAIL / 20) * 0.85))
+    y, healed = heal(voice, y, [bt[k] for k in keys if k in bt])
+    for h in healed:
+        print('↻ المزيج أصلح نفسه:', h, flush=True)
     pk = float(np.abs(y).max()) if len(y) else 0.0
     lim = 10 ** (PEAK_FAIL / 20) * 0.9
     if pk > lim:
         y *= lim / pk
     if out:
-        with wave.open(out, 'wb') as wv:
-            wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR)
-            wv.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
+        write_wav(out, y)
+    return y
+
+
+def limit(y: np.ndarray, top: float) -> np.ndarray:
+    """يخفض الذروة في موضعها وحدها. كانت ضربةٌ واحدة عالية تُخفض مؤثّرات الفيلم كلّها بفارقها (heal يضرب المسار كلّه)."""
+    H = int(0.01 * SR); n = len(y) // H + 1
+    pk = np.zeros(n + 6, np.float32)
+    pad = np.zeros(n * H, np.float32); pad[:len(y)] = np.abs(y)
+    pk[3:3 + n] = pad.reshape(n, H).max(1)
+    near = np.max([pk[i:i + n] for i in range(7)], axis=0)                 # أعلى ذروةٍ في ±30 مث
+    g = np.minimum(1.0, top / (near + 1e-9))
+    at = (np.arange(n) + 0.5) * H
+    return y * np.interp(np.arange(len(y)), at, g).astype(np.float32)
+
+
+def heal(voice: np.ndarray, stem: np.ndarray, key_spans: list | None = None, win_s: float = 0.4, rounds: int = 6) -> tuple:
+    """المزيج يصلح ما ترفضه mix_gate بدل أن يوقف المونتاج (أمر المالك 2026-12-23: لا شيء يوقف الإنتاج ولو باحتمال 0.1).
+    كلّ نافذةٍ مخالفة تُخفَّض إلى ما دون حدّها بتلاشٍ ناعم، وما بقي بعد الجولات يُكتم في موضعه وحده. يعيد (المسار، ما أُصلح)."""
+    n = min(len(voice), len(stem)); W = int(win_s * SR)
+    y, notes = stem.astype(np.float32).copy(), []
+    if n < W:
+        return y, notes
+    speech = active_db(voice[:n], -35.0) - 8.0
+    for r in range(rounds + 1):
+        errs = mix_gate(voice, y, key_spans, win_s)
+        if not errs:
+            return y, notes
+        if r == 0:
+            notes = errs[:6]
+        last = r == rounds
+        g = np.ones(len(y), np.float32)
+        harsh = set(_harsh_windows(voice, y, win_s)); rel = []
+        for i in range(0, n - W, W):
+            vd, sd = rms_db(voice[i:i + W]), rms_db(y[i:i + W])
+            k = 1.0
+            if vd > speech:
+                over = sd - vd - (WIN_FAIL - 1.5)
+                rel.append(sd - vd)
+                if over > 0:
+                    k = 0.0 if last else 10 ** (-over / 20)
+            if i in harsh:
+                k = 0.0 if last else min(k, 0.35)
+            if k < 1:
+                g[i:i + W] = np.minimum(g[i:i + W], k)
+        for a, b in key_spans or []:
+            g[int(max(0, a - 0.05) * SR):int((b + 0.05) * SR)] = 0.0
+        m = int(0.04 * SR)                                       # يبدأ الخفض قبل النافذة بلحظة فلا نقرة
+        low = np.flatnonzero(np.diff(g) != 0)
+        if len(low):
+            s = g.copy()
+            for q in low:
+                s[max(0, q - m):q + m] = np.minimum(s[max(0, q - m):q + m], min(g[q], g[q + 1]))
+            c = np.concatenate([[0.0], np.cumsum(s, dtype=np.float64)])
+            h = m // 2
+            idx = np.arange(len(s))
+            lo, hi = np.maximum(0, idx - h), np.minimum(len(s), idx + h)
+            g = np.minimum(s, ((c[hi] - c[lo]) / np.maximum(1, hi - lo))).astype(np.float32)
+        y = y * g
+        if rel and float(np.median(rel)) > MEDIAN_FAIL:
+            y *= 10 ** ((MEDIAN_FAIL - 1.0 - float(np.median(rel))) / 20)
+        pk = float(np.abs(y).max())
+        if pk > 10 ** (PEAK_FAIL / 20):
+            y *= 10 ** (PEAK_FAIL / 20) * 0.9 / pk
+    return y, notes
+
+
+def ambience(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: str | None = None,
+             sfx_dir: str = SFX_DIR, man: dict | None = None) -> np.ndarray:
+    """جوّ المكان من أوّل الفيلم إلى آخره مساراً واحداً متّصلاً: لكلّ مشهدٍ فرشُه المسمّى في الورقة، يذوب في الذي بعده.
+
+    كان mont_hybrid يأخذ لكلّ لقطةٍ ملفّاً عشوائياً من صنفٍ تدلّ عليه كلمة في نصّها، فتُسمع سيوفٌ وجموعٌ لم تطلبها الورقة ولم
+    تمرّ على مراجعة. الورقة القديمة بلا ambience يكون جوّها ريحاً خفيفة محايدة وحدها."""
+    man = manifest() if man is None else man
+    n = len(voice); film = n / SR
+    scenes = [a for a in sheet.get('ambience') or [] if a.get('from') in bt] or \
+        [{'from': None, 'event': 'wind', 'sound': 'ريح_خفيفة', 'why': 'جوّ محايد'}]
+    starts = [0.0] + [bt[a['from']][0] for a in scenes[1:]] + [film]
+    v_ref = active_db(voice, -35.0)
+    y = np.zeros(n, np.float32); used = {}
+    for q, a in enumerate(scenes):
+        fs = candidates(a, sfx_dir, man)
+        if not fs:
+            continue
+        f = min(fs, key=lambda p: (used.get(p, 0), hashlib.md5((str(a.get('why')) + os.path.basename(p)).encode()).hexdigest()))
+        used[f] = used.get(f, 0) + 1
+        i = int(max(0.0, starts[q] - AMB_FADE / 2) * SR); j = min(n, int((starts[q + 1] + AMB_FADE / 2) * SR))
+        x = _load(f, 0.0, (j - i) / SR, (man.get(os.path.basename(f)) or {}).get('eq'))
+        if j - i < SR // 10 or len(x) < SR // 2:
+            continue
+        x = loop_to(x, j - i)
+        x = x / (10 ** (active_db(x, -60.0) / 20)) * 10 ** ((v_ref + float(a.get('level', AMB_LEVEL))) / 20)
+        k = min(int(AMB_FADE * SR), len(x) // 2)
+        r = np.sin(np.linspace(0, np.pi / 2, k)).astype(np.float32)
+        x[:k] *= r; x[-k:] *= r[::-1]
+        y[i:i + len(x)] += x
+    w = np.clip(_env(voice, 0.08, 0.6) / 10 ** ((v_ref - 14) / 20), 0, 1).astype(np.float32)
+    y = np.clip(y * (w + (1 - w) * 10 ** ((AMB_LIFT_V2 if sheet.get('v') == 2 else AMB_LIFT) / 20)), -0.5, 0.5)
+    if out:
+        write_wav(out, y)
     return y
 
 
@@ -627,13 +1039,35 @@ def draft(blocks: list[dict]) -> dict:
                 cues.append({'id': 'c%02d' % (len(cues) + 1), 'block': b['id'], 'event': DRAFT_MAP[cat],
                              'anchor': m.group(0).strip(), 'why': 'TODO: سبب سرديّ — احذف الإشارة إن لم يكن لها سبب'})
                 break
-    return {'key_blocks': [], 'cues': cues}
+    first = next((b['id'] for b in blocks if not b.get('reel_only')), None)
+    return {'v': 2, 'key_blocks': [], 'cues': cues,
+            'ambience': [{'from': first, 'event': 'wind', 'sound': 'ريح_خفيفة', 'why': 'TODO: جوّ المشهد الأول، ثم سطرٌ لكلّ مشهد'}]}
 
 
 def _pcm(p: str) -> np.ndarray:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32)
+
+
+V1_FILMS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ops', 'state', 'sfx_v1_films.json')   # أوراق خُتمت قبل الإصدار الثاني
+
+
+def slug_of(proj: str) -> str:
+    for n in ('film_plan.json', 'publish.json'):
+        p = os.path.join(proj, n)
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                s = json.load(fh).get('slug')
+            if s:
+                return s
+    return os.path.basename(os.path.abspath(proj))
+
+
+def timing_only(e: str) -> bool:
+    """خطأ كمّ أو توقيت لا خطأ معنى: يُطبع في المونتاج ولا يوقفه، وقد أُوقف عليه قبل الصور في مرحلة الصوت."""
+    return e.startswith(('كثافة', 'فراغ', 'المهيب', 'الطبقات', 'التنوّع', 'تكرار')) or 'متقاربتان' in e or 'متزامن' in e or \
+        'مرّتين بينهما' in e or 'مرّة في الفيلم' in e
 
 
 def main(argv=None) -> int:
@@ -643,7 +1077,10 @@ def main(argv=None) -> int:
     # أمر المالك 2026-12-19: توفّر ملفات المكتبة شرطُ المونتاج لا الصوت ولا الصور؛ فبوابة ما قبل الإنتاج
     # تفحص قواعد الورقة بـ--no-library، والمونتاج (mont_hybrid) يفحص المكتبة كاملة قبل المزج.
     library = '--no-library' not in a
-    a = [x for x in a if x != '--no-library']
+    # --fit: ما يُصلحه fit من فروق التوقيت وحدها لا يُعدّ مانعاً (المونتاج يلائم الورقة بنفسه)
+    fitted = '--fit' in a
+
+    a = [x for x in a if x not in ('--no-library', '--fit')]
     cmd, proj = a[0], a[1]
     if cmd in ('render', 'gate') and len(a) < 4:
         print('الاستعمال: sfx_cues.py %s <proj> <voice.wav> <sfx_stem.wav>' % cmd); return 2
@@ -655,10 +1092,18 @@ def main(argv=None) -> int:
         return 1
     sheet = json.load(open(os.path.join(proj, 'sfx_cues.json'), encoding='utf-8'))
     bt = block_times(proj, blocks)
+    if fitted:
+        sheet, log = fit(sheet, blocks, bt)
+        for x in log:
+            print('↻', x)
     errs = lint(sheet, blocks, bt, library=library)
+    if fitted:
+        errs = [e for e in errs if not timing_only(e)]
+    if cmd == 'lint' and int(sheet.get('v') or 1) < 2 and slug_of(proj) not in json.load(open(V1_FILMS, encoding='utf-8'))['films']:
+        errs.append('الورقة بالإصدار الأول: اجعلها "v": 2 باسم الصوت (sound) وجوّ المشاهد (ambience) والطبقات (with)')
     if cmd in ('render', 'gate') and not errs:
         by = {b['id']: b for b in blocks}
-        cues = sheet.get('cues') or []
+        cues = expand(sheet.get('cues') or [])
         spans = [cue_window(c, bt, by) + (EVENTS[c['event']][1], c['event'], c.get('id', '?')) for c in cues]
         errs += reuse_errors(spans, pick_files(cues, spans))
     if cmd == 'render' and not errs:

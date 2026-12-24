@@ -1,0 +1,780 @@
+[
+ {
+  "id": "d_001",
+  "role": "N",
+  "text": "دَخَلَ الْهُرْمُزَانُ الْمَدِينَةَ أَسِيرًا… بِتَاجِهِ وَذَهَبِهْ.",
+  "claim": "K2",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_002",
+  "role": "N",
+  "text": "يَبْحَثُ عَنْ قَصْرِ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهْ.",
+  "claim": "K3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_003",
+  "role": "N",
+  "text": "فَوَجَدَهُ نَائِمًا فِي الْمَسْجِدِ، بِلَا حَارِسٍ وَلَا حَاجِبْ.",
+  "claim": "K3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_004",
+  "role": "N",
+  "text": "وَقَفَ أَمَامَهُ سَاكِتًا.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_005",
+  "role": "N",
+  "text": "قَالَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ: تَكَلَّمْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_006",
+  "role": "N",
+  "text": "قَالَ: أَكَلَامُ حَيٍّ أَمْ كَلَامُ مَيِّتْ؟",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_007",
+  "role": "N",
+  "text": "فَالسَّيْفُ قَرِيبٌ مِنْ عُنُقِهْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_008",
+  "role": "N",
+  "text": "قَالَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ: تَكَلَّمْ، لَا بَأْسْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_009",
+  "role": "N",
+  "text": "كَلِمَةٌ عَابِرَةٌ… فَهَلْ تُنْجِي قَاتِلَ الْأَبْطَالْ؟",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_010",
+  "role": "N",
+  "text": "سَتَرَى مَنِ الَّذِي شَهِدَ لَهُ بِهَا… أَخُو الْقَتِيلِ نَفْسِهْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_011",
+  "role": "N",
+  "text": "قَبْلَ ذَلِكَ بِسَنَةٍ أَوْ نَحْوِهَا، كَانَ الْهُرْمُزَانُ آمِنًا خَلْفَ أَسْوَارِ تُسْتَرْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_012",
+  "role": "N",
+  "text": "مَدِينَةٌ حَصِينَةٌ بِالْأَهْوَازِ، يَدْخُلُهَا النَّهْرُ مِنْ تَحْتِ سُورِهَا.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_013",
+  "role": "N",
+  "text": "وَكَانَ قَدْ عَاهَدَ الْمُسْلِمِينَ ثُمَّ نَقَضَ… مَرَّةً بَعْدَ مَرَّةْ.",
+  "claim": "K3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_014",
+  "role": "N",
+  "text": "فَسَارَ إِلَيْهِ أَبُو مُوسَى الْأَشْعَرِيُّ رَضِيَ اللَّهُ عَنْهُ بِالنَّاسْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_015",
+  "role": "N",
+  "text": "وَيَوْمَ وَصَلُوا، رُمِيَ أَبُو مُوسَى رَضِيَ اللَّهُ عَنْهُ بِسَهْمٍ فَصُرِعْ.",
+  "claim": "K5",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_016",
+  "role": "N",
+  "text": "فَقَامَ رَجُلٌ مِنْ وَرَائِهِ يَسْتُرُهُ بِالتُّرْسِ حَتَّى أَفَاقْ.",
+  "claim": "K5",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_017",
+  "role": "N",
+  "text": "وَأَوْقَدَ ذَلِكَ الرَّجُلُ أَوَّلَ نَارٍ فِي بَابِ تُسْتَرْ.",
+  "claim": "K5",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_018",
+  "role": "N",
+  "text": "احْتَرَقَ الْخَشَبُ، وَبَقِيَ السُّورُ… فَمَنْ لِهَذَا السُّورْ؟",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_019",
+  "role": "N",
+  "text": "كَانَ فِي الْجَيْشِ رَجُلٌ قَالَ فِيهِ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:",
+  "claim": "K6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_020",
+  "role": "N",
+  "text": "كَمْ مِنْ أَشْعَثَ أَغْبَرَ ذِي طِمْرَيْنِ، لَا يُؤْبَهُ لَهْ…",
+  "claim": "K6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_021",
+  "role": "N",
+  "text": "لَوْ أَقْسَمَ عَلَى اللَّهِ لَأَبَرَّهُ، مِنْهُمُ الْبَرَاءُ بْنُ مَالِكْ.",
+  "claim": "K6",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_022",
+  "role": "N",
+  "text": "وَهُوَ أَخُو أَنَسِ بْنِ مَالِكٍ، رَضِيَ اللَّهُ عَنْهْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_023",
+  "role": "N",
+  "text": "وَخَرَجَ الْفُرْسُ مِنْ أَسْوَارِهِمْ زَحْفًا بَعْدَ زَحْفْ.",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_024",
+  "role": "N",
+  "text": "حَتَّى كَانَ آخِرُ زَحْفٍ… فَانْكَشَفَ النَّاسْ.",
+  "claim": "K8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_025",
+  "role": "N",
+  "text": "فَقَالُوا: يَا بَرَاءُ، أَقْسِمْ عَلَى رَبِّكْ!",
+  "claim": "K8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_026",
+  "role": "N",
+  "text": "قَالَ: أَقْسَمْتُ عَلَيْكَ يَا رَبِّ، لَمَا مَنَحْتَنَا أَكْتَافَهُمْ، وَأَلْحَقْتَنِي بِنَبِيِّكَ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",
+  "claim": "K8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_027",
+  "role": "N",
+  "text": "فَحَمَلَ الْمُسْلِمُونَ حَمْلَةً وَاحِدَةْ!",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_028",
+  "role": "N",
+  "text": "فَانْهَزَمَ الْفُرْسُ إِلَى خَنَادِقِهِمْ، ثُمَّ إِلَى دَاخِلِ الْمَدِينَةْ.",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_029",
+  "role": "N",
+  "text": "وَاسْتُشْهِدَ الْبَرَاءُ رَضِيَ اللَّهُ عَنْهُ… كَمَا سَأَلَ رَبَّهْ.",
+  "claim": "K8",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_030",
+  "role": "N",
+  "text": "وَقَاتِلُهُ هُوَ الْهُرْمُزَانُ… وَأَخُوهُ فِي الْجَيْشِ نَفْسِهْ. فَمَاذَا سَيَفْعَلْ؟",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_031",
+  "role": "N",
+  "text": "ثُمَّ جَاءَ إِلَى أَبِي مُوسَى رَضِيَ اللَّهُ عَنْهُ رَجُلٌ مِنْ دَاخِلِ تُسْتَرْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_032",
+  "role": "N",
+  "text": "كَانَ أَخُوهُ قَتِيلَ الْهُرْمُزَانْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_033",
+  "role": "N",
+  "text": "قَالَ: مَا تَجْعَلُ لِي إِنْ دَلَلْتُكَ عَلَى الْمَدْخَلْ؟",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_034",
+  "role": "N",
+  "text": "قَالَ: سَلْنِي مَا شِئْتْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_035",
+  "role": "N",
+  "text": "قَالَ: تَحْقِنُ دَمِي وَدِمَاءَ أَهْلِ بَيْتِي، وَتَتْرُكُ لَنَا أَمْوَالَنَا وَمَسَاكِنَنَا.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_036",
+  "role": "N",
+  "text": "قَالَ: فَذَاكَ لَكْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_037",
+  "role": "N",
+  "text": "عَهْدٌ بِكَلِمَةٍ وَاحِدَةٍ… وَلَزِمَتِ الْجَيْشَ كُلَّهْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_038",
+  "role": "N",
+  "text": "فَطَلَبَ الْأَمِيرُ رَجُلًا سَابِحًا، يَدْخُلُ مَعَهُ وَيَأْتِي بِالْخَبَرْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_039",
+  "role": "N",
+  "text": "فَقَالَ مَجْزَأَةُ بْنُ ثَوْرٍ رَضِيَ اللَّهُ عَنْهُ: قَدْ وَجَدْتُهُ… أَنَا هُوْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_040",
+  "role": "N",
+  "text": "فَلَبِسَ ثِيَابًا بِيضًا، وَأَخَذَ خِنْجَرًا، وَنَزَلَ إِلَى الْمَاءْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_041",
+  "role": "N",
+  "text": "وَلَيْسَ مَعَهُ إِلَّا رَجُلٌ لَا يَأْمَنُهْ… فَإِلَى أَيْنَ يَقُودُهْ؟",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_042",
+  "role": "N",
+  "text": "سَبَحَ فِي الظَّلَامِ، ثُمَّ دَخَلَ مِنْ حَيْثُ يَدْخُلُ الْمَاءْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_043",
+  "role": "N",
+  "text": "يَضِيقُ الْمَدْخَلُ حَتَّى يَنْبَطِحَ عَلَى بَطْنِهْ…",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_044",
+  "role": "N",
+  "text": "وَيَتَّسِعُ حَتَّى يَمْشِيَ قَائِمًا.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_045",
+  "role": "N",
+  "text": "ثُمَّ خَرَجَ… فَإِذَا هُوَ دَاخِلَ تُسْتَرْ!",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_046",
+  "role": "N",
+  "text": "فَإِنْ أَرَدْتَ أَنْ تَرَى كَيْفَ سَقَطَ مُلْكُ فَارِسَ بَعْدَهَا، فَشَاهِدْ أَيْضًا فِيلْمَنَا عَنْ نَهَاوَنْدْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_047",
+  "role": "N",
+  "text": "ثُمَّ أَرَاهُ صَاحِبُهُ طَرِيقَ السُّورِ، وَطَرِيقَ الْبَابِ، ثُمَّ بَيْتَ الْهُرْمُزَانْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_048",
+  "role": "N",
+  "text": "وَهُنَاكَ رَآهُ… جَالِسًا يَشْرَبُ، وَحَوْلَهُ كِبَارُ قَوْمِهْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_049",
+  "role": "N",
+  "text": "قَالَ مَجْزَأَةُ: أَهَذَا الْهُرْمُزَانْ؟ قَالَ: نَعَمْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_050",
+  "role": "N",
+  "text": "وَالْخِنْجَرُ لَا يَزَالُ فِي يَدِهِ… ضَرْبَةٌ، وَيَنْتَهِي حِصَارُ سَنَةٍ كَامِلَةْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_051",
+  "role": "N",
+  "text": "قَالَ: هَذَا الَّذِي لَقِيَ الْمُسْلِمُونَ مِنْهُ مَا لَقُوا، وَاللَّهِ لَأُرِيحَنَّهُمْ مِنْهْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_052",
+  "role": "N",
+  "text": "قَالَ لَهُ صَاحِبُهُ: لَا تَفْعَلْ، فَيَحُولُوا بَيْنَكُمْ وَبَيْنَ هَذَا الْمَدْخَلْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_053",
+  "role": "N",
+  "text": "أَلَيْسَ قَدْ أَمَرَكَ أَمِيرُكَ أَلَّا تَسْبِقَهُ بِأَمْرْ؟",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_054",
+  "role": "N",
+  "text": "وَالْأَمِيرُ بَعِيدٌ لَا يَرَاهْ… لَكِنَّهُ ذَكَرَ وَصِيَّتَهُ، فَكَفَّ يَدَهُ، وَرَجَعَ كَمَا جَاءْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_055",
+  "role": "N",
+  "text": "إِنْ كَانَتْ هَذِهِ الطَّاعَةُ تَسْتَحِقُّ أَنْ تَبْقَى، فَاشْتَرِكْ وَفَعِّلِ الْجَرَسْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_056",
+  "role": "N",
+  "text": "تَرَكَ الْهُرْمُزَانَ حَيًّا وَهُوَ فِي مُتَنَاوَلِ خِنْجَرِهْ… فَهَلْ يَلْقَاهُ مَرَّةً أُخْرَى؟",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: two men crawl through a flooded tunnel under a sleeping city.\n### DIRECTOR'S NOTES\nStyle: low, grave and close, held breath and quiet weight, no whispering.\nPace: slow and suspended, long pauses at every ellipsis.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_057",
+  "role": "N",
+  "text": "فِي الْمَسَاءِ نَدَبَ الْأَمِيرُ النَّاسَ، فَقَامَ ثَلَاثُمِائَةٍ وَنَيِّفْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_058",
+  "role": "N",
+  "text": "لِكُلِّ رَجُلٍ ثَوْبَانِ وَسَيْفُهُ… لَا دِرْعَ وَلَا تُرْسْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_059",
+  "role": "N",
+  "text": "وَقَالَ مَجْزَأَةُ لِلْأَمِيرِ: أَعْطِنِي سَيْفَكَ أَتَقَلَّدُهُ إِلَى سَيْفِي. فَأَعْطَاهُ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_060",
+  "role": "N",
+  "text": "ثُمَّ كَبَّرَ وَنَزَلَ فِي الْمَاءِ… وَنَزَلَ الْقَوْمُ خَلْفَهُ جَمِيعًا.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_061",
+  "role": "N",
+  "text": "سَبَحُوا كَأَنَّهُمُ الْبَطُّ، وَدَخَلُوا النَّقْبَ رَجُلًا خَلْفَ رَجُلْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_062",
+  "role": "N",
+  "text": "فَلَمَّا خَرَجَ إِلَى الْمَدِينَةِ الْتَفَتَ… فَلَمْ يَجِدْ مَعَهُ إِلَّا سِتَّةً وَثَلَاثِينَ رَجُلًا.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_063",
+  "role": "N",
+  "text": "قَالَ: أَلَا أَعُودُ إِلَيْهِمْ؟ فَقَالَ لَهُ رَجُلٌ: امْضِ لِمَا أُمِرْتَ بِهْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_064",
+  "role": "N",
+  "text": "فَمَضَى: طَائِفَةٌ إِلَى الْبَابِ، وَطَائِفَةٌ إِلَى السُّورْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_065",
+  "role": "N",
+  "text": "وَصَعِدَ هُوَ إِلَى أَعْلَى السُّورِ… فَطَعَنَهُ فَارِسٌ بِرُمْحٍ قَصِيرْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_066",
+  "role": "N",
+  "text": "فَقَالَ لِأَصْحَابِهِ: امْضُوا لِأَمْرِكُمْ، لَا يَشْغَلَنَّكُمْ عَنِّي شَيْءْ.",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_067",
+  "role": "N",
+  "text": "فَمَضَوْا… وَكَبَّرُوا عَلَى السُّورِ، وَفَتَحُوا الْبَابْ!",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_068",
+  "role": "N",
+  "text": "وَاشْتَدَّ الْقِتَالُ عِنْدَ الْفَجْرِ، فَمَا قَدَرُوا عَلَى الصَّلَاةِ حَتَّى ارْتَفَعَ النَّهَارْ.",
+  "claim": "K9",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_069",
+  "role": "N",
+  "text": "وَبَلَغَ الْهُرْمُزَانَ أَنَّ الْعَرَبَ قَدْ دَخَلُوا، فَقَالَ: مِنْ أَيْنَ؟ أَمِنَ السَّمَاءْ؟",
+  "claim": "K4",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_070",
+  "role": "N",
+  "text": "فَتَحَصَّنَ فِي قَلْعَتِهِ، وَأَحَاطُوا بِهْ.",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_071",
+  "role": "N",
+  "text": "وَنَادَى: مَعِي مِائَةُ سَهْمٍ، لَا يَسْقُطُ مِنْهَا سَهْمٌ إِلَّا فِي رَجُلٍ مِنْكُمْ.",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_072",
+  "role": "N",
+  "text": "قَالُوا: فَمَاذَا تُرِيدْ؟",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_073",
+  "role": "N",
+  "text": "قَالَ: «أَنْزِلُ عَلَى مَا يَقْضِي بِهِ عُمَرُ، يَفْعَلُ بِي مَا يَشَاءْ».",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_074",
+  "role": "N",
+  "text": "فَأَلْقَى قَوْسَهُ… وَمَدَّ يَدَيْهِ لِلْقَيْدْ.",
+  "claim": "K7",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_075",
+  "role": "N",
+  "text": "وَبَعَثَهُ الْأَمِيرُ إِلَى الْمَدِينَةِ مَعَ أَنَسٍ رَضِيَ اللَّهُ عَنْهْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_076",
+  "role": "N",
+  "text": "قَاتِلُ الْبَطَلِ… فِي حِرَاسَةِ أَخِيهْ! فَهَلْ يَصِلُ حَيًّا؟",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a year-long siege, a last charge and a night assault through water.\n### DIRECTOR'S NOTES\nStyle: deep, grave and epic, controlled power that rises at the charge and the open gate, never shouting.\nPace: measured, tightening slightly in the assault, with pauses before each turn.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_077",
+  "role": "N",
+  "text": "وَصَلَ حَيًّا… وَوَقَفَ حَيْثُ بَدَأْنَا، وَقَدْ سَمِعَ: لَا بَأْسْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_078",
+  "role": "N",
+  "text": "فَتَكَلَّمْ: كُنَّا نَقْتُلُكُمْ وَنُقْصِيكُمْ مَعْشَرَ الْعَرَبِ، مَا خَلَّى اللَّهُ بَيْنَنَا وَبَيْنَكُمْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_079",
+  "role": "N",
+  "text": "فَلَمَّا كَانَ اللَّهُ مَعَكُمْ، لَمْ يَكُنْ لَنَا بِكُمْ يَدَانْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_080",
+  "role": "N",
+  "text": "فَالْتَفَتَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ: «مَا تَقُولُ يَا أَنَسْ؟»",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_081",
+  "role": "N",
+  "text": "قَالَ: تَرَكْتُ خَلْفِي شَوْكَةً شَدِيدَةً، إِنْ قَتَلْتَهُ يَئِسَ الْقَوْمُ مِنَ الْحَيَاةْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_082",
+  "role": "N",
+  "text": "قَالَ: «يَا أَنَسُ… أَسْتَحْيِي قَاتِلَ الْبَرَاءِ بْنِ مَالِكْ؟»",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_083",
+  "role": "N",
+  "text": "يَقُولُهَا لِأَخِي الْقَتِيلْ.",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_084",
+  "role": "N",
+  "text": "قَالَ أَنَسٌ رَضِيَ اللَّهُ عَنْهُ: لَيْسَ إِلَى قَتْلِهِ سَبِيلْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_085",
+  "role": "N",
+  "text": "قَالَ: لِمَ؟ أَعْطَاكَ؟ أَصَبْتَ مِنْهْ؟",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_086",
+  "role": "N",
+  "text": "قَالَ: مَا فَعَلْتُ، وَلَكِنَّكَ قُلْتَ لَهُ: تَكَلَّمْ، فَلَا بَأْسْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_087",
+  "role": "N",
+  "text": "قَالَ: لَتَجِيئَنَّ بِمَنْ يَشْهَدُ، أَوْ لَأَبْدَأَنَّ بِعُقُوبَتِكْ!",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_088",
+  "role": "N",
+  "text": "فَخَرَجَ يَبْحَثُ عَنْ شَاهِدٍ يُنْجِي قَاتِلَ أَخِيهْ… فَمَنْ يَشْهَدُ مَعَهْ؟",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_089",
+  "role": "N",
+  "text": "فَإِذَا الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ قَدْ حَفِظَ مَا حَفِظْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_090",
+  "role": "N",
+  "text": "فَشَهِدَ بِمَا سَمِعْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_091",
+  "role": "N",
+  "text": "فَأَمْسَكَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ… وَتَرَكَهْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_092",
+  "role": "N",
+  "text": "أَمَّا قَدَحُ الْمَاءِ الَّذِي أَرَاقَهُ الْهُرْمُزَانُ حِيلَةً، فَأَشْهَرُ… وَهَذِهِ الْكَلِمَةُ أَثْبَتُ مِنْهْ.",
+  "claim": "K3",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_093",
+  "role": "N",
+  "text": "وَكَانَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ يَقُولُ: إِذَا قَالَ «مَتْرَسْ» فَقَدْ آمَنَهْ.",
+  "claim": "K10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_094",
+  "role": "N",
+  "text": "أَيْ: لَا تَخَفْ. إِنَّ اللَّهَ يَعْلَمُ الْأَلْسِنَةَ كُلَّهَا.",
+  "claim": "K10",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_095",
+  "role": "N",
+  "text": "وَأَسْلَمَ الْهُرْمُزَانُ، وَفَرَضَ لَهُ عُمَرُ رَضِيَ اللَّهُ عَنْهُ عَطَاءْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_096",
+  "role": "N",
+  "text": "ثُمَّ جَاءَ يَوْمٌ قَالَ لَهُ فِيهِ: إِنِّي مُسْتَشِيرُكَ فِي مَغَازِيَّ هَذِهْ.",
+  "claim": "K11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_097",
+  "role": "N",
+  "text": "فَقَالَ: مَثَلُهَا كَمَثَلِ طَائِرٍ لَهُ جَنَاحَانِ… وَالرَّأْسُ كِسْرَى.",
+  "claim": "K11",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ },
+ {
+  "id": "d_098",
+  "role": "N",
+  "text": "دَخَلَ يَسْأَلُ: أَكَلَامُ حَيٍّ أَمْ كَلَامُ مَيِّتْ؟ فَأَنْجَتْهُ كَلِمَةٌ وَفَى بِهَا عُمَرُ رَضِيَ اللَّهُ عَنْهْ.",
+  "claim": "K1",
+  "voice": "Charon",
+  "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a silent hall in Medina; a crowned captive stands before a man whose one word decides his life.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; every short reply lands like a verdict, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
+ }
+]

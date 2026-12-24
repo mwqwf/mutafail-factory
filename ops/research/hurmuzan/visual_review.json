@@ -1,0 +1,3243 @@
+{
+ "reviewer": "الوكيل (الهرمزان)",
+ "date": "2026-12-23",
+ "shots": {
+  "I01": {
+   "kind": "clip",
+   "asset": "images/I01.jpg",
+   "asset_sha256": "c042755bc55f79c9db3cc572cd3facd375f877de9a1d69d4ca778eeb9d8349b3",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الأسير وحده بوجهه قلقاً، والفرسان يمضون من الخلف"
+  },
+  "I02": {
+   "kind": "clip",
+   "asset": "images/I02.jpg",
+   "asset_sha256": "19b8abdc8f2cadac2e94dcdab2ff9465f511deb37c18c357975e499dc6f01013",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "سير هادئ من الخلف"
+  },
+  "I03": {
+   "kind": "kb3d",
+   "asset": "images/I03.jpg",
+   "asset_sha256": "e03f1cf15e06bac6d268914d960b65a2944c33ac0240269694478de269b250cd",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I04": {
+   "kind": "clip",
+   "asset": "images/I04.jpg",
+   "asset_sha256": "2c0f37438cbc977e4182a4b0adfdad39a9fa34e85ad0f71b8831f15d5ce387c7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "أنفاس وعين قلقة ويدان تنقبضان"
+  },
+  "I05": {
+   "kind": "kb3d",
+   "asset": "images/I05.jpg",
+   "asset_sha256": "64aa9414f7b53fc7d1f622ad12cb1cef3425761b63680132a434fb3b2d7936a8",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I06": {
+   "kind": "clip",
+   "asset": "images/I06.jpg",
+   "asset_sha256": "4e5a0ce77cb5df5aae809a48f5d8a79c23c70568d1e59234574e8328c84577d8",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "قطرة عرق وارتجاف شفة وعين زائغة"
+  },
+  "I07": {
+   "kind": "clip",
+   "asset": "images/I07.jpg",
+   "asset_sha256": "ae32a972f1f98a59e437a66c0f8b3973d179fe572ed5f12cdf2b154aa2e1dfa7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "السيف ينسلّ قليلاً ولمعة؛ أخدود النصل ظاهر ومقبول"
+  },
+  "I08": {
+   "kind": "clip",
+   "asset": "images/I08.jpg",
+   "asset_sha256": "5f9878e310ecc1e7b1647e31d3e4905f250e56b046933a7f7aba70a791c565fb",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "كفّ مرفوعة ثابتة، لا وجه، والجالسون ساكنون"
+  },
+  "I09": {
+   "kind": "clip",
+   "asset": "images/I09.jpg",
+   "asset_sha256": "14d83dc0172dd8b2483adba6227d5940fbff27317bde8200189b24ef3e9f671a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "خروج من الباب من الخلف"
+  },
+  "I10": {
+   "kind": "kb3d",
+   "asset": "images/I10.jpg",
+   "asset_sha256": "49f6541c7e0b1bca3d24e26ebdf8130756fcdc62b35f2b4ed3d212e942b16ed8",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I11": {
+   "kind": "kb3d",
+   "asset": "images/I11.jpg",
+   "asset_sha256": "a746062d883de50792397b7288d4bd02d6a8d4a417b554c6ad5d217f048248a2",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I12": {
+   "kind": "clip",
+   "asset": "images/I12.jpg",
+   "asset_sha256": "44958528978b9103e652837f65930a767b069940f4dc438d7072a2da76a1d10a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الفارس يرتدّ من وقع السهم ثم يستقيم، لا وجه"
+  },
+  "I13": {
+   "kind": "clip",
+   "asset": "images/I13.jpg",
+   "asset_sha256": "b96b9f44874bda0f9f67d916be0a91c04746aabe0b77b294023eaee586226ebb",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الترس يحمي والرجلان من ظهريهما"
+  },
+  "I14": {
+   "kind": "clip",
+   "asset": "images/I14.jpg",
+   "asset_sha256": "94341c7cb43df66d6862cd964595600b6d71b59e777767cdcd8d4271dd0a388c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "لهب يتصاعد والباب مغلق قائم، والرجل بشعلته يبتعد"
+  },
+  "I15": {
+   "kind": "kb3d",
+   "asset": "images/I15.jpg",
+   "asset_sha256": "19c7838ef45a3a4e1860c3f9cd9d6749b26c5c38799d5dee4463905273fbd625",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I16": {
+   "kind": "kb3d",
+   "asset": "images/I16.jpg",
+   "asset_sha256": "f074c3527e975d24a3439ef0f190450f4bfb6dc535388081ff163f9a8742095f",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I17": {
+   "kind": "kb3d",
+   "asset": "images/I17.jpg",
+   "asset_sha256": "78d56c53f7e4ba8aae90383cd76387dcaabc634b3685f54bb643ab16a55c4c1f",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I18": {
+   "kind": "kb3d",
+   "asset": "images/I18.jpg",
+   "asset_sha256": "91973b9d5af1e554038adb8ea75895ad6b9868add871a0bfeda34de6cd96b7e7",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I19": {
+   "kind": "clip",
+   "asset": "images/I19.jpg",
+   "asset_sha256": "96fd17519ac2965690b1c106fc7790f83795a3a0033d069f1fa8d7376585b6ba",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "صفوف الفرس تسير بدروعها، ووجوههم في الخوذ"
+  },
+  "I20": {
+   "kind": "clip",
+   "asset": "images/I20.jpg",
+   "asset_sha256": "4fc3352e25b32e12db65c1b37bd55261d69f05e7c281b90a948dc9d566d62763",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "تراجع هادئ خلف التروس، كلهم من ظهورهم"
+  },
+  "I21": {
+   "kind": "clip",
+   "asset": "images/I21.jpg",
+   "asset_sha256": "d56d9119a9cb6c48e1c9b5c2b8c9042e0775ed3ba10e0c149d853d848b7d1ceb",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "إطراق الرؤوس، كلهم من ظهورهم؛ يُستعمل أول ثلاث ثوان ونصف"
+  },
+  "I22": {
+   "kind": "kb3d",
+   "asset": "images/I22.jpg",
+   "asset_sha256": "ef772da744692442a8158b84f947ec61d2c8b93814977e908e63162f7b4e6b31",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I23": {
+   "kind": "clip",
+   "asset": "images/I23.jpg",
+   "asset_sha256": "cc7962c90cf55cca96b6e471164a36cb738270edb318a7625d2312244770eaca",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "اندفاع الجمع من الخلف والرايات بلا كتابة"
+  },
+  "I24": {
+   "kind": "clip",
+   "asset": "images/I24.jpg",
+   "asset_sha256": "a095b246b8e0cca1f48d4bb15412db834a27c402000a7486ddc3a767bdfd9e75",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "ينسحبون عدواً نحو الباب ويصغرون، بلا سحابة غبار"
+  },
+  "I25": {
+   "kind": "kb3d",
+   "asset": "images/I25.jpg",
+   "asset_sha256": "9e1198ba45a977f17be47e7562348c719e0dcae319bc79722cd78af80e211391",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I26": {
+   "kind": "kb3d",
+   "asset": "images/I26.jpg",
+   "asset_sha256": "82663fb01c490953db6f155ae8edcdf2a99fc2cef1d19b0a91daa7550dc4fcc0",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I27": {
+   "kind": "clip",
+   "asset": "images/I27.jpg",
+   "asset_sha256": "2f82ef87ef657f43ce3d9299432b6022231de6c21f82407a77397da172623e54",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الظل ثابت بلا ملامح؛ وذؤابة العمامة ترفرف بالريح"
+  },
+  "I28": {
+   "kind": "clip",
+   "asset": "images/I28.jpg",
+   "asset_sha256": "ededfe83d47dc25d2e944e6eb3d795274dfff2cafc443b2048934138a5a05228",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الشيخ من ظهره والجالس ظل أسود"
+  },
+  "I29": {
+   "kind": "kb3d",
+   "asset": "images/I29.jpg",
+   "asset_sha256": "95c4fadf5146d2e28e3599edc1a8b8a5d74475f79b6cdd4b3c2ec2751842be2b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I30": {
+   "kind": "kb3d",
+   "asset": "images/I30.jpg",
+   "asset_sha256": "d402c0335e749ad6c5dd00f7047a304b2bc4e2907804fea620f03f0239ce2241",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I31": {
+   "kind": "kb3d",
+   "asset": "images/I31.jpg",
+   "asset_sha256": "f78074cf4fe3551bb2f9f012e6b21ae963348794eb1ac761c23e31f3f9f35e05",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I32": {
+   "kind": "clip",
+   "asset": "images/I32.jpg",
+   "asset_sha256": "e46c5ca8812e48c390d65e83467597b0f8e148802cab317899d07cd95241215b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "خطوة إلى الأمام من الخلف ويده إلى صدره"
+  },
+  "I33": {
+   "kind": "clip",
+   "asset": "images/I33.jpg",
+   "asset_sha256": "2fd06bd5be1d4d110a5deb6f88af222bd5a0c87974fb1f8cf31cd52739c3286f",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "خوض هادئ في الماء من الخلف بثوب واسع؛ أُزيل برمجياً مقبض الخنجر الظاهر فوق الحزام لأن تقاطعهما كان يوهم صليباً"
+  },
+  "I34": {
+   "kind": "clip",
+   "asset": "images/I34.jpg",
+   "asset_sha256": "65c9184d9c7713ba97959924f2294c529fd38bb8293449e02708a76e01ecb018",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "سبّاحان من الخلف نحو السور"
+  },
+  "I35": {
+   "kind": "clip",
+   "asset": "images/I35.jpg",
+   "asset_sha256": "241ac1660e74fce9c41d6d271d825667ea7f539a0b70c3dd5206017ea6ce0657",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "دخول النقب المظلم من الخلف"
+  },
+  "I36": {
+   "kind": "clip",
+   "asset": "images/I36.jpg",
+   "asset_sha256": "0ca402db690fc7720aafe852c2527d9f585a1f45e650d0fcf88af5a787f3596e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "شخص بعيد في النفق وثوبه واسع"
+  },
+  "I37": {
+   "kind": "clip",
+   "asset": "images/I37.jpg",
+   "asset_sha256": "f90116f00bafc9f6e5bb482bb107bf00b793e8b3b8813377ec406398838932ab",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجلان بعباءتين ثقيلتين من الخلف في الماء"
+  },
+  "I38": {
+   "kind": "clip",
+   "asset": "images/I38.jpg",
+   "asset_sha256": "a4d69118ace9fcfa0a9e56566d677906d7b1bd4665dac5dcc83d56f313c177a4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الخروج من الحوض من الخلف؛ يُستعمل أول ثلاث ثوان ونصف"
+  },
+  "I39": {
+   "kind": "clip",
+   "asset": "images/I39.jpg",
+   "asset_sha256": "26749b3343b10dc479d356bb8bf0bfc684df6273cb4056b31383a1af59cba4d0",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يشير بيده نحو البوابة، كلاهما من ظهره"
+  },
+  "I40": {
+   "kind": "clip",
+   "asset": "images/I40.jpg",
+   "asset_sha256": "eea6fcedc5671c7b6a320d6fb419a550cab777e992104609f34f9c20f5bdca32",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "ضحك فظّ وشراب، وجلساؤه من ظهورهم"
+  },
+  "I41": {
+   "kind": "clip",
+   "asset": "images/I41.jpg",
+   "asset_sha256": "57484d8f817e0a0c68c05215494c156ac23b53a90021f481e0a057771a45a9e4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "قبضة تشتد وقطرة ماء؛ يُبدأ من الثانية 2.6 لتجاوز نفثة غبار"
+  },
+  "I42": {
+   "kind": "clip",
+   "asset": "images/I42.jpg",
+   "asset_sha256": "c489b8133d0084840c625ecfcb5233ca2dffc59b4494576924321ce134ca7dac",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "كلاهما من ظهره، يد تدفع وخنجر، بلا وجوه"
+  },
+  "I44": {
+   "kind": "clip",
+   "asset": "images/I44.jpg",
+   "asset_sha256": "e291440feebee7ca7baa101db69501f23221b37da20d4489d721ae471acbf713",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يُغمد الخنجر والماء يقطر"
+  },
+  "I45": {
+   "kind": "kb3d",
+   "asset": "images/I45.jpg",
+   "asset_sha256": "833b742f8814b9049b359d88c28e559d64bb5f3100fae563b17031ff1483cf01",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I46": {
+   "kind": "clip",
+   "asset": "images/I46.jpg",
+   "asset_sha256": "c608be8a86dd8d87eb32692802dcd2c194643f5001d4e52c58a8a94e1c2c5bfc",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "رجال بعمائم من ظهورهم يمشون إلى الماء، بلا وجوه؛ فُحص الجانب الأيسر مكبّراً"
+  },
+  "I47": {
+   "kind": "kb3d",
+   "asset": "images/I47.jpg",
+   "asset_sha256": "a5145fbefb4f0920bd0f55e50f9bfdbaccc29aeeb813b30d9650302ddad3ffb3",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I48": {
+   "kind": "clip",
+   "asset": "images/I48.jpg",
+   "asset_sha256": "7c621276e71da8e3c7fdf238e42d10b2de2debbd3480fc583ebc03bef881de9c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "تسليم السيف في غمده بين يدين"
+  },
+  "I49": {
+   "kind": "clip",
+   "asset": "images/I49.jpg",
+   "asset_sha256": "63c52a2bfabea6365e96eed396121772360e15ffd621837d4c330c9f9f657d08",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "اقتحام الماء من الخلف، بلا وجوه"
+  },
+  "I50": {
+   "kind": "clip",
+   "asset": "images/I50.jpg",
+   "asset_sha256": "c7e1a768b125f64295b298f01368e6c741682bd6b38ba8c5e068405c676e466b",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "صفّ السابحين نحو فتحة السور"
+  },
+  "I51": {
+   "kind": "clip",
+   "asset": "images/I51.jpg",
+   "asset_sha256": "26742cd90635ac80a01603bd10b1a8a268177f4d6f3d122fd5d7cc5f288178d4",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الخمسة من ظهورهم والماء ساكن"
+  },
+  "I52": {
+   "kind": "clip",
+   "asset": "images/I52.jpg",
+   "asset_sha256": "01c6b18157462329b6c90aa96c4b75bd8bffe13e1186b4b1fb2cf705d9a8b063",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "ثلاثة إلى الباب وأربعة على الدرج، من ظهورهم"
+  },
+  "I53": {
+   "kind": "clip",
+   "asset": "images/I53.jpg",
+   "asset_sha256": "0a561620857f53b8ddb598dc76da86bb93f869335d180c3d6f5a3cf8c6c2ad5d",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "سيف واحد ورمح واحد يتدافعان، بلا جرح ولا يد زائدة؛ فُحص مكبّراً"
+  },
+  "I54": {
+   "kind": "clip",
+   "asset": "images/I54.jpg",
+   "asset_sha256": "18d4a2c9ab6e1edca08458336f01424eac56582146cdcc45e2d184f39bd52f98",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الكساء ثابت والثلاثة يبتعدون"
+  },
+  "I55": {
+   "kind": "clip",
+   "asset": "images/I55.jpg",
+   "asset_sha256": "f30e5e42ca84d79beed3d9ed277013f0c114f15ff9f7bc67b82df034920e6558",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "وجوه مظلمة بلا ملامح حتى بعد تفتيحها؛ يُستعمل أول سبع ثوان"
+  },
+  "I56": {
+   "kind": "clip",
+   "asset": "images/I56.jpg",
+   "asset_sha256": "c48189b8050941dd2b7288c3706b2940eb8d34994896f87d032ac8325093ff6a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "دفع المدافعين من الخلف"
+  },
+  "I57": {
+   "kind": "clip",
+   "asset": "images/I57.jpg",
+   "asset_sha256": "3286d067e55286066bf70e3d7e2725622ff4101d98793c84adc0cf6d4a60714f",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "فزع وحذر، والطاولة المقلوبة ثابتة"
+  },
+  "I58": {
+   "kind": "kb3d",
+   "asset": "images/I58.jpg",
+   "asset_sha256": "95a962352962ec0cf743138bd8b215684a3e63787f32bb4b1eed9088a28d92e9",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I59": {
+   "kind": "clip",
+   "asset": "images/I59.jpg",
+   "asset_sha256": "ea2a657aebbf099b0fe6092e7473c9c644b7369b9e792a49ee48b704396dd5d3",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يشدّ القوس قلقاً"
+  },
+  "I60": {
+   "kind": "kb3d",
+   "asset": "images/I60.jpg",
+   "asset_sha256": "1aba284a7ed95bd4d0a850077a0b539a60807eddcc133e851ce1086925899c32",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I61": {
+   "kind": "clip",
+   "asset": "images/I61.jpg",
+   "asset_sha256": "ba1427144a37c77682422459845ad24be8c8e6d958c3291562116e5972257e05",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "السهام في فم الجعبة؛ يُبدأ من 2.1 بعد استقرار القوس"
+  },
+  "I62": {
+   "kind": "clip",
+   "asset": "images/I62.jpg",
+   "asset_sha256": "4a055c08692bea3e2d32160eff13ce21069e6181e19bf05a0596a258ea5db22e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "القافلة من الخلف والتاج على الأسير"
+  },
+  "I63": {
+   "kind": "kb3d",
+   "asset": "images/I63.jpg",
+   "asset_sha256": "1f46bf61d8e294960327cff6683ed43845a4d0cecc0dedd82d99b95107204b1a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I64": {
+   "kind": "clip",
+   "asset": "images/I64.jpg",
+   "asset_sha256": "71e55ecde8fdd7094053c829fa0034cfed6f2e2e244e47c378046ed8eb9ca8f2",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يتذرّع بيديه الموثقتين، قلق"
+  },
+  "I65": {
+   "kind": "clip",
+   "asset": "images/I65.jpg",
+   "asset_sha256": "0aca4da043acb6cea79d33974986b29948035b9697742658790dc30b0d5d398c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "كلاهما من الخلف"
+  },
+  "I66": {
+   "kind": "clip",
+   "asset": "images/I66.jpg",
+   "asset_sha256": "47890dfd2f9f72bf6eb19244f17ad6f8702cd527b34f8b85164fee7c22835c4d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "كلاهما من الخلف"
+  },
+  "I67": {
+   "kind": "clip",
+   "asset": "images/I67.jpg",
+   "asset_sha256": "7d3e28bbed88616cf3122b65680db8d607aa98656de38288e62ba05cfc5f394c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "قبضة على المقبض"
+  },
+  "I68": {
+   "kind": "kb3d",
+   "asset": "images/I68.jpg",
+   "asset_sha256": "cb8eec7eb2f43aa387a7a08837b5e81aee250be9f28c811336e53f264c161b26",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I69": {
+   "kind": "clip",
+   "asset": "images/I69.jpg",
+   "asset_sha256": "4b9c4e8f30bc4047e2987e3b9e5f6a911a4de6d8b497139b0a02dc5b2b89cc2e",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الذراع حاجزة والأسير يطأطئ"
+  },
+  "I70": {
+   "kind": "kb3d",
+   "asset": "images/I70.jpg",
+   "asset_sha256": "9209fc051b7720bc110fd186f14e9f0b63dc75d627469f11a06bde2acb8df29a",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I71": {
+   "kind": "clip",
+   "asset": "images/I71.jpg",
+   "asset_sha256": "abc2d284b82e4e521dbbbc49de28ae69babd05f479ab7ff24fb5d9c002dd163d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "المجلس كله من الخلف"
+  },
+  "I72": {
+   "kind": "kb3d",
+   "asset": "images/I72.jpg",
+   "asset_sha256": "038f3cda23bd0992b58a2c100da2d9881c7250905a89ea600685ec3ee9124635",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I73": {
+   "kind": "clip",
+   "asset": "images/I73.jpg",
+   "asset_sha256": "064f6a17ae2291d08ee43803b0f55bd060c0844eb422e47265e19555c409b521",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يجري مبتعداً"
+  },
+  "I74": {
+   "kind": "clip",
+   "asset": "images/I74.jpg",
+   "asset_sha256": "b2fd28b11a6122250384a25337498cf6bc5e8248fa02024eb7f5510d1c6793b4",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "من الخلف"
+  },
+  "I75": {
+   "kind": "clip",
+   "asset": "images/I75.jpg",
+   "asset_sha256": "2ccc1c23c40af0f47a79a346d6e2302871aab2eb4f9e0a2c3f83d118a004d1bf",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.12,
+     "seen": true
+    },
+    "mid": {
+     "t": 3.0,
+     "seen": true
+    },
+    "end": {
+     "t": 5.88,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يدخلان من الخلف"
+  },
+  "I76": {
+   "kind": "clip",
+   "asset": "images/I76.jpg",
+   "asset_sha256": "e7a8c32c23ae6955e06b07dd16b7024a9f69ce64d6e2812ee38768437527ae64",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "اليد ترتخي عن السيف"
+  },
+  "I77": {
+   "kind": "clip",
+   "asset": "images/I77.jpg",
+   "asset_sha256": "19d885cb59dbd1e6fa2dace72f3d4441088fc3c22c687ec877a7813761778161",
+   "attempts": 2,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الرمح ثابت إلى الأرض والفارس يرفع يده"
+  },
+  "I78": {
+   "kind": "kb3d",
+   "asset": "images/I78.jpg",
+   "asset_sha256": "8c63afcf08783a3522ccacea1abd70cab955e2158ba8045834cd9bc3cb6a1ad2",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I79": {
+   "kind": "clip",
+   "asset": "images/I79.jpg",
+   "asset_sha256": "03294daa5ddc08c44e26649ce80066f0783908a8a691a2d4a77bbe03de129424",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.08,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.1,
+     "seen": true
+    },
+    "end": {
+     "t": 4.12,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "الإصبع على الجناح؛ يُقصّ عند 4.2 قبل أن يظهر جانب وجه"
+  },
+  "I81": {
+   "kind": "kb3d",
+   "asset": "images/I81.jpg",
+   "asset_sha256": "1bbff5341d67a868346faf1bc787e594f9f4d283ee94dcaa103bc42e67e230ba",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I80": {
+   "kind": "clip",
+   "asset": "images/I80.jpg",
+   "asset_sha256": "e665af296de9371b08a187cbd19bfa4e66ad913973d266b944ccb621b2b24d0d",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.2,
+     "seen": true
+    },
+    "mid": {
+     "t": 5.0,
+     "seen": true
+    },
+    "end": {
+     "t": 9.8,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "يخرج إلى الغروب"
+  },
+  "I82": {
+   "kind": "kb3d",
+   "asset": "images/I82.jpg",
+   "asset_sha256": "50415de5aa0f44d01c3b764055e7cb2b7a6dedd84656da64f8383abfeffcea4c",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I83": {
+   "kind": "kb3d",
+   "asset": "images/I83.jpg",
+   "asset_sha256": "873fe9e05bc6c98a56077bb545a4b43ce3f4fc583f44594158bb94ad6a9d1bca",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  },
+  "I84": {
+   "kind": "kb3d",
+   "asset": "images/I84.jpg",
+   "asset_sha256": "88273351be15e4383a5f2a012bb1188083442cfb46626708db9c7aa35dd7f093",
+   "attempts": 1,
+   "frames": {
+    "start": {
+     "t": 0.1,
+     "seen": true
+    },
+    "mid": {
+     "t": 2.5,
+     "seen": true
+    },
+    "end": {
+     "t": 4.9,
+     "seen": true
+    }
+   },
+   "checks": {
+    "limbs": "pass",
+    "bound_or_prone": "pass",
+    "bare_feet_struggle": "pass",
+    "body_motion": "pass",
+    "melting_morph": "pass",
+    "faces": "pass",
+    "women": "pass",
+    "gore": "pass",
+    "text": "pass",
+    "character_continuity": "pass",
+    "professional": "pass",
+    "human_scale": "pass",
+    "foe_not_glorified": "pass",
+    "no_false_sahabi_white": "pass"
+   },
+   "defects": [],
+   "verdict": "pass",
+   "note": "عوينت الصورة بالحجم الكامل ثم في حركة العمق"
+  }
+ }
+}

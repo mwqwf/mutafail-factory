@@ -49,8 +49,14 @@ done, bad, blocked = [], [], []
 log = {}
 if os.path.exists(LOG):
     log = json.load(io.open(LOG, encoding='utf-8'))
+mine = svc.channels().list(part='id', mine=True).execute()['items'][0]['id'] if glob.glob(os.path.join('ops', 'thumbs_pending', '*.jpg')) else ''
 for f in sorted(glob.glob(os.path.join('ops', 'thumbs_pending', '*.jpg'))):
     vid = os.path.basename(f)[:-4]
+    # qisar 2026-12-23: رفع قناة الحكايات جرّب مصغّرة عمّورية (قناة المعارك) فأُخرجت من الطابور مرفوضةً خطأً
+    owner = [v['snippet']['channelId'] for v in svc.videos().list(part='snippet', id=vid).execute().get('items', [])]
+    if owner and owner[0] != mine:
+        print('↷ مصغّرة لقناة أخرى، تبقى في الطابور', vid, flush=True)
+        continue
     try:
         svc.thumbnails().set(videoId=vid, media_body=MediaFileUpload(f, mimetype='image/jpeg')).execute()
         quota.spend('thumbnail', vid)

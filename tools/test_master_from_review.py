@@ -44,6 +44,14 @@ class Reviewed(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 master4k.from_review(d / "r.mp4", d)
 
+    def test_master_already_patched_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "film_patch.json").write_text(json.dumps({"film_sha256": "0", "patches": []}), "utf-8")
+            (d / "film.mp4").write_bytes(b"x")
+            self.assertFalse(master4k.patch_master(d))
+            self.assertEqual((d / "film.mp4").read_bytes(), b"x")
+
 
 class Lift(unittest.TestCase):
     def film(self, t, grey):

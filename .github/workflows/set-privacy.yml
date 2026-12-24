@@ -23,12 +23,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: قناةُ الطلبات (channel في الطلب، وhistory عند السكوت)
+        run: C=$(python3 tools/set_privacy.py --channel) && echo "YT_CHANNEL=$C" >> "$GITHUB_ENV" && echo "القناة $C"
       - name: 🔑 تفويض يوتيوب (المجدَّد المختوم أوّلاً)
         uses: ./.github/actions/yt-oauth
         with:
           private_key: ${{ secrets.CONTENT_PRIVATE_KEY }}
           gh_token: ${{ secrets.GITHUB_TOKEN }}
-          channel: history
+          channel: ${{ env.YT_CHANNEL }}
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q google-auth google-auth-oauthlib google-api-python-client
