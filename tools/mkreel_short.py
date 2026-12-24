@@ -38,8 +38,8 @@ HIKAYAT = ROOT / "ops/branding/2026-11-27-v2/hikayat/hikayat_youtube_icon_800x80
 HARAKAT = re.compile(r"[\u064b-\u065f\u0670\u0640]")
 # كلمات يلتبس معناها بلا فتحتها («دَين» و«دِين»، «مَلَك» و«مَلِك»)؛ \ue000 موضع الفتحة الباقية
 AMBIGUOUS = {"دَيْن": "د\ue000ين", "مَلَك": "م\ue000ل\ue000ك"}
-# شدّة يتغير المعنى بحذفها: «أذّن» و«أذِن»، و«صلِّ» و«صل»؛ \ue001 موضع الشدّة الباقية
-SHADDA = re.compile(r"(?<=ذ)[\u064e\u0650]?\u0651[\u064e\u0650]?(?=ن)|(?<=صَل)[\u064e\u0650]?\u0651[\u064e\u0650]?(?= )")
+# شدّة يتغير المعنى بحذفها: «أذّن» و«أذِن»، و«حدّث» و«حدث»، و«صلِّ» و«صل»؛ \ue001 موضع الشدّة الباقية
+SHADDA = re.compile(r"(?<=ذ)[\u064e\u0650]?\u0651[\u064e\u0650]?(?=ن)|(?<=حَد)[\u064e]?\u0651[\u064e]?(?=ثَ)|(?<=صَل)[\u064e\u0650]?\u0651[\u064e\u0650]?(?= )")
 SALAH = "صلى الله عليه وسلم"
 MOVES = ["dolly_in", "crane_up", "truck_r", "dolly_out", "truck_l", "push_tilt"]
 
@@ -258,7 +258,10 @@ def build(reel, blocks, sfx, work, starts):
     for k, (im, s, e) in enumerate(tl["spans"]):
         seg = tmp / f"s{k}.mp4"
         dur = round(e * FPS) / FPS - round(s * FPS) / FPS
-        kind, files = segment(work, im, dur, k, seg, starts.get(im, 0.0))
+        start = starts.get(im, 0.0)          # قائمة: بداية مختلفة لكل ظهور للمقطع نفسه فلا يتكرر مشهد بعينه
+        if isinstance(start, list):
+            start = start[min(sum(x[0] == im for x in tl["spans"][:k]), len(start) - 1)]
+        kind, files = segment(work, im, dur, k, seg, start)
         kinds.append((kind, dur)); names += [f"file '{f}'" for f in files]
     (tmp / "list.txt").write_text("\n".join(names))
     tl["motion_seconds"] = round(sum(d for _, d in kinds), 2)
