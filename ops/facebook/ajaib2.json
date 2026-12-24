@@ -1,1 +1,11 @@
-{"slug": "ajaib2", "title": "ريلز عجائب من تاريخ المسلمين: الدفعة الثانية (3)"}
+{
+ "slug": "ajaib2",
+ "title": "ريلز عجائب من تاريخ المسلمين: الدفعة الثانية (3)",
+ "sha256": {
+  "fb_9x16_01_aldhib-almutakallim.mp4": "9984f40f03e183486a4f304a7976df78290e00bbac8d883a061e219eb3d1bdad",
+  "fb_9x16_02_sahib-alnaqb.mp4": "2a82eff10bdee7253aa585b48ffa3a1497760651bd46751ac9f96aeecab691a2",
+  "fb_9x16_03_sufun-alfatih.mp4": "8b020c73b672ab1738de134f3e1e1512e0b9d32989312266d968cc94a9678ae4",
+  "labels.json": "4fcfea149ab98c21be5fbcc37875b2195fb9a610487883ff86d24a0db8ff8931",
+  "texts.md": "a86081d185d2e262615d698a1b6f4afa386cae5aca7dd9bb19f60a227dfbffb0"
+ }
+}
