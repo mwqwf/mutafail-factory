@@ -311,7 +311,8 @@
    "file": "lion_1.ogg",
    "at": 0.1,
    "db": -5,
-   "dur": 2.5
+   "dur": 2.5,
+   "skip": 0.95
   }
  ],
  "a03b": [
@@ -361,7 +362,8 @@
    "file": "lion_2.ogg",
    "at": 2,
    "db": -13,
-   "dur": 2
+   "dur": 2,
+   "skip": 0.45
   }
  ],
  "a03e": [
@@ -374,7 +376,8 @@
    "file": "lion_2.ogg",
    "at": 0.2,
    "db": -8,
-   "dur": 2.8
+   "dur": 2.8,
+   "skip": 0.45
   },
   {
    "file": "heartbeat_1.ogg",
@@ -438,7 +441,8 @@
    "file": "lion_3.ogg",
    "at": 0.8,
    "db": -9,
-   "dur": 2.3
+   "dur": 2.3,
+   "skip": 0.4
   }
  ],
  "a03k": [

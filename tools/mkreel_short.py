@@ -61,6 +61,12 @@ def trim(a: np.ndarray, floor=0.012) -> np.ndarray:
     return a[max(0, on[0] - 3) * n:(on[-1] + 8) * n] if len(on) else a
 
 
+def level(a: np.ndarray, ref=0.13) -> np.ndarray:
+    """يوحّد علو الكتل: المولّد يفرّق بينها حتى 7 ديسيبل فيخفت الراوي فجأة. السقف ±6 ديسيبل."""
+    on = a[np.abs(a) > 0.01]
+    return a * float(np.clip(ref / np.sqrt(np.mean(on ** 2)), 0.5, 2.0)) if len(on) else a
+
+
 def bare(t: str) -> str:
     """بلا تشكيل ولا علامة وقف في آخر السطر؛ يبقى تنوين الفتح لأن حذفه يغيّر القراءة («ثلثًا»)."""
     t = t.replace("ةً", "ة")
@@ -75,7 +81,7 @@ def timeline(reel, blocks, work):
     t, voice, caps, spans = 0.0, [], [], []
     for bid in reel["blocks"]:
         b = blocks[bid]
-        a = trim(read_audio(work / "audio" / (bid + ".wav")))
+        a = level(trim(read_audio(work / "audio" / (bid + ".wav"))))
         d = len(a) / SR
         voice.append((t, a))
         weights = np.array([len(re.sub(r"\W", "", HARAKAT.sub("", c))) + 1 for c in b["caption"]], float)
