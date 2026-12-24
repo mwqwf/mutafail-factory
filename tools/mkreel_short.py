@@ -38,6 +38,8 @@ HIKAYAT = ROOT / "ops/branding/2026-11-27-v2/hikayat/hikayat_youtube_icon_800x80
 HARAKAT = re.compile(r"[\u064b-\u065f\u0670\u0640]")
 # كلمات يلتبس معناها بلا فتحتها («دَين» و«دِين»، «مَلَك» و«مَلِك»)؛ \ue000 موضع الفتحة الباقية
 AMBIGUOUS = {"دَيْن": "د\ue000ين", "مَلَك": "م\ue000ل\ue000ك"}
+# شدّة يتغير المعنى بحذفها: «أذّن» و«أذِن»، و«صلِّ» و«صل»؛ \ue001 موضع الشدّة الباقية
+SHADDA = re.compile(r"(?<=ذ)[\u064e\u0650]?\u0651[\u064e\u0650]?(?=ن)|(?<=صَل)[\u064e\u0650]?\u0651[\u064e\u0650]?(?= )")
 SALAH = "صلى الله عليه وسلم"
 MOVES = ["dolly_in", "crane_up", "truck_r", "dolly_out", "truck_l", "push_tilt"]
 
@@ -72,7 +74,8 @@ def bare(t: str) -> str:
     t = t.replace("ةً", "ة")
     for full, short in AMBIGUOUS.items():
         t = t.replace(full, short)
-    t = re.sub(r"[\u064c-\u065f\u0670\u0640]", "", t).replace("\ue000", "\u064e").replace(" " + SALAH, "\u00a0ﷺ").strip()
+    t = SHADDA.sub("\ue001", t)
+    t = re.sub(r"[\u064c-\u065f\u0670\u0640]", "", t).replace("\ue000", "\u064e").replace("\ue001", "\u0651").replace(" " + SALAH, "\u00a0ﷺ").strip()
     return t.rstrip("،.: ")
 
 
