@@ -156,7 +156,7 @@
   },
   {
    "file": "debris_1.ogg",
-   "at": 0.3,
+   "at": 0.9,
    "db": -10,
    "dur": 2.5,
    "skip": 1.0
@@ -198,14 +198,14 @@
  "b02d": [
   {
    "file": "fortgate_1.ogg",
-   "at": 0.9,
+   "at": 0.2,
    "db": -7,
    "dur": 3,
    "skip": 2.1
   },
   {
    "file": "boom_2.ogg",
-   "at": 1,
+   "at": 0.4,
    "db": -11,
    "dur": 2.5,
    "skip": 0
