@@ -46,7 +46,7 @@ g.P = {
  "d02j": f"awe-inspiring slow tilt up; the column of pale dust keeps pouring out of the ground and climbs higher and higher into the blue sky like smoke, the man and his mare stay still below; {BACK}",
  "d02k": "slow push-in; the small rolled leather is laid in the open palm and the fingers slowly close around it, wind stirs the sleeve, the leather stays blank",
  "d02l": f"slow push-in from behind; the rider keeps one arm stretched out, the distant horsemen turn around and ride away into the dust; {HORSE}; {BACK}",
- "d02m": "slow orbit around the still rider on the hill; the sun sinks into the sea, his cloak moves in the wind, the empty road glows below; " + BACK,
+ "d02m": "slow orbit around the still rider on the hill; the sun sinks into the sea, his cloak moves in the wind, the bare shore glows below; " + BACK,
  "d02n": f"slow follow from behind; the man walks toward the oasis leading his mare, light grows over the palms, the spear stays behind stuck in the sand; {HORSE}; {BACK}",
 }
 g.RULES = g.RULES.replace("qisar/", "ajaib4/").replace(
