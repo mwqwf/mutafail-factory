@@ -378,7 +378,9 @@ class Guard:
             return 2, self._prophet_rec(ntext, toks, i, j, spoken, "نبي الله")
         # محمد
         base = strip_prefix(t, "م")
-        if base in ("محمد", "محمدا"):
+        # «محمد الفاتح» و«محمد بن مسلمة» في القائمتين: يُحكم عليهما هناك، وكان هذا الفرع يعفيهما من الترحم والترضي (2026-12-24)
+        listed = any(len(ph) > 1 and match_phrase(toks, i, ph) for ph, *_ in self.companions + self.figures)
+        if base in ("محمد", "محمدا") and not listed:
             j = i + 1
             nxt = toks[j].t if j < len(toks) else ""
             if nxt in self.muh_other_next:

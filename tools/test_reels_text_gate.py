@@ -21,6 +21,13 @@ class ReelsTextGate(unittest.TestCase):
                 self.assertTrue(g.check_voice(voice(t, "new-one", text), Path(t)), text)
             self.assertEqual(g.check_voice(voice(t, "new-one", "وَعَرَضَ عَلَيْهِ صَلَاحُ الدِّينِ رَحِمَهُ اللهُ أَمْوَالًا كَثِيرَةً."), Path(t)), [])
 
+    def test_named_muhammads_and_shared_names_are_checked(self):
+        guard = g.honorifics_guard.Guard()
+        for text in ("محمد الفاتح يحاصر المدينة", "جاء محمد بن مسلمة", "اسمه سفينة، وكان خادما", "طلب القائد مسلمة من يدخلها"):
+            self.assertTrue(guard.check_text(text, spoken=True), text)
+        for text in ("محمد الفاتح رحمه الله يحاصر المدينة", "تاهت سفينة في البحر", "امرأة مسلمة"):
+            self.assertEqual(guard.check_text(text, spoken=True), [], text)
+
     def test_voice_must_match_checked_blocks(self):
         with tempfile.TemporaryDirectory() as t:
             text = json.loads((g.ROOT / "ops/research/ajaib3/blocks.json").read_text(encoding="utf-8"))[0]["text"]
