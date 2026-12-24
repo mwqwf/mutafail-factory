@@ -1142,6 +1142,39 @@
    "max_s": 40,
    "want": 8,
    "sound": "خفق_راية"
+  },
+  "lion": {
+   "q": [
+    "lion growl",
+    "lion roar",
+    "lion purr growl low",
+    "big cat growl"
+   ],
+   "expect": [
+    "Roar",
+    "Growling",
+    "Roaring cats (lions, tigers)"
+   ],
+   "min_s": 1,
+   "max_s": 40,
+   "sound": "زمجرة_أسد",
+   "want": 4
+  },
+  "wings": {
+   "q": [
+    "pigeon wings flap",
+    "dove take off wings",
+    "bird wings flapping"
+   ],
+   "expect": [
+    "Bird flight, flapping wings",
+    "Pigeon, dove",
+    "Flap"
+   ],
+   "min_s": 0.5,
+   "max_s": 20,
+   "sound": "رفرفة_طائر",
+   "want": 3
   }
  },
  "first": [
@@ -1177,33 +1210,7 @@
   "splash"
  ],
  "only": [
-  "cloth",
-  "murmur",
-  "armor",
-  "spear",
-  "dogs",
-  "leather",
-  "flag",
-  "tent",
-  "sandstorm",
-  "sob",
-  "catapult",
-  "rain",
-  "collapse",
-  "shield",
-  "eagle",
-  "boom",
-  "whoosh",
-  "hooves",
-  "battle",
-  "night",
-  "sigh",
-  "groan",
-  "horsepass",
-  "fortgate",
-  "splash",
-  "volley",
-  "bodyhit",
-  "closethunder"
+  "lion",
+  "wings"
  ]
 }

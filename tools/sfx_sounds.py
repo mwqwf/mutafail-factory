@@ -69,6 +69,9 @@ SOUNDS = {
     'ليل_صراصير': _INSECT, 'ليل_بري': _INSECT + _WIND + _BIRD, 'نار_موقدة': ('Fire', 'Crackle', 'Rain', 'Burst, pop'), 'نار_عظيمة': ('Fire', 'Crackle', 'Rumble', 'Wind'),
     'عصافير_فجر': _BIRD, 'صيحة_جارح': _BIRD + ('Hawk', 'Eagle', 'Animal'), 'نعيق': _BIRD, 'نباح_بعيد': ('Dog', 'Bark', 'Bow-wow', 'Animal'),
     'رغاء_إبل': ('Animal', 'Livestock, farm animals, working animals', 'Groan', 'Roar', 'Cattle, bovinae', 'Moo', 'Goat', 'Sheep', 'Growling'), 'فيلة': ('Animal', 'Roar', 'Trumpet', 'Wild animals'),
+    # ريلز القصص (2026-12-24): زئير خافت وهمهمة، وخفق جناح طائر ينطلق
+    'زمجرة_أسد': ('Roar', 'Growling', 'Roaring cats (lions, tigers)', 'Animal', 'Wild animals'),
+    'رفرفة_طائر': ('Bird flight, flapping wings', 'Bird', 'Pigeon, dove', 'Flap', 'Animal'),
     # مهيب
     'دوي': _DEEP, 'هبة_ودوي': _DEEP, 'ارتطام_عميق': _DEEP + _THUD, 'هدير_أرض': _DEEP, 'حفيف_سريع': _AIR,
     'نبض': ('Heart sounds, heartbeat', 'Heart murmur', 'Throbbing', 'Thump, thud'),
