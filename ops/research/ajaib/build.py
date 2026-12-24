@@ -63,7 +63,7 @@ REELS = [
           ("فَامْتَلَأَ الطَّرِيقُ بِالجُنْدِ:| مَنْ أَذَّنَ هَذِهِ السَّاعَةَ؟| الخَلِيفَةُ يَطْلُبُكَ!", ["g"]),
           ("وَقَفَ يَرْتَعِدُ أَمَامَ المُعْتَضِدِ،| وَحَكَى لَهُ كُلَّ شَيْءٍ.", ["h"]),
           ("فَأَعَادَ الخَلِيفَةُ المَرْأَةَ إِلَى بَيْتِهَا،| وَعَاقَبَ الأَمِيرَ،", ["i"]),
-          ("وَقَالَ لِلْخَيَّاطِ:| إِذَا رَأَيْتَ ظُلْمًا| وَلَمْ تَصِلْ إِلَيَّ،| فَالعَلَامَةُ بَيْنَنَا الأَذَانُ.", ["j"]),
+          ("وَقَالَ لِلْخَيَّاطِ:| إِذَا رَأَيْتَ ظُلْمًا| وَلَمْ تَصِلْ إِلَيَّ،| فَالعَلَامَةُ بَيْنَنَا الأَذَانُ.", ["f"]),
           ("وَلَمْ يَحْتَجْ أَنْ يُؤَذِّنَ بَعْدَهَا.| صَارَ الظَّالِمُ يَخَافُ| مِنْ خَيَّاطٍ!", ["k"])],
   images=dict(
    a=(f"Seen from behind, {TAILOR}, one arm raised with a pointing finger, confronting a huge richly dressed man in a dark red brocade robe whose face is hidden in deep shadow, in a lamplit palace hall.", "grok"),
@@ -75,7 +75,6 @@ REELS = [
    g=("A narrow brick street at night suddenly filled with mounted guards and torch bearers in wide cloaks and wound turbans, all seen from behind, dust and torch smoke in the air, no visible face.", "grok"),
    h=(f"Vast Abbasid throne hall with tall brick arches and hanging lamps: {TAILOR}, small and alone, seen from behind, standing with bowed head before a distant raised empty-looking dais lost in shadow, no other face visible.", "grok"),
    i=("The massive wooden palace gate now thrown wide open, warm light pouring out into the dark alley, broken seal bar on the ground, no person.", "grok"),
-   j=("Close view from behind an old man's shoulder: a strong hand in a wide black silk sleeve resting on the patched ochre shoulder of the old man, warm lamplight, both faces out of frame.", "free"),
    k=(f"Morning in a busy brick market street: {TAILOR}, seen from behind, sitting calmly sewing at his small shop while rich men in fine robes seen from behind step aside at a distance.", "free")),
   desc="تاجر عجز عن استرداد ماله من أمير ظالم، فاسترده له خيّاط فقير بكلمة واحدة: وإلا أذّنت. ما سر هذا الأذان؟ قصة من بغداد في زمن الخليفة المعتضد.\nمن وقف مع مظلوم فقد يجعل الله لصوته هيبة لا يملكها صاحب مال.",
   sources=["البداية والنهاية لابن كثير رحمه الله، ج 11 ص 89، ترجمة الخليفة المعتضد (ت 289هـ)، عن القاضي أبي الحسن محمد بن عبد الواحد الهاشمي عن شيخ من التجار.",
