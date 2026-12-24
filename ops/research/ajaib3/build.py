@@ -5,6 +5,8 @@
     python3 ops/research/ajaib3/build.py
 """
 import importlib.util
+import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -169,5 +171,27 @@ q.CODEX_RULES = "\n".join([
     "افحص كل صورة بعينك على accept قبل تسليمها، وأعد المخالف حتى ثلاث محاولات، ثم غيّر الزاوية.",
 ])
 
+# كلمات مفتاحية تُلوَّن بالذهبي في الكتابة، وتُطابَق بلا تشكيل ولا علامات
+ACCENT = {w: 1 for w in """
+واحدة ثلاثمئة الجوع تمرة الضخم حوت هائل شهرا ضلعا جمل رزق رزقهم البحر مقيد بالحديد تاهت ثلاثون جزيرة دابة فتكلمت الجساسة أعظم إنسان مشدود
+طبرية يذهب الدجال مكة والمدينة فتنته الشمس والمطر القحط يغيثنا سحاب سحابة الترس أمطرت أسبوعا يمسكها حوالينا علينا فانشق دعاءك
+تشتعل الخدعة عملاقة النار ستسقط دمشق أحرقها يتشرب فاشتعل الأول الثاني الثالث أموالا لله
+""".split()}
+
+
+def finish():
+    """يضيف إلى الناتج الكلمات الملوّنة وضربة التقريب في الثانية الأولى."""
+    strip = lambda t: re.sub(r"[^\u0621-\u063a\u0641-\u064a ]", "", t)  # noqa: E731
+    path = HERE / "blocks.json"
+    blocks = json.loads(path.read_text(encoding="utf-8"))
+    for b in blocks:
+        b["accent"] = [w for c in b["caption"] for w in c.split() if strip(w) in ACCENT]
+    path.write_text(json.dumps(blocks, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    path = HERE / "reels.json"
+    reels = [dict(r, punch=True) for r in json.loads(path.read_text(encoding="utf-8"))]
+    path.write_text(json.dumps(reels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     q.main()
+    finish()

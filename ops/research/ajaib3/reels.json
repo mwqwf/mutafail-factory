@@ -34,7 +34,8 @@
    "c01h",
    "c01i"
   ],
-  "complete": true
+  "complete": true,
+  "punch": true
  },
  {
   "id": "c02",
@@ -77,7 +78,8 @@
    "c02j",
    "c02k"
   ],
-  "complete": true
+  "complete": true,
+  "punch": true
  },
  {
   "id": "c03",
@@ -119,7 +121,8 @@
    "c03j",
    "c03k"
   ],
-  "complete": true
+  "complete": true,
+  "punch": true
  },
  {
   "id": "c04",
@@ -161,6 +164,7 @@
    "c04j",
    "c04k"
   ],
-  "complete": true
+  "complete": true,
+  "punch": true
  }
 ]

@@ -91,7 +91,7 @@ def timeline(reel, blocks, work):
         cuts = t + d * np.concatenate([[0], np.cumsum(weights) / weights.sum()])
         for i, c in enumerate(b["caption"]):
             end = cuts[i + 1] if i + 1 < len(b["caption"]) else t + d + GAP
-            caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"],
+            caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
                              text=c, lines=b["caption"] if b["dhikr"] else [bare(c)]))
         for i, im in enumerate(b["imgs"]):
             s, e = t + (d + GAP) * i / len(b["imgs"]), t + (d + GAP) * (i + 1) / len(b["imgs"])
@@ -123,6 +123,20 @@ def wrap(d, text, f, width):
             return [" ".join(r) for r in best]
 
 
+def accent(d, rows, words, f, top, lh):
+    """يعيد رسم الكلمات المفتاحية بالذهبي فوق موضعها نفسه في السطر."""
+    key = lambda t: re.sub(r"[^\w\u064b-\u0652]", "", bare(t))  # noqa: E731
+    words = {key(w) for w in words}
+    wide = lambda t: d.textlength(t, font=f, direction="rtl", language="ar")  # noqa: E731
+    for k, r in enumerate(rows):
+        parts = r.split(" ")
+        for i, w in enumerate(parts):
+            if key(w) in words:
+                x = W / 2 + wide(r) / 2 - (wide(" ".join(parts[:i]) + " ") if i else 0)
+                d.text((x, top + lh * (k + 0.5)), w, font=f, fill=(255, 205, 60, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255),
+                       anchor="rm", direction="rtl", language="ar")
+
+
 def caption_png(cap, path):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -150,6 +164,7 @@ def caption_png(cap, path):
             for k, r in enumerate(rows):
                 y = top + lh * (k + 0.5)
                 layer.text((W / 2, y), r, font=f, fill=(255, 255, 255, 255), stroke_width=st, stroke_fill=(0, 0, 0, 255), **kw)
+        accent(d, rows, cap.get("accent", []), f, top, lh)
         im = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)), im)
     im.save(path)
 
@@ -254,6 +269,9 @@ def build(reel, blocks, sfx, work, starts):
         caption_png(c, tmp / f"c{k}.png")
         inputs += ["-i", tmp / f"c{k}.png"]
         chain.append(f"[{last}][{k + 3}:v]overlay=0:0:enable='gte(t,{c['start']})*lt(t,{c['end']})'[v{k}]"); last = f"v{k}"
+    if reel.get("punch"):                   # ضربة تقريب في أول ثلث ثانية: تعود من 1.16 إلى الحجم الأصلي
+        chain.insert(0, f"[0:v]scale=w='trunc({W}*(1+0.16*pow(max(0,1-t/0.35),2))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H}[p]")
+        chain[1] = chain[1].replace("[0:v]", "[p]", 1)
     chain.append(f"[{last}][2:v]overlay={LOGO[0]}:{LOGO[1]},format=yuv420p[v]")
     for which, enc in (("youtube", ["-crf", "18", "-preset", "medium", "-b:a", "192k"]), ("facebook", ["-crf", "28", "-preset", "veryfast", "-b:a", "128k"])):
         logo(which, tmp / f"logo_{which}.png")
