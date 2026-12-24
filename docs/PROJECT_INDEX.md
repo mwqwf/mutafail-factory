@@ -8,16 +8,16 @@
 |---|---|
 | `"ops/` | 1 |
 | `.agents/` | 39 |
-| `.github/` | 47 |
+| `.github/` | 48 |
 | `assets/` | 61 |
 | `docs/` | 7 |
-| `ops/` | 1019 |
+| `ops/` | 1022 |
 | `payload/` | 9 |
 | `skill/` | 19 |
 | `thumbnails/` | 36 |
 | `tools/` | 239 |
 
-## سير العمل (44)
+## سير العمل (45)
 | الملف | الاسم | المحفّزات | الجدول (cron UTC) | المشغّل |
 |---|---|---|---|---|
 | `admin.yml` | مصنع المتفائل — تعديلاتُ ما بعد النشر | push, workflow_dispatch | — | ubuntu |
@@ -59,6 +59,7 @@
 | `set-thumbs.yml` | مصنع المتفائل — استبدالُ مصغّراتِ أفلامٍ منشورة | push | — | ubuntu |
 | `thumbnails-batch.yml` | رفع دفعة مصغرات القناة | workflow_dispatch | — | ubuntu |
 | `unseal-fb.yml` | مصنع المتفائل — فضُّ ختمٍ لمسار فيسبوك | workflow_dispatch | — | ubuntu |
+| `unseal-video.yml` | مصنع المتفائل — فضُّ ختمِ فيديو حلقة | workflow_dispatch | — | ubuntu |
 | `voice-lab.yml` | مختبر الأصوات — اختيار أقوى صوتٍ وأجوده آلياً | push | — | ubuntu |
 | `voice-sample.yml` | عيّنة الصوت — مقارنة بالأذن قبل توليد صوت الفيلم | push | — | ubuntu |
 | `weekly-film.yml` | مصنع المتفائل — الفيلم الأسبوعي (سحابيّ كلّه) | push, workflow_dispatch | — | ubuntu |

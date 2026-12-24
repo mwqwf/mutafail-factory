@@ -9,5 +9,14 @@
    "sword_clash"
   ],
   "date": "2026-12-22"
+ },
+ "hurmuzan": {
+  "events": [
+   "rope",
+   "footsteps",
+   "breath",
+   "rope"
+  ],
+  "date": "2026-12-23"
  }
 }
