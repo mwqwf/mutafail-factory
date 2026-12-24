@@ -34,7 +34,6 @@ g.P = {
  "d01o": "the dark army keeps riding away into the huge golden cloud of dust until it disappears, the iron helmet in front rocks and settles, wind drags the dust",
  "d01p": "very slow push-in to the wooden staff leaning on the wall; the lamp flame trembles, moonlight dust drifts, nobody appears",
  "d01q": f"majestic slow orbit behind the horseman on the ledge; the sun rises over the desert horizon and light floods the valley, his cloak flows in the wind, the horse stands calm; {MOUNT}; {BACK}",
- "d02a": f"sudden; the ground around the mare's buried front legs cracks wider and settles, broken plates tilt, a burst of dust flies up, her chest sinks a little lower and stays down, the front legs stay hidden in the ground from the knees down the whole time and never come out; the rider grips the mane and holds on; she tosses her mane, unhurt; {BACK}",
  "d02b": "slow forward glide straight through the middle of the herd; the camels walk and sway toward the camera on both sides, golden dust, each camel keeps four legs",
  "d02c": f"very fast low tracking shot from behind; the mare gallops at full speed, sand explodes from her hooves toward the camera, the red cloak whips; {HORSE}; {BACK}",
  "d02d": f"the horsemen with torches ride away from the camera and spread out left and right into the dark mountains, flames stream behind them; {HORSE}; {BACK}",

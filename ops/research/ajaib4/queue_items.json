@@ -674,7 +674,7 @@
    1672
   ],
   "deliver": "raw/d02a.jpg",
-  "motion": "grok",
+  "motion": "sink",
   "accept": {
    "must_show": "Empty stage before a miracle",
    "must_not": [
