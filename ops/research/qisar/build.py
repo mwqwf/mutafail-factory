@@ -213,6 +213,10 @@ PLAYLIST = dict(title="كنوز من السنة في أقل من دقيقة", pr
                 description="أذكار وأدعية وقصص صحيحة من السنة النبوية، كل واحدة في أقل من دقيقة وبفائدة تعمل بها اليوم. المصادر ودرجاتها في وصف كل مقطع.")
 
 
+# ما تغيّره مجموعة أخرى تستعمل هذا القالب (مثل ops/research/ajaib/build.py)
+PERIOD, TOPIC, CREATED = {}, "فوائد قصيرة", "2026-12-23T20:15Z"
+
+
 def main():
     blocks, reels, items, pub, voice, script = [], [], [], [], {}, []
     for r in REELS:
@@ -242,15 +246,15 @@ def main():
                                    standalone=r["event"], text_only=False, film_seconds=0)))
         for k, (p, motion) in r["images"].items():
             name = r["id"] + k
-            items.append(dict(file=f"images/{name}.jpg", prompt=f"{p} {STYLE} {'' if name in MODERN else OLD}{SAFE}",
+            items.append(dict(file=f"images/{name}.jpg", prompt=f"{p} {STYLE} {'' if name in MODERN else PERIOD.get(r['id'], OLD)}{SAFE}",
                               size=[1882, 3344], native=[941, 1672], deliver=f"raw/{name}.jpg", motion=motion,
                               accept=dict(must_show=p.split(",")[0], must_not=NEGATIVE,
                                           review=["hands", "protected_faces_hidden", "no_women", "no_crosses", "no_text", "era", "artifacts"],
                                           max_attempts=3, min_sharpness=120)))
-    job = dict(folder=SLUG, status="pending", created="2026-12-23T20:15Z", rules=CODEX_RULES,
+    job = dict(folder=SLUG, status="pending", created=CREATED, rules=CODEX_RULES,
                items=[{k: v for k, v in it.items() if k != "motion"} for it in items])
     out = {"codex_job.json": job, "blocks.json": blocks, "reels.json": reels, "queue_items.json": items,
-           "publish.json": dict(slug=SLUG, channel="hikayat", channel_id="UC7owFa1Z0P8vv5tSzhRYfPw", reels_only=True, topic="فوائد قصيرة", series="فوائد قصيرة", playlistNew=PLAYLIST, reels=pub)}
+           "publish.json": dict(slug=SLUG, channel="hikayat", channel_id="UC7owFa1Z0P8vv5tSzhRYfPw", reels_only=True, topic=TOPIC, series=TOPIC, playlistNew=PLAYLIST, reels=pub)}
     for name, data in out.items():
         (HERE / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (HERE / "script.md").write_text("\n".join(script) + "\n", encoding="utf-8")
