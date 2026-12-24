@@ -1,0 +1,561 @@
+{
+ "d01a": [
+  {
+   "file": "wind_7.ogg",
+   "loop": true,
+   "db": -21
+  },
+  {
+   "file": "debris_1.ogg",
+   "at": 1.5,
+   "db": -15,
+   "dur": 2,
+   "skip": 1.0
+  }
+ ],
+ "d01b": [
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -20
+  },
+  {
+   "file": "horsesnort_1.ogg",
+   "at": 0.1,
+   "db": -13,
+   "dur": 1.5,
+   "skip": 0.18
+  },
+  {
+   "file": "heartbeat_1.ogg",
+   "at": 0.2,
+   "db": -13,
+   "dur": 3,
+   "skip": 0.0
+  }
+ ],
+ "d01c": [
+  {
+   "file": "birds_1.ogg",
+   "loop": true,
+   "db": -24
+  },
+  {
+   "file": "boom_5.ogg",
+   "at": 0,
+   "db": -13,
+   "dur": 3,
+   "skip": 0.75
+  }
+ ],
+ "d01d": [
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -13
+  },
+  {
+   "file": "eagle_1.ogg",
+   "at": 0.5,
+   "db": -15,
+   "dur": 2,
+   "skip": 0.0
+  }
+ ],
+ "d01e": [
+  {
+   "file": "marching_1.ogg",
+   "at": 0,
+   "db": -10,
+   "dur": 4,
+   "skip": 0.32
+  },
+  {
+   "file": "rumble_1.ogg",
+   "at": 0,
+   "db": -10,
+   "dur": 4,
+   "skip": 0.35
+  }
+ ],
+ "d01f": [
+  {
+   "file": "hooves_3.ogg",
+   "at": 0,
+   "db": -6,
+   "dur": 3,
+   "skip": 0.35
+  },
+  {
+   "file": "rumble_2.ogg",
+   "at": 0,
+   "db": -9,
+   "dur": 3,
+   "skip": 0.7
+  },
+  {
+   "file": "horses_10.ogg",
+   "at": 0.4,
+   "db": -11,
+   "dur": 1.5,
+   "skip": 0.32
+  }
+ ],
+ "d01g": [
+  {
+   "file": "shield_1.ogg",
+   "at": 0.05,
+   "db": -7,
+   "dur": 1.2,
+   "skip": 0.0
+  },
+  {
+   "file": "arrowhit_1.ogg",
+   "at": 0.5,
+   "db": -9,
+   "dur": 1,
+   "skip": 0.0
+  },
+  {
+   "file": "arrowhit_2.ogg",
+   "at": 1.0,
+   "db": -10,
+   "dur": 1,
+   "skip": 0.3
+  },
+  {
+   "file": "crowd_1.ogg",
+   "at": 0,
+   "db": -14,
+   "dur": 3,
+   "skip": 2.0
+  }
+ ],
+ "d01h": [
+  {
+   "file": "wind_7.ogg",
+   "loop": true,
+   "db": -24
+  },
+  {
+   "file": "murmur_1.ogg",
+   "at": 0,
+   "db": -24,
+   "dur": 3,
+   "skip": 0.0
+  }
+ ],
+ "d01i": [
+  {
+   "file": "cloth_1.ogg",
+   "at": 0,
+   "db": -10,
+   "dur": 1.2,
+   "skip": 0.0
+  },
+  {
+   "file": "woodhit_1.ogg",
+   "at": 0.5,
+   "db": -10,
+   "dur": 1,
+   "skip": 0.01
+  }
+ ],
+ "d01j": [
+  {
+   "file": "wind_4.ogg",
+   "loop": true,
+   "db": -15
+  },
+  {
+   "file": "arrows_4.ogg",
+   "at": 0.05,
+   "db": -11,
+   "dur": 1.2,
+   "skip": 0.1
+  }
+ ],
+ "d01k": [
+  {
+   "file": "murmur_2.ogg",
+   "at": 0,
+   "db": -13,
+   "dur": 3,
+   "skip": 1.5
+  },
+  {
+   "file": "cloth_2.ogg",
+   "at": 0.2,
+   "db": -15,
+   "dur": 1.2,
+   "skip": 0.0
+  }
+ ],
+ "d01l": [
+  {
+   "file": "hooves_4.ogg",
+   "at": 0,
+   "db": -8,
+   "dur": 3,
+   "skip": 0.07
+  },
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -21
+  }
+ ],
+ "d01m": [
+  {
+   "file": "hooves_3.ogg",
+   "at": 0,
+   "db": -8,
+   "dur": 2.5,
+   "skip": 0.35
+  },
+  {
+   "file": "armor_1.ogg",
+   "at": 0.1,
+   "db": -11,
+   "dur": 2,
+   "skip": 0.04
+  },
+  {
+   "file": "footsteps_10.ogg",
+   "at": 0,
+   "db": -11,
+   "dur": 2.5,
+   "skip": 0.0
+  }
+ ],
+ "d01n": [
+  {
+   "file": "shield_2.ogg",
+   "at": 0,
+   "db": -7,
+   "dur": 1.2,
+   "skip": 0.23
+  },
+  {
+   "file": "boom_1.ogg",
+   "at": 0.05,
+   "db": -9,
+   "dur": 2.5,
+   "skip": 0.0
+  }
+ ],
+ "d01o": [
+  {
+   "file": "hooves_2.ogg",
+   "at": 0,
+   "db": -8,
+   "dur": 3,
+   "skip": 0.62
+  },
+  {
+   "file": "boom_2.ogg",
+   "at": 0,
+   "db": -8,
+   "dur": 2.5,
+   "skip": 0.0
+  },
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -20
+  }
+ ],
+ "d01p": [
+  {
+   "file": "night_1.ogg",
+   "loop": true,
+   "db": -21
+  },
+  {
+   "file": "fire_4.ogg",
+   "loop": true,
+   "db": -24
+  }
+ ],
+ "d01q": [
+  {
+   "file": "wind_7.ogg",
+   "loop": true,
+   "db": -17
+  },
+  {
+   "file": "eagle_2.ogg",
+   "at": 0.8,
+   "db": -16,
+   "dur": 2,
+   "skip": 0.05
+  },
+  {
+   "file": "horsesnort_1.ogg",
+   "at": 0.2,
+   "db": -17,
+   "dur": 1.5,
+   "skip": 0.18
+  }
+ ],
+ "d02a": [
+  {
+   "file": "collapse_1.ogg",
+   "at": 0,
+   "db": -7,
+   "dur": 2.5,
+   "skip": 0.93
+  },
+  {
+   "file": "boom_1.ogg",
+   "at": 0,
+   "db": -7,
+   "dur": 2.5,
+   "skip": 0.0
+  },
+  {
+   "file": "horses_10.ogg",
+   "at": 0.3,
+   "db": -10,
+   "dur": 1.8,
+   "skip": 0.32
+  }
+ ],
+ "d02b": [
+  {
+   "file": "camels_1.ogg",
+   "at": 0,
+   "db": -10,
+   "dur": 3,
+   "skip": 0.1
+  },
+  {
+   "file": "footsteps_1.ogg",
+   "at": 0,
+   "db": -14,
+   "dur": 4,
+   "skip": 0.0
+  }
+ ],
+ "d02c": [
+  {
+   "file": "hooves_3.ogg",
+   "at": 0,
+   "db": -6,
+   "dur": 4,
+   "skip": 0.35
+  },
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -21
+  }
+ ],
+ "d02d": [
+  {
+   "file": "fire_4.ogg",
+   "loop": true,
+   "db": -17
+  },
+  {
+   "file": "hooves_6.ogg",
+   "at": 0,
+   "db": -9,
+   "dur": 3,
+   "skip": 3.86
+  },
+  {
+   "file": "dogs_1.ogg",
+   "at": 0.4,
+   "db": -19,
+   "dur": 2,
+   "skip": 0.36
+  }
+ ],
+ "d02e": [
+  {
+   "file": "sea_1.ogg",
+   "loop": true,
+   "db": -17
+  },
+  {
+   "file": "wind_7.ogg",
+   "loop": true,
+   "db": -22
+  }
+ ],
+ "d02f": [
+  {
+   "file": "night_1.ogg",
+   "loop": true,
+   "db": -21
+  },
+  {
+   "file": "footsteps_1.ogg",
+   "at": 0,
+   "db": -10,
+   "dur": 3,
+   "skip": 0.0
+  },
+  {
+   "file": "horsesnort_1.ogg",
+   "at": 1.0,
+   "db": -13,
+   "dur": 1.5,
+   "skip": 0.18
+  }
+ ],
+ "d02g": [
+  {
+   "file": "bodyfall_1.ogg",
+   "at": 0,
+   "db": -8,
+   "dur": 1.5,
+   "skip": 0.26
+  },
+  {
+   "file": "horses_12.ogg",
+   "at": 0.2,
+   "db": -11,
+   "dur": 1.5,
+   "skip": 0.3
+  },
+  {
+   "file": "debris_1.ogg",
+   "at": 0.4,
+   "db": -14,
+   "dur": 2,
+   "skip": 1.0
+  }
+ ],
+ "d02h": [
+  {
+   "file": "horses_2.ogg",
+   "at": 0,
+   "db": -7,
+   "dur": 4,
+   "skip": 3.92
+  },
+  {
+   "file": "wind_4.ogg",
+   "at": 0,
+   "db": -15,
+   "dur": 4,
+   "skip": 0.0
+  }
+ ],
+ "d02i": [
+  {
+   "file": "impact_1.ogg",
+   "at": 0,
+   "db": -6,
+   "dur": 1.5,
+   "skip": 0.0
+  },
+  {
+   "file": "collapse_1.ogg",
+   "at": 0.1,
+   "db": -8,
+   "dur": 2.5,
+   "skip": 0.93
+  },
+  {
+   "file": "rumble_1.ogg",
+   "at": 0,
+   "db": -9,
+   "dur": 3,
+   "skip": 0.35
+  }
+ ],
+ "d02j": [
+  {
+   "file": "boom_5.ogg",
+   "at": 0,
+   "db": -8,
+   "dur": 3,
+   "skip": 0.75
+  },
+  {
+   "file": "wind_4.ogg",
+   "at": 0,
+   "db": -13,
+   "dur": 4,
+   "skip": 0.0
+  }
+ ],
+ "d02k": [
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -20
+  },
+  {
+   "file": "leather_10.ogg",
+   "at": 0.3,
+   "db": -11,
+   "dur": 1.5,
+   "skip": 0.44
+  },
+  {
+   "file": "heartbeat_1.ogg",
+   "at": 0,
+   "db": -14,
+   "dur": 3,
+   "skip": 0.0
+  }
+ ],
+ "d02l": [
+  {
+   "file": "horses_4.ogg",
+   "at": 0,
+   "db": -10,
+   "dur": 1.8,
+   "skip": 5.04
+  },
+  {
+   "file": "hooves_7.ogg",
+   "at": 0.5,
+   "db": -12,
+   "dur": 3,
+   "skip": 3.13
+  },
+  {
+   "file": "wind_1.ogg",
+   "loop": true,
+   "db": -20
+  }
+ ],
+ "d02m": [
+  {
+   "file": "sea_1.ogg",
+   "loop": true,
+   "db": -20
+  },
+  {
+   "file": "wind_7.ogg",
+   "loop": true,
+   "db": -19
+  },
+  {
+   "file": "horsesnort_1.ogg",
+   "at": 0.3,
+   "db": -15,
+   "dur": 1.5,
+   "skip": 0.18
+  }
+ ],
+ "d02n": [
+  {
+   "file": "birds_1.ogg",
+   "loop": true,
+   "db": -24
+  },
+  {
+   "file": "footsteps_1.ogg",
+   "at": 0,
+   "db": -13,
+   "dur": 4,
+   "skip": 0.0
+  }
+ ]
+}
