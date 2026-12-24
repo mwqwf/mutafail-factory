@@ -1,5 +1,5 @@
 {
- "slug": "ajaib",
+ "slug": "ajaib2",
  "film": {
   "id": null,
   "title": "",
@@ -7,23 +7,23 @@
  },
  "reels": [
   {
-   "id": "CzAK2X9yTwQ",
-   "title": "غرق في البحر… ثم سلّم الأمانة بعد أيام",
-   "file": "a01.mp4",
+   "id": "CZgmTiQ2VzA",
+   "title": "ذئب تكلّم! وما قاله أعجب من كلامه",
+   "file": "b01.mp4",
    "privacyStatus": "private",
    "publishAt": null
   },
   {
-   "id": "YixR2AoFIuI",
-   "title": "خيّاط فقير هدّد أميراً بالأذان… فارتعب!",
-   "file": "a02.mp4",
+   "id": "NByfR1HKiqc",
+   "title": "فُتح الحصن على يده… ثم رفض أن يقول اسمه!",
+   "file": "b02.mp4",
    "privacyStatus": "private",
    "publishAt": null
   },
   {
-   "id": "wraKZx_oh_A",
-   "title": "نجا من الغرق… فخرج له أسد! ماذا قال له؟",
-   "file": "a03.mp4",
+   "id": "Co7M2mP4Y08",
+   "title": "سفن حربية أبحرت فوق اليابسة! كيف فعلها الفاتح؟",
+   "file": "b03.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
