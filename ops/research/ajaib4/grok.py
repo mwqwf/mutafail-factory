@@ -42,7 +42,7 @@ g.P = {
  "d02f": f"slow follow from behind; the man walks bent and careful away from the tent toward the waiting mare, the tip of the long spear drags a thin line in the sand; {BACK}",
  "d02g": "dust settles, the hand pushes down hard into the sand and the fingers grip it, grains slide between them, the sleeve moves in the wind; the mare far behind shakes her head and stays standing; no head and no face enters the frame",
  "d02h": f"intense; the mane and the red cloak fly in the wind, the rider leans lower and urges the mare faster toward the bright horizon, ground rushing past; {HORSE}; {BACK}",
- "d02i": "the buried front legs stay fixed in the ground, hidden from the knees down the whole time and never come out; the plates of dry crust around them crack, tilt and settle, dust bursts and drifts in the light, the chest breathes; no hoof appears, no blood",
+ "d02i": f"sudden; the ground breaks under the front of the mare, plates of dry crust jump and fall, a great burst of dust shoots up and drifts, the mare's front stays low and hidden behind her own body, her hind legs step and brace, the rider leans back and holds on, the cracks run toward the camera; unhurt; {BACK}",
  "d02j": f"awe-inspiring slow tilt up; the column of pale dust keeps pouring out of the ground and climbs higher and higher into the blue sky like smoke, the man and his mare stay still below; {BACK}",
  "d02k": "slow push-in; the small rolled leather is laid in the open palm and the fingers slowly close around it, wind stirs the sleeve, the leather stays blank",
  "d02l": f"slow push-in from behind; the rider keeps one arm stretched out, the distant horsemen turn around and ride away into the dust; {HORSE}; {BACK}",

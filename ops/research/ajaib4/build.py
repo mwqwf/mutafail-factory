@@ -78,14 +78,14 @@ REELS = [
           ("فَلَمَّا اقْتَرَبَ| عَثَرَتْ فَرَسُهُ،| فَسَقَطَ!", ["c", "g"]),
           ("لَكِنَّهُ رَكِبَ| وَعَادَ يُطَارِدُ!", ["h"]),
           (f"وَسَمِعَ قِرَاءَةَ النَّبِيِّ {NABI}،| وَهُوَ مَاضٍ| لَا يَلْتَفِتُ!", ["e"]),
-          ("وَفَجْأَةً| غَاصَتْ يَدَا الفَرَسِ| إِلَى الرُّكْبَتَيْنِ!", ["i"]),
+          ("وَفَجْأَةً| غَاصَتْ يَدَا الفَرَسِ| إِلَى الرُّكْبَتَيْنِ!", ["i", "a"]),
           ("وَلَمَّا أَخْرَجَتْهُمَا| ارْتَفَعَ مِنْ مَكَانِهِمَا غُبَارٌ| كَالدُّخَانِ فِي السَّمَاءِ!", ["j"]),
           ("فَأَدْرَكَ الحَقِيقَةَ!| وَجَاءَ يَطْلُبُ| كِتَابَ أَمَانٍ لِنَفْسِهِ!", ["k"]),
           ("ثُمَّ رَجَعَ يَصْرِفُ عَنْهُ| كُلَّ مَنْ يَتْبَعُهُ!", ["l"]),
           ("كَانَ أَوَّلَ النَّهَارِ يُطَارِدُهُ،| وَفِي آخِرِهِ| صَارَ يَحْرُسُهُ!", ["h", "m"]),
           ("إِنَّهُ سُرَاقَةُ بْنُ مَالِكٍ رَضِيَ اللهُ عَنْهُ.| فَاتَتْهُ مِئَةُ نَاقَةٍ،| وَرَبِحَ الإِسْلَامَ!", ["n", "b"])],
   images=dict(
-   a=(f"Mind-bending moment, very low side view close to the ground: a bay mare has suddenly dropped at the front as if the solid desert floor swallowed her. Her chest is only a hand's width above the ground, her back slopes steeply down toward the front, her hindquarters stay high on two straight hind legs. Both front legs plunge straight down into a ring of broken, tilted plates of dry cracked earth and disappear: only the short upper part of each front leg is visible, everything from the knees down is hidden underground, no front hoof is visible anywhere. {SURAQA}, in the saddle, thrown forward and gripping the mane, seen from behind. Deep cracks run out across the hard flat ground, dust bursts upward, burning sun behind; the mare is calm and unhurt.", "grok"),
+   a=("Empty stage before a miracle, camera twenty centimetres above the ground: a vast perfectly flat desert floor of hard dry cracked earth, large clear plates in the near foreground, running to a low far horizon placed at the middle of the frame, dark mountains far away, huge golden sky with a low burning sun on the right, long light across the cracks. The ground is completely empty: no animal, no person, no hole, no mound, no plant.", "grok"),
    b=("Overwhelming view: one hundred magnificent camels filling a golden valley from side to side, dust and low sun between them, one path open through their middle, no person.", "grok"),
    c=(f"Breathtaking speed shot from directly behind and very low: {SURAQA}, galloping his bay mare across an open desert plain, sand exploding from the hooves toward the camera, long spear held low, mountains ahead.", "grok"),
    d=("Night outside a town of plain mudbrick and stone houses in a rocky valley: many horsemen with burning torches and wide cloaks, all seen from directly behind, spreading out in every direction into the dark mountains.", "grok"),
@@ -93,7 +93,7 @@ REELS = [
    f=(f"Suspense at dusk: {SURAQA}, on foot, slipping out behind a black goat-hair tent, holding a long spear low so that its tip almost touches the sand, a saddled bay mare waiting behind a small hill.", "grok"),
    g=("Just after a fall, extreme low close view at sand level: one strong man's hand and the wide rust-red sleeve of his cloak pressed flat into the sand in the near foreground, fingers spread, dust still drifting around it, the rest of the man is outside the frame, no head and no face; a few steps behind, softly out of focus, his bay mare stands unhurt with loose reins against a golden sky.", "grok"),
    h=(f"Close dynamic view from directly behind the shoulder of {SURAQA}, bent forward over the flying mane of his bay mare at full gallop, wind tearing at his cloak, empty shining horizon ahead.", "grok"),
-   i=("Extreme close view at ground level of the chest and upper front legs of a bay mare whose legs are buried in the desert floor like two posts set in the ground: the surface of the dry rock-hard cracked earth reaches exactly to her knees, thick broken plates of crust are pushed up in a ring around each leg, and below that line there is only solid ground. No hoof, no fetlock and no lower leg is visible anywhere. Her chest hangs low just above the cracks, grains of dust jump in the sunlight, no blood, no wound, no person.", "grok"),
+   i=(f"Seen from directly behind and a little above: {SURAQA}, riding his bay mare at the instant the hard ground gives way under her front half. Near the camera her rump, tail and two straight hind legs stand high and complete; beyond them her front half has dropped low, so her neck and mane are far below the level of her rump, and her front legs are completely hidden from view by her own body and by a ring of broken tilted plates of dry earth. Around her front a great burst of dust and flying crust shoots up, deep cracks race across the flat ground toward the camera. The rider leans far back in the saddle with his head straight ahead. The mare is calm and unhurt.", "grok"),
    j=(f"Awe: a gigantic straight column of pale dust like smoke rising from two holes in the hard desert floor high into a clear blue sky, {SURAQA}, standing tiny in front of it beside his bay mare, looking up.", "grok"),
    k=("Close view of a dusty man's open palm receiving a small blank rolled piece of brown leather tied with a thin cord, no writing on it, strong sunlight, empty desert behind, faces out of frame.", "grok"),
    l=(f"Heroic: {SURAQA}, on his bay mare in the middle of a narrow mountain pass, one arm stretched out to the side to block the way, a group of distant riders in wide cloaks turning their horses around and leaving, their faces hidden by dust and distance.", "grok"),
@@ -116,10 +116,10 @@ q.CODEX_RULES = "\n".join([
     f"أمر واحد كامل لريلين عموديين: {_N} صورة، ولا بطاقات ولا مصغّرات فيه، فالكتابة تُركَّب في المصنع.",
     "المستوى المطلوب أعلى من كل ما سبق: لقطة من فيلم ملحمي ضخم الميزانية. مقياس هائل يظهر بمقارنة الإنسان الصغير بالجبل العملاق أو الجيش، وضوء واحد قوي الاتجاه، وعمق بطبقات (قريب ومتوسط وبعيد)، وغبار في الضوء، وتباين واضح على شاشة هاتف صغيرة.",
     "كل صورة عمودية 9:16 تملأ الإطار بلا حواف. ولّدها بالمقاس الأصلي للأداة 941×1672 (أو أقرب مقاس 9:16 تتيحه) واحفظها بلا تكبير في مسار deliver، ولا تكتب في images/: المصنع يكبّرها ×2.",
-    "الصورتان d01a وd02a هما أول ما يراه المشاهد في الثانية الأولى، وهما أهم صورتين. ولّد لكل منهما أربع نسخ على الأقل واحفظ الأقوى. d01a: جبل واحد هائل يملأ أعلى الإطار والقائد صغير أمامه. d02a: قائمتا الفرس الأماميتان داخل الأرض اليابسة المتشققة إلى الركبتين، يُفهم ذلك من أول نظرة.",
+    "الصورتان d01a وd02a هما أول ما يراه المشاهد في الثانية الأولى، وهما أهم صورتين. ولّد لكل منهما أربع نسخ على الأقل واحفظ الأقوى. d01a: جبل واحد هائل يملأ أعلى الإطار والقائد صغير أمامه. d02a: أرض يابسة متشققة خالية.",
     "⛔ لا يظهر في أي صورة من d02 النبي ﷺ ولا أبو بكر رضي الله عنه ولا من يُظن أنه أحدهما: لا شخص ولا ظل ولا راكب بعيد في d02e، بل طريق خالٍ وآثار إبل وضوء.",
     "الفارس في d02 واحد في كل صوره: عباءة حمراء صدئة وعمامة بنية داكنة، وفرس كميت (بنية وعرفها أسود) سليمة هادئة بلا ألم ولا جرح، بأربع قوائم صحيحة التشريح.",
-    "d02a وd02i: إن بقي الحافر ظاهراً بعد محاولتين فلا تعد التوليد من الصفر، بل عدّل أفضل نسخة بأداة تعديل الصورة نفسها: غطِّ أسفل القائمتين الأماميتين كله من الركبة بألواح تراب يابس مكسورة ومائلة حتى لا يظهر حافر ولا رسغ، واترك باقي الصورة كما هو. المقبول: قائمتان تختفيان في الأرض عند الركبة.",
+    "d02a أرض خالية تماماً، وd02a_horse فرس من الأمام من الصدر إلى الحوافر على خلفية خضراء صافية (0,255,0): المصنع يركّب الثانية على الأولى ويغوص بالقائمتين برمجياً، فلا تحاول رسم الغوص فيهما. القائمتان كاملتان بركبتيهما وحوافرهما، ولا أرض ولا ظل تحتهما. وd02i من خلف الفارس تماماً: القائمتان الأماميتان محجوبتان بجسم الفرس والغبار فلا يلزم إظهارهما.",
     "الجبل واحد في d01a وd01b وd01m وd01n وd01q: كتلة صخرية داكنة منفردة بقمة حادة مائلة إلى اليمين. والقائد واحد: عباءة خضراء داكنة وعمامة بيضاء وحصان أسود.",
     "لا وجه لأي مسلم: من الظهر تماماً والرأس مستقيم إلى الأمام فلا يظهر خد ولا لحية من الجانب، أو اليد وحدها والوجه خارج الإطار. وجنود الفرس وجوههم مغطاة بزرد الخوذة. ولا امرأة ولا ما يوهمها. الرجل يُعرف من ظهره بعمامة ملفوفة تظهر الأذنين والعنق، لا بقماش منسدل.",
     "في d01h وd01k لا يظهر أي شخص في صدر المسجد ولا على منبر ولا ظله: ضوء قوي يملأ الصدر. وصورة اليد d01i يد وعصا وكمّ مرقوع فقط.",
@@ -141,6 +141,25 @@ SHOUT_DIRECTOR = (
     "Pace: 'ya Saariya' long and carrying, a very short breath, then 'al-jabal' strong and decisive.\n"
     "Language: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud.")
 SHOUT_VOICES = ["Orus", "Algenib", "Alnilam", "Fenrir"]
+
+
+HORSE_LAYER = (
+    "Cut-out element for film compositing: the front of a healthy bay mare seen exactly from the front at the height of her knees, from the lower neck and broad chest down: "
+    "two complete straight front legs, a little apart, with clear knees, cannon bones, fetlocks and dark hooves standing level side by side, black lower legs, natural correct anatomy, crisp hair detail. "
+    "The chest fills the upper half of the frame and touches the top edge; both whole legs are inside the frame and the hooves stand at ninety percent of its height; hind legs, belly, tack and head are not visible. "
+    "Warm low sunlight from the right side. The whole background is one perfectly flat uniform pure chroma green, RGB 0 255 0: no ground, no shadow, no dust, no gradient, no green light on the horse. "
+    "Vertical 9:16, photoreal, sharp from edge to edge. No person, no text, no blood, no wound.")
+
+
+def horse_layer():
+    """يضيف طبقة الفرس الخضراء إلى أمر الصور: ليست صورة في الريل، بل عنصر يركّبه sink.py على أرض d02a."""
+    path = HERE / "codex_job.json"
+    job = json.loads(path.read_text(encoding="utf-8"))
+    item = json.loads(json.dumps(next(i for i in job["items"] if "d02a" in i["file"]), ensure_ascii=False).replace("d02a", "d02a_horse"))
+    item["prompt"] = HORSE_LAYER
+    item["accept"]["must_show"] = "two complete front legs with knees and hooves on a flat pure green background"
+    job["items"].append(item)
+    path.write_text(json.dumps(job, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def finish():
@@ -168,3 +187,4 @@ def finish():
 if __name__ == "__main__":
     q.main()
     finish()
+    horse_layer()
