@@ -664,7 +664,7 @@
  },
  {
   "file": "images/d02a.jpg",
-  "prompt": "Mind-bending moment, low angle: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, in the saddle leaning back in shock, his bay mare standing with both forelegs swallowed up to the knees by completely dry cracked hard desert ground, deep cracks spreading out around them, dust bursting upward, burning sun behind; the mare is calm and unhurt. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Mind-bending moment, very low side view close to the ground: a bay mare has suddenly dropped at the front as if the solid desert floor swallowed her. Her chest is only a hand's width above the ground, her back slopes steeply down toward the front, her hindquarters stay high on two straight hind legs. Both front legs plunge straight down into a ring of broken, tilted plates of dry cracked earth and disappear: only the short upper part of each front leg is visible, everything from the knees down is hidden underground, no front hoof is visible anywhere. a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, in the saddle, thrown forward and gripping the mane, seen from behind. Deep cracks run out across the hard flat ground, dust bursts upward, burning sun behind; the mare is calm and unhurt. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -898,7 +898,7 @@
  },
  {
   "file": "images/d02g.jpg",
-  "prompt": "Just after the fall: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, on one knee on the sand, one hand on the ground, dust cloud around him, his bay mare standing unhurt a few steps ahead with loose reins. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Just after a fall, extreme low close view at sand level: one strong man's hand and the wide rust-red sleeve of his cloak pressed flat into the sand in the near foreground, fingers spread, dust still drifting around it, the rest of the man is outside the frame, no head and no face; a few steps behind, softly out of focus, his bay mare stands unhurt with loose reins against a golden sky. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -910,7 +910,7 @@
   "deliver": "raw/d02g.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Just after the fall: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_show": "Just after a fall",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
@@ -976,7 +976,7 @@
  },
  {
   "file": "images/d02i.jpg",
-  "prompt": "Extreme close low view of the two forelegs of a bay mare sinking into dry cracked rock-hard ground up to the knees, the hard crust breaking like plates around them, grains of dust jumping, no blood, no wound, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Extreme close view at ground level of the chest and upper front legs of a bay mare whose legs are buried in the desert floor like two posts set in the ground: the surface of the dry rock-hard cracked earth reaches exactly to her knees, thick broken plates of crust are pushed up in a ring around each leg, and below that line there is only solid ground. No hoof, no fetlock and no lower leg is visible anywhere. Her chest hangs low just above the cracks, grains of dust jump in the sunlight, no blood, no wound, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -988,7 +988,7 @@
   "deliver": "raw/d02i.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Extreme close low view of the two forelegs of a bay mare sinking into dry cracked rock-hard ground up to the knees",
+   "must_show": "Extreme close view at ground level of the chest and upper front legs of a bay mare whose legs are buried in the desert floor like two posts set in the ground: the surface of the dry rock-hard cracked earth reaches exactly to her knees",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
