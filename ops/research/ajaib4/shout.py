@@ -11,9 +11,9 @@ from pathlib import Path
 TRIM = "silenceremove=start_periods=1:start_threshold=-40dB"
 # (المرشّح، طول الذيل بالثواني)
 SHOTS = {
-    "d01_1": ("highpass=f=110,aecho=0.9:0.7:260|520|860:0.34|0.2|0.1", 0.9),
-    "d01_8": ("highpass=f=140,aecho=0.9:0.75:310|640|1050:0.42|0.26|0.14", 1.2),
-    "d01_12": ("highpass=f=220,lowpass=f=3400,aecho=0.85:0.7:380|760|1240:0.5|0.34|0.2,volume=-2dB", 1.4),
+    "d01_1": ("highpass=f=110,aecho=0.9:0.7:260|520|860:0.34|0.2|0.1", 0.15),
+    "d01_8": ("highpass=f=140,aecho=0.9:0.75:310|640|1050:0.42|0.26|0.14", 0.3),
+    "d01_12": ("highpass=f=220,lowpass=f=3400,aecho=0.85:0.7:380|760|1240:0.5|0.34|0.2,volume=-2dB", 0.4),
 }
 
 
