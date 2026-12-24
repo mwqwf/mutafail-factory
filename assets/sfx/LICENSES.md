@@ -412,3 +412,11 @@
 | wings_1.ogg | wings | 3.8 | pigeons flying wings noise.wav | 5ro4 | https://freesound.org/people/5ro4/sounds/701283/ | CC0 1.0 Universal (Public Domain Dedication) |
 | wings_2.ogg | wings | 4.2 | pigeons_fly away_ wing flaps_CsG | csaszi | https://freesound.org/people/csaszi/sounds/528250/ | CC0 1.0 Universal (Public Domain Dedication) |
 | wings_3.ogg | wings | 5.6 | Pigeons flying | mcmikai | https://freesound.org/people/mcmikai/sounds/532180/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolf_1.ogg | wolf | 19.5 | Imitation of wolf growls | Ovkovko | https://freesound.org/people/Ovkovko/sounds/826786/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolf_2.ogg | wolf | 17.1 | Beast growl | Tesseract31246 | https://freesound.org/people/Tesseract31246/sounds/796440/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolf_3.ogg | wolf | 24.4 | Supermarket Dog | qubodup | https://freesound.org/people/qubodup/sounds/183992/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolfhowl_1.ogg | wolfhowl | 4.8 | wolf 2.wav | genel | https://freesound.org/people/genel/sounds/399186/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wolfhowl_2.ogg | wolfhowl | 24.7 | howl.wav | taure | https://freesound.org/people/taure/sounds/369589/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sheep_1.ogg | sheep | 1.8 | bah bala oveja/baa bleat sheep.WAV | SergioJbs | https://freesound.org/people/SergioJbs/sounds/669872/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sheep_2.ogg | sheep | 30.0 | sheep bleat outdoors | Yuval | https://freesound.org/people/Yuval/sounds/210511/ | CC0 1.0 Universal (Public Domain Dedication) |
+| sheep_3.ogg | sheep | 6.9 | Sheep | TomoMugen | https://freesound.org/people/TomoMugen/sounds/751090/ | CC0 1.0 Universal (Public Domain Dedication) |

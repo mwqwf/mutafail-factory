@@ -7424,6 +7424,87 @@
    ]
   ]
  },
+ "sheep_1.ogg": {
+  "expected": 0.71,
+  "female": 0.0,
+  "music": 0.04,
+  "top": [
+   [
+    "Goat",
+    0.71
+   ],
+   [
+    "Animal",
+    0.56
+   ],
+   [
+    "Livestock, farm animals, working animals",
+    0.4
+   ],
+   [
+    "Sheep",
+    0.3
+   ],
+   [
+    "Bleat",
+    0.28
+   ]
+  ]
+ },
+ "sheep_2.ogg": {
+  "expected": 0.72,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Sheep",
+    0.72
+   ],
+   [
+    "Bleat",
+    0.58
+   ],
+   [
+    "Animal",
+    0.44
+   ],
+   [
+    "Goat",
+    0.43
+   ],
+   [
+    "Livestock, farm animals, working animals",
+    0.35
+   ]
+  ]
+ },
+ "sheep_3.ogg": {
+  "expected": 0.66,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Sheep",
+    0.66
+   ],
+   [
+    "Animal",
+    0.65
+   ],
+   [
+    "Bleat",
+    0.47
+   ],
+   [
+    "Goat",
+    0.4
+   ],
+   [
+    "Livestock, farm animals, working animals",
+    0.39
+   ]
+  ]
+ },
  "shield_1.ogg": {
   "expected": 0.87,
   "female": 0.0,
@@ -10661,6 +10742,141 @@
    [
     "Bird vocalization, bird call, bird song",
     0.18
+   ]
+  ]
+ },
+ "wolf_1.ogg": {
+  "expected": 0.74,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Animal",
+    0.74
+   ],
+   [
+    "Dog",
+    0.72
+   ],
+   [
+    "Roar",
+    0.59
+   ],
+   [
+    "Domestic animals, pets",
+    0.48
+   ],
+   [
+    "Growling",
+    0.37
+   ]
+  ]
+ },
+ "wolf_2.ogg": {
+  "expected": 0.84,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Dog",
+    0.84
+   ],
+   [
+    "Animal",
+    0.82
+   ],
+   [
+    "Domestic animals, pets",
+    0.75
+   ],
+   [
+    "Growling",
+    0.42
+   ],
+   [
+    "Canidae, dogs, wolves",
+    0.29
+   ]
+  ]
+ },
+ "wolf_3.ogg": {
+  "expected": 0.77,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Animal",
+    0.77
+   ],
+   [
+    "Dog",
+    0.77
+   ],
+   [
+    "Domestic animals, pets",
+    0.72
+   ],
+   [
+    "Bark",
+    0.54
+   ],
+   [
+    "Bow-wow",
+    0.5
+   ]
+  ]
+ },
+ "wolfhowl_1.ogg": {
+  "expected": 0.84,
+  "female": 0.0,
+  "music": 0.02,
+  "top": [
+   [
+    "Howl",
+    0.84
+   ],
+   [
+    "Animal",
+    0.8
+   ],
+   [
+    "Dog",
+    0.75
+   ],
+   [
+    "Domestic animals, pets",
+    0.64
+   ],
+   [
+    "Canidae, dogs, wolves",
+    0.41
+   ]
+  ]
+ },
+ "wolfhowl_2.ogg": {
+  "expected": 0.69,
+  "female": 0.01,
+  "music": 0.13,
+  "top": [
+   [
+    "Howl",
+    0.69
+   ],
+   [
+    "Animal",
+    0.66
+   ],
+   [
+    "Domestic animals, pets",
+    0.6
+   ],
+   [
+    "Dog",
+    0.6
+   ],
+   [
+    "Canidae, dogs, wolves",
+    0.37
    ]
   ]
  },

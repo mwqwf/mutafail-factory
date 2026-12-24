@@ -2520,6 +2520,62 @@
    "file": "wings_3.ogg",
    "start": 0,
    "dur": 5.6
+  },
+  {
+   "id": 826786,
+   "category": "wolf",
+   "file": "wolf_1.ogg",
+   "start": 0,
+   "dur": 19.5
+  },
+  {
+   "id": 796440,
+   "category": "wolf",
+   "file": "wolf_2.ogg",
+   "start": 0,
+   "dur": 17.1
+  },
+  {
+   "id": 183992,
+   "category": "wolf",
+   "file": "wolf_3.ogg",
+   "start": 0,
+   "dur": 24.4
+  },
+  {
+   "id": 399186,
+   "category": "wolfhowl",
+   "file": "wolfhowl_1.ogg",
+   "start": 0,
+   "dur": 4.8
+  },
+  {
+   "id": 369589,
+   "category": "wolfhowl",
+   "file": "wolfhowl_2.ogg",
+   "start": 0,
+   "dur": 24.7
+  },
+  {
+   "id": 669872,
+   "category": "sheep",
+   "file": "sheep_1.ogg",
+   "start": 0,
+   "dur": 1.8
+  },
+  {
+   "id": 210511,
+   "category": "sheep",
+   "file": "sheep_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 751090,
+   "category": "sheep",
+   "file": "sheep_3.ogg",
+   "start": 0,
+   "dur": 6.9
   }
  ]
 }

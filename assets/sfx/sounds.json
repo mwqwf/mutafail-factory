@@ -1315,6 +1315,30 @@
   },
   "wings_3.ogg": {
    "sound": "رفرفة_طائر"
+  },
+  "wolf_1.ogg": {
+   "sound": "زمجرة_ذئب"
+  },
+  "wolf_2.ogg": {
+   "sound": "زمجرة_ذئب"
+  },
+  "wolf_3.ogg": {
+   "sound": "زمجرة_ذئب"
+  },
+  "wolfhowl_1.ogg": {
+   "sound": "عواء_ذئب"
+  },
+  "wolfhowl_2.ogg": {
+   "sound": "عواء_ذئب"
+  },
+  "sheep_1.ogg": {
+   "sound": "ثغاء_غنم"
+  },
+  "sheep_2.ogg": {
+   "sound": "ثغاء_غنم"
+  },
+  "sheep_3.ogg": {
+   "sound": "ثغاء_غنم"
   }
  }
 }
