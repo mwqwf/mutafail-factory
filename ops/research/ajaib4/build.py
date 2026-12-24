@@ -85,7 +85,7 @@ REELS = [
           ("كَانَ أَوَّلَ النَّهَارِ يُطَارِدُهُ،| وَفِي آخِرِهِ| صَارَ يَحْرُسُهُ!", ["h", "m"]),
           ("إِنَّهُ سُرَاقَةُ بْنُ مَالِكٍ رَضِيَ اللهُ عَنْهُ.| فَاتَتْهُ مِئَةُ نَاقَةٍ،| وَرَبِحَ الإِسْلَامَ!", ["n", "b"])],
   images=dict(
-   a=("Empty stage before a miracle, camera twenty centimetres above the ground: a vast perfectly flat desert floor of hard dry cracked earth, large clear plates in the near foreground, running to a low far horizon placed at the middle of the frame, dark mountains far away, huge golden sky with a low burning sun on the right, long light across the cracks. The ground is completely empty: no animal, no person, no hole, no mound, no plant.", "sink"),
+   a=("Empty stage before a miracle, camera twenty centimetres above the ground: a vast perfectly flat desert floor of hard dry cracked earth, large clear plates in the near foreground, running to a low far horizon placed at the middle of the frame, dark mountains far away, huge golden sky with a low burning sun on the right, long light across the cracks. The ground is completely empty: no animal, no person, no hole, no mound, no plant.", "grok"),
    b=("Overwhelming view: one hundred magnificent camels filling a golden valley from side to side, dust and low sun between them, one path open through their middle, no person.", "grok"),
    c=(f"Breathtaking speed shot from directly behind and very low: {SURAQA}, galloping his bay mare across an open desert plain, sand exploding from the hooves toward the camera, long spear held low, mountains ahead.", "grok"),
    d=("Night outside a town of plain mudbrick and stone houses in a rocky valley: many horsemen with burning torches and wide cloaks, all seen from directly behind, spreading out in every direction into the dark mountains.", "grok"),
@@ -119,7 +119,7 @@ q.CODEX_RULES = "\n".join([
     "الصورتان d01a وd02a هما أول ما يراه المشاهد في الثانية الأولى، وهما أهم صورتين. ولّد لكل منهما أربع نسخ على الأقل واحفظ الأقوى. d01a: جبل واحد هائل يملأ أعلى الإطار والقائد صغير أمامه. d02a: أرض يابسة متشققة خالية.",
     "⛔ لا يظهر في أي صورة من d02 النبي ﷺ ولا أبو بكر رضي الله عنه ولا من يُظن أنه أحدهما: لا شخص ولا ظل ولا راكب بعيد في d02e، بل طريق خالٍ وآثار إبل وضوء.",
     "الفارس في d02 واحد في كل صوره: عباءة حمراء صدئة وعمامة بنية داكنة، وفرس كميت (بنية وعرفها أسود) سليمة هادئة بلا ألم ولا جرح، بأربع قوائم صحيحة التشريح.",
-    "d02a أرض خالية تماماً، وd02a_horse فرس من الأمام من الصدر إلى الحوافر على خلفية خضراء صافية (0,255,0): المصنع يركّب الثانية على الأولى ويغوص بالقائمتين برمجياً، فلا تحاول رسم الغوص فيهما. القائمتان كاملتان بركبتيهما وحوافرهما، ولا أرض ولا ظل تحتهما. وd02i من خلف الفارس تماماً: القائمتان الأماميتان محجوبتان بجسم الفرس والغبار فلا يلزم إظهارهما.",
+    "صورتا الغوص d02a وd02i مركّبتان في المصنع من صورك المقبولة (sink.py)، فلا تولّدهما ولا تستبدلهما.",
     "الجبل واحد في d01a وd01b وd01m وd01n وd01q: كتلة صخرية داكنة منفردة بقمة حادة مائلة إلى اليمين. والقائد واحد: عباءة خضراء داكنة وعمامة بيضاء وحصان أسود.",
     "لا وجه لأي مسلم: من الظهر تماماً والرأس مستقيم إلى الأمام فلا يظهر خد ولا لحية من الجانب، أو اليد وحدها والوجه خارج الإطار. وجنود الفرس وجوههم مغطاة بزرد الخوذة. ولا امرأة ولا ما يوهمها. الرجل يُعرف من ظهره بعمامة ملفوفة تظهر الأذنين والعنق، لا بقماش منسدل.",
     "في d01h وd01k لا يظهر أي شخص في صدر المسجد ولا على منبر ولا ظله: ضوء قوي يملأ الصدر. وصورة اليد d01i يد وعصا وكمّ مرقوع فقط.",
@@ -141,25 +141,6 @@ SHOUT_DIRECTOR = (
     "Pace: 'ya Saariya' long and carrying, a very short breath, then 'al-jabal' strong and decisive.\n"
     "Language: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud.")
 SHOUT_VOICES = ["Orus", "Algenib", "Alnilam", "Fenrir"]
-
-
-HORSE_LAYER = (
-    "Cut-out element for film compositing: the front of a healthy bay mare seen exactly from the front at the height of her knees, from the lower neck and broad chest down: "
-    "two complete straight front legs, a little apart, with clear knees, cannon bones, fetlocks and dark hooves standing level side by side, black lower legs, natural correct anatomy, crisp hair detail. "
-    "The chest fills the upper half of the frame and touches the top edge; both whole legs are inside the frame and the hooves stand at ninety percent of its height; hind legs, belly, tack and head are not visible. "
-    "Warm low sunlight from the right side. The whole background is one perfectly flat uniform pure chroma green, RGB 0 255 0: no ground, no shadow, no dust, no gradient, no green light on the horse. "
-    "Vertical 9:16, photoreal, sharp from edge to edge. No person, no text, no blood, no wound.")
-
-
-def horse_layer():
-    """يضيف طبقة الفرس الخضراء إلى أمر الصور: ليست صورة في الريل، بل عنصر يركّبه sink.py على أرض d02a."""
-    path = HERE / "codex_job.json"
-    job = json.loads(path.read_text(encoding="utf-8"))
-    item = json.loads(json.dumps(next(i for i in job["items"] if "d02a" in i["file"]), ensure_ascii=False).replace("d02a", "d02a_horse"))
-    item["prompt"] = HORSE_LAYER
-    item["accept"]["must_show"] = "two complete front legs with knees and hooves on a flat pure green background"
-    job["items"].append(item)
-    path.write_text(json.dumps(job, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def finish():
@@ -187,4 +168,3 @@ def finish():
 if __name__ == "__main__":
     q.main()
     finish()
-    horse_layer()
