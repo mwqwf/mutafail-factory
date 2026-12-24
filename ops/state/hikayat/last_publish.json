@@ -1,10 +1,32 @@
 {
- "slug": "hikayat-kahf",
+ "slug": "ajaib2",
  "film": {
-  "id": "88yaOFCh57A",
-  "title": "أين نام أصحاب الكهف؟ ثلاثة كهوف تتنازع القصة",
+  "id": null,
+  "title": "",
   "publishAt": null
  },
- "reels": [],
+ "reels": [
+  {
+   "id": "CZgmTiQ2VzA",
+   "title": "ذئب تكلّم! وما قاله أعجب من كلامه",
+   "file": "b01.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "NByfR1HKiqc",
+   "title": "فُتح الحصن على يده… ثم رفض أن يقول اسمه!",
+   "file": "b02.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "Co7M2mP4Y08",
+   "title": "سفن حربية أبحرت فوق اليابسة! كيف فعلها الفاتح؟",
+   "file": "b03.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  }
+ ],
  "قيد_واجهة_غير_متاح_API": "حقل «فيديو مشابه» للشورت لا تتيحه YouTube Data API؛ وُضع رابط الفيلم في وصف كل ريلز، ولا يُنسب ربطٌ لم يقع."
 }
