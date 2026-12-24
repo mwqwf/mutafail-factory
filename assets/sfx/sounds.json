@@ -1294,6 +1294,27 @@
   },
   "catapult_1.ogg": {
    "sound": "منجنيق"
+  },
+  "lion_1.ogg": {
+   "sound": "زمجرة_أسد"
+  },
+  "lion_2.ogg": {
+   "sound": "زمجرة_أسد"
+  },
+  "lion_3.ogg": {
+   "sound": "زمجرة_أسد"
+  },
+  "lion_4.ogg": {
+   "sound": "زمجرة_أسد"
+  },
+  "wings_1.ogg": {
+   "sound": "رفرفة_طائر"
+  },
+  "wings_2.ogg": {
+   "sound": "رفرفة_طائر"
+  },
+  "wings_3.ogg": {
+   "sound": "رفرفة_طائر"
   }
  }
 }

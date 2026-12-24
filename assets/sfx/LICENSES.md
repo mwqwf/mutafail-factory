@@ -405,3 +405,10 @@
 | bodyhit_5.ogg | bodyhit | 1.4 | Slap hit on the face or shoulder | khenshom | https://freesound.org/people/khenshom/sounds/539163/ | CC0 1.0 Universal (Public Domain Dedication) |
 | bodyhit_6.ogg | bodyhit | 1.7 | S03-14 Punch & body fall; short.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675930/ | CC0 1.0 Universal (Public Domain Dedication) |
 | catapult_1.ogg | catapult | 4.5 | Heavy door closing | Kawahira_sounds | https://freesound.org/people/Kawahira_sounds/sounds/876481/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_1.ogg | lion | 4.0 | Lion Growl.wav | LilMati | https://freesound.org/people/LilMati/sounds/516829/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_2.ogg | lion | 5.0 | lion_growls.wav | stratcat322 | https://freesound.org/people/stratcat322/sounds/270383/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_3.ogg | lion | 23.6 | Manticore growls and snarls | Ovkovko | https://freesound.org/people/Ovkovko/sounds/826787/ | CC0 1.0 Universal (Public Domain Dedication) |
+| lion_4.ogg | lion | 2.8 | elaine-growl.wav | Miselaineous | https://freesound.org/people/Miselaineous/sounds/63668/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wings_1.ogg | wings | 3.8 | pigeons flying wings noise.wav | 5ro4 | https://freesound.org/people/5ro4/sounds/701283/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wings_2.ogg | wings | 4.2 | pigeons_fly away_ wing flaps_CsG | csaszi | https://freesound.org/people/csaszi/sounds/528250/ | CC0 1.0 Universal (Public Domain Dedication) |
+| wings_3.ogg | wings | 5.6 | Pigeons flying | mcmikai | https://freesound.org/people/mcmikai/sounds/532180/ | CC0 1.0 Universal (Public Domain Dedication) |

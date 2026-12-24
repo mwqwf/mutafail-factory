@@ -2471,6 +2471,55 @@
    "file": "catapult_1.ogg",
    "start": 0,
    "dur": 4.5
+  },
+  {
+   "id": 516829,
+   "category": "lion",
+   "file": "lion_1.ogg",
+   "start": 0,
+   "dur": 4.0
+  },
+  {
+   "id": 270383,
+   "category": "lion",
+   "file": "lion_2.ogg",
+   "start": 0,
+   "dur": 5.0
+  },
+  {
+   "id": 826787,
+   "category": "lion",
+   "file": "lion_3.ogg",
+   "start": 0,
+   "dur": 23.6
+  },
+  {
+   "id": 63668,
+   "category": "lion",
+   "file": "lion_4.ogg",
+   "start": 0,
+   "dur": 2.8
+  },
+  {
+   "id": 701283,
+   "category": "wings",
+   "file": "wings_1.ogg",
+   "start": 0,
+   "dur": 3.8
+  },
+  {
+   "id": 528250,
+   "category": "wings",
+   "file": "wings_2.ogg",
+   "start": 0,
+   "dur": 4.2
+  },
+  {
+   "id": 532180,
+   "category": "wings",
+   "file": "wings_3.ogg",
+   "start": 0,
+   "dur": 5.6
   }
  ]
 }

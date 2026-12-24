@@ -4886,6 +4886,114 @@
    ]
   ]
  },
+ "lion_1.ogg": {
+  "expected": 0.67,
+  "female": 0.0,
+  "music": 0.07,
+  "top": [
+   [
+    "Roar",
+    0.67
+   ],
+   [
+    "Animal",
+    0.28
+   ],
+   [
+    "Roaring cats (lions, tigers)",
+    0.24
+   ],
+   [
+    "Wild animals",
+    0.2
+   ],
+   [
+    "Grunt",
+    0.12
+   ]
+  ]
+ },
+ "lion_2.ogg": {
+  "expected": 0.66,
+  "female": 0.0,
+  "music": 0.05,
+  "top": [
+   [
+    "Roar",
+    0.66
+   ],
+   [
+    "Roaring cats (lions, tigers)",
+    0.12
+   ],
+   [
+    "Wild animals",
+    0.09
+   ],
+   [
+    "Animal",
+    0.07
+   ],
+   [
+    "Music",
+    0.05
+   ]
+  ]
+ },
+ "lion_3.ogg": {
+  "expected": 0.89,
+  "female": 0.0,
+  "music": 0.07,
+  "top": [
+   [
+    "Roar",
+    0.89
+   ],
+   [
+    "Burping, eructation",
+    0.59
+   ],
+   [
+    "Animal",
+    0.58
+   ],
+   [
+    "Roaring cats (lions, tigers)",
+    0.52
+   ],
+   [
+    "Wild animals",
+    0.38
+   ]
+  ]
+ },
+ "lion_4.ogg": {
+  "expected": 0.64,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Animal",
+    0.64
+   ],
+   [
+    "Wild animals",
+    0.53
+   ],
+   [
+    "Roar",
+    0.51
+   ],
+   [
+    "Roaring cats (lions, tigers)",
+    0.44
+   ],
+   [
+    "Inside, small room",
+    0.03
+   ]
+  ]
+ },
  "marching_1.ogg": {
   "expected": 0.12,
   "female": 0.0,
@@ -10472,6 +10580,87 @@
    [
     "Boat, Water vehicle",
     0.17
+   ]
+  ]
+ },
+ "wings_1.ogg": {
+  "expected": 0.84,
+  "female": 0.0,
+  "music": 0.01,
+  "top": [
+   [
+    "Pigeon, dove",
+    0.84
+   ],
+   [
+    "Bird",
+    0.8
+   ],
+   [
+    "Inside, small room",
+    0.54
+   ],
+   [
+    "Coo",
+    0.35
+   ],
+   [
+    "Bird vocalization, bird call, bird song",
+    0.15
+   ]
+  ]
+ },
+ "wings_2.ogg": {
+  "expected": 0.56,
+  "female": 0.0,
+  "music": 0.01,
+  "top": [
+   [
+    "Bird",
+    0.56
+   ],
+   [
+    "Pigeon, dove",
+    0.51
+   ],
+   [
+    "Coo",
+    0.21
+   ],
+   [
+    "Bird vocalization, bird call, bird song",
+    0.18
+   ],
+   [
+    "Gunshot, gunfire",
+    0.09
+   ]
+  ]
+ },
+ "wings_3.ogg": {
+  "expected": 0.84,
+  "female": 0.0,
+  "music": 0.01,
+  "top": [
+   [
+    "Pigeon, dove",
+    0.84
+   ],
+   [
+    "Bird",
+    0.8
+   ],
+   [
+    "Inside, small room",
+    0.44
+   ],
+   [
+    "Coo",
+    0.39
+   ],
+   [
+    "Bird vocalization, bird call, bird song",
+    0.18
    ]
   ]
  },

@@ -3352,6 +3352,76 @@
     1.74
    ]
   },
+  "lion_1.ogg": {
+   "file": "lion_1.ogg",
+   "category": "lion",
+   "lufs": -11.1,
+   "peak_dbfs": 2.8,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -11.9,
+   "dur": 4.0,
+   "onsets": [
+    1.24
+   ]
+  },
+  "lion_2.ogg": {
+   "file": "lion_2.ogg",
+   "category": "lion",
+   "lufs": -16.2,
+   "peak_dbfs": 0.2,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -6.8,
+   "dur": 4.97,
+   "onsets": [
+    3.92
+   ]
+  },
+  "lion_3.ogg": {
+   "file": "lion_3.ogg",
+   "category": "lion",
+   "lufs": -18.6,
+   "peak_dbfs": -0.2,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -4.4,
+   "dur": 23.63,
+   "onsets": [
+    4.09,
+    7.57,
+    8.49,
+    14.07,
+    16.6,
+    18.41
+   ]
+  },
+  "lion_4.ogg": {
+   "file": "lion_4.ogg",
+   "category": "lion",
+   "lufs": -22.7,
+   "peak_dbfs": -2.3,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": -0.3,
+   "dur": 2.83,
+   "onsets": [
+    0.09,
+    1.57
+   ]
+  },
   "marching_1.ogg": {
    "file": "marching_1.ogg",
    "category": "marching",
@@ -7257,6 +7327,58 @@
     5.81,
     6.69,
     8.85
+   ]
+  },
+  "wings_1.ogg": {
+   "file": "wings_1.ogg",
+   "category": "wings",
+   "lufs": -26.0,
+   "peak_dbfs": -0.0,
+   "harsh_2_6k": 0.04,
+   "tonal": false,
+   "clipped_source": true,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 3.0,
+   "dur": 3.76,
+   "onsets": [
+    0.12,
+    2.69
+   ]
+  },
+  "wings_2.ogg": {
+   "file": "wings_2.ogg",
+   "category": "wings",
+   "lufs": -34.4,
+   "peak_dbfs": -4.0,
+   "harsh_2_6k": 0.09,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 11.4,
+   "dur": 4.24,
+   "onsets": [
+    0.24,
+    1.33,
+    2.27
+   ]
+  },
+  "wings_3.ogg": {
+   "file": "wings_3.ogg",
+   "category": "wings",
+   "lufs": -33.3,
+   "peak_dbfs": -3.5,
+   "harsh_2_6k": 0.0,
+   "tonal": false,
+   "clipped_source": false,
+   "status": "ok",
+   "eq": null,
+   "gain_db": 10.3,
+   "dur": 5.64,
+   "onsets": [
+    1.03,
+    2.04
    ]
   },
   "woodhit_1.ogg": {
