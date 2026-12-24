@@ -1,5 +1,5 @@
 {
- "slug": "ajaib3b",
+ "slug": "ajaib3c",
  "film": {
   "id": null,
   "title": "",
@@ -7,23 +7,16 @@
  },
  "reels": [
   {
-   "id": "DkKQ6Jgqzos",
-   "title": "13 رجلاً جلسوا داخل عين واحدة! ما هذا المخلوق؟",
+   "id": "MM1mlHf7xc8",
+   "title": "جلس 13 رجلاً في عين واحدة! فأي مخلوق هذا؟",
    "file": "c01.mp4",
    "privacyStatus": "private",
    "publishAt": null
   },
   {
-   "id": "DAQGU23f8LA",
-   "title": "جزيرة مجهولة فيها رجل مقيّد ينتظر الخروج!",
+   "id": "iETFC1-He1Q",
+   "title": "رجل مقيّد في جزيرة مجهولة ينتظر الخروج!",
    "file": "c02.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "JiL2MpJ6kJY",
-   "title": "رماهم بقدور لا تشتعل… ثم احترقت أبراج عكا الثلاثة!",
-   "file": "c04.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
