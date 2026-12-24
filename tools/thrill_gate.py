@@ -38,6 +38,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cta_gate import starts_of  # noqa: E402  (أزمنة الصوت المقيسة إن وُجدت، وإلا تقدير الكلمات)
+
 HARAKAT = re.compile(r"[ً-ْٰـ]")
 GREETING = re.compile(r"^(السلام عليكم|مرحبا|أهلا|اهلا|أهلاً)")
 PROMISE = re.compile(r"(سنحكي|سنروي|سنكشف|نكشف|ستعرف|ستكتشف|سنعرف|سترى|سترون|نروي لكم|نحكي لكم)")
@@ -244,10 +247,7 @@ def owner_1005(blocks: list[dict], film: list[dict], shots: list[dict], pub: dic
     التالية، وكلمات الصحابة بأرقام دعاواها. الزمن تقديرٌ من الكلمات قبل الصوت (SEC_PER_WORD) كبقيّة البوّابة."""
     errs, warns = [], []
     by_id = {b["id"]: b for b in blocks}
-    t, start = 0.0, {}
-    for b in film:
-        start[b["id"]] = t
-        t += words(b["text"]) * SEC_PER_WORD
+    start, t = starts_of(film)
     total = t
     early = lambda lim: [b for b in film if start[b["id"]] < lim]
 
@@ -352,10 +352,7 @@ def first_minute(proj: Path, blocks: list[dict], film: list[dict], shots: list[d
     import sfx_auto
     errs, warns = [], []
     by_id = {b["id"]: b for b in blocks}
-    t, start = 0.0, {}
-    for b in film:
-        start[b["id"]] = t
-        t += words(b["text"]) * SEC_PER_WORD
+    start, t = starts_of(film)
     early = lambda lim: [b for b in film if start[b["id"]] < lim]
     hero = pub.get("hero")
     if hero:
@@ -403,7 +400,8 @@ def load(p: Path, name: str):
 
 def check(proj: Path, thumbs: Path | None) -> tuple[list[str], list[str]]:
     errs, warns = [], []
-    blocks = load(proj, "blocks.json") or []
+    import cta_gate
+    blocks = cta_gate.attach_measured(proj, load(proj, "blocks.json") or [])
     by_id = {b["id"]: b for b in blocks}
     film = [b for b in blocks if not b.get("reel_only")]
     if not film:

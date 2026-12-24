@@ -1,0 +1,56 @@
+[
+ {
+  "id": "d_001",
+  "title": "الصيحة"
+ },
+ {
+  "id": "d_010",
+  "title": "الأسيرة الهاشمية",
+  "phase": "battle"
+ },
+ {
+  "id": "d_024",
+  "title": "سطر واحد بعدها",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_032",
+  "title": "امرأة من السبي",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_039",
+  "title": "أقل من قرن",
+  "phase": "battle"
+ },
+ {
+  "id": "d_049",
+  "title": "شهادة من الجانب الآخر",
+  "phase": "battle"
+ },
+ {
+  "id": "d_065",
+  "title": "الوجه الأملس",
+  "phase": "battle"
+ },
+ {
+  "id": "d_081",
+  "title": "الوجبة",
+  "phase": "battle"
+ },
+ {
+  "id": "d_091",
+  "title": "جلود الغنم",
+  "phase": "battle"
+ },
+ {
+  "id": "d_103",
+  "title": "النزول من البرج",
+  "phase": "battle"
+ },
+ {
+  "id": "d_111",
+  "title": "صوت زبطري",
+  "phase": "aftermath"
+ }
+]

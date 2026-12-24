@@ -1,0 +1,172 @@
+name: الأرشيف الاحترافي للمؤثرات (Sonniss مختوم)
+
+run-name: 🔊 أرشيف المؤثرات الاحترافي — ${{ github.ref_name }}
+
+# أمر المالك 2026-12-21: «أضف مكتبة أو أرشيفاً ضخماً يغطّي جميع احتياجاتنا من المؤثرات… ومؤثرات مهيبة».
+# كل حزمة من أرشيف Sonniss GDC (2015–2026) في عدّاد قياسي مجاني: تنزيل ← فرز بالاسم ← رفض النغمي والموسيقى
+# والكلام وصوت المرأة بالمصنّف ← ترميز opus. ثم التوحيد والقياس، وختمٌ بالمفتاح العام ورفعٌ إلى إصدار مسوّدة
+# sfx-pro (الرخصة تمنع إعادة توزيع الملفات بذاتها، فلا يدخل المستودعَ العامّ إلا الفهرس pro_index.json).
+# يُطلق بتعديل assets/sfx/pro_sources.json أو يدوياً. التخزين المؤقت (Artifacts) يومٌ واحد ثم يُحذف.
+# ⚠ 2026-12-21: خوادم Sonniss ترد 403 على التنزيل من عدّادات GitHub. فالمصدر الآن إصدار مسوّدة sfx-raw يرفع إليه المالك
+# الحزم من متصفحه (pro_sources.json: "release"). كل شوط يضيف إلى الأرشيف المختوم السابق ولا يستبدله، ثم يحذف الخام المعالَج.
+on:
+  push:
+    paths: ["assets/sfx/pro_sources.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sfx-pro-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      zips: ${{ steps.z.outputs.zips }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: z
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          REL=$(python3 -c "import json;print(json.load(open('assets/sfx/pro_sources.json')).get('release',''))")
+          if [ -n "$REL" ]; then
+            RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[]|select(.tag_name==\"$REL\")|.id" | head -1)
+            if [ -z "$RID" ]; then echo "::notice::لا إصدار $REL بعد — لا عمل"; echo "zips=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # القطع (متصفح المالك لا يرفع فوق ~100 م.ب): <اسم>.zip.001 و.002 … تُجمع بترتيبها في حزمة واحدة
+            Z=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --jq '[.[]|{id,name,size,state}]' | python3 -c "
+          import json,re,sys
+          g={}
+          for a in json.load(sys.stdin):
+              m=re.fullmatch(r'(.+\.zip)(?:\.(\d{3}))?',a['name'],re.I)
+              if m: g.setdefault(m.group(1),[]).append((int(m.group(2) or 0),a['id'],a.get('size',0),a.get('state','')))
+          out=[]
+          for base,parts in sorted(g.items()):
+              parts.sort(); nums=[p[0] for p in parts]
+              if nums!=[0] and nums!=list(range(1,len(nums)+1)):
+                  print('::warning::قطع ناقصة في %s: %s'%(base,nums),file=sys.stderr); continue
+              # ⛔ 2026-12-21: تسلسلٌ متصل لا يعني اكتمال الرفع؛ فالحزمة ما زالت تُرفع إن كانت قطعة لم تكتمل،
+              # أو كانت القطعة الأخيرة بحجم القطعة الكاملة (القطعة الأخيرة من التقطيع أصغر دائماً تقريباً). لا تُعالَج ولا يُحذف خامها.
+              if any(p[3]!='uploaded' for p in parts) or (len(parts)>1 and parts[-1][2]>=parts[0][2]):
+                  print('::warning::%s ما زالت تُرفع (%d قطعة) — تُترك لشوط لاحق'%(base,len(parts)),file=sys.stderr); continue
+              out.append({'id':'r%d'%parts[0][1],'asset':' '.join(str(p[1]) for p in parts),'name':base})
+          print(json.dumps(out,separators=(',',':')))
+          ")
+            echo "$Z" | python3 -c "import json,sys;z=json.load(sys.stdin);print('حزم:',len(z));[print(' ',x['name'],len(x['asset'].split()),'قطعة') for x in z]"
+            echo "zips=$Z" >> "$GITHUB_OUTPUT"
+          else
+            echo "zips=$(python3 tools/sfx_pro.py sources)" >> "$GITHUB_OUTPUT"
+          fi
+
+  pick:
+    needs: list
+    if: needs.list.outputs.zips != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        zip: ${{ fromJson(needs.list.outputs.zips) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: مساحة القرص
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg unzip >/dev/null
+          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          pip install -q panns-inference librosa numpy
+      - name: تنزيل الحزمة وفكّها
+        env: { URL: "${{ matrix.zip.url }}", ASSET: "${{ matrix.zip.asset }}", GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p /tmp/z && cd /tmp/z
+          if [ -n "$ASSET" ]; then
+            : > b.zip
+            for a in $ASSET; do
+              for i in 1 2 3; do gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$a" > p.bin && break; sleep $((i*15)); done
+              cat p.bin >> b.zip && rm -f p.bin
+            done
+          else
+            for i in 1 2 3 4; do curl -fsSL --retry 3 -o b.zip "$URL" && break; sleep $((i*15)); done
+          fi
+          ls -la b.zip
+          unzip -q b.zip -x '__MACOSX/*' -d x || true
+          rm -f b.zip; df -h / | tail -1
+      - name: الفرز والفحص
+        run: python tools/sfx_pro.py select /tmp/z/x /tmp/out --src "${{ matrix.zip.id }}" --cap 25
+      - name: إرسال المقبول
+        uses: actions/upload-artifact@v4
+        with:
+          name: sfx-${{ matrix.zip.id }}
+          path: /tmp/out
+          retention-days: 1
+          if-no-files-found: ignore
+
+  merge:
+    needs: [list, pick]
+    if: always() && needs.list.outputs.zips != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/parts, pattern: "sfx-*" }
+      - name: الأرشيف السابق (يُضاف إليه ولا يُستبدل)
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          CONTENT_PRIVATE_KEY: "${{ secrets.CONTENT_PRIVATE_KEY }}"
+        run: |
+          if gh release download sfx-pro -R "$GITHUB_REPOSITORY" -D /tmp/old 2>/dev/null && [ -f assets/sfx/pro_index.json ]; then
+            ( cd /tmp/old && sed -i 's/ \*/  /' SHA256SUMS && sha256sum -c --quiet SHA256SUMS && cat part_* > payload.enc && rm part_* )
+            mkdir -p /tmp/parts/prev && bash tools/unseal.sh /tmp/old /tmp/parts/prev && rm -rf /tmp/old
+            cp assets/sfx/pro_index.json /tmp/parts/prev/select.json
+            echo "سابق: $(ls /tmp/parts/prev/*.ogg | wc -l) ملفاً"
+          else echo "لا أرشيف سابق"; fi
+      - name: التوحيد والقياس
+        run: python tools/sfx_pro.py merge /tmp/parts/* --out /tmp/pro --cap 90
+      - name: الختم والرفع إلى إصدار مسوّدة sfx-pro
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          cp /tmp/pro/pro_index.json assets/sfx/pro_index.json
+          rm /tmp/pro/pro_index.json
+          bash tools/seal.sh /tmp/pro /tmp/sealed
+          cd /tmp/sealed && split -b 1900m -d payload.enc part_ && rm payload.enc && sha256sum part_* key.enc > SHA256SUMS && ls -la
+          gh release delete sfx-pro -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
+          gh release create sfx-pro -R "$GITHUB_REPOSITORY" --draft --title "أرشيف المؤثرات الاحترافي (مختوم)" \
+            --notes "Sonniss GDC مختوم بالمفتاح العام. لا يُفك إلا في شوط المونتاج." /tmp/sealed/*
+      - name: إيداع الفهرس في الفرع نفسه
+        run: |
+          git config user.name  "مصنع المتفائل"
+          git config user.email "factory@mutafail.local"
+          git add assets/sfx/pro_index.json
+          git commit -qm "🔊 فهرس الأرشيف الاحترافي للمؤثرات (الملفات مختومة في إصدار sfx-pro)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1
+      - name: حذف الخام المعالَج من sfx-raw (لا يبقى منه شيء بعد ختم المقبول)
+        if: success()
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", ZIPS: "${{ needs.list.outputs.zips }}" }
+        run: |
+          for a in $(echo "$ZIPS" | python3 -c "import json,sys;print(' '.join(str(x['asset']) for x in json.load(sys.stdin) if x.get('asset')))"); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$a" && echo "حُذف $a" || true
+          done
+      - name: حذف التخزين المؤقت
+        if: always()
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[].id'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" || true
+          done

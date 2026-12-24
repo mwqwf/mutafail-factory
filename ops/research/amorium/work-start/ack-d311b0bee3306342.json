@@ -1,0 +1,15 @@
+{
+  "worker": "Claude-amorium",
+  "revision": "4430ac8701537352eed304a515598562e247cb19c8e05ddb21b07fce943547e5",
+  "questions": [
+    "sources_where",
+    "tts_official_model",
+    "pledge",
+    "title_len",
+    "paid_motion",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-19T18:34:30+00:00"
+}

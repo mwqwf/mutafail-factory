@@ -58,10 +58,12 @@ def check(rows, where):
         imgs += 1
         body = l.split('|', 2)[-1]
         low = body.lower()
+        # «no women» مانعٌ لا وصف (كما في image_prompts.lint)؛ والجملة الواقية تُفحص على النص كاملاً
+        pos = re.sub(r'\bno [^,.;]+', ' ', low)
         for label, pat in BANNED_IMG.items():
             if thumb and label == 'كتابة في الصورة':
                 continue                    # نصّ المصغّرة مقصود (والمحظورات الثلاث الأخرى باقية)
-            m = re.search(pat, low, re.I)
+            m = re.search(pat, pos, re.I)
             if m:
                 problems.append((at, label, m.group(0), l[:90]))
         if not thumb and REQUIRED_TAIL.lower() not in low:

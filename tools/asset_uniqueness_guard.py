@@ -527,6 +527,34 @@ def check_prompts(proj, film, res, exclude_films=()):
                              "التشابه": round(best[0], 3), "القرار": "اجتاز (أقرب وصف)", "الإصلاح": ""})
     res.notes.append("الأوصاف: %d وصفًا، %d تطابق مرفوض" % (len(P), hits))
 
+def scene_returns(shots):
+    """مشهد يعود بعد أن قطعته صورة أخرى: التصدير يرفضه حتمًا، فيُعرف من shots.json قبل أي توليد (خيبر 2026-12-22: 14 مشهدًا)."""
+    runs = []
+    for s in shots:
+        f = Path(str(s.get("file") or "")).stem
+        if not f:
+            continue
+        if runs and runs[-1][0] == f:
+            runs[-1][1].append(s["id"])
+        else:
+            runs.append((f, [s["id"]]))
+    seen, out = {}, []
+    for f, ids in runs:
+        if f in seen:
+            out.append((f, seen[f], ids[0]))
+        else:
+            seen[f] = ids[0]
+    return out
+
+def check_returns(proj, film, res):
+    p = Path(proj) / "shots.json"
+    if not p.exists():
+        return
+    for f, a, b in scene_returns(json.loads(p.read_text(encoding="utf-8"))):
+        res.rejects.append("المشهد %s ظهر في %s ويعود في %s بعد صورة أخرى. الإصلاح: صورة جديدة للموضع الثاني أو ضمّه إلى الأول." % (f, a, b))
+        res.rows.append({"الفلم": film, "المرحلة": "prompts", "النوع": "عودة مشهد", "الموضع": b, "المطابق": "%s (الفلم نفسه)" % a,
+                         "التشابه": 1.0, "القرار": "رفض", "الإصلاح": "صورة جديدة"})
+
 def check_images(proj, film, res, exclude_films=()):
     from PIL import Image
     I = project_images(proj)
@@ -644,6 +672,7 @@ def run(proj=None, stage="all", media=None, film=None, log=True, ns_exclude=()):
         excl |= set(ns_exclude)
     if stage in ("prompts", "all") and proj:
         check_prompts(proj, film, res, excl)
+        check_returns(proj, film, res)
     if stage in ("images", "all") and proj:
         check_images(proj, film, res, excl)
     if stage in ("final", "all"):

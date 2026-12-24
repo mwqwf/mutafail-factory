@@ -76,7 +76,7 @@ class Lint(unittest.TestCase):
         self.assertTrue(any('أعلى من الحدّ' in e for e in self.lint(s)))
 
     def test_density_and_repetition_fail(self):
-        s = {'cues': [{'id': 'h%d' % i, 'block': 'b3', 'event': 'hooves', 'at': i * 1.0, 'why': 'الخيل تركض'} for i in range(7)]}
+        s = {'cues': [{'id': 'h%d' % i, 'block': 'b3', 'event': 'hooves', 'at': i * 1.0, 'why': 'الخيل تركض'} for i in range(11)]}
         errs = self.lint(s)
         self.assertTrue(any('متقاربتان' in e for e in errs))
         self.assertTrue(any('تكرار' in e for e in errs))
@@ -95,6 +95,16 @@ class Lint(unittest.TestCase):
         files = sfx_cues.pick_files(cues, spans, self.tmp.name, {})
         self.assertNotEqual(files[0][0], files[1][0])
         self.assertEqual(sfx_cues.reuse_errors(spans, files), [])
+
+
+class CueInsideSentence(unittest.TestCase):
+    def test_offset_outside_block_is_refused(self):
+        blocks = [{'id': 'a', 'text': 'فتح الله خيبر كلها'}, {'id': 'b', 'text': 'وسلمة أصيب بضربة'}]
+        bt = {'a': (0.0, 4.0), 'b': (4.3, 9.0)}
+        cue = {'id': 'g', 'block': 'a', 'event': 'gate', 'why': 'آخر الأبواب', 'anchor': 'فتح'}
+        out = lambda off: [e for e in sfx_cues.lint({'cues': [dict(cue, offset=off)]}, blocks, bt, library=False) if 'خارج جملته' in e]
+        self.assertTrue(out(4.9))
+        self.assertEqual(out(1.35), [])
 
 
 class Render(unittest.TestCase):
@@ -142,3 +152,64 @@ class WholeWord(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DeharshTests(__import__('unittest').TestCase):
+    """درس عمّورية 2026-12-20: نافذةٌ حادّة واحدة أسقطت المونتاج بعد ساعة ⇒ المصيِّر يضمن بوّابة الحدّة."""
+
+    def test_render_side_deharsh_passes_gate(self):
+        import numpy as np
+        import sfx_cues as S
+        rng = np.random.default_rng(1); n = S.SR * 6; t = np.arange(n) / S.SR
+        voice = (0.2 * np.sin(2 * np.pi * 180 * t) * (np.sin(2 * np.pi * 0.5 * t) > 0)).astype(np.float32)
+        F = np.fft.rfft(rng.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / S.SR)
+        F[(f < 2500) | (f > 5500)] *= 0.05
+        stem = np.fft.irfft(F, n).astype(np.float32); stem *= 0.12 / np.abs(stem).max()
+        self.assertTrue(any('حدّة' in e for e in S.mix_gate(voice, stem)))
+        self.assertEqual([e for e in S.mix_gate(voice, S.deharsh(voice, stem)) if 'حدّة' in e], [])
+
+    def test_clean_stem_untouched(self):
+        import numpy as np
+        import sfx_cues as S
+        n = S.SR * 3; t = np.arange(n) / S.SR
+        voice = (0.2 * np.sin(2 * np.pi * 180 * t)).astype(np.float32)
+        stem = (0.01 * np.sin(2 * np.pi * 120 * t)).astype(np.float32)
+        self.assertTrue(np.array_equal(S.deharsh(voice, stem), stem))
+
+
+class Density(unittest.TestCase):
+    """أمر المالك 2026-12-21: مؤثرات عمّورية لم تُسمع — كثافة دنيا وفراغ أقصى وضربات مهيبة."""
+
+    def test_sparse_long_film_fails(self):
+        import sfx_cues as sc
+        bt = {'b%d' % i: (i * 10.0, i * 10.0 + 9.0) for i in range(60)}          # فيلم 10 د
+        spans = [(i * 60.0, i * 60.0 + 3, 'spot', 'hooves', 'c%d' % i) for i in range(10)]
+        errs = sc.density_errors(spans, bt)
+        self.assertTrue(any('كثافة دنيا' in e for e in errs))
+        self.assertTrue(any('فراغ' in e for e in errs))
+        self.assertTrue(any('المهيب' in e for e in errs))
+
+    def test_dense_film_passes(self):
+        import sfx_cues as sc
+        bt = {'b%d' % i: (i * 10.0, i * 10.0 + 9.0) for i in range(60)}
+        spans = [(i * 10.0, i * 10.0 + 12, 'bed' if i % 2 else 'spot', 'boom' if i in (5, 40) else 'wind', 'c%d' % i)
+                 for i in range(60)]
+        self.assertEqual(sc.density_errors(spans, bt), [])
+
+    def test_real_audio_uses_montage_timing(self):
+        # خيبر 2026-12-22: الفحص يحسب التسريع والوقفات كالمونتاج
+        import json as js, os as o, tempfile, wave as wv
+        import sfx_cues as sc
+        with tempfile.TemporaryDirectory() as d:
+            o.mkdir(o.path.join(d, 'audio'))
+            for b in ('a', 'b'):
+                with wv.open(o.path.join(d, 'audio', b + '.wav'), 'wb') as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(1000); w.writeframes(b'\0\0' * 10500)
+            js.dump([{'blocks': ['a']}, {'hold': 1.0, 'blocks': []}, {'blocks': ['b']}], open(o.path.join(d, 'shots.json'), 'w'))
+            bt = sc.block_times(d, [{'id': 'a', 'text': 'x'}, {'id': 'b', 'text': 'y'}])
+        self.assertAlmostEqual(bt['a'][1], 10.0)
+        self.assertAlmostEqual(bt['b'][0], 10.0 + 0.3 / 1.05 + 1.0)
+
+    def test_short_reel_exempt(self):
+        import sfx_cues as sc
+        self.assertEqual(sc.density_errors([], {'b0': (0.0, 60.0)}), [])

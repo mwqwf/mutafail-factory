@@ -7,7 +7,7 @@
 import json, os, sys, glob, random, subprocess as sp
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cards, envpaths, kb3d, kinetic, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
+import cards, envpaths, film_checks, fill_plan, kb3d, kinetic, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
 import battlemap   # خريطة المعركة الحيّة: حقل map في اللقطة (أمر المالك 2026-10-04، بحث الإبهار §١)
 from sfx_verdict import ok as sfx_ok   # صوت Kling يدخل بحكمٍ مطابقٍ لبصمة المقطع الحاليّ (MF-07)
 from envpaths import FF, FP
@@ -30,6 +30,11 @@ if os.path.isdir(P('clips')) and os.environ.get('SKIP_CLIP_POLICY') != '1':
         for _e in _ce:
             print('✗', _e, flush=True)
         raise SystemExit('⛔ بوّابة المقاطع منعت المونتاج')
+    # ⛔ عمّورية 2026-12-20: الفحص الثابت لحارس صورة اللقطة يجري قبل المونتاج لا بعده (كان يُسقط الشوط بعد أربعين دقيقة)
+    import shot_image_gate as _sig
+    _mc = _sig.missing_clips(PROJ)
+    if _mc:
+        raise SystemExit('⛔ لقطات حيّة بلا مقطع جروك (اجعلها kb3d أو أرسل أمر تحريكها): ' + ' '.join(_mc))
 STILL = {s['id'] for s in shots if s.get('still')}
 SHOT = {s['id']: s for s in shots}
 # عنوانُ كلّ فصلٍ (عدا الافتتاحية) يُكتب أعلى أوّل لقطةٍ فيه — kinetic.chapter_els
@@ -106,10 +111,36 @@ for x in order:
     if x not in HOLD.values():
         FILM_BT[x] = (_t / 1.05, (_t + d_) / 1.05)
     _t += d_ + (0 if x in HOLD.values() else GAP)
+# أزمنة الكتل في الفيلم نفسه: للترجمة المحفورة ونسختي فيسبوك (tools/facebook_cut.py)، فلا تنحرف عند الوقفات
+json.dump({k: [round(a, 3), round(b, 3)] for k, (a, b) in FILM_BT.items()}, open(P('film_bt.json'), 'w', encoding='utf-8'))
+if os.environ.get('MONT_BT_ONLY') == '1':                # مرحلة facebook: أزمنة الكتل وحدها لإعادة نسختي فيسبوك بلا مونتاج
+    raise SystemExit(0)
 if CUES is not None:
     _ce = sfx_cues.lint(CUES, blocks, FILM_BT)
     if _ce:
         raise SystemExit('⛔ ورقة الإشارات: ' + ' · '.join(_ce))
+# ⭐ أمر المالك 2026-12-22 («كل الحراس الذين يوقفون الإنتاج قدّمهم»): التزامن والتلفاز ومقاسات الأصول والمصغّرات وبطاقات البصمة
+#    تُفحص هنا، بعد الصوت وقبل التحريك، ثم أوّل المونتاج؛ وكانت لا تُعرف إلا عند الرفع.
+_HF = transitions.HF / 25.0
+_HAVE = {s['id']: dur(clip(s['id'])) for s in shots if clip(s['id']) and not (s.get('lipsync') or s.get('end_image'))}
+_by = {b['id']: b for b in blocks}
+_cu = []
+for _c in (CUES or {}).get('cues', []):
+    _a, _z = sfx_cues.cue_window(_c, FILM_BT, _by)
+    _cu.append({'id': _c.get('id'), 't': round(_a, 3), 'action_t': round(_a, 3), 'anchor_block': _c['block'],
+                'silence': sfx_cues.EVENTS.get(_c.get('event'), (None, 'spot', 0))[1] == 'silence'})
+_fe, _fr = film_checks.run(PROJ, shots, blocks, durs, GAP, FILM_BT, _HAVE, _cu, _HF)
+FILLS = _fr['fills']
+for _e in _fe:
+    print('✗', _e, flush=True)
+if _fe and CUES is not None:                              # أفلام الأرشيف (SFX_LEGACY) تُنبَّه ولا تُمنع
+    raise SystemExit('⛔ فحوص التصدير المقدَّمة: %d مانع' % len(_fe))
+print('✓ فحوص التزامن والتلفاز والأصول والمصغّرات قبل التصيير', flush=True)
+# إيصال ما قبل الإنتاج والشعار كانا يُطلبان في آخر خطوة، بعد ساعةٍ من التصيير (خيبر 2026-12-22)
+LOGO_FILE = envpaths.logo(required=True)
+if os.environ.get('MONT_CUES_ONLY') == '1':              # بعد الصوت مباشرة: الورقة على أزمنة الصوت الفعلي لا المقدّرة (خيبر 2026-12-22)
+    print('✓ ورقة الإشارات سليمة على أزمنة الصوت الفعلي')
+    raise SystemExit(0)
 voice = os.path.join(WORK, 'voice.wav')
 # سلسلة معالجة الصوت: الافتراضية، أو ما اختاره مختبر الأصوات للفيلم (publish.json: voice_filter — الأرك 2026-10-04)
 VF = 'atempo=1.05,adeclick,dynaudnorm'
@@ -166,6 +197,20 @@ if jobs:
     with ProcessPoolExecutor(os.cpu_count() or 2) as ex:
         for i, f in enumerate(ex.map(_pre, jobs)):
             print('  kb3d [%d/%d] %s' % (i + 1, len(jobs), os.path.basename(f)), flush=True)
+
+# ①ج آخر إطارٍ معروض من كلّ مقطعٍ يحتاج تكملة، وعمقه: تبدأ التكملة منه فلا يقفز المشهد إلى أوّله (tools/fill_plan.py)
+TAIL = {}
+for _sid, _parts in FILLS.items():
+    if _parts[-1][0] == 'tail':
+        _, _j, _st, _d, _k = _parts[-2]
+        TAIL[_sid] = P('img', 'tail_%s.jpg' % _sid)
+        os.makedirs(P('img'), exist_ok=True)
+        _at = min(_st + _d / _k, _HAVE[_j]) - 0.06
+        sp.run([FF, '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, _at), '-i', clip(_j), '-frames:v', '1', '-vf', 'scale=1920:1080',
+                '-q:v', '2', TAIL[_sid]], check=True)
+if TAIL:
+    kb3d.depth_maps(PROJ)
+    print('①ج تكملة %d لقطة من آخر إطارها' % len(TAIL), flush=True)
 
 STRIP = lambda x: ''.join(ch for ch in x if not ('\u064b' <= ch <= '\u0652' or ch == '\u0670'))
 
@@ -283,7 +328,7 @@ segs, fx = [], []   # fx: (بداية، مدة، ملف، مستوى)
 clean = []          # المقاطع قبل الكتابة المتحرّكة والبطاقات — تُصنع منها الريلزات العمودية فلا يُقصّ نصٌّ محروق
 # ⭐ أمر المالك 2026-10-03 («لا أكشن»): كان المقطعُ الحيّ يُبطَّأ ×1.4 ليملأ كلاماً أطول، فتصير الخيلُ والسيوف حركةً بطيئةً
 #    مائعة. ⇒ لا إبطاء فوق ×1.15، وما زاد يكمله kb3d — والعلاجُ الحقّ لقطاتٌ أقصر (thrill_gate: ≤ 6 ث متوسّطاً).
-SLOW_MAX = 1.15
+SLOW_MAX = fill_plan.SLOW_MAX
 TL = {}             # بداية كل لقطة ومدتها في الفيلم — يقرؤها mkreel_open.py لقصّ ريلز الافتتاحية
 TEXTS = {b['id']: b['text'] for b in blocks}
 PHASES = sfx_auto.phases_of(shots, _secs)
@@ -338,23 +383,33 @@ for n, s in enumerate(shots):
                             '-t', '%.3f' % span] + ENC + [core], check=True)
                 sp.run([FF, '-v', 'error', '-y', '-i', core, '-vf', 'tpad=start_mode=clone:start=%d:stop_mode=clone:stop=%d' % (HF, HF + 4),
                         '-frames:v', str(NT)] + ENC + [out], check=True)
-            elif L <= kd * SLOW_MAX:
-                # المقطع الحيّ يبدأ من أوّل المقبض: محتواه يتقدّم نصف ثانيةٍ عن الكلام بلا ضرر، والتداخل حيٌّ من الجهتين
-                sp.run([FF, '-v', 'error', '-y', '-i', kl, '-vf', 'setpts=%.4f*PTS,scale=1920:1080,fps=25,tpad=stop_mode=clone:stop=4'
-                        % max(1.0, L / kd), '-frames:v', str(NT)] + ENC + [out], check=True)
             else:
-                a, b2 = out[:-4] + '_a.mp4', out[:-4] + '_b.mp4'
-                sp.run([FF, '-v', 'error', '-y', '-i', kl, '-vf', 'setpts=%.2f*PTS,scale=1920:1080,fps=25' % SLOW_MAX, '-t', '%.3f' % (kd * SLOW_MAX)] + ENC + [a], check=True)
-                kb3d.render(img, b2, L - kd * SLOW_MAX + 0.12, n, None, s.get('energy', energy(n)), None, s.get('move3d'), s.get('ease') or 'soft')
+                # المقطع الحيّ من أوّل المقبض، ثم ما لم يُعرض من مقاطع الصورة نفسها، ثم دفعةٌ من آخر إطار (fill_plan)
+                parts = FILLS.get(s['id']) or fill_plan.plan([s], {s['id']: L}, {s['id']: kd})[s['id']]
+                pcs = []
+                for q, (kind, j, st, d, k) in enumerate(parts):
+                    pc = '%s_p%d.mp4' % (out[:-4], q)
+                    if kind == 'clip':
+                        sp.run([FF, '-v', 'error', '-y', '-ss', '%.3f' % st, '-i', clip(j), '-vf',
+                                'setpts=%.4f*(PTS-STARTPTS),scale=1920:1080,fps=25,tpad=stop_mode=clone:stop=4' % k,
+                                '-frames:v', str(max(1, int(round(d * 25))))] + ENC + [pc], check=True)
+                    elif s['id'] in TAIL:
+                        kb3d.push_from(TAIL[s['id']], pc, d + 0.12)
+                    else:
+                        kb3d.render(img, pc, d + 0.12, n, None, s.get('energy', energy(n)), None, s.get('move3d'), s.get('ease') or 'soft')
+                    pcs.append(pc)
                 lst = out[:-4] + '.txt'
-                open(lst, 'w', encoding='utf-8').write("file '%s'\nfile '%s'\n" % (a.replace('\\', '/'), b2.replace('\\', '/')))
+                open(lst, 'w', encoding='utf-8').write(''.join("file '%s'\n" % x.replace('\\', '/') for x in pcs))
                 sp.run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', 'fps=25,tpad=stop_mode=clone:stop=4',
                         '-frames:v', str(NT)] + ENC + [out], check=True)
         elif s.get('map'):
             # ⭐ خريطة المعركة الحيّة: لوحٌ مائل، وكاميرا نحو الالتحام، وسهمٌ يُكشف مع فعله المنطوق، ورمزٌ ينبض عند ذكره
-            an = P('anim', '%s.map%d.mp4' % (s['id'], battlemap.VERSION))
+            # والمحرّك اختياريّ: "engine": "remotion" (أمر المالك 2026-12-19)، ويرجع إلى battlemap عند أيّ عطل
+            import remotion_scene
+            eng = 'rm' if remotion_scene.wanted(s) else ''
+            an = P('anim', '%s.map%d%s.mp4' % (s['id'], battlemap.VERSION, eng))
             if not (os.path.exists(an) and dur(an) >= L - 0.02):
-                battlemap.render(PROJ, s, an, L + 0.04, HEAD, kinetic.shot_word_times(PROJ, s, TEXTS, durs, GAP))
+                remotion_scene.render_or_fallback(PROJ, s, an, L + 0.04, HEAD, kinetic.shot_word_times(PROJ, s, TEXTS, durs, GAP))
             sp.run([FF, '-v', 'error', '-y', '-i', an, '-vf', 'tpad=stop_mode=clone:stop=4,fps=25',
                     '-frames:v', str(NT)] + ENC + [out], check=True)
         else:
@@ -374,7 +429,12 @@ for n, s in enumerate(shots):
     segs.append(out)
     # صوتُ Kling الطبيعي (إن اجتاز الفحص) وإلا مؤثّرُ المكتبة
     if CUES is not None:
-        pass                                       # لا مؤثّر بلقطة ولا صوت مقطعٍ حيّ: المسموع ما في ورقة الإشارات وحده
+        # ⭐ فشل عمّورية 2026-12-21: في وضع الإشارات وحده صمتٌ رقميّ بين الجمل (−58 dB) بلا جوّ، والأفلام الناجحة كلّها
+        #    (ذات السلاسل وجرجة وأكيدر والمفازة وأُلّيس) جوّها تحت الكلام نحو −30 dB. فجوّ اللقطة يعود فراشاً تحت الإشارات
+        cat = s.get('sfx') or sfx_auto.derive(s, TEXTS, PHASES[n])
+        c = sfx_auto.files(SFX, cat) if cat != 'none' else []
+        if c:
+            fx.append((t, span, random.Random(n).choice(c), float(s.get('sfx_vol', 0.22))))
     elif kl and sfx_ok(kl):
         fx.append((t, min(span, dur(kl)), kl, 0.35))
     else:
@@ -461,12 +521,7 @@ if CUES is not None:
         raise SystemExit('⛔ بوّابة المؤثّرات: ' + ' · '.join(_ge[:8]))
     if tonal_gate.check_paths([STEM]) and os.environ.get('SKIP_TONAL_GATE') != '1':
         raise SystemExit('⛔ مسار المؤثّرات بدا نغمياً — الموسيقى ممنوعة')
-    raw = os.path.join(WORK, 'audio_mix.wav')
-    sp.run([FF, '-v', 'error', '-y', '-i', voice, '-i', STEM, '-i', HITS, '-filter_complex',
-            '[0:a]aresample=48000,aformat=channel_layouts=mono[v];[1:a]aresample=48000,aformat=channel_layouts=mono[s];'
-            '[2:a]aresample=48000,aformat=channel_layouts=mono[h];[v][s][h]amix=inputs=3:duration=first:normalize=0[a]',
-            '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
-    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة' % len(CUES['cues']), flush=True)
+    print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وفراش الجوّ من %d لقطة' % (len(CUES['cues']), len(fx)), flush=True)
 inp = [FF, '-v', 'error', '-y', '-i', voice, '-f', 'lavfi', '-t', str(VD), '-i', 'anoisesrc=c=pink:r=48000', '-i', HITS]
 flt = ['[0:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[v][vsc]',
        '[1:a]lowpass=520,highpass=60,volume=0.10[w]', '[2:a]aresample=48000,aformat=channel_layouts=mono[h]']
@@ -482,10 +537,14 @@ flt.append('%samix=inputs=%d:duration=first:normalize=0[amb]' % (''.join(amb), l
 dip = '+'.join('between(t,%.3f,%.3f)' % (ht - 0.28, ht) for ht in heavy_t)
 flt.append('[amb][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=50:release=450:makeup=1[ambd]')
 flt.append("[ambd]volume='max(0.3,1-0.7*(%s))':eval=frame[amb2]" % (dip or '0'))
-flt.append('[v][amb2][h]amix=inputs=3:duration=first:normalize=0[a]')
 if CUES is None:
-    raw = os.path.join(WORK, 'audio_mix.wav')
-    sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
+    flt.append('[v][amb2][h]amix=inputs=3:duration=first:normalize=0[a]')
+else:                                              # الإشارات فوق فراش الجوّ: كلّ حدثٍ مسمّى يُسمع، والجوّ لا ينقطع
+    inp += ['-i', STEM]
+    flt.append('[%d:a]aresample=48000,aformat=channel_layouts=mono[st]' % (len(fx) + 3))
+    flt.append('[v][amb2][h][st]amix=inputs=4:duration=first:normalize=0[a]')
+raw = os.path.join(WORK, 'audio_mix.wav')
+sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
 mixed = os.path.join(WORK, 'audio_final.m4a')
 LN = 'loudnorm=I=-14:TP=-1.0:LRA=11'
 if os.environ.get('MONT_MUTE_VOICE') == '1':                   # بلا كلام: لا تُرفع الرياح إلى جهارة الكلام
@@ -503,17 +562,20 @@ else:
 
 # ④ الدمج والشعار (⛔ لا فيلم بلا شعار)
 lg = os.path.join(WORK, 'logo_round.png')
-im = Image.open(envpaths.logo(required=True)).convert('RGBA').resize((120, 120), Image.LANCZOS)
-m = Image.new('L', (480, 480), 0); ImageDraw.Draw(m).ellipse([4, 4, 476, 476], fill=255)
-m = m.filter(ImageFilter.GaussianBlur(3)).resize((120, 120), Image.LANCZOS)
-o = Image.new('RGBA', (120, 120), (0, 0, 0, 0)); o.paste(im, (0, 0), m)
+im = Image.open(LOGO_FILE).convert('RGBA').resize((240, 240), Image.LANCZOS)
+m = Image.new('L', (960, 960), 0); ImageDraw.Draw(m).ellipse([8, 8, 952, 952], fill=255)
+m = m.filter(ImageFilter.GaussianBlur(5)).resize((240, 240), Image.LANCZOS)
+o = Image.new('RGBA', (240, 240), (0, 0, 0, 0)); o.paste(im, (0, 0), m)
 o.putalpha(o.split()[3].point(lambda v: int(v * 0.72))); o.save(lg)
 final = P('film.mp4')
-sp.run([FF, '-v', 'error', '-y', '-i', silent, '-i', mixed, '-i', lg, '-filter_complex', '[0:v][2:v]overlay=W-w-46:46:format=auto[v]',
-        '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-tune', 'film', '-pix_fmt', 'yuv420p',
-        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', final], check=True)
+import master4k
+master4k.render(silent, mixed, lg, final, P('film_1080.mp4'))
+import media4k_guard
+_me = media4k_guard.evaluate_video(media4k_guard.probe(final), 'film', media4k_guard.max_keyframe_gap(final))
+if _me:
+    raise SystemExit('⛔ ترميز التصدير يخالف حارس 4K: ' + ' · '.join(_me))
 print('✅ %s | %.2f د | مؤثّرات: %d' % (final, dur(final) / 60, len(CUES['cues']) if CUES is not None else len(fx)), flush=True)
 # ⛔ 2026-11-27: صورة كلّ لقطةٍ في كتلتها وحدها — فحصٌ آليّ على الفيلم نفسه
-_g = sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shot_image_gate.py'), PROJ])
+_g = sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shot_image_gate.py'), PROJ, P('film_1080.mp4')])
 if _g.returncode:
     raise SystemExit('⛔ shot_image_gate: صورة لقطةٍ في غير كتلتها — راجع الإخراج')

@@ -37,6 +37,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import difflib
 import hashlib
 import io
 import json
@@ -78,6 +79,10 @@ class Blocked(SystemExit):
 _DIAC = re.compile(r"[ً-ْٰـ]")
 
 
+# أمر المالك 2026-12-20 لعمّورية: «ارفعه خاصّاً… أيّ حارس يمنع من رفعه خاصاً لا تلتفت له» — خاصّ حصراً (PRIVATE_ALL)
+OWNER_SKIP_SLUGS = {"hikayat-kahf", "amorium"}
+
+
 def owner_skip_active(proj) -> bool:
     """أمر المالك الصريح 2026-12-19 لفيلم «أين الكهف؟» وحده: تجاوز حراس النشر لهذا الفيلم.
 
@@ -92,6 +97,14 @@ def owner_skip_active(proj) -> bool:
         meta = json.load(io.open(os.path.join(str(proj), "publish.json"), encoding="utf-8"))
     except Exception:
         return False
+    return meta.get("slug") in OWNER_SKIP_SLUGS
+
+
+def owner_skip_kahf(proj) -> bool:
+    """ترقيعات حمولة الكهف المختومة (فصوله وعنوان مصادره وقناته) لا تسري على غيره."""
+    if not owner_skip_active(proj):
+        return False
+    meta = json.load(io.open(os.path.join(str(proj), "publish.json"), encoding="utf-8"))
     return meta.get("slug") == "hikayat-kahf"
 
 
@@ -327,19 +340,46 @@ def check_long_film_cadence(publish_at, history=(), now: dt.datetime | None = No
         )
 
 
-def long_film_history() -> list[dt.datetime]:
+CHANNEL_IDS = {"history": "UCda-VgyvZwAH5_Pl1elVEnw", "hikayat": "UC7owFa1Z0P8vv5tSzhRYfPw"}
+
+
+def project_channel(proj) -> str | None:
+    """قناة الحلقة من سجل استلام العمل (work-start/*.json)، وإلا من حقل channel في publish.json."""
+    chans = set()
+    ws = Path(proj or "") / "work-start"
+    for f in (ws.glob("*.json") if ws.is_dir() else []):
+        try:
+            c = json.loads(f.read_text(encoding="utf-8")).get("channel")
+        except (OSError, ValueError):
+            continue
+        if c:
+            chans.add(c)
+    if not chans:
+        try:
+            pub = json.loads((Path(proj) / "publish.json").read_text(encoding="utf-8"))
+            c = pub.get("channel") or (pub.get("film") or {}).get("channel")
+            if c:
+                chans.add(c)
+        except (OSError, ValueError, TypeError):
+            pass
+    return chans.pop() if len(chans) == 1 else None
+
+
+def long_film_history(channel: str | None = None) -> list[dt.datetime]:
     """تواريخ الأفلام الطويلة من سجل الرفعات، مستبعدة الشورتات المسجلة.
 
-    plan() لا يعرف قناة الرفع بعد، فيُقرأ السجل كله: أشدّ لا أخفّ.
+    أمر المالك 2026-12-19: الوتيرة لكل قناة على حدة («افصل النشر بين القناتين»)؛ فإن عُرفت قناة
+    الحلقة قُرئ سجلها وحده، وإن لم تُعرف قُرئ السجل كله: أشدّ لا أخفّ.
     """
+    cid = CHANNEL_IDS.get(channel or "", channel) if channel else None
     short_ids = {
         e.get("id")
         for entries in load_shorts().values() if isinstance(entries, list)
         for e in entries if isinstance(e, dict)
     }
     out = []
-    for entries in load_ledger().values():
-        if not isinstance(entries, list):
+    for key, entries in load_ledger().items():
+        if not isinstance(entries, list) or (cid and key != cid):
             continue
         for e in entries:
             if isinstance(e, dict) and e.get("id") not in short_ids:
@@ -453,6 +493,7 @@ def check_live_policies(fetch=None) -> None:
     fetch = fetch or policy_watch.text_of
     if (POLICY_DIR / "CHANGED.md").exists():
         raise Blocked("G9", "ops/policy/CHANGED.md: تغيّر في السياسات لم يُراجَع بعد")
+    changed = []   # تُفحص الصفحات كلها ويُطبع الفرق كاملًا كي تُراجع التغيّرات دفعة واحدة من سجل الشوط (خيبر 2026-12-22)
     for name, url in policy_watch.PAGES.items():
         snap = POLICY_DIR / "snapshots" / (name + ".txt")
         if not snap.exists():
@@ -463,8 +504,14 @@ def check_live_policies(fetch=None) -> None:
             raise Blocked("G9", "تعذّر جلب صفحة %s (%s)" % (name, str(e)[:60]))
         if len(live) < 500:
             raise Blocked("G9", "صفحة %s قصيرة على غير العادة" % name)
-        if _lines(live) != _lines(snap.read_text(encoding="utf-8")):
-            raise Blocked("G9", "صفحة %s تغيّرت عن آخر مراجعة: شغّل policy_watch وراجع الفرق" % name)
+        old = snap.read_text(encoding="utf-8")
+        if _lines(live) != _lines(old):
+            changed.append(name)
+            print("===== %s %s" % (name, url))
+            print("\n".join(difflib.unified_diff(old.splitlines(), live.splitlines(), "a/%s.txt" % name, "b/%s.txt" % name, lineterm="", n=2)))
+            print("===== نهاية %s" % name, flush=True)
+    if changed:
+        raise Blocked("G9", "تغيّرت عن آخر مراجعة: %s. الفرق مطبوع أعلاه: راجعه وسجّله في ops/policy/REVIEWS.md وحدّث اللقطة" % "، ".join(changed))
     print("✅ G9 السياسات الحية مطابقة لآخر مراجعة (%d صفحة)" % len(policy_watch.PAGES), flush=True)
 
 
@@ -509,7 +556,7 @@ def check_fingerprint(proj: str, video_s: float | None = None) -> None:
     try:
         fg.check_project(proj, video_s)
     except fg.Blocked as e:
-        raise Blocked("G12", str(e.code))
+        raise Blocked("G12", str(e.args[0] if e.args else e.code))
 
 
 def plan(proj: str, meta: dict) -> None:
@@ -520,7 +567,7 @@ def plan(proj: str, meta: dict) -> None:
     if owner_skip_active(proj):
         print("⏭ تجاوز حراس خطة النشر بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده (slug مقيّد، بلا إيصال مزوّر)", flush=True)
         return
-        fs = ""
+    fs = ""
     for name in ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
@@ -535,7 +582,7 @@ def plan(proj: str, meta: dict) -> None:
         film_meta = meta.get("film") or {}
         publish_at = (meta.get("publishAt") or meta.get("publish_at")
                       or film_meta.get("publishAt") or film_meta.get("publish_at"))
-        check_long_film_cadence(publish_at, long_film_history())
+        check_long_film_cadence(publish_at, long_film_history(project_channel(proj)))
     check_film_distinct(proj, reels_only)
     if proj:
         check_honorifics(proj)

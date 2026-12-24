@@ -1,0 +1,37 @@
+{
+ "inspector": "الوكيل (معاينة بالعين بالحجم الكامل وبعرض 160 بكسل)",
+ "inspected_at": "2026-12-22",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "راية ملفوفة على رمح وسط مجلس ليلي حول النار، وكل العيون إليها",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "notes": "النص «لمن الراية؟» قُرئ حرفًا حرفًا وبعرض 160 بكسل؛ الرجال كلهم من ظهورهم؛ لا امرأة ولا صليب ولا كتابة أخرى",
+   "shows_opponent_face": false
+  },
+  {
+   "file": "thumb-b.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "مرحب يصرخ متحديًا وسيفه مرفوع أمام باب الحصن، والمسلم يواجهه من ظهره براية",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "notes": "النص «من يبارزه؟» مقروء بعرض 160 بكسل؛ الوجه الظاهر للخصم وحده، غاضب صارخ لا هيئة وقار؛ حامل الراية من ظهره",
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  },
+  {
+   "file": "thumb-c.jpg",
+   "passed": true,
+   "readable_at_160": true,
+   "hook": "رجل من ظهره يرفع باب حصن ضخمًا والسهام فيه",
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "notes": "النص «حمل الباب؟» مقروء بعرض 160 بكسل؛ كل الوجوه محجوبة أو من الخلف؛ لا دم",
+   "shows_opponent_face": false
+  }
+ ]
+}

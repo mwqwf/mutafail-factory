@@ -1,0 +1,51 @@
+[
+ {
+  "id": "d_001",
+  "title": "ليلة الراية"
+ },
+ {
+  "id": "d_010",
+  "title": "صباح المساحي",
+  "phase": "setup"
+ },
+ {
+  "id": "d_019",
+  "title": "غطفان",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_024",
+  "title": "الرحى",
+  "phase": "battle"
+ },
+ {
+  "id": "d_029",
+  "title": "حادي القوم",
+  "phase": "buildup"
+ },
+ {
+  "id": "d_036",
+  "title": "مرحب",
+  "phase": "battle"
+ },
+ {
+  "id": "d_049",
+  "title": "لمن الراية؟",
+  "phase": "battle"
+ },
+ {
+  "id": "d_073",
+  "title": "حيدرة",
+  "phase": "battle"
+ },
+ {
+  "id": "d_086",
+  "title": "الباب",
+  "phase": "battle"
+ },
+ {
+  "id": "d_099",
+  "title": "صباح الفتح",
+  "phase": "aftermath"
+ }
+]

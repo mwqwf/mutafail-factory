@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+"""التجربة لا تتسرّب إلى الرفع، والمقطع القديم باسمه نفسه لا يدخل الفيلم."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import export_audit
+import rehearsal
+
+
+def w(p, d):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        self.p = Path(self.t.name)
+        for i in ("S1", "S2"):
+            (self.p / "clips").mkdir(exist_ok=True)
+            (self.p / "clips" / (i + ".mp4")).write_bytes(i.encode())
+        (self.p / "clips/S1_reuse.mp4").write_bytes(b"old")
+        w(self.p / "shots.json", [{"id": i, "kind": "live", "file": "I1"} for i in ("S1", "S2", "S3")])
+        w(self.p / "motion_classes.json", {"shots": [
+            {"id": "S1", "clip_sha256": export_audit.sha(self.p / "clips/S1.mp4")}, {"id": "S2", "clip_sha256": "0" * 64}, {"id": "S3"}]})
+
+    def tearDown(self):
+        self.t.cleanup()
+
+    def test_old_clip_removed_accepted_kept(self):
+        self.assertEqual(export_audit.stale_clips(self.p), (["S2"], ["S3"]))
+        self.assertEqual(export_audit.clips(self.p), 3)
+        self.assertEqual([x.name for x in (self.p / "clips").iterdir()], ["S1.mp4"])
+
+    def test_reviews_need_rehearsal_mark(self):
+        self.assertEqual(rehearsal.reviews(self.p, self.p / "x.json"), 1)
+        self.assertFalse((self.p / "film.review.json").exists())
+
+    def test_publish_refuses_rehearsal_first(self):
+        src = (Path(__file__).parent / "publish_youtube.py").read_text(encoding="utf-8")
+        body = src[src.index("def main():"):]
+        self.assertLess(body.index("REHEARSAL.json"), body.index("publish.json"))
+
+    def test_workflow_never_uploads_rehearsal_payload(self):
+        y = (Path(__file__).parents[1] / ".github/workflows/weekly-film.yml").read_text(encoding="utf-8")
+        s = y[y.index("- name: ⑥ حمولة"):y.index("- name: ⑥ب")]
+        self.assertLess(s.index("ولا تُرفع"), s.index("gh release upload"))
+
+
+if __name__ == "__main__":
+    unittest.main()

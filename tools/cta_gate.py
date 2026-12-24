@@ -68,7 +68,34 @@ def film_blocks(blocks: list[dict]) -> list[dict]:
     return [b for b in blocks if not b.get("reel_only")]
 
 
+def texts_key(blocks: list[dict]) -> str:
+    import hashlib
+    return hashlib.sha256("\n".join(b["id"] + "|" + (b.get("text") or "") for b in blocks).encode()).hexdigest()
+
+
+def write_measured(proj, blocks: list[dict], bt: dict) -> None:
+    """أزمنة الكتل على الصوت الفعلي (tools/film_checks.py) مربوطة بنص الكتل وترتيبها، فتُبطل عند أي تغيير."""
+    b = film_blocks(blocks)
+    with open(os.path.join(str(proj), "block_times.json"), "w", encoding="utf-8") as f:
+        json.dump({"texts": texts_key(b), "times": {x["id"]: [round(float(v), 3) for v in bt[x["id"]][:2]] for x in b}}, f, indent=1)
+
+
+def attach_measured(proj, blocks: list[dict]) -> list[dict]:
+    """يضع _t و_end من القياس إن طابق النص؛ وإلا بقي تقدير الكلمات. (خيبر: التقدير 233 ث والفعلي 338 ث للنداء نفسه)"""
+    p = os.path.join(str(proj), "block_times.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        if d.get("texts") == texts_key(film_blocks(blocks)):
+            for b in blocks:
+                if b["id"] in d["times"]:
+                    b["_t"], b["_end"] = d["times"][b["id"]]
+    return blocks
+
+
 def starts_of(film: list[dict]) -> tuple[dict, float]:
+    if film and all("_t" in b for b in film):
+        return {b["id"]: b["_t"] for b in film}, film[-1]["_end"]
     start, t = {}, 0.0
     for b in film:
         start[b["id"]] = t
@@ -195,7 +222,7 @@ def load_blocks(proj: str) -> list[dict]:
     if not os.path.exists(p):
         return []
     with open(p, encoding="utf-8") as f:
-        return json.load(f)
+        return attach_measured(proj, json.load(f))
 
 
 def load_plan(proj: str) -> tuple[dict | None, str | None]:

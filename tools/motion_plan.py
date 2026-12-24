@@ -84,7 +84,7 @@ def lint(shots: list, starts: list | None = None) -> list[str]:
             mv = s.get('move3d')
             if mv not in moves:
                 errs.append('%s: الحركة «%s» لا تناسب شعور %s (المسموح: %s)' % (sid, mv, em, ' '.join(moves)))
-            if mv and mv == prev:
+            if mv and mv == prev and not s.get('map'):      # الخريطة حركتها من تقريبها (zoom) لا من move3d
                 errs.append('%s: الحركة %s نفسها في لقطتين متجاورتين — رتابة' % (sid, mv))
             if float(s.get('energy', 1.0)) > 1.4:
                 errs.append('%s: شدّة %.2f فوق 1.4 — تمطّط عند حوافّ العمق' % (sid, float(s['energy'])))

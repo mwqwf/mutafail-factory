@@ -1,0 +1,17 @@
+{
+  "decision": "approved",
+  "channel": "history",
+  "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
+  "sha256": {
+    "script.md": "6e4018dfa5af79985e586d5dd8266e570a5ee8e0c31faff050a03e0ed19fd6e0",
+    "blocks.json": "5336d68c3fc37aa738781b021c532e306d05fe1e98766e3a2807106350deff36",
+    "publish.json": "570870b6043864313cc32f1e6ae3ea61680b5238f342b103e4bff9c70e105f9a",
+    "choice.md": "d76cd3a610faf31f369f5430d4f977f48a2bdbd68f40d80a759f733dc3bbe84e",
+    "meta.md": "e091cff1e2c9ad36726eb80737a67b95ab8e1e1733087a66f32bd08881c92d3b",
+    "production_plan.md": "0a5359bb46b6a58844e94b81d7efc9eca84287e57b38ab69c4ac886e14e84f1d",
+    "thumbs.json": "0a71d74a974f754eb5e02468ca11e1d169ecbfbcd1772f7b3fc6b1364a475d2b",
+    "editor_review.md": "693b7b3dc34c44993ba8054780b26e801df7149c99c367a5a0ec0011d1228c96",
+    "shotlist.json": "aa34fc0dd00145968fd6b776d397858a5580d7c5e0c9e87eeca4e5327bea1e95"
+  },
+  "approved_by": "الوكيل بعد مراجعته المستقلة (editor_review.md)؛ جولات مساعد يوتيوب ملغاة بأمر المالك 2026-12-19"
+}

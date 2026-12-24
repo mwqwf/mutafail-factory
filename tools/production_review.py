@@ -12,8 +12,8 @@ import subprocess
 from fractions import Fraction
 
 SOURCES = ("script.md", "blocks.json", "publish.json", "choice.md", "meta.md",
-           "production_plan.md", "thumbs.json", "studio_choice.md", "studio_script.md",
-           "editor_review.md")
+           "production_plan.md", "thumbs.json",
+           "editor_review.md")  # جولات مساعد يوتيوب أُلغيت نهائياً بأمر المالك 2026-12-19
 CHANNELS = {"history":"UCda-VgyvZwAH5_Pl1elVEnw","hikayat":"UC7owFa1Z0P8vv5tSzhRYfPw"}
 
 def read(path):
@@ -81,8 +81,21 @@ def hybrid_motion_allowed(meta, approval, report, media_name):
             and "https://youtu.be/" + film in reels[0].get("description", "")
             and not any(meta.get(k) or reels[0].get(k) for k in ("publicNow", "publishAt")))
 
-def check_motion(frames, motion, allow_hybrid=False):
+# ⭐ قاعدة لكل لقطة (اختيار المالك 2026-12-21، بعد دراسة مدار): تحلّ محلّ أرضية «75٪ مدفوع» الثابتة.
+# كل لقطة مجانية تحمل صنفها `class`، فتذهب إلى أرخص أداة تجتاز مراجعة العين:
+#   camera_ambient (كاميرا وأجواء: دخان، لهب، غبار، رايات) وlight_life (أشخاص أو خيل بحركة خفيفة)
+#     ⇐ مسموحة مجاناً (مدار) بشرط مراجعة عين مسمّاة `review`، وبعد تجربة مقارنة ناجحة مسجّلة في التقرير
+#     `free_motion_trial` = {"status": "passed", "ref": ...}.
+#   card وmap ⇐ مجانية دائماً (بطاقات النص والخرائط).
+#   body (حركة أجسام حقيقية: عدو، اقتحام، زحف) ⇐ مدفوعة دائماً، ولا تُقبل مجانية بحال.
+# سجلّ بلا أي `class` في لقطاته المجانية (الأفلام السابقة) يبقى على القاعدة القديمة 75٪.
+FREE_CLASSES = ("camera_ambient", "light_life", "card", "map")
+TRIAL_CLASSES = ("camera_ambient", "light_life")
+
+
+def check_motion(frames, motion, allow_hybrid=False, trial=None):
     end = paid = 0
+    per_shot = any(s.get("kind") == "free" and s.get("class") for s in motion)
     for shot in motion:
         stop = shot["end_frame"]
         if type(stop) is not int or shot["start_frame"] != end or not end < stop <= frames:
@@ -91,8 +104,21 @@ def check_motion(frames, motion, allow_hybrid=False):
             paid += stop - end
         elif shot["kind"] != "free":
             raise ValueError("نوع الحركة أو مرجع التوليد المدفوع غير صالح")
+        elif per_shot and not allow_hybrid:
+            c = shot.get("class")
+            if c == "body":
+                raise ValueError("لقطة حركة أجسام حقيقية مجانية: تبقى لجروك المدفوع")
+            if c not in FREE_CLASSES:
+                raise ValueError("لقطة مجانية بلا صنف صالح (%s)" % c)
+            if c in TRIAL_CLASSES:
+                if not str(shot.get("review") or "").strip():
+                    raise ValueError("لقطة مجانية من صنف %s بلا مراجعة عين مسمّاة" % c)
+                if not (isinstance(trial, dict) and trial.get("status") == "passed" and str(trial.get("ref") or "").strip()):
+                    raise ValueError("لقطات مدار قبل نجاح تجربة المقارنة المسجّلة (free_motion_trial)")
         end = stop
-    if end != frames or (not allow_hybrid and paid * 4 < frames * 3):
+    if end != frames:
+        raise ValueError("تغطية الحركة أقل من 100%")
+    if not allow_hybrid and not per_shot and paid * 4 < frames * 3:
         raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
 
 FILM_SIZE = (3840, 2160)
@@ -101,6 +127,11 @@ def check_film_resolution(kind, width, height):
     """الأفلام الطويلة فقط: ffprobe يجب أن يقيس 3840×2160. الريلات العمودية مستثناة."""
     if kind == "film" and (int(width), int(height)) != FILM_SIZE:
         raise ValueError("فيلم طويل بلا قياس 3840×2160 (ffprobe)")
+
+def history_cap_seconds():
+    import format_structures
+    return int(max(f["duration_min_range"][1] for f in format_structures.FORMATS.values()) * 60)
+
 
 def check_export(root, media, report, destination):
     approval = preflight(root)
@@ -116,7 +147,9 @@ def check_export(root, media, report, destination):
         raise ValueError("نوع التصدير أو عدد إطاراته غير صالح")
     check_film_resolution(report["format"], stream["width"], stream["height"])
     if report["format"] == "film":
-        if approval["channel"] == "history" and duration > 600:
+        # أمر المالك 2026-12-20 («أصلح ذلك الحارس»): سقف 600 ث كان يمنع كل فيلم معارك فوق عشر دقائق ويناقض أمر
+        # «ثماني دقائق فأكثر بلا حشو»؛ السقف الآن أعلى حدّ في نطاقات صيغ الأفلام نفسها (format_structures)
+        if approval["channel"] == "history" and duration > history_cap_seconds():
             raise ValueError("تجاوز سقف مدة القناة")
         if approval["channel"] == "history":
             tv = report.get("tv_review")
@@ -125,7 +158,7 @@ def check_export(root, media, report, destination):
     allowed = hybrid_motion_allowed(read(root / "publish.json"), approval, report, media.name)
     if report.get("motion_exception") and not allowed:
         raise ValueError("استثناء التحريك لا ينطبق على هذا الريل")
-    check_motion(frames, report["motion"], allowed)
+    check_motion(frames, report["motion"], allowed, report.get("free_motion_trial"))
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)

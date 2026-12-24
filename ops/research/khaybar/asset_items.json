@@ -1,0 +1,122 @@
+[
+ {
+  "file": "images/M01.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 38 to 41.5 east and latitude 23.5 to 26.5 north: the northern Hijaz with its black lava fields (harrat), dry wadis and small oases. Muted parchment, ochre and slate tones, soft relief shading, dark vignette at the edges. No text, no letters, no labels, no symbols, no city icons, no borders, no people, no flags. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "images/M02.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Top-down antique documentary map of a single desert oasis seen from above: dense palm groves and small irrigated fields threaded by dry channels, black lava rock around it, and three clusters of tiny stone hilltop fortresses drawn as small blocky towers at these pixel positions of a 1920x1080 frame: (760,420), (1000,640), (1300,560). Muted parchment, ochre and palm green, soft relief shading, dark vignette. No text, no letters, no labels, no symbols, no people, no flags. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M01_march.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (883,731) → (823,504) → (850,317) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M02_forts.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): three thin dashed pale gold rings, one around each fortress cluster at the pixel points (760,420), (1000,640), (1300,560), radius about 110 px; nothing else, fully transparent elsewhere. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M01_ghatafan.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in deep crimson with a soft dark outline, passing through these pixel points in order (1426,198) → (1179,234) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "cards/cmp_C01.png",
+  "size": [
+   1536,
+   768
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, 2 stacked right-aligned rows of bold white Kufi text, each row on its own darker strip: «قصة الباب عن أبي رافع: في سندها مجهول وانقطاع»، «أربعون رجلا عن جابر: منكر»"
+ },
+ {
+  "file": "cards/cmp_C02.png",
+  "size": [
+   1536,
+   768
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, 2 stacked right-aligned rows of bold white Kufi text, each row on its own darker strip: «صحيح مسلم: علي ضرب مرحبا»، «سيرة ابن إسحاق: محمد بن مسلمة». A small gold tag «الأصح» beside the first row"
+ },
+ {
+  "file": "images/C01.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "A dark cinematic close view of weathered ancient wooden planks with heavy iron studs, seen straight on, warm low torch light from one side, deep shadows. No people. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "images/C02.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Two plain straight iron swords lying crossed on dark rough cloth, seen from above, a single beam of warm light. No people, no symbols. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "thumbs/thumb-a.jpg",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Using the attached film still images/I30.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Night camp before dark hilltop fortresses: warriors seen from behind sitting around a campfire, all looking at a rolled plain dark war banner leaning on a spear in the firelight, orange embers against deep blue night. Put this exact Arabic text on one line in the upper left: «لمن الراية؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+ },
+ {
+  "file": "thumbs/thumb-b.jpg",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Using the attached film still images/I39.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Marhab, the warrior chief of Khaybar, a towering bearded man in a plain iron helmet and mail, face visible, furious, roaring a challenge with his straight sword raised before the gate of a black stone fortress. In the left foreground a Muslim warrior seen from behind holds a plain dark war banner on a spear, facing him. Hard midday light, high contrast, dust in the air. Put this exact Arabic text on one line in the upper right third: «من يبارزه؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+ },
+ {
+  "file": "thumbs/thumb-c.jpg",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Using the attached film still images/I45.jpg, make a YouTube thumbnail, 1920x1080, 16:9. A Muslim warrior seen from behind lifting a huge iron-studded wooden fortress door in front of him like a shield, arrows striking and sticking in it, a black stone fortress ahead, dust and hard light. Put this exact Arabic text on one line at the top right: «حمل الباب؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+ },
+ {
+  "file": "cards/c1.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «لأعطين الراية غدا رجلا يحب الله ورسوله»; second line in bold gold Kufi «صحيح البخاري 5/134»; on the left a small pill tag in dark green with white text «ثابت»"
+ },
+ {
+  "file": "cards/c2.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «فنفث فيه ثلاث نفثات فما اشتكيتها حتى الساعة»; second line in bold gold Kufi «صحيح البخاري 5/133»; on the left a small pill tag in dark green with white text «ثابت»"
+ },
+ {
+  "file": "cards/c3.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «فطاح ترسه فتناول بابا كان عند الحصن فترس به»; second line in bold gold Kufi «البداية والنهاية»; on the left a small pill tag in muted red with white text «ضعيف مشهور»"
+ }
+]

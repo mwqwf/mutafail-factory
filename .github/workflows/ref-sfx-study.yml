@@ -1,0 +1,46 @@
+name: دراسة مؤثرات فيديو مرجعي (بلا نشر)
+
+run-name: 🎧 دراسة مؤثرات ${{ github.event.head_commit.message }}
+
+# يُطلق بدفع ملف ops/ref-study/<اسم>.json فيه {"url": "...", "seconds": 150}
+# يحلّل أوائل الفيديو: تصنيف الأصوات ثانيةً بثانية (PANNs على AudioSet) وإطارات مصغّرة للمراجعة.
+# ⛔ لا يُحفظ الفيديو ولا صوته في المستودع؛ المخرج تحليل وإطارات مصغّرة في أثر يُحذف بعد يوم.
+on:
+  push:
+    paths: ["ops/ref-study/*.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q yt-dlp "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          pip install -q panns-inference librosa numpy
+      - name: التنزيل والتحليل
+        run: |
+          set -euo pipefail
+          F=$(git show --pretty= --name-only ${{ github.sha }} | grep '^ops/ref-study/.*\.json$' | head -1)
+          URL=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['url'])" "$F")
+          SEC=$(python -c "import json,sys;print(json.load(open(sys.argv[1])).get('seconds',150))" "$F")
+          mkdir -p w out/frames
+          yt-dlp -q -f "best[height<=480]/best" --download-sections "*0-$SEC" -o "w/v.%(ext)s" "$URL"
+          V=$(ls w/v.*)
+          ffmpeg -v error -i "$V" -t "$SEC" -ac 1 -ar 32000 w/a.wav
+          ffmpeg -v error -i "$V" -t "$SEC" -vf "fps=1/4,scale=360:-2" -q:v 5 out/frames/f_%03d.jpg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" > out/duration.txt
+          python tools/ref_sfx_study.py w/a.wav out/sound_events.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ref-study
+          path: out/
+          retention-days: 1

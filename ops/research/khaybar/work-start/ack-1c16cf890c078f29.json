@@ -1,0 +1,15 @@
+{
+  "worker": "Claude-khaybar",
+  "revision": "2c83ebed1afb94015b98fccef4445474b2bcd3ec48b00a00d2c62ba27b64ffe6",
+  "questions": [
+    "film_size",
+    "studio_when",
+    "music",
+    "own_tools",
+    "tts_official_model",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-22T20:32:02+00:00"
+}

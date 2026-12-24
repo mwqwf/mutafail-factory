@@ -31,11 +31,11 @@ def workflow_text():
 def step6_lines():
     t = workflow_text()
     i = t.index('⑥ حمولة النشر المختومة')
-    seg = t[i:i + 2600]
+    seg = t[i:i + 3200]
     lines = []
     for ln in seg.split('\n'):
         s = ln.strip()
-        if s.startswith('mkdir -p pub/reels') or s.startswith('T=$(python'):
+        if s.startswith('python tools/export_audit.py pack') or s.startswith('T=$(python'):
             lines.append(s)
     return lines
 
@@ -57,7 +57,7 @@ def run_step6(proj_publish, proj_files, slug='hikayat-kahf'):
         with open(p, 'wb') as f:
             f.write(b'\0' * 8)
     script = 'set -euo pipefail\ncd "$1"\nSLUG=%s\n%s\n%s\necho "T=$T"\n' % (
-        slug, lines[0], lines[1])
+        slug, lines[0].replace('tools/export_audit.py', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'export_audit.py')), lines[1])
     env = dict(os.environ)
     shim = os.path.join(d, 'shim')
     os.makedirs(shim, exist_ok=True)
@@ -117,7 +117,7 @@ def test_default_thumb_still_last_resort():
 
 def test_film_full_threshold_covers_full_film():
     t = workflow_text()
-    m = re.search(r'stat -c%s proj/film\.mp4\)" -lt (\d+)', t)
+    m = re.search(r'stat -c%s \$V\)" -lt (\d+)', t)
     assert m, 'سطر film_full غير موجود'
     assert int(m.group(1)) >= 1900000000, m.group(1)
 

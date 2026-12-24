@@ -1,0 +1,122 @@
+[
+ {
+  "file": "images/M01.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 28 to 45 east and latitude 33 to 41 north: Anatolia, the Taurus mountains, the north-east corner of the Mediterranean in the south-west, the Euphrates and Tigris rivers in the south-east. Muted parchment, ochre and slate tones, soft relief shading, dark vignette at the edges. No text, no letters, no labels, no symbols, no city icons, no borders, no people, no flags. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "images/M02.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "Top-down antique documentary terrain map, equirectangular, covering exactly longitude 28 to 45 east and latitude 33 to 41 north: Anatolia, the Taurus mountains, the north-east corner of the Mediterranean in the south-west, the Euphrates and Tigris rivers in the south-east. Muted parchment, ochre and slate tones, soft relief shading, dark vignette at the edges. No text, no letters, no labels, no symbols, no city icons, no borders, no people, no flags. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M01_frontier.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in a thin dashed pale gold line (the frontier), not an arrow, no head with a soft dark outline, passing through these pixel points in order (909,780) → (1056,702) → (1166,637) → (1275,533) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M01_raid.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M01.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in deep crimson with a soft dark outline, passing through these pixel points in order (991,543) → (1220,585) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M02_a1.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (1755,988) → (1284,782) → (888,667) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M02_a2.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (888,667) → (875,625) → (690,312) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "map/M02_a3.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "prompt": "Transparent PNG layer the exact size of images/M02.jpg (1920x1080 after resizing): one bold hand-drawn campaign arrow in warm gold with a soft dark outline, passing through these pixel points in order (690,312) → (540,420) and ending in a clear arrow head at the last point; nothing else on the layer, fully transparent elsewhere. Draw it over the map image so it follows the real places, then export the arrow alone. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "cards/cmp_C01.png",
+  "size": [
+   1536,
+   768
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, 2 stacked right-aligned rows of bold white Kufi text, each row on its own darker strip: «امرأة هاشمية أسيرة، يجيبها على سريره»، «امرأة من السبي، بلغه قولها». A small gold tag «الأقدم» beside the second row"
+ },
+ {
+  "file": "cards/cmp_C02.png",
+  "size": [
+   1536,
+   768
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, 3 stacked right-aligned rows of bold white Kufi text, each row on its own darker strip: «الصيحة: محتملة»، «الجواب من السرير والخروج من الساعة: مرجوح»، «النفير والحملة والفتح: ثابت»"
+ },
+ {
+  "file": "images/C01.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "A dark cinematic cross-section of four stacked earth strata, like an archaeological excavation wall, seen straight on, warm torch light, each stratum a different soil colour and texture. The second stratum from the top glows softly in gold, the others dim. No people, no tools, no bones. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "images/C02.jpg",
+  "size": [
+   3344,
+   1882
+  ],
+  "prompt": "A dark cinematic cross-section of four stacked earth strata, like an archaeological excavation wall, seen straight on, warm torch light, each stratum a different soil colour and texture. All four strata evenly lit. No people, no tools, no bones. No text, no letters, no captions, no watermark."
+ },
+ {
+  "file": "cards/c1.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «بنى وجه السور بالحجارة حجرا حجرا، وصير وراءه حشوا»; second line in bold gold Kufi «تاريخ الرسل والملوك 9/63»; on the left a small pill tag in dark green with white text «ثابت»"
+ },
+ {
+  "file": "cards/c2.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «يحشو جلدها ترابا ثم يؤتى بالجلود حتى تطرح في الخندق»; second line in bold gold Kufi «تاريخ الرسل والملوك 9/65»; on the left a small pill tag in dark green with white text «ثابت»"
+ },
+ {
+  "file": "cards/c3.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «لبيت صوتا زبطريا هرقت له كأس الكرى»; second line in bold gold Kufi «ديوان أبي تمام 1/40»; on the left a small pill tag in dark green with white text «ثابت»"
+ },
+ {
+  "file": "cards/c4.png",
+  "size": [
+   1536,
+   512
+  ],
+  "prompt": "PNG with a REAL transparent background (alpha channel), no checkerboard: a dark charcoal, slightly translucent rounded panel with a thin gold border. Write the Arabic text EXACTLY as given, letter by letter, correctly joined, right-to-left, without diacritics, adding no other words, letters, logos or watermark; crisp and fully legible. Inside, right-aligned: first line in cream Naskh «امرأة هاشمية صاحت… فأجابها وهو جالس على سريره»; second line in bold gold Kufi «الكامل في التاريخ 6/38»; on the left a small pill tag in muted red with white text «ضعيف مشهور»"
+ }
+]

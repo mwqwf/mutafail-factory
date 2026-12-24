@@ -2,7 +2,7 @@
 """حارس «نطق التعليمات»: يمسك كل كتلةٍ نطق فيها النموذجُ توجيهَ الأداء الإنجليزي أو أيَّ كلامٍ إنجليزي
 (درس الزلاقة 2026-09-28: قال الراوي «Say quickly…» بصوتٍ مسموع ثم حُرِّك على صوته).
 الاستعمال: python style_leak.py <proj>
-لكل كتلةٍ ممسوكة: يحذف style وdirector منها في blocks.json، ويحذف صوتها ليُعاد توليده بلا توجيه.
+لكل كتلةٍ ممسوكة: تُسجَّل في audio/.plain.json (لا يُمسّ blocks.json)، ويُحذف صوتها ليُعاد توليده بلا توجيه.
 (الأرك 2026-10-04: صار التوجيه في director «ملاحظاتٌ ثم TRANSCRIPT»، وكان الحارس يحذف style وحده فيُعاد التوجيه نفسه.)
 رمز الخروج 1 إن أُمسك شيء (ليعاد التوليد والإصغاء قبل أي تحريك)، و0 إن كان الصوت نظيفاً."""
 import json, os, re, sys
@@ -25,11 +25,15 @@ for k, v in res.items():
         leak.append(k)
 if not leak:
     print('لا نطقَ لتعليماتٍ إنجليزية'); sys.exit(0)
-blocks = json.load(open(P('blocks.json'), encoding='utf-8'))
-for b in blocks:
-    if b['id'] in leak:
-        b.pop('style', None); b.pop('director', None)
-json.dump(blocks, open(P('blocks.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# ⛔ عمّورية 2026-12-20: كان الحارس يحذف التوجيه من blocks.json نفسه، فتغيّرت بصمة النصّ بعد بوّابة ما قبل الإنتاج
+#    وسقط المونتاج في آخره («تغيّر نص الحلقة بعد البوابة»). ⇒ النصّ لا يُمسّ؛ تُسجَّل الكتلة في audio/.plain.json
+#    الذي يقرؤه gen25.js فيولّدها بنصّها وحده بلا توجيه، في هذا الشوط وما بعده (يعبر مع الصوت في الحالة).
+os.makedirs(P('audio'), exist_ok=True)
+try: plain = json.load(open(P('audio', '.plain.json'), encoding='utf-8'))
+except Exception: plain = {}
+for k in leak:
+    plain[k] = 'style_leak'
+json.dump(plain, open(P('audio', '.plain.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 shots = json.load(open(P('shots.json'), encoding='utf-8')) if os.path.exists(P('shots.json')) else []
 for k in leak:
     for f in (P('audio', k + '.wav'),):

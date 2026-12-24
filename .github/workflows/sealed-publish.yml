@@ -100,15 +100,18 @@ jobs:
               print('REEL_TITLES=' + json.dumps(rt, ensure_ascii=False))
           # أمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تجاوز بوابات النشر لهذا الفيلم حصرًا
           if d.get('owner_skip_gates'):
-              assert sys.argv[1].split('/')[-1] == 'hikayat-kahf.json', 'owner_skip_gates مرفوض لأي فيلم غير «أين الكهف؟»'
+              # والمالك 2026-12-20 لعمّورية: «ارفعه خاصّاً… أيّ حارس يمنع من رفعه خاصاً لا تلتفت له» ⇒ خاصّ حصراً
+              _f = sys.argv[1].split('/')[-1]
+              assert _f in ('hikayat-kahf.json', 'amorium.json'), 'owner_skip_gates مرفوض لأي فيلم غير «أين الكهف؟» وعمّورية'
+              assert _f == 'hikayat-kahf.json' or (d.get('private_all') and not d.get('publish_at')), 'تجاوز عمّورية للرفع الخاصّ وحده'
               print('OWNER_SKIP_GATES=1')
           PY
           fi
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       # الحارس البصري للتصدير يحتاج NumPy وPillow حتى يعمل قبل طلب الرفع.
-      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client numpy pillow
-      - run: python -c 'import numpy; from PIL import Image'
+      - run: pip install -q google-auth google-auth-oauthlib google-api-python-client numpy pillow opencv-python-headless
+      - run: python -c 'import numpy, cv2; from PIL import Image'
       # ffprobe لحارس الريلز reel_shape (عين جالوت 2026-09-29: سقط الرفع بعد الفيلم لغيابه عن العدّاء)
       - run: command -v ffprobe || { sudo rm -f /etc/apt/sources.list.d/microsoft*; sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg; }
 
@@ -117,6 +120,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          # أصل 4K نحو 3.6 غ.ب، وفكّه يحتاج ثلاث نسخ على القرص
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           mkdir -p sealed && cd sealed
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" --clobber
           sed -i 's/ \*/  /' SHA256SUMS
@@ -175,7 +180,7 @@ jobs:
       #    قرأ الشوطُ حالةَ الفرع القديمة فلم يعرف ريلزاً نُشر ثم حذفه المالك، فأعاد رفعه.
       #    ⇒ ما سجّلته الحالة منشوراً لا يُرفع ثانيةً ولو غاب عن القناة.
       - name: حالةُ النشر من master
-        run: git fetch -q origin master && git checkout origin/master -- ops/state/ && cat ops/state/last_publish.json 2>/dev/null | head -40 || true
+        run: python tools/state_from_master.py && head -40 ops/state/last_publish.json
 
       # ⭐ بوّابة الافتتاحية قبل النشر (خطّة مؤتة §١٢، وحكم المالك 2026-10-05 بإلغاء طقوس الافتتاحية القديمة دائماً):
       #    يشاهد جيميناي أوّل أربع دقائق من الفيلم النهائيّ بمعيار تشريح الافتتاحيات (tools/opening_gate.py).
@@ -191,7 +196,10 @@ jobs:
       - name: سجل الحراس والحارس اللفظي وإيصال ما قبل الإنتاج
         run: |
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
-          python tools/guard_registry.py check && python tools/lexical_guard.py proj && python tools/preproduction_gate.py --require proj
+          python tools/guard_registry.py check
+          python tools/lexical_guard.py proj
+          # الإيصال المطابق يكفي؛ وإن سُجّل شيء على master بعد ختم الحمولة أُعيدت البوابة كاملةً على حالته الآن بدل إسقاط فيلم مكتمل (خيبر 2026-12-22)
+          python tools/preproduction_gate.py --require proj || python tools/preproduction_gate.py proj
       - name: بوّابة المخالفات (نصّ)
         run: |
           if [ "${OWNER_SKIP_GATES:-}" = "1" ]; then echo "⏭ بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده: تُتخطّى هذه البوابة (تجاوز موثّق، لا إيصال مزوّر)"; exit 0; fi
@@ -240,6 +248,11 @@ jobs:
         env:
           YT_OAUTH_JSON: ${{ env.YT_OAUTH_SEALED_JSON || secrets.YT_OAUTH_JSON }}
         run: python tools/publish_youtube.py proj
+
+      - name: تسجيل بصمة افتتاح المؤثّرات (لتمايز الأفلام التالية — أمر المالك 2026-12-19)
+        run: |
+          [ -f proj/sfx_cues.json ] || { echo "لا ورقة إشارات في الحمولة"; exit 0; }
+          python tools/sfx_opening.py record proj --slug "${TAG%-payload}" || echo "::warning::تعذّر تسجيل بصمة الافتتاح"
 
       - name: تصحيحُ عناوين منشورة ("retitle" في ops/publish/<slug>.json)
         env:

@@ -1,0 +1,1070 @@
+{
+ "_وصف": "صنف حركة كل لقطة ومحرّكها ومراجعتها؛ يُبنى منه سجل الحركة في film.review.json (tools/export_audit.py). ما بلا clip_sha256 ينتظر مقطعه.",
+ "free_motion_trial": {
+  "status": "passed",
+  "ref": "khaybar-madar-trial-2026-12-21",
+  "sample_passed": "6 من 11",
+  "approved_by": "المالك فوّض القرار 2026-12-21 18:16 («القرار لك… إن اعتمدتها فأنا أيضاً أعتمدها»)، واعتمدها الوكيل بعد فحص الإطارات"
+ },
+ "shots": [
+  {
+   "id": "S001",
+   "image": "I03",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "madar",
+   "clip_sha256": "69b4d8c68b920af31d006b333c7c16f7abc2d45d8fd724c9d511fb359e2f3548",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S002",
+   "image": "I03",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "madar",
+   "clip_sha256": "c744352e4e823d0ae9a2939239410be91c13da55eedf23b9c7fa47081492e420",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S003",
+   "image": "I01",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "70ca45c23e661973afdaa540b7cf2e8bad37c40a71209e20b9aaeacecc90ea96",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S004",
+   "image": "I01",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "c87c39089041835f567c0d82d5f7557111d4c1c0dfd5480a2cd1e316675d0f44",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S005",
+   "image": "I13",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "96b30438ff1ef218787dc5f3843fc4e2becdf94c3c10d2ed7100d91808df6c76",
+   "generation_id": "grok-job:khaybar/S005@96b30438ff1ef218"
+  },
+  {
+   "id": "S006",
+   "image": "I04",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "7d1ba13b4276383c73d57b41438d2d1bbac1247347f042f0bafa5b883f3adf90",
+   "generation_id": "grok-job:khaybar/S006@7d1ba13b4276383c"
+  },
+  {
+   "id": "S007",
+   "image": "I04",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "0426b6dc3032a5efa626e6611845c03d11b385b8814fe66c6ba672bbb2383f91",
+   "generation_id": "grok-job:khaybar/S007@0426b6dc3032a5ef"
+  },
+  {
+   "id": "S008",
+   "image": "I05",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "85aa5b751e7576f15f571c9daae7fab1743ba17ee38d5b8b1d0d28a8e9d2cc11",
+   "generation_id": "grok-job:khaybar/S008@85aa5b751e7576f1"
+  },
+  {
+   "id": "S009",
+   "image": "I05",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "d857f7ce3b4916bdac729c706dc9ad869cf6500ff981b152349f875d1eb48c1c",
+   "generation_id": "grok-job:khaybar/S009@d857f7ce3b4916bd"
+  },
+  {
+   "id": "S010",
+   "image": "I02",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "dd3ecc5707871f4514d758f4bec52c41b0b9060dcc385ae5a0e1bb5de2c8d4a2",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S011",
+   "image": "I02",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "934986b809a410f1e3f99aafc70c127ef95a2834f6edf2842e2aafbee130a795",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S012",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "madar",
+   "clip_sha256": "e72c2bb5830a1cae23ea5e422bfef49fc666cb4cad304b3d96c68dd5e1a3b6bc",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S013",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "madar",
+   "clip_sha256": "ad1ed5b052d15ae666a792b41975807547df240aa22b99e7a65c248d9c77325f",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S014",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "madar",
+   "clip_sha256": "911f7311af4f865bb9a808d7f3023550047ace4696278346cd21ffa5367e81bf",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S015",
+   "image": "I08",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "6231b0f9c52e95829ce9f53b3138bede4e47ae794dd804b317e2952f671613ea",
+   "generation_id": "grok-job:khaybar/S015@6231b0f9c52e9582"
+  },
+  {
+   "id": "S016",
+   "image": "I09",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "126333c06817d734436cf1d9f82d832c6f801f71cb083efdbcdb160c3ede2012",
+   "generation_id": "grok-job:khaybar/S016@126333c06817d734"
+  },
+  {
+   "id": "S017",
+   "image": "I66",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "940b9d6fa6178f5186def5db9a1e5292fdb86df108fe51f4c615fbb8156cdec0",
+   "generation_id": "grok-job:khaybar/S017@940b9d6fa6178f51"
+  },
+  {
+   "id": "S018",
+   "image": "I11",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "e85f649eb0fd1dea6bcc66411f407a5d37799a605921852e001feb060ad01cd8",
+   "generation_id": "grok-job:khaybar/S018@e85f649eb0fd1dea"
+  },
+  {
+   "id": "S019",
+   "image": "I12",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "83caa9f27f66f6b4c691257037ab2df0831e91e02fc321bf65bf986bd7cf1cde",
+   "generation_id": "grok-job:khaybar/S019@83caa9f27f66f6b4"
+  },
+  {
+   "id": "S020",
+   "image": "I12",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "62d57c66914832cd9a1db5a99ae53a5dd939cb0f4902a7c61b7142f2b2de9e99",
+   "generation_id": "grok-job:khaybar/S020@62d57c66914832cd"
+  },
+  {
+   "id": "S021",
+   "image": "I62",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "0a247d0d16d60406b5b7b7e350a28aa3c54b9272b6c22cabdf371cbf2a7a4272",
+   "generation_id": "grok-job:khaybar/S021@0a247d0d16d60406"
+  },
+  {
+   "id": "S022",
+   "image": "I14",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "def52498b303eed45efefcd73d242000d124b77015d3e28d8352cbe6dea78613",
+   "generation_id": "grok-job:khaybar/S022@def52498b303eed4"
+  },
+  {
+   "id": "S023",
+   "image": "M02",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S024",
+   "image": "M02",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S025",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S026",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S027",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S028",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S029",
+   "image": "I67",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "3b6289e83f76727405c9d88a14600517a3f84a6845d261e5196c113fd03420a5",
+   "generation_id": "grok-job:khaybar/S029@3b6289e83f767274"
+  },
+  {
+   "id": "S030",
+   "image": "I64",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "a63046d6e76113726804f71a364ddbcaaf11a26809b3c83ea0aad0483ba77f28",
+   "generation_id": "grok-job:khaybar/S030@a63046d6e7611372"
+  },
+  {
+   "id": "S031",
+   "image": "I18",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "3fea7c13df177cd6a6c54638fbafbe7894491ca53a56ddcdaccdc066d07ba58e",
+   "generation_id": "grok-job:khaybar/S031@3fea7c13df177cd6"
+  },
+  {
+   "id": "S032",
+   "image": "I19",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "de568b7507509a888270c245295674b29f3ddb292c64c849d58e1b0ce001a7fd",
+   "generation_id": "grok-job:khaybar/S032@de568b7507509a88"
+  },
+  {
+   "id": "S033",
+   "image": "I19",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "074a77ac61eb2d3bcff70554b0cd5fe5a9ef74d3c375a732ecaea9638956420f",
+   "generation_id": "grok-job:khaybar/S033@074a77ac61eb2d3b"
+  },
+  {
+   "id": "S034",
+   "image": "I20",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "9af0dd58406935f1d6452647c01fd5e82a08dd1eb627e4409f0e09f6da9a29c6",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S035",
+   "image": "I20",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "cc9e21a758f351e533d05d8158f6e62a2d41ce24d58224de74aec574dffe9df7",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S036",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "19203a02fadb13c068a95682ffb1de2dfc279e0b7759b47c5efc4c84dfd3694f",
+   "generation_id": "grok-job:khaybar/S036@19203a02fadb13c0"
+  },
+  {
+   "id": "S037",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "5110ca002048ac90508366cf4bf1bbd0b85c42fbfae93a85094f63efd73f0b10",
+   "generation_id": "grok-job:khaybar/S037@5110ca002048ac90"
+  },
+  {
+   "id": "S038",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "dba8655a689d156e697d920c365e8fbdd3b0629758d49ba37bc7bc6a18748c02",
+   "generation_id": "grok-job:khaybar/S038@dba8655a689d156e"
+  },
+  {
+   "id": "S039",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "2b8ed0a85ababb67f181c27c371b42b00bc376b73932e0ef0b6954d55a670310",
+   "generation_id": "grok-job:khaybar/S039@2b8ed0a85ababb67"
+  },
+  {
+   "id": "S040",
+   "image": "I22",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "d0028b80b7ddd20afeec204e90b2ccc31e0b90de63102738e252ccfe1447f7c7",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S041",
+   "image": "I22",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "1690f56b3768219e89d855dc2137e294c7c85a723932f035c4a589d8e1023cae",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S042",
+   "image": "I22",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "f7c10898d1e43d4be7f2c20690d6a275442292d0227c80a3e703365c459c9aed",
+   "review": "الوكيل 2026-12-21: 11 إطاراً بالعين، حارس مدار pass، لا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S043",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "278b651da91bf095ca8f15b7d7510f7006f38304e3058a5c6bfe8cb9961cd96a",
+   "generation_id": "grok-job:khaybar/S044@278b651da91bf095"
+  },
+  {
+   "id": "S044",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "db58a29d1d47ace17684c9f45004a3342425623b7f893bd7f87771bf82e00405",
+   "generation_id": "grok-job:khaybar/S046@db58a29d1d47ace1"
+  },
+  {
+   "id": "S045",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "ea294c44bd76102f9898ccf2b8e26635477da01d6e1cbfdba5e02a386f8f65c5",
+   "generation_id": "grok-job:khaybar/S043+S047@ea294c44bd76102f"
+  },
+  {
+   "id": "S046",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "9adee48462f0bbd7e5b37d92035d765e157ec0bc34dae9e9a9a622ce020924e0",
+   "generation_id": "grok-job:khaybar/S045@9adee48462f0bbd7"
+  },
+  {
+   "id": "S047",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "e7729adc681792f4983c665e45fdd088c384845d10cd61e532ea447ae91d602b",
+   "generation_id": "grok-job:khaybar/S047@e7729adc681792f4"
+  },
+  {
+   "id": "S048",
+   "image": "I24",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "56bc23b40445364e3acd5760bb03efc4eb99cf3e1ce5619d4ced257a93a1bdf0",
+   "generation_id": "grok-job:khaybar/S048@56bc23b40445364e"
+  },
+  {
+   "id": "S049",
+   "image": "I24",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "21bb6606011ae96ab3e8d2dc3f6a428608749fcf08eb528db61589dcd5f77c49",
+   "generation_id": "grok-job:khaybar/S049@21bb6606011ae96a"
+  },
+  {
+   "id": "S050",
+   "image": "I25",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S051",
+   "image": "I25",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "5fdfa26f572d6d69474e73a38910d5c209e5a7e077fc082f73f5208f5cc95049",
+   "generation_id": "grok-job:khaybar/S051@5fdfa26f572d6d69"
+  },
+  {
+   "id": "S052",
+   "image": "I26",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S053",
+   "image": "I27",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "f593375b0192f720d178ce9a6a371bc142fe5999f978e0d42b01015e6c4ab1e7",
+   "generation_id": "grok-job:khaybar/S053@f593375b0192f720"
+  },
+  {
+   "id": "S054",
+   "image": "I27",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "2840e700e4d8544b923a8c956af56f1f67b8f4fe89ab2535007bcc7667604f36",
+   "generation_id": "grok-job:khaybar/S054@2840e700e4d8544b"
+  },
+  {
+   "id": "S055",
+   "image": "I28",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S056",
+   "image": "I28",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "9722b76ab147116ce286c6c575f4db1007c3243648708fb45b82478acbbf9b71",
+   "generation_id": "grok-job:khaybar/S056@9722b76ab147116c"
+  },
+  {
+   "id": "S057",
+   "image": "I28",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "836e57ce6572123079286c377f39ff40758b5a7a6228fea92796b360fb2c64e8",
+   "generation_id": "grok-job:khaybar/S057@836e57ce65721230"
+  },
+  {
+   "id": "S058",
+   "image": "I29",
+   "kind_now": "kb3d",
+   "class": "light_life",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S059",
+   "image": "I68",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "651857ec2cd6c7141f01af3b527d93d4c6b7e254ae5c7178aa4125a96bbc9a55",
+   "generation_id": "grok-job:khaybar/S059@651857ec2cd6c714"
+  },
+  {
+   "id": "S060",
+   "image": "I70",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "1865202b89021be29b339cdbd2aed27647054cab77a363c7754718f02a8b7945",
+   "generation_id": "grok-job:khaybar/S060@1865202b89021be2"
+  },
+  {
+   "id": "S061",
+   "image": "I71",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "5014b36865bc1b0dde24c802d71890f70a7bba3c7ec374f08c715059c0cbde7b",
+   "generation_id": "grok-job:khaybar/S061@5014b36865bc1b0d"
+  },
+  {
+   "id": "S062",
+   "image": "I73",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "madar",
+   "clip_sha256": "411532b535310d3d013934d487765e008203dca850d74ef8805b349fcf083521",
+   "review": "الوكيل 2026-12-22: عُوينت إطاراتها: خيمة يخفق قماشها برفق وإبعاد بطيء، الظل داخلها ثابت بلا وجه ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S063",
+   "image": "I30",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "b94dd6147c0e5299b6718608adb141c1da3ad31928e6f1a1ae4f5776e8f39fa5",
+   "generation_id": "grok-job:khaybar/S063@b94dd6147c0e5299"
+  },
+  {
+   "id": "S064",
+   "image": "I30",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "381415838924888e627ad06c4003455cf7e258ec90861a3baf1060c2f916815c",
+   "generation_id": "grok-job:khaybar/S064@381415838924888e"
+  },
+  {
+   "id": "S065",
+   "image": "I30",
+   "kind_now": "kb3d",
+   "class": "light_life",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S066",
+   "image": "I31",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "7506f4bf5d09927657c7eb3d995bb1c3c4a4a6b84b8495708106be9d24628f14",
+   "generation_id": "grok-job:khaybar/S066@7506f4bf5d099276"
+  },
+  {
+   "id": "S067",
+   "image": "I74",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "fcd2003444aee6bfd137764f123c2cb24d534a11bc05c2f3343f991f5aeee59d",
+   "generation_id": "grok-job:khaybar/S067@fcd2003444aee6bf"
+  },
+  {
+   "id": "S068",
+   "image": "I32",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "409e0221b9a95b6e0bb684c1bcb522ad8a19046e53140d69919405d82d5f0933",
+   "generation_id": "grok-job:khaybar/S068@409e0221b9a95b6e"
+  },
+  {
+   "id": "S069",
+   "image": "I33",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "f821671c77c6fb2e40e0ec900285e3e51788b0f720a899dcc502cb27faecd91b",
+   "generation_id": "grok-job:khaybar/S069@f821671c77c6fb2e"
+  },
+  {
+   "id": "S070",
+   "image": "I33",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "f0f538ddde9a5d1a86cae0a25571d956b01e82c9a88a850f9f6e401be9f70d3d",
+   "generation_id": "grok-job:khaybar/S070@f0f538ddde9a5d1a"
+  },
+  {
+   "id": "S071",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "d4f74476765a5c49f9eba6baae2ae47cd6dff3bd5cf9f9bb56f24ea68d7405a0",
+   "generation_id": "grok-job:khaybar/S071@d4f74476765a5c49"
+  },
+  {
+   "id": "S072",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "1df4d5d90844469b418c4fbbe055720883958af96f9e2b687419aca7cde9b5fd",
+   "generation_id": "grok-job:khaybar/S072@1df4d5d90844469b"
+  },
+  {
+   "id": "S073",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "f9a84e60b173444dd6aa759f3df0b8d1442d2f401a2e27912217da74f7c4880e",
+   "generation_id": "grok-job:khaybar/S073@f9a84e60b173444d"
+  },
+  {
+   "id": "S074",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "51982dacda974265680fff2e6412b80ff288a8093a90915cd2d07bc2c20d9503",
+   "generation_id": "grok-job:khaybar/S074@51982dacda974265"
+  },
+  {
+   "id": "S075",
+   "image": "I35",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S076",
+   "image": "I36",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "75696492a4a6252049dad4f7b40917f0440d996066289539c21c7441c109cae4",
+   "generation_id": "grok-job:khaybar/S076@75696492a4a62520"
+  },
+  {
+   "id": "S077",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "fe1c787a58f44c317154c1016969242bde47a4c83fd9dcf724bfdabed6a190c9",
+   "generation_id": "grok-job:khaybar/S077@fe1c787a58f44c31"
+  },
+  {
+   "id": "S078",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "5a4767033dafb8d1c0e3fa9ac6a05a30d1dfd094b68ef0423861b4d3776bd123",
+   "generation_id": "grok-job:khaybar/S078@5a4767033dafb8d1"
+  },
+  {
+   "id": "S079",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "9cc3d8bcc4df1fa26dafce79990fe59a2b8d898ccf26985d99ceb6576c9a095b",
+   "generation_id": "grok-job:khaybar/S079@9cc3d8bcc4df1fa2"
+  },
+  {
+   "id": "S080",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "90126dec0dfe799c1edcca45ffaea0d534c2ab60245d5b07e5086d5d280cef25",
+   "generation_id": "grok-job:khaybar/S080@90126dec0dfe799c"
+  },
+  {
+   "id": "S081",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "ad315602edd703b8abd9948f6f50d11b2f535353921f3d27242a6c98e13a6021",
+   "generation_id": "grok-job:khaybar/S081@ad315602edd703b8"
+  },
+  {
+   "id": "S082",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "9ce14b99bcaf1a316e9a79799a1dfe8b0f8f39e08215c15264e60f2ef45563dd",
+   "generation_id": "grok-job:khaybar/S082@9ce14b99bcaf1a31"
+  },
+  {
+   "id": "S083",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "49eca588dc7a934f5184596547a71c705f2317338a05b92037338cf7826161a6",
+   "generation_id": "grok-job:khaybar/S083@49eca588dc7a934f"
+  },
+  {
+   "id": "S084",
+   "image": "I39",
+   "kind_now": "kb3d",
+   "class": "light_life",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S085",
+   "image": "I39",
+   "kind_now": "kb3d",
+   "class": "light_life",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S086",
+   "image": "I39",
+   "kind_now": "kb3d",
+   "class": "light_life",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S087",
+   "image": "I40",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "f35c9220fa58747dd6df7191ef851ed09ab3d2d0c4b16c5d83a6673533b1c5ce",
+   "generation_id": "grok-job:khaybar/S087@f35c9220fa58747d"
+  },
+  {
+   "id": "S088",
+   "image": "I40",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "90262a883b76410145842ebca45c2a589c8d56bdda431aa90c26c61e5b29d8a0",
+   "generation_id": "grok-job:khaybar/S088@90262a883b764101"
+  },
+  {
+   "id": "S089",
+   "image": "I41",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "4ea80cc312af4bc84c83f0fdc054e1c57cc06f476f308c738adeea42ee8ff2f4",
+   "generation_id": "grok-job:khaybar/S091@4ea80cc312af4bc8"
+  },
+  {
+   "id": "S090",
+   "image": "I41",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "71f5267735ae0157f8d89e2c4dfc22aa061ce509f7e26acb531060849528490e",
+   "generation_id": "grok-job:khaybar/S090@71f5267735ae0157"
+  },
+  {
+   "id": "S091",
+   "image": "I41",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "85ac304a93857dc67d740973b8d084458fba17fc4f615b7ae0d3c5a3e3c2c273",
+   "generation_id": "grok-job:khaybar/S091@85ac304a93857dc6"
+  },
+  {
+   "id": "S092",
+   "image": "I42",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S093",
+   "image": "I42",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "9a6e33966cc1511cab639294a5099c2c9649c41bc77f9ec4785602ebc1827046",
+   "generation_id": "grok-job:khaybar/S093@9a6e33966cc1511c"
+  },
+  {
+   "id": "S094",
+   "image": "I76",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "c66f47f92c293af2b336550a435613e662bdc02102469f832f0c445c256275b8",
+   "generation_id": "grok-job:khaybar/S094@c66f47f92c293af2"
+  },
+  {
+   "id": "S095",
+   "image": "I76",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "39f0a0d8124734ed1ce424d70bc1de0bbfbe53ff35606110945f156e4bb5e7a3",
+   "generation_id": "grok-job:khaybar/S095@39f0a0d8124734ed"
+  },
+  {
+   "id": "S096",
+   "image": "I77",
+   "kind_now": "kb3d",
+   "class": "light_life",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S097",
+   "image": "I77",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "40b063c39a46a7dee0ef7c07566ff86a8bdef208d66105d133c002d309955611",
+   "generation_id": "grok-job:khaybar/S097@40b063c39a46a7de"
+  },
+  {
+   "id": "S098",
+   "image": "I43",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "39653080a9c003a46802c05be52de1bac5fab7ece6477a401fb78fd99538ee1e",
+   "generation_id": "grok-job:khaybar/S098@39653080a9c003a4"
+  },
+  {
+   "id": "S099",
+   "image": "I75",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "6dc759f2f753cf069064393ac42c813da701ec8bd8207a4aa52d3d7ddc99a025",
+   "generation_id": "grok-job:khaybar/S099@6dc759f2f753cf06"
+  },
+  {
+   "id": "S100",
+   "image": "I44",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "92943b75d4c31bd5d196ecfc55d20cd6e8773b0a48679cc875994f13ad956bfd",
+   "generation_id": "grok-job:khaybar/S100@92943b75d4c31bd5"
+  },
+  {
+   "id": "S101",
+   "image": "I45",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "a9b5be59eea6bbd44721562801e5479738f5bc79ed18aaef13cea06af2b2e293",
+   "generation_id": "grok-job:khaybar/S101@a9b5be59eea6bbd4"
+  },
+  {
+   "id": "S102",
+   "image": "I46",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "a13f529787afb14269c6900b2029a4d892e9d5b5da8b8438f696d93df35b2048",
+   "generation_id": "grok-job:khaybar/S102@a13f529787afb142"
+  },
+  {
+   "id": "S103",
+   "image": "I46",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "46ff7130446a3ad77fc85be870924906a95fa85ee77915c74904144591876881",
+   "generation_id": "grok-job:khaybar/S103@46ff7130446a3ad7"
+  },
+  {
+   "id": "S104",
+   "image": "C01",
+   "kind_now": "compare",
+   "class": "card",
+   "engine": null
+  },
+  {
+   "id": "S105",
+   "image": "C01",
+   "kind_now": "compare",
+   "class": "card",
+   "engine": null
+  },
+  {
+   "id": "S106",
+   "image": "I47",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "32f4a60cd252334ed9988d9a41ed28eeb576e1031451c671a8b34127175a6554",
+   "generation_id": "grok-job:khaybar/S106@32f4a60cd252334e"
+  },
+  {
+   "id": "S107",
+   "image": "I47",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "3d78ab93708b036b3e639a06d0d5601b9ea34a26bd918fe61be01c3d86f868a7",
+   "generation_id": "grok-job:khaybar/S108@3d78ab93708b036b"
+  },
+  {
+   "id": "S108",
+   "image": "I47",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "cca8c272e473013c485d10f14af23ca02805f4d65ab78cf7860cd55e951edd55",
+   "generation_id": "grok-job:khaybar/S108@cca8c272e473013c"
+  },
+  {
+   "id": "S109",
+   "image": "I47",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "f6ad70a2fa1ecdcd7fc080891274be5c87f3f73c3913b5902cde2caa85a9d363",
+   "generation_id": "grok-job:khaybar/S109@f6ad70a2fa1ecdcd"
+  },
+  {
+   "id": "S110",
+   "image": "I47",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "d3ab6fa47b574c8463f1481cecaf0e51d7f78482693898bafe1df7ea05a01079",
+   "generation_id": "grok-job:khaybar/S110@d3ab6fa47b574c84"
+  },
+  {
+   "id": "S111",
+   "image": "C02",
+   "kind_now": "compare",
+   "class": "card",
+   "engine": null
+  },
+  {
+   "id": "S112",
+   "image": "I48",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "e8eee946460409f7da03b6ad1e96960e692c082c6362c169acf706eb705c6bc4",
+   "generation_id": "grok-job:khaybar/S112@e8eee946460409f7"
+  },
+  {
+   "id": "S113",
+   "image": "I69",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "madar",
+   "clip_sha256": "9fee8f2ac400a7a818c4078fb072066187aa68759506519ca412fab4882bf77d",
+   "review": "الوكيل 2026-12-22: عُوينت إطاراتها: صعود بطيء فوق آثار الأقدام، قماش الخيمة والراية يتحركان برفق، بلا أشخاص ولا تشوّه"
+  },
+  {
+   "id": "S114",
+   "image": "I65",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-22: صورة مفحوصة بالعين (image_review.json)، حركة كاميرا بعمقها بلا عنصر جديد"
+  },
+  {
+   "id": "S115",
+   "image": "I51",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "ed6eafab46d85e4b560f95e9dce45495a90080018f3b1f5adc3f2932e597a2b9",
+   "generation_id": "grok-job:khaybar/S115@ed6eafab46d85e4b"
+  },
+  {
+   "id": "S116",
+   "image": "I51",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "7eeae3bd80ef76d1e86509315c7a277f73585a8b6495fb626b6af0702e48b1b8",
+   "generation_id": "grok-job:khaybar/S116@7eeae3bd80ef76d1"
+  },
+  {
+   "id": "S117",
+   "image": "I49",
+   "kind_now": "live",
+   "class": "camera_ambient",
+   "engine": "grok",
+   "clip_sha256": "9cbde0a88b1e67bb5eacf0e95c7b4f547e1eb4e986f5f87c98bc3e924332e798",
+   "generation_id": "grok-job:khaybar/S117@9cbde0a88b1e67bb"
+  },
+  {
+   "id": "S118",
+   "image": "I61",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "6a564f693232f315266955f1a5672e3f4f993e23ef6b463d6d5eee4bb7e94305",
+   "generation_id": "grok-job:khaybar/S118@6a564f693232f315"
+  },
+  {
+   "id": "S119",
+   "image": "I61",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "1ba1ca31d454e160c946ecaade9fa3170e86da2b8748e667ddc6f2085fc17dc5",
+   "generation_id": "grok-job:khaybar/S119@1ba1ca31d454e160"
+  },
+  {
+   "id": "S120",
+   "image": "I72",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "clip_sha256": "ca5d71c32195feec6efce29371c5e051cc6ec9048891e2cb5c5fec49a1d89365",
+   "generation_id": "grok-job:khaybar/S120@ca5d71c32195feec"
+  },
+  {
+   "id": "S121",
+   "image": "I50",
+   "kind_now": "live",
+   "class": "light_life",
+   "engine": "grok",
+   "clip_sha256": "bc3691522fdbb8a28942ab88f55d0cf3370ea8e54ae2e25aa2608863d56517a1",
+   "generation_id": "grok-job:khaybar/S121@bc3691522fdbb8a2"
+  }
+ ]
+}

@@ -269,7 +269,7 @@ def render(proj: str, s: dict, out: str, total: float, head: float = 0.0, wt: li
     for ly in spec.get('layers') or []:
         dflt = (0.3 + 0.8 * arrows) if ly.get('kind') == 'arrow' else None
         arrows += ly.get('kind') == 'arrow'
-        layers.append(Layer(proj, ly, (W, H), event_time(wt, ly.get('word'), dflt)))
+        layers.append(Layer(proj, ly, (W, H), None if ly.get('shown') else event_time(wt, ly.get('word'), dflt)))
     labels = [(lb, rgb, a, event_time(wt, lb.get('word'), None)) for lb, rgb, a in label_cards(proj, spec.get('labels'))]
     T = tilt_matrix(W, H, float(spec.get('tilt', 28)))
     fpt = project(T, *spec.get('focus', (W / 2, H / 2)))

@@ -82,7 +82,8 @@ def main():
         review_path = args.project / "production_review.json"
         if review_path.exists() and json.loads(review_path.read_text())["channel"] != args.channel:
             parser.error("القناة تخالف بطاقة الحلقة")
-        if any(json.loads(f.read_text(encoding="utf-8")).get("channel") != args.channel for f in folder.glob("*.json")):
+        if any(json.loads(f.read_text(encoding="utf-8")).get("channel") != args.channel
+               for f in folder.glob("*.json") if not f.name.startswith("ack-")):
             parser.error("مجلد الحلقة مرتبط بقناة أخرى")
         folder.mkdir(parents=True, exist_ok=True)
         key = hashlib.sha256(json.dumps([fields["worker"], fields["stage"]]).encode()).hexdigest()

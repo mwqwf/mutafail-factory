@@ -59,7 +59,7 @@ if r.returncode:
 
 blocks = J("blocks.json")
 # نداء الاشتراك بعد الدقيقة الرابعة (أمر المالك 2026-11-23) — بعد البناء حتى تتوفر الكتل
-e_cta, w_cta = cta_gate.check_blocks(blocks)
+e_cta, w_cta = cta_gate.check_blocks(cta_gate.attach_measured(P, blocks))
 for w in w_cta:
     print("⚠️", w)
 for e in e_cta:

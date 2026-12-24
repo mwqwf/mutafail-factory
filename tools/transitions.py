@@ -24,7 +24,8 @@
   • لقطةٌ فيها ومضةٌ أو ضربةٌ في أوّلها، أو مزامنةُ شفاه، أو بعد لقطة تحوّلٍ (end_image) ← قطعٌ حادّ (الومضة هي الانتقال)
   • المعركة ← انتقالاتٌ خاطفة 0.32–0.40 ث تتناوب (خطفة، تكبير، ذوبان، ومضة، دفع، غبش)
   • خارج المعركة ← تداخلٌ طويل 0.64–0.96 ث تتناوب أنواعه، أغلبها ذوبانٌ بأشكاله
-  • والحقل tr في اللقطة يغلب السياسة: "cut" أو اسم انتقال أو [الاسم، المدّة]. أسماء ffmpeg القديمة تُترجم إلى نظائرها الناعمة.
+  • خطفةٌ أو دفعٌ أو تكبيرٌ بين لقطتين من صورةٍ واحدة ← ذوبان، ولو كُتب في tr
+  • والحقل tr في اللقطة يغلب السياسة فيما سوى ذلك: "cut" أو اسم انتقال أو [الاسم، المدّة]. أسماء ffmpeg القديمة تُترجم إلى نظائرها الناعمة.
 """
 from __future__ import annotations
 
@@ -40,6 +41,7 @@ FPS = 25
 HF = 12                       # مقبض كلّ لقطة بالإطارات (قبلها وبعدها) = 0.48 ث ⇒ أطول انتقالٍ 0.96 ث
 KINDS = {'fade', 'luma', 'zoom', 'blur', 'whip', 'whipr', 'push', 'flash', 'fadeblack', 'fadewhite', 'open_v', 'open_h',
          'circle', 'wipe'}
+MOVES = {'whip', 'whipr', 'push', 'zoom'}     # انتقالات توهم بمكان آخر، فلا تصل صورة بنفسها
 # أسماء xfade القديمة (في tr للأفلام السابقة) ← أقرب نظيرٍ ناعم متداخل
 ALIAS = {'dissolve': 'fade', 'fadegrays': 'luma', 'distance': 'luma', 'fadefast': 'fade', 'fadeslow': 'fade',
          'zoomin': 'zoom', 'squeezeh': 'zoom', 'squeezev': 'zoom', 'hblur': 'blur', 'pixelize': 'blur',
@@ -95,6 +97,9 @@ def plan(shots: list, sections: list) -> list:
         if tr != 'auto':
             name, T = (tr[0], float(tr[1])) if isinstance(tr, (list, tuple)) else (tr, 0.80)
             k = kind(name)
+            # خطفة أو دفع أو تكبير من المشهد إلى نفسه يُرى قفزة ويرفضه حارس التكرار (خيبر 2026-12-22: S090 وS095) ⇒ ذوبان
+            if k in MOVES and b.get('file') and b.get('file') == a.get('file'):
+                k, T = 'fade', 0.80
             out.append((k, q(T)) if k else None); continue
         if i + 1 in starts:
             out.append(('fadeblack', 0.96)); continue

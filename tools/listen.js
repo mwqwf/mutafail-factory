@@ -14,6 +14,10 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { fingerprint, reusable } = require('./listen_cache');
 const { pack, requestParts, parseResponse } = require('./listen_batch');
+const { limits, breaker } = require('./listen_policy');
+const LIM = limits();
+const BRK = breaker(LIM.stallAfter);
+const PASS_END = Date.now() + LIM.passMs;
 
 const argv = process.argv.slice(2);
 function flag(name, def) {
@@ -79,9 +83,9 @@ const PROMPT = `أنت مدقّقٌ لغويّ عربيّ دقيق. ستتلقى
 
 async function checkGroup(group) {
   const ids = group.map(x => x.block.id);
-  // النتّ الضعيف يبطئ رفع الصوت ⇒ مهلة أطول (مقيس 2026-09-26: 171/175 مهلة منتهية بـ3 د)
-  const deadline = Date.now() + 15 * 60 * 1000;
-  while (Date.now() < deadline) {
+  // مهلة 2026-09-26 (15 د للكتلة و10 د للطلب) جعلت الإصغاء يتجاوز ساعتين في عمّورية ⇒ listen_policy.js
+  const deadline = Math.min(Date.now() + LIM.groupMs, PASS_END);
+  while (Date.now() < deadline && !BRK.tripped) {
     const key = nextKey();
     if (!key) return Object.fromEntries(ids.map(id => [id, {ok: null, why: 'nokeys'}]));
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`;
@@ -98,7 +102,7 @@ async function checkGroup(group) {
     };
     try {
       const ctl = new AbortController();
-      const t = setTimeout(() => ctl.abort(), 600000);
+      const t = setTimeout(() => ctl.abort(), LIM.requestMs);
       const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       clearTimeout(t);
       if (r.status === 429) {
@@ -112,11 +116,15 @@ async function checkGroup(group) {
       }
       if (!r.ok) { await new Promise(z => setTimeout(z, 2000)); continue; }
       const j = await r.json();
+      BRK.success();
       const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
       try {
         return parseResponse(txt, ids);
       } catch (e) { return Object.fromEntries(ids.map(id => [id, {ok: null, why: 'ردٌّ مجمّع غير صالح'}])); }
-    } catch (e) { await new Promise(z => setTimeout(z, 2000)); }
+    } catch (e) {
+      if (e && e.name === 'AbortError') BRK.timeout();
+      await new Promise(z => setTimeout(z, 2000));
+    }
   }
   return Object.fromEntries(ids.map(id => [id, {ok: null, why: 'مهلةٌ منتهية'}]));
 }
@@ -137,6 +145,8 @@ async function checkGroup(group) {
   let i = 0, done = 0;
   await Promise.all(Array.from({ length: WORKERS }, async () => {
     while (i < batches.length) {
+      // ما بقي بعد سقف المرور أو تعثّر النموذج يُترك «غير مفحوص» ليأخذه النموذج التالي في السلسلة
+      if (BRK.tripped || Date.now() >= PASS_END) break;
       const group = batches[i++];
       const verdicts = await checkGroup(group);
       for (const {block} of group) {
@@ -153,6 +163,8 @@ async function checkGroup(group) {
   }));
   fs.writeFileSync(OUT + '.tmp', JSON.stringify(res, null, 1));
   fs.renameSync(OUT + '.tmp', OUT);
+  if (BRK.tripped) console.log(`⚠️ ${MODEL}: ${LIM.stallAfter} مهل متتالية ⇒ تُرك الباقي للنموذج التالي`);
+  else if (i < batches.length) console.log(`⚠️ ${MODEL}: بلغ سقف المرور ⇒ ${batches.length - i} دفعة للنموذج التالي`);
 
   const vals = Object.entries(res);
   const flags = vals.filter(([, v]) => v && v.ok === false);

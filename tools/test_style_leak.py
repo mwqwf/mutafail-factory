@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""اختبار حارس نطق التعليمات (tools/style_leak.py): الكتلة الممسوكة يُحذف توجيهها — style أو director — وصوتُها، فيُعاد بلا توجيه."""
+"""اختبار حارس نطق التعليمات (tools/style_leak.py): الكتلة الممسوكة تُسجَّل في audio/.plain.json ويُحذف صوتها، فيُعاد بلا توجيه، ولا يُمسّ blocks.json."""
 import json
 import os
 import subprocess as sp
@@ -32,10 +32,11 @@ class StyleLeak(unittest.TestCase):
                        'b': {'ok': False, 'why': 'كلام إنجليزي', 'written': 'Say slowly'},
                        'c': {'ok': True}})
         self.assertEqual(self.run_tool(d), 1)
+        # عمّورية 2026-12-20: النصّ لا يُمسّ (بصمة بوّابة ما قبل الإنتاج)؛ الكتلة تُسجَّل لـgen25 بلا توجيه
         blocks = {b['id']: b for b in json.load(open(os.path.join(d, 'blocks.json'), encoding='utf-8'))}
-        self.assertNotIn('director', blocks['a'])
-        self.assertNotIn('style', blocks['b'])
-        self.assertIn('director', blocks['c'])                      # السليمة لا تُمسّ
+        self.assertIn('director', blocks['a']); self.assertIn('style', blocks['b'])
+        plain = json.load(open(os.path.join(d, 'audio', '.plain.json'), encoding='utf-8'))
+        self.assertEqual(sorted(plain), ['a', 'b'])                 # السليمة لا تُمسّ
         self.assertFalse(os.path.exists(os.path.join(d, 'audio', 'a.wav')))
         self.assertFalse(os.path.exists(os.path.join(d, 'audio', 'b.wav')))
         self.assertTrue(os.path.exists(os.path.join(d, 'audio', 'c.wav')))

@@ -3,6 +3,7 @@
 
 الاستعمال: python tools/desc_admin.py ops/desc/<ملف>.json
   {"mode": "dump"}  ← يطبع وصف كل فيديو طويلٍ عامّ (JSON سطراً سطراً) في سجلّ الشوط
+     "public_only": true يحصره في العامّ (السجلّ مقروء للعموم فلا يُطبع وصف خاصّ)، و"match": [...] يحصره بعناوين فيها أحد الألفاظ
   {"mode": "apply", "items": {"<videoId>": {"old_sha": "<sha256 الوصف الحالي>", "description": "..."}}}
   {"mode": "titles", "items": {"<videoId>": {"old_title": "...", "title": "..."}}}  ← العنوان وحده
   {"mode": "channel", "old_sha": "<sha256 وصف القناة الحالي>", "description": "..."}  ← وصف «لمحة» وحده
@@ -33,7 +34,7 @@ def secs(d):
 if CMD.get("mode") == "dump":
     cb = svc.channels().list(part="brandingSettings", id=EXPECTED).execute()["items"][0]["brandingSettings"]
     cd = cb.get("channel", {}).get("description", "")
-    print("CHANNEL " + json.dumps({"sha": sha(cd), "description": cd}, ensure_ascii=False), flush=True)
+    if not CMD.get("match"): print("CHANNEL " + json.dumps({"sha": sha(cd), "description": cd}, ensure_ascii=False), flush=True)
     up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     ids, tok = [], None
     while True:
@@ -44,6 +45,8 @@ if CMD.get("mode") == "dump":
     for k in range(0, len(ids), 50):
         for v in svc.videos().list(part="snippet,status,contentDetails", id=",".join(ids[k:k+50])).execute()["items"]:
             if secs(v["contentDetails"]["duration"]) < 180: continue
+            if CMD.get("public_only") and v["status"]["privacyStatus"] != "public": continue
+            if CMD.get("match") and not any(m in v["snippet"]["title"] for m in CMD["match"]): continue
             d = v["snippet"].get("description", "")
             print("DESC " + json.dumps({"id": v["id"], "title": v["snippet"]["title"],
                   "privacy": v["status"]["privacyStatus"], "sha": sha(d), "description": d}, ensure_ascii=False), flush=True)

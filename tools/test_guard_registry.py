@@ -32,7 +32,7 @@ class RepoRegistry(unittest.TestCase):
 
     def test_sealed_publish_runs_registry_and_lexical_guard(self):
         wf = (ROOT / ".github/workflows/sealed-publish.yml").read_text(encoding="utf-8")
-        self.assertIn("python tools/guard_registry.py check && python tools/lexical_guard.py proj", wf)
+        self.assertIn("\n          python tools/guard_registry.py check\n          python tools/lexical_guard.py proj\n", wf)
         self.assertLess(wf.index("tools/lexical_guard.py proj"), wf.index("python tools/publish_youtube.py proj"))
 
 
@@ -43,8 +43,8 @@ class Gaps(unittest.TestCase):
         (self.root / "ops/guards").mkdir(parents=True)
         (self.root / "tools/production_review.py").write_text("import a_guard\na_guard.check(root)\n", encoding="utf-8")
         (self.root / "tools/a_guard.py").write_text("", encoding="utf-8")
-        self.reg = {"guards": [{"name": "a_guard", "stage": "s", "callers": [["tools/production_review.py", "a_guard.check(root)"]]},
-                               {"name": "production_review", "stage": "s", "callers": [["tools/production_review.py", "import"]]}],
+        self.reg = {"guards": [{"name": "a_guard", "stage": "s", "phase": "early", "callers": [["tools/production_review.py", "a_guard.check(root)"]]},
+                               {"name": "production_review", "stage": "s", "phase": "early", "callers": [["tools/production_review.py", "import"]]}],
                     "pending": [{"name": "b_guard", "branch": "x", "note": "n"}]}
         self.write()
 

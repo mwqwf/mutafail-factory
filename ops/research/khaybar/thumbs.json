@@ -1,0 +1,49 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "لمن الراية؟"
+   ],
+   "source_asset": "images/I30.jpg",
+   "concept": "رجال من ظهورهم في مجلس ليلي حول نار ينظرون إلى راية ملفوفة على رمح، والحصون السود خلفهم، جمر برتقالي على ليل أزرق",
+   "evidence": [
+    "سؤال الفيلم نفسه ولحظة قراره",
+    "بشر في المصغرة (درس عمورية)",
+    "اختبار لون ليلي دافئ"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I30.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Night camp before dark hilltop fortresses: warriors seen from behind sitting around a campfire, all looking at a rolled plain dark war banner leaning on a spear in the firelight, orange embers against deep blue night. Put this exact Arabic text on one line in the upper left: «لمن الراية؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "من يبارزه؟"
+   ],
+   "source_asset": "images/I39.jpg",
+   "concept": "مرحب بوجه ظاهر غاضب يصرخ متحديا رافعا سيفه أمام بوابة حصن حجري، وفي المقدمة محارب مسلم من ظهره يحمل راية داكنة، مواجهة نهارية عالية التباين",
+   "evidence": [
+    "مواجهة بطل وعدو بوجه منفعل (ذات السلاسل وجرجة والخندق)",
+    "اسم البطل في العنوان",
+    "كلمتان"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I39.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Marhab, the warrior chief of Khaybar, a towering bearded man in a plain iron helmet and mail, face visible, furious, roaring a challenge with his straight sword raised before the gate of a black stone fortress. In the left foreground a Muslim warrior seen from behind holds a plain dark war banner on a spear, facing him. Hard midday light, high contrast, dust in the air. Put this exact Arabic text on one line in the upper right third: «من يبارزه؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "حمل الباب؟"
+   ],
+   "source_asset": "images/I45.jpg",
+   "concept": "محارب من ظهره يرفع باب حصن خشبيا ضخما كالترس والسهام تنغرس فيه، وحصن أسود أمامه، غبار وضوء حاد",
+   "evidence": [
+    "الخبر الأشهر عند المنافسين (4 ملايين مشاهدة)",
+    "سؤال يكمل العنوان ولا يكرره",
+    "رجل في فعل واحد واضح"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I45.jpg, make a YouTube thumbnail, 1920x1080, 16:9. A Muslim warrior seen from behind lifting a huge iron-studded wooden fortress door in front of him like a shield, arrows striking and sticking in it, a black stone fortress ahead, dust and hard light. Put this exact Arabic text on one line at the top right: «حمل الباب؟». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  }
+ ]
+}
