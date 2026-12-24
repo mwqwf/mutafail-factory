@@ -271,6 +271,10 @@ def main():
         t = " ".join(b["text"] for b in blocks if b["id"] in r["blocks"])
         print(r["id"], len(t), "حرفاً،", len(HARAKAT.sub("", t).split()), "كلمة،", len(r["imgs"]), "صور")
     print(len(items), "صورة؛ للتحريك:", sum(i["motion"] == "grok" for i in items))
+    # الترضي والترحم قبل أي صوت، لا بعد الرفع (درس الدفعة الثالثة 2026-12-24)
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[3] / "tools" / "honorifics_guard.py"), str(HERE), "--no-log"], check=True)
 
 
 if __name__ == "__main__":
