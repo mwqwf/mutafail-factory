@@ -32,15 +32,15 @@ g.P = {
  "b02g": "the hand with the reed pen stops just above the blank sheet, hesitates, then slowly draws back and lays the pen down, the sheet stays completely blank, the lamp flame trembles",
  "b02h": "slow push-in; the open palm pushes back in a clear gesture of refusal and then withdraws out of the frame, a few coins slide down the heap and glint, the distant torches flicker",
  "b02i": f"slow static wide shot; the man walks steadily away from the camera and gets smaller until the blue mist swallows him; {BACK}",
- "b03a": "powerful low angle; the huge galley slides over the crest of the hill and comes down the grassy slope toward the camera, its triangular sail full of wind, ropes taut, dust and torch sparks flying, the hull stays on dry land",
+ "b03a": "powerful low angle; the huge galley tips over the crest and slides down the grassy slope straight toward the camera, growing to fill the frame, its triangular sail swollen with wind, ropes taut, dust and grass flying from under the hull, the small men on both sides pull it with ropes, the hull stays on dry land",
  "b03b": "slow push-in; the hand writes a few quick strokes with the quill, the candle flame trembles, beyond the window the ships rock on the dark water, the strokes never form readable letters",
  "b03c": f"slow rising push-in past the rider toward the immense walls; his robe and the horse's mane move in the wind, sunlight spreads over the walls; {BACK}",
  "b03d": "slow glide along the giant chain; waves break over its links, the floating logs heave up and down, the galleys wait far beyond it",
- "b03e": "slow sideways glide; the long lines of men lean and pull the ropes in rhythm away from the camera, the galleys slide steadily up the grassy hill one behind another, sails full, hundreds of torches flicker",
- "b03f": "low forward glide along the shining greased logs, two hands drop one more log into place and it rolls against the others, torchlight flickers",
+ "b03e": "slow sideways glide; the long lines of men lean and pull the ropes in rhythm, the galleys slide steadily one behind another along the crest of the grassy hill, sails full, hundreds of torches flicker",
+ "b03f": "low forward glide along the shining greased logs, the two hands push the nearest log into place and it rolls against the others, grease glistens, the small men in the distance keep walking away",
  "b03g": "side tracking shot; the galley slides across the grass while the whole row of oars sweeps together through the empty air above the ground, strong even rowing strokes, dust below, the oars never touch water",
- "b03h": "slow rise over the top of the wall revealing the harbour crowded with galleys, morning mist drifts between the triangular sails, the ships rock gently",
- "b03i": "slow push-in toward the open gate, the light pouring through it grows brighter, the white birds fly up and away, nobody appears",
+ "b03h": "slow rise over the top of the wall revealing the whole harbour crowded with galleys, morning mist drifts between the triangular sails, the ships glide gently forward",
+ "b03i": "slow push-in toward the open gate, the sunlight pouring through it grows brighter and spreads over the stones, the white birds fly up and away, the ships beyond rock gently, nobody appears",
 }
 g.RULES = g.RULES.replace("qisar/", "ajaib2/").replace(
     "أو كتابة،", "أو كتابة، أو رجل يلتفت فيظهر خده أو لحيته من الجانب، أو ذئب تشوه جسده أو زادت أرجله أو هاجم أحداً، أو سفينة ظهر على صاريها ما يشبه الصليب،")
