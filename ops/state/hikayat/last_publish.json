@@ -1,5 +1,5 @@
 {
- "slug": "qisar",
+ "slug": "ajaib",
  "film": {
   "id": null,
   "title": "",
@@ -7,72 +7,23 @@
  },
  "reels": [
   {
-   "id": "-51aXX1Hq6c",
-   "title": "لدغته عقرب ليلاً فعلّمه النبي ﷺ هذه الكلمات",
-   "file": "r01.mp4",
+   "id": "CzAK2X9yTwQ",
+   "title": "غرق في البحر… ثم سلّم الأمانة بعد أيام",
+   "file": "a01.mp4",
    "privacyStatus": "private",
    "publishAt": null
   },
   {
-   "id": "eVkcW0BHwA0",
-   "title": "ضع يدك حيث يؤلمك وقل سبع مرات",
-   "file": "r02.mp4",
+   "id": "YixR2AoFIuI",
+   "title": "خيّاط فقير هدّد أميراً بالأذان… فارتعب!",
+   "file": "a02.mp4",
    "privacyStatus": "private",
    "publishAt": null
   },
   {
-   "id": "hGv9KgAJNNE",
-   "title": "رجل سمع صوتاً من سحابة: اسق حديقة فلان",
-   "file": "r03.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "KVw6CXLoY3Y",
-   "title": "أربع كلمات في نصف دقيقة وزنت ذكر ساعات",
-   "file": "r04.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "31NxeTPBq8g",
-   "title": "دعاء قضاء الدين ولو كان مثل الجبل",
-   "file": "r05.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "Kk-t6R9yLc0",
-   "title": "غصن شوك واحد أدخل رجلاً الجنة",
-   "file": "r06.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "7vclkQrzrvY",
-   "title": "وضع ألف دينار في خشبة وألقاها في البحر",
-   "file": "r07.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "vYV_QJo4CCw",
-   "title": "كيف تجعل ملكاً يقول آمين على دعائك",
-   "file": "r08.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "E1MhAZIbVoo",
-   "title": "لا تقم من مجلسك قبل هذه الكلمات",
-   "file": "r09.mp4",
-   "privacyStatus": "private",
-   "publishAt": null
-  },
-  {
-   "id": "3OSzGIpYPDs",
-   "title": "إذا استيقظت فجأة في الليل فقل هذا",
-   "file": "r10.mp4",
+   "id": "wraKZx_oh_A",
+   "title": "نجا من الغرق… فخرج له أسد! ماذا قال له؟",
+   "file": "a03.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
