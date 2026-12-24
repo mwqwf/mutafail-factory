@@ -1175,6 +1175,65 @@
    "max_s": 20,
    "sound": "رفرفة_طائر",
    "want": 3
+  },
+  "wolf": {
+   "q": [
+    "wolf growl",
+    "wolf snarl",
+    "wolf growling close"
+   ],
+   "expect": [
+    "Growling",
+    "Canidae, dogs, wolves"
+   ],
+   "min_s": 1,
+   "max_s": 30,
+   "sound": "زمجرة_ذئب",
+   "want": 3
+  },
+  "wolfhowl": {
+   "q": [
+    "wolf howl",
+    "lone wolf howling"
+   ],
+   "expect": [
+    "Howl",
+    "Canidae, dogs, wolves"
+   ],
+   "min_s": 1.5,
+   "max_s": 30,
+   "sound": "عواء_ذئب",
+   "want": 2
+  },
+  "sheep": {
+   "q": [
+    "sheep bleating",
+    "flock of sheep",
+    "sheep bells herd bleat"
+   ],
+   "expect": [
+    "Sheep",
+    "Bleat"
+   ],
+   "min_s": 1,
+   "max_s": 60,
+   "sound": "ثغاء_غنم",
+   "want": 3
+  },
+  "shipcreak": {
+   "q": [
+    "wooden ship creak",
+    "ship hull creaking",
+    "old wood creaking boat"
+   ],
+   "expect": [
+    "Creak",
+    "Squeak"
+   ],
+   "min_s": 1.5,
+   "max_s": 60,
+   "sound": "صرير_سفينة",
+   "want": 3
   }
  },
  "first": [
@@ -1210,7 +1269,9 @@
   "splash"
  ],
  "only": [
-  "lion",
-  "wings"
+  "wolf",
+  "wolfhowl",
+  "sheep",
+  "shipcreak"
  ]
 }

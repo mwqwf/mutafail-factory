@@ -72,6 +72,10 @@ SOUNDS = {
     # ريلز القصص (2026-12-24): زئير خافت وهمهمة، وخفق جناح طائر ينطلق
     'زمجرة_أسد': ('Roar', 'Growling', 'Roaring cats (lions, tigers)', 'Animal', 'Wild animals'),
     'رفرفة_طائر': ('Bird flight, flapping wings', 'Bird', 'Pigeon, dove', 'Flap', 'Animal'),
+    'زمجرة_ذئب': ('Growling', 'Canidae, dogs, wolves', 'Animal', 'Dog', 'Domestic animals, pets', 'Wild animals'),
+    'عواء_ذئب': ('Howl', 'Canidae, dogs, wolves', 'Animal', 'Dog', 'Wild animals'),
+    'ثغاء_غنم': ('Sheep', 'Bleat', 'Goat', 'Livestock, farm animals, working animals', 'Animal'),
+    'صرير_سفينة': ('Creak', 'Squeak', 'Wood', 'Boat, Water vehicle', 'Rub', 'Door'),
     # مهيب
     'دوي': _DEEP, 'هبة_ودوي': _DEEP, 'ارتطام_عميق': _DEEP + _THUD, 'هدير_أرض': _DEEP, 'حفيف_سريع': _AIR,
     'نبض': ('Heart sounds, heartbeat', 'Heart murmur', 'Throbbing', 'Thump, thud'),
