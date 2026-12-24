@@ -157,7 +157,7 @@
  },
  {
   "file": "images/c01e.jpg",
-  "prompt": "Low angle, awe: the gigantic intact head and dark wrinkled side of a beached sperm whale towering over men in coarse wide robes and wound turbans, all seen from directly behind, who stand before it no taller than its jaw, clean skin with no wound and no blood, sea spray and golden light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: seventh century, wild empty Red Sea coast with pale sand and dark rocky mountains, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Side view, low angle: an entire beached sperm whale lying on its belly along the shore like a dark grey wall, square blunt head, long narrow lower jaw, small closed eye, flipper and tail fluke clearly visible in the distance, wrinkled slate-grey wet skin with no wound and no blood; a few men in coarse wide robes and wound turbans, all seen from directly behind stand tiny in front of it, sea spray and golden light. Unmistakably a whale, horizontal body, never an upright or rounded isolated shape. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: seventh century, wild empty Red Sea coast with pale sand and dark rocky mountains, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -169,7 +169,7 @@
   "deliver": "raw/c01e.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Low angle",
+   "must_show": "Side view",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
@@ -235,7 +235,7 @@
  },
  {
   "file": "images/c01g.jpg",
-  "prompt": "Epic low angle: one gigantic curved white whale rib planted upright in the sand like a monumental arch, a very tall saddled camel walking under it with plenty of space above, rising sun exactly behind the arch, dust glowing. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: seventh century, wild empty Red Sea coast with pale sand and dark rocky mountains, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Epic low angle: one single clean white whale rib, a simple smooth curved bone of even thickness without any branch or horn, both ends set in the sand so it forms a tall plain arch; a very tall saddled camel walks through under it with plenty of space above, no person, huge rising sun behind the arch, sand glowing. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: seventh century, wild empty Red Sea coast with pale sand and dark rocky mountains, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -247,7 +247,7 @@
   "deliver": "raw/c01g.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Epic low angle: one gigantic curved white whale rib planted upright in the sand like a monumental arch",
+   "must_show": "Epic low angle: one single clean white whale rib",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
@@ -508,7 +508,7 @@
  },
  {
   "file": "images/c02e.jpg",
-  "prompt": "Night: a small group of sailors in rough wide tunics and wound turbans, all seen from directly behind, holding burning torches, stepping back in alarm before a large four-legged beast completely covered from top to ground in extremely long thick dark shaggy hair, no visible face, eyes or mouth, natural heavy weight, which stands close in front of them, the torchlight shining on its long hair. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: seventh century, remote volcanic island in a dark sea, wooden sailing ship with one plain triangular sail, windowless rough stone hall without any symbol or decoration, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Night in the misty rock pass: a small group of sailors in rough wide tunics and wound turbans, all seen from directly behind, holding burning torches, leaning back in alarm; in front of them stands a large four-legged beast completely covered from top to ground in extremely long thick dark shaggy hair, no visible face, eyes or mouth, natural heavy weight, low and long like a huge ox on four legs, its back horizontal, not taller than the men, never upright, never human-shaped; torchlight shines on its long hair. No building and no sail. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: seventh century, remote volcanic island in a dark sea, wooden sailing ship with one plain triangular sail, windowless rough stone hall without any symbol or decoration, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -520,7 +520,7 @@
   "deliver": "raw/c02e.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Night: a small group of sailors in rough wide tunics and wound turbans",
+   "must_show": "Night in the misty rock pass: a small group of sailors in rough wide tunics and wound turbans",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
@@ -1210,7 +1210,7 @@
  },
  {
   "file": "images/c04a.jpg",
-  "prompt": "Explosive low angle: a big clay pot flying through the air straight toward a gigantic wooden siege tower on wheels, five storeys high, covered in wet hides and mud, taller than the city wall, dark liquid trailing behind it, no fire, dust and dramatic sunset light, the tower filling the frame, no person visible. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: twelfth-century walled stone port city on the sea, torches, plain cream tents, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Explosive low angle at the instant of impact: a big round clay pot with a narrow neck and two handles, clearly recognisable as pottery, bursting into flying terracotta shards against the front of a gigantic wooden siege tower on wheels, five storeys high, covered in wet hides and mud, taller than the city wall, a great splash of dark oily liquid spreading over the wet hides, no fire anywhere, dramatic sunset light, the tower filling the frame, no person visible. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: twelfth-century walled stone port city on the sea, torches, plain cream tents, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -1222,7 +1222,7 @@
   "deliver": "raw/c04a.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Explosive low angle: a big clay pot flying through the air straight toward a gigantic wooden siege tower on wheels",
+   "must_show": "Explosive low angle at the instant of impact: a big round clay pot with a narrow neck and two handles",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
@@ -1366,7 +1366,7 @@
  },
  {
   "file": "images/c04e.jpg",
-  "prompt": "Night workshop: a slim craftsman in a soot-stained rust-brown wide robe and a grey tightly wound turban that leaves his ears and neck visible from directly behind, never a draped cloth or hood, seen from directly behind, bent over a wooden table crowded with plain clay pots, copper vessels and powders, small coloured flames lighting the dark room. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: twelfth-century walled stone port city on the sea, torches, plain cream tents, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Night workshop: a slim craftsman in a soot-stained rust-brown wide robe and a grey tightly wound turban that leaves his ears and neck visible from directly behind, never a draped cloth or hood, seen from exactly behind with his head straight and upright, no cheek, no jaw and no beard visible from any side, standing at a wooden table crowded with plain clay pots, copper vessels and powders, small coloured flames lighting the dark room. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: twelfth-century walled stone port city on the sea, torches, plain cream tents, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -1522,7 +1522,7 @@
  },
  {
   "file": "images/c04i.jpg",
-  "prompt": "Breathtaking night view: three gigantic empty wooden siege towers blazing one behind another like mountains of fire, sparks rising to the stars, orange light on the stone city wall and the sea, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: twelfth-century walled stone port city on the sea, torches, plain cream tents, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "prompt": "Breathtaking night view: three empty gigantic wooden siege tower on wheels, five storeys high, covered in wet hides and mud, taller than the city walls with straight vertical box-like sides exactly like the tower of c04a, standing in a row on the open plain OUTSIDE the stone city wall, all three blazing from wheels to top, sparks rising to the stars, orange light on the wall and the sea, no person, no pyramid shape, no bare crossed beams. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: twelfth-century walled stone port city on the sea, torches, plain cream tents, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
   "size": [
    1882,
    3344
@@ -1534,7 +1534,7 @@
   "deliver": "raw/c04i.jpg",
   "motion": "grok",
   "accept": {
-   "must_show": "Breathtaking night view: three gigantic empty wooden siege towers blazing one behind another like mountains of fire",
+   "must_show": "Breathtaking night view: three empty gigantic wooden siege tower on wheels",
    "must_not": [
     "any visible human face",
     "any woman or female figure",
