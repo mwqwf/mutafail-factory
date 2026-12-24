@@ -114,6 +114,8 @@ REELS = [
 ]
 
 q.HERE, q.SLUG, q.REELS = HERE, "ajaib2", REELS
+q.FB_TITLE = "ريلز عجائب من تاريخ المسلمين: الدفعة الثانية (3)"
+q.FB_NAMES = ["aldhib-almutakallim", "sahib-alnaqb", "sufun-alfatih"]
 q.PERIOD = {r["id"]: r["period"] for r in REELS}
 q.CREATED = "2026-12-24T09:30Z"
 _N = sum(len(r["images"]) for r in REELS)

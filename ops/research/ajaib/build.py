@@ -113,6 +113,8 @@ REELS = [
 
 # مدد وقواعد تخالف ما كُتب لريلز الأذكار
 q.HERE, q.SLUG, q.REELS = HERE, "ajaib", REELS
+q.FB_TITLE = "ريلز عجائب من تاريخ المسلمين (3)"
+q.FB_NAMES = ["ghareeq-akka", "khayyat-almutadid", "safina-wal-asad"]
 q.PERIOD = {r["id"]: r["period"] for r in REELS}
 q.TOPIC = "عجائب من التاريخ"
 q.CREATED = "2026-12-24T08:00Z"

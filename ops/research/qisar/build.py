@@ -202,6 +202,12 @@ DIRECTOR = ("# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voic
             "Read ONLY the transcript below. Do not read these notes aloud.")
 
 
+# أرشيف نسخ فيسبوك (tools/facebook_kit.py): عنوانه واسم لاتيني لقصة كل ريل بالترتيب
+FB_TITLE = "ريلز كنوز من السنة (10)"
+FB_NAMES = ["ladghat-aqrab", "yaduka-ala-alalam", "sawt-min-sahaba", "arba-kalimat", "duaa-aldayn", "ghusn-shawk",
+            "alf-dinar-fi-khashaba", "malak-yaqul-ameen", "kaffarat-almajlis", "istayqazta-laylan"]
+
+
 def spoken(t):
     """نص الصوت: وقفٌ بالسكون في آخر الكتلة (بوابة النص تمنع التنوين هناك لأن المولّد ينطقه نوناً)."""
     t = re.sub(r"\s+", " ", t.replace("[ذ]", "").replace("|", " ")).strip()
@@ -254,7 +260,8 @@ def main():
     job = dict(folder=SLUG, status="pending", created=CREATED, rules=CODEX_RULES,
                items=[{k: v for k, v in it.items() if k != "motion"} for it in items])
     out = {"codex_job.json": job, "blocks.json": blocks, "reels.json": reels, "queue_items.json": items,
-           "publish.json": dict(slug=SLUG, channel="hikayat", channel_id="UC7owFa1Z0P8vv5tSzhRYfPw", reels_only=True, topic=TOPIC, series=TOPIC, playlistNew=PLAYLIST, reels=pub)}
+           "publish.json": dict(slug=SLUG, channel="hikayat", channel_id="UC7owFa1Z0P8vv5tSzhRYfPw", reels_only=True, topic=TOPIC, series=TOPIC, playlistNew=PLAYLIST, reels=pub),
+           "facebook.json": dict(title=FB_TITLE, names=dict(zip((r["id"] for r in REELS), FB_NAMES, strict=True)))}
     for name, data in out.items():
         (HERE / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (HERE / "script.md").write_text("\n".join(script) + "\n", encoding="utf-8")

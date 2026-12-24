@@ -120,6 +120,15 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-workflow-runners.cjs\""
           }
         ]
+      },
+      {
+        "matcher": "mcp__hearthbot__post_message|mcp__hearthbot__post_widget",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-chat-facebook.cjs\""
+          }
+        ]
       }
     ],
     "SessionStart": [
