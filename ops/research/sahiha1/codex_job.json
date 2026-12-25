@@ -538,7 +538,7 @@
   },
   {
    "file": "images/s02c.jpg",
-   "prompt": "Discovery: a half-buried cracked clay jar in freshly dug dark earth, its mouth broken open and spilling plain unmarked gold pieces, intense golden light bursting out of the hole onto the soil, a hoe blade beside it, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Discovery: a half-buried cracked clay jar in freshly dug dark brown earth, its mouth broken open and spilling plain unmarked gold pieces, warm golden light glowing onto the soil, only earth and small stones around it, no tool anywhere, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -549,7 +549,7 @@
    ],
    "deliver": "raw/s02c.jpg",
    "accept": {
-    "must_show": "Discovery: a half-buried cracked clay jar in freshly dug dark earth",
+    "must_show": "Discovery: a half-buried cracked clay jar in freshly dug dark brown earth",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -652,7 +652,7 @@
   },
   {
    "file": "images/s02f.jpg",
-   "prompt": "a broad old man in a wide rust-red robe and a cream wound turban, seen from directly behind with his head straight, standing in the doorway of a poor cracked mudbrick house with a flat palm raised in refusal toward a clay jar full of shining gold set on the ground before his door, the gold lighting up the poor wall. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "a broad old man in a wide rust-red robe and a cream wound turban, seen from directly behind with his head straight, standing full length with both feet and the whole hem of his robe clearly visible on the ground, in the doorway of a poor cracked mudbrick house, one flat palm raised in refusal toward a clay jar full of shining gold set on the ground before his door, the gold lighting up the poor wall. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -690,7 +690,7 @@
   },
   {
    "file": "images/s02g.jpg",
-   "prompt": "Seen from directly behind: a tall man in a wide dark blue robe and a white wound turban and a broad old man in a wide rust-red robe and a cream wound turban standing side by side before a seated wise elder in white whose face is hidden in deep shadow, the clay jar of gold glowing on the floor in the middle, a plain stone hall with one beam of light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "A plain stone hall with one beam of light: three men all seen from directly behind: a tall man in a wide dark blue robe and a white wound turban on the left, a broad old man in a wide rust-red robe and a cream wound turban on the right, and a wise elder in a white robe and white turban seated between them with his back to the camera, the clay jar of gold glowing on the floor beyond them. No face and no front view of anyone. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -701,7 +701,7 @@
    ],
    "deliver": "raw/s02g.jpg",
    "accept": {
-    "must_show": "Seen from directly behind: a tall man in a wide dark blue robe and a white wound turban and a broad old man in a wide rust-red robe and a cream wound turban standing side by side before a seated wise elder in white whose face is hidden in deep shadow",
+    "must_show": "A plain stone hall with one beam of light: three men all seen from directly behind: a tall man in a wide dark blue robe and a white wound turban on the left",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -842,7 +842,7 @@
   },
   {
    "file": "images/s03a.jpg",
-   "prompt": "Over-the-shoulder suspense at night: in the near foreground a fully drawn wooden bow with one arrow held by hands in dark grey wool sleeves, pointing across the dark toward a far campfire where one man in a wide black cloak sits seen from directly behind, sharp firelight on the arrow tip, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a pagan army camp outside Medina in the winter of 627, goat-hair tents, copper pots on stones, camels, bare rocky plain, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no swords and nobody aiming at the viewer, no blood, no musical instruments.",
+   "prompt": "Over-the-shoulder suspense at night, correct archery anatomy: in the near right foreground an archer in dark grey wool seen from behind his shoulder at full draw, left arm straight holding the wooden bow vertically, right hand pulling the string back near his cheek, the arrow nocked on the string and resting on the bow, pointing straight away from the camera across the dark toward a far campfire where one man in a wide black cloak and wound turban sits seen from directly behind; bright firelight, clear readable silhouettes, the archer's face completely out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a pagan army camp outside Medina in the winter of 627, goat-hair tents, copper pots on stones, camels, bare rocky plain, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no swords and nobody aiming at the viewer, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -853,7 +853,7 @@
    ],
    "deliver": "raw/s03a.jpg",
    "accept": {
-    "must_show": "Over-the-shoulder suspense at night: in the near foreground a fully drawn wooden bow with one arrow held by hands in dark grey wool sleeves",
+    "must_show": "Over-the-shoulder suspense at night",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -1336,7 +1336,7 @@
   },
   {
    "file": "images/s04c.jpg",
-   "prompt": "A weary travel-worn guest in a torn wide grey cloak and a dusty wound turban seen from directly behind, standing bent with exhaustion at the entrance of a simple palm-trunk mosque courtyard at sunset, a white-gold haze of light ahead of him, absolutely nobody and no shape in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "A weary travel-worn guest in a wide patched grey cloak covering his whole back and shoulders down to his ankles and a dusty wound turban seen from directly behind, standing bent with exhaustion at the entrance of a simple palm-trunk mosque courtyard at sunset, a white-gold haze of light ahead of him, absolutely nobody and no shape in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -1347,7 +1347,7 @@
    ],
    "deliver": "raw/s04c.jpg",
    "accept": {
-    "must_show": "A weary travel-worn guest in a torn wide grey cloak and a dusty wound turban seen from directly behind",
+    "must_show": "A weary travel-worn guest in a wide patched grey cloak covering his whole back and shoulders down to his ankles and a dusty wound turban seen from directly behind",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -1488,7 +1488,7 @@
   },
   {
    "file": "images/s04g.jpg",
-   "prompt": "A quiet corner of a poor room at night: small bundled wool blankets on a mat in soft shadow with only the shapes of blankets visible, moonlight from a small window, no face, no person visible. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Night in a quiet corner of a poor mudbrick room: three small rumpled dark wool blankets spread side by side on a woven mat, soft and uneven, tiny plain pillows, pale blue moonlight from a small window and a last glimmer of warm lamplight, nobody visible, nothing folded or stacked. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -1499,7 +1499,7 @@
    ],
    "deliver": "raw/s04g.jpg",
    "accept": {
-    "must_show": "A quiet corner of a poor room at night: small bundled wool blankets on a mat in soft shadow with only the shapes of blankets visible",
+    "must_show": "Night in a quiet corner of a poor mudbrick room: three small rumpled dark wool blankets spread side by side on a woven mat",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -1792,7 +1792,7 @@
   },
   {
    "file": "images/s05d.jpg",
-   "prompt": "The same tied chief in the deep green cloak at the pillar seen from directly behind, and before him a wide white-gold haze of sunlight filling the mosque entrance, absolutely nobody and no shape in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard: a man in a deep green robe and black wound turban seen from directly behind, standing on the sand with both feet clearly visible and his whole robe down to the ankles, hands tied behind him with a plain rope beside a rough palm-trunk pillar, and before him a wide white-gold haze of sunlight filling the mosque entrance, absolutely nobody and no shape in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -1803,7 +1803,7 @@
    ],
    "deliver": "raw/s05d.jpg",
    "accept": {
-    "must_show": "The same tied chief in the deep green cloak at the pillar seen from directly behind",
+    "must_show": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -2096,7 +2096,7 @@
   },
   {
    "file": "images/s05l.jpg",
-   "prompt": "The empty palm-trunk pillar with the loose rope lying forgotten on the sand at its base in warm evening light, and far behind it rows of men praying together seen from directly behind. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard, under its low palm-frond roof in warm evening light: the foot of one palm-trunk pillar in the foreground with a loose rope lying forgotten on the sand, the pillar reaching the roof, and far behind it rows of men sitting together seen from directly behind. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -2107,7 +2107,7 @@
    ],
    "deliver": "raw/s05l.jpg",
    "accept": {
-    "must_show": "The empty palm-trunk pillar with the loose rope lying forgotten on the sand at its base in warm evening light",
+    "must_show": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -2134,7 +2134,7 @@
   },
   {
    "file": "images/s06a.jpg",
-   "prompt": "Close view of a thin man's hands tying a flat stone tightly against his stomach over a worn wide brown wool robe with a strip of cloth, dusty lane light, faces out of frame, fully clothed. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Tight close view filling the frame from chest to hips only: a thin man's two hands tying a flat stone against his stomach over a worn wide brown wool robe with a strip of cloth, tense fingers, dusty golden side light, the head, legs and hem all outside the frame, fully clothed. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -2145,7 +2145,7 @@
    ],
    "deliver": "raw/s06a.jpg",
    "accept": {
-    "must_show": "Close view of a thin man's hands tying a flat stone tightly against his stomach over a worn wide brown wool robe with a strip of cloth",
+    "must_show": "Tight close view filling the frame from chest to hips only: a thin man's two hands tying a flat stone against his stomach over a worn wide brown wool robe with a strip of cloth",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -2248,7 +2248,7 @@
   },
   {
    "file": "images/s06d.jpg",
-   "prompt": "a thin man in a worn wide brown wool robe and a small white wound turban, seen from directly behind with his head straight, standing alone in a narrow mudbrick lane holding his stomach with one arm, the long evening light in front of him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "a thin man in a worn wide brown wool robe and a small white wound turban, seen from directly behind with his head straight, standing alone in a narrow mudbrick lane, shoulders slightly bent, both forearms folded in front of him and hidden by his body so no hand is seen on his back, long evening light in front of him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -2324,7 +2324,7 @@
   },
   {
    "file": "images/s06f.jpg",
-   "prompt": "Suspense close view from above: two thin hands in worn brown wool sleeves carrying one full wooden bowl of white milk very carefully, the milk trembling at the rim, the blurred crowd of seated men beyond seen from behind, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Suspense close view from above: two thin hands in worn brown wool sleeves carrying one full wooden bowl of white milk very carefully, fingers outside the bowl, the milk trembling at the rim, the blurred crowd of seated men beyond seen from behind, the sleeves solid and sharp to the bottom edge of the frame, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -2362,7 +2362,7 @@
   },
   {
    "file": "images/s06g.jpg",
-   "prompt": "Close view of a wooden bowl of milk being passed from a hand in a worn brown sleeve to a rough hand in a grey patched sleeve, white drops shining on the rim, warm lamplight, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "Close view of a wooden bowl of milk being passed between two men: a hand in a worn brown sleeve and a rough hand in a grey patched sleeve both holding the bowl from outside and below, no finger or thumb touching the milk, warm lamplight, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
@@ -2373,7 +2373,7 @@
    ],
    "deliver": "raw/s06g.jpg",
    "accept": {
-    "must_show": "Close view of a wooden bowl of milk being passed from a hand in a worn brown sleeve to a rough hand in a grey patched sleeve",
+    "must_show": "Close view of a wooden bowl of milk being passed between two men: a hand in a worn brown sleeve and a rough hand in a grey patched sleeve both holding the bowl from outside and below",
     "must_not": [
      "any visible human face",
      "any woman or female figure",
@@ -2514,7 +2514,7 @@
   },
   {
    "file": "images/s06k.jpg",
-   "prompt": "a thin man in a worn wide brown wool robe and a small white wound turban, seen from directly behind with his head straight, sitting on the mat and tilting the wooden bowl up with both hands to drink deeply, seen from directly behind, warm golden light all around the edges of his robe. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "prompt": "a thin man in a worn wide brown wool robe and a small white wound turban, seen from directly behind with his head straight, sitting on the mat and tilting the wooden bowl up with both hands to drink deeply, seen from directly behind, natural soft warm window light in the room, no glowing outline around him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
    "size": [
     1882,
     3344
