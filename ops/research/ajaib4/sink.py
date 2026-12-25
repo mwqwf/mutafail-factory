@@ -14,7 +14,7 @@ import numpy as np
 rng = np.random.default_rng(7)
 
 
-def matte(im):
+def matte(im, fade=True):
     """قناع الفرس: مضلّع تقريبي ثم GrabCut."""
     h, w = im.shape[:2]
     m = np.full((h, w), cv2.GC_BGD, np.uint8)
@@ -39,6 +39,8 @@ def matte(im):
     n, lab, st, _ = cv2.connectedComponentsWithStats(a)
     a = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8) * 255
     a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3))), (0, 0), 1.2).astype(np.float32)
+    if not fade:
+        return a.astype(np.uint8)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)           # طرفا اليدين يذوبان في ظلمة الحفرة
     deep = np.clip((582 + (xx - 350) * 60 / 124 - 6 - yy) / 46, 0, 1)
     return np.where((xx < 500) & (yy > 480), a * deep, a).astype(np.uint8)
