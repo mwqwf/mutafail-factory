@@ -600,7 +600,8 @@ def plan(proj: str, meta: dict) -> None:
         print("⏭ تجاوز حراس خطة النشر بأمر المالك الصريح 2026-12-19 لفيلم الكهف وحده (slug مقيّد، بلا إيصال مزوّر)", flush=True)
         return
     fs = ""
-    for name in ("script.txt", "script.md"):
+    own = meta.get("reels_only") and not meta.get("film") and not os.environ.get("REELS_FOR_FILM")   # مجموعة بلا فيلم: script.md نص الريلز نفسها
+    for name in () if own else ("script.txt", "script.md"):
         if os.path.exists(os.path.join(proj, name)):
             fs = io.open(os.path.join(proj, name), encoding="utf-8").read()
     for r in meta.get("reels", []) or []:
