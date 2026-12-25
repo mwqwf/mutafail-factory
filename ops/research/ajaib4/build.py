@@ -83,7 +83,7 @@ REELS = [
           ("فَأَدْرَكَ الحَقِيقَةَ!| وَجَاءَ يَطْلُبُ| كِتَابَ أَمَانٍ لِنَفْسِهِ!", ["k"]),
           ("ثُمَّ رَجَعَ يَصْرِفُ عَنْهُ| كُلَّ مَنْ يَتْبَعُهُ!", ["l"]),
           ("كَانَ أَوَّلَ النَّهَارِ يُطَارِدُهُ،| وَفِي آخِرِهِ| صَارَ يَحْرُسُهُ!", ["h", "m"]),
-          ("إِنَّهُ سُرَاقَةُ بْنُ مَالِكٍ رَضِيَ اللهُ عَنْهُ.| فَاتَتْهُ مِئَةُ نَاقَةٍ،| وَرَبِحَ الإِسْلَامَ!", ["n", "b"])],
+          ("إِنَّهُ سُرَاقَةُ بْنُ مَالِكٍ رَضِيَ اللهُ عَنْهُ.| فَاتَتْهُ مِئَةُ نَاقَةٍ،| وَرَبِحَ الإِسْلَامَ!", ["n", "n", "b", "n"])],
   images=dict(
    a=("Empty stage before a miracle, camera twenty centimetres above the ground: a vast perfectly flat desert floor of hard dry cracked earth, large clear plates in the near foreground, running to a low far horizon placed at the middle of the frame, dark mountains far away, huge golden sky with a low burning sun on the right, long light across the cracks. The ground is completely empty: no animal, no person, no hole, no mound, no plant.", "grok"),
    b=("Overwhelming view: one hundred magnificent camels filling a golden valley from side to side, dust and low sun between them, one path open through their middle, no person.", "grok"),

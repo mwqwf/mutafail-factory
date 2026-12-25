@@ -112,7 +112,7 @@ def dust(img, puffs, t, k=1.0):
 
 def make(name, HI, A, ground, out, stills=()):
     close = name == "d02i"
-    scale, fore_end, dur = (.98 if close else .555), ((585, 1210) if close else (483, 1245)), (3.0 if close else 6.0)   # المقياس على ×8
+    scale, fore_end, dur = (.98 if close else .555), ((585, 1085) if close else (483, 1150)), (3.0 if close else 6.0)   # المقياس على ×8
     g = ground.astype(np.float32)
     tex = g[1100:]
     fore, hind = np.array((810, 1220)), np.array((1484, 1530))
