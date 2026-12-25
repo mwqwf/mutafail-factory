@@ -4,6 +4,7 @@
 # الاستعمال: bash tools/stage_reels.sh <slug> <مجلد_النصوص> <مجلد_الريلز>
 set -euo pipefail
 SLUG="$1"; TXT="$2"; REELS="$3"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+python3 "$ROOT/tools/reels_text_gate.py" "$TXT"   # كل حراس النص، قبل أي أرشفة أو ختم
 # نسخ فيسبوك إلى أرشيفها مع كل رفع (أمر المالك 2026-12-24)، فلا تُنسى ولا تُرسل في المحادثة. للبروفة وحدها: FB_ARCHIVE=0
 [ "${FB_ARCHIVE:-1}" = 0 ] || python3 "$ROOT/tools/facebook_kit.py" "$TXT" "$REELS/../facebook"
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT

@@ -543,6 +543,55 @@
      "late_guards_guard.py"
     ]
    ]
+  },
+  {
+   "name": "reels_text_gate",
+   "stage": "ريلز مستقلة: كل حراس النص والبيانات (الترضي والترحم، والإملاء، واللفظ، والسياسة، وبيان الشورت، والتشابه) قبل أول صوت أو صورة وقبل الختم (أمر المالك 2026-12-24)",
+   "callers": [
+    [
+     ".github/workflows/voice-sample.yml",
+     "tools/reels_text_gate.py --voice"
+    ],
+    [
+     "ops/research/qisar/build.py",
+     "\"reels_text_gate.py\""
+    ],
+    [
+     "tools/stage_reels.sh",
+     "tools/reels_text_gate.py"
+    ]
+   ],
+   "phase": "early"
+  },
+  {
+   "name": "reel_story_gate",
+   "stage": "الريل القصصي: حوار بلسان أصحاب القصة، وسؤال لا يُجاب قبل آخر الكلام، ودخول من قلب الحدث، ولا طلب تفاعل (أمر المالك 2026-12-25: أسباب النجاح وتطبيقات عندنا)",
+   "callers": [
+    [
+     "tools/reels_text_gate.py",
+     "reel_story_gate.check_project("
+    ],
+    [
+     "ops/research/sahiha1/build.py",
+     "\"reel_story_gate.py\""
+    ]
+   ],
+   "phase": "early"
+  },
+  {
+   "name": "reel_sfx",
+   "stage": "مؤثرات الريلز: كل ضربة على كلمتها أو على فعل رُئي في مقطعها، والصراخ وأصوات الحيوان لا تُسمع إلا وفي الكلام ما يدلّ عليها (أمر المالك 2026-12-24)",
+   "callers": [
+    [
+     "tools/mkreel_short.py",
+     "reel_sfx.sheet_errors("
+    ],
+    [
+     "tools/mkreel_short.py",
+     "reel_sfx.place("
+    ]
+   ],
+   "phase": "early"
   }
  ],
  "pending": [

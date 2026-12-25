@@ -434,9 +434,11 @@
   "wind": {
    "q": [
     "strong wind gusts",
-    "wind howling",
-    "storm wind mountain",
-    "wind mountain cold"
+    "howling wind",
+    "wind storm mountain",
+    "windy field strong gusts",
+    "blizzard wind",
+    "wind cliff"
    ],
    "expect": [
     "Wind",
@@ -536,10 +538,12 @@
   },
   "crowd": {
    "q": [
-    "men shouting angry crowd",
-    "army shout battle cry",
-    "crowd roar men",
-    "warriors yell charge"
+    "battle cry men",
+    "army shouting charge",
+    "viking battle cry",
+    "medieval battle shouts",
+    "men yelling war",
+    "angry mob men"
    ],
    "expect": [
     "Crowd",
@@ -671,10 +675,11 @@
   },
   "desert": {
    "q": [
-    "desert wind ambience",
+    "desert wind",
     "sand wind blowing",
-    "dry desert ambience",
-    "sahara wind"
+    "dry wind grass",
+    "wind plains",
+    "wind canyon"
    ],
    "expect": [
     "Wind",
@@ -754,8 +759,11 @@
   },
   "camels": {
    "q": [
+    "camel",
     "camel grunt",
-    "camel groan"
+    "camel groan",
+    "camels herd",
+    "dromedary"
    ],
    "expect": [
     "Animal",
@@ -1234,44 +1242,56 @@
    "max_s": 60,
    "sound": "صرير_سفينة",
    "want": 3
+  },
+  "horsesnort": {
+   "q": [
+    "horse snort",
+    "horse snorting",
+    "horse blowing nose",
+    "horse breathing"
+   ],
+   "expect": [
+    "Snort",
+    "Horse"
+   ],
+   "min_s": 1,
+   "max_s": 15,
+   "want": 8,
+   "sound": "نخير_خيل"
+  },
+  "gallopclean": {
+   "q": [
+    "horse gallop",
+    "horse galloping dirt",
+    "horses galloping",
+    "horse canter sand"
+   ],
+   "expect": [
+    "Horse",
+    "Clip-clop"
+   ],
+   "min_s": 3,
+   "max_s": 30,
+   "want": 8,
+   "sound": "عدو_خيل"
   }
  },
  "first": [
-  "murmur",
-  "fortgate",
-  "swim",
-  "wade",
-  "cavedrip",
-  "underwater",
-  "armor",
-  "shield",
-  "chains",
-  "rope",
-  "crowd",
-  "swords",
-  "bowstring",
-  "volley",
-  "arrowhit",
-  "softwind",
-  "desert",
   "wind",
-  "bodyfall",
-  "bodyhit",
-  "sandstep",
-  "stonestep",
-  "gallop",
-  "crowdmarch",
-  "page",
-  "groan",
-  "bigfire",
-  "stonehit",
-  "woodhit",
-  "splash"
+  "desert",
+  "softwind",
+  "crowd",
+  "camels",
+  "horsesnort",
+  "gallopclean"
  ],
  "only": [
-  "wolf",
-  "wolfhowl",
-  "sheep",
-  "shipcreak"
+  "wind",
+  "desert",
+  "softwind",
+  "crowd",
+  "camels",
+  "horsesnort",
+  "gallopclean"
  ]
 }

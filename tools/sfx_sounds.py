@@ -133,6 +133,57 @@ TITLE_BAN = re.compile(r'(demon|monster|zombie|ghost|horror|alien|creature|drago
                        r'sneaker|concrete|asphalt|parking|elevator|office|game|8.?bit|cartoon|toy)', re.I)
 
 
+# ⭐ أمر المالك 2026-12-24: «كل المؤثرات يجب أن يضبط في موضعه المناسب مثل الصرخات».
+# الصوت العالي الذي يُميَّز بمعناه لا يُسمع إلا وفي الكلام المنطوق نفسه ما يدلّ عليه (جذور بلا تشكيل وبهمزة مسهّلة).
+# وصف الصورة لا يكفي للصراخ، لأنه كُتب قبل أن تُصنع: سُمع صراخ رجال فوق سفن ساكنة وفوق «وحيداً نزل في الماء».
+_FIGHT = ('سيف', 'سيوف', 'قتال', 'قاتل', 'معرك', 'التحم', 'اشتبك', 'هجم', 'هجوم', 'زحف', 'حملوا', 'حمل المسلمون', 'حملة', 'اقتحم', 'ضرب', 'بارز', 'مبارز',
+          'طعن', 'صرع', 'حرب', 'حروب', 'انهزم', 'ننهزم', 'فهزم', 'هزمهم')
+_MOUNT = ('فرس', 'خيل', 'خيول', 'حصان', 'جواد', 'فارس', 'فرسان', 'ركب')
+SPEECH_STEMS = {
+    'صياح_رجال': ('صاح', 'صرخ', 'صيح', 'صياح', 'هتف', 'وكبروا', 'فكبروا', 'كبر الناس', 'كبر المسلمون', 'تكبير', 'هجم', 'هجوم', 'زحف', 'حمل المسلمون',
+                   'حملة', 'التحم', 'اشتبك', 'اقتحم', 'قتال', 'معرك'),
+    'التحام': _FIGHT, 'صليل': _FIGHT, 'صهيل': _MOUNT, 'نخير_خيل': _MOUNT,
+    'رعد_قريب': ('رعد', 'برق', 'عاصف', 'مطر', 'غيث', 'سحاب', 'غيم'), 'رعد_بعيد': ('رعد', 'برق', 'عاصف', 'مطر', 'غيث', 'سحاب', 'غيم', 'سماء'),
+    'زمجرة_أسد': ('اسد', 'سبع', 'زار', 'زمجر', 'همهم'), 'زمجرة_ذئب': ('ذئب',), 'عواء_ذئب': ('ذئب', 'ذئاب'), 'ثغاء_غنم': ('غنم', 'شاة', 'شياه', 'راع'),
+    'رغاء_إبل': ('ابل', 'ناقة', 'نوق', 'جمل', 'جمال', 'بعير', 'قافل'), 'فيلة': ('فيل', 'فيول'), 'نباح_بعيد': ('كلب', 'كلاب', 'ليل', 'حارس', 'حراس', 'فجر'),
+    'صيحة_جارح': ('صحراء', 'صحار', 'قفر', 'جبل', 'جبال', 'سماء', 'نسر', 'صقر', 'طير'), 'نعيق': ('غراب', 'قفر', 'خراب', 'مهجور', 'موت', 'قتل'),
+    'أنين': ('جرح', 'جراح', 'الم', 'وجع', 'مرض', 'طعن', 'اسير', 'قيد', 'عطش', 'جوع'), 'نشيج': ('بكى', 'بكا', 'يبك', 'دمع', 'حزن'),
+}
+_PLAIN = re.compile(r'[\u064b-\u0652\u0670\u0640]')
+
+
+def plain(t: str) -> str:
+    return re.sub(r'[أإآ]', 'ا', _PLAIN.sub('', t or ''))
+
+
+def speech_error(sound: str | None, text: str) -> str | None:
+    """صوتٌ عالي المعنى فوق كلامٍ لا يدلّ عليه. None = سليم أو لا قاعدة له."""
+    stems = SPEECH_STEMS.get(sound or '')
+    if not stems or any(x in plain(text) for x in stems):
+        return None
+    return '«%s» فوق كلامٍ لا يدلّ عليه (يلزم في الجملة أحد: %s)' % (sound, '، '.join(stems[:8]))
+
+
+# أصوات البشر وما يجوز أن يُسمع فيه بشر: ما سواها يُمنع ملفّه إن سمع المصنّف فيه كلاماً أو شهقة
+HUMAN = {'صياح_رجال', 'همهمة_جموع', 'التحام', 'لهاث', 'تنهد', 'أنين', 'نشيج', 'مسير_جماعة'}
+HUMAN_LABELS = set(_PEOPLE) | {'Gasp', 'Male speech, man speaking', 'Laughter', 'Screaming', 'Grunt', 'Whoop', 'Children shouting'}
+HUMAN_MAX = 0.2
+
+
+def misheard(sound: str, h: dict) -> str | None:
+    """ما سمعه المصنّف غير ما يقوله الاسم: بشرٌ داخل صوتٍ غير بشريّ، أو شيءٌ آخر أوضح منه بضعفين.
+    كان الحدّ «يُسمع منه 0.08» فمرّ حفرٌ هو مسدّس لعبة (0.73)، ومطرٌ هو قطار (0.76)، وعدو خيلٍ هو غليان ماء."""
+    top = h.get('top', [])
+    if sound not in HUMAN:
+        sp = [t for t in top if t[0] in HUMAN_LABELS and t[1] >= HUMAN_MAX]
+        if sp:
+            return 'فيه صوت بشر: %s %.2f' % tuple(sp[0])
+    other = [t for t in top if t[0] not in SOUNDS.get(sound, ()) and t[0] not in _NEUTRAL]
+    if other and other[0][1] >= OTHER_MAX and other[0][1] > 2 * h.get('expected', 0):
+        return 'المسموع أوضح: %s %.2f مقابل %.2f' % (other[0][0], other[0][1], h.get('expected', 0))
+    return None
+
+
 @functools.lru_cache(maxsize=8)
 def _read(p: str, _stamp: int) -> dict:
     with open(p, encoding='utf-8') as fh:
@@ -187,6 +238,10 @@ def check(sfx_dir: str = SFX_DIR) -> list[str]:
     for f, e in t.items():
         if not e.get('ban') and e.get('sound') not in SOUNDS:
             errs.append('%s: صوتٌ خارج القاموس «%s»' % (f, e.get('sound')))
+    hp = os.path.join(sfx_dir, 'heard.json')
+    if os.path.exists(hp):
+        with open(hp, encoding='utf-8') as fh:
+            errs += ['مقبولٌ وهو غير ما يُسمع: ' + x for x in ban_misheard({f: dict(e) for f, e in t.items()}, json.load(fh))]
     used = {s for v in EVENT_SOUNDS.values() for s in v}
     errs += ['صوتٌ في الأحداث بلا تعريف: ' + s for s in sorted(used - set(SOUNDS))]
     return errs
@@ -197,6 +252,23 @@ def tag(name: str, sound: str, sfx_dir: str = SFX_DIR, **extra) -> None:
     d = json.load(open(p, encoding='utf-8'))
     d['files'][name] = dict({'sound': sound}, **extra)
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def synthetic(f: str) -> bool:
+    return f.split('_')[0] in ('boom', 'impact', 'rumble', 'whoosh') and int(re.sub(r'\D', '', f) or 99) <= 4
+
+
+def ban_misheard(files: dict, heard: dict) -> list[str]:
+    """يمنع كل ملفّ يخالف مسموعُه اسمَه، مما سُمع قديماً أو الآن. ما قُبل بعنوانه (by) له فحصه."""
+    out = []
+    for f, e in files.items():
+        if e.get('ban') or e.get('by') in ('title', 'walla') or f not in heard or synthetic(f):
+            continue
+        why = misheard(e['sound'], heard[f])
+        if why:
+            e['ban'] = 'سمع المصنّف: ' + why
+            out.append('%s (%s): %s' % (f, e['sound'], why))
+    return out
 
 
 HEAR_MIN = 0.08          # أقلّ احتمالٍ لأحد الأصوات المتوقّعة
@@ -220,7 +292,7 @@ def hear(sfx_dir: str = SFX_DIR) -> int:
         mu = max((pr.get(k, 0) for k in sfx_search.MUSIC), default=0.0)
         fe = max((pr.get(k, 0) for k in sfx_search.FEMALE), default=0.0)
         heard[f] = {'top': top, 'expected': round(ex, 2), 'music': round(mu, 2), 'female': round(fe, 2)}
-        synth = 'مولَّد' if f.split('_')[0] in ('boom', 'impact', 'rumble', 'whoosh') and int(re.sub(r'\D', '', f) or 99) <= 4 else ''
+        synth = synthetic(f)
         if e.get('ban') or synth:                                 # المولَّد ضجيجٌ مرشَّح صنعناه، ومعناه معلوم
             continue
         if e.get('by') == 'title' and quiet_match(e['sound'], e.get('title'), pr) or e.get('by') == 'walla' and ex >= HEAR_MIN:
@@ -230,6 +302,7 @@ def hear(sfx_dir: str = SFX_DIR) -> int:
         if why:
             e['ban'] = 'سمع المصنّف: ' + why
         print('%-18s %-14s %.2f  %s  %s' % (f, e.get('sound'), ex, top[0], '⛔ ' + why if why else '✓'), flush=True)
+    ban_misheard(d['files'], heard)
     json.dump(heard, open(hp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
     json.dump(d, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return 0

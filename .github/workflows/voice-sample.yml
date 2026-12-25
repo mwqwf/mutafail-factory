@@ -23,6 +23,11 @@ jobs:
         with: { fetch-depth: 2 }
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
+      # أمر المالك 2026-12-24: كل حراس النص قبل أول توليد، ولا يصل نص ناقص الترضي أو الترحم إلى المولّد
+      - name: بوابة نص الريلز
+        run: |
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/voice/.*\.json$' | head -1 || true)
+          [ -z "$F" ] || python3 tools/reels_text_gate.py --voice "$F"
       - name: الأدوات
         run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
       - name: المفاتيح

@@ -45,6 +45,12 @@ class QuotedSpeechTest(unittest.TestCase):
         lines = [("b_1", "S", "ثم قال خالد رضي الله عنه:"), ("b_2", "S", "يا رسول الله، مرني بما شئت.")]
         self.assertEqual(self.text_violations(lines), [])
 
+    def test_character_block_role_exempts_and_narrator_does_not(self):
+        """دور «Q:<شخصية>» معرّف في القواعد؛ كانت القائمة لا تصل إلى الفاحص فيُرفض كلام الشخصية."""
+        text = "أَنَا، يَا رَسُولَ اللَّهِ!"
+        self.assertEqual(self.text_violations([("b_1", "Q:host", text)]), [])
+        self.assertEqual(len(self.text_violations([("b_1", "N", text)])), 1)
+
     def test_narration_outside_quotes_rejected(self):
         lines = [("b_045", "S", "زَيْدٌ… مِنْ أَحَبِّ النَّاسِ إِلَى رَسُولِ اللَّهِ، وَالصَّحَابِيُّ الَّذِي سَمَّاهُ الْقُرْآنُ بِاسْمِهْ.")]
         self.assertEqual(len(self.text_violations(lines)), 1)

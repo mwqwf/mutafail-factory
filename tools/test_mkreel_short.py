@@ -22,6 +22,14 @@ class Captions(unittest.TestCase):
                 return len(t)
         self.assertEqual(m.wrap(D(), "قال له علي رضي الله عنه", None, 20), ["قال له علي", "رضي الله عنه"])
 
+    def test_prophet_not_over_a_man(self):
+        tl = dict(caps=[dict(start=0, end=2, lines=["قال النبي ﷺ"])], spans=[["a", 0, 1.9], ["b", 1.9, 4]])
+        reel = dict(id="x", story=True)
+        self.assertTrue(m.prophet_errors(reel, tl, ["a"]))
+        self.assertFalse(m.prophet_errors(reel, tl, ["b"]))            # لمحة القطع
+        self.assertTrue(m.prophet_errors(reel, tl, None))              # القائمة إلزامية للريل القصصي
+        self.assertFalse(m.prophet_errors(dict(id="x"), tl, None))
+
 
 if __name__ == "__main__":
     unittest.main()

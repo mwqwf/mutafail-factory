@@ -419,6 +419,11 @@ def lint(sheet: dict, blocks: list[dict], bt: dict, sfx_dir: str = SFX_DIR, libr
                 se = sfx_sounds.choice_error(ev, c.get('sound'), v2, man, pending=pending)
                 if se and (v2 or library):
                     errs.append('%s: %s' % (cid, se))
+                # الصوت العالي المعنى يلزمه ما يدلّ عليه في الكلام؛ والصراخ لا يكفيه وصف الصورة (أمر المالك 2026-12-24)
+                said = by[c['block']]['text'] + ('' if c.get('sound') == 'صياح_رجال' else ' ' + vis + ' ' + (c.get('seen') or ''))
+                sp = sfx_sounds.speech_error(c.get('sound'), said) if v2 and not c.get('_layer') else None
+                if sp:
+                    errs.append('%s: %s' % (cid, sp))
                 sounds_used.add(c.get('sound') or ev)
             elif library and cat and not cat_files(sfx_dir, cat) and cat not in pro_categories():
                 errs.append('%s: لا ملفّ للصنف %s في المكتبة' % (cid, cat))
@@ -588,6 +593,14 @@ def density_errors(spans: list, bt: dict, R: dict = RULES_V1, silent: list = ())
     if sum(1 for s in live if s[3] == 'boom') < R['min_boom']:
         errs.append('المهيب: أقلّ من %d ضربة عميقة (boom) في الفيلم — للكشف الكبير والقرار والمصرع' % R['min_boom'])
     return errs
+
+
+def seen_errors(sheet: dict) -> list[str]:
+    """قبل المونتاج والمقاطع حاضرة: كلّ ضربةٍ يسوّغها وصفٌ بصريّ وحده تُثبَّت بما رُئي في المقطع نفسه (seen)، لا بما طُلب من المولّد.
+    الهرمزان 2026-12-23: أحد عشر مؤثراً كُتبت من أمر الصورة وخالفت ما خرج في المقطع."""
+    return ['%s: «%s» مكتوبٌ من وصف الصورة لا من المقطع: شاهد المقطع واكتب في seen الثانية وما رُئي، أو اربطه بكلمة (anchor) أو احذفه'
+            % (c.get('id', '?'), c.get('event')) for c in sheet.get('cues') or []
+            if not (c.get('anchor') or '').strip() and EVENTS.get(c.get('event'), (0, ''))[1] == 'spot' and len((c.get('seen') or '').strip()) < 10]
 
 
 def rule_errors(cues: list[dict], spans: list, by: dict, x: float = 1.0) -> list[str]:
@@ -1101,6 +1114,8 @@ def main(argv=None) -> int:
         errs = [e for e in errs if not timing_only(e)]
     if cmd == 'lint' and int(sheet.get('v') or 1) < 2 and slug_of(proj) not in json.load(open(V1_FILMS, encoding='utf-8'))['films']:
         errs.append('الورقة بالإصدار الأول: اجعلها "v": 2 باسم الصوت (sound) وجوّ المشاهد (ambience) والطبقات (with)')
+    if cmd == 'lint' and library and slug_of(proj) not in json.load(open(V1_FILMS, encoding='utf-8'))['films']:
+        errs += seen_errors(sheet)
     if cmd in ('render', 'gate') and not errs:
         by = {b['id']: b for b in blocks}
         cues = expand(sheet.get('cues') or [])

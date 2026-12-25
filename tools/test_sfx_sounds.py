@@ -55,6 +55,8 @@ class Meaning(unittest.TestCase):
         cue['sound'] = 'صليل'
         self.assertTrue(any('ليس من أصوات' in e for e in S.lint(sheet, bl, bt)))
         cue['sound'] = 'صياح_رجال'
+        self.assertTrue(any('لا يدلّ عليه' in e for e in S.lint(sheet, bl, bt)))
+        bl[0]['text'] += ' فصاحوا'
         self.assertEqual([e for e in S.lint(sheet, bl, bt) if 'c1' in e], [])
 
     def test_missing_file_waits_for_search_but_blocks_the_montage(self):
