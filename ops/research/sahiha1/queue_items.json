@@ -1415,7 +1415,7 @@
    1672
   ],
   "deliver": "raw/s04d.jpg",
-  "motion": "grok",
+  "motion": "free",
   "accept": {
    "must_show": "A row of very simple low mudbrick rooms at dusk",
    "must_not": [
@@ -1532,7 +1532,7 @@
    1672
   ],
   "deliver": "raw/s04g.jpg",
-  "motion": "grok",
+  "motion": "free",
   "accept": {
    "must_show": "Night in a quiet corner of a poor mudbrick room: three small rumpled dark wool blankets spread side by side on a woven mat",
    "must_not": [
@@ -1610,7 +1610,7 @@
    1672
   ],
   "deliver": "raw/s04i.jpg",
-  "motion": "grok",
+  "motion": "free",
   "accept": {
    "must_show": "Dawn light through a small window on an empty clean plate",
    "must_not": [
@@ -1922,7 +1922,7 @@
    1672
   ],
   "deliver": "raw/s05f.jpg",
-  "motion": "grok",
+  "motion": "free",
   "accept": {
    "must_show": "The passing of time inside the same simple palm-trunk mosque: long moving beams of sunlight crossing the sand floor and the base of the pillar with the rope around it",
    "must_not": [
@@ -2156,7 +2156,7 @@
    1672
   ],
   "deliver": "raw/s05l.jpg",
-  "motion": "grok",
+  "motion": "free",
   "accept": {
    "must_show": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
    "must_not": [
@@ -2624,7 +2624,7 @@
    1672
   ],
   "deliver": "raw/s06l.jpg",
-  "motion": "grok",
+  "motion": "free",
   "accept": {
    "must_show": "The wooden bowl resting empty and clean on the mat in a pool of pure golden sunlight",
    "must_not": [
