@@ -1,0 +1,2303 @@
+[
+ {
+  "file": "images/s01a.jpg",
+  "prompt": "The impossible instant, colossal scale: the full moon torn into two enormous glowing halves hanging far apart in a deep blue night sky, rough broken inner edges, silver dust drifting between them, and one single dark steep mountain peak rising exactly between the two halves, its ridges rim-lit in silver; at the very bottom a few tiny men on a rock seen from directly behind give the scale. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The impossible instant",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01b.jpg",
+  "prompt": "A whole crowd of men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, standing frozen on flat rooftops and in a narrow stone street at night, every head tilted back toward an overwhelming silver light pouring from the top of the frame, two sets of long moon shadows on the walls. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "A whole crowd of men in wide loose robes and tightly wound turbans that leave ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01c.jpg",
+  "prompt": "Night confrontation: a tight half circle of men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, holding burning torches in a rocky open place, one of them pointing his arm high toward the round whole full moon above dark mountains. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Night confrontation: a tight half circle of men in wide loose robes and tightly wound turbans that leave ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01d.jpg",
+  "prompt": "Breathtaking wide view over a sleeping valley town of low stone houses: one glowing half of the split moon hangs above the mountain on the left, the other glowing half hangs above the mountain on the right, a river of empty starry sky between them, the town lit silver from both sides, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Breathtaking wide view over a sleeping valley town of low stone houses: one glowing half of the split moon hangs above the mountain on the left",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01e.jpg",
+  "prompt": "Close view at ground level: a wide stone basin of still dark water in a courtyard at night, its surface reflecting the moon split into two separate bright halves, one drop has just fallen and rings spread, silver light on wet stone, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close view at ground level: a wide stone basin of still dark water in a courtyard at night",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01f.jpg",
+  "prompt": "A group of men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, turning their backs on the silver light and walking away down a dark stone alley, one arm thrown up in a dismissive gesture, their long doubled shadows stretching ahead of them. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "A group of men in wide loose robes and tightly wound turbans that leave ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01g.jpg",
+  "prompt": "Pale dawn on a high rock above the desert road: three men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, standing and waiting, looking out over an endless empty plain where a thin line of dust has just appeared on the horizon. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Pale dawn on a high rock above the desert road: three men in wide loose robes and tightly wound turbans that leave ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01h.jpg",
+  "prompt": "Grand view at sunrise from above: long camel caravans coming out of the desert from several different directions and meeting toward one rocky valley, golden dust behind each of them, tiny riders wrapped in cloaks. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Grand view at sunrise from above: long camel caravans coming out of the desert from several different directions and meeting toward one rocky valley",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01i.jpg",
+  "prompt": "Close dramatic view at sunrise from directly behind a dusty traveller standing beside his kneeling loaded camel, his arm stretched up pointing to the sky, while men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, crowd around him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close dramatic view at sunrise from directly behind a dusty traveller standing beside his kneeling loaded camel",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s01j.jpg",
+  "prompt": "Modern present-day night: a man in a plain loose long-sleeved shirt seen from directly behind, standing alone on a quiet flat rooftop, looking up at one huge perfect whole full moon, city lights soft and far below, no signs. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s01j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Modern present-day night: a man in a plain loose long-sleeved shirt seen from directly behind",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02a.jpg",
+  "prompt": "Shock in the first instant: a proud heavy-set pagan Meccan chief of about fifty with a thick black beard, a hard cruel face, a rich dark crimson wide cloak and a black wound turban, his face clearly visible, stumbling backward toward the camera's left, eyes wide open in terror, mouth open, both open palms thrust out in front of him as if to push something away, violent orange firelight from outside the frame on the right burning on his face and hands, sparks flying past, dark stone houses behind. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Only the crimson-cloaked pagan chief shows his face; every other person is an adult man in wide loose clothing seen from directly behind. No women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Shock in the first instant: a proud heavy-set pagan Meccan chief of about fifty with a thick black beard",
+   "must_not": [
+    "any visible face except the crimson-cloaked pagan chief",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02b.jpg",
+  "prompt": "a proud heavy-set pagan Meccan chief of about fifty with a thick black beard, a hard cruel face, a rich dark crimson wide cloak and a black wound turban, his face clearly visible, standing over a half circle of seated men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, in a rocky courtyard in hard daylight, one finger raised in a threat, arrogant and furious. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Only the crimson-cloaked pagan chief shows his face; every other person is an adult man in wide loose clothing seen from directly behind. No women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "a proud heavy-set pagan Meccan chief of about fifty with a thick black beard",
+   "must_not": [
+    "any visible face except the crimson-cloaked pagan chief",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02c.jpg",
+  "prompt": "Extreme close view of a proud heavy-set pagan Meccan chief of about fifty with a thick black beard, a hard cruel face, a rich dark crimson wide cloak and a black wound turban, his face clearly visible, jaw clenched, eyes narrowed with hatred, hard side light, dark background. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Only the crimson-cloaked pagan chief shows his face; every other person is an adult man in wide loose clothing seen from directly behind. No women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Extreme close view of a proud heavy-set pagan Meccan chief of about fifty with a thick black beard",
+   "must_not": [
+    "any visible face except the crimson-cloaked pagan chief",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02d.jpg",
+  "prompt": "Seen from directly behind: the same chief in the dark crimson cloak and black turban striding away from the camera across an open stony place toward a wide white-gold haze of light, men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, watching from both sides, absolutely nobody and no shape inside the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Seen from directly behind: the same chief in the dark crimson cloak and black turban striding away from the camera across an open stony place toward a wide white-gold haze of light",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02e.jpg",
+  "prompt": "Extreme low view at ground level: one heavy leather sandal and the hem of a dark crimson cloak stamping down on stony ground, dust jumping, tension, the rest of the man outside the frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Extreme low view at ground level: one heavy leather sandal and the hem of a dark crimson cloak stamping down on stony ground",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02f.jpg",
+  "prompt": "Seen from directly behind, men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, crowd around and lean toward the same chief in the crimson cloak, who sits collapsed on the ground facing the camera with a pale sweating frightened face, one hand on his chest. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Only the crimson-cloaked pagan chief shows his face; every other person is an adult man in wide loose clothing seen from directly behind. No women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Seen from directly behind",
+   "must_not": [
+    "any visible face except the crimson-cloaked pagan chief",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02g.jpg",
+  "prompt": "Overwhelming scale: the stony ground split open into a gigantic trench of roaring fire that crosses the whole frame from edge to edge, walls of flame taller than houses, glowing broken rock at its rim, and on the near side one tiny man in a crimson cloak seen from behind staggering back; beyond the flames only white-gold light, nobody there. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Overwhelming scale: the stony ground split open into a gigantic trench of roaring fire that crosses the whole frame from edge to edge",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02h.jpg",
+  "prompt": "Terrifying sky above the burning trench: a giant whirlwind of black smoke, burning embers and golden light spinning upward and bending everything toward it, cloaks and dust torn into the air, no creature, no figure, no wings, no face in the smoke. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Terrifying sky above the burning trench: a giant whirlwind of black smoke",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02i.jpg",
+  "prompt": "The fire is gone: the same open stony place perfectly calm and unharmed, one broad still column of pure white-gold sunlight resting on clean ground, a little dust floating, high dark mountains around, absolutely no person and no shape in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The fire is gone: the same open stony place perfectly calm and unharmed",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s02j.jpg",
+  "prompt": "Majestic calm: dawn light breaking over the bare mountains around a small valley town of low stone houses, long rays through thin mist, one white pigeon crossing the light, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s02j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Majestic calm: dawn light breaking over the bare mountains around a small valley town of low stone houses",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03a.jpg",
+  "prompt": "The instant of the cry: inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard, one thick lonely dry palm-trunk stump standing upright in a hard beam of sunlight shakes violently, dust and dry fibres bursting off it, sand jumping on the floor, dust raining from the palm-frond roof, rows of men in wide plain robes and wound turbans sitting on the ground, all seen from directly behind, leaning back in shock at the bottom. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The instant of the cry: inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03b.jpg",
+  "prompt": "Extreme close view of the rough dry bark of an old palm trunk, deep cracks opening down its middle, golden light glowing on the split fibres, one bead of clear moisture running down like a tear, dust trembling off it. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Extreme close view of the rough dry bark of an old palm trunk",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03c.jpg",
+  "prompt": "Peaceful view inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard: the lone palm trunk stands at the front beside a pool of brilliant white sunlight, rows of men in wide plain robes and wound turbans sitting on the ground, all seen from directly behind, facing the light, nobody visible inside the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Peaceful view inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03d.jpg",
+  "prompt": "Close view of a carpenter's strong hands planing a thick tamarisk plank, a small plain wooden stair of three steps taking shape behind them, curls of wood flying, warm workshop light, face out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close view of a carpenter's strong hands planing a thick tamarisk plank",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03e.jpg",
+  "prompt": "Powerful loneliness inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard: in the near foreground on the left the old palm trunk stands alone in shadow, while far on the right a new plain wooden three-step pulpit stands empty in brilliant white sunlight, nobody in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Powerful loneliness inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03f.jpg",
+  "prompt": "Outside at noon: the same low mosque of palm trunks seen from the palm grove, its walls and frond roof shuddering, dust bursting from under the roof, hundreds of birds exploding out of the surrounding palms into the sky. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Outside at noon: the same low mosque of palm trunks seen from the palm grove",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03g.jpg",
+  "prompt": "Tender close view: the old palm trunk wrapped in soft warm golden light that rests around it, its shaking stopped, the last dust settling slowly in the glow, absolutely no person, no hand and no shape in the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Tender close view: the old palm trunk wrapped in soft warm golden light that rests around it",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03h.jpg",
+  "prompt": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard: rows of men in wide plain robes and wound turbans sitting on the ground, all seen from directly behind, heads lowered in complete silence before the quiet palm trunk standing in the light, one of them wiping his eyes with his sleeve, only backs visible. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Inside a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03i.jpg",
+  "prompt": "An old scholar in a wide white robe and a large wound turban seen from directly behind, sitting among a circle of students seen from behind in a plain brick hall by lamplight, his shoulders bent, one hand holding his sleeve to his hidden face. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "An old scholar in a wide white robe and a large wound turban seen from directly behind",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s03j.jpg",
+  "prompt": "Dawn over an oasis of thousands of palms with the small low palm-trunk mosque in the middle, one great beam of golden sunlight falling on it, light mist between the trees, a narrow path leading toward it, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s03j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Dawn over an oasis of thousands of palms with the small low palm-trunk mosque in the middle",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04a.jpg",
+  "prompt": "The impossible instant, very low angle: one gigantic wild acacia tree standing fully upright is moving by itself across a flat gravel valley toward the camera, its huge bare roots walking and ploughing through the ground, a deep fresh furrow torn open behind it, stones and earth exploding on both sides, golden dust, crown shaking against a burning sky, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The impossible instant",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04b.jpg",
+  "prompt": "Awe and scale: a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban, seen from directly behind with his head straight, standing small with one hand half raised, and right in front of him the gigantic acacia tree towering on its spread bare roots at the end of its long furrow, dust still falling, sunlight bursting through its branches. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Awe and scale: a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04c.jpg",
+  "prompt": "Wide lonely view: a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban, seen from directly behind with his head straight, riding one camel through an immense empty valley between red cliffs, long shadow, heat shimmer. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Wide lonely view: a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04d.jpg",
+  "prompt": "a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban, seen from directly behind with his head straight, standing beside his kneeling camel, one open hand turned up in a doubtful question, facing a wide white-gold haze of sunlight, absolutely nobody and no shape inside the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04e.jpg",
+  "prompt": "One single great acacia tree standing alone on the far edge of an immense empty valley under red cliffs, completely still, a shaft of sunlight falling exactly on it, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "One single great acacia tree standing alone on the far edge of an immense empty valley under red cliffs",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04f.jpg",
+  "prompt": "Extreme close view at ground level: enormous twisted acacia roots tearing themselves out of hard earth, soil cracking and lifting in plates, pebbles jumping, dust shooting into sunlight. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Extreme close view at ground level: enormous twisted acacia roots tearing themselves out of hard earth",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04g.jpg",
+  "prompt": "Looking straight up from the ground into the wide crown of the acacia: thousands of small leaves trembling all at once in brilliant sunbeams, golden dust and leaves floating down, sky beyond. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Looking straight up from the ground into the wide crown of the acacia: thousands of small leaves trembling all at once in brilliant sunbeams",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04h.jpg",
+  "prompt": "High aerial view of the valley: the great acacia tree already far away, moving back along its own long dark furrow toward the distant cliffs, dust trailing behind it, a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban, seen from directly behind with his head straight, tiny in the foreground watching. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "High aerial view of the valley: the great acacia tree already far away",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s04i.jpg",
+  "prompt": "a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban, seen from directly behind with his head straight, riding his camel fast toward a distant camp of black goat-hair tents at sunset, golden dust streaming behind, cloak flying. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s04i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05a.jpg",
+  "prompt": "The impossible instant: a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban, seen from directly behind with his head straight, standing small in an open mudbrick courtyard at night with his head tilted far back, and directly above him, filling the whole upper frame, a vast low glowing cloud like a canopy holding hundreds of bright golden lamp-like lights, their glow pouring down on palms and rooftops. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The impossible instant: a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05b.jpg",
+  "prompt": "Quiet night: a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban, seen from directly behind with his head straight, sitting on a mat in an open mudbrick courtyard beside one small clay oil lamp, a fine chestnut horse tied loosely to a palm trunk near him, stars above. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Quiet night: a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05c.jpg",
+  "prompt": "Sudden energy: a powerful chestnut horse tied to a palm trunk at night tossing its head and prancing, mane flying, hooves kicking up dust in golden light coming from above, healthy and unhurt, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Sudden energy: a powerful chestnut horse tied to a palm trunk at night tossing its head and prancing",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05d.jpg",
+  "prompt": "The same chestnut horse standing perfectly still beside the palm trunk in the quiet night, ears forward, looking up toward a faint golden glow, dust settling, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The same chestnut horse standing perfectly still beside the palm trunk in the quiet night",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05e.jpg",
+  "prompt": "Close view at night: a small empty sleeping mat with a rumpled wool blanket on the courtyard floor near the big hooves of the tied horse, a man's hand in a wide dark blue sleeve quickly pulling the blanket away, face out of frame, no child visible. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close view at night: a small empty sleeping mat with a rumpled wool blanket on the courtyard floor near the big hooves of the tied horse",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05f.jpg",
+  "prompt": "Looking straight up into the night: an immense soft glowing cloud like a canopy, hundreds of warm golden lights shining inside it like lamps at many depths, slow silver mist between them, stars around the edges, no figure, no wings, no shape of any being. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Looking straight up into the night: an immense soft glowing cloud like a canopy",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05g.jpg",
+  "prompt": "Wide night view over a palm oasis with low mudbrick houses: the glowing cloud of golden lights rising far up into the starry sky and growing small, its last light fading from the palm tops, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Wide night view over a palm oasis with low mudbrick houses: the glowing cloud of golden lights rising far up into the starry sky and growing small",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05h.jpg",
+  "prompt": "First light of dawn: a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban, seen from directly behind with his head straight, walking fast along a palm-lined path toward a simple low mosque of palm trunks glowing in the sunrise. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "First light of dawn: a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05i.jpg",
+  "prompt": "Bright early morning over the oasis: a crowd of men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, standing in the street and on the roofs, all looking up at a vast low canopy of cloud filled with hundreds of golden lights still shining above the palm trees. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Bright early morning over the oasis: a crowd of men in wide loose robes and tightly wound turbans that leave ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s05j.jpg",
+  "prompt": "Modern quiet home at night: a closed plain dark green book without any writing resting on a simple wooden stand beside a small lamp, an empty prayer mat in front of it, window with stars, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s05j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Modern quiet home at night: a closed plain dark green book without any writing resting on a simple wooden stand beside a small lamp",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06a.jpg",
+  "prompt": "Point of view of a man whose sight has just returned: the edges of the frame are still black and blurred, and in the middle the world bursts open in razor-sharp overwhelming colour, a brilliant green valley, a river, flowers and sunlit mountains, his own two open hands reaching into the light at the bottom, wide sleeves, no face. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Point of view of a man whose sight has just returned: the edges of the frame are still black and blurred",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06b.jpg",
+  "prompt": "Three lonely men in worn wide cloaks and wound turbans seen from directly behind, sitting far apart from each other on the bare ground outside a rough stone village wall at grey dawn, each one alone, one holding a walking staff. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Three lonely men in worn wide cloaks and wound turbans seen from directly behind",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06c.jpg",
+  "prompt": "Three animals standing side by side on a green rise in glorious golden morning light: one magnificent she-camel, one strong brown cow and one white sheep, healthy and calm, mist behind, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Three animals standing side by side on a green rise in glorious golden morning light: one magnificent she-camel",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06d.jpg",
+  "prompt": "Overwhelming scale: an immense valley completely filled from wall to wall with thousands of camels under a golden sky, dust and light between them, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Overwhelming scale: an immense valley completely filled from wall to wall with thousands of camels under a golden sky",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06e.jpg",
+  "prompt": "Overwhelming scale: an immense green valley completely filled with thousands of brown and white cattle, a shining river through the middle, storm light, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Overwhelming scale: an immense green valley completely filled with thousands of brown and white cattle",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06f.jpg",
+  "prompt": "Overwhelming scale from above: an immense valley completely filled with a white sea of thousands of sheep flowing between the hills at sunrise, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Overwhelming scale from above: an immense valley completely filled with a white sea of thousands of sheep flowing between the hills at sunrise",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06g.jpg",
+  "prompt": "An empty worn wooden bowl lying on dusty ground in the foreground before the entrance of a magnificent rich striped tent with carpets and brass lamps, a single line of fresh footprints leading up to the bowl, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "An empty worn wooden bowl lying on dusty ground in the foreground before the entrance of a magnificent rich striped tent with carpets and brass lamps",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06h.jpg",
+  "prompt": "Close view of a rich man's hands in wide embroidered silk sleeves slamming shut a heavy wooden chest full of plain unmarked gold coins, cold side light, face out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close view of a rich man's hands in wide embroidered silk sleeves slamming shut a heavy wooden chest full of plain unmarked gold coins",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06i.jpg",
+  "prompt": "Generous moment: a man in a plain wide cream cloak and white wound turban seen from directly behind on a hilltop, both arms spread wide open toward the immense valley full of his sheep below, warm sunlight pouring over him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Generous moment: a man in a plain wide cream cloak and white wound turban seen from directly behind on a hilltop",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/s06j.jpg",
+  "prompt": "The same man in the plain cream cloak and white turban seen from directly behind, kneeling alone on green grass at sunset with his open hands raised in thanks, his endless flock of sheep glowing in the valley beyond. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/s06j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The same man in the plain cream cloak and white turban seen from directly behind",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ }
+]
