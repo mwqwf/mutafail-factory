@@ -18,7 +18,7 @@
   {
    "file": "audio/*",
    "license": "generated-by-us",
-   "tool": "gemini-3.8-flash-tts بصوت Charon"
+   "tool": "gemini-3.8-flash-tts بصوت Charon للراوي وأصوات CAST في build.py للشخصيات"
   }
  ],
  "sfx": [

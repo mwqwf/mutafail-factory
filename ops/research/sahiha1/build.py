@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """سلسلة «عجائب صحيحة»، الدفعة الأولى: ستة ريلز قصيرة لقناة الحكايات وصفحة فيسبوك (طلب المالك 2026-12-25).
 
-كل قصة مشهد لا يُصدَّق ثبت في الحديث الصحيح. الاختيار من قياس ما انتشر عند غيرنا (README.md). القالب ops/research/qisar/build.py.
+القصص لنا لا منقولة من غيرنا، والمأخوذ من الناجحين أسباب نجاحهم فقط (README.md وtools/reel_story_gate.py). القالب ops/research/qisar/build.py.
     python3 ops/research/sahiha1/build.py
 """
 import importlib.util
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -17,259 +19,326 @@ NABI = q.NABI
 
 BEHIND = "seen from directly behind with his head straight, in a wide loose robe and a tightly wound turban that leaves his ears and neck visible"
 MEN = "men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind"
-SEATED = "rows of men in wide plain robes and wound turbans sitting on the ground, all seen from directly behind"
-FOE = ("a proud heavy-set pagan Meccan chief of about fifty with a thick black beard, a hard cruel face, a rich dark crimson wide cloak and a black wound turban, "
-       "his face clearly visible")
-BEDOUIN = f"a tall desert traveller in a wide camel-brown cloak and an off-white tightly wound turban, {BEHIND.split(',')[0]}"
-READER = f"a broad-shouldered man in a wide dark blue wool robe and a white tightly wound turban, {BEHIND.split(',')[0]}"
+RUNNER = f"a lean powerful man in a wide knee-length undyed cream robe, a brown cloak tied over one shoulder and a white wound turban, {BEHIND.split(',')[0]}"
+WADI = "Period details: wild Arabian mountain valleys around the year 628, bare rock, gravel and acacia, no buildings, no banners, no modern objects. "
+BUYER = f"a tall man in a wide dark blue robe and a white wound turban, {BEHIND.split(',')[0]}"
+SELLER = f"a broad old man in a wide rust-red robe and a cream wound turban, {BEHIND.split(',')[0]}"
+SCOUT = f"a lean man wrapped in a wide dark grey wool cloak and a dark wound turban, {BEHIND.split(',')[0]}"
+HOST = f"a man in a wide patched cream robe and a white wound turban, {BEHIND.split(',')[0]}"
+CHIEF = f"a powerful tall desert chief in a wide deep green cloak and a black wound turban, {BEHIND.split(',')[0]}"
+HUNGRY = f"a thin man in a worn wide brown wool robe and a small white wound turban, {BEHIND.split(',')[0]}"
 MASJID = "a simple early mosque with a low roof of palm fronds resting on rough palm-trunk pillars, sand floor, open side courtyard"
-MECCA = "Period details: Mecca around the year 615, a narrow rocky valley of low plain stone and mudbrick houses under bare dark mountains, no domes, no minarets, no Kaaba in view, no banners, no modern objects. "
-MADINA = "Period details: Medina around the year 625, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. "
-WADI = "Period details: wild Arabian valley around the year 625, sand, gravel and acacia trees, no buildings, no modern objects. "
-ANCIENT = "Period details: a very ancient green hill country, rough stone walls and goat-hair tents, no domes, no minarets, no modern objects. "
+MADINA = "Period details: Medina around the year 627, palm groves, low mudbrick houses, clay oil lamps, no domes, no minarets, no banners, no modern objects. "
+CAMP = "Period details: a pagan army camp outside Medina in the winter of 627, goat-hair tents, copper pots on stones, camels, bare rocky plain, no banners, no modern objects. "
+ANCIENT = "Period details: a very ancient dry country of stone walls, terraces and mudbrick villages, no domes, no minarets, no modern objects. "
 
+# كل كتلة: النص، صورها، وصاحب الصوت إن لم يكن الراوي (SPEAKERS). لا يُؤدّى صوت النبي ﷺ بحال: يقول كلامه الراوي.
 REELS = [
- dict(id="s01", event="انشقاق القمر", structure=["مشهد مستحيل", "شهود", "تحدٍّ", "الآية", "إنكار", "اختبار", "جواب القوافل", "خطاب للمشاهد"], period=MECCA,
-  title="انشقّ القمر نصفين والجبل بينهما! فماذا قال من رآه؟",
-  blocks=[("اِنْشَقَّ القَمَرُ نِصْفَيْنِ!| وَبَيْنَهُمَا جَبَلٌ!", ["a"]),
-          ("لَمْ يَكُنْ حُلْمًا!| رَآهُ أَهْلُ مَكَّةَ| بِأَعْيُنِهِمْ!", ["b"]),
-          (f"طَلَبَتْ قُرَيْشٌ| مِنَ النَّبِيِّ {NABI}| آيَةً يَرَوْنَهَا.", ["c"]),
-          ("فَإِذَا القَمَرُ شِقَّتَانِ!| وَاحِدَةٌ عَلَى هَذَا الجَبَلِ،| وَالأُخْرَى عَلَى ذَاكَ!", ["d"]),
-          (f"فَقَالَ النَّبِيُّ {NABI}:| اِشْهَدُوا!", ["e"]),
-          ("فَهَلْ آمَنُوا؟| قَالُوا: سِحْرٌ!", ["f"]),
-          ("ثُمَّ قَالُوا:| اِسْأَلُوا المُسَافِرِينَ!| فَلَنْ يَسْحَرَ النَّاسَ كُلَّهُمْ!", ["g"]),
-          ("وَجَاءَتِ القَوَافِلُ| مِنْ كُلِّ جِهَةٍ!", ["h"]),
-          ("فَمَا سَأَلُوا أَحَدًا| إِلَّا قَالَ:| نَعَمْ، رَأَيْنَاهُ!", ["i"]),
-          ("هُمْ رَأَوْهُ بِأَعْيُنِهِمْ| وَكَذَّبُوا!", ["a"]),
-          ("وَأَنْتَ آمَنْتَ بِهِ| وَلَمْ تَرَهُ!", ["j"])],
+ dict(id="s01", event="سلمة يطارد الفرسان", structure=["قمة ورجل", "فرسان خائفون", "السرقة", "النداء", "المطاردة", "المضيق", "الغنائم", "الأربعة", "المواجهة", "الوسام"], period=WADI,
+  title="رجل واحد فوق الجبل وفرسان يهربون منه! من أنت؟",
+  blocks=[("مَا هَذَا| الَّذِي أَرَى؟", ["a"], "raider_chief"),
+          ("رَجُلٌ وَاحِدٌ فَوْقَ الجَبَلِ،| وَفُرْسَانٌ يَهْرُبُونَ مِنْهُ!", ["a", "b"]),
+          ("وَاللهِ مَا فَارَقَنَا| حَتَّى انْتَزَعَ كُلَّ شَيْءٍ| فِي أَيْدِينَا!", ["b"], "raider"),
+          (f"أَخَذُوا إِبِلَ النَّبِيِّ {NABI}،| فَوَقَفَ عَلَى تَلٍّ| وَنَادَى:", ["c"]),
+          ("يَا صَبَاحَاهْ!", ["c"], "salama"),
+          ("ثُمَّ جَرَى خَلْفَهُمْ| وَحْدَهُ!| عَلَى قَدَمَيْهِ!", ["d"]),
+          ("وَهُمْ عَلَى الخَيْلِ!", ["e"]),
+          ("فَلَمَّا دَخَلُوا مَضِيقًا| صَعِدَ فَوْقَهُمْ،| وَأَلْقَى الحِجَارَةَ!", ["f"]),
+          ("حَتَّى تَرَكُوا| الإِبِلَ كُلَّهَا!", ["g"]),
+          ("ثُمَّ أَلْقَوْا ثَلَاثِينَ رُمْحًا،| لِيَهْرُبُوا أَسْرَعَ!", ["h"]),
+          ("فَصَعِدَ إِلَيْهِ أَرْبَعَةٌ!| فَهَلْ يَهْرُبُ الآنَ؟", ["i"]),
+          ("هَلْ تَعْرِفُونَنِي؟", ["j"], "salama"),
+          ("لَا!| وَمَنْ أَنْتَ؟", ["i"], "raider"),
+          ("أَنَا سَلَمَةُ بْنُ الأَكْوَعِ!", ["j"], "salama"),
+          ("لَا أَطْلُبُ رَجُلًا مِنْكُمْ| إِلَّا أَدْرَكْتُهُ!", ["j"], "salama"),
+          ("وَلَا يَطْلُبُنِي رَجُلٌ مِنْكُمْ| فَيُدْرِكَنِي!", ["j"], "salama"),
+          ("فَرَجَعَ الأَرْبَعَةُ!", ["k"]),
+          (f"وَعَادَ سَلَمَةُ رَضِيَ اللهُ عَنْهُ| خَلْفَ النَّبِيِّ {NABI}| عَلَى نَاقَتِهِ!", ["l"])],
   images=dict(
-   a=("The impossible instant, colossal scale: the full moon torn into two enormous glowing halves hanging far apart in a deep blue night sky, rough broken inner edges, silver dust drifting between them, and one single dark steep mountain peak rising exactly between the two halves, its ridges rim-lit in silver; at the very bottom a few tiny men on a rock seen from directly behind give the scale.", "grok"),
-   b=(f"A whole crowd of {MEN}, standing frozen on flat rooftops and in a narrow stone street at night, every head tilted back toward an overwhelming silver light pouring from the top of the frame, two sets of long moon shadows on the walls.", "grok"),
-   c=(f"Night confrontation: a tight half circle of {MEN}, holding burning torches in a rocky open place, one of them pointing his arm high toward the round whole full moon above dark mountains.", "grok"),
-   d=("Breathtaking wide view over a sleeping valley town of low stone houses: one glowing half of the split moon hangs above the mountain on the left, the other glowing half hangs above the mountain on the right, a river of empty starry sky between them, the town lit silver from both sides, no person.", "grok"),
-   e=("Close view at ground level: a wide stone basin of still dark water in a courtyard at night, its surface reflecting the moon split into two separate bright halves, one drop has just fallen and rings spread, silver light on wet stone, no person.", "grok"),
-   f=(f"A group of {MEN}, turning their backs on the silver light and walking away down a dark stone alley, one arm thrown up in a dismissive gesture, their long doubled shadows stretching ahead of them.", "grok"),
-   g=(f"Pale dawn on a high rock above the desert road: three {MEN}, standing and waiting, looking out over an endless empty plain where a thin line of dust has just appeared on the horizon.", "grok"),
-   h=("Grand view at sunrise from above: long camel caravans coming out of the desert from several different directions and meeting toward one rocky valley, golden dust behind each of them, tiny riders wrapped in cloaks.", "grok"),
-   i=(f"Close dramatic view at sunrise from directly behind a dusty traveller standing beside his kneeling loaded camel, his arm stretched up pointing to the sky, while {MEN}, crowd around him.", "grok"),
-   j=("Modern present-day night: a man in a plain loose long-sleeved shirt seen from directly behind, standing alone on a quiet flat rooftop, looking up at one huge perfect whole full moon, city lights soft and far below, no signs.", "grok")),
-  desc=f"طلب أهل مكة من النبي ﷺ آية، فأراهم القمر شقتين والجبل بينهما. قالوا: سحر! ثم سألوا القوافل القادمة من كل جهة، فماذا كان الجواب؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
-  sources=["صحيح الإمام البخاري رحمه الله، رقم 3868، عن أنس رضي الله عنه: أراهم القمر شقتين حتى رأوا حراء بينهما. ورقم 3636، عن ابن مسعود رضي الله عنه، وفيه: «اشهدوا». الدرجة: صحيح.",
-           "جامع الترمذي رحمه الله، رقم 3289، عن جبير بن مطعم رضي الله عنه: على هذا الجبل وعلى هذا الجبل، وقول بعضهم إنه لا يستطيع أن يسحر الناس كلهم. الدرجة: صحيح.",
-           "سؤال المسافرين: مسند الطيالسي رحمه الله، رقم 293، والبيهقي رحمه الله في الدلائل 2/266، عن ابن مسعود رضي الله عنه. الدرجة: صحيح.",
-           "الصور تخيّل للأجواء، ولا تصوّر النبي ﷺ بحال."],
-  tags=["انشقاق القمر", "معجزات نبوية", "عجائب صحيحة", "السيرة النبوية"]),
+   a=(f"Epic low angle: {RUNNER}, sitting completely alone on the very tip of a sharp bare mountain peak against a blazing sky, a bow resting across his knees, seen from directly behind; far below him in the valley a whole band of tiny horsemen is looking up.", "grok"),
+   b=(f"A band of exhausted dusty {MEN}, sitting around food on a mat in a rocky mountain pass, all of them turning toward the high lonely peak above, one arm pointing up at a tiny figure on the summit, horses resting behind.", "grok"),
+   c=(f"{RUNNER}, standing on a high hill before sunrise, both hands cupped around his mouth calling with all his strength toward a sleeping oasis town in the blue distance, cloak snapping in the wind.", "grok"),
+   d=(f"Explosive motion: {RUNNER}, sprinting barefoot at full speed across a gravel plain, dust exploding under his feet, chasing a cloud of dust and horsemen on the horizon at sunrise.", "grok"),
+   e=(f"A band of horsemen galloping hard across a desert valley and driving a herd of camels before them, {MEN}, huge golden dust, seen from directly behind, all animals healthy and running freely.", "grok"),
+   f=(f"High view from the top of a narrow rocky gorge: {RUNNER}, standing on the cliff edge pushing a big boulder with both hands, small stones and dust bouncing down the empty rock wall, tiny horsemen fleeing far ahead out of the gorge, nobody hit.", "grok"),
+   g=("A beautiful herd of white and brown camels standing free and calm in a wide valley in golden morning light, settling dust behind them, far away tiny horsemen riding off, no other person.", "grok"),
+   h=("A long trail of abandoned things across an empty valley floor: dozens of long wooden spears and folded striped cloaks lying on the sand, small piles of stones marking them one after another toward the horizon, dust still in the air, no person.", "grok"),
+   i=(f"Four big {MEN}, climbing a steep rocky mountainside in a line toward the summit, seen from directly behind and below, the lone man standing at the top against the sun as a small dark silhouette.", "grok"),
+   j=(f"Heroic view from directly behind: {RUNNER}, standing tall on the summit rock with one arm stretched out toward the valley, bow in the other hand, four small men stopped on the slope below him, storm light and wind.", "grok"),
+   k=("The four men from the slope seen from directly behind hurrying back down the mountain toward their horses, sliding stones and dust, wide loose robes and wound turbans, the empty summit light behind the camera.", "grok"),
+   l=("Majestic sunset: one splendid she-camel with a plain saddle, no rider visible, walking toward a palm oasis on a golden road, wide white-gold light resting over the saddle, the recovered herd of camels following behind, absolutely no person.", "grok")),
+  desc="أخذ الفرسان إبل النبي ﷺ وهربوا، فجرى خلفهم رجل واحد على قدميه! فماذا فعل سلمة بن الأكوع رضي الله عنه حتى تركوا كل شيء؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
+  sources=["صحيح الإمام مسلم رحمه الله، رقم 1807، عن سلمة بن الأكوع رضي الله عنه نفسه: النداء والمطاردة والحوار مع الأربعة، مختصراً من لفظه. الدرجة: صحيح.",
+           "صحيح الإمام البخاري رحمه الله، رقم 4194، عن سلمة رضي الله عنه: ركوبه خلف النبي ﷺ حتى دخلا المدينة. الدرجة: صحيح.",
+           "الصور تخيّل للأجواء ولا تصوّر النبي ﷺ بحال، والأصوات أداء لنص الحوار المنقول."],
+  tags=["سلمة بن الأكوع رضي الله عنه", "غزوة ذي قرد", "عجائب صحيحة", "بطولات الصحابة رضي الله عنهم"]),
 
- dict(id="s02", event="خندق النار أمام أبي جهل", structure=["رعب بلا سبب ظاهر", "لغز", "قسم", "اقتراب", "انقلاب", "سؤال", "كشف", "حفظ"], period=MECCA,
-  title="تقدّم ليؤذي النبي ﷺ فرجع مذعوراً! ماذا رأى أمامه؟",
-  blocks=[("رَجَعَ إِلَى الخَلْفِ مَذْعُورًا،| يَدْفَعُ بِيَدَيْهِ| شَيْئًا أَمَامَهُ!", ["a"]),
-          ("وَقَبْلَهَا بِلَحَظَاتٍ| كَانَ يُهَدِّدُ| وَيَتَوَعَّدُ!", ["b"]),
-          (f"إِنَّهُ أَبُو جَهْلٍ!| أَقْسَمَ أَنْ يُؤْذِيَ النَّبِيَّ {NABI}| إِذَا رَآهُ سَاجِدًا!", ["c"]),
-          ("فَرَآهُ يُصَلِّي،| فَتَقَدَّمَ إِلَيْهِ!", ["d"]),
-          ("خُطْوَةٌ!| ثُمَّ خُطْوَةٌ!", ["e"]),
-          ("وَفَجْأَةً| اِنْقَلَبَ| يَرْجِعُ إِلَى الوَرَاءِ!", ["a"]),
-          ("فَقَالُوا لَهُ:| مَا لَكَ؟", ["f"]),
-          ("قَالَ:| بَيْنِي وَبَيْنَهُ| خَنْدَقٌ مِنْ نَارٍ!", ["g"]),
-          ("وَهَوْلٌ!| وَأَجْنِحَةٌ!", ["h"]),
-          (f"فَقَالَ النَّبِيُّ {NABI}:| لَوْ دَنَا مِنِّي| لَاخْتَطَفَتْهُ المَلَائِكَةُ!", ["i"]),
-          ("مَنْ حَفِظَهُ اللهُ،| فَمَنْ يَقْدِرُ عَلَيْهِ؟", ["j"])],
+ dict(id="s02", event="جرة الذهب", structure=["رفض الذهب", "شراء", "كنز", "إغراء", "رد الأمانة", "رفض ثان", "القاضي", "الحكم", "سؤال للمشاهد"], period=ANCIENT,
+  title="جرة فيها ذهب وكل واحد يرفضها! لمن الذهب؟",
+  blocks=[("خُذْ ذَهَبَكَ مِنِّي!", ["a"], "buyer"),
+          ("جَرَّةٌ فِيهَا ذَهَبٌ،| وَالرَّجُلَانِ يَخْتَصِمَانِ!| كُلُّ وَاحِدٍ يَرْفُضُهَا!", ["a"]),
+          ("اِشْتَرَى رَجُلٌ أَرْضًا،| فَوَجَدَ فِيهَا| جَرَّةً فِيهَا ذَهَبٌ!", ["b", "c"]),
+          ("لَمْ يَرَهُ أَحَدٌ!| وَكَانَ يَسْتَطِيعُ| أَنْ يَسْكُتَ!", ["d"]),
+          ("لَكِنَّهُ حَمَلَهَا| إِلَى مَنْ بَاعَهُ الأَرْضَ!", ["e"]),
+          ("إِنَّمَا اشْتَرَيْتُ مِنْكَ الأَرْضَ،| وَلَمْ أَشْتَرِ مِنْكَ الذَّهَبَ!", ["a"], "buyer"),
+          ("ثَرْوَةٌ عِنْدَ بَابِهِ!| فَهَلْ أَخَذَهَا؟", ["f"]),
+          ("إِنَّمَا بِعْتُكَ الأَرْضَ| وَمَا فِيهَا!", ["f"], "seller"),
+          ("فَذَهَبَا إِلَى رَجُلٍ| يَحْكُمُ بَيْنَهُمَا.| فَلِمَنْ يَحْكُمُ بِهِ؟", ["g"]),
+          ("أَلَكُمَا وَلَدٌ؟", ["g"], "judge"),
+          ("لِي غُلَامٌ!", ["h"], "buyer"),
+          ("وَلِي جَارِيَةٌ!", ["h"], "seller"),
+          ("أَيْ: لِهَذَا ابْنٌ،| وَلِذَاكَ بِنْتٌ!", ["h"]),
+          ("أَنْكِحُوا الغُلَامَ الجَارِيَةَ،| وَأَنْفِقُوا عَلَيْهِمَا مِنْهُ،| وَتَصَدَّقُوا!", ["i"], "judge"),
+          ("تَخَاصَمَا فِي تَرْكِ الذَّهَبِ،| فَصَارَا أَهْلًا!", ["j"]),
+          ("لَوْ وَجَدْتَهَا أَنْتَ| وَلَمْ يَرَكَ أَحَدٌ،| فَمَاذَا تَفْعَلُ؟", ["d"])],
   images=dict(
-   a=(f"Shock in the first instant: {FOE}, stumbling backward toward the camera's left, eyes wide open in terror, mouth open, both open palms thrust out in front of him as if to push something away, violent orange firelight from outside the frame on the right burning on his face and hands, sparks flying past, dark stone houses behind.", "grok"),
-   b=(f"{FOE}, standing over a half circle of seated {MEN}, in a rocky courtyard in hard daylight, one finger raised in a threat, arrogant and furious.", "grok"),
-   c=(f"Extreme close view of {FOE}, jaw clenched, eyes narrowed with hatred, hard side light, dark background.", "grok"),
-   d=(f"Seen from directly behind: the same chief in the dark crimson cloak and black turban striding away from the camera across an open stony place toward a wide white-gold haze of light, {MEN}, watching from both sides, absolutely nobody and no shape inside the light.", "grok"),
-   e=("Extreme low view at ground level: one heavy leather sandal and the hem of a dark crimson cloak stamping down on stony ground, dust jumping, tension, the rest of the man outside the frame.", "grok"),
-   f=(f"Seen from directly behind, {MEN}, crowd around and lean toward the same chief in the crimson cloak, who sits collapsed on the ground facing the camera with a pale sweating frightened face, one hand on his chest.", "grok"),
-   g=("Overwhelming scale: the stony ground split open into a gigantic trench of roaring fire that crosses the whole frame from edge to edge, walls of flame taller than houses, glowing broken rock at its rim, and on the near side one tiny man in a crimson cloak seen from behind staggering back; beyond the flames only white-gold light, nobody there.", "grok"),
-   h=("Terrifying sky above the burning trench: a giant whirlwind of black smoke, burning embers and golden light spinning upward and bending everything toward it, cloaks and dust torn into the air, no creature, no figure, no wings, no face in the smoke.", "grok"),
-   i=("The fire is gone: the same open stony place perfectly calm and unharmed, one broad still column of pure white-gold sunlight resting on clean ground, a little dust floating, high dark mountains around, absolutely no person and no shape in the light.", "grok"),
-   j=("Majestic calm: dawn light breaking over the bare mountains around a small valley town of low stone houses, long rays through thin mist, one white pigeon crossing the light, no person.", "grok")),
-  desc="أقسم أبو جهل أن يؤذي النبي ﷺ إذا رآه ساجداً، وتقدّم إليه أمام الناس. ثم رجع فجأة يتقي بيديه شيئاً أمامه! فماذا رأى؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
-  sources=["صحيح الإمام مسلم رحمه الله، رقم 2797، عن أبي هريرة رضي الله عنه، وفيه قسمه ورجوعه على عقبيه وهو يتقي بيديه، وقوله: «إن بيني وبينه لخندقاً من نار وهولاً وأجنحة»، وقول النبي ﷺ: «لو دنا مني لاختطفته الملائكة». الدرجة: صحيح.",
-           "الصور تخيّل للأجواء، ولا تصوّر النبي ﷺ ولا الملائكة بحال."],
-  tags=["أبو جهل", "معجزات نبوية", "عجائب صحيحة", "السيرة النبوية"]),
+   a=("Tense close view of an old clay jar overflowing with plain unmarked gold pieces held in mid air between two men, one pair of hands in wide dark blue sleeves pushing it forward and one pair of open palms in wide rust-red sleeves refusing it, gold blazing in hard sunlight, a few pieces falling, both faces out of frame.", "grok"),
+   b=(f"{BUYER}, digging alone in a wide dry field with a wooden-handled hoe at sunrise, dust in golden light, a low stone wall around the land.", "grok"),
+   c=("Discovery: a half-buried cracked clay jar in freshly dug dark earth, its mouth broken open and spilling plain unmarked gold pieces, intense golden light bursting out of the hole onto the soil, a hoe blade beside it, no person.", "grok"),
+   d=(f"{BUYER}, kneeling alone in the empty field in front of the glowing hole, looking down at the shining clay jar of gold, absolutely nobody else for miles, long evening shadows, one lone tree.", "grok"),
+   e=(f"{BUYER}, carrying the heavy clay jar on his shoulder along a village path between stone walls at dusk, gold glinting from its broken mouth, warm lamplight in a far doorway.", "grok"),
+   f=(f"{SELLER}, standing in the doorway of a poor cracked mudbrick house with a flat palm raised in refusal toward a clay jar full of shining gold set on the ground before his door, the gold lighting up the poor wall.", "grok"),
+   g=(f"Seen from directly behind: {BUYER.split(', seen')[0]} and {SELLER.split(', seen')[0]} standing side by side before a seated wise elder in white whose face is hidden in deep shadow, the clay jar of gold glowing on the floor in the middle, a plain stone hall with one beam of light.", "grok"),
+   h=("Close view of two men's hands over the glowing clay jar of gold, one hand in a dark blue sleeve and one hand in a rust-red sleeve, both pointing outward in surprise at the same moment, faces out of frame, stone hall behind.", "grok"),
+   i=("Joyful evening in a stone village: strings of small clay oil lamps on rooftops and walls, long mats with bread, dates and fruit for everyone, baskets of food set at the doors of the poor, golden dusk, no person.", "grok"),
+   j=(f"{BUYER.split(', seen')[0]} and {SELLER.split(', seen')[0]}, both seen from directly behind, walking away together on the village road with an arm around each other's shoulders toward the lamplit village at dusk.", "grok")),
+  desc="اشترى أرضاً فوجد فيها جرة ذهب، فردّها إلى البائع، فرفضها البائع! فاختصما، وكل منهما يقول: ليست لي. فلمن حكم بها القاضي؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
+  sources=["صحيح الإمام البخاري رحمه الله، رقم 3472، عن أبي هريرة رضي الله عنه عن النبي ﷺ. والحوار من لفظ الحديث. الدرجة: صحيح.",
+           "الصور تخيّل للأجواء، والأصوات أداء لنص الحوار المنقول."],
+  tags=["قصص نبوية", "الأمانة", "عجائب صحيحة", "جرة الذهب"]),
 
- dict(id="s03", event="حنين الجذع", structure=["صوت مستحيل", "ارتجاج", "السبب الأول", "المنبر", "الصياح", "ضمّة", "جواب", "بكاء الحسن"], period=MADINA,
-  title="جذع نخلة صاح فارتجّ المسجد! لماذا بكى؟",
-  blocks=[("جِذْعُ نَخْلَةٍ صَاحَ،| فَارْتَجَّ المَسْجِدُ| مِنْ صَوْتِهِ!", ["a"]),
-          ("خَشَبَةٌ يَابِسَةٌ| تَبْكِي!| وَالنَّاسُ يَسْمَعُونَ!", ["b"]),
-          (f"كَانَ النَّبِيُّ {NABI}| يَخْطُبُ عِنْدَ هَذَا الجِذْعِ| كُلَّ جُمُعَةٍ.", ["c"]),
-          ("ثُمَّ صَنَعُوا لَهُ مِنْبَرًا.", ["d"]),
-          ("فَلَمَّا صَعِدَ المِنْبَرَ،| وَبَقِيَ الجِذْعُ وَحْدَهُ!", ["e"]),
-          ("صَاحَ| حَتَّى كَادَ يَنْشَقُّ!", ["f"]),
-          (f"فَنَزَلَ النَّبِيُّ {NABI}| وَضَمَّهُ إِلَيْهِ!", ["g"]),
-          ("فَصَارَ يَئِنُّ| كَالصَّبِيِّ الَّذِي يُسَكَّتُ،| حَتَّى سَكَنَ!", ["g"]),
-          (f"وَقَالَ النَّبِيُّ {NABI}:| بَكَتْ عَلَى مَا كَانَتْ تَسْمَعُ| مِنَ الذِّكْرِ!", ["h"]),
-          ("وَكَانَ الحَسَنُ البَصْرِيُّ رَحِمَهُ اللهُ| إِذَا حَدَّثَ بِهَذَا| بَكَى!", ["i"]),
-          (f"وَقَالَ: خَشَبَةٌ تَحِنُّ| إِلَى رَسُولِ اللهِ {NABI}!| فَأَنْتُمْ أَحَقُّ| أَنْ تَشْتَاقُوا إِلَيْهِ!", ["j"])],
+ dict(id="s03", event="السهم الذي لم ينطلق", structure=["سهم وهدف", "لغز", "الليلة", "المهمة", "شرط", "الدفء", "الهدف قريب", "صراع", "ذكرى الأمر", "البرد يعود", "العباءة"], period=CAMP,
+  title="قائد العدو أمام سهمه! فلماذا أنزل القوس؟",
+  blocks=[("قَائِدُ العَدُوِّ| أَمَامَ سَهْمِهِ!", ["a"]),
+          ("فَلِمَاذَا| أَنْزَلَ القَوْسَ؟", ["b"]),
+          ("حُذَيْفَةُ رَضِيَ اللهُ عَنْهُ| يَحْكِي لَيْلَةَ الأَحْزَابِ:", ["c"]),
+          ("أَخَذَتْنَا| رِيحٌ شَدِيدَةٌ| وَبَرْدٌ!", ["d"], "hudhayfa"),
+          (f"فَقَالَ النَّبِيُّ {NABI}:| قُمْ فَأْتِنَا| بِخَبَرِ القَوْمِ!", ["c"]),
+          ("وَلَا تَذْعَرْهُمْ عَلَيَّ!| أَيْ: لَا تُثِرْهُمْ عَلَيْنَا!", ["c"]),
+          ("فَلَمَّا وَلَّيْتُ مِنْ عِنْدِهِ| جَعَلْتُ كَأَنَّمَا| أَمْشِي فِي حَمَّامٍ!", ["e"], "hudhayfa"),
+          ("دِفْءٌ عَجِيبٌ| وَسَطَ البَرْدِ!| حَتَّى وَصَلَ إِلَيْهِمْ!", ["e", "f"]),
+          ("فَرَأَى قَائِدَهُمْ| يُدْفِئُ ظَهْرَهُ بِالنَّارِ!", ["g"]),
+          ("فَوَضَعْتُ سَهْمًا| فِي كَبِدِ القَوْسِ،| فَأَرَدْتُ أَنْ أَرْمِيَهُ!", ["h"], "hudhayfa"),
+          ("وَلَوْ رَمَيْتُهُ| لَأَصَبْتُهُ!", ["a"], "hudhayfa"),
+          ("سَهْمٌ وَاحِدٌ!| فَهَلْ يَرْمِي؟", ["h"]),
+          ("فَتَذَكَّرَ الأَمْرَ:| لَا تَذْعَرْهُمْ!| فَأَنْزَلَ القَوْسَ!", ["i", "b"]),
+          ("فَلَمَّا عَادَ بِالخَبَرِ| رَجَعَ إِلَيْهِ البَرْدُ!", ["j"]),
+          (f"فَغَطَّاهُ النَّبِيُّ {NABI}| بِعَبَاءَتِهِ،| حَتَّى نَامَ!", ["k"]),
+          ("كَانَ السَّهْمُ فِي يَدِهِ،| وَكَانَتِ الطَّاعَةُ أَقْوَى!", ["b"])],
   images=dict(
-   a=(f"The instant of the cry: inside {MASJID}, one thick lonely dry palm-trunk stump standing upright in a hard beam of sunlight shakes violently, dust and dry fibres bursting off it, sand jumping on the floor, dust raining from the palm-frond roof, {SEATED}, leaning back in shock at the bottom.", "grok"),
-   b=("Extreme close view of the rough dry bark of an old palm trunk, deep cracks opening down its middle, golden light glowing on the split fibres, one bead of clear moisture running down like a tear, dust trembling off it.", "grok"),
-   c=(f"Peaceful view inside {MASJID}: the lone palm trunk stands at the front beside a pool of brilliant white sunlight, {SEATED}, facing the light, nobody visible inside the light.", "grok"),
-   d=("Close view of a carpenter's strong hands planing a thick tamarisk plank, a small plain wooden stair of three steps taking shape behind them, curls of wood flying, warm workshop light, face out of frame.", "grok"),
-   e=(f"Powerful loneliness inside {MASJID}: in the near foreground on the left the old palm trunk stands alone in shadow, while far on the right a new plain wooden three-step pulpit stands empty in brilliant white sunlight, nobody in the light.", "grok"),
-   f=("Outside at noon: the same low mosque of palm trunks seen from the palm grove, its walls and frond roof shuddering, dust bursting from under the roof, hundreds of birds exploding out of the surrounding palms into the sky.", "grok"),
-   g=("Tender close view: the old palm trunk wrapped in soft warm golden light that rests around it, its shaking stopped, the last dust settling slowly in the glow, absolutely no person, no hand and no shape in the light.", "grok"),
-   h=(f"Inside {MASJID}: {SEATED}, heads lowered in complete silence before the quiet palm trunk standing in the light, one of them wiping his eyes with his sleeve, only backs visible.", "grok"),
-   i=("An old scholar in a wide white robe and a large wound turban seen from directly behind, sitting among a circle of students seen from behind in a plain brick hall by lamplight, his shoulders bent, one hand holding his sleeve to his hidden face.", "grok"),
-   j=("Dawn over an oasis of thousands of palms with the small low palm-trunk mosque in the middle, one great beam of golden sunlight falling on it, light mist between the trees, a narrow path leading toward it, no person.", "grok")),
-  desc="كان النبي ﷺ يخطب عند جذع نخلة، فلما صُنع له المنبر وصعده صاح الجذع وبكى، وسمعه من في المسجد! فلماذا بكى؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
-  sources=["صحيح الإمام البخاري رحمه الله، رقم 2095 و3584، عن جابر رضي الله عنه: صاحت حتى كادت أن تنشق، فضمها إليه فجعلت تئن أنين الصبي الذي يُسكَّت، وقال: «بكت على ما كانت تسمع من الذكر». ورقم 918، وفيه سماع الناس له. الدرجة: صحيح.",
-           "ارتجاج المسجد من صوته: من حديث أنس رضي الله عنه، أخرجه ابن خزيمة رحمه الله في صحيحه، واللالكائي رحمه الله في شرح أصول الاعتقاد 4/879 وقال: إسناد صحيح على شرط مسلم.",
-           "كلام الحسن البصري رحمه الله: شرح أصول الاعتقاد للالكائي رحمه الله 4/880، بعد حديث أنس رضي الله عنه.",
-           "الصور تخيّل للأجواء، ولا تصوّر النبي ﷺ بحال."],
-  tags=["حنين الجذع", "معجزات نبوية", "عجائب صحيحة", "الحسن البصري رحمه الله"]),
+   a=("Over-the-shoulder suspense at night: in the near foreground a fully drawn wooden bow with one arrow held by hands in dark grey wool sleeves, pointing across the dark toward a far campfire where one man in a wide black cloak sits seen from directly behind, sharp firelight on the arrow tip, faces out of frame.", "grok"),
+   b=("Close view: hands in dark grey wool sleeves slowly lowering a wooden bow, the arrow loose between the fingers, trembling firelight on the wood, cold blue night around, face out of frame.", "grok"),
+   c=(f"{SCOUT}, standing up alone at the edge of a dark trench at night, facing the far enemy campfires across a black plain, warm soft light from outside the frame on his shoulders, nobody else in frame.", "grok"),
+   d=("Violent winter night storm over a rocky plain: sand and freezing mist driven sideways, tent ropes snapping tight, a goat-hair tent bending almost to the ground, moon behind racing clouds, no person.", "grok"),
+   e=(f"{SCOUT}, walking calmly through the freezing storm, a faint warm golden glow resting on the ground around his steps while frost and flying sand fill everything else in blue darkness.", "grok"),
+   f=("Chaos of the wind in a huge night camp: big copper cooking pots tumbling over, fires blown flat into streams of sparks, a tent tearing loose and flying, camels lying safe behind rocks, no person.", "grok"),
+   g=("A broad army commander in a wide black cloak and dark wound turban seen from directly behind, sitting with his back close to a roaring campfire at night, wind bending the flames around him, dark tents beyond.", "grok"),
+   h=("Extreme close view: fingers setting one arrow on the string of a wooden bow, dark grey wool sleeve, the string tightening, red firelight reflected on the polished wood, face out of frame.", "grok"),
+   i=(f"{SCOUT}, frozen behind a rock with the drawn bow still in his hands, a soft warm light touching his shoulder from behind the camera as if a memory had just reached him, enemy fires beyond.", "grok"),
+   j=(f"{SCOUT}, back at his own side of the trench before dawn, hugging his cloak tightly, breath white in the freezing blue air, frost on the ground, a small warm light ahead of him.", "grok"),
+   k=("Tender quiet view at first light: a sleeping man on the ground completely covered from head to foot by a thick striped wool cloak, only the shape of the cloak visible, warm golden light on it, frost melting around, nobody else.", "grok")),
+  desc="ليلة باردة في غزوة الأحزاب، ورجل واحد يصل إلى معسكر العدو، وقائدهم أمام سهمه! فلماذا لم يرمِ حذيفة بن اليمان رضي الله عنه؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
+  sources=["صحيح الإمام مسلم رحمه الله، رقم 1788، عن حذيفة رضي الله عنه نفسه، وأقواله من لفظ الحديث مختصرة، و«القُرّ» فيه هو البرد. الدرجة: صحيح.",
+           "الصور تخيّل للأجواء ولا تصوّر النبي ﷺ بحال، والأصوات أداء لنص الحوار المنقول."],
+  tags=["حذيفة بن اليمان رضي الله عنه", "غزوة الأحزاب", "عجائب صحيحة", "غزوة الخندق"]),
 
- dict(id="s04", event="الشجرة التي جاءت تشهد", structure=["مشهد مستحيل", "غاية", "مسافر", "دعوة", "طلب شاهد", "نداء", "مسير", "شهادة", "رجوع", "انقلاب"], period=WADI,
-  title="شجرة تمشي وتشقّ الأرض! من الذي ناداها؟",
-  blocks=[("شَجَرَةٌ تَمْشِي،| وَتَشُقُّ الأَرْضَ| شَقًّا!", ["a"]),
-          ("جَاءَتْ تَشْهَدُ| أَمَامَ رَجُلٍ| يَطْلُبُ الدَّلِيلَ!", ["b"]),
-          ("أَعْرَابِيٌّ مُسَافِرٌ| فِي الصَّحْرَاءِ.", ["c"]),
-          (f"لَقِيَهُ النَّبِيُّ {NABI}| فَدَعَاهُ إِلَى الإِسْلَامِ.", ["d"]),
-          ("فَقَالَ:| وَمَنْ يَشْهَدُ| عَلَى مَا تَقُولُ؟", ["d"]),
-          (f"قَالَ النَّبِيُّ {NABI}:| هَذِهِ الشَّجَرَةُ!| وَكَانَتْ عَلَى طَرَفِ الوَادِي!", ["e"]),
-          ("فَدَعَاهَا،| فَأَقْبَلَتْ!| تَشُقُّ الأَرْضَ!", ["f", "a"]),
-          ("حَتَّى قَامَتْ| بَيْنَ يَدَيْهِ!", ["b"]),
-          ("فَاسْتَشْهَدَهَا ثَلَاثًا،| فَشَهِدَتْ ثَلَاثًا!", ["g"]),
-          ("ثُمَّ رَجَعَتْ| إِلَى مَكَانِهَا!", ["h"]),
-          ("فَقَالَ الأَعْرَابِيُّ:| أَدْعُو قَوْمِي،| فَإِنْ لَمْ يَتْبَعُونِي| رَجَعْتُ فَكُنْتُ مَعَكَ!", ["i"])],
+ dict(id="s04", event="ضيف الظلام", structure=["ظلام مفاجئ", "خطة", "جائع", "بيت بلا طعام", "تطوع", "المشكلة", "الاتفاق", "التمثيل", "الجوع", "من رآهما"], period=MADINA,
+  title="جلس الضيف ليأكل فأطفؤوا السراج عمداً! لماذا؟",
+  blocks=[("جَلَسَ الضَّيْفُ لِيَأْكُلَ،| وَفَجْأَةً| اِنْطَفَأَ السِّرَاجُ!", ["a", "b"]),
+          ("لَمْ تُطْفِئْهُ الرِّيحُ!| كَانَتْ خُطَّةً!", ["b"]),
+          (f"جَاءَ رَجُلٌ جَائِعٌ| إِلَى النَّبِيِّ {NABI}.", ["c"]),
+          ("إِنِّي مَجْهُودٌ!", ["c"], "guest"),
+          (f"وَلَمْ يَكُنْ فِي بُيُوتِ النَّبِيِّ {NABI}| إِلَّا المَاءُ!", ["d"]),
+          (f"فَقَالَ النَّبِيُّ {NABI}:| مَنْ يُضِيفُ هَذَا اللَّيْلَةَ؟", ["e"]),
+          ("أَنَا، يَا رَسُولَ اللَّهِ!", ["e"], "host"),
+          ("فَأَخَذَهُ إِلَى بَيْتِهِ،| وَسَأَلَ زَوْجَتَهُ:", ["j"]),
+          ("هَلْ عِنْدَكِ شَيْءٌ؟", ["f"], "host"),
+          ("لَا!| إِلَّا طَعَامَ الصِّغَارِ!", ["f"]),
+          ("هَيِّئِي طَعَامَكِ،| وَنَوِّمِي صِبْيَانَكِ!", ["g"], "host"),
+          ("إِذَا دَخَلَ ضَيْفُنَا| فَأَطْفِئِي السِّرَاجَ،| وَأَرِيهِ أَنَّا نَأْكُلُ!", ["a"], "host"),
+          ("فَانْطَفَأَ السِّرَاجُ!", ["b"]),
+          ("الضَّيْفُ يَأْكُلُ،| وَهُمَا يَتَظَاهَرَانِ| بِالأَكْلِ!", ["h"]),
+          ("وَبَاتَا جَائِعَيْنِ!", ["i"]),
+          (f"فَلَمَّا أَصْبَحَ| قَالَ لَهُ النَّبِيُّ {NABI}:", ["j"]),
+          ("قَدْ عَجِبَ اللهُ| مِنْ صَنِيعِكُمَا بِضَيْفِكُمَا| اللَّيْلَةَ!", ["k"]),
+          ("أَخْفَيَا الجُوعَ| عَنْ ضَيْفِهِمَا،| وَعَلِمَ اللهُ صَنِيعَهُمَا!", ["k"])],
   images=dict(
-   a=("The impossible instant, very low angle: one gigantic wild acacia tree standing fully upright is moving by itself across a flat gravel valley toward the camera, its huge bare roots walking and ploughing through the ground, a deep fresh furrow torn open behind it, stones and earth exploding on both sides, golden dust, crown shaking against a burning sky, no person.", "grok"),
-   b=(f"Awe and scale: {BEDOUIN}, standing small with one hand half raised, and right in front of him the gigantic acacia tree towering on its spread bare roots at the end of its long furrow, dust still falling, sunlight bursting through its branches.", "grok"),
-   c=(f"Wide lonely view: {BEDOUIN}, riding one camel through an immense empty valley between red cliffs, long shadow, heat shimmer.", "grok"),
-   d=(f"{BEDOUIN}, standing beside his kneeling camel, one open hand turned up in a doubtful question, facing a wide white-gold haze of sunlight, absolutely nobody and no shape inside the light.", "grok"),
-   e=("One single great acacia tree standing alone on the far edge of an immense empty valley under red cliffs, completely still, a shaft of sunlight falling exactly on it, no person.", "grok"),
-   f=("Extreme close view at ground level: enormous twisted acacia roots tearing themselves out of hard earth, soil cracking and lifting in plates, pebbles jumping, dust shooting into sunlight.", "grok"),
-   g=("Looking straight up from the ground into the wide crown of the acacia: thousands of small leaves trembling all at once in brilliant sunbeams, golden dust and leaves floating down, sky beyond.", "grok"),
-   h=(f"High aerial view of the valley: the great acacia tree already far away, moving back along its own long dark furrow toward the distant cliffs, dust trailing behind it, {BEDOUIN}, tiny in the foreground watching.", "grok"),
-   i=(f"{BEDOUIN}, riding his camel fast toward a distant camp of black goat-hair tents at sunset, golden dust streaming behind, cloak flying.", "grok")),
-  desc="طلب أعرابي من النبي ﷺ شاهداً على ما يقول، فدعا شجرة على طرف الوادي، فأقبلت تشق الأرض حتى قامت بين يديه! فماذا فعل الأعرابي بعدها؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
-  sources=["سنن الدارمي رحمه الله، وصحيح ابن حبان رحمه الله، عن ابن عمر رضي الله عنهما: «فأقبلت تخد الأرض خداً حتى قامت بين يديه، فاستشهدها ثلاثاً، فشهدت ثلاثاً أنه كما قال، ثم رجعت إلى منبتها». وفيه قول الأعرابي عن قومه. والشجرة فيه سلمة، وهي من شجر البادية. وصححه الألباني رحمه الله. الدرجة: صحيح.",
-           "الصور تخيّل للأجواء، ولا تصوّر النبي ﷺ بحال."],
-  tags=["معجزات نبوية", "الشجرة التي شهدت", "عجائب صحيحة", "السيرة النبوية"]),
+   a=("Intimate dark room: one small clay oil lamp with a trembling golden flame in the middle of the frame, a single plate of bread and dates beside it on a mat, a man's hand in a cream sleeve reaching slowly toward the flame, deep shadows all around, faces out of frame.", "grok"),
+   b=("The instant after: a small clay oil lamp just put out, one curl of white smoke rising from the glowing wick in almost complete darkness, thin blue moonlight from a small window touching the edge of one plate, no person.", "grok"),
+   c=("A weary travel-worn guest in a torn wide grey cloak and a dusty wound turban seen from directly behind, standing bent with exhaustion at the entrance of a simple palm-trunk mosque courtyard at sunset, a white-gold haze of light ahead of him, absolutely nobody and no shape in the light.", "grok"),
+   d=("A row of very simple low mudbrick rooms at dusk, and in front of one closed door a single plain clay jug of water and an upturned empty plate, humble and quiet, no person.", "grok"),
+   e=(f"Inside {MASJID} at sunset, rows of seated {MEN}, and one man among them in a patched cream robe already standing up with his hand raised high, golden light ahead, nobody visible in the light.", "grok"),
+   f=("Close view inside a poor mudbrick room: one small plate with a little bread and a few dates on a worn mat, lit by a clay oil lamp, everything around it empty, big empty shelf niche, no person.", "grok"),
+   g=("A quiet corner of a poor room at night: small bundled wool blankets on a mat in soft shadow with only the shapes of blankets visible, moonlight from a small window, no face, no person visible.", "grok"),
+   h=(f"Almost dark room lit only by blue moonlight: the guest in the grey cloak and {HOST.split(', seen')[0]}, both seen from directly behind, sitting at one mat; the guest's hand lifts bread, the host's empty hand rises toward his mouth holding nothing.", "grok"),
+   i=("Dawn light through a small window on an empty clean plate, a few crumbs, and an extinguished clay oil lamp on a worn mat, very still, no person.", "grok"),
+   j=(f"{HOST}, walking at dawn along a narrow lane of palm trees and mudbrick walls toward a simple low mosque of palm trunks glowing in sunrise.", "grok"),
+   k=("Overwhelming view from above at night: a dark sleeping oasis village under an immense sky full of stars, and one single poor small house in the middle bathed in a soft warm golden light, all other houses dark, no person.", "grok")),
+  desc="ضيف جائع، وبيت ليس فيه إلا طعام الصغار. فاتفق صاحب البيت مع زوجته على خطة في الظلام! فماذا فعلا؟ وماذا قال لهما النبي ﷺ في الصباح؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
+  sources=["صحيح الإمام مسلم رحمه الله، رقم 2054، عن أبي هريرة رضي الله عنه: قول الضيف «إني مجهود»، وقول الأنصاري رضي الله عنه: «هل عندك شيء؟» و«فإذا دخل ضيفنا فأطفئي السراج وأريه أنا نأكل»، وقول النبي ﷺ: «قد عجب الله من صنيعكما بضيفكما الليلة». الدرجة: صحيح.",
+           "صحيح الإمام البخاري رحمه الله، رقم 3798، عن أبي هريرة رضي الله عنه: نوم الصغار، وأنهما باتا طاويين. الدرجة: صحيح.",
+           "الصور تخيّل للأجواء ولا تصوّر النبي ﷺ بحال، والأصوات أداء لنص الحوار المنقول."],
+  tags=["قصص الإيثار", "إكرام الضيف", "عجائب صحيحة", "السيرة النبوية"]),
 
- dict(id="s05", event="سحابة المصابيح", structure=["مشهد في السماء", "ليل وقراءة", "اضطراب", "سكون", "تكرار", "صعود النور", "سؤال", "كشف", "سؤال للمشاهد"], period=MADINA,
-  title="رفع رأسه فرأى سحابة فيها مصابيح! ما الذي نزل إليه؟",
-  blocks=[("رَفَعَ رَأْسَهُ| فَرَأَى سَحَابَةً| فِيهَا مَصَابِيحُ!", ["a"]),
-          ("كَانَ يَقْرَأُ القُرْآنَ لَيْلًا،| وَفَرَسُهُ| مَرْبُوطَةٌ عِنْدَهُ.", ["b"]),
-          ("وَفَجْأَةً| اِضْطَرَبَتِ الفَرَسُ!", ["c"]),
-          ("سَكَتَ| فَسَكَنَتْ!", ["d"]),
-          ("قَرَأَ| فَاضْطَرَبَتْ!", ["c"]),
-          ("خَافَ عَلَى ابْنِهِ،| فَقَامَ إِلَيْهِ،| ثُمَّ نَظَرَ إِلَى السَّمَاءِ!", ["e"]),
-          ("نُورٌ كَالمَصَابِيحِ| يَرْتَفِعُ| حَتَّى غَابَ!", ["f", "g"]),
-          (f"فَلَمَّا أَصْبَحَ| أَخْبَرَ النَّبِيَّ {NABI}.", ["h"]),
-          ("فَقَالَ:| تِلْكَ المَلَائِكَةُ| دَنَتْ لِصَوْتِكَ!", ["f"]),
-          ("وَلَوْ مَضَيْتَ فِي قِرَاءَتِكَ| لَأَصْبَحَتْ| يَنْظُرُ النَّاسُ إِلَيْهَا!", ["i"]),
-          ("إِنَّهُ أُسَيْدُ بْنُ حُضَيْرٍ رَضِيَ اللهُ عَنْهُ!| فَمَتَى آخِرُ مَرَّةٍ| قَرَأْتَ القُرْآنَ فِي بَيْتِكَ؟", ["j"])],
+ dict(id="s05", event="الأسير الذي عاد", structure=["أسير لا يهرب", "من هو", "العمود", "سؤال اليوم الأول", "تحدٍّ", "اليوم الثاني", "إطلاق", "الخروج", "الرجوع", "الاعتراف"], period=MADINA,
+  title="فكوا قيوده والطريق مفتوح! فإلى أين ذهب؟",
+  blocks=[("فَكُّوا قُيُودَهُ،| وَالطَّرِيقُ مَفْتُوحٌ!| فَإِلَى أَيْنَ ذَهَبَ؟", ["a"]),
+          ("ثُمَامَةُ بْنُ أُثَالٍ رَضِيَ اللهُ عَنْهُ!| كَانَ يَوْمَهَا سَيِّدًا فِي قَوْمِهِ،| وَمِنْ أَشَدِّ النَّاسِ بُغْضًا لِلْإِسْلَامِ!", ["b"]),
+          ("فَأَسَرَتْهُ الخَيْلُ،| وَرَبَطُوهُ بِعَمُودٍ| فِي المَسْجِدِ!", ["c"]),
+          (f"فَخَرَجَ إِلَيْهِ النَّبِيُّ {NABI}| وَقَالَ: مَا عِنْدَكَ| يَا ثُمَامَةُ؟", ["d"]),
+          ("إِنْ تُنْعِمْ| تُنْعِمْ عَلَى شَاكِرٍ!", ["e"], "thumama"),
+          ("وَإِنْ أَرَدْتَ مَالًا،| فَسَلْ مِنْهُ مَا شِئْتَ!", ["e"], "thumama"),
+          ("فَتَرَكَهُ!| وَفِي الغَدِ| السُّؤَالُ نَفْسُهُ،| وَالجَوَابُ نَفْسُهُ!", ["f"]),
+          (f"وَفِي اليَوْمِ الثَّالِثِ| قَالَ النَّبِيُّ {NABI}:| أَطْلِقُوا ثُمَامَةَ!", ["g"]),
+          ("بِلَا فِدْيَةٍ!| بِلَا شَرْطٍ!", ["g"]),
+          ("فَمَضَى إِلَى نَخْلٍ قَرِيبٍ،| فَاغْتَسَلَ!", ["h", "i"]),
+          ("ثُمَّ عَادَ| إِلَى المَسْجِدِ| بِنَفْسِهِ!", ["j"]),
+          ("أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ،| وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ!", ["k"], "thumama"),
+          ("وَاللهِ مَا كَانَ عَلَى الأَرْضِ وَجْهٌ| أَبْغَضَ إِلَيَّ مِنْ وَجْهِكَ!", ["e"], "thumama"),
+          ("فَقَدْ أَصْبَحَ وَجْهُكَ| أَحَبَّ الوُجُوهِ إِلَيَّ!", ["k"], "thumama"),
+          ("رَبَطُوهُ ثَلَاثَةَ أَيَّامٍ،| فَلَمَّا أَطْلَقُوهُ| عَادَ حُرًّا يُحِبُّهُمْ!", ["l"])],
   images=dict(
-   a=(f"The impossible instant: {READER}, standing small in an open mudbrick courtyard at night with his head tilted far back, and directly above him, filling the whole upper frame, a vast low glowing cloud like a canopy holding hundreds of bright golden lamp-like lights, their glow pouring down on palms and rooftops.", "grok"),
-   b=(f"Quiet night: {READER}, sitting on a mat in an open mudbrick courtyard beside one small clay oil lamp, a fine chestnut horse tied loosely to a palm trunk near him, stars above.", "grok"),
-   c=("Sudden energy: a powerful chestnut horse tied to a palm trunk at night tossing its head and prancing, mane flying, hooves kicking up dust in golden light coming from above, healthy and unhurt, no person.", "grok"),
-   d=("The same chestnut horse standing perfectly still beside the palm trunk in the quiet night, ears forward, looking up toward a faint golden glow, dust settling, no person.", "grok"),
-   e=("Close view at night: a small empty sleeping mat with a rumpled wool blanket on the courtyard floor near the big hooves of the tied horse, a man's hand in a wide dark blue sleeve quickly pulling the blanket away, face out of frame, no child visible.", "grok"),
-   f=("Looking straight up into the night: an immense soft glowing cloud like a canopy, hundreds of warm golden lights shining inside it like lamps at many depths, slow silver mist between them, stars around the edges, no figure, no wings, no shape of any being.", "grok"),
-   g=("Wide night view over a palm oasis with low mudbrick houses: the glowing cloud of golden lights rising far up into the starry sky and growing small, its last light fading from the palm tops, no person.", "grok"),
-   h=(f"First light of dawn: {READER}, walking fast along a palm-lined path toward a simple low mosque of palm trunks glowing in the sunrise.", "grok"),
-   i=(f"Bright early morning over the oasis: a crowd of {MEN}, standing in the street and on the roofs, all looking up at a vast low canopy of cloud filled with hundreds of golden lights still shining above the palm trees.", "grok"),
-   j=("Modern quiet home at night: a closed plain dark green book without any writing resting on a simple wooden stand beside a small lamp, an empty prayer mat in front of it, window with stars, no person.", "grok")),
-  desc="كان يقرأ القرآن ليلاً، وكلما قرأ اضطربت فرسه، وكلما سكت سكنت! ثم رفع رأسه فرأى ما يشبه سحابة فيها مصابيح. فما الذي نزل إليه؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
-  sources=["صحيح الإمام البخاري رحمه الله، رقم 5018، عن أسيد بن حضير رضي الله عنه نفسه: «فإذا مثل الظلة فيها أمثال المصابيح»، وقول النبي ﷺ: «تلك الملائكة دنت لصوتك، ولو قرأت لأصبحت ينظر الناس إليها لا تتوارى منهم». وكان يقرأ سورة البقرة. الدرجة: صحيح.",
-           "الصور تخيّل للأجواء، ولا تصوّر النبي ﷺ ولا الملائكة بحال."],
-  tags=["أسيد بن حضير رضي الله عنه", "فضل قراءة القرآن", "عجائب صحيحة", "سورة البقرة"]),
+   a=("Powerful low close view: a thick rope falling loose from two strong wrists in wide deep green sleeves onto sand, the open sunlit gate and a free road of palms beyond, dust in the light, face out of frame.", "grok"),
+   b=(f"{CHIEF}, riding a splendid black horse at the head of his riders across a wide yellow plain, cloak flying, all riders seen from directly behind.", "grok"),
+   c=(f"Inside {MASJID}: {CHIEF.split(', seen')[0]}, seen from directly behind, standing upright and proud with his hands tied behind a rough palm-trunk pillar by a plain rope, one hard beam of light on him, no injury.", "grok"),
+   d=(f"The same tied chief in the deep green cloak at the pillar seen from directly behind, and before him a wide white-gold haze of sunlight filling the mosque entrance, absolutely nobody and no shape in the light.", "grok"),
+   e=(f"Low heroic view from directly behind the tied chief in the deep green cloak and black wound turban, shoulders square, head high, facing blazing light, dust floating, tension in the rope, no injury.", "grok"),
+   f=("The passing of time inside the same simple palm-trunk mosque: long moving beams of sunlight crossing the sand floor and the base of the pillar with the rope around it, rows of plain leather sandals at the edge, no person.", "grok"),
+   g=("Decisive close view: a man's hand in a plain white sleeve pulling open the knot of the rope on the palm-trunk pillar, the rope springing loose, sunlight flaring behind, faces out of frame.", "grok"),
+   h=(f"{CHIEF}, free, walking away alone out of the mosque gate into a dense grove of palms, the open desert road on one side and the shaded grove on the other.", "grok"),
+   i=("Close view of clear cold water poured from a leather bucket over a man's strong forearms and hands beside a stone well among palms, bright drops exploding in sunlight, wide green sleeves rolled up, face out of frame.", "grok"),
+   j=(f"{CHIEF}, now with a clean white cloak over his shoulders, walking back with long steps through the palm grove straight toward the low palm-trunk mosque glowing in sunlight.", "grok"),
+   k=(f"Inside {MASJID}: the same chief in a clean white cloak and black wound turban seen from directly behind, standing free before a wide flood of white-gold light, one index finger raised, rows of {MEN} on both sides, absolutely nobody and no shape in the light.", "grok"),
+   l=("The empty palm-trunk pillar with the loose rope lying forgotten on the sand at its base in warm evening light, and far behind it rows of men praying together seen from directly behind.", "grok")),
+  desc="أسير ربطوه ثلاثة أيام، ثم أطلقوه بلا فدية ولا شرط، فلم يهرب! ماذا فعل ثمامة بن أثال رضي الله عنه حين صار الطريق مفتوحاً أمامه؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
+  sources=["صحيح الإمام البخاري رحمه الله، رقم 4372، عن أبي هريرة رضي الله عنه. وأقوال ثمامة رضي الله عنه من لفظ الحديث، مختصرة. الدرجة: صحيح.",
+           "الصور تخيّل للأجواء ولا تصوّر النبي ﷺ بحال، والأصوات أداء لنص الحوار المنقول."],
+  tags=["ثمامة بن أثال رضي الله عنه", "قصة إسلام", "عجائب صحيحة", "السيرة النبوية"]),
 
- dict(id="s06", event="الأبرص والأقرع والأعمى", structure=["رجوع البصر", "ثلاثة", "سؤال واحد", "غنى", "عودة السائل", "إنكار", "إقرار", "حكم", "سؤال للمشاهد"], period=ANCIENT,
-  title="ثلاثة شفاهم الله وأغناهم! فلماذا نجح واحد فقط؟",
-  blocks=[("كَانَ أَعْمَى،| وَفِي لَحْظَةٍ| رَأَى كُلَّ شَيْءٍ!", ["a"]),
-          ("كَانُوا ثَلَاثَةً:| أَبْرَصَ،| وَأَقْرَعَ،| وَأَعْمَى.", ["b"]),
-          ("فَبَعَثَ اللهُ إِلَيْهِمْ مَلَكًا| يَسْأَلُ كُلَّ وَاحِدٍ:| أَيُّ شَيْءٍ أَحَبُّ إِلَيْكَ؟", ["b"]),
-          ("فَشَفَاهُمُ اللهُ جَمِيعًا!| وَأُعْطُوا نَاقَةً،| وَبَقَرَةً،| وَشَاةً.", ["c"]),
-          ("فَصَارَ لِهَذَا| وَادٍ مِنَ الإِبِلِ!", ["d"]),
-          ("وَلِهَذَا وَادٍ مِنَ البَقَرِ!| وَلِهَذَا وَادٍ مِنَ الغَنَمِ!", ["e", "f"]),
-          ("ثُمَّ عَادَ إِلَيْهِمُ المَلَكُ| فِي صُورَةِ مِسْكِينٍ| يَسْأَلُهُمْ!", ["g"]),
-          ("قَالَ الأَوَّلُ:| مَالِي وَرِثْتُهُ| عَنْ آبَائِي!| وَقَالَ الثَّانِي مِثْلَهُ!", ["h"]),
-          ("أَمَّا الأَعْمَى فَقَالَ:| كُنْتُ أَعْمَى| فَرَدَّ اللهُ بَصَرِي،| فَخُذْ مَا شِئْتَ!", ["i"]),
-          ("فَقَالَ:| أَمْسِكْ مَالَكَ!| رَضِيَ اللهُ عَنْكَ،| وَسَخِطَ عَلَى صَاحِبَيْكَ!", ["i"]),
-          ("ثَلَاثَةٌ نَالُوا النِّعْمَةَ،| وَوَاحِدٌ فَقَطْ شَكَرَ!", ["j"]),
-          ("فَمَنْ أَنْتَ مِنْهُمْ؟", ["j"])],
+ dict(id="s06", event="قدح اللبن", structure=["جوع وقدح", "أمر غير متوقع", "حديث النفس", "طاعة", "العد", "ترقب", "المفاجأة", "اشرب", "الامتلاء", "آخر من شرب"], period=MADINA,
+  title="جائع وأمامه قدح لبن واحد! فلماذا دعا كل الجياع؟",
+  blocks=[("كُنْتُ أَشُدُّ الحَجَرَ| عَلَى بَطْنِي| مِنَ الجُوعِ!", ["a"], "abuhurayra"),
+          ("ثُمَّ وَجَدَ أَخِيرًا| قَدَحًا مِنْ لَبَنٍ!| قَدَحًا وَاحِدًا!", ["b"]),
+          (f"فَقَالَ لَهُ النَّبِيُّ {NABI}:| اُدْعُ لِي أَهْلَ الصُّفَّةِ!", ["b"]),
+          ("فُقَرَاءُ| لَا أَهْلَ لَهُمْ وَلَا مَالَ!| وَكُلُّهُمْ جِيَاعٌ!", ["c"]),
+          ("فَقَالَ أَبُو هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ| فِي نَفْسِهِ:", ["d"]),
+          ("وَمَا هَذَا اللَّبَنُ| فِي أَهْلِ الصُّفَّةِ؟!", ["d"], "abuhurayra"),
+          ("كُنْتُ أَحَقَّ| أَنْ أُصِيبَ مِنْهُ شَرْبَةً| أَتَقَوَّى بِهَا!", ["d"], "abuhurayra"),
+          ("لَكِنَّهُ أَطَاعَ،| وَدَعَاهُمْ!| فَجَلَسُوا.", ["e"]),
+          ("ثُمَّ جَاءَهُ الأَمْرُ:| خُذْ، فَأَعْطِهِمْ!", ["f"]),
+          ("فَشَرِبَ الأَوَّلُ| حَتَّى رَوِيَ!| ثُمَّ الثَّانِي!| ثُمَّ الثَّالِثُ!", ["g", "h"]),
+          ("وَأَبُو هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ| يَحْمِلُ القَدَحَ وَهُوَ جَائِعٌ!| فَهَلْ يَبْقَى لَهُ شَيْءٌ؟", ["f"]),
+          ("شَرِبُوا كُلُّهُمْ!| وَالقَدَحُ| مَا زَالَ فِيهِ لَبَنٌ!", ["i"]),
+          (f"فَتَبَسَّمَ النَّبِيُّ {NABI}| وَقَالَ:| بَقِيتُ أَنَا وَأَنْتَ!", ["j"]),
+          ("اُقْعُدْ فَاشْرَبْ!| فَشَرِبَ.| اِشْرَبْ!| فَشَرِبَ.| اِشْرَبْ!", ["k"]),
+          ("لَا وَالَّذِي بَعَثَكَ بِالحَقِّ!| مَا أَجِدُ لَهُ مَسْلَكًا!", ["k"], "abuhurayra"),
+          ("شَبِعَ| حَتَّى لَمْ يَبْقَ مَكَانٌ!", ["i"]),
+          (f"ثُمَّ شَرِبَ النَّبِيُّ {NABI}| آخِرَ النَّاسِ!", ["l"])],
   images=dict(
-   a=("Point of view of a man whose sight has just returned: the edges of the frame are still black and blurred, and in the middle the world bursts open in razor-sharp overwhelming colour, a brilliant green valley, a river, flowers and sunlit mountains, his own two open hands reaching into the light at the bottom, wide sleeves, no face.", "grok"),
-   b=("Three lonely men in worn wide cloaks and wound turbans seen from directly behind, sitting far apart from each other on the bare ground outside a rough stone village wall at grey dawn, each one alone, one holding a walking staff.", "grok"),
-   c=("Three animals standing side by side on a green rise in glorious golden morning light: one magnificent she-camel, one strong brown cow and one white sheep, healthy and calm, mist behind, no person.", "grok"),
-   d=("Overwhelming scale: an immense valley completely filled from wall to wall with thousands of camels under a golden sky, dust and light between them, no person.", "grok"),
-   e=("Overwhelming scale: an immense green valley completely filled with thousands of brown and white cattle, a shining river through the middle, storm light, no person.", "grok"),
-   f=("Overwhelming scale from above: an immense valley completely filled with a white sea of thousands of sheep flowing between the hills at sunrise, no person.", "grok"),
-   g=("An empty worn wooden bowl lying on dusty ground in the foreground before the entrance of a magnificent rich striped tent with carpets and brass lamps, a single line of fresh footprints leading up to the bowl, no person.", "grok"),
-   h=("Close view of a rich man's hands in wide embroidered silk sleeves slamming shut a heavy wooden chest full of plain unmarked gold coins, cold side light, face out of frame.", "grok"),
-   i=("Generous moment: a man in a plain wide cream cloak and white wound turban seen from directly behind on a hilltop, both arms spread wide open toward the immense valley full of his sheep below, warm sunlight pouring over him.", "grok"),
-   j=("The same man in the plain cream cloak and white turban seen from directly behind, kneeling alone on green grass at sunset with his open hands raised in thanks, his endless flock of sheep glowing in the valley beyond.", "grok")),
-  desc="أبرص وأقرع وأعمى، شفاهم الله جميعاً وأعطى كل واحد وادياً من المال. ثم جاءهم سائل مسكين، فكان الاختبار! فمن الذي نجح؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
-  sources=["صحيح الإمام البخاري رحمه الله، رقم 3464، عن أبي هريرة رضي الله عنه عن النبي ﷺ: خبر ثلاثة من بني إسرائيل، أبرص وأقرع وأعمى، أراد الله أن يبتليهم. وفيه: «لقد ورثت لكابر عن كابر»، و«قد كنت أعمى فرد الله بصري... فخذ ما شئت»، و«أمسك مالك». الدرجة: صحيح.",
-           "ذُكر الحوار مختصراً بمعناه. والصور تخيّل للأجواء، ولا تصوّر الملَك بحال."],
-  tags=["قصص نبوية", "شكر النعمة", "عجائب صحيحة", "قصص بني إسرائيل"]),
+   a=("Close view of a thin man's hands tying a flat stone tightly against his stomach over a worn wide brown wool robe with a strip of cloth, dusty lane light, faces out of frame, fully clothed.", "grok"),
+   b=("One single wooden bowl of pure white milk standing alone on a mat in a beam of light in a very simple mudbrick room, a tiny ripple on its surface, everything else in soft shadow, no person.", "grok"),
+   c=(f"A long shaded veranda of palm trunks beside {MASJID}, dozens of poor {MEN}, in worn patched wool cloaks sitting close together on the sand.", "grok"),
+   d=(f"{HUNGRY}, standing alone in a narrow mudbrick lane holding his stomach with one arm, the long evening light in front of him.", "grok"),
+   e=(f"A simple mudbrick room completely filled with seated {MEN}, in patched cloaks, and in the very middle on the floor one small lonely wooden bowl of milk in a beam of light.", "grok"),
+   f=("Suspense close view from above: two thin hands in worn brown wool sleeves carrying one full wooden bowl of white milk very carefully, the milk trembling at the rim, the blurred crowd of seated men beyond seen from behind, faces out of frame.", "grok"),
+   g=("Close view of a wooden bowl of milk being passed from a hand in a worn brown sleeve to a rough hand in a grey patched sleeve, white drops shining on the rim, warm lamplight, faces out of frame.", "grok"),
+   h=(f"The bowl of milk moving along a long row of seated {MEN}, hand to hand, glowing white in each pair of hands, warm lamplight and long shadows.", "grok"),
+   i=("The impossible sight: looking straight down into the same small wooden bowl, still full of shining white milk, soft light glowing from its surface, many empty hands in patched sleeves around it on the mat, faces out of frame.", "grok"),
+   j=(f"{HUNGRY}, sitting alone now in the emptied quiet room before a warm white-gold haze of light, the wooden bowl of milk on the mat between them, absolutely nobody and no shape in the light.", "grok"),
+   k=(f"{HUNGRY}, sitting on the mat and tilting the wooden bowl up with both hands to drink deeply, seen from directly behind, warm golden light all around the edges of his robe.", "grok"),
+   l=("The wooden bowl resting empty and clean on the mat in a pool of pure golden sunlight, one last white drop on its rim, a palm frond shadow moving across the wall, no person.", "grok")),
+  desc="جائع يشد الحجر على بطنه، وأمامه قدح لبن واحد. فقال له النبي ﷺ: ادعُ لي أهل الصفة! فهل يبقى لأبي هريرة رضي الله عنه شيء؟\nمن سلسلة «عجائب صحيحة»: قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح.",
+  sources=["صحيح الإمام البخاري رحمه الله، رقم 6452، عن أبي هريرة رضي الله عنه نفسه، والحوار من لفظ الحديث مختصراً. الدرجة: صحيح.",
+           "الصور تخيّل للأجواء ولا تصوّر النبي ﷺ بحال، والأصوات أداء لنص الحوار المنقول."],
+  tags=["أبو هريرة رضي الله عنه", "أهل الصفة", "عجائب صحيحة", "معجزات نبوية"]),
 ]
+SPEAKERS = {f"{r['id']}_{n}": b[2] for r in REELS for n, b in enumerate(r["blocks"], 1) if len(b) > 2}
+
+# صوت كل شخصية وأداؤها. والراوي وحده يقول كلام النبي ﷺ.
+CAST = {
+    "salama": ("Orus", "a fearless young runner on a mountain top, ringing proud voice carrying over the valley; his first call is one long loud alarm"),
+    "raider_chief": ("Fenrir", "a desert raider chief, startled, pointing at the peak"),
+    "raider": ("Enceladus", "an exhausted frightened raider, out of breath, defeated"),
+    "buyer": ("Orus", "an honest villager, urgent and firm, almost begging the other man to take his gold back"),
+    "seller": ("Algenib", "a gruff older villager, stubborn and warm, refusing a fortune"),
+    "judge": ("Alnilam", "an old wise judge, slow, deep, with a hint of a smile"),
+    "hudhayfa": ("Orus", "an old companion remembering the most dangerous night of his life, low, tense, near whisper, then quiet awe"),
+    "guest": ("Enceladus", "an exhausted hungry traveller, weak honest voice"),
+    "host": ("Alnilam", "a generous poor man, warm; when he speaks of the plan he is almost whispering, tender and determined"),
+    "thumama": ("Algenib", "a proud captive chief: steel and dignity while tied; when he testifies his voice breaks with sincere emotion"),
+    "abuhurayra": ("Sadaltager", "a very hungry gentle man; first an inner puzzled murmur, later laughing with fullness and joy"),
+}
+CAST_DIRECTOR = ("# AUDIO PROFILE: {who}.\n## THE SCENE: one line of dialogue inside a gripping true story.\n"
+                 "### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\n"
+                 "Language: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud.")
 
 q.HERE, q.SLUG, q.REELS = HERE, "sahiha1", REELS
 q.TOPIC = "عجائب صحيحة"
 q.PLAYLIST = dict(title="عجائب صحيحة", privacy="private",
                   description="قصص لا تكاد تُصدَّق، ثبتت في الحديث الصحيح. كل ريل قصة كاملة وحده، ومصدرها ودرجتها في وصفه.")
 q.FB_TITLE = "ريلز عجائب صحيحة: الدفعة الأولى (6)"
-q.FB_NAMES = ["inshiqaq-alqamar", "khandaq-alnar", "hanin-aljidh", "alshajara-allati-mashat", "sahabat-almasabih", "alabras-walaqra-walaama"]
+q.FB_NAMES = ["salama-yutarid-alfursan", "jarrat-aldhahab", "alsahm-alladhi-lam-yantaliq", "dayf-alzalam", "alasir-alladhi-aad", "qadah-allaban"]
 q.PERIOD = {r["id"]: r["period"] for r in REELS}
-q.MODERN = {"s01j", "s05j"}
+q.MODERN = set()
 q.CREATED = "2026-12-25T08:30Z"
-FACE = {"s02a", "s02b", "s02c", "s02f"}      # وجه أبي جهل وحده: خصم كافر يجوز إظهار وجهه (بند 5 من المهارة)
 _N = sum(len(r["images"]) for r in REELS)
 q.CODEX_RULES = "\n".join([
     f"أمر واحد كامل لستة ريلز عمودية: {_N} صورة، ولا بطاقات ولا مصغّرات فيه، فالكتابة تُركَّب في المصنع.",
-    "المستوى المطلوب أعلى من كل ما سبق: لقطة من فيلم ملحمي ضخم الميزانية. مشهد مستحيل يُفهم بنظرة، ومقياس هائل بمقارنة إنسان صغير بشيء عملاق، وضوء واحد قوي الاتجاه، وعمق بطبقات، وتباين واضح على شاشة هاتف صغيرة.",
+    "المستوى المطلوب أعلى من كل ما سبق: لقطة من فيلم ملحمي ضخم الميزانية. كل صورة لحظة من حدث يجري، لا منظر ساكن: يد تدفع، حبل يسقط، نار تنطفئ. وضوء واحد قوي الاتجاه، وعمق بطبقات، وتباين واضح على شاشة هاتف صغيرة.",
     "كل صورة عمودية 9:16 تملأ الإطار بلا حواف. ولّدها بالمقاس الأصلي للأداة 941×1672 (أو أقرب مقاس 9:16 تتيحه) واحفظها بلا تكبير في مسار deliver، ولا تكتب في images/: المصنع يكبّرها ×2.",
     "الصور s01a وs02a وs03a وs04a وs05a وs06a هي الثانية الأولى من كل ريل، وهي الأهم. ولّد لكل منها أربع نسخ على الأقل واحفظ الأقوى والأوضح.",
-    "⛔ لا يظهر النبي ﷺ ولا ملَك في أي صورة بأي هيئة: لا شخص ولا ظل ولا يد ولا هيئة في الضوء أو الدخان أو السحاب. حيث يُذكر ضوء فهو ضوء خالٍ تماماً، ولا أجنحة.",
-    "الوجه الوحيد المسموح هو وجه الزعيم الوثني في s02a وs02b وs02c وs02f، وهو رجل واحد بملامحه نفسها: لحية سوداء كثيفة وعباءة حمراء داكنة وعمامة سوداء. وكل من عداه من الظهر تماماً والرأس مستقيم فلا يظهر خد، أو اليد وحدها.",
-    "لا امرأة ولا طفل ولا ما يوهمهما. الرجل يُعرف من ظهره بعمامة ملفوفة تظهر الأذنين والعنق، لا بقماش منسدل. والثياب واسعة لا تصف الجسد.",
-    "القمر في s01a وs01d وs01e نصفان منفصلان متباعدان بوضوح، والجبل في s01a بينهما تماماً. وهو بدر كامل غير منشق في s01c وs01j. والهلال ممنوع.",
-    "الجذع في s03 واحد: جذع نخلة يابس غليظ قائم بلا سعف. والمسجد بسقف من سعف على جذوع، بلا مئذنة ولا قبة ولا محراب مزخرف. والمنبر ثلاث درجات خشبية بسيطة.",
-    "الشجرة في s04 واحدة: طلحة ضخمة بتاج عريض وجذور عارية هائلة، قائمة لا مائلة ولا ساقطة، وبلا وجه ولا عينين. والأعرابي واحد: عباءة بنية فاتحة وعمامة مائلة إلى البياض.",
-    "الفرس في s05 واحدة: كستنائية سليمة هادئة الملامح بأربع قوائم صحيحة، بلا ألم. والسحابة مضيئة بأنوار مستديرة دافئة، لا فوانيس معلقة ولا نجوم مدببة. والرجل بعباءة زرقاء داكنة وعمامة بيضاء.",
-    "الحيوانات في s06 بتشريح طبيعي ولو كثرت. ولا يظهر مرض ولا تشوّه على أحد.",
-    "لا كتابة ولا أرقام ولا شعارات ولا نقوش على العملات، والكتاب في s05j مغلق بلا أي حرف. ولا صلبان ولا ما يشبهها: انتبه لأعمدة السقف والنوافذ المتقاطعة. ولا سلاح ولا دم ولا آلات موسيقية.",
-    "الثلث الأسفل هادئ قليل التفاصيل لأن الكتابة تُركَّب فوقه، والعنصر الرئيس في الثلث الأوسط. والمشهد الليلي مضاء بما يكفي ليُقرأ على الهاتف. ولا أدوات حديثة إلا في s01j وs05j.",
+    "⛔ لا يظهر النبي ﷺ ولا ملَك في أي صورة بأي هيئة: لا شخص ولا ظل ولا يد ولا هيئة في الضوء أو السحاب. حيث يُذكر ضوء فهو ضوء خالٍ تماماً.",
+    "لا وجه ظاهر لأي إنسان: من الظهر تماماً والرأس مستقيم فلا يظهر خد، أو اليدان وحدهما، أو وجه في ظل كامل حيث ذُكر ذلك.",
+    "لا امرأة ولا طفل ولا ما يوهمهما. الرجل يُعرف من ظهره بعمامة ملفوفة تظهر الأذنين والعنق، لا بقماش منسدل. وفي s04g أغطية مطوية فقط بلا أي جسد ظاهر. والثياب واسعة لا تصف الجسد.",
+    "ثبّت لباس كل شخصية في كل صورها: العدّاء كريمي وعباءة بنية مربوطة على كتف، والمشتري أزرق داكن، والبائع أحمر صدئ، والمتخفي رمادي داكن، والمضيف كريمي مرقّع، والضيف رمادي ممزق، والأسير أخضر داكن وعمامة سوداء ثم أبيض بعد الاغتسال في s05j وs05k، والجائع صوف بني.",
+    "الجرة في s02 واحدة: فخار قديم مكسور الفم فيه قطع ذهب ملساء بلا نقش. والقدح في s06 واحد: خشبي صغير مملوء لبناً أبيض. والسراج في s04 واحد: فخار صغير بفتيلة.",
+    "الأسير في s05 مربوط بحبل فقط، واقف بكرامة، بلا جرح ولا أثر ضرب ولا سلاح مصوّب إليه.",
+    "العدّاء في s01 واحد وعلى قدميه دائماً، والفرسان على الخيل. لا أحد يُصاب بحجر ولا سهم، ولا حيوان يسقط. وفي s01l ناقة بلا راكب ولا هيئة فوقها.",
+    "القوس والسهم في s03 أداة تشويق فقط: لا ينطلق السهم ولا يصيب أحداً. ولا سيف مسلول.",
+    "المشاهد الليلية في s03 وs04 مضاءة بما يكفي لتُقرأ على هاتف في النهار. والحيوانات سليمة بتشريح طبيعي.",
+    "لا كتابة ولا أرقام ولا شعارات ولا نقوش. ولا صلبان ولا ما يشبهها: انتبه لأعمدة السقف والأوتاد والنوافذ المتقاطعة. ولا دم ولا آلات موسيقية ولا أدوات حديثة.",
+    "الثلث الأسفل هادئ قليل التفاصيل لأن الكتابة تُركَّب فوقه، والعنصر الرئيس في الثلث الأوسط.",
     "افحص كل صورة بعينك على accept قبل تسليمها، وأعد المخالف حتى ثلاث محاولات، ثم غيّر الزاوية.",
 ])
 
 ACCENT = {w: 1 for w in """
-انشق نصفين جبل بأعينهم آية شقتان اشهدوا سحر المسافرين كلهم القوافل نعم رأيناه وكذبوا آمنت تره
-مذعورا يهدد جهل ساجدا فتقدم خطوة وفجأة انقلب خندق نار وهول وأجنحة لاختطفته الملائكة حفظه يقدر
-صاح فارتج تبكي يسمعون الجذع منبرا وحده ينشق وضمه يئن سكن الذكر بكى تحن أحق تشتاقوا
-شجرة تمشي شقا تشهد الدليل الصحراء يشهد الشجرة فدعاها فأقبلت قامت فشهدت رجعت معك
-سحابة مصابيح القرآن اضطربت فسكنت فاضطربت ابنه السماء كالمصابيح غاب دنت لصوتك الناس أسيد بيتك
-أعمى لحظة ثلاثة ملكا أحب فشفاهم الإبل البقر الغنم مسكين ورثته بصري شئت أمسك رضي وسخط شكر أنت
+أرى الجبل يهربون انتزع صباحاه وحده قدميه الخيل الحجارة الإبل رمحا أربعة تعرفونني سلمة أدركته فيدركني أظن ناقته
+ذهبك ذهب يرفضها جرة يسكت حملها الذهب ثروة وما يحكم غلام جارية وتصدقوا أهلا أنت
+سهمه القوس حذيفة ريح وبرد القوم تذعرهم حمام دفء بالنار سهما أرميه يرمي لأصبته البرد بعباءته نام الطاعة
+انطفأ السراج خطة جائع مجهود الماء أنا الصغار يشعر فأطفئي يتظاهران جائعين عجب أخفيا صنيعهما زوجته
+قيوده مفتوح بغضا بعمود عندك دم شاكر المال نفسه أطلقوا فدية شرط فاغتسل بنفسه أشهد أبغض أحب حرا
+الحجر الجوع واحدا لبن جياع أطاع فأعطهم روي يبقى كلهم بقيت اشرب مسلكا شبع آخر شربة أحق
 """.split()}
 
 
 def finish():
-    """الكلمات الملوّنة، وضربة التقريب، ووجه أبي جهل المسموح، ومحاولتان لكل جملة في ملف الصوت."""
+    """الكلمات الملوّنة، وضربة التقريب، وأصوات الشخصيات، وبطاقة القصة، ومحاولتان لكل جملة في ملف الصوت."""
     strip = lambda t: re.sub(r"[^\u0621-\u063a\u0641-\u064a ]", "", t)  # noqa: E731
     load = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
     save = lambda p, d: p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")  # noqa: E731
+    cast = lambda i: dict(voice=CAST[SPEAKERS[i]][0], director=CAST_DIRECTOR.format(who=CAST[SPEAKERS[i]][1]))  # noqa: E731
     blocks = load(HERE / "blocks.json")
     for b in blocks:
         b["accent"] = [w for c in b["caption"] for w in c.split() if strip(w) in ACCENT]
+        if b["id"] in SPEAKERS:
+            b.update(voice=cast(b["id"])["voice"], speaker=SPEAKERS[b["id"]])
     save(HERE / "blocks.json", blocks)
-    save(HERE / "reels.json", [dict(r, punch=True) for r in load(HERE / "reels.json")])
-    for name in ("codex_job.json", "queue_items.json"):
-        data = load(HERE / name)
-        for it in (data["items"] if isinstance(data, dict) else data):
-            if Path(it["file"]).stem in FACE:
-                it["prompt"] = it["prompt"].replace(
-                    "Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women.",
-                    "Only the crimson-cloaked pagan chief shows his face; every other person is an adult man in wide loose clothing seen from directly behind. No women.")
-                it["accept"]["must_not"] = ["any visible face except the crimson-cloaked pagan chief"] + it["accept"]["must_not"][1:]
-        save(HERE / name, data)
+    save(HERE / "reels.json", [dict(r, punch=True, story=STORY[r["id"]]) for r in load(HERE / "reels.json")])
     path = q.ROOT / "ops" / "voice" / "sahiha1.json"
     base = [v for vs in load(path)["variants"].values() for v in vs]
-    save(path, dict(slug="sahiha1", variants={"t" + k: [dict(v, id=v["id"] + k) for v in base] for k in "ab"}))
+    save(path, dict(slug="sahiha1", variants={"t" + k: [dict(v, id=v["id"] + k, **(cast(v["id"]) if v["id"] in SPEAKERS else {})) for v in base] for k in "ab"}))
+    subprocess.run([sys.executable, str(q.ROOT / "tools" / "reel_story_gate.py"), str(HERE)], check=True)
 
+
+# بطاقة القصة لكل ريل (tools/reel_story_gate.py): من نتابع، وماذا يريد أو يخشى، والسؤال، وكتلة جوابه، والجملة التي تُرسل للغير.
+STORY = {
+ "s01": dict(hero="سلمة رضي الله عنه", wants="أن يستردّ الإبل وحده", question="من هذا الذي يهربون منه؟ وهل يدركونه؟", answer="s01_14", share="s01_18"),
+ "s02": dict(hero="المشتري", wants="أن يتخلص من مال ليس له", question="لمن سيُحكم بالذهب؟", answer="s02_14", share="s02_16"),
+ "s03": dict(hero="حذيفة رضي الله عنه", wants="أن يعود بالخبر كما أُمر", question="لماذا أنزل القوس؟", answer="s03_13", share="s03_16"),
+ "s04": dict(hero="المضيف الأنصاري", wants="أن يشبع ضيفه ولا يشعر", question="لماذا أطفأ السراج؟ وهل عرف أحد؟", answer="s04_17", share="s04_18"),
+ "s05": dict(hero="ثمامة رضي الله عنه", wants="حريته", question="إلى أين ذهب حين أُطلق؟", answer="s05_12", share="s05_15"),
+ "s06": dict(hero="أبو هريرة رضي الله عنه", wants="شربة لبن", question="هل يبقى له شيء؟", answer="s06_14", share="s06_17"),
+}
 
 if __name__ == "__main__":
     q.main()

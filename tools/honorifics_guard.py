@@ -623,7 +623,7 @@ def check_items(items: list[dict], guard: Guard | None = None) -> list[dict]:
     global LAST_EXEMPT
     guard = guard or Guard()
     found = _check_items_raw(items, guard)
-    kept, exempt = split_quoted(items, found, guard.p)
+    kept, exempt = split_quoted(items, found, guard.r)
     LAST_EXEMPT = exempt
     return kept
 

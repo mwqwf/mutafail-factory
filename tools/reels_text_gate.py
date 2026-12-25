@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import honorifics_guard  # noqa: E402
+import reel_story_gate  # noqa: E402
 import yt_policy_guard as yt  # noqa: E402
 
 TOOLS = (("honorifics_guard.py", "{p}", "--no-log"), ("text_gate.py", "{p}"), ("lexical_guard.py", "{p}"), ("policy_gate.py", "text", "{p}"))
@@ -71,6 +72,7 @@ def check_project(proj: Path) -> list[str]:
         o = subprocess.run([sys.executable, str(HERE / tool), *(a.format(p=proj) for a in args)], capture_output=True, text=True)
         if o.returncode:
             bad.append(f"{tool}:\n" + "\n".join("   " + l for l in (o.stdout + o.stderr).strip().splitlines()[-25:]))
+    bad += reel_story_gate.check_project(proj)      # الريل القصصي وحده (حقل story)
     pub = _json(proj / "publish.json")
     return bad + check_reels(pub, yt.load_shorts().get(pub.get("channel_id", ""), []))
 
@@ -79,11 +81,13 @@ def check_voice(path: Path, root: Path = ROOT) -> list[str]:
     spec = _json(path)
     lines = [b for v in spec["variants"].values() for b in v]
     guard, bad = honorifics_guard.Guard(), []
-    for text in dict.fromkeys(b["text"] for b in lines):
-        bad += [honorifics_guard.fmt({**v, "file": path.name, "line": 1}) for v in guard.check_text(text, spoken=True)]
     proj = root / "ops" / "research" / re.sub(r"-fix\d*$", "", spec["slug"])
-    if (proj / "reels.json").exists() and (proj / "publish.json").exists():
-        approved = {b["text"] for b in _json(proj / "blocks.json")}
+    batch = _json(proj / "blocks.json") if (proj / "reels.json").exists() and (proj / "publish.json").exists() else []
+    quoted = {b["text"] for b in batch if str(b.get("role", "")).startswith("Q")}     # كلام الشخصيات المنقول، يفحصه حارسه بدوره
+    for text in dict.fromkeys(b["text"] for b in lines if b["text"] not in quoted):
+        bad += [honorifics_guard.fmt({**v, "file": path.name, "line": 1}) for v in guard.check_text(text, spoken=True)]
+    if batch:
+        approved = {b["text"] for b in batch}
         bad += [f"{b['id']}: نصه ليس في {proj.name}/blocks.json المفحوص؛ عدّل build.py وأعد البناء" for b in lines if b["text"] not in approved]
         bad += check_project(proj)
     return bad
