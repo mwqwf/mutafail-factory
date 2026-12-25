@@ -29,6 +29,7 @@ import kb3d  # noqa: E402
 ROOT = HERE.parent
 W, H, FPS, SR = 1080, 1920, 25, 48000
 LONG_STILL = 5.5                            # فوقها تُقسم الصورة الثابتة لقطتين
+MINUTE = 61.0                                # أدنى مدة للريل القصصي
 GAP, TAIL = 0.14, 0.55                      # سكتة بين الكتل، وذيل قصير بلا بطاقة ختام
 LOGO = (60, 150, 128)                       # أعلى اليسار، خارج أزرار المنصّتين
 TEXT_Y, TEXT_W = 1330, 900                  # فوق وصف المنصّة وأزرارها
@@ -86,7 +87,7 @@ def timeline(reel, blocks, work):
     for bid in reel["blocks"]:
         b = blocks[bid]
         a = level(trim(read_audio(work / "audio" / (bid + ".wav"))))
-        d = len(a) / SR
+        d, rest = len(a) / SR, GAP + b.get("breath", 0)     # breath: وقفة مقصودة بعد الذروة، تبقى فيها الصورة والمؤثر بلا كلام
         voice.append((t, a))
         weights = np.array([len(re.sub(r"\W", "", HARAKAT.sub("", c))) + 1 for c in b["caption"]], float)
         cuts = t + d * np.concatenate([[0], np.cumsum(weights) / weights.sum()])
@@ -95,13 +96,15 @@ def timeline(reel, blocks, work):
             caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
                              text=c, lines=b["caption"] if b["dhikr"] else [bare(c)]))
         for i, im in enumerate(b["imgs"]):
-            s, e = t + (d + GAP) * i / len(b["imgs"]), t + (d + GAP) * (i + 1) / len(b["imgs"])
+            s, e = t + (d + rest) * i / len(b["imgs"]), t + (d + rest) * (i + 1) / len(b["imgs"])
             if spans and spans[-1][0] == im:
                 spans[-1][2] = e
             else:
                 spans.append([im, s, e])
-        t += d + GAP
-    total = t - GAP + TAIL
+        t += d + rest
+    total = t - rest + TAIL
+    if reel.get("story") and total <= MINUTE:
+        raise SystemExit(f"⛔ {reel['id']}: مدته {total:.1f} ث. الريل القصصي يتجاوز الدقيقة (أرقام صفحة المالك 2026-12-25): أطِل الوقفات بعد الذروة بحقل breath، لا بالحشو")
     spans[-1][2] = caps[-1]["end"] = total
     return dict(id=reel["id"], total=round(total, 3), spans=[[i, round(s, 3), round(e, 3)] for i, s, e in spans], caps=caps), voice
 
