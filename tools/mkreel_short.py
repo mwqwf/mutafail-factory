@@ -95,8 +95,14 @@ def timeline(reel, blocks, work):
             end = cuts[i + 1] if i + 1 < len(b["caption"]) else t + d + GAP
             caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
                              text=c, lines=b["caption"] if b["dhikr"] else [bare(c)]))
+        edges = [t + (d + rest) * i / len(b["imgs"]) for i in range(len(b["imgs"]) + 1)]
+        if reel.get("story"):                               # القطع مع بداية العبارة لا في وسطها
+            for i in range(1, len(edges) - 1):
+                near = min(cuts[1:-1], key=lambda c: abs(c - edges[i]), default=edges[i])
+                if abs(near - edges[i]) <= 1.0 and near - edges[i - 1] > 0.8 and edges[i + 1] - near > 0.8:
+                    edges[i] = float(near)
         for i, im in enumerate(b["imgs"]):
-            s, e = t + (d + rest) * i / len(b["imgs"]), t + (d + rest) * (i + 1) / len(b["imgs"])
+            s, e = edges[i], edges[i + 1]
             if spans and spans[-1][0] == im:
                 spans[-1][2] = e
             else:
@@ -107,6 +113,20 @@ def timeline(reel, blocks, work):
         raise SystemExit(f"⛔ {reel['id']}: مدته {total:.1f} ث. الريل القصصي يتجاوز الدقيقة (أرقام صفحة المالك 2026-12-25): أطِل الوقفات بعد الذروة بحقل breath، لا بالحشو")
     spans[-1][2] = caps[-1]["end"] = total
     return dict(id=reel["id"], total=round(total, 3), spans=[[i, round(s, 3), round(e, 3)] for i, s, e in spans], caps=caps), voice
+
+
+def prophet_errors(reel, tl, figures):
+    """«النبي ﷺ» مكتوباً فوق رجل ظاهر يوهم أن الظاهر هو. فلا يجتمعان على الشاشة إلا لمحة القطع."""
+    if figures is None:
+        return [f"{reel['id']}: figures.json غائب: اكتب فيه كل صورة يظهر فيها إنسان أو يده"] if reel.get("story") else []
+    out = []
+    for c in tl["caps"]:
+        if "ﷺ" in "".join(c["lines"]):
+            for im, s, e in tl["spans"]:
+                both = min(e, c["end"]) - max(s, c["start"])
+                if im in figures and both > 0.12:
+                    out.append(f"{reel['id']}: «{c['lines'][0]}» فوق إنسان ظاهر في {im} مدة {both:.1f} ث: ضع معها صورة بلا إنسان")
+    return out
 
 
 def font(path, size, weight=None):
@@ -260,9 +280,12 @@ def logo(which, path):
     im.putalpha(m.resize((d, d), Image.LANCZOS)); im.save(path)
 
 
-def build(reel, blocks, sfx, work, starts):
+def build(reel, blocks, sfx, work, starts, figures=None):
     tmp = work / "tmp" / reel["id"]; tmp.mkdir(parents=True, exist_ok=True)
     tl, voice = timeline(reel, blocks, work)
+    bad = prophet_errors(reel, tl, figures)
+    if bad:
+        raise SystemExit("⛔ إيهام تصوير النبي ﷺ:\n" + "\n".join(bad))
     cuts = shots(tl, work, starts)
     events, bad = reel_sfx.place(tl, voice, reel, blocks, sfx, cuts)      # قبل أي ترميز: ضربة بلا موضعها توقف هنا
     if bad:
@@ -287,7 +310,7 @@ def build(reel, blocks, sfx, work, starts):
         chain.insert(0, f"[0:v]scale=w='trunc({W}*(1+0.16*pow(max(0,1-t/0.35),2))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H}[p]")
         chain[1] = chain[1].replace("[0:v]", "[p]", 1)
     chain.append(f"[{last}][2:v]overlay={LOGO[0]}:{LOGO[1]},format=yuv420p[v]")
-    for which, enc in (("youtube", ["-crf", "18", "-preset", "medium", "-b:a", "192k"]), ("facebook", ["-crf", "28", "-preset", "veryfast", "-b:a", "128k"])):
+    for which, enc in (("youtube", ["-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-preset", "medium", "-b:a", "192k"]), ("facebook", ["-crf", "28", "-preset", "veryfast", "-b:a", "128k"])):
         logo(which, tmp / f"logo_{which}.png")
         out = work / "out" / which / (reel["id"] + ".mp4"); out.parent.mkdir(parents=True, exist_ok=True)
         run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp / "list.txt", "-i", tmp / "mix.wav", "-i", tmp / f"logo_{which}.png",
@@ -302,12 +325,13 @@ def main(argv):
     load = lambda n: json.loads((proj / n).read_text(encoding="utf-8"))  # noqa: E731
     blocks, sfx = {b["id"]: b for b in load("blocks.json")}, load("sfx.json")
     starts = load("clip_starts.json") if (proj / "clip_starts.json").exists() else {}
+    figures = load("figures.json")["figures"] if (proj / "figures.json").exists() else None
     bad = reel_sfx.sheet_errors(sfx, blocks, load("reels.json"))
     if bad:
         raise SystemExit("⛔ ورقة المؤثرات:\n" + "\n".join(bad))
     for r in load("reels.json"):
         if not only or r["id"] in only:
-            build(r, blocks, sfx, work, starts)
+            build(r, blocks, sfx, work, starts, figures)
 
 
 if __name__ == "__main__":
