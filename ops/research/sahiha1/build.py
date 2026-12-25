@@ -20,7 +20,7 @@ NABI = q.NABI
 BEHIND = "seen from directly behind with his head straight, in a wide loose robe and a tightly wound turban that leaves his ears and neck visible"
 MEN = "men in wide loose robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind"
 RUNNER = f"a lean powerful man in a wide knee-length undyed cream robe, a brown cloak tied over one shoulder and a white wound turban, {BEHIND.split(',')[0]}"
-WADI = "Period details: wild Arabian mountain valleys around the year 628, bare rock, gravel and acacia, no buildings, no banners, no modern objects. "
+WADI = "Period details: wild Arabian mountain valleys around the year 628, bare rock, gravel and acacia, low mudbrick houses only where mentioned, no banners, no modern objects. "
 BUYER = f"a tall man in a wide dark blue robe and a white wound turban, {BEHIND.split(',')[0]}"
 SELLER = f"a broad old man in a wide rust-red robe and a cream wound turban, {BEHIND.split(',')[0]}"
 SCOUT = f"a lean man wrapped in a wide dark grey wool cloak and a dark wound turban, {BEHIND.split(',')[0]}"
@@ -317,6 +317,10 @@ def finish():
     load = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
     save = lambda p, d: p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")  # noqa: E731
     cast = lambda i: dict(voice=CAST[SPEAKERS[i]][0], director=CAST_DIRECTOR.format(who=CAST[SPEAKERS[i]][1]))  # noqa: E731
+    for n in ("codex_job.json", "queue_items.json"):        # القوس والرماح جزء من القصة في s01 وs03، فلا يتناقض الوصف
+        text = (HERE / n).read_text(encoding="utf-8").split("\n")
+        text = [t.replace("no weapons", "no swords and nobody aiming at the viewer") if re.search(r"\b(bow|arrow|spears)\b", t) else t for t in text]
+        (HERE / n).write_text("\n".join(text), encoding="utf-8")
     blocks = load(HERE / "blocks.json")
     for b in blocks:
         b["accent"] = [w for c in b["caption"] for w in c.split() if strip(w) in ACCENT]
