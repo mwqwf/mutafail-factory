@@ -1,0 +1,33 @@
+{
+ "music": "none",
+ "images": [
+  {
+   "file": "images/*",
+   "license": "generated-by-us",
+   "tool": "كوديكس بأمر من المصنع، وd02a وd02i مركّبتان من صوره بأداة المصنع sink.py"
+  }
+ ],
+ "clips": [
+  {
+   "file": "clips/*",
+   "license": "generated-by-us",
+   "tool": "تحريك جروك، وd01n وd02a وd02i بأداة المصنع sink_motion.py"
+  }
+ ],
+ "voices": [
+  {
+   "file": "audio/*",
+   "license": "generated-by-us",
+   "tool": "gemini-3.8-flash-tts بصوت Charon، والنداء بصوت Fenrir"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "assets/sfx/*",
+   "license": "cc0",
+   "source": "https://freesound.org",
+   "note": "كل ملف برابطه في assets/sfx/LICENSES.md، والمركّب بأداة المصنع"
+  }
+ ],
+ "fonts": []
+}

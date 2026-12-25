@@ -57,8 +57,16 @@ def check_reels(pub: dict, history: list[dict]) -> list[str]:
     return bad
 
 
+def check_papers(proj: Path) -> list[str]:
+    """ورقتان لا يقوم الرفع بدونهما: وجهة القناة وحقوق الأصول. غابتا من الدفعة الرابعة فلم يظهر ذلك إلا عند الرفع (2026-12-25)."""
+    bad = [f"{n} غائب: يسقط به الرفع بعد المونتاج، فيُكتب الآن" for n in ("production_review.json", "rights.json") if not (proj / n).exists()]
+    if not bad and _json(proj / "production_review.json").get("channel_id") != _json(proj / "publish.json").get("channel_id"):
+        bad.append("production_review.json: قناته غير قناة publish.json")
+    return bad
+
+
 def check_project(proj: Path) -> list[str]:
-    bad = []
+    bad = check_papers(proj)
     for tool, *args in TOOLS:
         o = subprocess.run([sys.executable, str(HERE / tool), *(a.format(p=proj) for a in args)], capture_output=True, text=True)
         if o.returncode:

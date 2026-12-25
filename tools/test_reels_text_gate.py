@@ -28,6 +28,23 @@ class ReelsTextGate(unittest.TestCase):
         for text in ("محمد الفاتح رحمه الله يحاصر المدينة", "تاهت سفينة في البحر", "امرأة مسلمة"):
             self.assertEqual(guard.check_text(text, spoken=True), [], text)
 
+    def test_missing_upload_papers_stop_at_the_start(self):
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "publish.json").write_text('{"channel_id": "UC1"}', encoding="utf-8")
+            self.assertEqual(len(g.check_papers(Path(t))), 2)
+            (Path(t) / "rights.json").write_text("{}", encoding="utf-8")
+            (Path(t) / "production_review.json").write_text('{"channel_id": "UC2"}', encoding="utf-8")
+            self.assertEqual(len(g.check_papers(Path(t))), 1)
+        self.assertEqual(g.check_papers(g.ROOT / "ops/research/ajaib4"), [])
+
+    def test_unsealed_payload_is_not_its_own_rival(self):
+        import reel_originality_guard as o
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "publish.json").write_text('{"slug": "ajaib4"}', encoding="utf-8")
+            self.assertEqual(o.project_key(Path(t)), "ajaib4")
+        self.assertIsNone(o.SERIES.search("يصرف عنه كل من يتبعه"))
+        self.assertIsNotNone(o.SERIES.search("يتبع في الريل القادم"))
+
     def test_voice_must_match_checked_blocks(self):
         with tempfile.TemporaryDirectory() as t:
             text = json.loads((g.ROOT / "ops/research/ajaib3/blocks.json").read_text(encoding="utf-8"))[0]["text"]
