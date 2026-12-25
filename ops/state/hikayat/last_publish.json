@@ -1,5 +1,5 @@
 {
- "slug": "ajaib2b",
+ "slug": "ajaib4",
  "film": {
   "id": null,
   "title": "",
@@ -7,9 +7,16 @@
  },
  "reels": [
   {
-   "id": "BZMM0Tr-5K4",
-   "title": "سفن حربية تبحر فوق اليابسة! كيف وصلت إلى الميناء؟",
-   "file": "b03.mp4",
+   "id": "1AXOtLv13gA",
+   "title": "صوت من المدينة سمعه جيش في بلاد فارس! كيف وصل؟",
+   "file": "d01.mp4",
+   "privacyStatus": "private",
+   "publishAt": null
+  },
+  {
+   "id": "o4XADIQC8sY",
+   "title": "غاصت فرسه في أرض صلبة وهو يطارد! فماذا فعل بعدها؟",
+   "file": "d02.mp4",
    "privacyStatus": "private",
    "publishAt": null
   }
