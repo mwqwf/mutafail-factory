@@ -103,21 +103,22 @@ g.RULES = g.RULES.replace("qisar/", "lahza1/").replace(
     "أو شخص ظاهر في وسط دائرة u05a، أو رجل تمسه النار أو تلسعه الزنابير، أو سهم ينطلق في u02، أو سيف يهوي على أحد في u07، "
     "أو حيوان بقوائم زائدة أو يسقط أو يتألم، أو حركة ضعيفة تكاد الصورة معها تثبت،")
 
-# صور طُلب من كوديكس إعادتها: تُحرَّك آخراً، ولا يبدأ جروك بأي منها قبل وصول بديلها (المالك طلب الأمر 2026-12-26 قبل وصولها)
-REDO = ["u01b", "u01f", "u01h", "u03a", "u05a", "u06a", "u06c", "u06i", "u07d", "u07k"]
+# صور أُعيدت بأسماء جديدة (2026-12-26): النسخة القديمة مرفوضة
+V2 = ["u01b", "u01f", "u01h", "u07d", "u07k"]
 
 
-def late(media):
+def rename(media):
     p = Path(media) / "grok_job.json"
     job = json.loads(p.read_text(encoding="utf-8"))
-    job["items"].sort(key=lambda i: Path(i["clip"]).stem in REDO)
-    job["rules"] = job["rules"].replace("كل الصور جاهزة ومقبولة في raw/.", (
-        "الصور الستون الأولى في القائمة جاهزة ومقبولة في raw/، فابدأ بها. والعشر الأخيرة (" + "، ".join(REDO) + ") يعيد كوديكس صنعها الآن وستصل إلى raw/ على main: "
-        "اسحب main بعد كل دفعة، وحرّك كل واحدة منها حين يظهر ملفها. إن فرغت من الستين ولم تصل، فانتظر وأعد السحب كل دقيقتين حتى نصف ساعة. "
-        "⛔ لا تصنع صورة غائبة بنفسك، ولا تستخرجها من تاريخ المستودع. وإن بقي منها شيء فاترك status على pending واكتبه في التقرير."))
+    for i in job["items"]:
+        if Path(i["clip"]).stem in V2:
+            i["image"] = i["image"].replace(".jpg", "_v2.jpg")
+    assert all((Path(media) / i["image"]).exists() for i in job["items"])
     p.write_text(json.dumps(job, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
+    for q in json.loads((HERE / "queue_items.json").read_text(encoding="utf-8")):
+        assert (Path(sys.argv[1]) / q["deliver"]).exists() or Path(q["file"]).stem in V2, q["deliver"]
     g.main(*sys.argv[1:3])
-    late(sys.argv[1])
+    rename(sys.argv[1])
