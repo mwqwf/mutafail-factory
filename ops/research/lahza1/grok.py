@@ -4,6 +4,7 @@
     python3 ops/research/lahza1/grok.py <مجلد lahza1 في مستودع الصور> <مجلد العمل وفيه audio/>
 """
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -25,9 +26,9 @@ g.P = {
  "u01c": f"slow push-in; the man lifts his open palms a little higher, dust floats through the single ray of light, shoulders rise with breath; {BACK}",
  "u01d": f"very slow push-in; the milk trembles faintly in the bowl, the small lamp flame flickers, the hands stay patient and still; {HANDS}",
  "u01e": f"slow push-in from behind; dawn light spreads over the mountains, his robe stirs in the cold wind, his shoulders sink with tiredness but the bowl stays level; {BACK}",
- "u01f": f"the giant boulder grinds sideways a little and stops, the blade of daylight widens across the cave floor, dust pours down through it; {NONE}",
+ "u01f": f"the giant boulder grinds sideways a finger-width and stops, the thin blade of daylight brightens across the cave floor, dust pours down through it; the slit stays far too narrow for a man; {NONE}",
  "u01g": f"the man walks away fast into the blue night without looking back, robe flying, the gold coins glint on the path; {BACK}",
- "u01h": "the outstretched arm strains and reaches through the narrow gap, fingers grasping at the sunlight, then sinks back a little, dust falls; the face stays in complete darkness, the hand keeps five fingers",
+ "u01h": "the forearm strains and pushes through the narrow gap, the fingers grasp at the sunlight, then sink back a little, dust falls; the gap never widens; no head, no body and no face enters the frame, the hand keeps five fingers",
  "u01i": f"slow push-in to the forgotten coins; the small figure walks farther away along the road, dry grass bends in the wind; {BACK}",
  "u01j": f"majestic slow crane up behind the two men; his arm sweeps slowly across the whole valley, herds move calmly, golden dust drifts; every animal keeps four legs; {BACK}",
  "u01k": f"triumphant follow from behind; the three men walk out into the blinding sunlight with long steps and open their arms, clouds part; {BACK}",
@@ -63,7 +64,7 @@ g.P = {
  "u04i": f"slow rise; the faint golden glow climbs higher among the stars and fades, palms sway below; {EMPTY}",
  "u04k": f"very slow push-in from behind; the stars twinkle in the window, the lamp flame trembles, gentle golden light warms his shoulders; {EMPTY}; {BACK}",
  # الوشاح الأحمر
- "u05a": f"tense slow push-in; the men lean in and jab their pointing arms downward, dust rises between them, the middle of the circle stays hidden behind their backs; {BACK}",
+ "u05a": f"tense slow push-in; the men lean in and jab their pointing arms forward and down, dust rises over their shoulders, the wall of backs never opens and the spot they point at is never seen; {BACK}",
  "u05b": f"the red sash falls twisting straight toward the camera and grows larger, the big bird beats its wings and wheels away above, sun flare; {NONE}",
  "u05d": f"the wind lifts the end of the red sash and drags it a little over the sand, the tent rope trembles; {NONE}",
  "u05e": f"frantic; the men pull rugs aside and turn over bags and baskets, one rug flies through the air, dust fills the light; {BACK}",
@@ -73,9 +74,9 @@ g.P = {
  "u05k": f"majestic; the bird circles higher in the golden sky, light rays move through the clouds, the oasis palms sway below; {NONE}",
  "u05l": f"slow heroic push-in from behind; the crowd walks away into the haze, the shaft of sunlight widens over the lone man, his robe moves in the wind; {BACK}",
  # أبو مسلم الخولاني رحمه الله
- "u06a": f"epic; the man in white keeps walking calmly forward out of the towering flames, his robe stays clean and untouched, sparks swirl around him, he is completely unharmed; {BACK}",
+ "u06a": f"epic slow push-in; the towering flames roar and whirl on every side, sparks stream upward, the man in white stands calm and still in the untouched space at the heart of the fire and only the edge of his clean robe stirs, no flame ever touches him, he is completely unharmed; {BACK}",
  "u06b": f"slow menacing push-in; torch flames whip, smoke slides across the floor, the huge man on the platform lifts one hand slowly; {BACK}",
- "u06c": f"slow push-in; the man in white stands straight and still, the torches flicker, the black and gold cloak in the shadow leans forward; the ruler's head stays in total black shadow; {BACK}",
+ "u06c": f"slow push-in; the man in white stands straight and still, the torches flicker, the seated ruler in the shadow leans forward heavily; the ruler's head stays in total black shadow; {BACK}",
  "u06d": "very slow push-in; the shoulders rise with one deep steady breath, the tied hand closes into a firm fist, torchlight trembles on the cloth; no head turns and no face enters, the hand keeps five fingers",
  "u06e": f"the men throw bundles of wood and step back shielding themselves with their sleeves, the gigantic fire roars higher, sparks fill the sky; nobody is in the fire; {BACK}",
  "u06f": f"the adviser leans closer and jabs his hand toward the glow outside, the huge man in the cloak stiffens, torches flicker; {BACK}",
@@ -102,5 +103,21 @@ g.RULES = g.RULES.replace("qisar/", "lahza1/").replace(
     "أو شخص ظاهر في وسط دائرة u05a، أو رجل تمسه النار أو تلسعه الزنابير، أو سهم ينطلق في u02، أو سيف يهوي على أحد في u07، "
     "أو حيوان بقوائم زائدة أو يسقط أو يتألم، أو حركة ضعيفة تكاد الصورة معها تثبت،")
 
+# صور طُلب من كوديكس إعادتها: تُحرَّك آخراً، ولا يبدأ جروك بأي منها قبل وصول بديلها (المالك طلب الأمر 2026-12-26 قبل وصولها)
+REDO = ["u01b", "u01f", "u01h", "u03a", "u05a", "u06a", "u06c", "u06i", "u07d", "u07k"]
+
+
+def late(media):
+    p = Path(media) / "grok_job.json"
+    job = json.loads(p.read_text(encoding="utf-8"))
+    job["items"].sort(key=lambda i: Path(i["clip"]).stem in REDO)
+    job["rules"] = job["rules"].replace("كل الصور جاهزة ومقبولة في raw/.", (
+        "الصور الستون الأولى في القائمة جاهزة ومقبولة في raw/، فابدأ بها. والعشر الأخيرة (" + "، ".join(REDO) + ") يعيد كوديكس صنعها الآن وستصل إلى raw/ على main: "
+        "اسحب main بعد كل دفعة، وحرّك كل واحدة منها حين يظهر ملفها. إن فرغت من الستين ولم تصل، فانتظر وأعد السحب كل دقيقتين حتى نصف ساعة. "
+        "⛔ لا تصنع صورة غائبة بنفسك، ولا تستخرجها من تاريخ المستودع. وإن بقي منها شيء فاترك status على pending واكتبه في التقرير."))
+    p.write_text(json.dumps(job, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     g.main(*sys.argv[1:3])
+    late(sys.argv[1])
