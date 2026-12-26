@@ -1,6 +1,6 @@
 {
  "slug": "lahza1",
- "attempt": 2,
+ "attempt": 3,
  "variants": {
   "ta": [
    {
@@ -1299,6 +1299,82 @@
     "id": "u07_17b",
     "voice": "Fenrir",
     "text": "قَدْ جِئْتُكُمْ مِنْ عِنْدِ خَيْرِ النَّاسْ!",
+    "director": "# AUDIO PROFILE: a rough desert warrior: threatening and arrogant with the sword; pleading when he loses it; amazed and honest at the very end.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
+   }
+  ],
+  "tc": [
+   {
+    "id": "u01_12c",
+    "voice": "Algenib",
+    "text": "فَثَمَّرْتُ أَجْرَهُ، حَتَّى كَثُرَتْ مِنْهُ الأَمْوَالْ!",
+    "director": "# AUDIO PROFILE: an honest employer praying, steady and hopeful.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u02_2c",
+    "voice": "Charon",
+    "text": "مَنْ هَذَا الَّذِي تَحْرُسُهُ الزَّنَابِيرْ؟",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voice (Charon).\n## THE SCENE: a very short vertical video that teaches one authentic benefit to someone scrolling on a phone.\n### DIRECTOR'S NOTES\nStyle: direct, warm and sincere, as if telling one friend something precious; keep the momentum. Full voice, never whispered, never shouted, never chanted.\nPace: brisk and natural, no long pauses, start speaking at once.\nLanguage: clear classical Arabic (fusha), every letter and case ending exactly as voweled, sentence endings silent as in normal pausing.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u05_8c",
+    "voice": "Charon",
+    "text": "الحُدَيَّا: طَائِرٌ جَارِحٌ! اقْتَرَبَ مِنْ رُءُوسِهِمْ! فَمَاذَا يَحْمِلْ؟",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voice (Charon).\n## THE SCENE: a very short vertical video that teaches one authentic benefit to someone scrolling on a phone.\n### DIRECTOR'S NOTES\nStyle: direct, warm and sincere, as if telling one friend something precious; keep the momentum. Full voice, never whispered, never shouted, never chanted.\nPace: brisk and natural, no long pauses, start speaking at once.\nLanguage: clear classical Arabic (fusha), every letter and case ending exactly as voweled, sentence endings silent as in normal pausing.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u05_12c",
+    "voice": "Charon",
+    "text": "فَجَاءَتْ إِلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَأَسْلَمَتْ! وَكَانَتْ تَقُولُ:",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voice (Charon).\n## THE SCENE: a very short vertical video that teaches one authentic benefit to someone scrolling on a phone.\n### DIRECTOR'S NOTES\nStyle: direct, warm and sincere, as if telling one friend something precious; keep the momentum. Full voice, never whispered, never shouted, never chanted.\nPace: brisk and natural, no long pauses, start speaking at once.\nLanguage: clear classical Arabic (fusha), every letter and case ending exactly as voweled, sentence endings silent as in normal pausing.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u06_14c",
+    "voice": "Algenib",
+    "text": "نَشَدْتُكَ بِاللهِ، أَنْتَ هُوْ؟",
+    "director": "# AUDIO PROFILE: a mighty deep-voiced man, searching and intense; at the end overwhelmed with tears of joy.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u07_12c",
+    "voice": "Fenrir",
+    "text": "كُنْ كَخَيْرِ آخِذْ!",
+    "director": "# AUDIO PROFILE: a rough desert warrior: threatening and arrogant with the sword; pleading when he loses it; amazed and honest at the very end.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
+   }
+  ],
+  "td": [
+   {
+    "id": "u01_12d",
+    "voice": "Algenib",
+    "text": "فَثَمَّرْتُ أَجْرَهُ، حَتَّى كَثُرَتْ مِنْهُ الأَمْوَالْ!",
+    "director": "# AUDIO PROFILE: an honest employer praying, steady and hopeful.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u02_2d",
+    "voice": "Charon",
+    "text": "مَنْ هَذَا الَّذِي تَحْرُسُهُ الزَّنَابِيرْ؟",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voice (Charon).\n## THE SCENE: a very short vertical video that teaches one authentic benefit to someone scrolling on a phone.\n### DIRECTOR'S NOTES\nStyle: direct, warm and sincere, as if telling one friend something precious; keep the momentum. Full voice, never whispered, never shouted, never chanted.\nPace: brisk and natural, no long pauses, start speaking at once.\nLanguage: clear classical Arabic (fusha), every letter and case ending exactly as voweled, sentence endings silent as in normal pausing.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u05_8d",
+    "voice": "Charon",
+    "text": "الحُدَيَّا: طَائِرٌ جَارِحٌ! اقْتَرَبَ مِنْ رُءُوسِهِمْ! فَمَاذَا يَحْمِلْ؟",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voice (Charon).\n## THE SCENE: a very short vertical video that teaches one authentic benefit to someone scrolling on a phone.\n### DIRECTOR'S NOTES\nStyle: direct, warm and sincere, as if telling one friend something precious; keep the momentum. Full voice, never whispered, never shouted, never chanted.\nPace: brisk and natural, no long pauses, start speaking at once.\nLanguage: clear classical Arabic (fusha), every letter and case ending exactly as voweled, sentence endings silent as in normal pausing.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u05_12d",
+    "voice": "Charon",
+    "text": "فَجَاءَتْ إِلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَأَسْلَمَتْ! وَكَانَتْ تَقُولُ:",
+    "director": "# AUDIO PROFILE: an Arabic storyteller with a warm, clear male voice (Charon).\n## THE SCENE: a very short vertical video that teaches one authentic benefit to someone scrolling on a phone.\n### DIRECTOR'S NOTES\nStyle: direct, warm and sincere, as if telling one friend something precious; keep the momentum. Full voice, never whispered, never shouted, never chanted.\nPace: brisk and natural, no long pauses, start speaking at once.\nLanguage: clear classical Arabic (fusha), every letter and case ending exactly as voweled, sentence endings silent as in normal pausing.\nRead ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u06_14d",
+    "voice": "Algenib",
+    "text": "نَشَدْتُكَ بِاللهِ، أَنْتَ هُوْ؟",
+    "director": "# AUDIO PROFILE: a mighty deep-voiced man, searching and intense; at the end overwhelmed with tears of joy.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
+   },
+   {
+    "id": "u07_12d",
+    "voice": "Fenrir",
+    "text": "كُنْ كَخَيْرِ آخِذْ!",
     "director": "# AUDIO PROFILE: a rough desert warrior: threatening and arrogant with the sword; pleading when he loses it; amazed and honest at the very end.\n## THE SCENE: one line of dialogue inside a gripping true story.\n### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\nLanguage: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud."
    }
   ]
