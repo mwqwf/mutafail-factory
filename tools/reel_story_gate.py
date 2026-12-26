@@ -10,6 +10,7 @@
     python3 tools/reel_story_gate.py ops/research/<slug>
 
 تعمل على كل ريل في reels.json فيه حقل story: hero وwants وquestion وanswer (كتلة الجواب) وshare (الجملة التي تُرسل للغير).
+والكتلة quoted كلام منقول بلفظه يقوله الراوي (كلام النبي ﷺ لا يُؤدّى صوته، وكلام امرأة): يُحسب من الحوار كما حسبته الدراسة.
 """
 from __future__ import annotations
 
@@ -43,7 +44,7 @@ def check(reel: dict, blocks: list[dict]) -> list[str]:
         return bad
     ids = [b["id"] for b in blocks]
     total = sum(map(count, blocks))
-    said = sum(count(b) for b in blocks if b.get("speaker"))
+    said = sum(count(b) for b in blocks if b.get("speaker") or b.get("quoted"))
     if said / total < DIALOGUE:
         bad.append(f"الحوار بلسان الشخصيات {said / total:.0%}، والأدنى {DIALOGUE:.0%}: دع أصحاب القصة يتكلمون من نص المصدر")
     if not WORDS[0] <= total <= WORDS[1]:
