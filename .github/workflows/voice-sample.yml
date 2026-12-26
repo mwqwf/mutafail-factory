@@ -15,7 +15,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 200     # الحصة المجانية تتعثر أحياناً، والعدّاء مجاني؛ ومهلة التوليد أدناه أقصر فيُحفظ ما وُلّد
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -42,9 +42,16 @@ jobs:
           SLUG=$(python3 -c "import json,sys,re;s=json.load(open(sys.argv[1]))['slug'];assert re.fullmatch(r'[a-z0-9-]+',s);print(s)" "$F")
           echo "SLUG=$SLUG" >> "$GITHUB_ENV"
           mkdir -p out
-          for V in $(python3 -c "import json,sys;print(' '.join(json.load(open(sys.argv[1]))['variants']))" "$F"); do
+          export GEN_DEADLINE=$(( ($(date +%s) + 170*60) * 1000 ))
+          gh release view "$SLUG-voice" >/dev/null 2>&1 || gh release create "$SLUG-voice" --draft --title "$SLUG — عيّنة الصوت" --notes "قارن بالأذن ثم اختر"
+          VS=$(python3 -c "import json,sys;print(' '.join(json.load(open(sys.argv[1]))['variants']))" "$F")
+          for V in $VS; do
             mkdir -p "p_$V"
             python3 -c "import json,sys;d=json.load(open(sys.argv[1]));json.dump(d['variants'][sys.argv[2]],open(sys.argv[3],'w'),ensure_ascii=False)" "$F" "$V" "p_$V/blocks.json"
+          done
+          # ما وُلّد في شوط سابق لا يُعاد ما دام نص الكتلة وصوتها كما هما
+          if gh release download "$SLUG-voice" -p parts.tar -D /tmp --clobber 2>/dev/null; then python3 tools/voice_parts.py restore /tmp/parts.tar p_*; fi
+          for V in $VS; do
             for i in 1 2 3; do VOICE_SAMPLE=1 node tools/gen25.js "p_$V" 4 --keys /tmp/keys.json --model gemini-3.8-flash-tts || true; done
             : > "p_$V/list.txt"
             for id in $(python3 -c "import json,sys;print(' '.join(b['id'] for b in json.load(open(sys.argv[1]))))" "p_$V/blocks.json"); do
@@ -59,10 +66,11 @@ jobs:
             D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$SLUG-voice-$V.mp3")
             R=$(python3 -c "t,d=float('$T'),float('$D');print(f'{min(d/t,2.0):.3f}' if t and d/t>1.08 else '')")
             [ -z "$R" ] || ffmpeg -loglevel error -y -i "out/$SLUG-voice-$V.mp3" -af "atempo=$R" -b:a 128k "out/$SLUG-voice-$V-fast.mp3"
+            gh release upload "$SLUG-voice" out/*.mp3 out/durations.txt --clobber    # كل نسخة تُسلَّم فور تمامها
           done
           ls -la out
-      - name: إصدار مسوّدة
-        if: env.SLUG != ''
+      - name: حفظ ما وُلّد
+        if: always() && env.SLUG != ''
         run: |
-          gh release view "$SLUG-voice" >/dev/null 2>&1 || gh release create "$SLUG-voice" --draft --title "$SLUG — عيّنة الصوت" --notes "قارن بالأذن ثم اختر"
-          gh release upload "$SLUG-voice" out/*.mp3 out/durations.txt --clobber
+          python3 tools/voice_parts.py save /tmp/parts.tar p_*
+          gh release upload "$SLUG-voice" /tmp/parts.tar --clobber

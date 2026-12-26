@@ -2632,6 +2632,34 @@
    "file": "horsesnort_4.ogg",
    "start": 0,
    "dur": 11.9
+  },
+  {
+   "id": 588533,
+   "category": "bees",
+   "file": "bees_1.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 553728,
+   "category": "bees",
+   "file": "bees_2.ogg",
+   "start": 0,
+   "dur": 30.0
+  },
+  {
+   "id": 400393,
+   "category": "bees",
+   "file": "bees_3.ogg",
+   "start": 0,
+   "dur": 13.9
+  },
+  {
+   "id": 400169,
+   "category": "bees",
+   "file": "bees_4.ogg",
+   "start": 0,
+   "dur": 30.0
   }
  ]
 }

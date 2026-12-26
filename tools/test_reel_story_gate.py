@@ -31,6 +31,10 @@ class StoryGate(unittest.TestCase):
     def test_little_dialogue(self):
         self.assertIn("الحوار", self.bad(lambda b: [x.pop("speaker", None) for x in b[3:]]))
 
+    def test_quoted_by_narrator_counts(self):
+        """كلام منقول يقوله الراوي (كلام النبي ﷺ أو امرأة) حوار، وإن لم يكن بصوت مستقل."""
+        self.assertEqual(self.bad(lambda b: [x.update(quoted=bool(x.pop("speaker", None))) for x in b]), "")
+
     def test_openings_and_begging(self):
         self.assertIn("ابدأ من داخل الحدث", self.bad(lambda b: b[0].update(text="هَلْ تَعْلَمُ أن رجلاً نجا؟")))
         self.assertIn("لا طلب تفاعل", self.bad(lambda b: b[4].update(text="اِشْتَرِكْ " * 10)))

@@ -1274,24 +1274,29 @@
    "max_s": 30,
    "want": 8,
    "sound": "عدو_خيل"
+  },
+  "bees": {
+   "q": [
+    "bee swarm buzzing",
+    "wasps nest buzzing",
+    "hornets swarm",
+    "beehive buzzing close"
+   ],
+   "expect": [
+    "Bee, wasp, etc.",
+    "Buzz",
+    "Insect"
+   ],
+   "min_s": 5,
+   "max_s": 90,
+   "want": 4,
+   "sound": "أزيز_سرب"
   }
  },
  "first": [
-  "wind",
-  "desert",
-  "softwind",
-  "crowd",
-  "camels",
-  "horsesnort",
-  "gallopclean"
+  "bees"
  ],
  "only": [
-  "wind",
-  "desert",
-  "softwind",
-  "crowd",
-  "camels",
-  "horsesnort",
-  "gallopclean"
+  "bees"
  ]
 }
