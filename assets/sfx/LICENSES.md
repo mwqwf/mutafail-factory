@@ -428,3 +428,7 @@
 | desert_1.ogg | desert | 21.6 | S41-20 Gusty desert wind.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675710/ | CC0 1.0 Universal (Public Domain Dedication) |
 | camels_4.ogg | camels | 1.1 | Camelids - Dromedary; Single; Close Perspective | TheKingOfGeeks360 | https://freesound.org/people/TheKingOfGeeks360/sounds/801959/ | CC0 1.0 Universal (Public Domain Dedication) |
 | horsesnort_4.ogg | horsesnort | 11.9 | ezel gesnuif.aif | eliasheuninck | https://freesound.org/people/eliasheuninck/sounds/25518/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bees_1.ogg | bees | 30.0 | Bee recorded individually / Johanna | felix.blume | https://freesound.org/people/felix.blume/sounds/588533/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bees_2.ogg | bees | 30.0 | Swarm of bees | Globofonia | https://freesound.org/people/Globofonia/sounds/553728/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bees_3.ogg | bees | 13.9 | 20170823: MS Stereo: Aspen tree bees 2 | chromakei | https://freesound.org/people/chromakei/sounds/400393/ | CC0 1.0 Universal (Public Domain Dedication) |
+| bees_4.ogg | bees | 30.0 | 20170821 MS-stereo: Aspen tree bee swarm | chromakei | https://freesound.org/people/chromakei/sounds/400169/ | CC0 1.0 Universal (Public Domain Dedication) |
