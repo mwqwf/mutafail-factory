@@ -15,10 +15,13 @@ jobs:
   archive:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      slug: ${{ steps.up.outputs.slug }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - name: فكّ الختم والرفع إلى إصدار المسوّدة ثم قراءته
+        id: up
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CONTENT_PRIVATE_KEY: ${{ secrets.CONTENT_PRIVATE_KEY }}
@@ -52,3 +55,12 @@ jobs:
           print("✅ رُفع وطُوبق:", len(labels), "ملفاً")
           sys.exit("⛔ ناقص أو مختلف الحجم: " + "، ".join(bad) if bad else 0)
           PY
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+  # facebook_kit.py --verify لا يعطي الرابط قبل نجاح هذا الفحص
+  speech:
+    needs: archive
+    if: needs.archive.outputs.slug != ''
+    uses: ./.github/workflows/speech-check.yml
+    with:
+      slug: ${{ needs.archive.outputs.slug }}
+    secrets: inherit

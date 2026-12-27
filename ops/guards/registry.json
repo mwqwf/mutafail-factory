@@ -592,6 +592,23 @@
     ]
    ],
    "phase": "early"
+  },
+  {
+   "name": "spoken_language_guard",
+   "stage": "لا كلام غير عربي في صوت الريل النهائي نفسه، ولا يُعطى رابط أرشيف فيسبوك قبل اجتيازه (المالك 2026-12-27: سُمع توجيه إنجليزي في ريل منشور)",
+   "callers": [
+    [
+     "tools/facebook_kit.py",
+     "spoken_language_guard.unheard("
+    ],
+    [
+     ".github/workflows/speech-check.yml",
+     "tools/spoken_language_guard.py"
+    ]
+   ],
+   "phase": "late",
+   "needs": "تقرير speech_<الملف>.json في مسودة <slug>-voice ببصمة الفيديو الحالية، بلا نافذة غير عربية ولا لفظ لاتيني، واختبار ذاتي ناجح",
+   "earliest": "الكتل تُفحص بعد توليد الصوت مباشرة في tools/listen.js (أي كلام زائد أو إنجليزي) وtools/style_leak.py، والملف النهائي فور أرشفته"
   }
  ],
  "pending": [

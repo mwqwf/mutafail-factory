@@ -404,6 +404,114 @@
    ]
   ]
  },
+ "bees_1.ogg": {
+  "expected": 0.95,
+  "female": 0.01,
+  "music": 0.03,
+  "top": [
+   [
+    "Insect",
+    0.95
+   ],
+   [
+    "Fly, housefly",
+    0.91
+   ],
+   [
+    "Mosquito",
+    0.9
+   ],
+   [
+    "Bee, wasp, etc.",
+    0.49
+   ],
+   [
+    "Animal",
+    0.28
+   ]
+  ]
+ },
+ "bees_2.ogg": {
+  "expected": 0.74,
+  "female": 0.0,
+  "music": 0.07,
+  "top": [
+   [
+    "Bee, wasp, etc.",
+    0.74
+   ],
+   [
+    "Insect",
+    0.73
+   ],
+   [
+    "Fly, housefly",
+    0.53
+   ],
+   [
+    "Vehicle",
+    0.16
+   ],
+   [
+    "Cricket",
+    0.08
+   ]
+  ]
+ },
+ "bees_3.ogg": {
+  "expected": 0.75,
+  "female": 0.0,
+  "music": 0.03,
+  "top": [
+   [
+    "Bee, wasp, etc.",
+    0.75
+   ],
+   [
+    "Insect",
+    0.69
+   ],
+   [
+    "Fly, housefly",
+    0.54
+   ],
+   [
+    "Vehicle",
+    0.17
+   ],
+   [
+    "Train",
+    0.16
+   ]
+  ]
+ },
+ "bees_4.ogg": {
+  "expected": 0.74,
+  "female": 0.0,
+  "music": 0.09,
+  "top": [
+   [
+    "Bee, wasp, etc.",
+    0.74
+   ],
+   [
+    "Insect",
+    0.69
+   ],
+   [
+    "Fly, housefly",
+    0.58
+   ],
+   [
+    "Vehicle",
+    0.26
+   ],
+   [
+    "Rain",
+    0.15
+   ]
+  ]
+ },
  "bigfire_1.ogg": {
   "expected": 0.19,
   "female": 0.0,
