@@ -25,7 +25,8 @@ from pathlib import Path
 
 RATE = 16000
 WINDOW, HOP = 2.5, 1.25          # أربع ثوانٍ فوّتت «AUDIO PROFILE…» في ثانيتين ونصف من ريل الضيف (2026-12-27)
-FOREIGN_PROB = 0.6
+FOREIGN_PROB = {"en": 0.6}         # التوجيه إنجليزي، والتسريبات المقيسة بين 0.83 و0.96
+OTHER_PROB = 0.9                   # لغة أخرى: وقفة بين جملتين عربيتين قُرئت يابانية بـ0.64 (سهم حذيفة 2026-12-27)
 LATIN = re.compile(r"[A-Za-z]{3,}")
 CONTROL = "Read this line quickly, with a warm and energetic voice"
 GEMINI = "gemini-3.5-flash"
@@ -37,7 +38,8 @@ PROMPT = """فرّغ كل كلام بشري في هذا الصوت حرفياً 
 
 def foreign_windows(probs):
     """probs: [(بداية النافذة، اللغة، الاحتمال)] ⇒ النوافذ التي غلب عليها كلام غير عربي."""
-    return [{"at": t, "lang": lang, "p": round(p, 2)} for t, lang, p in probs if lang != "ar" and p >= FOREIGN_PROB]
+    return [{"at": t, "lang": lang, "p": round(p, 2)} for t, lang, p in probs 
+            if lang != "ar" and p >= FOREIGN_PROB.get(lang, OTHER_PROB)]
 
 
 def latin_segments(segments):

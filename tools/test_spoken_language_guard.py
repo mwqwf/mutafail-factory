@@ -5,8 +5,8 @@ import spoken_language_guard as sl
 
 class SpokenLanguage(unittest.TestCase):
     def test_window_needs_confident_foreign_language(self):
-        got = sl.foreign_windows([(0, "ar", 0.99), (2, "en", 0.95), (4, "en", 0.3), (6, "ar", 0.4)])
-        self.assertEqual([w["at"] for w in got], [2])
+        got = sl.foreign_windows([(0, "ar", 0.99), (2, "en", 0.95), (4, "en", 0.3), (6, "ar", 0.4), (8, "ja", 0.64), (10, "fr", 0.95)])
+        self.assertEqual([w["at"] for w in got], [2, 10])
 
     def test_latin_words_in_transcript(self):
         got = sl.latin_segments([(0, "سقطت الصخرة"), (3.21, " Say quickly"), (5, "لا! ok")])
