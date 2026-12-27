@@ -30,6 +30,7 @@ LATIN = re.compile(r"[A-Za-z]{3,}")
 CONTROL = "Read this line quickly, with a warm and energetic voice"
 GEMINI = "gemini-3.5-flash"
 ROUNDS, ROUND_WAIT = 4, 40
+EAR_SECONDS = 240                 # سقف محاولات جيميناي للملف: مهل متتالية أطالت شوطاً فوق ٢٥ دقيقة (2026-12-27)
 PROMPT = """فرّغ كل كلام بشري في هذا الصوت حرفياً من أوله إلى آخره. اكتب العربي بالعربية، وأي كلمة إنجليزية أو أجنبية بحروفها اللاتينية كما نُطقت، ولا تترجم شيئاً ولا تحذفه، ولو كانت كلمة واحدة أو همساً خافتاً تحت غيره.
 أجب بـJSON وحده: {"text":"<التفريغ>","foreign":[{"at":<الثانية>,"words":"<الكلام غير العربي>"}]}"""
 
@@ -72,14 +73,17 @@ def gemini_ear(path, keys):
     body = json.dumps({"contents": [{"parts": [{"text": PROMPT}, {"inlineData": {"mimeType": "audio/mp3", "data": audio}}]}],
                        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}).encode()
     why = "لا مفاتيح"
+    until = time.time() + EAR_SECONDS
     for n, key in enumerate(keys * ROUNDS):
+        if time.time() > until:
+            break
         if n and n % len(keys) == 0:            # مرّت المفاتيح كلها: زحام عابر أو حد الدقيقة
             time.sleep(ROUND_WAIT)
         req = urllib.request.Request(
             "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % GEMINI, body,
             {"content-type": "application/json", "x-goog-api-key": key})
         try:
-            reply = json.load(urllib.request.urlopen(req, timeout=120))
+            reply = json.load(urllib.request.urlopen(req, timeout=60))
             got = json.loads("".join(p.get("text", "") for p in reply["candidates"][0]["content"]["parts"]))
             foreign = list(got.get("foreign") or [])
             if not foreign and LATIN.search(got["text"]):
