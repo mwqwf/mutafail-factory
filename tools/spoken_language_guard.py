@@ -7,11 +7,12 @@
   ٢) جيميناي (إن وُجدت المفاتيح): تفريغ حرفي يُبقي غير العربي بحروفه.
 ومعهما اختبار ذاتي: جملة إنجليزية تُدس في نسخة من الملف الأول، فإن لم تُمسك فالفحص نفسه باطل.
 
-الاستعمال: python3 tools/spoken_language.py OUT.json FILE... [--keys keys.json]
+الاستعمال: python3 tools/spoken_language_guard.py OUT.json FILE... [--keys keys.json]
 الخروج: 0 سليم، 1 كلام غير عربي، 2 فحص ناقص أو اختبار ذاتي ساقط. ولا يُطبع التفريغ (المستودع عام).
 """
 import argparse
 import base64
+import hashlib
 import json
 import re
 import subprocess
@@ -28,6 +29,7 @@ FOREIGN_PROB = 0.6
 LATIN = re.compile(r"[A-Za-z]{3,}")
 CONTROL = "Read this line quickly, with a warm and energetic voice"
 GEMINI = "gemini-3.5-flash"
+ROUNDS, ROUND_WAIT = 4, 40
 PROMPT = """فرّغ كل كلام بشري في هذا الصوت حرفياً من أوله إلى آخره. اكتب العربي بالعربية، وأي كلمة إنجليزية أو أجنبية بحروفها اللاتينية كما نُطقت، ولا تترجم شيئاً ولا تحذفه، ولو كانت كلمة واحدة أو همساً خافتاً تحت غيره.
 أجب بـJSON وحده: {"text":"<التفريغ>","foreign":[{"at":<الثانية>,"words":"<الكلام غير العربي>"}]}"""
 
@@ -70,7 +72,9 @@ def gemini_ear(path, keys):
     body = json.dumps({"contents": [{"parts": [{"text": PROMPT}, {"inlineData": {"mimeType": "audio/mp3", "data": audio}}]}],
                        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}).encode()
     why = "لا مفاتيح"
-    for key in keys:
+    for n, key in enumerate(keys * ROUNDS):
+        if n and n % len(keys) == 0:            # مرّت المفاتيح كلها: زحام عابر أو حد الدقيقة
+            time.sleep(ROUND_WAIT)
         req = urllib.request.Request(
             "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % GEMINI, body,
             {"content-type": "application/json", "x-goog-api-key": key})
@@ -105,6 +109,12 @@ def found(result):
     return w["windows"] + w["latin"] + (g.get("foreign") or [])
 
 
+def unheard(assets, reports):
+    """assets: ملفات الإصدار {الاسم: بصمته} · reports: تقارير هذا الحارس ⇒ الفيديوهات التي لم يجتز صوتها الفحص بنسختها الحالية."""
+    passed = {r["sha256"] for rep in reports for r in rep["files"].values() if r.get("ok")}
+    return sorted(n for n, digest in assets.items() if n.endswith(".mp4") and digest.removeprefix("sha256:") not in passed)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -135,6 +145,8 @@ def main():
     for f in a.files:
         r = report["files"][Path(f).name] = listen(f)
         hits = found(r)
+        r["sha256"] = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+        r["ok"] = not hits and report["control"]["whisper"]
         bad += bool(hits)
         print("%s %s: %s%s" % ("⛔" if hits else "✅", Path(f).name,
                                "كلام غير عربي عند %s" % sorted({h["at"] for h in hits if h.get("at") is not None}) if hits

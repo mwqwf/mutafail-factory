@@ -20,6 +20,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import spoken_language_guard
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "mwqwf/mutafail-factory"
 NAME = re.compile(r"[a-z]+(-[a-z0-9]+)*")
@@ -103,7 +105,15 @@ def verify(project: Path) -> None:
     have = {a["name"] for a in rel["assets"]}
     if have != want:
         raise SystemExit(f"⛔ الأرشيف لا يطابق. ناقص: {sorted(want - have)} · زائد: {sorted(have - want)}")
-    print(f"✅ {len(have)} ملفات في الأرشيف\n{rel['html_url']}")
+    # المالك 2026-12-27: سُمع توجيه إنجليزي في ريل منشور، فلا يُسلَّم رابط قبل أن يجتاز صوت كل ملف فيه
+    voice = next((r for r in rels if r["tag_name"] == f"{slug}-voice"), {"assets": []})
+    reports = [json.loads(sp.run(["gh", "api", "-H", "Accept: application/octet-stream", f"repos/{REPO}/releases/assets/{a['id']}"],
+                                 check=True, capture_output=True, text=True).stdout)
+               for a in voice["assets"] if a["name"].startswith("speech_")]
+    bad = spoken_language_guard.unheard({a["name"]: a.get("digest") or "" for a in rel["assets"]}, reports)
+    if bad:
+        raise SystemExit(f"⛔ لم يجتز صوتها فحص اللغة المنطوقة (speech-check.yml) أو لم يُفحص بعد: {bad}")
+    print(f"✅ {len(have)} ملفات في الأرشيف، ولا كلام غير عربي في صوتها\n{rel['html_url']}")
 
 
 def main(argv: list[str]) -> None:
