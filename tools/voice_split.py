@@ -3,6 +3,7 @@
 
 الاستعمال: python3 tools/voice_split.py SPEC.json DIR OUT      # OUT/audio/<كتلة>.wav وOUT/blocks.json
 SPEC: {"slug", "voice": "<ملف ops/voice>", "cuts": {"كتلة": [بداية, نهاية]}}؛ القص بالثواني داخل الكتلة.
+وحقل "drawn" الاختياري: كتل ممدودة عمداً (نداء بعيد)، تُعفى من حد السرعة وحدها.
 درس 2026-12-23: النموذج 3.8 أعاد قراءة الكتل القصيرة مرتين وأكثر في 18 كتلة من 41 (كتلة خمس كلمات صارت 44 ثانية)، فسرعة
 دون 5 أحرف في الثانية علامة تكرار، وتُرفض الكتلة هنا إن بقيت كذلك بعد القص.
 """
@@ -37,7 +38,7 @@ def main(spec, src, out):
         pos[var] = at + dur + PAD
         sp.run(["ffmpeg", "-v", "error", "-y", "-i", str(src / f"{spec['slug']}-voice-{var}.mp3"), "-ss", f"{at + s:.3f}", "-t", f"{e - s:.3f}",
                 "-ar", "24000", "-ac", "1", str(out / "audio" / f"{bid}.wav")], check=True)
-        if letters(texts[bid]) / (e - s) < MIN_RATE:
+        if bid not in spec.get("drawn", []) and letters(texts[bid]) / (e - s) < MIN_RATE:
             slow.append(f"{bid} ({letters(texts[bid]) / (e - s):.1f} حرف/ث)")
         blocks.append(dict(id=bid, text=texts[bid], voice="Charon"))
     (out / "blocks.json").write_text(json.dumps(blocks, ensure_ascii=False), encoding="utf-8")

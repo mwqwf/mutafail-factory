@@ -8,6 +8,7 @@
 ⛔ حصّة يوتيوب: للبحث حصّةٌ مستقلّة منذ 2026-06-01 (مئة بحثٍ في اليوم)، وقراءة نتائجه وحدةٌ من الحصّة العامّة.
    يُحسب المسموح من دفتر الحصص (tools/quota.py) مع حجز ما يحتاجه نشر فيلم من الحصّة العامّة، ويُسجَّل كلّ إنفاق.
 الاستعمال: python tools/topic_demand.py <out.json>   (يحتاج YT_OAUTH_JSON)
+الحقل «قصير»: true في topics.json يقصر البحث على المقاطع القصيرة ويزيد النتائج (طلب المالك 2026-12-25)، و«lang» للموضوع لغته.
 ⛔ التقرير إلى الإصدار المسوّد الخاصّ channel-stats، لا إلى المستودع العامّ."""
 from __future__ import annotations
 
@@ -61,6 +62,7 @@ def main(out: str) -> None:
     spec = json.load(io.open(os.path.join('ops', 'stats', 'topics.json'), encoding='utf-8'))
     since = spec.get('منذ', '2025-01-01') + 'T00:00:00Z'
     topics = spec['الموضوعات']
+    shorts = spec.get('قصير') is True      # المقاطع القصيرة وحدها (دون 4 دقائق عند يوتيوب)
     n = min(len(topics), allowance())
     rep = {'تاريخ': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC'), 'منذ': since[:10],
            'المسموح_بالحصّة': n, 'المطلوب': len(topics), 'الموضوعات': [], 'اقتراحات_عامة': {}}
@@ -71,7 +73,8 @@ def main(out: str) -> None:
         row = {'المعرّف': t['id'], 'الفئة': t.get('cat', ''), 'البحث': t['q']}
         try:
             r = yt.search().list(part='id', q=t['q'], type='video', order='viewCount', publishedAfter=since,
-                                 relevanceLanguage='ar', maxResults=25).execute()
+                                 relevanceLanguage=t.get('lang', 'ar'), maxResults=50 if shorts else 25,
+                                 **({'videoDuration': 'short'} if shorts else {})).execute()
             quota.spend('search', t['q'][:40])
             ids = [x['id']['videoId'] for x in r.get('items', []) if x.get('id', {}).get('videoId')]
             vs = yt.videos().list(part='snippet,statistics,contentDetails', id=','.join(ids)).execute().get('items', []) if ids else []
@@ -91,7 +94,7 @@ def main(out: str) -> None:
                         'فوق_مليون': sum(v['المشاهدات'] >= 1_000_000 for v in vids),
                         'الطويل': len(longs), 'وسيط_الطويل': int(statistics.median([v['المشاهدات'] for v in longs[:10]])) if longs else 0,
                         'يومياً_لأعلى_عشرة': int(statistics.median([v['المشاهدات'] / v['العمر_يوماً'] for v in vids[:10]])) if vids else 0,
-                        'القنوات': sorted({v['القناة'] for v in vids[:10]}), 'الأعلى': vids[:8],
+                        'القنوات': sorted({v['القناة'] for v in vids[:10]}), 'الأعلى': vids[:15 if shorts else 8],
                         'اقتراحات': suggest(t['q'])})
         except Exception as e:
             row['خطأ'] = str(e)[:200]

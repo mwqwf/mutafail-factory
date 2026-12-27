@@ -33,7 +33,7 @@ HARAKAT = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭـ]")
 SERIES = re.compile(
     r"(الحلقه\s*(الاولي|الثانيه|الثالثه|الرابعه|الخامسه|السادسه|السابعه|الثامنه|التاسعه|العاشره|التاليه|القادمه|"
     r"المقبله|السابقه|الماضيه|الاخيره)|حلقه\s*(تاليه|قادمه|جديده)|من\s+\S+\s+حلقات|حلقات\s+السلسله|"
-    r"في\s+السلسله|السلسله\s+(القادمه|التاليه)|يتبع|الجزء\s*(الثاني|التالي|القادم|المقبل)|الجواب\s+في\s+الف[يل]لم|"
+    r"في\s+السلسله|السلسله\s+(القادمه|التاليه)|(?<!من\s)\bيتبع\b|الجزء\s*(الثاني|التالي|القادم|المقبل)|الجواب\s+في\s+الف[يل]لم|"
     r"تابع(وا)?\s+(الفيديو|الفيلم|الفلم|القصه|الحلقه)|ترقبوا|انتظروا)"
 )
 OPEN_END = ("؟", "?", "…", "...")
@@ -119,8 +119,8 @@ def project_key(root: Path) -> str:
     root = Path(root).resolve()
     try:
         return root.relative_to(RESEARCH.resolve()).as_posix()
-    except ValueError:
-        return root.name
+    except ValueError:                               # حمولة الرفع مفضوضة في proj: اسمها في publish.json، وإلا قورن الريل بنفسه
+        return (_load(root / "publish.json") or {}).get("slug") or root.name
 
 
 def corpus(root: Path, channel: str | None) -> list[dict]:

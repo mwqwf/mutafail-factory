@@ -22,12 +22,14 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
-import facebook_logo  # noqa: E402
+import facebook_logo
+import reel_sfx  # noqa: E402
 import kb3d  # noqa: E402
 
 ROOT = HERE.parent
 W, H, FPS, SR = 1080, 1920, 25, 48000
 LONG_STILL = 5.5                            # فوقها تُقسم الصورة الثابتة لقطتين
+MINUTE = 61.0                                # أدنى مدة للريل القصصي
 GAP, TAIL = 0.14, 0.55                      # سكتة بين الكتل، وذيل قصير بلا بطاقة ختام
 LOGO = (60, 150, 128)                       # أعلى اليسار، خارج أزرار المنصّتين
 TEXT_Y, TEXT_W = 1330, 900                  # فوق وصف المنصّة وأزرارها
@@ -38,8 +40,8 @@ HIKAYAT = ROOT / "ops/branding/2026-11-27-v2/hikayat/hikayat_youtube_icon_800x80
 HARAKAT = re.compile(r"[\u064b-\u065f\u0670\u0640]")
 # كلمات يلتبس معناها بلا فتحتها («دَين» و«دِين»، «مَلَك» و«مَلِك»)؛ \ue000 موضع الفتحة الباقية
 AMBIGUOUS = {"دَيْن": "د\ue000ين", "مَلَك": "م\ue000ل\ue000ك"}
-# شدّة يتغير المعنى بحذفها: «أذّن» و«أذِن»، و«صلِّ» و«صل»؛ \ue001 موضع الشدّة الباقية
-SHADDA = re.compile(r"(?<=ذ)[\u064e\u0650]?\u0651[\u064e\u0650]?(?=ن)|(?<=صَل)[\u064e\u0650]?\u0651[\u064e\u0650]?(?= )")
+# شدّة يتغير المعنى بحذفها: «أذّن» و«أذِن»، و«حدّث» و«حدث»، و«صلِّ» و«صل»؛ \ue001 موضع الشدّة الباقية
+SHADDA = re.compile(r"(?<=ذ)[\u064e\u0650]?\u0651[\u064e\u0650]?(?=ن)|(?<=حَد)[\u064e]?\u0651[\u064e]?(?=ثَ)|(?<=صَل)[\u064e\u0650]?\u0651[\u064e\u0650]?(?= )")
 SALAH = "صلى الله عليه وسلم"
 MOVES = ["dolly_in", "crane_up", "truck_r", "dolly_out", "truck_l", "push_tilt"]
 
@@ -85,24 +87,46 @@ def timeline(reel, blocks, work):
     for bid in reel["blocks"]:
         b = blocks[bid]
         a = level(trim(read_audio(work / "audio" / (bid + ".wav"))))
-        d = len(a) / SR
+        d, rest = len(a) / SR, GAP + b.get("breath", 0)     # breath: وقفة مقصودة بعد الذروة، تبقى فيها الصورة والمؤثر بلا كلام
         voice.append((t, a))
         weights = np.array([len(re.sub(r"\W", "", HARAKAT.sub("", c))) + 1 for c in b["caption"]], float)
         cuts = t + d * np.concatenate([[0], np.cumsum(weights) / weights.sum()])
         for i, c in enumerate(b["caption"]):
             end = cuts[i + 1] if i + 1 < len(b["caption"]) else t + d + GAP
-            caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"],
+            caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
                              text=c, lines=b["caption"] if b["dhikr"] else [bare(c)]))
+        edges = [t + (d + rest) * i / len(b["imgs"]) for i in range(len(b["imgs"]) + 1)]
+        if reel.get("story"):                               # القطع مع بداية العبارة لا في وسطها
+            for i in range(1, len(edges) - 1):
+                near = min(cuts[1:-1], key=lambda c: abs(c - edges[i]), default=edges[i])
+                if abs(near - edges[i]) <= 1.0 and near - edges[i - 1] > 0.8 and edges[i + 1] - near > 0.8:
+                    edges[i] = float(near)
         for i, im in enumerate(b["imgs"]):
-            s, e = t + (d + GAP) * i / len(b["imgs"]), t + (d + GAP) * (i + 1) / len(b["imgs"])
+            s, e = edges[i], edges[i + 1]
             if spans and spans[-1][0] == im:
                 spans[-1][2] = e
             else:
                 spans.append([im, s, e])
-        t += d + GAP
-    total = t - GAP + TAIL
+        t += d + rest
+    total = t - rest + TAIL
+    if reel.get("story") and total <= MINUTE:
+        raise SystemExit(f"⛔ {reel['id']}: مدته {total:.1f} ث. الريل القصصي يتجاوز الدقيقة (أرقام صفحة المالك 2026-12-25): أطِل الوقفات بعد الذروة بحقل breath، لا بالحشو")
     spans[-1][2] = caps[-1]["end"] = total
     return dict(id=reel["id"], total=round(total, 3), spans=[[i, round(s, 3), round(e, 3)] for i, s, e in spans], caps=caps), voice
+
+
+def prophet_errors(reel, tl, figures):
+    """«النبي ﷺ» مكتوباً فوق رجل ظاهر يوهم أن الظاهر هو. فلا يجتمعان على الشاشة إلا لمحة القطع."""
+    if figures is None:
+        return [f"{reel['id']}: figures.json غائب: اكتب فيه كل صورة يظهر فيها إنسان أو يده"] if reel.get("story") else []
+    out = []
+    for c in tl["caps"]:
+        if "ﷺ" in "".join(c["lines"]):
+            for im, s, e in tl["spans"]:
+                both = min(e, c["end"]) - max(s, c["start"])
+                if im in figures and both > 0.12:
+                    out.append(f"{reel['id']}: «{c['lines'][0]}» فوق إنسان ظاهر في {im} مدة {both:.1f} ث: ضع معها صورة بلا إنسان")
+    return out
 
 
 def font(path, size, weight=None):
@@ -121,6 +145,20 @@ def wrap(d, text, f, width):
                    key=lambda rows: max(map(size, rows)))
         if max(map(size, best)) <= width or n == len(words):
             return [" ".join(r) for r in best]
+
+
+def accent(d, rows, words, f, top, lh):
+    """يعيد رسم الكلمات المفتاحية بالذهبي فوق موضعها نفسه في السطر."""
+    key = lambda t: re.sub(r"[^\w\u064b-\u0652]", "", bare(t))  # noqa: E731
+    words = {key(w) for w in words}
+    wide = lambda t: d.textlength(t, font=f, direction="rtl", language="ar")  # noqa: E731
+    for k, r in enumerate(rows):
+        parts = r.split(" ")
+        for i, w in enumerate(parts):
+            if key(w) in words:
+                x = W / 2 + wide(r) / 2 - (wide(" ".join(parts[:i]) + " ") if i else 0)
+                d.text((x, top + lh * (k + 0.5)), w, font=f, fill=(255, 205, 60, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255),
+                       anchor="rm", direction="rtl", language="ar")
 
 
 def caption_png(cap, path):
@@ -150,6 +188,7 @@ def caption_png(cap, path):
             for k, r in enumerate(rows):
                 y = top + lh * (k + 0.5)
                 layer.text((W / 2, y), r, font=f, fill=(255, 255, 255, 255), stroke_width=st, stroke_fill=(0, 0, 0, 255), **kw)
+        accent(d, rows, cap.get("accent", []), f, top, lh)
         im = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)), im)
     im.save(path)
 
@@ -174,15 +213,33 @@ def still(work, im, n, k, out, close):
     kb3d.render(str(tmp), str(out), dur=n / FPS, size=(W, H), move=MOVES[k % len(MOVES)])
 
 
-def segment(work, im, dur, k, out, start=0.0):
+def slowdown(work, im, dur, start):
+    """معامل إبطاء مقطع أقصر من موضعه."""
+    have = facebook_logo.probe(str(work / "clips" / (im + ".mp4")))[2] - start
+    slow = max(1.0, dur / max(0.1, have - 0.05))
+    if slow > 1.35:
+        raise SystemExit("⛔ %s: المقطع %.1f ث أقصر من موضعه %.1f ث" % (im, have, dur))
+    return slow
+
+
+def shots(tl, work, starts):
+    """لكل ظهور: (بداية المقطع المستعملة، معامل الإبطاء)، أو None لصورة ثابتة. قائمة البدايات: بداية لكل ظهور فلا يتكرر مشهد بعينه."""
+    out = []
+    for k, (im, s, e) in enumerate(tl["spans"]):
+        start = starts.get(im, 0.0)
+        if isinstance(start, list):
+            start = start[min(sum(x[0] == im for x in tl["spans"][:k]), len(start) - 1)]
+        dur = round(e * FPS) / FPS - round(s * FPS) / FPS
+        out.append((start, slowdown(work, im, dur, start)) if (work / "clips" / (im + ".mp4")).exists() else None)
+    return out
+
+
+def segment(work, im, dur, k, out, shot=None):
     """يكتب مقطع الصورة ويعيد نوعه. الصورة الثابتة الطويلة لقطتان: واسعة ثم أقرب."""
     clip = work / "clips" / (im + ".mp4")
     n = round(dur * FPS)
-    if clip.exists():
-        have = facebook_logo.probe(str(clip))[2] - start
-        slow = max(1.0, dur / max(0.1, have - 0.05))
-        if slow > 1.35:
-            raise SystemExit("⛔ %s: المقطع %.1f ث أقصر من موضعه %.1f ث" % (im, have, dur))
+    if shot:
+        start, slow = shot
         run("ffmpeg", "-v", "error", "-y", "-ss", start, "-i", clip, "-vf",
             f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,"
             f"eq=gamma={lift(work, im):.3f}",
@@ -197,25 +254,12 @@ def segment(work, im, dur, k, out, start=0.0):
     return "still", [out, second]
 
 
-def mix(tl, voice, sfx, out):
+def mix(tl, voice, fx, out):
     n = int(tl["total"] * SR)
-    v, fx = np.zeros(n, np.float32), np.zeros(n, np.float32)
+    v = np.zeros(n, np.float32)
     for t, a in voice:
         i = int(t * SR); a = a[:n - i]; v[i:i + len(a)] += a
     v *= 0.12 / max(1e-6, np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)))
-    for im, s, e in tl["spans"]:
-        for c in sfx.get(im, []):
-            a = read_audio(SFX / c["file"])[int(c.get("skip", 0) * SR):]
-            i = int((s + c.get("at", 0)) * SR)
-            m = int(min(c.get("dur", 99), e - s - c.get("at", 0) + 0.25) * SR)
-            if c.get("loop"):
-                a = np.tile(a, m // max(1, len(a)) + 1)
-            a = a[:min(m, n - i)]
-            r = np.sqrt(np.mean(a ** 2)) + 1e-6
-            fade = min(len(a) // 3, int((0.2 if c.get("loop") else 0.04) * SR))
-            env = np.ones(len(a), np.float32)
-            env[:fade], env[len(a) - fade:] = np.linspace(0, 1, fade), np.linspace(1, 0, fade)
-            fx[i:i + len(a)] += a * env * (0.12 * 10 ** (c["db"] / 20) / r)
     raw = out.with_suffix(".raw.wav")
     p = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(raw)], stdin=sp.PIPE)
     p.communicate(np.clip(v + fx, -1, 1).tobytes())
@@ -236,26 +280,37 @@ def logo(which, path):
     im.putalpha(m.resize((d, d), Image.LANCZOS)); im.save(path)
 
 
-def build(reel, blocks, sfx, work, starts):
+def build(reel, blocks, sfx, work, starts, figures=None):
     tmp = work / "tmp" / reel["id"]; tmp.mkdir(parents=True, exist_ok=True)
     tl, voice = timeline(reel, blocks, work)
+    bad = prophet_errors(reel, tl, figures)
+    if bad:
+        raise SystemExit("⛔ إيهام تصوير النبي ﷺ:\n" + "\n".join(bad))
+    cuts = shots(tl, work, starts)
+    events, bad = reel_sfx.place(tl, voice, reel, blocks, sfx, cuts)      # قبل أي ترميز: ضربة بلا موضعها توقف هنا
+    if bad:
+        raise SystemExit("⛔ مؤثرات في غير موضعها:\n" + "\n".join(bad))
     names, kinds = [], []
     for k, (im, s, e) in enumerate(tl["spans"]):
         seg = tmp / f"s{k}.mp4"
         dur = round(e * FPS) / FPS - round(s * FPS) / FPS
-        kind, files = segment(work, im, dur, k, seg, starts.get(im, 0.0))
+        kind, files = segment(work, im, dur, k, seg, cuts[k])
         kinds.append((kind, dur)); names += [f"file '{f}'" for f in files]
     (tmp / "list.txt").write_text("\n".join(names))
     tl["motion_seconds"] = round(sum(d for _, d in kinds), 2)
     tl["clip_seconds"] = round(sum(d for k, d in kinds if k == "clip"), 2)
-    mix(tl, voice, sfx, tmp / "mix.wav")
+    mix(tl, voice, reel_sfx.track(events, tl["total"]), tmp / "mix.wav")
+    tl["sfx"] = [dict(t=round(x["t"], 2), image=x["image"], sound=x["sound"], on=x.get("word") or x["what"]) for x in events if not x.get("loop")]
     inputs, chain, last = [], [], "0:v"
     for k, c in enumerate(tl["caps"]):
         caption_png(c, tmp / f"c{k}.png")
         inputs += ["-i", tmp / f"c{k}.png"]
         chain.append(f"[{last}][{k + 3}:v]overlay=0:0:enable='gte(t,{c['start']})*lt(t,{c['end']})'[v{k}]"); last = f"v{k}"
+    if reel.get("punch"):                   # ضربة تقريب في أول ثلث ثانية: تعود من 1.16 إلى الحجم الأصلي
+        chain.insert(0, f"[0:v]scale=w='trunc({W}*(1+0.16*pow(max(0,1-t/0.35),2))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H}[p]")
+        chain[1] = chain[1].replace("[0:v]", "[p]", 1)
     chain.append(f"[{last}][2:v]overlay={LOGO[0]}:{LOGO[1]},format=yuv420p[v]")
-    for which, enc in (("youtube", ["-crf", "18", "-preset", "medium", "-b:a", "192k"]), ("facebook", ["-crf", "28", "-preset", "veryfast", "-b:a", "128k"])):
+    for which, enc in (("youtube", ["-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-preset", "medium", "-b:a", "192k"]), ("facebook", ["-crf", "28", "-preset", "veryfast", "-b:a", "128k"])):
         logo(which, tmp / f"logo_{which}.png")
         out = work / "out" / which / (reel["id"] + ".mp4"); out.parent.mkdir(parents=True, exist_ok=True)
         run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp / "list.txt", "-i", tmp / "mix.wav", "-i", tmp / f"logo_{which}.png",
@@ -270,9 +325,13 @@ def main(argv):
     load = lambda n: json.loads((proj / n).read_text(encoding="utf-8"))  # noqa: E731
     blocks, sfx = {b["id"]: b for b in load("blocks.json")}, load("sfx.json")
     starts = load("clip_starts.json") if (proj / "clip_starts.json").exists() else {}
+    figures = load("figures.json")["figures"] if (proj / "figures.json").exists() else None
+    bad = reel_sfx.sheet_errors(sfx, blocks, load("reels.json"))
+    if bad:
+        raise SystemExit("⛔ ورقة المؤثرات:\n" + "\n".join(bad))
     for r in load("reels.json"):
         if not only or r["id"] in only:
-            build(r, blocks, sfx, work, starts)
+            build(r, blocks, sfx, work, starts, figures)
 
 
 if __name__ == "__main__":

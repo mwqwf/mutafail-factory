@@ -2576,6 +2576,62 @@
    "file": "sheep_3.ogg",
    "start": 0,
    "dur": 6.9
+  },
+  {
+   "id": 510914,
+   "category": "gallopclean",
+   "file": "gallopclean_1.ogg",
+   "start": 0,
+   "dur": 22.6
+  },
+  {
+   "id": 165532,
+   "category": "gallopclean",
+   "file": "gallopclean_2.ogg",
+   "start": 0,
+   "dur": 11.5
+  },
+  {
+   "id": 479704,
+   "category": "gallopclean",
+   "file": "gallopclean_3.ogg",
+   "start": 0,
+   "dur": 9.9
+  },
+  {
+   "id": 336701,
+   "category": "gallopclean",
+   "file": "gallopclean_4.ogg",
+   "start": 0,
+   "dur": 6.0
+  },
+  {
+   "id": 699358,
+   "category": "wind",
+   "file": "wind_9.ogg",
+   "start": 0,
+   "dur": 13.8
+  },
+  {
+   "id": 675710,
+   "category": "desert",
+   "file": "desert_1.ogg",
+   "start": 0,
+   "dur": 21.6
+  },
+  {
+   "id": 801959,
+   "category": "camels",
+   "file": "camels_4.ogg",
+   "start": 0,
+   "dur": 1.1
+  },
+  {
+   "id": 25518,
+   "category": "horsesnort",
+   "file": "horsesnort_4.ogg",
+   "start": 0,
+   "dur": 11.9
   }
  ]
 }
