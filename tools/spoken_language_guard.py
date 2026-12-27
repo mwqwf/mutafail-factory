@@ -3,7 +3,7 @@
 
 السبب (المالك 2026-12-27): سُمع توجيه أداء إنجليزي في ريل سابق. كان الإصغاء يقارن الكتل بنصها قبل القص،
 ولا يصغي أحد إلى الملف الذي يُنشر. هنا أذنان مستقلتان على الملف النهائي:
-  ١) faster-whisper: لغة كل نافذة من ٤ ثوانٍ، وتفريغ يسمح بتبدل اللغة.
+  ١) faster-whisper: لغة كل نافذة من ثانيتين ونصف. وتفريغه يُسقط الإنجليزي ساكتاً، فلا يُعتمد عليه وحده.
   ٢) جيميناي (إن وُجدت المفاتيح): تفريغ حرفي يُبقي غير العربي بحروفه.
 ومعهما اختبار ذاتي: جملة إنجليزية تُدس في نسخة من الملف الأول، فإن لم تُمسك فالفحص نفسه باطل.
 
@@ -24,7 +24,7 @@ import urllib.request
 from pathlib import Path
 
 RATE = 16000
-WINDOW, HOP = 4.0, 2.0
+WINDOW, HOP = 2.5, 1.25          # أربع ثوانٍ فوّتت «AUDIO PROFILE…» في ثانيتين ونصف من ريل الضيف (2026-12-27)
 FOREIGN_PROB = 0.6
 LATIN = re.compile(r"[A-Za-z]{3,}")
 CONTROL = "Read this line quickly, with a warm and energetic voice"
@@ -98,13 +98,14 @@ def gemini_ear(path, keys):
 
 
 def spiked(path, folder):
-    """نسخة صوت من الملف دُسّت في ثانيتها العاشرة جملة إنجليزية."""
+    """نسخة صوت من الملف دُسّت في ثانيتها العاشرة (أو في وسطه إن قصر) جملة إنجليزية."""
+    at = min(10, len(samples(path)) / RATE / 2)
     say, out = Path(folder, "say.wav"), Path(folder, "control.wav")
     subprocess.run(["espeak-ng", "-v", "en-us", "-s", "150", "-w", str(say), CONTROL], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-i", str(say), "-filter_complex",
-                    "[0:a]aresample=24000,aformat=channel_layouts=mono,asplit[p][q];[p]atrim=0:10[a];"
-                    "[q]atrim=10:20,asetpts=PTS-STARTPTS[c];[1:a]aresample=24000,aformat=channel_layouts=mono[b];"
-                    "[a][b][c]concat=n=3:v=0:a=1", str(out)], check=True)
+                    "[0:a]aresample=24000,aformat=channel_layouts=mono,asplit[p][q];[p]atrim=0:%.2f[a];"
+                    "[q]atrim=%.2f:%.2f,asetpts=PTS-STARTPTS[c];[1:a]aresample=24000,aformat=channel_layouts=mono[b];"
+                    "[a][b][c]concat=n=3:v=0:a=1" % (at, at, at + 10), str(out)], check=True)
     return out
 
 
@@ -124,6 +125,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("files", nargs="+")
     ap.add_argument("--keys")
+    ap.add_argument("--one-ear", action="store_true")
     ap.add_argument("--model", default="large-v3-turbo")
     a = ap.parse_args()
     from faster_whisper import WhisperModel
@@ -135,7 +137,7 @@ def main():
         keys = [k.strip() for k in raw if isinstance(k, str)]
 
     def listen(path):
-        return {"whisper": whisper_ear(model, samples(path)), "gemini": gemini_ear(path, keys)}
+        return {"whisper": whisper_ear(model, samples(path)), "gemini": {} if a.one_ear else gemini_ear(path, keys)}
 
     report = {"files": {}}
     with tempfile.TemporaryDirectory() as d:
@@ -145,22 +147,26 @@ def main():
                          "detail": control}
     print("الاختبار الذاتي: المحلي %s · جيميناي %s" % tuple(
         "أمسك الجملة المدسوسة" if report["control"][k] else "لم يمسكها" for k in ("whisper", "gemini")), flush=True)
-    bad = 0
+    bad = lacking = 0
     for f in a.files:
         r = report["files"][Path(f).name] = listen(f)
         hits = found(r)
         r["sha256"] = hashlib.sha256(Path(f).read_bytes()).hexdigest()
-        r["ok"] = not hits and report["control"]["whisper"]
+        # لا اجتياز بأذن واحدة: كل منهما فوّتت تسريباً أمسكته الأخرى. --one-ear للكتل، فلها إصغاء جيميناي في listen.js
+        r["ok"] = not hits and report["control"]["whisper"] and (a.one_ear or "error" not in r["gemini"])
+        lacking += not hits and not r["ok"]
         bad += bool(hits)
         print("%s %s: %s%s" % ("⛔" if hits else "✅", Path(f).name,
                                "كلام غير عربي عند %s" % sorted({h["at"] for h in hits if h.get("at") is not None}) if hits
                                else "لا كلام غير عربي",
                                "" if "error" not in r["gemini"] else " (جيميناي لم يصغِ: %s)" % r["gemini"]["error"]), flush=True)
     Path(a.out).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    if lacking and report["control"]["whisper"]:
+        print("⛔ لم تصغِ الأذن الثانية إلى %d ملف: يُعاد الشوط" % lacking)
     if not report["control"]["whisper"]:
         print("⛔ الاختبار الذاتي سقط: لا يُعتد بهذا الفحص")
         return 2
-    return 1 if bad else 0
+    return 1 if bad else 2 if lacking else 0
 
 
 if __name__ == "__main__":
