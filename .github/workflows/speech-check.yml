@@ -1,0 +1,59 @@
+name: فحص اللغة المنطوقة في الريلز النهائية
+
+run-name: 🗣️ ${{ github.event.head_commit.message }}
+
+# دفع ops/speech/<اسم>.json = {"slugs": [...]} يصغي إلى كل فيديو في إصدارات <slug>-facebook ويمسك أي كلام غير عربي.
+# التفريغ يُحفظ في مسودة <slug>-voice لا في السجل، فالمستودع عام. العدّاد قياسي مجاني وجيميناي بحصته المجانية.
+on:
+  push:
+    paths: ["ops/speech/**"]
+
+permissions:
+  contents: write    # المسودات لا تُقرأ إلا بصلاحية الكتابة
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.p.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: p
+        run: |
+          F=$(git show --pretty= --name-only "$GITHUB_SHA" | grep '^ops/speech/.*\.json$' | head -1 || true)
+          python3 - "$F" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, re, sys
+          slugs = json.load(open(sys.argv[1]))["slugs"] if sys.argv[1] else []
+          assert all(re.fullmatch(r"[a-z0-9-]+", s) for s in slugs)
+          print("slugs=" + json.dumps(slugs))
+          PY
+  listen:
+    needs: plan
+    if: needs.plan.outputs.slugs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(needs.plan.outputs.slugs) }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SLUG: ${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: الأدوات
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg espeak-ng >/dev/null
+          pip install -q faster-whisper
+      - name: الإصغاء إلى الملفات النهائية
+        env:
+          GEMINI_KEYS_JSON: ${{ secrets.GEMINI_KEYS_JSON }}
+        run: |
+          printf '%s' "$GEMINI_KEYS_JSON" > /tmp/keys.json
+          mkdir -p /tmp/v
+          gh release download "$SLUG-facebook" -D /tmp/v -p '*.mp4'
+          python3 tools/spoken_language.py /tmp/spoken_language.json /tmp/v/*.mp4 --keys /tmp/keys.json
+      - name: حفظ النتيجة
+        if: always()
+        run: test -f /tmp/spoken_language.json && gh release upload "$SLUG-voice" /tmp/spoken_language.json --clobber
