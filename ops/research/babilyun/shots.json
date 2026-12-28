@@ -16,7 +16,7 @@
   "file": "I01",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S002",
   "tr": "fade",
@@ -39,7 +39,7 @@
   "file": "I02",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S004",
   "tr": "fade",
@@ -62,7 +62,7 @@
   "file": "I03",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S006",
   "tr": "fade",
@@ -85,7 +85,7 @@
   "file": "I04",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S008",
   "tr": "fade",
@@ -120,7 +120,7 @@
   "file": "I06",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S011",
   "tr": "fade",
@@ -313,20 +313,19 @@
   "blocks": [
    "d_013"
   ],
-  "kind": "kb3d",
-  "move3d": "crane_up",
-  "ease": "out",
-  "energy": 0.8,
-  "tr": "fade"
+  "kind": "live",
+  "clip": "S018",
+  "tr": "fade",
+  "video_prompt": "a gentle crane up on a massive Roman river fortress with round twin towers and high walls of banded brick and pale limestone rising between a broad green Nile and a wide dry trench, grand and unhurried pace; the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S019",
   "file": "I09",
   "emotion": "awe",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "kb3d",
-  "move3d": "reveal",
+  "move3d": "crane_up",
   "ease": "out",
   "energy": 0.8,
   "tr": "fade"
@@ -469,7 +468,7 @@
   "file": "I11",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S025",
   "tr": "fade",
@@ -517,7 +516,7 @@
   "file": "I13",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "kb3d",
   "move3d": "push_tilt",
   "ease": "in",
@@ -670,18 +669,18 @@
   "kind": "live",
   "clip": "S035",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on a dense column of Arab horsemen seen from behind riding out at night in loose robes, brisk and energetic pace; torch flames flickering, robe folds shifting, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a push-in with a slight upward tilt on a dense column of Arab horsemen in loose robes seen from behind riding at night along the foot of a long bare limestone hill in open desert, brisk and energetic pace; torch flames flickering, robe folds shifting, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S036",
   "file": "I18",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S036",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on a dense column of Arab horsemen seen from behind riding out at night in loose robes, brisk and energetic pace; torch flames flickering, robe folds shifting, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on a dense column of Arab horsemen in loose robes seen from behind riding at night along the foot of a long bare limestone hill in open desert, brisk and energetic pace; torch flames flickering, robe folds shifting, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S037",
@@ -825,7 +824,7 @@
   "file": "I21",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.6,
+  "hold": 0.9,
   "kind": "live",
   "clip": "S042",
   "tr": "whip",
@@ -861,7 +860,7 @@
   "file": "I23",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.6,
+  "hold": 0.9,
   "kind": "live",
   "clip": "S045",
   "tr": "whip",
@@ -896,7 +895,7 @@
   "file": "I25",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S048",
   "tr": "whip",
@@ -925,7 +924,7 @@
   "kind": "live",
   "clip": "S050",
   "tr": "fade",
-  "video_prompt": "a slow, steady push-in on a tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind saddling a grey horse in a mudbrick courtyard, steady pace; horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on a tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind saddling a grey horse in a small mudbrick courtyard of a desert oasis town, steady pace; the river flowing, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S051",
@@ -1005,7 +1004,7 @@
   "file": "I31",
   "emotion": "journey",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S057",
   "tr": "fade",
@@ -1154,7 +1153,7 @@
   "file": "I32",
   "emotion": "journey",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S063",
   "tr": "fade",
@@ -1249,7 +1248,7 @@
   "file": "I37",
   "emotion": "tension",
   "blocks": [],
-  "hold": 2.0,
+  "hold": 1.1,
   "kind": "live",
   "clip": "S071",
   "tr": "fade",
@@ -1272,7 +1271,7 @@
   "file": "I38",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.7,
   "kind": "live",
   "clip": "S073",
   "tr": "fade",
@@ -1280,7 +1279,7 @@
  },
  {
   "id": "S074",
-  "file": "I40",
+  "file": "I39",
   "emotion": "tension",
   "blocks": [
    "d_058"
@@ -1306,7 +1305,7 @@
  },
  {
   "id": "S076",
-  "file": "I39",
+  "file": "I40",
   "emotion": "tension",
   "blocks": [
    "d_060"
@@ -1484,7 +1483,7 @@
   "kind": "live",
   "clip": "S081",
   "tr": "luma",
-  "video_prompt": "a slow, steady push-in on two robed envoys seen from behind bowing before a cushioned seat under a striped awning, slow and suspenseful pace; robe folds shifting, the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on two bareheaded Egyptian envoys with short dark hair in long pale linen tunics, slow and suspenseful pace; the river flowing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S082",
@@ -1554,7 +1553,7 @@
   "file": "I48",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "live",
   "clip": "S087",
   "tr": "whip",
@@ -1589,7 +1588,7 @@
   "file": "I50",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "live",
   "clip": "S090",
   "tr": "whip",
@@ -1629,7 +1628,7 @@
   "kind": "live",
   "clip": "S093",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on stones raining from high battlements onto open ground around a lone rider seen from behind who lifts a round leather shield, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on stones raining from high battlements onto open ground around a lone rider in a dark brown cloak and a white turban on a black horse, brisk and energetic pace; the cloak edge swaying, horses shifting and breathing. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S094",
@@ -1649,7 +1648,7 @@
   "file": "I54",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "kb3d",
   "move3d": "truck_l",
   "ease": "soft",
@@ -1738,7 +1737,7 @@
   "file": "I59",
   "emotion": "tension",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "kb3d",
   "move3d": "push_tilt",
   "ease": "in",
@@ -1876,7 +1875,7 @@
   "file": "I64",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.2,
+  "hold": 0.5,
   "kind": "live",
   "clip": "S110",
   "tr": "whip",
@@ -1911,7 +1910,7 @@
   "file": "I66",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.6,
+  "hold": 0.9,
   "kind": "live",
   "clip": "S113",
   "tr": "whip",
@@ -1940,18 +1939,18 @@
   "kind": "live",
   "clip": "S115",
   "tr": "whip",
-  "video_prompt": "a push-in with a slight upward tilt on a Roman sentry in silhouette on the battlements leaning on his spear beside a brazier with his back to the ladder top, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a push-in with a slight upward tilt on a Roman sentry in silhouette on a wall walk leaning on his spear beside a brazier, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S116",
   "file": "I67",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "live",
   "clip": "S116",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the left on a Roman sentry in silhouette on the battlements leaning on his spear beside a brazier with his back to the ladder top, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the left on a Roman sentry in silhouette on a wall walk leaning on his spear beside a brazier, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S117",
@@ -1970,7 +1969,7 @@
   "file": "I68",
   "emotion": "action",
   "blocks": [],
-  "hold": 2.0,
+  "hold": 1.1,
   "kind": "live",
   "clip": "S118",
   "tr": "whip",
@@ -1998,18 +1997,18 @@
   "kind": "live",
   "clip": "S120",
   "tr": "whip",
-  "video_prompt": "a slow lateral track to the right on a sea of warriors seen from behind outside a fortress in half light, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow lateral track to the right on a sea of warriors in white and brown turbans seen from behind outside a fortress in half light, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S121",
   "file": "I69",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "live",
   "clip": "S121",
   "tr": "whip",
-  "video_prompt": "a slow, steady push-in on a sea of warriors seen from behind outside a fortress in half light, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow, steady push-in on a sea of warriors in white and brown turbans seen from behind outside a fortress in half light, brisk and energetic pace; subtle natural motion in the light and air. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  },
  {
   "id": "S122",
@@ -2151,7 +2150,7 @@
   "file": "I75",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.6,
+  "hold": 0.9,
   "kind": "live",
   "clip": "S130",
   "tr": "whip",
@@ -2198,7 +2197,7 @@
   "file": "I77",
   "emotion": "action",
   "blocks": [],
-  "hold": 1.6,
+  "hold": 0.9,
   "kind": "live",
   "clip": "S134",
   "tr": "whip",
@@ -2408,7 +2407,7 @@
   "file": "I81",
   "emotion": "reflection",
   "blocks": [],
-  "hold": 1.4,
+  "hold": 0.5,
   "kind": "kb3d",
   "move3d": "dolly_in",
   "ease": "inout",
@@ -2438,6 +2437,6 @@
   "kind": "live",
   "clip": "S147",
   "tr": "fade",
-  "video_prompt": "a slow pull-back on a cloaked man seen from behind walking away through an open fortress gate while a thin ladder still stands against the wall beside it, quiet and slow pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
+  "video_prompt": "a slow pull-back on a man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind walking alone out through an open unguarded fortress gate while a thin ladder still stands against the wall beside it, quiet and slow pace; the cloak edge swaying. Steady camera, no shake, no morphing, no new people or animals appearing, every figure keeps its back or silhouette to the camera with no face revealed, no text"
  }
 ]

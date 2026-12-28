@@ -71,6 +71,10 @@ for x in blocks:
     start[x["id"]] = t
     t += words(x["text"]) * SEC
 RUNTIME = round(t)
+# بعد الصوت: الأزمنة المقيسة من المونتاج (film_bt.json) بدل التقدير — أمر المالك 2026-12-22: المواضع والمدة تُكتب من القياس
+MEASURED = json.loads((P / "voice_bt.json").read_text(encoding="utf-8")) if (P / "voice_bt.json").exists() else None
+if MEASURED:
+    start, RUNTIME = {k: v[0] for k, v in MEASURED.items()}, round(max(v[1] for v in MEASURED.values()))
 
 
 def at(voice):

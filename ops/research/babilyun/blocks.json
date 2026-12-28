@@ -456,22 +456,22 @@
  {
   "id": "d_058",
   "role": "N",
-  "text": "وَإِنْ أَرَدْتَ أَنْ تَرَى مَنْ عَبَرَ الْخَنْدَقَ يَوْمَ الْأَحْزَابْ…",
+  "text": "وَبَقِيَ صَاحِبُ الْحِصْنِ يَنْتَظِرُ ضُيُوفًا… لَنْ يَأْتُوا…",
+  "claim": "K1",
   "voice": "Charon",
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a general walks alone through his enemy's gate while a man above it holds a rock over his head.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; quiet menace, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },
  {
   "id": "d_059",
   "role": "N",
-  "text": "فَشَاهِدْ أَيْضًا فِيلْمَنَا عَنْ عَلِيٍّ رَضِيَ اللَّهُ عَنْهْ.",
+  "text": "وَإِنْ أَرَدْتَ أَنْ تَرَى مَنْ عَبَرَ الْخَنْدَقَ يَوْمَ الْأَحْزَابْ…",
   "voice": "Charon",
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a general walks alone through his enemy's gate while a man above it holds a rock over his head.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; quiet menace, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },
  {
   "id": "d_060",
   "role": "N",
-  "text": "وَبَقِيَ صَاحِبُ الْحِصْنِ يَنْتَظِرُ ضُيُوفًا… لَنْ يَأْتُوا…",
-  "claim": "K1",
+  "text": "فَشَاهِدْ أَيْضًا فِيلْمَنَا عَنْ عَلِيٍّ رَضِيَ اللَّهُ عَنْهْ.",
   "voice": "Charon",
   "director": "# AUDIO PROFILE: an Arabic historical documentary narrator with a deep, mature, commanding voice.\n## THE SCENE: a general walks alone through his enemy's gate while a man above it holds a rock over his head.\n### DIRECTOR'S NOTES\nStyle: deep, grave and restrained; quiet menace, never theatrical.\nPace: measured and unhurried, with a real pause at every ellipsis and before each reply.\nLanguage: clear classical Arabic (fusha), every case ending exactly as voweled.\nRead ONLY the transcript below. Do not read these notes aloud."
  },

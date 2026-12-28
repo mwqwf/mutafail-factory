@@ -129,9 +129,9 @@
   {
    "id": "S018",
    "image": "I09",
-   "kind_now": "kb3d",
-   "class": "camera_ambient",
-   "engine": "kb3d"
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
   },
   {
    "id": "S019",
@@ -520,7 +520,7 @@
   },
   {
    "id": "S074",
-   "image": "I40",
+   "image": "I39",
    "kind_now": "kb3d",
    "class": "camera_ambient",
    "engine": "kb3d"
@@ -534,7 +534,7 @@
   },
   {
    "id": "S076",
-   "image": "I39",
+   "image": "I40",
    "kind_now": "kb3d",
    "class": "camera_ambient",
    "engine": "kb3d"

@@ -2,8 +2,8 @@
 # يُنفَّذ من build.py بعد بناء الكتل (يرث S وblocks وsections وjw وat وwords وSEC وRUNTIME وP وHERE).
 exec((HERE / "images.py").read_text(encoding="utf-8"))
 bible = {
-    "look": "cinematic historical documentary still, photoreal, palette of Nile green, pale limestone and terracotta brick with one "
-            "restrained accent of yellow on a turban, soft 35mm film grain, gentle halation, high dynamic range, crisp "
+    "look": "cinematic historical documentary still, photoreal, palette of Nile green, pale limestone and terracotta brick, "
+            "soft 35mm film grain, gentle halation, high dynamic range, crisp "
             "micro-detail, native 16:9 composition",
     "motif": "a great stone block resting on the parapet above the fortress gate; and one thin wooden ladder against the same wall, "
              "standing in a quiet courtyard at the end",
@@ -159,9 +159,18 @@ MUST_NOT_ALL = ["any woman or female figure", "any prophet in any form", "crosse
                 "curved scimitars or gunpowder", "any text, letters, numbers, logos or watermarks", "blood, gore or bodies",
                 "modern objects", "extra fingers, fused hands or broken weapons"]
 queue, bad = [], []
+# درس الدفعة الأولى (2026-12-28): عبارة العصر المشتركة وضعت الحصن في المدينة والصحراء، واللون الأصفر في اللوحة العامة ألبس عمامة الزبير
+# رضي الله عنه لغيره قبل وصوله. فالحصن لا يُذكر إلا حيث يذكره المشهد، والأصفر لا يُذكر إلا في وصفه هو.
+ERA_OPEN = ("641 CE; Arab men in simple wool and linen robes and turbans, a few mail shirts, straight swords in leather scabbards, round "
+            "leather shields, horses and camels, clay oil lamps; Roman soldiers, where named, with iron helmets, scale or mail armour and "
+            "oval shields")
+AT_FORT = _re.compile(r"fortress|gate|battlement|parapet|trench|wall|ladder|catapult|barge|quay|garrison commander|sentry", _re.I)
 for e in sl:
     face = e.get("permitted_visible_subject")
-    pr = compose(e, BB)
+    here = AT_FORT.search(_re.sub(r"no (river|building)[^,]*|over the wall", "", e["subject"]))
+    pr = compose(e if here else dict(e, era=ERA_OPEN), BB)
+    if "yellow turban" not in e["subject"]:
+        pr = pr.replace(BB["figures"], BB["figures"] + "; turbans only in white, brown or grey")
     bad += ["%s: %s" % (e["id"], x) for x in lint(pr, visible_subject=face or "")]
     queue.append({
         "file": "images/%s.jpg" % e["id"], "prompt": pr, "size": [3344, 1882],
@@ -373,7 +382,7 @@ publish = {"slug": "babilyun", "genre": "battle", "hero": "عمرو بن الع�
            "publishAt": "2027-01-04T17:00:00Z"}   # اقتراح: بعد ستة أيام كاملة من الهرمزان وقبل تجميد 7 يناير. الرفع خاص أولاً والعلن قرار المالك
 jw("publish.json", publish)
 
-HOLDS = sum(x["hold"] or 0 for s in S for x in s["blocks"])
+HOLDS = 0 if MEASURED else sum(x["hold"] or 0 for s in S for x in s["blocks"])
 CTA_PCT = round(100 * at("فاشترك وفعل الجرس") / RUNTIME, 1)
 BRIDGE_PCT = round(100 * at("فشاهد أيضا فيلمنا عن علي") / RUNTIME, 1)
 mixs = {}

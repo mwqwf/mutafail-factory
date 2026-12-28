@@ -114,7 +114,7 @@
  },
  {
   "id": "I18",
-  "subject": "A dense column of Arab horsemen seen from behind riding out at night in loose robes, the hooves wrapped in dark dust, no torches",
+  "subject": "A dense column of Arab horsemen in loose robes seen from behind riding at night along the foot of a long bare limestone hill in open desert, moonlit dust around the hooves, no torches, no building anywhere in view",
   "size": "wide",
   "angle": "over",
   "light": "night"
@@ -142,7 +142,7 @@
  },
  {
   "id": "I22",
-  "subject": "The backs of a packed Roman infantry rank in scale armour and iron helmets seen from behind, all leaning forward, an empty limestone hill behind them at the edge of the frame",
+  "subject": "The backs of a packed Roman infantry rank in scale armour and iron helmets seen from behind on an open sandy plain, all leaning toward a distant thin Arab line, a bare limestone hill at the left edge of the frame, no building anywhere in view",
   "size": "medium",
   "angle": "high",
   "light": "dawn"
@@ -170,14 +170,14 @@
  },
  {
   "id": "I26",
-  "subject": "An empty plain at noon with long tracks of hooves all ending at a dry trench and a gigantic silent wall, no person visible",
+  "subject": "An empty plain at noon with long tracks of single round horseshoe-shaped hoofprints all ending at a dry trench and a gigantic silent fortress wall, no person visible",
   "size": "wide",
   "angle": "aerial",
   "light": "day"
  },
  {
   "id": "I27",
-  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind saddling a grey horse in a mudbrick courtyard, a straight sword hanging from the saddle",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind saddling a grey horse in a small mudbrick courtyard of a desert oasis town, date palms over the wall, a straight sword hanging from the saddle, no river and no fortress in view",
   "size": "medium",
   "angle": "eye",
   "light": "golden"
@@ -299,7 +299,7 @@
  },
  {
   "id": "I43",
-  "subject": "Two robed envoys seen from behind bowing before a cushioned seat under a striped awning, the river glittering beyond them",
+  "subject": "Two bareheaded Egyptian envoys with short dark hair in long pale linen tunics, unarmed, seen from behind standing before an empty cushioned seat under a striped awning, the river glittering beyond them, nobody else in view",
   "size": "medium",
   "angle": "eye",
   "light": "day"
@@ -362,14 +362,14 @@
  },
  {
   "id": "I52",
-  "subject": "A black horse at full stretch leaping past a scattered trail of shining belts, its rider in a dark cloak seen from behind looking only ahead",
+  "subject": "A black horse at full stretch leaping past a scattered trail of shining belts, its lone rider in a dark brown cloak and a white turban seen from behind, only fleeing Roman riders tiny in the distance ahead of him, nobody on foot",
   "size": "medium",
   "angle": "eye",
   "light": "golden"
  },
  {
   "id": "I53",
-  "subject": "Stones raining from high battlements onto open ground around a lone rider seen from behind who lifts a round leather shield",
+  "subject": "Stones raining from high battlements onto open ground around a lone rider in a dark brown cloak and a white turban on a black horse, seen from behind, lifting a round leather shield",
   "size": "wide",
   "angle": "high",
   "light": "golden"
@@ -481,7 +481,7 @@
  },
  {
   "id": "I67",
-  "subject": "A Roman sentry in silhouette on the battlements leaning on his spear beside a brazier with his back to the ladder top",
+  "subject": "A Roman sentry in silhouette on a wall walk leaning on his spear beside a brazier, his back turned to the two rail tips of a wooden ladder that just clear the parapet, nobody else in view",
   "size": "medium",
   "angle": "eye",
   "light": "night"
@@ -502,7 +502,7 @@
  },
  {
   "id": "I69",
-  "subject": "A sea of warriors seen from behind outside a fortress in half light, all their swords and shields thrust up at once",
+  "subject": "A sea of warriors in white and brown turbans seen from behind outside a fortress in half light, all their swords and shields thrust up at once",
   "size": "wide",
   "angle": "over",
   "light": "dawn"
@@ -622,7 +622,7 @@
  },
  {
   "id": "I83",
-  "subject": "A cloaked man seen from behind walking away through an open fortress gate while a thin ladder still stands against the wall beside it, sunset over the Nile",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind walking alone out through an open unguarded fortress gate while a thin ladder still stands against the wall beside it, sunset over the Nile, nobody else in view",
   "size": "wide",
   "angle": "aerial",
   "light": "golden"

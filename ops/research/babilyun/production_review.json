@@ -3,15 +3,15 @@
  "channel": "history",
  "channel_id": "UCda-VgyvZwAH5_Pl1elVEnw",
  "sha256": {
-  "script.md": "8b8390e5833fbeba3ed6d470bfe23585e2353c096168834c6391eb4b1b42248c",
-  "blocks.json": "6d7f5cf94f4c76e959e15e3bf47f83f8f137ddf3ca82b2aada6ea1f9768d5db5",
+  "script.md": "0cc8bc573177dc93626e46981b7b95bdef0b4d9b61c14870fda73d310b004c4c",
+  "blocks.json": "ff1872158c691c12a84d695c6ce8e141302fd244b1b07c8e2a7249e5fe68da32",
   "publish.json": "d30abb424bb230f8e84cbd45180093e18123cbdb871826da536bebba1f3b96e2",
   "choice.md": "4cfaf521450ec038cde793a7fca54596b16dd5348d8ccc0948a4f29ed5b82c73",
   "meta.md": "cbbbcff1444dd350d57e0bedaf43859cfb7b834d57c35644ab53b933b8713f6a",
   "production_plan.md": "794c1ac013a18fb173bf47fbc994e73360ccf9ad12a03db63559e51b7fe7a9f2",
   "thumbs.json": "5695244492033397dcf1accda50956eec99488d7b96c55a780587c1fbb3102f3",
   "editor_review.md": "2bdb7acc583e0d7585f7a0e394abb61f73baf092afd68395315811473ec4bdee",
-  "shotlist.json": "8f3c59edc607c9eaa3bf0b39e310be59a73e2beae51ebf0650643f7144e91f9c"
+  "shotlist.json": "0f7bce324c75076ffe8adae04f91fb579da4c4268fc9ef40da7a9ad7999bbc25"
  },
  "approved_by": "الوكيل بعد مراجعته المستقلة (editor_review.md)؛ الموضوع والاستثناء ببطاقة قرار المالك 2026-12-28، وجولات مساعد يوتيوب ملغاة بأمره 2026-12-19"
 }

@@ -40,26 +40,26 @@ IMG = {
          "cloaked man beside him seen from behind", "medium", "over", "golden", None, T, 1),
  "I17": ("Lines of a hill and a trench drawn with a stick in smooth sand, the stick held by a brown sleeve, no person visible",
          "detail", "high", "golden", None, "خرائط", 1),
- "I18": ("A dense column of Arab horsemen seen from behind riding out at night in loose robes, the hooves wrapped in dark dust, no "
-         "torches", "wide", "over", "night", None, R, 1),
+ "I18": ("A dense column of Arab horsemen in loose robes seen from behind riding at night along the foot of a long bare limestone hill in open "
+         "desert, moonlit dust around the hooves, no torches, no building anywhere in view", "wide", "over", "night", None, R, 1),
  "I19": ("Rows of men in plain robes seen from behind standing in prayer on open sand at first light, their saddled horses waiting "
          "behind them", "wide", "high", "dawn", None, N, 0),
  "I20": ("An Arab battle line seen from behind walking forward with round leather shields and spears toward a distant Roman line at "
          "sunrise", "wide", "over", "dawn", None, C, 1),
  "I21": ("Two lines of infantry meeting shield against shield in thick haze, Arab warriors seen from behind in front, Roman helmets "
          "in shadow beyond", "wide", "eye", "dawn", None, C, 1),
- "I22": ("The backs of a packed Roman infantry rank in scale armour and iron helmets seen from behind, all leaning forward, an empty "
-         "limestone hill behind them at the edge of the frame", "medium", "high", "dawn", None, C, 0),
+ "I22": ("The backs of a packed Roman infantry rank in scale armour and iron helmets seen from behind on an open sandy plain, all leaning "
+         "toward a distant thin Arab line, a bare limestone hill at the left edge of the frame, no building anywhere in view", "medium", "high", "dawn", None, C, 0),
  "I23": ("A wedge of Arab horsemen seen from behind bursting out of a limestone ravine at full gallop toward the unprotected backs of "
          "a Roman line", "wide", "aerial", "dawn", None, C, 1),
  "I24": ("Roman soldiers seen from behind crowding across a narrow trench causeway toward a fortress gate, dropped oval shields on "
          "the ground", "wide", "over", "day", None, C, 1),
  "I25": ("Two enormous iron-bound cedar gates slamming together, a last blade of light between them, no person visible", "medium",
          "low", "day", None, F, 1),
- "I26": ("An empty plain at noon with long tracks of hooves all ending at a dry trench and a gigantic silent wall, no person "
-         "visible", "wide", "aerial", "day", None, T, 0),
- "I27": ("%s seen from behind saddling a grey horse in a mudbrick courtyard, a straight sword hanging from the saddle"
-         % ZUB.capitalize(), "medium", "eye", "golden", None, R, 1),
+ "I26": ("An empty plain at noon with long tracks of single round horseshoe-shaped hoofprints all ending at a dry trench and a gigantic "
+         "silent fortress wall, no person visible", "wide", "aerial", "day", None, T, 0),
+ "I27": ("%s seen from behind saddling a grey horse in a small mudbrick courtyard of a desert oasis town, date palms over the wall, a "
+         "straight sword hanging from the saddle, no river and no fortress in view" % ZUB.capitalize(), "medium", "eye", "golden", None, R, 1),
  "I28": ("A tall man in a patched wool cloak seen from behind sitting on a mat opposite a man in a yellow turban who is also turned "
          "away, a palm-frond roof above", "medium", "over", "interior", None, M, 0),
  "I29": ("An open palm pushing gently away a sealed governor's ring lying on a folded cloth, a dark wool sleeve, no person visible",
@@ -91,8 +91,8 @@ IMG = {
          "eye", "interior", HU, M, 0),
  "I42": ("Two robed envoys seen from behind sitting on the ground among Arab warriors who are also turned away, sharing bread by a "
          "small campfire", "medium", "over", "night", None, M, 1),
- "I43": ("Two robed envoys seen from behind bowing before a cushioned seat under a striped awning, the river glittering beyond them",
-         "medium", "eye", "day", None, M, 1),
+ "I43": ("Two bareheaded Egyptian envoys with short dark hair in long pale linen tunics, unarmed, seen from behind standing before an empty "
+         "cushioned seat under a striped awning, the river glittering beyond them, nobody else in view", "medium", "eye", "day", None, M, 1),
  "I44": ("A ring of men in identical plain robes seen from behind sitting on bare earth around one wooden bowl, nobody set apart",
          "wide", "high", "golden", None, N, 0),
  "I45": ("An old ruler in a rich green silk robe seen from behind standing at a ship's rail, looking across the water at a line of "
@@ -109,10 +109,10 @@ IMG = {
          "golden", None, C, 1),
  "I51": ("Gold-studded belts, cloaks and leather bags tumbling onto the sand among galloping hooves, no person visible", "detail",
          "low", "golden", None, C, 1),
- "I52": ("A black horse at full stretch leaping past a scattered trail of shining belts, its rider in a dark cloak seen from behind "
-         "looking only ahead", "medium", "eye", "golden", None, C, 1),
- "I53": ("Stones raining from high battlements onto open ground around a lone rider seen from behind who lifts a round leather "
-         "shield", "wide", "high", "golden", None, C, 1),
+ "I52": ("A black horse at full stretch leaping past a scattered trail of shining belts, its lone rider in a dark brown cloak and a white "
+         "turban seen from behind, only fleeing Roman riders tiny in the distance ahead of him, nobody on foot", "medium", "eye", "golden", None, C, 1),
+ "I53": ("Stones raining from high battlements onto open ground around a lone rider in a dark brown cloak and a white turban on a black "
+         "horse, seen from behind, lifting a round leather shield", "wide", "high", "golden", None, C, 1),
  "I54": ("A very tall man seen from behind standing again in prayer on the same footprints in the sand at sunset, his black horse "
          "beside him with lowered head", "wide", "over", "golden", None, N, 0),
  "I55": ("A calm wide bend of the Nile at twilight with papyrus reeds and a single egret rising, no person visible", "wide",
@@ -143,14 +143,14 @@ IMG = {
          % ZUB.capitalize(), "wide", "low", "night", None, C, 1),
  "I87": ("The ground far below seen from high on a ladder, tiny warriors in silhouette looking up beside dark market roofs", "wide",
          "high", "night", None, T, 0),
- "I67": ("A Roman sentry in silhouette on the battlements leaning on his spear beside a brazier with his back to the ladder top",
-         "medium", "eye", "night", None, F, 1),
+ "I67": ("A Roman sentry in silhouette on a wall walk leaning on his spear beside a brazier, his back turned to the two rail tips of a "
+         "wooden ladder that just clear the parapet, nobody else in view", "medium", "eye", "night", None, F, 1),
  "I68": ("%s in silhouette standing on the highest battlement with his straight sword raised to the night sky, the first pale light "
          "behind him" % ZUB.capitalize(), "wide", "low", "dawn", None, C, 1),
  "I93": ("%s seen from behind striding along an empty wall walk with drawn sword, torn mist and the Nile far beneath"
          % ZUB.capitalize(), "medium", "over", "dawn", None, T, 1),
- "I69": ("A sea of warriors seen from behind outside a fortress in half light, all their swords and shields thrust up at once",
-         "wide", "over", "dawn", None, C, 1),
+ "I69": ("A sea of warriors in white and brown turbans seen from behind outside a fortress in half light, all their swords and shields thrust "
+         "up at once", "wide", "over", "dawn", None, C, 1),
  "I70": ("Many hands and shoulders crowding onto one bending wooden ladder at the foot of a wall, warriors seen from behind",
          "medium", "low", "dawn", None, C, 1),
  "I71": ("%s seen from behind spreading both arms to hold back a rush of men from a ladder that bows in the middle"
@@ -183,6 +183,6 @@ IMG = {
          "no person visible", "medium", "eye", "golden", None, D, 0),
  "I82": ("The weathered ruin of a round Roman tower of banded brick and stone standing in soft evening light among low old walls, no "
          "person visible, no signs", "wide", "eye", "golden", None, T, 0),
- "I83": ("A cloaked man seen from behind walking away through an open fortress gate while a thin ladder still stands against the wall "
-         "beside it, sunset over the Nile", "wide", "aerial", "golden", None, T, 1),
+ "I83": ("%s seen from behind walking alone out through an open unguarded fortress gate while a thin ladder still stands against the wall "
+         "beside it, sunset over the Nile, nobody else in view" % AMR.capitalize(), "wide", "aerial", "golden", None, T, 1),
 }
