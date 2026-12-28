@@ -12,98 +12,126 @@
    "image": "I01",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "06b54833b9a1170aca9d70c55481c7f0a0a004ca8b506a64c3db51d476bf3a7d",
+   "generation_id": "grok-job:babilyun/S001@06b54833b9a1170a"
   },
   {
    "id": "S002",
    "image": "I01",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "61ad1500cf60529d6725e29aed40395b86c9c186d91911ba3f511d5d539efce5",
+   "generation_id": "grok-job:babilyun/S002@61ad1500cf60529d"
   },
   {
    "id": "S003",
    "image": "I02",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "3c51b84de355ff57ac0b97c3a7ce66d20ceb42754e1c520d2b48a403e6b1d656",
+   "generation_id": "grok-job:babilyun/S003@3c51b84de355ff57"
   },
   {
    "id": "S004",
    "image": "I02",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "3ad54f98e46235ae670e0293a18e7d1adeae34ce5a25b6c393463397d6b76240",
+   "generation_id": "grok-job:babilyun/S004@3ad54f98e46235ae"
   },
   {
    "id": "S005",
    "image": "I03",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "924a57cd8e0545985c2da0786339ce9bbe66e0ca52abd815552e3a58d91e455b",
+   "generation_id": "grok-job:babilyun/S005@924a57cd8e054598"
   },
   {
    "id": "S006",
    "image": "I03",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "f4423a90d3fba8cda717b318eb1594c600cb481f57d3cee2abe775428b0c801c",
+   "generation_id": "grok-job:babilyun/S006@f4423a90d3fba8cd"
   },
   {
    "id": "S007",
    "image": "I04",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "49db70c140776d9c0e4e94a3487543f109a5edbf299f6e64eccb3f82bef4ef08",
+   "generation_id": "grok-job:babilyun/S007@49db70c140776d9c"
   },
   {
    "id": "S008",
    "image": "I04",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "f53dfefc16dd73a38f205f3372a0f6b5c077fa3b20a6db0ccf0c391098ba1957",
+   "generation_id": "grok-job:babilyun/S008@f53dfefc16dd73a3"
   },
   {
    "id": "S009",
    "image": "I05",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "a44d00260ad1c74150b6fd3674585bdfae0c618109cc81c9f14f75aff9c5d899",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S010",
    "image": "I05",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "56a7c86dec5e97cb8c67efb7f044a5f2dd8ede21400c5ed9a56657820d3cbd7a",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S011",
    "image": "I06",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d8aef8d1b83ff52aa38f6ef921e282b407d3671a7aedb2a748a7c1a0f91a4d16",
+   "generation_id": "grok-job:babilyun/S011@d8aef8d1b83ff52a"
   },
   {
    "id": "S012",
    "image": "I06",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "fed93fe43308a817e53f18030286418c3966b1cfb9c52f3c70cc53cbaa08ba1d",
+   "generation_id": "grok-job:babilyun/S012@fed93fe43308a817"
   },
   {
    "id": "S013",
    "image": "I07",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "9a6e4b5c3ff1d505f518a07ec68dd79bb0e6e786232aa63307f883fb30446dc5",
+   "generation_id": "grok-job:babilyun/S013@9a6e4b5c3ff1d505"
   },
   {
    "id": "S014",
    "image": "I08",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "058481d06db183d99aa78d523e57f44a818c3be62382b1151c381c9e95b1a357",
+   "generation_id": "grok-job:babilyun/S014@058481d06db183d9"
   },
   {
    "id": "S015",
@@ -131,14 +159,17 @@
    "image": "I09",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "5d75b83f3b3d866da110fb661bacbc44b192aa1f75b132b7894e372a4cbc7757",
+   "generation_id": "grok-job:babilyun/S018@5d75b83f3b3d866d"
   },
   {
    "id": "S019",
    "image": "I09",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S020",
@@ -152,14 +183,16 @@
    "image": "I10",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S022",
    "image": "I10",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S023",
@@ -173,49 +206,61 @@
    "image": "I11",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "860066bd6567e717b39a890024b0e542bef04245393bc78323423dd8481e5c26",
+   "generation_id": "grok-job:babilyun/S024@860066bd6567e717"
   },
   {
    "id": "S025",
    "image": "I11",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "940234448aff802023a31568c86d17fa62dadeb7edd467449cf0e0e3ee9848bb",
+   "generation_id": "grok-job:babilyun/S025@940234448aff8020"
   },
   {
    "id": "S026",
    "image": "I12",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "974ef284f75024243ca30cf4a3cbc7582077e024a3486e7daeb89730e4df212f",
+   "generation_id": "grok-job:babilyun/S026@974ef284f7502424"
   },
   {
    "id": "S027",
    "image": "I12",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d103bb456c86075dde1ad0c70883f160ea215aa45f438022049bf9faf9f603be",
+   "generation_id": "grok-job:babilyun/S027@d103bb456c86075d"
   },
   {
    "id": "S028",
    "image": "I13",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S029",
    "image": "I13",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S030",
    "image": "I14",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "4a2bfb08c94c2096d6b5367df797167d78724edcf8213e45ba63c1fc97987a03",
+   "generation_id": "grok-job:babilyun/S030@4a2bfb08c94c2096"
   },
   {
    "id": "S031",
@@ -236,28 +281,36 @@
    "image": "I16",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "79f0b6b344c1696752050428dfafd4d75d73a5b77efd454446a1b147f52accee",
+   "generation_id": "grok-job:babilyun/S033@79f0b6b344c16967"
   },
   {
    "id": "S034",
    "image": "I17",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "30082034849ae03c737fdf7c06b9fe17070094414b81ef7f23aa0ef80ca6a2e4",
+   "generation_id": "grok-job:babilyun/S034@30082034849ae03c"
   },
   {
    "id": "S035",
    "image": "I18",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "17343555dd31968ea09ad558e099e96bc0a4404329198c9b7af6f2d00d394e6b",
+   "generation_id": "grok-job:babilyun/S035@17343555dd31968e"
   },
   {
    "id": "S036",
    "image": "I18",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "5f21a074b7fc6721bb654ab9cee3b663106c5685eec0c42f42115f164f32229a",
+   "generation_id": "grok-job:babilyun/S036@5f21a074b7fc6721"
   },
   {
    "id": "S037",
@@ -278,147 +331,183 @@
    "image": "I19",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S040",
    "image": "I20",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "c75661c4298968ff82a0e4723483ce2cd2b12286ec160f934bee975e265952a8",
+   "generation_id": "grok-job:babilyun/S040@c75661c4298968ff"
   },
   {
    "id": "S041",
    "image": "I21",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "defa02107c887ed1cdce6bd28edf7a8a18d2d9e9b70ec5ff7d9c707ff6cbdcbb",
+   "generation_id": "grok-job:babilyun/S041@defa02107c887ed1"
   },
   {
    "id": "S042",
    "image": "I21",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "aa1b7cef263a59939f6a70fd33944ffed3a63740da51d3ae6a30272daae90ca1",
+   "generation_id": "grok-job:babilyun/S042@aa1b7cef263a5993"
   },
   {
    "id": "S043",
    "image": "I22",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S044",
    "image": "I23",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "2eec940d7e543e8dff64b124badd8089e1d273cf13b32d7a89e27c5234c3f455",
+   "generation_id": "grok-job:babilyun/S044@2eec940d7e543e8d"
   },
   {
    "id": "S045",
    "image": "I23",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "4ee242e4807dfdc47572985cb993fbf05949edaa3d0c00de65e761f7d97f9c91",
+   "generation_id": "grok-job:babilyun/S045@4ee242e4807dfdc4"
   },
   {
    "id": "S046",
    "image": "I24",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "8475c9b679c4d30803042fd105fc6a4845e891d01d31eebc702245735b278660",
+   "generation_id": "grok-job:babilyun/S046@8475c9b679c4d308"
   },
   {
    "id": "S047",
    "image": "I25",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "7da39be4561e411ce422115a74afdae56340e3893bdfe272b8262ef993eff97d",
+   "generation_id": "grok-job:babilyun/S047@7da39be4561e411c"
   },
   {
    "id": "S048",
    "image": "I25",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "d8d81039993d97557cf7140894e9403f68c2f713cfd5899481fdf71892ace3fd",
+   "generation_id": "grok-job:babilyun/S048@d8d81039993d9755"
   },
   {
    "id": "S049",
    "image": "I26",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S050",
    "image": "I27",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "723f3ae4098fa97d8f3ee4f41fa66ba7e54aec7ca56f45547802c842d35ecfe6",
+   "generation_id": "grok-job:babilyun/S050@723f3ae4098fa97d"
   },
   {
    "id": "S051",
    "image": "I28",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S052",
    "image": "I29",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "6103ceafa822d066ea4148af6584b517ae25bf150b9702901ee3b89426cc5586",
+   "generation_id": "grok-job:babilyun/S052@6103ceafa822d066"
   },
   {
    "id": "S053",
    "image": "I29",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "e2bf0f4450176a59c6d4b78eb1be3b41fb0ebbfc5c7e88027c2f880019025fa6",
+   "generation_id": "grok-job:babilyun/S053@e2bf0f4450176a59"
   },
   {
    "id": "S054",
    "image": "I29",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "0ca85645e3e8cec0af955a874e8989f6689ecb274da03dbe567e97875fe0fdf4",
+   "generation_id": "grok-job:babilyun/S054@0ca85645e3e8cec0"
   },
   {
    "id": "S055",
    "image": "I30",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "403c1724ae1acf12e0d5930903aa7a2e9a0dbda9cc7ba5a45dae53d94994686f",
+   "generation_id": "grok-job:babilyun/S055@403c1724ae1acf12"
   },
   {
    "id": "S056",
    "image": "I31",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "f05fbe2cf0fe3cbd4c7e6c9210e259b80d950d89f860c89320cabd628f6a4d17",
+   "generation_id": "grok-job:babilyun/S056@f05fbe2cf0fe3cbd"
   },
   {
    "id": "S057",
    "image": "I31",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "grok",
+   "clip_sha256": "bb3afac093214141ac2b0972431a231f5782df0fd11de58082fcb8845fac2ef7",
+   "generation_id": "grok-job:babilyun/S057@bb3afac093214141"
   },
   {
    "id": "S058",
    "image": "I84",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S059",
    "image": "I85",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S060",
@@ -439,105 +528,132 @@
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "a7ab78d5dbf4c4466839ae268436e4023121a5b64c00504bbf0c12f962b072e9",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S063",
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "df097dd9825b268c13d29ae26bb7bf5cf3101a2325dce35a85604aaa9603722a",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S064",
    "image": "I33",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "94b5169d553e030df2587fda42f2c240e01008dd084fd5ccc41a4c5aec5dc1dc",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S065",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "5824384e9427d629aaf1e94b48ff02d90c98f93a5b3b3d9c834e3340ada51997",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S066",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "69854b10c8bd4da6a9ee1ff11598897fb92ac9321c7fc2367f10412135ebfa3a",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S067",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "89b10de73a285ed14a355f7cb9045707a2470aa18036ad2cd4cf5403b114ba28",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S068",
    "image": "I35",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "59e7a8a5358a7867772165b77c69b0eed6e26ea458257ffbdec5eb88160598ab",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S069",
    "image": "I36",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "04a1c0059903c8cf61d3b817d856a0ec56e65169cf9209c3ceaf2bbc9165be89",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S070",
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "4ad88ea3c7041c4676ccca440ce34a27681f5ffb1591ce2b5dbc3a541de975e9",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S071",
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "de716ba1a021d6229f731ee33ac9f4e94067d2d11b197e55b10220415a0dc3ad",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S072",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "b055d0a1713f88bbb80f20708c646ff87b71a9ce203ded862fc1fdf15125912d",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S073",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "2ed1ea54049689396b362c704f843269da563afb439cb712e3c03951d9d958e2",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S074",
    "image": "I39",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S075",
    "image": "I40",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S076",
    "image": "I40",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S077",
@@ -565,182 +681,221 @@
    "image": "I42",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "c5bc2e85df5fa736c227ee8a5e5e453b54c2d880b8851a0765878d576d7e57fb",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S081",
    "image": "I43",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "af3e6eec167c1a996fa6c792fe5535442909879e467b9529d604d4b21c626fc5",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S082",
    "image": "I44",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S083",
    "image": "I45",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S084",
    "image": "I46",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "a8f5df1d124237ffc65982a2cf9791a1d6d8cedf41f2e1dbd67764c09fed093d",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S085",
    "image": "I47",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S086",
    "image": "I48",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "43676c302be74f1047e27e9f99daef9c917a5fedbbc07c3ae8c5e3b3170d8ab6",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S087",
    "image": "I48",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "95413ef848a9806def26e6054f4fa171ad205cc43a30d1ace13fcb75908514dd",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S088",
    "image": "I49",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "bfc23b4ee56fe15b73d4bdba291bb89cf00762aca8a00014a9788e8d0a7253df",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S089",
    "image": "I50",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "ec7bde4d41d9533e2155b5f145847185ea329a768f9635c52ab94985859e8044",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S090",
    "image": "I50",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "aea499df5bee93534bc2de40f67ccc9116f3e2fa13a3778521c29838a90d64d5",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S091",
    "image": "I51",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "12e15f4eeb8db762306e51d390aec0495b02583eb3756b2dc6a0e8584e0167e3",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S092",
    "image": "I52",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "bd63a91c705928ea5fb0c1914bcd4631ba0804b6a82a70e61fd468fca27f0520",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S093",
    "image": "I53",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "375ee93779aaac3e43a010a40df7ffedaa2b0c169f878c447196c40c91195725",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S094",
    "image": "I54",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S095",
    "image": "I54",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S096",
    "image": "I55",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S097",
    "image": "I56",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S098",
    "image": "I57",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S099",
    "image": "I86",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S100",
    "image": "I58",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "5f2e1a7807e37e078ad0caeb9e6b880474964548870a7462a76f69ddbd994aa2",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S101",
    "image": "I59",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S102",
    "image": "I59",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S103",
    "image": "I60",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S104",
    "image": "I60",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S105",
    "image": "I61",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "574749c9be49ada1904d9e73c867d713ce9936a04b86abad638be9be075614cf",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S106",
@@ -754,126 +909,160 @@
    "image": "I62",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "f6780bb47158db178cf8b46184c19c3185fddc4979b8b383d9d00e5b6515bcf6",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S108",
    "image": "I63",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S109",
    "image": "I64",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "f4cc58a0c60b9fc0003cdc0b9d66de2d7ea0ee632bed74fab67137959a239e20",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S110",
    "image": "I64",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "54e61f9a8d6c93a1e4d6cbb1882fe602e8721735640649bf163af8a072f67d4f",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S111",
    "image": "I65",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "4aa283a6e1a34406e660decbb3fcb2c646251b98c9586d8529fab569c52b16a7",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S112",
    "image": "I66",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "77725aee7b8b6db69018862d2922f437438048da594ebcd0779fcc82d754dc69",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S113",
    "image": "I66",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "b01a53e7183a7b4a3b7528d9a8231e68a11a156612760cb3c0e9143ff00ae85e",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S114",
    "image": "I87",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S115",
    "image": "I67",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "167e78c26aa8476d8943319b288393ffc6710008f4b971f7215bea7a143562c7",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S116",
    "image": "I67",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "83595a0d8555739a68d7a90c2183d3d239445ba0f9acd1f2a9ccaf270a379a04",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S117",
    "image": "I68",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "849035d6d331cf85f12bfd9e2babbc671a1a569797717a75f48d18943999db0d",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S118",
    "image": "I68",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "f1373a9479f4aa9ea433ab304f6aeee628998e68d4bd57306581039d726a9296",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S119",
    "image": "I93",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "6e7304c16686c80915a31dc9e0302ea140a1e6b20a64e8c791007406a23529ff",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S120",
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "850167a15d479a2c47bba4ded152cdbc8f05e0ae73f6021b6828b642af9ef704",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S121",
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "09df0942845f902efbcd7f190ddbb3d2fd57c5deebc545b21bc8711e8bb2b563",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S122",
    "image": "I70",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "0aec9eb424cef9204957db9e992a7e24292098afed08ff82559521dd51cc3d74",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S123",
    "image": "I71",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "f64083ac59ccb77b6c464982b8c14e4e3392016bfa4d388198500482b785a942",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S124",
    "image": "I88",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "4d2cb731718dfef8bac232d2d1ba787ecdb6a1aa94fc3cf7c27da323ef20c74c",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S125",
@@ -887,70 +1076,89 @@
    "image": "I72",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S127",
    "image": "I73",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "2edba0fbe81f3f98731b27044e86b0ecca33870d21f2988c092a5cc180e51bcb",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S128",
    "image": "I74",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "879d3c96702f8a86f048f81ebb582092fed12dcad3cce93e3294fa9150e1eec8",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S129",
    "image": "I75",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "da09621835df81e43f3cd7ddb891803b43361f6eba9ef82d138f6a0c9d2c0355",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S130",
    "image": "I75",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "359d3314f03855d2ce28e7c5c079a73d09702a0ef59ba4676822eea708d8572f",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S131",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "8621d1aac4d79330de5f687a286ee8b8cdfb8bf27013a53a21956a892dce48e8",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S132",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "f34e4f11ad0c966e42312d7022bcf3c099906925fa8e93bd0219bbaa833193aa",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S133",
    "image": "I77",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "e81e957e108ee7d34bb0e1294acb2b21610f1105d932da847d7e01c0f074ff15",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S134",
    "image": "I77",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "a40942053305cbb36ba21265d3bd50ad10793bb187b8e2a1c94aa1dbcce277d6",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S135",
    "image": "I78",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "801f2255c5496c7a3a8dc0688801482f713d2c43e50f766a20f972b78cd443b2",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S136",
@@ -964,35 +1172,44 @@
    "image": "I79",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "33e3a2075a0802913504eb7ee5c3db5600222bf0c9a548a6a9976385b75fddc1",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S138",
    "image": "I80",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "5b9dcbbc7af9ab51e4ee2122bf359bc50fede2b647af287f4a94e79cb0d6c7cc",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S139",
    "image": "I80",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "d767f1b41cf8c52aad4e2be0b54b23acfd6197d54a6a94eef8c965e686a5ecef",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S140",
    "image": "I90",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S141",
    "image": "I91",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "aaa5d63dc1e6ba2d45bae9b3e8c7308a8ccb280a1778df5b92ab64eebbe22621",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   },
   {
    "id": "S142",
@@ -1013,28 +1230,33 @@
    "image": "I81",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S145",
    "image": "I81",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S146",
    "image": "I82",
    "kind_now": "kb3d",
    "class": "camera_ambient",
-   "engine": "kb3d"
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
   },
   {
    "id": "S147",
    "image": "I83",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid"
+   "engine": "hybrid",
+   "clip_sha256": "6f7ae20dc526e6c067e11d55d318734e47c8e504d4b7f43272a830af14e98e6b",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
   }
  ]
 }
