@@ -71,6 +71,13 @@ def film_blocks(proj: str) -> list[dict]:
 
 
 def cues(proj: str, blocks: list[dict]) -> list[tuple[float, float, str]]:
+    # أزمنة الكتل في الفيلم نفسه تغلب: التقدير من المدد يُسقط الوقفات، فتسبق الترجمة الكلام نحو 20 ثانية في آخر الفيلم (بابليون 2026-12-28)
+    bt_p = os.path.join(proj, "film_bt.json")
+    if os.path.exists(bt_p):
+        with open(bt_p, encoding="utf-8") as f:
+            bt = json.load(f)
+        if all(b["id"] in bt for b in blocks):
+            return [(bt[b["id"]][0], bt[b["id"]][1], b["text"].strip()) for b in blocks]
     rows, t = [], 0.0
     used_audio = False
     for b in blocks:
