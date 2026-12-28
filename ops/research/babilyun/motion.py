@@ -9,7 +9,10 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "motion_classes.json")
 # اللقطات الحيّة التي لا يتحرك فيها جسم؛ وكل حيّة سواها حركة أجسام
-FREE = {}   # يُملأ بعد معاينة الصور: ما أمكن لمدار أو alive.py أن يحركه بلا جسم
+FREE = {}
+# نفد رصيد جروك بعد 23 مقطعًا: صور hybrid.json يحرّكها tools/hybrid_motion.py بأمر المالك 2026-12-28 (ops/locks.json: body_free_motion)
+with open(os.path.join(HERE, "hybrid.json"), encoding="utf-8") as _f:
+    HYBRID = set(json.load(_f))
 KEEP = ("clip_sha256", "generation_id", "review")
 TRIAL = {"status": "passed", "ref": "khaybar-madar-trial-2026-12-21", "sample_passed": "6 من 11",
          "approved_by": "المالك فوّض القرار 2026-12-21، والتجربة نفسها في ops/research/khaybar/madar_trial.md؛ وكل لقطة هنا تُراجع بالعين"}
@@ -25,7 +28,7 @@ def rows(shots):
     for s in shots:
         kind, img = s.get("kind"), s["file"].split(".")[0]
         if kind == "live":
-            c, e = FREE.get(img, ("body", "grok"))
+            c, e = FREE.get(img, ("body", "hybrid" if img in HYBRID else "grok"))
             r = {"id": s["id"], "image": img, "kind_now": kind, "class": c, "engine": e}
         elif kind == "kb3d":
             r = {"id": s["id"], "image": img, "kind_now": kind, "class": "camera_ambient", "engine": "kb3d"}

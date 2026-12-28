@@ -42,6 +42,15 @@ class PerShot(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.check_motion(100, m, trial=TRIAL)
 
+    def test_body_free_only_by_named_owner_order(self):
+        m = shots(("paid", 30, {}), ("free", 70, {"class": "body", "review": "سليم"}))
+        gate.check_motion(100, m, trial=TRIAL, body_order="أمر المالك")
+        m[1].pop("review")
+        with self.assertRaises(ValueError):
+            gate.check_motion(100, m, trial=TRIAL, body_order="أمر المالك")
+        self.assertIsNone(gate.body_free_order("khaybar"))
+        self.assertIsNone(gate.body_free_order(None))
+
     def test_review_required(self):
         m = shots(("paid", 30, {}), ("free", 70, {"class": "light_life"}))
         with self.assertRaises(ValueError):

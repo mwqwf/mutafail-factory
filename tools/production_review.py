@@ -87,13 +87,22 @@ def hybrid_motion_allowed(meta, approval, report, media_name):
 #     ⇐ مسموحة مجاناً (مدار) بشرط مراجعة عين مسمّاة `review`، وبعد تجربة مقارنة ناجحة مسجّلة في التقرير
 #     `free_motion_trial` = {"status": "passed", "ref": ...}.
 #   card وmap ⇐ مجانية دائماً (بطاقات النص والخرائط).
-#   body (حركة أجسام حقيقية: عدو، اقتحام، زحف) ⇐ مدفوعة دائماً، ولا تُقبل مجانية بحال.
+#   body (حركة أجسام حقيقية: عدو، اقتحام، زحف) ⇐ مدفوعة، ولا تُقبل مجانية إلا بأمر مالك مسجّل للفيلم باسمه
+#     (ops/locks.json، المفتاح body_free_motion) ومراجعة عين لكل لقطة.
 # سجلّ بلا أي `class` في لقطاته المجانية (الأفلام السابقة) يبقى على القاعدة القديمة 75٪.
 FREE_CLASSES = ("camera_ambient", "light_life", "card", "map")
 TRIAL_CLASSES = ("camera_ambient", "light_life")
 
 
-def check_motion(frames, motion, allow_hybrid=False, trial=None):
+def body_free_order(slug):
+    """أمر المالك المسمّى لهذا الفيلم وحده بتحريك أجسام مجاني (ops/locks.json، المفتاح body_free_motion)، أو None."""
+    from datetime import date
+    locks = read(Path(__file__).resolve().parent.parent / "ops" / "locks.json")
+    return next((e["owner_decision"] for e in locks.get("exceptions", []) if e.get("key") == "body_free_motion" and slug and e.get("slug") == slug
+                 and str(e.get("owner_decision") or "").strip() and date.today().isoformat() <= e.get("expires", "")), None)
+
+
+def check_motion(frames, motion, allow_hybrid=False, trial=None, body_order=None):
     end = paid = 0
     per_shot = any(s.get("kind") == "free" and s.get("class") for s in motion)
     for shot in motion:
@@ -107,7 +116,12 @@ def check_motion(frames, motion, allow_hybrid=False, trial=None):
         elif per_shot and not allow_hybrid:
             c = shot.get("class")
             if c == "body":
-                raise ValueError("لقطة حركة أجسام حقيقية مجانية: تبقى لجروك المدفوع")
+                if not body_order:
+                    raise ValueError("لقطة حركة أجسام حقيقية مجانية: تبقى لجروك المدفوع")
+                if not str(shot.get("review") or "").strip():
+                    raise ValueError("لقطة أجسام مجانية بأمر المالك بلا مراجعة عين مسمّاة")
+                end = stop
+                continue
             if c not in FREE_CLASSES:
                 raise ValueError("لقطة مجانية بلا صنف صالح (%s)" % c)
             if c in TRIAL_CLASSES:
@@ -158,7 +172,7 @@ def check_export(root, media, report, destination):
     allowed = hybrid_motion_allowed(read(root / "publish.json"), approval, report, media.name)
     if report.get("motion_exception") and not allowed:
         raise ValueError("استثناء التحريك لا ينطبق على هذا الريل")
-    check_motion(frames, report["motion"], allowed, report.get("free_motion_trial"))
+    check_motion(frames, report["motion"], allowed, report.get("free_motion_trial"), body_free_order(read(root / "publish.json").get("slug")))
     for field in ("branding_review", "sfx_review", "mix_review", "face_review", "climax_review", "opening_review", "thumbnail_review"):
         if not isinstance(report.get(field), str) or not report[field].strip():
             raise ValueError("غياب دليل المعاينة: " + field)

@@ -84,11 +84,61 @@ def load_model(path: Path):
     return m.eval().to(memory_format=torch.channels_last)     # أسرع 14٪ على المعالج بالناتج نفسه
 
 
+def openvino_model(model, n=276):
+    """النموذج نفسه بأوزانه نفسها على OpenVINO بنصف الدقة، للمعالج ذي وحدة المصفوفات (amx_bf16): نحو سبعة أضعاف السرعة،
+    والفرق عن الأصل نحو ثلث درجة من 255 في المتوسط (قيس 2026-12-28). يعيد None إن غاب المعالج أو المكتبة فيبقى torch."""
+    try:
+        if "amx_bf16" not in Path("/proc/cpuinfo").read_text(encoding="utf-8"):
+            return None
+        import openvino as ov
+        from openvino import opset13 as o
+    except (OSError, ImportError):
+        return None
+    import numpy as np
+    import torch
+    w = {k: v.contiguous(memory_format=torch.contiguous_format).numpy() if v.ndim == 4 else v.numpy() for k, v in model.state_dict().items()}
+    k = lambda a, t=np.float32: o.constant(np.array(a, t))
+
+    def conv(x, name):
+        y = o.convolution(x, o.constant(w[name + ".weight"]), [1, 1], [1, 1], [1, 1], [1, 1])
+        return o.add(y, o.constant(w[name + ".bias"].reshape(1, -1, 1, 1)))
+
+    lrelu = lambda x: o.prelu(x, k([.2]))
+    residual = lambda y, x: o.add(o.multiply(y, k(.2)), x)
+    double = lambda x: o.interpolate(x, k([2, 2]), "nearest", "scales", [0] * 4, [0] * 4, "asymmetric", "floor", axes=k([2, 3], np.int64))
+
+    def rdb(x, name):
+        c = [x]
+        for i in range(1, 5):
+            c.append(lrelu(conv(o.concat(c, 1) if i > 1 else x, "%s.conv%d" % (name, i))))
+        return residual(conv(o.concat(c, 1), name + ".conv5"), x)
+
+    inp = o.parameter([1, 3, n, n], np.float32)
+    f = f0 = conv(o.space_to_depth(inp, "depth_first", 2), "conv_first")
+    for b in range(23):
+        g = f
+        for r in (1, 2, 3):
+            g = rdb(g, "body.%d.rdb%d" % (b, r))
+        f = residual(g, f)
+    f = o.add(f0, conv(f, "conv_body"))
+    f = lrelu(conv(double(f), "conv_up1"))
+    f = lrelu(conv(double(f), "conv_up2"))
+    net = ov.Model([conv(lrelu(conv(f, "conv_hr")), "conv_last")], [inp])
+    run = ov.Core().compile_model(net, "CPU", {"INFERENCE_PRECISION_HINT": "bf16", "PERFORMANCE_HINT": "LATENCY"})
+
+    def call(t):
+        h, v = t.shape[2], t.shape[3]                          # بلاطة الحافة تُكمل بمرآتها ثم يُقصّ الزائد
+        q = torch.nn.functional.pad(t, (0, n - v, 0, n - h), mode="reflect") if (h, v) != (n, n) else t
+        return torch.from_numpy(run(q.contiguous().numpy())[0].copy())[:, :, :h * 2, :v * 2]
+    return call
+
+
 def esrgan_x2(model):
     """دالة تكبير ×2 ببلاطات 256 وحشوة 10 (لا خياطة ظاهرة)."""
     import numpy as np
     import torch
     import torch.nn.functional as F
+    fast = openvino_model(model)
 
     @torch.inference_mode()
     def up(img: Image.Image, tile=256, pad=10) -> Image.Image:
@@ -102,7 +152,7 @@ def esrgan_x2(model):
                 ph, pw = t.shape[2] % 2, t.shape[3] % 2
                 if ph or pw:
                     t = F.pad(t, (0, pw, 0, ph), mode="reflect")
-                o = model(t.contiguous(memory_format=torch.channels_last))
+                o = fast(t) if fast and min(t.shape[2:]) > 138 else model(t.contiguous(memory_format=torch.channels_last))
                 th, tw = min(tile, H - y), min(tile, W - x0)
                 ty, tx = y - ys, x0 - xs
                 out[:, :, y * 2:(y + th) * 2, x0 * 2:(x0 + tw) * 2] = o[:, :, ty * 2:(ty + th) * 2, tx * 2:(tx + tw) * 2]

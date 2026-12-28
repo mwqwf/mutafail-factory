@@ -269,7 +269,8 @@ def before(proj: Path) -> int:
         total = round(end * FPS)
         m, errs = motion(proj, tl, total)
         if not errs:
-            pr.check_motion(total, m, False, rd(proj / "motion_classes.json").get("free_motion_trial"))
+            pr.check_motion(total, m, False, rd(proj / "motion_classes.json").get("free_motion_trial"),
+                            pr.body_free_order(rd(proj / "publish.json").get("slug")))
         if pr.preflight(proj)["channel"] == "history" and end > pr.history_cap_seconds():
             errs.append("مدة الفيلم المتوقعة تتجاوز سقف القناة")
         y.check_fingerprint(str(proj), end)

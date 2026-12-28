@@ -68,14 +68,14 @@
    "image": "I05",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S010",
    "image": "I05",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S011",
@@ -439,84 +439,84 @@
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S063",
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S064",
    "image": "I33",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S065",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S066",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S067",
    "image": "I34",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S068",
    "image": "I35",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S069",
    "image": "I36",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S070",
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S071",
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S072",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S073",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S074",
@@ -565,14 +565,14 @@
    "image": "I42",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S081",
    "image": "I43",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S082",
@@ -593,7 +593,7 @@
    "image": "I46",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S085",
@@ -607,56 +607,56 @@
    "image": "I48",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S087",
    "image": "I48",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S088",
    "image": "I49",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S089",
    "image": "I50",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S090",
    "image": "I50",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S091",
    "image": "I51",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S092",
    "image": "I52",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S093",
    "image": "I53",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S094",
@@ -705,7 +705,7 @@
    "image": "I58",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S101",
@@ -740,7 +740,7 @@
    "image": "I61",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S106",
@@ -754,7 +754,7 @@
    "image": "I62",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S108",
@@ -768,35 +768,35 @@
    "image": "I64",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S110",
    "image": "I64",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S111",
    "image": "I65",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S112",
    "image": "I66",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S113",
    "image": "I66",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S114",
@@ -810,70 +810,70 @@
    "image": "I67",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S116",
    "image": "I67",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S117",
    "image": "I68",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S118",
    "image": "I68",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S119",
    "image": "I93",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S120",
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S121",
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S122",
    "image": "I70",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S123",
    "image": "I71",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S124",
    "image": "I88",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S125",
@@ -894,63 +894,63 @@
    "image": "I73",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S128",
    "image": "I74",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S129",
    "image": "I75",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S130",
    "image": "I75",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S131",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S132",
    "image": "I76",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S133",
    "image": "I77",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S134",
    "image": "I77",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S135",
    "image": "I78",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S136",
@@ -964,21 +964,21 @@
    "image": "I79",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S138",
    "image": "I80",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S139",
    "image": "I80",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S140",
@@ -992,7 +992,7 @@
    "image": "I91",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   },
   {
    "id": "S142",
@@ -1034,7 +1034,7 @@
    "image": "I83",
    "kind_now": "live",
    "class": "body",
-   "engine": "grok"
+   "engine": "hybrid"
   }
  ]
 }
