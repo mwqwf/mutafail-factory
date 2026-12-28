@@ -1,0 +1,1040 @@
+{
+ "_وصف": "صنف حركة كل لقطة ومحرّكها ومراجعتها؛ يُبنى من motion.py. ما بلا clip_sha256 ينتظر مقطعه.",
+ "free_motion_trial": {
+  "status": "passed",
+  "ref": "khaybar-madar-trial-2026-12-21",
+  "sample_passed": "6 من 11",
+  "approved_by": "المالك فوّض القرار 2026-12-21، والتجربة نفسها في ops/research/khaybar/madar_trial.md؛ وكل لقطة هنا تُراجع بالعين"
+ },
+ "shots": [
+  {
+   "id": "S001",
+   "image": "I01",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S002",
+   "image": "I01",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S003",
+   "image": "I02",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S004",
+   "image": "I02",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S005",
+   "image": "I03",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S006",
+   "image": "I03",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S007",
+   "image": "I04",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S008",
+   "image": "I04",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S009",
+   "image": "I05",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S010",
+   "image": "I05",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S011",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S012",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S013",
+   "image": "I07",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S014",
+   "image": "I08",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S015",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S016",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S017",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S018",
+   "image": "I09",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S019",
+   "image": "I09",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S020",
+   "image": "M02",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S021",
+   "image": "I10",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S022",
+   "image": "I10",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S023",
+   "image": "M03",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S024",
+   "image": "I11",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S025",
+   "image": "I11",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S026",
+   "image": "I12",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S027",
+   "image": "I12",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S028",
+   "image": "I13",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S029",
+   "image": "I13",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S030",
+   "image": "I14",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S031",
+   "image": "M10",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S032",
+   "image": "M10",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S033",
+   "image": "I16",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S034",
+   "image": "I17",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S035",
+   "image": "I18",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S036",
+   "image": "I18",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S037",
+   "image": "M04",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S038",
+   "image": "M04",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S039",
+   "image": "I19",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S040",
+   "image": "I20",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S041",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S042",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S043",
+   "image": "I22",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S044",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S045",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S046",
+   "image": "I24",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S047",
+   "image": "I25",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S048",
+   "image": "I25",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S049",
+   "image": "I26",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S050",
+   "image": "I27",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S051",
+   "image": "I28",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S052",
+   "image": "I29",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S053",
+   "image": "I29",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S054",
+   "image": "I29",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S055",
+   "image": "I30",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S056",
+   "image": "I31",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S057",
+   "image": "I31",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S058",
+   "image": "I84",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S059",
+   "image": "I85",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S060",
+   "image": "M05",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S061",
+   "image": "M05",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S062",
+   "image": "I32",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S063",
+   "image": "I32",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S064",
+   "image": "I33",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S065",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S066",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S067",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S068",
+   "image": "I35",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S069",
+   "image": "I36",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S070",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S071",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S072",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S073",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S074",
+   "image": "I40",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S075",
+   "image": "I40",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S076",
+   "image": "I39",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S077",
+   "image": "M06",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S078",
+   "image": "M06",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S079",
+   "image": "M06",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S080",
+   "image": "I42",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S081",
+   "image": "I43",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S082",
+   "image": "I44",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S083",
+   "image": "I45",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S084",
+   "image": "I46",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S085",
+   "image": "I47",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S086",
+   "image": "I48",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S087",
+   "image": "I48",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S088",
+   "image": "I49",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S089",
+   "image": "I50",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S090",
+   "image": "I50",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S091",
+   "image": "I51",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S092",
+   "image": "I52",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S093",
+   "image": "I53",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S094",
+   "image": "I54",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S095",
+   "image": "I54",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S096",
+   "image": "I55",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S097",
+   "image": "I56",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S098",
+   "image": "I57",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S099",
+   "image": "I86",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S100",
+   "image": "I58",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S101",
+   "image": "I59",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S102",
+   "image": "I59",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S103",
+   "image": "I60",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S104",
+   "image": "I60",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S105",
+   "image": "I61",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S106",
+   "image": "M07",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S107",
+   "image": "I62",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S108",
+   "image": "I63",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S109",
+   "image": "I64",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S110",
+   "image": "I64",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S111",
+   "image": "I65",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S112",
+   "image": "I66",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S113",
+   "image": "I66",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S114",
+   "image": "I87",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S115",
+   "image": "I67",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S116",
+   "image": "I67",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S117",
+   "image": "I68",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S118",
+   "image": "I68",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S119",
+   "image": "I93",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S120",
+   "image": "I69",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S121",
+   "image": "I69",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S122",
+   "image": "I70",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S123",
+   "image": "I71",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S124",
+   "image": "I88",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S125",
+   "image": "M11",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S126",
+   "image": "I72",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S127",
+   "image": "I73",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S128",
+   "image": "I74",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S129",
+   "image": "I75",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S130",
+   "image": "I75",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S131",
+   "image": "I76",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S132",
+   "image": "I76",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S133",
+   "image": "I77",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S134",
+   "image": "I77",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S135",
+   "image": "I78",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S136",
+   "image": "M08",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S137",
+   "image": "I79",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S138",
+   "image": "I80",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S139",
+   "image": "I80",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S140",
+   "image": "I90",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S141",
+   "image": "I91",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  },
+  {
+   "id": "S142",
+   "image": "C01",
+   "kind_now": "compare",
+   "class": "card",
+   "engine": null
+  },
+  {
+   "id": "S143",
+   "image": "M09",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S144",
+   "image": "I81",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S145",
+   "image": "I81",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S146",
+   "image": "I82",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d"
+  },
+  {
+   "id": "S147",
+   "image": "I83",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "thumbs": [
+  {
+   "id": "a",
+   "file": "thumb-a.jpg",
+   "text": [
+    "انظر فوقك"
+   ],
+   "source_asset": "images/I37.jpg",
+   "concept": "رجل بعباءة رملية من ظهره يخرج من باب حصن شاهق مضاء بالنهار، وفوقه مباشرة جندي رومي بخوذة يصرخ ووجهه غاضب ويدفع كتلة حجر ضخمة إلى حافة الشرفة",
+   "evidence": [
+    "خطر واحد يفهم في ثانية",
+    "مواجهة بين اثنين: من فوق ومن تحت",
+    "نهار ساطع بعد مصغرتين داكنتين"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I37.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Bright daylight, low angle at the foot of a colossal Roman fortress gate of banded brick and stone. In the lower centre a man in a plain sand-coloured cloak and white turban, seen from behind, walks out under the arch. Directly above him on the parapet a Roman soldier in an iron helmet, face visible, angry and shouting, pushes a huge limestone block over the edge. Put this exact Arabic text on one line at the upper left: «انظر فوقك». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "b",
+   "file": "thumb-b.jpg",
+   "text": [
+    "درجة واحدة"
+   ],
+   "source_asset": "images/I66.jpg",
+   "concept": "محارب بعمامة صفراء من ظهره على سلم خشبي يمد يده إلى شرفة سور هائل وسيفه في يده الأخرى، وحارس رومي بخوذة يلتفت نحوه بفزع",
+   "evidence": [
+    "فعل واحد واضح",
+    "العمامة الصفراء بؤرة اللون",
+    "مواجهة وشيكة"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I66.jpg, make a YouTube thumbnail, 1920x1080, 16:9. High on a gigantic fortress wall at night a lean warrior in a bright yellow turban and mail shirt, seen from behind, reaches the last rung of a rough ladder with a straight sword in one hand; above him one Roman sentry in an iron helmet turns, face visible and shocked, torch in hand. Strong amber against deep blue. Put this exact Arabic text on one line at the upper left: «درجة واحدة». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  },
+  {
+   "id": "c",
+   "file": "thumb-c.jpg",
+   "text": [
+    "الخطر خلفهم"
+   ],
+   "source_asset": "images/I23.jpg",
+   "concept": "وجه قائد رومي بخوذة يلتفت مذعورا في المقدمة، وخلفه سيل خيل ينحدر من وراء تل حجري في ضوء الشروق",
+   "evidence": [
+    "وجه خصم منفعل (ذات السلاسل وجرجة والخندق)",
+    "سبب الذعر ظاهر خلفه"
+   ],
+   "chatgpt_prompt": "Using the attached film still images/I23.jpg, make a YouTube thumbnail, 1920x1080, 16:9. Close foreground on the right: a clean-shaven Roman officer in an iron helmet twisting round, face visible, eyes wide with panic. Behind him at sunrise a flood of Arab horsemen, tiny and in silhouette, pours down from behind a limestone hill. Put this exact Arabic text on one line at the upper left: «الخطر خلفهم». Keep it photoreal, matching the attached film still. Arabic letters must be correct, connected and right-to-left, bold white with a thick black outline, very large and readable on a phone screen. No other text, no logo, no episode number, no badge, no border. No woman, no blood, no crosses or religious symbols, and no Muslim face: every Muslim figure from behind. Output 1920x1080, 16:9, JPG under 2 MB."
+  }
+ ]
+}

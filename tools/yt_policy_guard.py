@@ -332,8 +332,28 @@ def _as_datetime(value) -> dt.datetime | None:
     return out if out.tzinfo else out.replace(tzinfo=dt.timezone.utc)
 
 
-def check_long_film_cadence(publish_at, history=(), now: dt.datetime | None = None) -> None:
+def owner_exception(slug, key: str, value: str) -> bool:
+    """استثناء مالك لفيلم واحد من ops/locks.json: يلزمه اسم الحلقة ونص قرار المالك وتاريخ لم ينته.
+
+    المفاتيح: G15_cap («+1» فيلم واحد فوق حد ما قبل المراجعة؛ الفجوة والتجميد باقيان)،
+    وD14_era (العصر المسمّى وحده في film_distinct_guard؛ البطل والمسرح وسائر البنود باقية).
+    """
+    import locks
+    return bool(slug) and locks._excepted(locks.load(), key, value, slug)
+
+
+def project_slug(proj) -> str | None:
+    """اسم الحلقة من publish.json وحده: الاستثناء لا يُمنح لاسم مجلد."""
+    try:
+        return json.loads((Path(proj) / "publish.json").read_text(encoding="utf-8")).get("slug")
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def check_long_film_cadence(publish_at, history=(), now: dt.datetime | None = None, slug: str | None = None) -> None:
     """G15: فيلم طويل كل ≥6 أيام، ≤3 قبل 2027-01-10 من 2026-12-17، تجميد 7–10 يناير.
+
+    slug اسم الحلقة: من له استثناء المالك G15_cap يُسمح له بفيلم واحد فوق الحد، لا بأكثر.
 
     history تواريخ أفلام طويلة سابقة (datetime/date/ISO). خارج نافذة
     ما قبل المراجعة لا قيد من هذه القاعدة.
@@ -352,7 +372,7 @@ def check_long_film_cadence(publish_at, history=(), now: dt.datetime | None = No
         )
     past = sorted(t for t in (_as_datetime(h) for h in history or ()) if t and t < target)
     in_window = [t for t in past if CADENCE_FROM <= t.date() <= CADENCE_UNTIL]
-    if len(in_window) >= LONG_FILM_MAX_BEFORE_REVIEW:
+    if len(in_window) >= LONG_FILM_MAX_BEFORE_REVIEW + owner_exception(slug, "G15_cap", "+1"):
         raise Blocked(
             "G15",
             "بلغت الأفلام الطويلة %d قبل قرار المراجعة %s منذ %s: لا فيلم آخر قبل القرار"
@@ -615,7 +635,8 @@ def plan(proj: str, meta: dict) -> None:
         publish_at = (meta.get("publishAt") or meta.get("publish_at")
                       or film_meta.get("publishAt") or film_meta.get("publish_at"))
         # الرفع الخاص بلا موعد يغلب موعد الحمولة (upload)، فوتيرته تنبيه
-        advise(check_long_film_cadence, publish_at, long_film_history(project_channel(proj)), private=private_upload())
+        advise(check_long_film_cadence, publish_at, long_film_history(project_channel(proj)),
+               slug=project_slug(proj), private=private_upload())
     pv = private_upload()
     advise(lambda: check_film_distinct(proj, reels_only), private=pv)
     if proj:

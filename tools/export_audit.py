@@ -121,7 +121,7 @@ def _cadence(proj: Path):
     m = rd(proj / "publish.json")
     f = m.get("film") or {}
     at = m.get("publishAt") or m.get("publish_at") or f.get("publishAt") or f.get("publish_at")
-    y.check_long_film_cadence(at, y.long_film_history(y.project_channel(str(proj))))
+    y.check_long_film_cadence(at, y.long_film_history(y.project_channel(str(proj))), slug=y.project_slug(proj))
     return []
 
 

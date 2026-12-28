@@ -325,6 +325,21 @@ class Shorts(unittest.TestCase):
               "at": (now - dt.timedelta(days=i + 1)).isoformat()} for i in range(3)]
         self.bad("S9", self.f, hist=h, now=now)
 
+    def test_owner_exception_is_one_film_one_extra(self):
+        import locks
+        from unittest import mock
+        film = lambda slug, exp="2999-01-01", why="نص المالك": {"key": "G15_cap", "value": "+1", "slug": slug,
+                                                               "owner_decision": why, "expires": exp}
+        hist = ["2026-12-19T18:00:00+00:00", "2026-12-23T18:00:00+00:00", "2026-12-24T18:00:00+00:00"]
+        at, f = "2027-01-04T17:00:00+00:00", g.check_long_film_cadence
+        with mock.patch.object(locks, "load", return_value={"exceptions": [film("one"), film("old", "2026-01-01"), film("silent", why="")]}):
+            for slug in (None, "other", "old", "silent"):   # بلا اسم، أو فيلم آخر، أو استثناء منتهٍ، أو بلا قرار مالك
+                self.bad("G15", f, at, hist, slug=slug)
+            f(at, hist, slug="one")
+            self.bad("G15", f, at, hist + ["2026-12-26T18:00:00+00:00"], slug="one")   # فيلم خامس
+            self.bad("G15", f, "2026-12-28T17:00:00+00:00", hist, slug="one")          # فجوة الستة أيام باقية
+            self.bad("G15", f, "2027-01-08T17:00:00+00:00", hist, slug="one")          # التجميد باقٍ
+
     def test_no_shorts_guard_bypass(self):
         src = (Path(__file__).parent / "yt_policy_guard.py").read_text(encoding="utf-8")
         self.assertNotIn("environ.get(\"SHORTS", src)

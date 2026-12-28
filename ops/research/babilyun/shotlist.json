@@ -1,0 +1,630 @@
+[
+ {
+  "id": "I01",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind walking alone through a colossal Roman fortress gateway between two round towers of banded brick and stone, two Roman guards in silhouette on each side",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I02",
+  "subject": "Two thick arms hugging a heavy rough limestone block on the edge of a parapet directly above a gateway, no person visible above the shoulders",
+  "size": "close",
+  "angle": "high",
+  "light": "day"
+ },
+ {
+  "id": "I03",
+  "subject": "The Roman garrison commander, a heavy clean-shaven man in a bronze scale cuirass over a dark red tunic with a plain red cloak, leaning to the ear of a Roman soldier who is seen from behind and pointing up at the gate roof, narrow scheming eyes and a thin crooked smirk, nothing noble or serene in his face",
+  "size": "medium",
+  "angle": "eye",
+  "light": "interior",
+  "permitted_visible_subject": "The Roman garrison commander"
+ },
+ {
+  "id": "I04",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind walking down a long dark vaulted passage toward a bright gate opening, his shadow long behind him",
+  "size": "wide",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I05",
+  "subject": "An Arab man in a striped cloak seen from behind passing close beside a man in a sand-coloured cloak also seen from behind, their shoulders almost touching in a torch-lit passage",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior"
+ },
+ {
+  "id": "I06",
+  "subject": "A pair of leather sandals stopped on worn flagstones exactly at the edge where shade meets sunlight, the hem of a sand-coloured cloak above them, no person visible above the knees",
+  "size": "detail",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I07",
+  "subject": "A huge limestone block balanced on a parapet lip seen from directly below against a white sky, a trickle of grit on its edge, no person visible",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I08",
+  "subject": "A towering fortress wall of banded brick and pale stone at dusk with one thin wooden ladder standing against it, tiny under the battlements, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I09",
+  "subject": "A massive Roman river fortress with round twin towers and high walls of banded brick and pale limestone rising between a broad green Nile and a wide dry trench, a small Arab column seen from behind halted before it",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I10",
+  "subject": "Rows of black four-pointed iron spikes planted in the dust in front of a wooden trench gate, heat shimmer behind them, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I11",
+  "subject": "Small groups of Arab warriors seen from behind spread thinly along a long ridge of sand with many plain banners, far apart from each other",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "golden"
+ },
+ {
+  "id": "I12",
+  "subject": "A wide dry trench seen from its lip with a brick fortress wall beyond it, Roman soldiers in silhouette on the wall shouting across with cupped hands",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I13",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind standing alone at the edge of a deep trench, his few men small in the distance beside him",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I14",
+  "subject": "A reed pen beside a folded blank papyrus being tied with a cord by two hands in wool sleeves on a camel saddle, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I16",
+  "subject": "A lean desert scout in a brown cloak seen from behind pointing with his whole arm toward a long bare limestone hill, a cloaked man beside him seen from behind",
+  "size": "medium",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I17",
+  "subject": "Lines of a hill and a trench drawn with a stick in smooth sand, the stick held by a brown sleeve, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I18",
+  "subject": "A dense column of Arab horsemen seen from behind riding out at night in loose robes, the hooves wrapped in dark dust, no torches",
+  "size": "wide",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I19",
+  "subject": "Rows of men in plain robes seen from behind standing in prayer on open sand at first light, their saddled horses waiting behind them",
+  "size": "wide",
+  "angle": "high",
+  "light": "dawn"
+ },
+ {
+  "id": "I20",
+  "subject": "An Arab battle line seen from behind walking forward with round leather shields and spears toward a distant Roman line at sunrise",
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I21",
+  "subject": "Two lines of infantry meeting shield against shield in thick haze, Arab warriors seen from behind in front, Roman helmets in shadow beyond",
+  "size": "wide",
+  "angle": "eye",
+  "light": "dawn"
+ },
+ {
+  "id": "I22",
+  "subject": "The backs of a packed Roman infantry rank in scale armour and iron helmets seen from behind, all leaning forward, an empty limestone hill behind them at the edge of the frame",
+  "size": "medium",
+  "angle": "high",
+  "light": "dawn"
+ },
+ {
+  "id": "I23",
+  "subject": "A wedge of Arab horsemen seen from behind bursting out of a limestone ravine at full gallop toward the unprotected backs of a Roman line",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "dawn"
+ },
+ {
+  "id": "I24",
+  "subject": "Roman soldiers seen from behind crowding across a narrow trench causeway toward a fortress gate, dropped oval shields on the ground",
+  "size": "wide",
+  "angle": "over",
+  "light": "day"
+ },
+ {
+  "id": "I25",
+  "subject": "Two enormous iron-bound cedar gates slamming together, a last blade of light between them, no person visible",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I26",
+  "subject": "An empty plain at noon with long tracks of hooves all ending at a dry trench and a gigantic silent wall, no person visible",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "day"
+ },
+ {
+  "id": "I27",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind saddling a grey horse in a mudbrick courtyard, a straight sword hanging from the saddle",
+  "size": "medium",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I28",
+  "subject": "A tall man in a patched wool cloak seen from behind sitting on a mat opposite a man in a yellow turban who is also turned away, a palm-frond roof above",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior"
+ },
+ {
+  "id": "I29",
+  "subject": "An open palm pushing gently away a sealed governor's ring lying on a folded cloth, a dark wool sleeve, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "interior"
+ },
+ {
+  "id": "I30",
+  "subject": "A courier on a fast camel seen from behind crossing red dunes with a leather letter tube on his back",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I31",
+  "subject": "Four lone horsemen in silhouette riding side by side at the head of an endless dark column on a desert skyline",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I84",
+  "subject": "Two mounted warriors seen from behind, one in a yellow turban and one very tall in a dark cloak, looking down from a rise at a green river valley",
+  "size": "medium",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I85",
+  "subject": "Thousands of small campfires covering a dark river plain around the black block of a fortress, seen from far above, no person visible",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "night"
+ },
+ {
+  "id": "I32",
+  "subject": "A wooden traction catapult arm swinging up at the moment of release, a team of men in robes seen from behind pulling its ropes, the fortress wall beyond",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I33",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind and unarmed walking across a trench causeway toward a half-open gate",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "day"
+ },
+ {
+  "id": "I34",
+  "subject": "The Roman garrison commander, a heavy clean-shaven man in a bronze scale cuirass over a dark red tunic with a plain red cloak, seated on a high chair and listening with one raised eyebrow, narrow scheming eyes and a thin crooked smirk, nothing noble or serene in his face, the blurred shoulder of a cloaked man seen from behind in the foreground",
+  "size": "medium",
+  "angle": "over",
+  "light": "interior",
+  "permitted_visible_subject": "The Roman garrison commander"
+ },
+ {
+  "id": "I35",
+  "subject": "The Roman garrison commander, a heavy clean-shaven man in a bronze scale cuirass over a dark red tunic with a plain red cloak, alone beside a bronze lamp rubbing his chin slowly, narrow scheming eyes and a thin crooked smirk, nothing noble or serene in his face",
+  "size": "close",
+  "angle": "low",
+  "light": "interior",
+  "permitted_visible_subject": "The Roman garrison commander"
+ },
+ {
+  "id": "I36",
+  "subject": "A Roman messenger seen from behind running up a narrow spiral stone stairway with a torch",
+  "size": "medium",
+  "angle": "low",
+  "light": "interior"
+ },
+ {
+  "id": "I37",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind and very small passing under a dark gateway arch, the edge of a great stone block jutting over the parapet right above him",
+  "size": "wide",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I38",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind stepping from deep gate shadow into blinding daylight, his cloak lifted by the wind",
+  "size": "medium",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I40",
+  "subject": "A lone horse with an empty saddle standing on the lip of a deep dry ditch at dusk, no person visible",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I39",
+  "subject": "The Roman garrison commander, a heavy clean-shaven man in a bronze scale cuirass over a dark red tunic with a plain red cloak, waiting beside an empty table laid with many cups, looking toward an open doorway, narrow scheming eyes and a thin crooked smirk, nothing noble or serene in his face",
+  "size": "wide",
+  "angle": "eye",
+  "light": "interior",
+  "permitted_visible_subject": "The Roman garrison commander"
+ },
+ {
+  "id": "I42",
+  "subject": "Two robed envoys seen from behind sitting on the ground among Arab warriors who are also turned away, sharing bread by a small campfire",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I43",
+  "subject": "Two robed envoys seen from behind bowing before a cushioned seat under a striped awning, the river glittering beyond them",
+  "size": "medium",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I44",
+  "subject": "A ring of men in identical plain robes seen from behind sitting on bare earth around one wooden bowl, nobody set apart",
+  "size": "wide",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I45",
+  "subject": "An old ruler in a rich green silk robe seen from behind standing at a ship's rail, looking across the water at a line of distant campfires and a dark mountain",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I46",
+  "subject": "Several robed officials in silhouette rising angrily around a table on a barge, one overturned stool",
+  "size": "medium",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I47",
+  "subject": "A very tall man in a dark cloak seen from behind standing in prayer on open sand, a saddled black horse beside him, the fortress far off",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I48",
+  "subject": "A troop of Roman horsemen in silhouette with bright belts riding out of a distant fortress gate across a trench causeway",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I49",
+  "subject": "A very tall man in a dark cloak seen from behind vaulting onto a rearing black horse, sand flying from its hooves",
+  "size": "medium",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I50",
+  "subject": "One horseman in a dark cloak seen from behind chasing a whole troop of fleeing Roman riders across a plain",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I51",
+  "subject": "Gold-studded belts, cloaks and leather bags tumbling onto the sand among galloping hooves, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I52",
+  "subject": "A black horse at full stretch leaping past a scattered trail of shining belts, its rider in a dark cloak seen from behind looking only ahead",
+  "size": "medium",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I53",
+  "subject": "Stones raining from high battlements onto open ground around a lone rider seen from behind who lifts a round leather shield",
+  "size": "wide",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I54",
+  "subject": "A very tall man seen from behind standing again in prayer on the same footprints in the sand at sunset, his black horse beside him with lowered head",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I55",
+  "subject": "A calm wide bend of the Nile at twilight with papyrus reeds and a single egret rising, no person visible",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "golden"
+ },
+ {
+  "id": "I56",
+  "subject": "The great fortress wall black against a red evening sky, one torch alone on its highest tower, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "golden"
+ },
+ {
+  "id": "I57",
+  "subject": "A closed iron-bound gate with drifted sand piled against its foot and a spider web across its hinge, no person visible",
+  "size": "medium",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I86",
+  "subject": "A broken wooden catapult beam lying among hundreds of fallen round stones under an almost unmarked wall, no person visible",
+  "size": "wide",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I58",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind sitting by a camp lamp while an old man in a grey cloak seen from behind warns him with a raised hand",
+  "size": "medium",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I59",
+  "subject": "The back of a yellow turban and a dark mail shirt filling the frame, a fortress wall blurred ahead, wind moving the turban's loose end, a warrior seen from behind",
+  "size": "close",
+  "angle": "eye",
+  "light": "dawn"
+ },
+ {
+  "id": "I60",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind kneeling on one knee on open ground, his palms raised and his straight sword laid on the earth",
+  "size": "medium",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I61",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind carrying a long rough wooden ladder on his shoulder through dark empty market stalls toward a high wall",
+  "size": "wide",
+  "angle": "over",
+  "light": "night"
+ },
+ {
+  "id": "I62",
+  "subject": "Dozens of crouching warriors seen from behind in deep shadow at the foot of a wall, all heads turned toward one man in a yellow turban",
+  "size": "medium",
+  "angle": "high",
+  "light": "night"
+ },
+ {
+  "id": "I63",
+  "subject": "A dizzying view straight up a brick and stone wall to its battlements and a few stars, the top rungs of a ladder barely reaching them, no person visible",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I64",
+  "subject": "A leather sandal pressing down on the first rung of a rough wooden ladder, rope lashings creaking tight, no person visible",
+  "size": "detail",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I65",
+  "subject": "A straight bare blade catching moonlight in a fist beside a ladder rail, a dark wool sleeve, no person visible",
+  "size": "detail",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I66",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from directly below climbing a tall ladder against an enormous night wall, his sword in one hand",
+  "size": "wide",
+  "angle": "low",
+  "light": "night"
+ },
+ {
+  "id": "I87",
+  "subject": "The ground far below seen from high on a ladder, tiny warriors in silhouette looking up beside dark market roofs",
+  "size": "wide",
+  "angle": "high",
+  "light": "night"
+ },
+ {
+  "id": "I67",
+  "subject": "A Roman sentry in silhouette on the battlements leaning on his spear beside a brazier with his back to the ladder top",
+  "size": "medium",
+  "angle": "eye",
+  "light": "night"
+ },
+ {
+  "id": "I68",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt in silhouette standing on the highest battlement with his straight sword raised to the night sky, the first pale light behind him",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I93",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind striding along an empty wall walk with drawn sword, torn mist and the Nile far beneath",
+  "size": "medium",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I69",
+  "subject": "A sea of warriors seen from behind outside a fortress in half light, all their swords and shields thrust up at once",
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I70",
+  "subject": "Many hands and shoulders crowding onto one bending wooden ladder at the foot of a wall, warriors seen from behind",
+  "size": "medium",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I71",
+  "subject": "A man of medium height in a plain sand-coloured wool cloak and a white turban seen from behind spreading both arms to hold back a rush of men from a ladder that bows in the middle",
+  "size": "medium",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I88",
+  "subject": "Three warriors seen from behind pulling themselves over a stone parapet one after another, ropes and shields on their backs",
+  "size": "medium",
+  "angle": "eye",
+  "light": "dawn"
+ },
+ {
+  "id": "I72",
+  "subject": "A handful of warriors seen from behind on a wall top looking down into a vast fortress courtyard crowded with torches",
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I73",
+  "subject": "Roman soldiers in silhouette frozen in a courtyard, helmets tilted up toward a glowing wall top, torches shaking",
+  "size": "medium",
+  "angle": "high",
+  "light": "dawn"
+ },
+ {
+  "id": "I74",
+  "subject": "The Roman garrison commander, a heavy clean-shaven man in a bronze scale cuirass over a dark red tunic with a plain red cloak, stumbling back from a window arch with his mouth open in panic, the smirk gone, sweat on his cheeks, wide frightened eyes, nothing noble or serene in his face",
+  "size": "close",
+  "angle": "eye",
+  "light": "dawn",
+  "permitted_visible_subject": "The Roman garrison commander"
+ },
+ {
+  "id": "I75",
+  "subject": "Roman soldiers seen from behind fleeing down a colonnade toward the river steps, spears and helmets left on the floor",
+  "size": "wide",
+  "angle": "low",
+  "light": "dawn"
+ },
+ {
+  "id": "I76",
+  "subject": "A tall lean warrior in a yellow turban and a dark wool tunic with a mail shirt seen from behind leading a few warriors down a steep inner stairway toward the inside of a great barred gate",
+  "size": "wide",
+  "angle": "over",
+  "light": "dawn"
+ },
+ {
+  "id": "I77",
+  "subject": "A massive wooden bar being heaved off the inside of iron-bound gates by several warriors seen from behind, white light breaking through the opening crack",
+  "size": "medium",
+  "angle": "low",
+  "light": "day"
+ },
+ {
+  "id": "I78",
+  "subject": "A flood of warriors in silhouette pouring through open fortress gates in a blaze of morning light, long shadows running ahead of them",
+  "size": "wide",
+  "angle": "high",
+  "light": "day"
+ },
+ {
+  "id": "I79",
+  "subject": "An old ruler in a green silk robe seen from behind stepping down from a barge onto a stone quay with empty open hands, a cloaked man seen from behind waiting for him",
+  "size": "wide",
+  "angle": "eye",
+  "light": "day"
+ },
+ {
+  "id": "I80",
+  "subject": "Two hands laying a blank rolled parchment with a clay seal on a wooden table, one sleeve sand-coloured wool and the other green silk, no person visible",
+  "size": "close",
+  "angle": "high",
+  "light": "interior"
+ },
+ {
+  "id": "I90",
+  "subject": "Two plain worn gold coins without any design lying on an open palm, green barley fields blurred behind, no person visible",
+  "size": "detail",
+  "angle": "high",
+  "light": "golden"
+ },
+ {
+  "id": "I91",
+  "subject": "A courier on horseback seen from behind leaving a green river valley for the desert at sunrise",
+  "size": "wide",
+  "angle": "over",
+  "light": "golden"
+ },
+ {
+  "id": "I81",
+  "subject": "An old rough wooden ladder leaning in the quiet corner of a mudbrick courtyard house, a grapevine shadow across its rungs, no person visible",
+  "size": "medium",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I82",
+  "subject": "The weathered ruin of a round Roman tower of banded brick and stone standing in soft evening light among low old walls, no person visible, no signs",
+  "size": "wide",
+  "angle": "eye",
+  "light": "golden"
+ },
+ {
+  "id": "I83",
+  "subject": "A cloaked man seen from behind walking away through an open fortress gate while a thin ladder still stands against the wall beside it, sunset over the Nile",
+  "size": "wide",
+  "angle": "aerial",
+  "light": "golden"
+ }
+]

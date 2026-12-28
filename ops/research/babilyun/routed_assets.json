@@ -1,0 +1,62 @@
+{
+ "M01": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Route of the army from the coast of Syria through al-Farama and Bilbays to the fortress"
+ },
+ "M02": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "Plan of the fortress of Babylon between the Nile and the trench"
+ },
+ "M03": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The road from the fortress down the western delta to Alexandria"
+ },
+ "M04": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The five hundred horsemen circling behind the hill at night"
+ },
+ "M05": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The ride around the trench and the men spread along it"
+ },
+ "M06": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The boat bridge from the river side of the fortress to the island"
+ },
+ "M07": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The market side of the wall, away from the gate, where the ladder stood"
+ },
+ "M08": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The fallen fortress: ladder on the wall and the gate opened from inside"
+ },
+ "M10": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The men drawn up every dawn at the mouths of the trench"
+ },
+ "M11": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The second ladder on another side of the wall"
+ },
+ "M09": {
+  "kind": "battle_map",
+  "tool": "tools/battlemap.py",
+  "must_show": "The open road from the fortress to Alexandria"
+ },
+ "C01": {
+  "kind": "comparison_card",
+  "tool": "tools/cards.py",
+  "must_show": "comparison card: the climbers opened the gate from inside versus the garrison opened it themselves"
+ }
+}
