@@ -4,7 +4,7 @@
 الاستعمال: python tools/mont_hybrid.py <proj> [GAP]
 ⛔ لا موسيقى ولا آلات ولا أبواق نغمية: المؤثّرات طبيعية CC0، وطبقة المحيط إلزامية (أمر 2026-11-22).
 وصوتُ Kling لا يدخل إلا إن اجتاز sfx_gate (clips/<id>.ok). الارتطام الثقيل يُشتق إن غاب الحقل slam."""
-import json, os, sys, glob, random, subprocess as sp
+import hashlib, json, os, sys, glob, random, subprocess as sp
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cards, envpaths, film_checks, fill_plan, kb3d, kinetic, late_findings, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
@@ -468,8 +468,23 @@ silent = os.path.join(WORK, 'video_silent.mp4')
 _lk = {}
 LOOKS = [_lk.setdefault(sec, look.Look(sec)) for sec in SECS]
 LOOKS = [look.Exposed(a, b) for a, b in zip(LOOKS, look.exposures(clean, [s.get('file') or s['id'] for s in shots], FF))]
-nv = transitions.assemble(segs, NF, TP, silent, ENC, looks=LOOKS)
-nc = transitions.assemble(clean, NF, TP, os.path.join(WORK, 'video_clean.mp4'), ENC, looks=LOOKS)
+def assembled(parts, out):
+    """الوصل نفسه من اللقطات نفسها لا يُعاد: سقوط المزج بعده أو تبديل جملة صوت كان يكلّف ثماني دقائق (بابليون 2026-12-28)."""
+    key = hashlib.sha256(json.dumps([[(p, os.stat(p).st_size, os.stat(p).st_mtime_ns) for p in map(str, parts)], NF, TP, SECS,
+                                     hashlib.sha256(Path(look.__file__).read_bytes()).hexdigest()], default=str).encode()).hexdigest()
+    mark = out + '.key'
+    if os.path.exists(out) and os.path.exists(mark) and open(mark).read() == key:
+        return sum(NF)
+    if os.path.exists(mark):
+        os.remove(mark)
+    n_ = transitions.assemble(parts, NF, TP, out, ENC, looks=LOOKS)
+    open(mark, 'w').write(key)
+    return n_
+
+
+nv = assembled(segs, silent)
+# النسخة النظيفة لا يقرؤها إلا قصّ الريلز؛ فيلم بلا ريلز (reels_required: 0) لا يدفع ثمنها
+nc = nv if _pub.get('reels_required') == 0 else assembled(clean, os.path.join(WORK, 'video_clean.mp4'))
 assert nv == nc == sum(NF), 'عدد إطارات الفيلم لا يساوي مجموع اللقطات (%d، %d، %d)' % (nv, nc, sum(NF))
 
 # ③ المزج: الصوت + الرياح + المؤثّرات (−18dB تقريباً تحت الكلام)

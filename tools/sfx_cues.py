@@ -823,6 +823,7 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
         lv = float(c.get('level', EVENTS[ev][2])); gl = float(c.get('gap_level', min(lv + 8, GAP_MAX)))
         if v2 and kind == 'spot' and not c.get('_pause'):
             lv = max(lv, min(lv + SPOT_BOOST_V2, UNDER_MAX))
+        y = y[:n - i]                                          # تقريب العيّنات يزيد عينات على آخر الفيلم فيسقط المزج كله (بابليون 2026-12-28)
         seg = slice(i, i + len(y))
         under[seg] += y * 10 ** (lv / 20)
         gaps[seg] += y * 10 ** (gl / 20)
