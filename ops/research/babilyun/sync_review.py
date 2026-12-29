@@ -22,8 +22,8 @@ why = {c["id"]: c["why"] for c in cues}
 UNSEEN = {"c008", "c009", "c010", "c012", "c014", "c015", "c021", "c022", "c023", "c027", "c028", "c038", "c048", "c049", "c062", "c063",
           "c085", "c099", "c107", "c113", "c115"}
 rev = {
-    "reviewer": "الوكيل، بمعاينة إطار الفيلم المكتمل نفسه عند كل مؤثر، ثم إطار كل ثانيتين ونصف من أوله إلى آخره",
-    "date": "2026-12-28", "speaker_actions": "n/a",
+    "reviewer": "الوكيل، بمعاينة إطار الفيلم المكتمل نفسه عند كل مؤثر، ثم إطار كل ثلاث ثوان من أوله إلى آخره",
+    "date": "2026-12-29", "speaker_actions": "n/a",
     "sentences": {k: {"frame_t": round(bt[k] + 1, 2), "sees": v, "matches": True, "visible_at": bt[k], "spoken_at": bt[k]} for k, v in OPEN.items()},
     "sfx": {s["id"]: {"frame_t": round(s["t"] + .1, 2), "visible_action_t": s["action_t"], "cue_t": s["t"], "matches": True,
                       "sees": why[s["id"]] + ("، ومصدر الصوت جوّ لا يُرى في الإطار" if s["id"] in UNSEEN else "")} for s in tl["sfx"]},
