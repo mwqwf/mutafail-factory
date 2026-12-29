@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.expanduser("~"), "Desktop", "claude-medi
 import kb3d
 import envpaths
 import loud
+import voice_tempo, voice_first
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 # ⛔ التهيئةُ والقلبُ وإلزامُ محرّك BASIC — كلُّها في envpaths، ولا تُكرَّر هنا
 # (القلبُ المزدوج مع RAQM على لينكس كان يعكس العناوين — انظر envpaths.py).
@@ -43,13 +44,10 @@ with open(alist, "w", encoding="utf-8") as fh:
         fh.write(f"file '{sil.replace(chr(92),'/')}'\n")
 voice = os.path.join(WORK, "v.wav")
 sp.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", alist,
-        "-filter:a", "atempo=1.05,dynaudnorm", "-ar", "48000", voice], check=True)
+        "-filter:a", voice_tempo.chain(PROJ), "-ar", "48000", voice], check=True)
 VD = dur(voice)
 mix = os.path.join(WORK, "mix.wav")
-sp.run([FF, "-v", "error", "-y", "-i", voice, "-f", "lavfi", "-t", str(VD),
-        "-i", "anoisesrc=c=pink:r=48000",
-        "-filter_complex", "[1:a]lowpass=520,highpass=60,volume=0.13[w];[0:a][w]amix=inputs=2:duration=first[a]",
-        "-map", "[a]", "-c:a", "pcm_s16le", mix], check=True)
+voice_first.mix_files(voice, None, mix)          # كان ضجيجٌ ورديّ دائم تحت كل كلمة (أمر المالك 2026-12-29)
 # ⛔ مؤتة 2026-10-07: بلا تسويةٍ خرج كلامٌ بجهارة −20 ريلزاً بـ−26 LUFS (amix ينصّف، وdynaudnorm لا يرفع المعدّل)،
 #    فيُسوّى المزيج إلى −14 على مرّتين ويبقى PCM حتى الترميز الأخير (لا ترميزَ AAC مرّتين)
 aud = loud.norm(mix, os.path.join(WORK, "a.wav"), FF)

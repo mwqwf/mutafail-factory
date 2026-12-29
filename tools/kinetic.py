@@ -35,7 +35,6 @@ import envpaths  # noqa: E402
 from PIL import Image, ImageChops  # noqa: E402
 
 W, H, FPS = 1920, 1080, 25
-TEMPO = 1.05                      # mont_hybrid يسرّع مسار الصوت كلّه 1.05
 FX_KEYS = ('kt', 'slam', 'cards', 'labels', 'name', 'date', 'flash', 'shake', 'punch', '_chapter', 'title', '_fp')
 HARAKAT = re.compile('[ً-ْٰـ]')
 PUNCT = '…،,.؟?!:؛«»"“”()-—'
@@ -136,14 +135,15 @@ def block_word_times(text: str, wav: str | None, dur: float) -> list[tuple[str, 
 
 
 def shot_word_times(proj: str, s: dict, texts: dict, durs: dict, gap: float) -> list[tuple[str, float, float]]:
-    """أزمنة كلمات اللقطة في خطّها الزمنيّ النهائيّ (بعد 1.05)."""
-    out, t0 = [], 0.0
+    """أزمنة كلمات اللقطة في خطّها الزمنيّ النهائيّ (بعد سرعة الصوت: voice_tempo)."""
+    import voice_tempo
+    out, t0, tm = [], 0.0, voice_tempo.of(proj)
     for bid in s.get('blocks', []):
         if bid not in texts:
             continue
         d = durs.get(bid, 0.0)
         for w, a, b in block_word_times(texts[bid], os.path.join(proj, 'audio', bid + '.wav'), d):
-            out.append((w, (t0 + a) / TEMPO, (t0 + b) / TEMPO))
+            out.append((w, (t0 + a) / tm, (t0 + b) / tm))
         t0 += d + gap
     return out
 

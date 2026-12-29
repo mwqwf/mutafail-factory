@@ -32,11 +32,9 @@ class VoiceChapters(unittest.TestCase):
         (_, e0), (s1, _) = V.spans([(2.0, 2.06)], 0, 4, 4)
         self.assertLessEqual(e0, s1)
 
-    def test_tempo_slows_only_fast_chapters_within_limit(self):
-        self.assertEqual(V.tempo_for(80, 60, 5, 86), 1.0)          # أبطأ من المطلوب فلا يُمسّ
-        self.assertEqual(V.tempo_for(200, 60, 5, 86), 0.90)        # الحدّ الأقصى للإبطاء
-        t = V.tempo_for(90, 58, 5, 86)
-        self.assertAlmostEqual(90 * 60 / (58 / t + 5 * V.MONT_GAP), 86, delta=0.2)
+    def test_no_stretching_tool_anywhere(self):
+        src = Path(V.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("subprocess", src)              # القطع نسخ عيّنات بلا أي معالجة (صدى بابليون 2026-12-28)
 
     def test_moved_block_keeps_its_recording(self):
         now = [{"id": "a", "text": "ثالثة"}, {"id": "b", "text": "أولى"}, {"id": "c", "text": "ثانية"}]

@@ -62,7 +62,7 @@ def motion(proj: Path, spans: dict, total: int, fps: int = FPS) -> tuple[list, l
             r = {}
         e = {"id": s["id"], "start_frame": at, "end_frame": end, "class": r.get("class")}
         if r.get("engine") == "grok":
-            e.update(kind="paid", generation_id=r.get("generation_id"))
+            e.update(kind="paid", generation_id=r.get("generation_id"), why=r.get("why"))
         else:
             e.update(kind="free", review=r.get("review"))
         out.append(e)
@@ -269,8 +269,7 @@ def before(proj: Path) -> int:
         total = round(end * FPS)
         m, errs = motion(proj, tl, total)
         if not errs:
-            pr.check_motion(total, m, False, rd(proj / "motion_classes.json").get("free_motion_trial"),
-                            pr.body_free_order(rd(proj / "publish.json").get("slug")))
+            pr.check_motion(total, m, False, rd(proj / "motion_classes.json").get("free_motion_trial"))
         if pr.preflight(proj)["channel"] == "history" and end > pr.history_cap_seconds():
             errs.append("مدة الفيلم المتوقعة تتجاوز سقف القناة")
         y.check_fingerprint(str(proj), end)

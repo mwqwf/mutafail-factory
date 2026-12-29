@@ -11,7 +11,7 @@ reels.json: {"id":"r1","promo":true,"title":"...","hook":"...","end_lines":["...
 يحتاج film.mp4 وtimeline.json (mont_hybrid.py) وshots.json وblocks.json وaudio/."""
 import json, os, re, sys, subprocess as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import envpaths
+import envpaths, voice_tempo
 from PIL import Image, ImageDraw
 from envpaths import ar
 
@@ -55,8 +55,8 @@ for s in SHOTS:
     if s['id'] not in TL or not s.get('blocks'): continue
     t = TL[s['id']][0]
     for b in s['blocks']:
-        d_ = dur(P('audio', b + '.wav')) / 1.05
-        times.append((b, t, d_)); t += d_ + GAP / 1.05
+        d_ = dur(P('audio', b + '.wav')) / voice_tempo.of(PROJ)
+        times.append((b, t, d_)); t += d_ + GAP / voice_tempo.of(PROJ)
 
 # ② الطبقة العلوية: العنوان والشعار
 top = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(top)

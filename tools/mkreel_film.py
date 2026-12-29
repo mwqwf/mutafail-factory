@@ -17,6 +17,8 @@ from PIL import Image, ImageDraw
 from envpaths import ar
 
 PROJ, RID = os.path.abspath(sys.argv[1]), sys.argv[2]
+import voice_tempo, voice_first
+TEMPO = voice_tempo.of(PROJ)
 P = lambda *a: os.path.join(PROJ, *a)
 FF, FP, FB = envpaths.FF, envpaths.FP, envpaths.font(bold=True)
 W, H, GAP, CUT = 1080, 1920, 0.25, 1.7
@@ -31,21 +33,22 @@ dur = lambda f: float(sp.run([FP, '-v', 'error', '-show_entries', 'format=durati
                              capture_output=True, text=True).stdout.strip())
 run = lambda cmd: sp.run([FF, '-v', 'error', '-y'] + cmd, check=True)
 
-# ① الصوت: الكتل متتابعة بفاصلٍ قصير، مسرَّعة 1.05 كالفيلم؛ وتوقيت كل كتلة للترجمة
+# ① الصوت: الكتل متتابعة بفاصلٍ قصير، بسرعة صوت الفيلم نفسها؛ وتوقيت كل كتلة للترجمة
 sil = os.path.join(WORK, 'sil.wav')
 run(['-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(GAP), sil])
 times, t = [], 0.0
 with open(os.path.join(WORK, 'a.txt'), 'w', encoding='utf-8') as fh:
     for b in R['blocks']:
-        a = P('audio', b + '.wav'); d = dur(a) / 1.05
-        times.append((b, t, d)); t += d + GAP / 1.05
+        a = P('audio', b + '.wav'); d = dur(a) / TEMPO
+        times.append((b, t, d)); t += d + GAP / TEMPO
         fh.write("file '%s'\nfile '%s'\n" % (a, sil))
 voice = os.path.join(WORK, 'v.wav')
 # معالجة الصوت نفسها التي اختارها مختبر الأصوات للفيلم (publish.json: voice_filter) — لا يختلف صوت الريلز عن صوت فيلمه
 try:
-    VF = json.load(open(P('publish.json'), encoding='utf-8')).get('voice_filter') or 'atempo=1.05,adeclick,dynaudnorm'
+    VF = json.load(open(P('publish.json'), encoding='utf-8')).get('voice_filter')
 except (OSError, ValueError):
-    VF = 'atempo=1.05,adeclick,dynaudnorm'
+    VF = None
+VF = voice_tempo.chain(PROJ, VF)
 run(['-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'a.txt'), '-filter:a', VF, '-ar', '48000', voice])
 VD = dur(voice) + 0.15                              # نَفَسٌ قصير بعد آخر كلمة، والريل تامّ بلا بطاقة ختام (تصحيح 2026-12-11)
 
@@ -137,9 +140,10 @@ with open(os.path.join(WORK, 'caps.txt'), 'w', encoding='utf-8') as fh:
 cands = sorted(glob.glob(os.path.join(SFX, R.get('sfx', 'battle') + '_*.ogg')))
 mix = os.path.join(WORK, 'mix.wav')
 if cands:
-    run(['-i', voice, '-stream_loop', '-1', '-i', cands[0], '-filter_complex',
-         '[0:a]volume=1.0[vo];[1:a]atrim=0:%.3f,volume=0.22,afade=t=out:st=%.3f:d=0.8[fx];[vo][fx]amix=inputs=2:duration=first:normalize=0,apad=whole_dur=%.3f[au]'
-         % (VD, VD - 0.8, VD), '-map', '[au]', '-ar', '48000', '-c:a', 'pcm_s16le', mix])
+    fxw, vw = os.path.join(WORK, 'fx.wav'), os.path.join(WORK, 'v_pad.wav')
+    run(['-stream_loop', '-1', '-i', cands[0], '-af', 'atrim=0:%.3f,volume=0.22,afade=t=out:st=%.3f:d=0.8' % (VD, VD - 0.8), '-ar', '48000', '-ac', '1', fxw])
+    run(['-i', voice, '-af', 'apad=whole_dur=%.3f' % VD, '-ar', '48000', '-c:a', 'pcm_s16le', vw])
+    voice_first.mix_files(vw, fxw, mix)              # الكلام أولاً (أمر المالك 2026-12-29)
 else:
     run(['-i', voice, '-af', 'apad=whole_dur=%.3f' % VD, '-ar', '48000', '-c:a', 'pcm_s16le', mix])
 LN = 'loudnorm=I=-14:TP=-1.0:LRA=11'

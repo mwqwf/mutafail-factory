@@ -24,7 +24,7 @@ except ImportError:
         return len((t or "").split())
 
 GAP = 0.30
-TEMPO = 1.05
+import voice_tempo
 VTT_NAME = "ترجمة.ar.vtt"
 SRT_NAME = "ترجمة.ar.srt"
 
@@ -86,7 +86,7 @@ def cues(proj: str, blocks: list[dict]) -> list[tuple[float, float, str]]:
         dur = audio_dur(wav)
         if dur is not None:
             used_audio = True
-            span = (dur + GAP) / TEMPO
+            span = (dur + GAP) / voice_tempo.of(proj)
         else:
             span = max(words(text) * SEC_PER_WORD, 0.8)
         start, end = t, t + span

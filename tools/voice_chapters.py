@@ -6,8 +6,8 @@
 لا تفريغ ولا مفتاح ولا شبكة: يُنطق نص كل كتلة بمولّد مرجعي محلي (espeak-ng، للمحاذاة وحدها ولا يدخل الفيلم)، ويُحاذى الفصل به زمنياً،
 ثم يوضع كل حدّ في أقرب سكتة حقيقية. ما بقي فيه شك (حدّ بعيد عن تقديره، أو سرعة نطق شاذة) يُسمّى ويُسقط الأمر حتى يُحسم في FIX.json:
 {"d_007": 26.7} أي نهاية الكتلة d_007 عند 26.7 ث من ملف فصلها، بسبب يُكتب في "why".
---pace 86: يبطّئ الفصول الأسرع من هذا الإيقاع (كلمة في الدقيقة بالوقفات، كمقياس audio_checks) بلا تغيير طبقة الصوت، بحدّ أقصى 10٪؛
-والمونتاج يسرّع الصوت كله 1.05، فأقصى إبطاء مسموع نحو 5٪.
+⛔ لا مدّ للصوت (أمر المالك 2026-12-29): الإبطاء بأداة المدّ لطّخ الحروف فسُمع صدى في تسعة فصول من بابليون. الفصل السريع تُعاد قراءته
+بتوجيه أبطأ، أو تُزاد وقفاته في السيناريو. والسرعة من publish.json: "voice_tempo" (tools/voice_tempo.py).
 وإن نُقلت كتلة في السيناريو بعد التسجيل داخل فصلها: "moved" في FIX.json، {"معرّفها الآن": "معرّفها في ورقة الصوت"}.
 الكتلة تحمل سكتتها الأصلية بعد طرح فاصل المونتاج، فلا يتغير إيقاع الأداء.
 يحتاج: pip install librosa soundfile espeakng-loader
@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import subprocess as sp
 import sys
 from pathlib import Path
 
@@ -75,12 +74,6 @@ def spans(cuts: list[tuple[float, float]], head: float, tail: float, total: floa
     st = [max(0.0, head - 0.04)] + [max((a + b) / 2, b - 0.04) for a, b in cuts]
     en = [max(a + min(0.04, (b - a) / 2), b - 0.04 - MONT_GAP) for a, b in cuts] + [min(total, tail + 0.25)]
     return list(zip(st, en))
-
-
-def tempo_for(words: int, seconds: float, n: int, pace: float, floor: float = 0.90) -> float:
-    """معامل السرعة الذي يبلغ به الفصل الإيقاع المطلوب (seconds بلا فواصل المونتاج)، بين floor و1."""
-    want = words * 60 / pace - n * MONT_GAP
-    return round(min(1.0, max(floor, seconds / want)), 3) if want > 0 else 1.0
 
 
 def sheet_order(blocks: list[dict], moved: dict) -> list[dict]:
@@ -194,8 +187,6 @@ def main(argv=None) -> int:
     ap.add_argument("voice", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--fix", type=Path)
-    ap.add_argument("--pace", type=float, default=0)
-    ap.add_argument("--floor", type=float, default=0.90, help="أدنى معامل سرعة")
     o = ap.parse_args(argv)
     import soundfile as sf
     fix = json.loads(o.fix.read_text(encoding="utf-8")) if o.fix else {}
@@ -212,18 +203,11 @@ def main(argv=None) -> int:
         k = len(c["blocks"])
         a, r = chapter(o.voice / ("ch%02d.wav" % n), c["blocks"], ref[i:i + k], fix)
         i += k
-        w = sum(len(re.findall(r"[\u0621-\u064A]+", re.sub(r"[\u064B-\u0652\u0670]", "", b["text"]))) for b in c["blocks"])
-        t = tempo_for(w, sum(x["e"] - x["s"] for x in r), k, o.pace, o.floor) if o.pace else 1.0
         for x in r:
-            f, x["tempo"] = o.out / (x["id"] + ".wav"), t
+            f = o.out / (x["id"] + ".wav")
             for mark in (".dc", ".fs"):          # علامات إصلاح تركتها audio_checks لصوت سابق: تمنع إصلاح الجديد
                 Path(str(f) + mark).unlink(missing_ok=True)
             sf.write(f, a[int(x["s"] * SR):int(x["e"] * SR)], SR, subtype="PCM_16")
-            if t < 1:
-                tmp = f.with_suffix(".tmp.wav")
-                sp.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-af", "rubberband=tempo=%.3f:pitchq=quality:transients=smooth" % t,
-                        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(tmp)], check=True)
-                tmp.replace(f)
         rows += r
     (o.out / "cuts.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     doubt = [x for x in rows if x["doubt"]]

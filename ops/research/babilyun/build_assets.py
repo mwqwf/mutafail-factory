@@ -374,7 +374,7 @@ CLAIMS = {
 }
 jw("claims.json", CLAIMS)
 publish = {"slug": "babilyun", "genre": "battle", "hero": "عمرو بن العاص", "topic": "حصن بابليون وفتح مصر", "theatre": "حصن بابليون بمصر",
-           "publicNow": False, "reels_required": 0,
+           "publicNow": False, "reels_required": 0, "voice_tempo": 1.0,   # الصوت كما سُجّل، بلا مدّ (أمر المالك 2026-12-29)
            "thumbs": [{"bg": "I37", "l1": "انظر فوقك"}, {"bg": "I66", "l1": "درجة واحدة"}, {"bg": "I23", "l1": "الخطر خلفهم"}],
            "film": {"title": TITLES[0]["title"], "title_b": TITLES[1]["title"], "title_c": TITLES[2]["title"], "description": DESC,
                     "tags": ["حصن بابليون", "عمرو بن العاص", "الزبير بن العوام", "فتح مصر", "عبادة بن الصامت", "المقوقس", "بابليون",

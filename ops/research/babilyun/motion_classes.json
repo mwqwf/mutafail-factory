@@ -13,6 +13,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: دَخَلَ عَمْرُو بْنُ الْعَاصِ رَضِيَ اللَّهُ عَنْهُ حِصْنَ عَدُوِّهِ… لِيُفَاوِضْ.",
    "clip_sha256": "06b54833b9a1170aca9d70c55481c7f0a0a004ca8b506a64c3db51d476bf3a7d",
    "generation_id": "grok-job:babilyun/S001@06b54833b9a1170a"
   },
@@ -22,6 +23,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "61ad1500cf60529d6725e29aed40395b86c9c186d91911ba3f511d5d539efce5",
    "generation_id": "grok-job:babilyun/S002@61ad1500cf60529d"
   },
@@ -31,6 +33,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَفَوْقَ الْبَابِ رَجُلٌ يَنْتَظِرُ خُرُوجَهُ… بِصَخْرَةْ.",
    "clip_sha256": "3c51b84de355ff57ac0b97c3a7ce66d20ceb42754e1c520d2b48a403e6b1d656",
    "generation_id": "grok-job:babilyun/S003@3c51b84de355ff57"
   },
@@ -40,6 +43,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "3ad54f98e46235ae670e0293a18e7d1adeae34ce5a25b6c393463397d6b76240",
    "generation_id": "grok-job:babilyun/S004@3ad54f98e46235ae"
   },
@@ -49,6 +53,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: أَمَرَهُ صَاحِبُ الْحِصْنْ: إِذَا مَرَّ بِكَ… فَأَلْقِهَا عَلَيْهْ.",
    "clip_sha256": "924a57cd8e0545985c2da0786339ce9bbe66e0ca52abd815552e3a58d91e455b",
    "generation_id": "grok-job:babilyun/S005@924a57cd8e054598"
   },
@@ -58,6 +63,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "f4423a90d3fba8cda717b318eb1594c600cb481f57d3cee2abe775428b0c801c",
    "generation_id": "grok-job:babilyun/S006@f4423a90d3fba8cd"
   },
@@ -67,6 +73,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَمَشَى عَمْرٌو نَحْوَ الْبَابْ.",
    "clip_sha256": "49db70c140776d9c0e4e94a3487543f109a5edbf299f6e64eccb3f82bef4ef08",
    "generation_id": "grok-job:babilyun/S007@49db70c140776d9c"
   },
@@ -76,6 +83,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "f53dfefc16dd73a38f205f3372a0f6b5c077fa3b20a6db0ccf0c391098ba1957",
    "generation_id": "grok-job:babilyun/S008@f53dfefc16dd73a3"
   },
@@ -103,6 +111,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "d8aef8d1b83ff52aa38f6ef921e282b407d3671a7aedb2a748a7c1a0f91a4d16",
    "generation_id": "grok-job:babilyun/S011@d8aef8d1b83ff52a"
   },
@@ -112,6 +121,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَلَمْ يَخْرُجْ… بَلْ رَجَعَ إِلَى صَاحِبِ الْحِصْنِ نَفْسِهْ!",
    "clip_sha256": "fed93fe43308a817e53f18030286418c3966b1cfb9c52f3c70cc53cbaa08ba1d",
    "generation_id": "grok-job:babilyun/S012@fed93fe43308a817"
   },
@@ -121,6 +131,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَمَاذَا قَالَ لَهُ، حَتَّى رُفِعَتِ الصَّخْرَةُ عَنْ رَأْسِهْ؟",
    "clip_sha256": "9a6e4b5c3ff1d505f518a07ec68dd79bb0e6e786232aa63307f883fb30446dc5",
    "generation_id": "grok-job:babilyun/S013@9a6e4b5c3ff1d505"
   },
@@ -130,6 +141,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَمَنِ الَّذِي سَيَصْعَدُ هَذَا السُّورَ وَسَيْفُهُ فِي يَدِهْ؟",
    "clip_sha256": "058481d06db183d99aa78d523e57f44a818c3be62382b1151c381c9e95b1a357",
    "generation_id": "grok-job:babilyun/S014@058481d06db183d9"
   },
@@ -160,6 +172,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: حَتَّى وَقَفَ أَمَامَهُ حِصْنُ بَابِلْيُونْ.",
    "clip_sha256": "5d75b83f3b3d866da110fb661bacbc44b192aa1f75b132b7894e372a4cbc7757",
    "generation_id": "grok-job:babilyun/S018@5d75b83f3b3d866d"
   },
@@ -207,6 +220,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَرَّقَ عَمْرٌو أَصْحَابَهُ، لِيَرَى الْعَدُوُّ أَنَّهُمْ أَكْثَرُ مِمَّا هُمْ.",
    "clip_sha256": "860066bd6567e717b39a890024b0e542bef04245393bc78323423dd8481e5c26",
    "generation_id": "grok-job:babilyun/S024@860066bd6567e717"
   },
@@ -216,6 +230,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "940234448aff802023a31568c86d17fa62dadeb7edd467449cf0e0e3ee9848bb",
    "generation_id": "grok-job:babilyun/S025@940234448aff8020"
   },
@@ -225,6 +240,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَنَادَوْهُ مِنْ وَرَاءِ الْخَنْدَقْ: قَدْ رَأَيْنَا مَا صَنَعْتْ!",
    "clip_sha256": "974ef284f75024243ca30cf4a3cbc7582077e024a3486e7daeb89730e4df212f",
    "generation_id": "grok-job:babilyun/S026@974ef284f7502424"
   },
@@ -234,6 +250,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَإِنَّمَا مَعَكَ مِنْ أَصْحَابِكَ كَذَا وَكَذَا.",
    "clip_sha256": "d103bb456c86075dde1ad0c70883f160ea215aa45f438022049bf9faf9f603be",
    "generation_id": "grok-job:babilyun/S027@d103bb456c86075d"
   },
@@ -259,6 +276,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: انْكَشَفَتِ الْحِيلَةُ، فَكَتَبَ إِلَى عُمَرَ رَضِيَ اللَّهُ عَنْهُ يَطْلُبُ الْمَدَدْ.",
    "clip_sha256": "4a2bfb08c94c2096d6b5367df797167d78724edcf8213e45ba63c1fc97987a03",
    "generation_id": "grok-job:babilyun/S030@4a2bfb08c94c2096"
   },
@@ -282,6 +300,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ثُمَّ جَاءَهُ رَجُلٌ مِنْ لَخْمٍ بِفِكْرَةٍ مِنْ وَرَاءِ الْجَبَلْ… فَهَلْ تَنْجَحْ؟",
    "clip_sha256": "79f0b6b344c1696752050428dfafd4d75d73a5b77efd454446a1b147f52accee",
    "generation_id": "grok-job:babilyun/S033@79f0b6b344c16967"
   },
@@ -291,6 +310,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: قَالَ: انْدُبْ مَعِي خَيْلًا، حَتَّى آتِيَ مِنْ وَرَائِهِمْ عِنْدَ الْقِتَالْ.",
    "clip_sha256": "30082034849ae03c737fdf7c06b9fe17070094414b81ef7f23aa0ef80ca6a2e4",
    "generation_id": "grok-job:babilyun/S034@30082034849ae03c"
   },
@@ -300,6 +320,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَأَخْرَجَ مَعَهُ خَمْسَمِائَةِ فَارِسْ.",
    "clip_sha256": "17343555dd31968ea09ad558e099e96bc0a4404329198c9b7af6f2d00d394e6b",
    "generation_id": "grok-job:babilyun/S035@17343555dd31968e"
   },
@@ -309,6 +330,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "5f21a074b7fc6721bb654ab9cee3b663106c5685eec0c42f42115f164f32229a",
    "generation_id": "grok-job:babilyun/S036@5f21a074b7fc6721"
   },
@@ -340,6 +362,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَغَدَا عَمْرٌو رَضِيَ اللَّهُ عَنْهُ عَلَى الْقِتَالِ مِنَ الْأَمَامْ.",
    "clip_sha256": "c75661c4298968ff82a0e4723483ce2cd2b12286ec160f934bee975e265952a8",
    "generation_id": "grok-job:babilyun/S040@c75661c4298968ff"
   },
@@ -349,6 +372,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَالْتَقَى الْقَوْمُ حِينَ أَصْبَحُوا!",
    "clip_sha256": "defa02107c887ed1cdce6bd28edf7a8a18d2d9e9b70ec5ff7d9c707ff6cbdcbb",
    "generation_id": "grok-job:babilyun/S041@defa02107c887ed1"
   },
@@ -358,6 +382,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "aa1b7cef263a59939f6a70fd33944ffed3a63740da51d3ae6a30272daae90ca1",
    "generation_id": "grok-job:babilyun/S042@aa1b7cef263a5993"
   },
@@ -375,6 +400,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ثُمَّ خَرَجَتِ الْخَيْلُ مِنْ وَرَاءِ الْجَبَلِ، وَحَمَلَتْ عَلَيْهِمْ مِنَ الْخَلْفْ!",
    "clip_sha256": "2eec940d7e543e8dff64b124badd8089e1d273cf13b32d7a89e27c5234c3f455",
    "generation_id": "grok-job:babilyun/S044@2eec940d7e543e8d"
   },
@@ -384,6 +410,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "4ee242e4807dfdc47572985cb993fbf05949edaa3d0c00de65e761f7d97f9c91",
    "generation_id": "grok-job:babilyun/S045@4ee242e4807dfdc4"
   },
@@ -393,6 +420,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَانْهَزَمُوا يَتَدَافَعُونَ… حَتَّى دَخَلُوا الْحِصْنْ.",
    "clip_sha256": "8475c9b679c4d30803042fd105fc6a4845e891d01d31eebc702245735b278660",
    "generation_id": "grok-job:babilyun/S046@8475c9b679c4d308"
   },
@@ -402,6 +430,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَأُغْلِقَ الْبَابْ.",
    "clip_sha256": "7da39be4561e411ce422115a74afdae56340e3893bdfe272b8262ef993eff97d",
    "generation_id": "grok-job:babilyun/S047@7da39be4561e411c"
   },
@@ -411,6 +440,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "d8d81039993d97557cf7140894e9403f68c2f713cfd5899481fdf71892ace3fd",
    "generation_id": "grok-job:babilyun/S048@d8d81039993d9755"
   },
@@ -428,6 +458,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَفِي الْمَدِينَةِ كَانَ الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ يُرِيدُ الْغَز",
    "clip_sha256": "723f3ae4098fa97d8f3ee4f41fa66ba7e54aec7ca56f45547802c842d35ecfe6",
    "generation_id": "grok-job:babilyun/S050@723f3ae4098fa97d"
   },
@@ -445,6 +476,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: قَالَ: لَا حَاجَةَ لِي فِيهَا… وَلَكِنِّي أَخْرُجُ مُجَاهِدًا، وَلِلْمُسْلِمِينَ مُعَاوِنً",
    "clip_sha256": "6103ceafa822d066ea4148af6584b517ae25bf150b9702901ee3b89426cc5586",
    "generation_id": "grok-job:babilyun/S052@6103ceafa822d066"
   },
@@ -454,6 +486,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَإِنْ وَجَدْتُ عَمْرًا قَدْ فَتَحَهَا، لَمْ أَعْرِضْ لِعَمَلِهْ…",
    "clip_sha256": "e2bf0f4450176a59c6d4b78eb1be3b41fb0ebbfc5c7e88027c2f880019025fa6",
    "generation_id": "grok-job:babilyun/S053@e2bf0f4450176a59"
   },
@@ -463,6 +496,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَإِنْ وَجَدْتُهُ فِي جِهَادٍ، كُنْتُ مَعَهْ.",
    "clip_sha256": "0ca85645e3e8cec0af955a874e8989f6689ecb274da03dbe567e97875fe0fdf4",
    "generation_id": "grok-job:babilyun/S054@0ca85645e3e8cec0"
   },
@@ -472,6 +506,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَكَتَبَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ إِلَى عَمْرٍو: قَدْ أَمْدَدْتُكَ بِأَرْبَعَةِ آلَافِ",
    "clip_sha256": "403c1724ae1acf12e0d5930903aa7a2e9a0dbda9cc7ba5a45dae53d94994686f",
    "generation_id": "grok-job:babilyun/S055@403c1724ae1acf12"
   },
@@ -481,6 +516,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: عَلَى كُلِّ أَلْفٍ مِنْهُمْ… رَجُلٌ مَقَامَ الْأَلْفْ.",
    "clip_sha256": "f05fbe2cf0fe3cbd4c7e6c9210e259b80d950d89f860c89320cabd628f6a4d17",
    "generation_id": "grok-job:babilyun/S056@f05fbe2cf0fe3cbd"
   },
@@ -490,6 +526,7 @@
    "kind_now": "live",
    "class": "body",
    "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
    "clip_sha256": "bb3afac093214141ac2b0972431a231f5782df0fd11de58082fcb8845fac2ef7",
    "generation_id": "grok-job:babilyun/S057@bb3afac093214141"
   },
@@ -528,18 +565,16 @@
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "a7ab78d5dbf4c4466839ae268436e4023121a5b64c00504bbf0c12f962b072e9",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "المنجنيق يرمي"
   },
   {
    "id": "S063",
    "image": "I32",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "df097dd9825b268c13d29ae26bb7bf5cf3101a2325dce35a85604aaa9603722a",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "المنجنيق يرمي"
   },
   {
    "id": "S064",
@@ -582,9 +617,8 @@
    "image": "I35",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "59e7a8a5358a7867772165b77c69b0eed6e26ea458257ffbdec5eb88160598ab",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "وجه القائد وهو يدبّر"
   },
   {
    "id": "S069",
@@ -600,36 +634,32 @@
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "4ad88ea3c7041c4676ccca440ce34a27681f5ffb1591ce2b5dbc3a541de975e9",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "عمرو رضي الله عنه يمشي تحت الصخرة"
   },
   {
    "id": "S071",
    "image": "I37",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "de716ba1a021d6229f731ee33ac9f4e94067d2d11b197e55b10220415a0dc3ad",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "عمرو رضي الله عنه يمشي تحت الصخرة"
   },
   {
    "id": "S072",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "b055d0a1713f88bbb80f20708c646ff87b71a9ce203ded862fc1fdf15125912d",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "خروجه من الباب"
   },
   {
    "id": "S073",
    "image": "I38",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "2ed1ea54049689396b362c704f843269da563afb439cb712e3c03951d9d958e2",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "خروجه من الباب"
   },
   {
    "id": "S074",

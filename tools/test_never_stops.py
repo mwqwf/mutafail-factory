@@ -34,7 +34,7 @@ class LateFindings(unittest.TestCase):
 
     def test_montage_never_exits_after_the_long_render(self):
         """بعد تصيير اللقطات لا خروج بخطأ في المونتاج: كل ما بعده يُصلَح أو يُسجَّل."""
-        tail = MONT[MONT.index("transitions.assemble(segs"):]
+        tail = MONT[MONT.index("transitions.assemble(parts"):]
         left = [x.strip() for x in tail.splitlines() if 'raise SystemExit' in x]
         self.assertEqual(left, ["raise SystemExit('⛔ ' + _err)"])     # غياب طبقة المؤثرات كلها: تمنعه الورقة قبل البدء
         self.assertIn('late_findings.open_findings', (HERE / 'publish_youtube.py').read_text(encoding='utf-8'))

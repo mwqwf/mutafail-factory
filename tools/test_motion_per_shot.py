@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""قاعدة الحركة لكل لقطة (اختيار المالك 2026-12-21) بدل أرضية 75٪ المدفوعة."""
+"""قاعدة التحريك المفيد وحده (أمر المالك 2026-12-29): لا نسبة مدفوعة، ولكل مدفوع سببه."""
 import os
 import sys
 import unittest
@@ -15,17 +15,29 @@ def shots(*spec):
     for kind, n, extra in spec:
         d = {"kind": kind, "start_frame": f, "end_frame": f + n}
         if kind == "paid":
-            d["generation_id"] = "g%d" % f
+            d["generation_id"], d["why"] = "g%d" % f, "يثب على فرسه"
         d.update(extra)
         out.append(d); f += n
     return out
 
 
 class PerShot(unittest.TestCase):
-    def test_legacy_keeps_75(self):
+    def test_no_paid_floor(self):
+        gate.check_motion(100, shots(("paid", 5, {}), ("free", 95, {"class": "camera_ambient", "review": "سليم"})), trial=TRIAL)
+        gate.check_motion(100, shots(("free", 100, {"class": "body", "review": "سليم"})))
+
+    def test_free_must_be_classed(self):
         with self.assertRaises(ValueError):
             gate.check_motion(100, shots(("paid", 50, {}), ("free", 50, {})))
-        gate.check_motion(100, shots(("paid", 75, {}), ("free", 25, {})))
+
+    def test_every_frame_still_moves(self):
+        with self.assertRaises(ValueError):
+            gate.check_motion(101, shots(("paid", 50, {}), ("free", 50, {"class": "map"})))
+
+    def test_paid_needs_reason(self):
+        m = shots(("paid", 30, {"why": " "}), ("free", 70, {"class": "map"}))
+        with self.assertRaises(ValueError):
+            gate.check_motion(100, m)
 
     def test_madar_after_trial(self):
         m = shots(("paid", 30, {}), ("free", 50, {"class": "camera_ambient", "review": "عين: سليم"}),
@@ -37,19 +49,12 @@ class PerShot(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.check_motion(100, m)
 
-    def test_body_never_free(self):
+    def test_body_free_with_eye_review_only(self):
         m = shots(("paid", 30, {}), ("free", 70, {"class": "body", "review": "سليم"}))
-        with self.assertRaises(ValueError):
-            gate.check_motion(100, m, trial=TRIAL)
-
-    def test_body_free_only_by_named_owner_order(self):
-        m = shots(("paid", 30, {}), ("free", 70, {"class": "body", "review": "سليم"}))
-        gate.check_motion(100, m, trial=TRIAL, body_order="أمر المالك")
+        gate.check_motion(100, m, trial=TRIAL)
         m[1].pop("review")
         with self.assertRaises(ValueError):
-            gate.check_motion(100, m, trial=TRIAL, body_order="أمر المالك")
-        self.assertIsNone(gate.body_free_order("khaybar"))
-        self.assertIsNone(gate.body_free_order(None))
+            gate.check_motion(100, m, trial=TRIAL)
 
     def test_review_required(self):
         m = shots(("paid", 30, {}), ("free", 70, {"class": "light_life"}))

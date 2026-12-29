@@ -543,6 +543,27 @@
      "late_guards_guard.py"
     ]
    ]
+  },
+  {
+   "name": "voice_first",
+   "stage": "المزج في الفيلم وكل ريل: المؤثرات تُفسح للكلام في تردداته، ثم يُقاس أنها لا تغطيه؛ وقياس لطخة الصوت (الصدى) (أمر المالك 2026-12-29)",
+   "callers": [
+    [
+     "tools/mont_hybrid.py",
+     "voice_first.gate("
+    ],
+    [
+     "tools/mkreel_short.py",
+     "voice_first.gate("
+    ],
+    [
+     "tools/mkreel_film.py",
+     "voice_first.mix_files("
+    ]
+   ],
+   "phase": "late",
+   "needs": "مسار الكلام ومسار المؤثرات بعد المزج",
+   "earliest": "أثناء المزج نفسه: الأداة تصلح ثم تقيس، وما بقي يُسجَّل ولا يوقف المونتاج"
   }
  ],
  "pending": [
