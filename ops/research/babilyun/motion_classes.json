@@ -941,9 +941,10 @@
    "image": "I61",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "581bda6850b5d23e80301612daff298dcb0e5d0c32da7eb99241aa5dda30e448",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "حمل السلم",
+   "clip_sha256": "f92be96e3428d42f74ddcf2c0b920d717871862d4b0ba6053e03b2b38155dadb",
+   "generation_id": "grok-job:babilyun/S105@f92be96e3428d42f"
   },
   {
    "id": "S106",
@@ -1072,18 +1073,20 @@
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "be85b37a6f4e437902a8cfcef493c0c46fc589a24f9cfe761e5899f50ce106b2",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "جواب المسلمين",
+   "clip_sha256": "c6e6e0e09ff5008be0a6378d60b739695b217e8cfc64ba1c93d916a95c5411bc",
+   "generation_id": "grok-job:babilyun/S120@c6e6e0e09ff5008b"
   },
   {
    "id": "S121",
    "image": "I69",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "4dea30ae856c1d08d5909b2243c15c610135d4c35b4b4fdf993d217f1bec787c",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "جواب المسلمين",
+   "clip_sha256": "07e26dcb84f6858bed09639ebfccca35eb34b395fc35c0715882351bbdf1f6c1",
+   "generation_id": "grok-job:babilyun/S121@07e26dcb84f6858b"
   },
   {
    "id": "S122",
@@ -1141,9 +1144,10 @@
    "image": "I74",
    "kind_now": "live",
    "class": "body",
-   "engine": "hybrid",
-   "clip_sha256": "42ac8ed3e95f5b9a5566ef3ef82c16bb35e7737163922a6b96f4eb29865bd4ff",
-   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+   "engine": "grok",
+   "why": "فزع القائد",
+   "clip_sha256": "b95bf04b0dd95e867528267613c79c0be3c23118af34bb5480245db75551af7d",
+   "generation_id": "grok-job:babilyun/S128@b95bf04b0dd95e86"
   },
   {
    "id": "S129",
