@@ -1,9 +1,9 @@
 {
- "runtime_s": 600,
+ "runtime_s": 615,
  "kind": "battle",
  "source_cards": [
   {
-   "at_s": 260.1,
+   "at_s": 273.9,
    "dur_s": 3,
    "claim": "رجع إلى صاحب الحصن وقد وضعت الصخرة فوق الباب",
    "book": "فتوح مصر والمغرب",
@@ -14,7 +14,7 @@
    "asset": "cards/c1.png"
   },
   {
-   "at_s": 402.9,
+   "at_s": 417.4,
    "dur_s": 3,
    "claim": "إنما جئنا للطعن والطاعون",
    "book": "فتوح البلدان",
@@ -25,7 +25,7 @@
    "asset": "cards/c2.png"
   },
   {
-   "at_s": 480.9,
+   "at_s": 495.4,
    "dur_s": 3,
    "claim": "صعد الزبير على السلم وكبر فأجابه المسلمون",
    "book": "فتوح مصر والمغرب",
@@ -42,19 +42,19 @@
  ],
  "early_visual": [
   {
-   "at_s": 39.3,
+   "at_s": 41.5,
    "dur_s": 5,
    "kind": "خريطة"
   },
   {
-   "at_s": 58.6,
+   "at_s": 61.8,
    "dur_s": 4,
    "kind": "خريطة"
   }
  ],
  "comparisons": [
   {
-   "at_s": 571.5,
+   "at_s": 586.0,
    "dur_s": 6,
    "reports": [
     "فتحه من تسلقوا السور من الداخل",
@@ -68,63 +68,63 @@
  "myth_segment": null,
  "maps": [
   {
-   "at_s": 39.3,
+   "at_s": 41.5,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "مسير الجيش من الشام إلى الحصن",
    "asset": "images/M01.jpg"
   },
   {
-   "at_s": 58.6,
+   "at_s": 61.8,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "الحصن بين النيل والخندق",
    "asset": "images/M02.jpg"
   },
   {
-   "at_s": 74.1,
+   "at_s": 78.1,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "طريق الإسكندرية",
    "asset": "images/M03.jpg"
   },
   {
-   "at_s": 130.9,
+   "at_s": 137.6,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "التفاف الخيل وراء الجبل",
    "asset": "images/M04.jpg"
   },
   {
-   "at_s": 221.8,
+   "at_s": 233.3,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "الطواف بالخندق",
    "asset": "images/M05.jpg"
   },
   {
-   "at_s": 280.7,
+   "at_s": 295.2,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "الجسر إلى الجزيرة",
    "asset": "images/M06.jpg"
   },
   {
-   "at_s": 421.5,
+   "at_s": 436.0,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "موضع السلم",
    "asset": "images/M07.jpg"
   },
   {
-   "at_s": 532.2,
+   "at_s": 546.7,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "السلم ثم الباب من الداخل",
    "asset": "images/M08.jpg"
   },
   {
-   "at_s": 579.0,
+   "at_s": 593.5,
    "dur_s": 5,
    "battle": "حصن بابليون",
    "movement": "الطريق إلى الإسكندرية",
