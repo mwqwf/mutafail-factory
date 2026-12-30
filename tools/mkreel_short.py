@@ -22,8 +22,9 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
-import facebook_logo
+import facebook_logo  # noqa: E402
 import reel_sfx  # noqa: E402
+import voice_first  # noqa: E402
 import kb3d  # noqa: E402
 
 ROOT = HERE.parent
@@ -262,6 +263,9 @@ def mix(tl, voice, fx, out):
     v *= 0.12 / max(1e-6, np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)))
     raw = out.with_suffix(".raw.wav")
     p = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(raw)], stdin=sp.PIPE)
+    fx = voice_first.clear(v, fx, SR)                # الكلام أولاً (أمر المالك 2026-12-29)
+    for x in voice_first.gate(v, fx, SR):
+        raise SystemExit("⛔ " + x)
     p.communicate(np.clip(v + fx, -1, 1).tobytes())
     m = run("ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-").stderr
     j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])

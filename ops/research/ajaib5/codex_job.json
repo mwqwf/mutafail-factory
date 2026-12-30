@@ -1,0 +1,1414 @@
+{
+ "folder": "ajaib5",
+ "status": "pending",
+ "created": "2026-12-30T06:30Z",
+ "rules": "أمر واحد كامل لثلاثة ريلز عمودية: 37 صورة، ولا بطاقات ولا مصغّرات فيه، فالكتابة تُركَّب في المصنع.\nأكثر الصور ستبقى صوراً بحركة كاميرا، فلا فيديو يستر ضعفها: كل صورة لقطة من فيلم ملحمي ضخم الميزانية، فيها مقدمة ووسط وخلفية متباعدة بوضوح، وضوء واحد قوي الاتجاه، وتباين يُقرأ على هاتف صغير في النهار.\nكل صورة عمودية 9:16 تملأ الإطار بلا حواف. ولّدها بالمقاس الأصلي للأداة 941×1672 (أو أقرب مقاس 9:16 تتيحه) واحفظها بلا تكبير في مسار deliver، ولا تكتب في images/: المصنع يكبّرها ×2.\nالصور e01a وe02a وe03a هي الثواني الأولى من الريلز، وهي الأهم. ولّد لكل منها أربع نسخ على الأقل واحفظ الأقوى والأوضح.\nلا وجه ظاهر لأي إنسان: من الظهر تماماً والرأس مستقيم فلا يظهر خد ولا لحية، أو اليدان وحدهما. ولا امرأة ولا طفل ولا ما يوهمهما. والرجل المسلم يُعرف من ظهره بعمامة ملفوفة تظهر الأذنين والعنق، لا بقماش منسدل. والثياب واسعة لا تصف الجسد.\nثبّت لباس كل شخصية في كل صورها: قبطان e01 سترة صوف حمراء داكنة وقلنسوة جلد بنية، والعالم في e02 ثوب صوف أبيض عاجي وعمامة بيضاء، والقائد في e03 عباءة خضراء داكنة وعمامة بيضاء.\n⛔ لا صليب ولا ما يشبهه في e01: الأشرعة والرايات بيضاء خالية، والعارضة مائلة دائماً أو يغطيها الشراع، فلا يتقاطع الصاري معها على هيئة صليب. راجع كل سفينة في الصورة، حتى البعيدة.\nالسفينة نفسها في كل صور e01: هيكل خشبي مستدير وصارٍ واحد وشراع كبير واحد بلون الكريم. وسفن العدو داكنة. والأسد نفسه في كل صور e02: ذكر ضخم بلبدة داكنة.\nالحيوانات سليمة هادئة بتشريح طبيعي: أربع قوائم، وذيل واحد، وفم مغلق على الشبل أو الجرو برفق من جلد رقبته. لا هجوم ولا زئير على أحد ولا ألم ولا دم ولا جرح.\nالمشاهد الليلية مضاءة بما يكفي لتُقرأ على هاتف في النهار. ولا كتابة ولا أرقام ولا شعارات ولا نقوش ولا آلات موسيقية ولا أدوات حديثة ولا أهرامات.\nالثلث الأسفل هادئ قليل التفاصيل لأن الكتابة تُركَّب فوقه، والعنصر الرئيس في الثلث الأوسط.\nافحص كل صورة بعينك على accept قبل تسليمها، وأعد المخالف حتى ثلاث محاولات، ثم غيّر الزاوية.",
+ "items": [
+  {
+   "file": "images/e01a.jpg",
+   "prompt": "Striking and strange: the deck of a large round-hulled medieval wooden merchant ship with one tall mast and one huge plain cream sail without any mark at sea in hard morning light, five large pink and dark pigs standing in the foreground on wet planks among coiled ropes and barrels, big waves beyond the rail, the animals healthy and calm, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01a.jpg",
+   "accept": {
+    "must_show": "Striking and strange: the deck of a large round-hulled medieval wooden merchant ship with one tall mast and one huge plain cream sail without any mark at sea in hard morning light",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01b.jpg",
+   "prompt": "Close view inside a dim ship's cabin: two weathered hands holding a small plain razor over a wooden bowl of water, dark hair clippings floating in the water, a folded dark foreign tunic and a leather cap lying beside it, one oil lamp swaying, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01b.jpg",
+   "accept": {
+    "must_show": "Close view inside a dim ship's cabin: two weathered hands holding a small plain razor over a wooden bowl of water",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01c.jpg",
+   "prompt": "High wide view at dawn: a walled stone harbour city on a point of land, smoke of cooking fires almost none, a single empty upturned grain basket and an empty wooden bowl on the rampart in the foreground, the city hungry and silent, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01c.jpg",
+   "accept": {
+    "must_show": "High wide view at dawn: a walled stone harbour city on a point of land",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01d.jpg",
+   "prompt": "Epic aerial view of a half circle of dozens of dark medieval warships with blank furled sails closing the sea around a walled stone harbour city, no gap between them, stormy light, no person readable. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01d.jpg",
+   "accept": {
+    "must_show": "Epic aerial view of a half circle of dozens of dark medieval warships with blank furled sails closing the sea around a walled stone harbour city",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01e.jpg",
+   "prompt": "Inside a ship's hold: mountains of bulging grain sacks, one torn open and spilling golden wheat into a shaft of light, round white cheeses in baskets, three sheep looking up, warm light, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01e.jpg",
+   "accept": {
+    "must_show": "Inside a ship's hold: mountains of bulging grain sacks",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01f.jpg",
+   "prompt": "Tense low view across dark water: a large round-hulled medieval wooden merchant ship with one tall mast and one huge plain cream sail without any mark sailing alone straight into a narrow lane between two rows of huge dark enemy warships, towering hulls on both sides, tiny figures on the decks, dramatic sky. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01f.jpg",
+   "accept": {
+    "must_show": "Tense low view across dark water: a large round-hulled medieval wooden merchant ship with one tall mast and one huge plain cream sail without any mark sailing alone straight into a narrow lane between two rows of huge dark enemy warships",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01g.jpg",
+   "prompt": "A fast dark patrol galley cutting across the bow with raised oars, a line of sailors in short dark wool tunics, hoods down, plain leather caps, all seen from directly behind, standing at its rail with one arm raised in a command to stop toward the merchant ship ahead, white spray, no weapon pointed at anyone. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01g.jpg",
+   "accept": {
+    "must_show": "A fast dark patrol galley cutting across the bow with raised oars",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01h.jpg",
+   "prompt": "a broad-shouldered sailor captain in a dark red wool tunic and a plain brown leather cap, seen from directly behind with his head straight, standing at the rail of the merchant ship with one open hand raised in a calm friendly greeting, while his other hand behind his back grips a rope so hard the knuckles are white, the dark patrol galley very close below him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01h.jpg",
+   "accept": {
+    "must_show": "a broad-shouldered sailor captain in a dark red wool tunic and a plain brown leather cap",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01i.jpg",
+   "prompt": "Looking back over the wooden stern rail of the merchant ship: far away on the bright horizon another separate ship with one plain grey sail coming out of the haze, foam wake leading the eye to it, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01i.jpg",
+   "accept": {
+    "must_show": "Looking back over the wooden stern rail of the merchant ship: far away on the bright horizon another separate ship with one plain grey sail coming out of the haze",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01j.jpg",
+   "prompt": "Several dark patrol galleys seen from behind rowing away fast toward the distant grey sail on the horizon, oars in perfect rhythm, long white wakes, leaving a wide open stretch of empty calm water in the foreground, no readable person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01j.jpg",
+   "accept": {
+    "must_show": "Several dark patrol galleys seen from behind rowing away fast toward the distant grey sail on the horizon",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01k.jpg",
+   "prompt": "Triumphant: a large round-hulled medieval wooden merchant ship with one tall mast and one huge plain cream sail without any mark under a huge wind-filled sail racing through white water into the open stone gate of a walled harbour, spray flying high, golden sun behind the sail, tiny crowds of men on the walls raising their arms, seen from behind. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01k.jpg",
+   "accept": {
+    "must_show": "Triumphant: a large round-hulled medieval wooden merchant ship with one tall mast and one huge plain cream sail without any mark under a huge wind-filled sail racing through white water into the open stone gate of a walled harbour",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e01l.jpg",
+   "prompt": "Close view at warm sunset: two open hands in wide wool sleeves full of golden wheat grains, grains falling between the fingers, the safe harbour with the resting ship softly blurred beyond, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: eastern Mediterranean, year 1190, medieval wooden ships with plain sails, rope and wood, a walled stone harbour city where asked; every sail and flag is completely blank, masts and yards never read as a cross because the sail is always set or furled on a slanted yard, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e01l.jpg",
+   "accept": {
+    "must_show": "Close view at warm sunset: two open hands in wide wool sleeves full of golden wheat grains",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02a.jpg",
+   "prompt": "Breathtaking stillness: a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, sitting on the sand of a round high-walled stone pit, and one huge healthy male lion with a dark full mane standing directly in front of him with its great head lowered to his shoulder, sniffing his sleeve, mouth closed, golden dust in one hard shaft of sun, the man completely calm and unhurt. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02a.jpg",
+   "accept": {
+    "must_show": "Breathtaking stillness: a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02b.jpg",
+   "prompt": "Extreme close view of a male lion with a dark full mane's face filling the frame, closed mouth, wet nose, amber eyes looking down at a fold of off-white wool cloth at the lower edge, warm light, calm and mighty, no person visible. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02b.jpg",
+   "accept": {
+    "must_show": "Extreme close view of a male lion with a dark full mane's face filling the frame",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02c.jpg",
+   "prompt": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, sitting alone on a reed mat in a bare stone room at night with one small oil lamp and a plain water jug, a high window full of stars, simplicity and dignity. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02c.jpg",
+   "accept": {
+    "must_show": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02d.jpg",
+   "prompt": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, standing alone and upright in the middle of a huge lamplit stone hall before a raised empty-looking dark throne platform whose occupant is hidden in complete shadow, rows of guards in dark cloaks seen from behind on both sides, one small man against great power. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02d.jpg",
+   "accept": {
+    "must_show": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02e.jpg",
+   "prompt": "Heavy iron-barred wooden gate of a stone pit being raised by thick chains, darkness beyond it, and in the darkness only two glowing amber lion eyes, dust falling, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02e.jpg",
+   "accept": {
+    "must_show": "Heavy iron-barred wooden gate of a stone pit being raised by thick chains",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02f.jpg",
+   "prompt": "Low wide view from behind a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, sitting motionless and small on the sand of a round stone pit, while one huge healthy male lion with a dark full mane walks slowly toward him from the far gate through dust and light, mouth closed, tension. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02f.jpg",
+   "accept": {
+    "must_show": "Low wide view from behind a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02g.jpg",
+   "prompt": "Side view close: one huge healthy male lion with a dark full mane with its nose almost touching a wide off-white wool sleeve and a relaxed open hand resting on a knee, breath stirring the wool, mouth closed, the man's head out of frame, no injury, gentle golden light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02g.jpg",
+   "accept": {
+    "must_show": "Side view close: one huge healthy male lion with a dark full mane with its nose almost touching a wide off-white wool sleeve and a relaxed open hand resting on a knee",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02h.jpg",
+   "prompt": "Outside the open pit gate in bright sun: a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, walking out unharmed, and a crowd of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, closing around him with raised open hands of amazement, all backs to the camera. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02h.jpg",
+   "accept": {
+    "must_show": "Outside the open pit gate in bright sun: a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02i.jpg",
+   "prompt": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, sitting quietly on a stone step in warm evening light, one finger raised thoughtfully, a half circle of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, sitting in front of the camera listening to him. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02i.jpg",
+   "accept": {
+    "must_show": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02j.jpg",
+   "prompt": "Still life in lamplight: a plain wooden bowl of clear water on sand with fresh huge lion paw prints leading up to it and away from it, ripples still moving on the water, no animal, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02j.jpg",
+   "accept": {
+    "must_show": "Still life in lamplight: a plain wooden bowl of clear water on sand with fresh huge lion paw prints leading up to it and away from it",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e02k.jpg",
+   "prompt": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, walking alone into an immense quiet sunrise over desert sand, his long shadow behind him, and beside his footprints a line of lion paw prints turning peacefully away, vast sky. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: Egypt around the year 880, plain stone and mudbrick walls, sand, oil lamps and torches, no pharaonic monuments, no minarets, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e02k.jpg",
+   "accept": {
+    "must_show": "a lean dignified man in a wide plain off-white wool robe and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03a.jpg",
+   "prompt": "Majestic and unbelievable: a lioness walking out of a dark dense forest edge straight toward the camera carrying one small cub gently by the scruff in her mouth, a huge maned lion walking beside her, two more lions behind them among the trees, golden dawn dust, animals calm and healthy, correct anatomy, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03a.jpg",
+   "accept": {
+    "must_show": "Majestic and unbelievable: a lioness walking out of a dark dense forest edge straight toward the camera carrying one small cub gently by the scruff in her mouth",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03b.jpg",
+   "prompt": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, standing alone on a high rock at dawn above an endless misty dark-green forested valley, cloak lifted by the wind, small against the immense landscape. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03b.jpg",
+   "accept": {
+    "must_show": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03c.jpg",
+   "prompt": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, standing on a dry hill and pointing with a straight wooden staff toward a wide empty land, behind him ranks of thousands of horsemen in plain robes seen from directly behind, long morning shadows. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03c.jpg",
+   "accept": {
+    "must_show": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03d.jpg",
+   "prompt": "A dark frightening valley of tangled ancient trees and tall reeds in blue mist, several pairs of amber animal eyes shining between the trunks, a large snake coiled on a low branch in the foreground, deep shadow, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03d.jpg",
+   "accept": {
+    "must_show": "A dark frightening valley of tangled ancient trees and tall reeds in blue mist",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03e.jpg",
+   "prompt": "A line of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, standing at the edge of the dark forest and stepping back, one of them with an open palm held up in warning, horses pulling at their reins, eyes glowing far inside the trees. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03e.jpg",
+   "accept": {
+    "must_show": "A line of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03f.jpg",
+   "prompt": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, with both open palms raised to a bright breaking sky, behind him rows of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, also with raised open palms, first sun rays over the hills. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03f.jpg",
+   "accept": {
+    "must_show": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03g.jpg",
+   "prompt": "Heroic low angle: a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, standing at the very edge of a cliff above the misty forest valley, one arm stretched wide over it as he calls out, cloak streaming, his voice almost visible as birds burst up from the trees far below. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03g.jpg",
+   "accept": {
+    "must_show": "Heroic low angle: a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03h.jpg",
+   "prompt": "Total silence: hundreds of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, standing frozen in a long line on the ridge staring down at the forest edge, mist drifting, nothing moving yet, enormous tension. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03h.jpg",
+   "accept": {
+    "must_show": "Total silence: hundreds of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03i.jpg",
+   "prompt": "Ground-level view: many different snakes gliding together out of the reeds over pale sand in one direction away from the trees, long curved tracks behind them, early sun, not aggressive, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03i.jpg",
+   "accept": {
+    "must_show": "Ground-level view: many different snakes gliding together out of the reeds over pale sand in one direction away from the trees",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03j.jpg",
+   "prompt": "Close full-body view: a grey wolf trotting out of the misty reeds carrying one tiny pup gently by the scruff in its mouth, ears back, wet grass, golden backlight, healthy animal, correct anatomy, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03j.jpg",
+   "accept": {
+    "must_show": "Close full-body view: a grey wolf trotting out of the misty reeds carrying one tiny pup gently by the scruff in its mouth",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03k.jpg",
+   "prompt": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, holding one arm straight out sideways like a barrier in front of a row of men in plain wide sand-coloured robes and tightly wound turbans that leave ears and neck visible, all seen from directly behind, whose hands rest at their sides, while far below a family of lions walks peacefully away across the plain. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03k.jpg",
+   "accept": {
+    "must_show": "a tall commander in a wide dark green cloak and a white tightly wound turban that leaves his ears and neck visible",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03l.jpg",
+   "prompt": "The same wide valley under a high white sun, now completely empty and quiet, countless animal tracks fanning out from the trees across the sand toward the far hills, no animal and no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03l.jpg",
+   "accept": {
+    "must_show": "The same wide valley under a high white sun",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03m.jpg",
+   "prompt": "The first low mudbrick walls of a new city rising in a cleared green valley, wooden scaffolding, stacks of bricks, tiny workers in plain robes seen from behind, warm hopeful morning light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: North Africa around the year 670, a wild green valley of dense trees and tall reeds between dry hills, no buildings unless mentioned, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03m.jpg",
+   "accept": {
+    "must_show": "The first low mudbrick walls of a new city rising in a cleared green valley",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  },
+  {
+   "file": "images/e03n.jpg",
+   "prompt": "Wide aerial view at golden hour of an old pale-stone North African walled city with thousands of flat white roofs and long ancient ramparts, birds over it, peaceful and eternal, no minaret in close view, no readable person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+   "size": [
+    1882,
+    3344
+   ],
+   "native": [
+    941,
+    1672
+   ],
+   "deliver": "raw/e03n.jpg",
+   "accept": {
+    "must_show": "Wide aerial view at golden hour of an old pale-stone North African walled city with thousands of flat white roofs and long ancient ramparts",
+    "must_not": [
+     "any visible human face",
+     "any woman or female figure",
+     "any prophet, companion or angel in any form",
+     "any text, letters, numbers, logos or watermarks",
+     "crosses or cross-like shapes",
+     "blood or an injured or suffering animal",
+     "musical instruments",
+     "extra fingers or fused hands",
+     "tight clothing"
+    ],
+    "review": [
+     "hands",
+     "protected_faces_hidden",
+     "no_women",
+     "no_crosses",
+     "no_text",
+     "era",
+     "artifacts"
+    ],
+    "max_attempts": 3,
+    "min_sharpness": 120
+   }
+  }
+ ]
+}
