@@ -208,6 +208,10 @@ MOOD = {"e01": "Mood: a daring trick at sea. Tension rises with every question f
         "e03": "Mood: mystery, then majesty. The call to the valley is loud, noble and merciful. Growing wonder as each animal comes out."}
 
 
+# لقطة قريبة مقصوصة من صورة ظاهرة قبلها أو بعدها (motion.py يقصّها): تشديد في موضع الحبس والنداء بدل إطالة الصورة نفسها.
+CLOSE = {"e01_8": "e01m", "e03_8": "e03o"}
+
+
 def voice_sheet(blocks):
     """ورقة لوكيل المتصفح: ملف واحد لكل ريل، بالنموذج والصوت المقفولين في ops/locks.json."""
     lk = json.loads((q.ROOT / "ops" / "locks.json").read_text(encoding="utf-8"))
@@ -232,11 +236,13 @@ def finish():
             b["breath"] = BREATH[b["id"]]
         if b["id"] in _ROLE:
             b.update(role="N", quoted=True)     # كلام منقول يقوله الراوي
+        if b["id"] in CLOSE:
+            b["imgs"] = [CLOSE[b["id"]]]
     save(HERE / "blocks.json", blocks)
-    save(HERE / "reels.json", [dict(r, punch=True, story=STORY[r["id"]]) for r in load(HERE / "reels.json")])
+    save(HERE / "reels.json", [dict(r, imgs=r["imgs"] + [i for i in CLOSE.values() if i[:3] == r["id"]], punch=True, story=STORY[r["id"]]) for r in load(HERE / "reels.json")])
     human = re.compile(r"\b(man|men|hands?|arms?|sailors?|commander|guards|workers|crowds?|figures)\b")
     save(HERE / "figures.json", dict(note="كل صورة يظهر فيها إنسان أو يده: لا تُعرض مع كتابة فيها «ﷺ»",
-                                     figures=[f"{r['id']}{k}" for r in REELS for k, (p, _) in r["images"].items() if human.search(p)]))
+                                     figures=[f"{r['id']}{k}" for r in REELS for k, (p, _) in r["images"].items() if human.search(p)] + sorted(CLOSE.values())))
     (q.ROOT / "ops" / "voice" / "ajaib5.json").unlink()     # الصوت من استوديو جوجل بورقة voice_sheet: خوادم جيت هاب مقفلة منذ 2026-12-28
     (HERE / "voice_sheet.md").write_text(voice_sheet(blocks), encoding="utf-8")
     subprocess.run([sys.executable, str(q.ROOT / "tools" / "reel_story_gate.py"), str(HERE)], check=True)
