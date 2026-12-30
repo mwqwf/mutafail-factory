@@ -27,5 +27,5 @@
 `WORK` مجلد مؤقت. الأصول في مستودع الوسائط: `ajaib5/raw` (الصور) و`ajaib5/voice/e0N.wav` (الفرع) و`ajaib5/clips_src` (جروك).
 1. تكبير الصور بـ`tools/upscale_esrgan.py`، ثم `retouch.py`، ثم `cut_voice.py`.
 2. `motion.py WORK` ثم `tools/hybrid_motion.py WORK/hybrid.json WORK/hy WORK/clips --portrait --jobs 4` (نحو 4 دقائق).
-3. مقاطع جروك إلى `WORK/clips/` بأسمائها (المقطع يغلب الصورة)، وتُضبط بدايات `e02a` و`e03a` في `sfx.py` بعد المعاينة.
+3. (`e01k` يُقصّ عند 3.05 ث: بعدها قارب حديث في الميناء.) مقاطع جروك إلى `WORK/clips/` بأسمائها (المقطع يغلب الصورة)، وتُضبط بدايات `e02a` و`e03a` في `sfx.py` بعد المعاينة.
 4. `sfx.py`، ثم `tools/sfx_balance.py` إن رفض حارس «الكلام أولًا»، ثم `tools/mkreel_short.py`.
