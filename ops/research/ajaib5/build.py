@@ -40,11 +40,11 @@ REELS = [
           ("وَسُفُنُ العَدُوِّ حَوْلَهَا،| لَا تَتْرُكُ مَرْكَبًا يَمُرُّ!", ["d"]),
           ("فَمَلَأُوا سَفِينَةً فِي بَيْرُوتَ| بِالقَمْحِ وَالجُبْنِ وَالغَنَمِ!", ["e"]),
           ("ثُمَّ دَخَلُوا بِهَا| بَيْنَ سُفُنِ العَدُوِّ!", ["f"]),
-          ("نَرَاكُمْ| قَاصِدِينَ البَلَدَ!", ["g"], "guard"),
+          ("فَاعْتَرَضُوهُمْ وَقَالُوا:| نَرَاكُمْ| قَاصِدِينَ البَلَدَ!", ["g"], "told"),
           ("كَلِمَةٌ وَاحِدَةٌ خَاطِئَةٌ،| وَيَنْكَشِفُ كُلُّ شَيْءٍ!", ["h"]),
-          ("أَوَلَمْ تَكُونُوا| قَدْ أَخَذْتُمُ البَلَدَ؟", ["h"], "captain"),
-          ("لَمْ نَأْخُذِ البَلَدَ بَعْدُ!", ["g"], "guard"),
-          ("إِذَنْ نَرْجِعُ إِلَى العَسْكَرِ!| وَوَرَاءَنَا سَفِينَةٌ أُخْرَى،| فَأَنْذِرُوهُمْ!", ["h"], "captain"),
+          ("فَقَالَ المُسْلِمُونَ:| أَوَلَمْ تَكُونُوا| قَدْ أَخَذْتُمُ البَلَدَ؟", ["h"], "told"),
+          ("قَالُوا:| لَمْ نَأْخُذِ البَلَدَ بَعْدُ!", ["g"], "told"),
+          ("قَالَ المُسْلِمُونَ:| إِذَنْ نَرْجِعُ إِلَى العَسْكَرِ!| وَوَرَاءَنَا سَفِينَةٌ أُخْرَى،| فَأَنْذِرُوهُمْ!", ["h"], "told"),
           ("فَالْتَفَتُوا،| فَإِذَا سَفِينَةٌ حَقًّا!| لَكِنَّهَا سَفِينَةُ العَدُوِّ نَفْسِهِ!", ["i"]),
           ("فَأَسْرَعُوا يُنْذِرُونَهَا،| وَتَرَكُوا الطَّرِيقَ مَفْتُوحًا!", ["j"]),
           ("وَاسْتَقَامَتِ الرِّيحُ،| فَدَخَلَتِ السَّفِينَةُ| مِينَاءَ عَكَّا!", ["k"]),
@@ -65,7 +65,7 @@ REELS = [
   desc="عكا محاصرة وأهلها ينتظرون الطعام، وسفن العدو تسد البحر. فدخل رجال من بيروت بين سفن العدو نفسها متنكرين! فماذا قالوا لهم؟\nمن سلسلة «عجائب من تاريخ المسلمين»: قصص نادرة بمصادرها.",
   sources=["النوادر السلطانية والمحاسن اليوسفية للقاضي ابن شداد رحمه الله (ص 206)، وهو معاصر للحصار: «ذكر الحيلة وإدخال عكا بطسة». فيه التنكر والخنازير والحوار ودخول الميناء، في العشر الأواخر من رجب سنة 586 هـ. الدرجة: خبر تاريخي من معاصر للحدث.",
            "الحوار من لفظ الكتاب، واختُصر آخره وبُسّطت ألفاظه: «نرد القلوع إلى العسكر» صارت «نرجع إلى العسكر». والبطسة: سفينة كبيرة.",
-           "الصور تخيّل للأجواء، والأصوات أداء لنص الحوار المنقول."],
+           "الصور تخيّل للأجواء، والحوار منقول بصوت الراوي."],
   tags=["عكا", "حصار عكا", "عجائب من تاريخ المسلمين", "قصص تاريخية"]),
 
  dict(id="e02", event="بنان الحمال والسبع", structure=["مواجهة", "لغز أعجب", "العالم", "كلمة حق", "الحكم", "الاقتراب", "الشم", "السلامة", "السؤال", "تخمين", "الجواب", "شرحه", "المفارقة", "سؤال القلب"], period=EGYPT,
@@ -74,14 +74,14 @@ REELS = [
           ("وَأَعْجَبُ مِنْ هَذَا:| مَا كَانَ يُفَكِّرُ فِيهِ| تِلْكَ اللَّحْظَةَ!", ["b"]),
           ("إِنَّهُ بُنَانٌ رَحِمَهُ اللهُ،| عَالِمٌ زَاهِدٌ| عَاشَ فِي مِصْرَ!", ["c"]),
           ("وَقَفَ أَمَامَ حَاكِمِهَا،| وَأَمَرَهُ بِالمَعْرُوفِ!", ["d"]),
-          ("فَأَمَرَ الحَاكِمُ| أَنْ يُلْقَى| بَيْنَ يَدَيِ السَّبُعِ!", ["e"]),
-          ("رَجُلٌ بِلَا سِلَاحٍ!| وَأَسَدٌ يَقْتَرِبُ!", ["f"]),
+          ("فَغَضِبَ الحَاكِمُ،| وَأَمَرَ أَنْ يُلْقَى| بَيْنَ يَدَيِ السَّبُعِ!", ["e"]),
+          ("رَجُلٌ وَحْدَهُ بِلَا سِلَاحٍ!| وَأَسَدٌ يَقْتَرِبُ!", ["f"]),
           ("اقْتَرَبَ مِنْهُ،| وَجَعَلَ يَشُمُّهُ!", ["g"]),
           ("يَشُمُّهُ،| وَلَا يَضُرُّهُ!", ["a"]),
           ("فَلَمَّا أَخْرَجُوهُ| سَأَلُوهُ:", ["h"]),
-          ("مَا الَّذِي كَانَ فِي قَلْبِكَ| حِينَ شَمَّكَ السَّبُعُ؟", ["h"], "asker"),
+          ("مَا الَّذِي كَانَ فِي قَلْبِكَ| حِينَ شَمَّكَ السَّبُعُ؟", ["h"], "told"),
           ("أَكَانَ خَائِفًا؟| أَمْ كَانَ يُوَدِّعُ الدُّنْيَا؟", ["b"]),
-          ("كُنْتُ أَتَفَكَّرُ| فِي اخْتِلَافِ النَّاسِ| فِي سُؤْرِ السِّبَاعِ وَلُعَابِهَا!", ["i"], "bunan"),
+          ("قَالَ: كُنْتُ أَتَفَكَّرُ| فِي اخْتِلَافِ النَّاسِ| فِي سُؤْرِ السِّبَاعِ وَلُعَابِهَا!", ["i"], "told"),
           ("يَعْنِي:| لُعَابُ الأَسَدِ،| أَطَاهِرٌ أَمْ نَجِسٌ؟", ["j"]),
           ("الأَسَدُ يَشُمُّهُ،| وَهُوَ يُفَكِّرُ| فِي الفِقْهِ!", ["g"]),
           ("إِذَا امْتَلَأَ القَلْبُ بِاللهِ،| فَأَيْنَ يَدْخُلُ الخَوْفُ؟", ["k"])],
@@ -100,7 +100,7 @@ REELS = [
   desc="أمر الحاكمَ بالمعروف فألقاه أمام أسد. اقترب الأسد وشمّه ولم يؤذه! ثم سألوه: ما الذي كان في قلبك؟ فكان جوابه أعجب من الأسد.\nمن سلسلة «عجائب من تاريخ المسلمين»: قصص نادرة بمصادرها.",
   sources=["حلية الأولياء للحافظ أبي نعيم رحمه الله (10/324)، بإسناده إلى الإمام الروذباري رحمه الله: السؤال والجواب. الدرجة: خبر تاريخي مسند.",
            "تاريخ بغداد للخطيب البغدادي رحمه الله (7/591)، وسير أعلام النبلاء للإمام الذهبي رحمه الله (14/489) ومنه لفظ الجواب، في ترجمة أبي الحسن بنان بن محمد الحمّال رحمه الله. الدرجة: الخبر نفسه.",
-           "«السبع» في الخبر صُوّر هنا أسداً. والسؤر: ما يبقى في الإناء بعد الشرب. والأصوات أداء لنص الحوار المنقول."],
+           "«السبع» في الخبر صُوّر هنا أسداً. والسؤر: ما يبقى في الإناء بعد الشرب. والحوار منقول بصوت الراوي."],
   tags=["بنان الحمال", "قصص العلماء", "عجائب من تاريخ المسلمين", "الأسد"]),
 
  dict(id="e03", event="نداء عقبة في وادي القيروان", structure=["خروج الوحوش", "سؤالان", "الحلم بمدينة", "الوادي المخيف", "الاعتراض", "الدعاء", "رأس الوادي", "النداء", "تعجب", "الترقب", "الحيات", "الذئب", "السباع", "الرحمة", "خلو الوادي", "المدينة", "البداية"], period=VALLEY,
@@ -109,16 +109,16 @@ REELS = [
           ("مَنْ هُوَ؟| وَلِمَاذَا نَادَاهَا؟", ["b"]),
           ("إِنَّهُ عُقْبَةُ بْنُ نَافِعٍ رَضِيَ اللهُ عَنْهُ!| أَرَادَ أَنْ يَبْنِيَ مَدِينَةً| فِي إِفْرِيقِيَّةَ!", ["c"]),
           ("فَاخْتَارَ وَادِيًا مُخِيفًا،| كُلُّهُ شَجَرٌ| وَسِبَاعٌ وَحَيَّاتٌ!", ["d"]),
-          ("نَحْنُ نَخَافُ| مِنَ السِّبَاعِ وَالحَيَّاتِ!", ["e"], "soldier"),
+          ("فَقَالَ جُنُودُهُ:| نَحْنُ نَخَافُ| مِنَ السِّبَاعِ وَالحَيَّاتِ!", ["e"], "told"),
           ("فَدَعَا اللهَ،| وَأَصْحَابُهُ يُؤَمِّنُونَ!", ["f"]),
           ("ثُمَّ وَقَفَ| عَلَى رَأْسِ الوَادِي،| وَنَادَى:", ["g"]),
-          ("يَا أَهْلَ الوَادِي!| ارْتَحِلُوا رَحِمَكُمُ اللهُ،| فَإِنَّا نَازِلُونَ!", ["g"], "uqba"),
+          ("يَا أَهْلَ الوَادِي!| ارْتَحِلُوا رَحِمَكُمُ اللهُ،| فَإِنَّا نَازِلُونَ!", ["g"], "told"),
           ("وَلَيْسَ فِي الوَادِي| إِنْسَانٌ وَاحِدٌ!", ["d"]),
           ("نَادَى ثَلَاثَ مَرَّاتٍ!| ثُمَّ حَدَثَ| مَا لَمْ يَتَوَقَّعُوهُ!", ["h"]),
           ("خَرَجَتِ الحَيَّاتُ تَنْسَابُ!", ["i"]),
           ("وَخَرَجَ الذِّئْبُ| يَحْمِلُ جِرْوَهُ!", ["j"]),
           ("وَخَرَجَتِ السِّبَاعُ| تَحْمِلُ أَشْبَالَهَا!", ["a"]),
-          ("كُفُّوا عَنْهُمْ| حَتَّى يَرْحَلُوا عَنْهَا!", ["k"], "uqba"),
+          ("فَقَالَ لِجُنُودِهِ:| كُفُّوا عَنْهُمْ| حَتَّى يَرْحَلُوا عَنْهَا!", ["k"], "told"),
           ("وَقَفُوا يَنْظُرُونَ| حَتَّى خَلَا الوَادِي!", ["l"]),
           ("وَهُنَاكَ| بُنِيَتْ مَدِينَةُ القَيْرَوَانِ!", ["m"]),
           ("وَهِيَ قَائِمَةٌ إِلَى اليَوْمِ!| مَدِينَةٌ بَدَأَتْ بِدُعَاءٍ!", ["n"])],
@@ -141,7 +141,7 @@ REELS = [
   sources=["فتوح مصر والمغرب للمؤرخ ابن عبد الحكم رحمه الله (ص 223-224)، ومن طريق الإمام الليث بن سعد رحمه الله: نص النداء وخروج الحيات والدواب والناس ينظرون. الدرجة: خبر تاريخي، وإسناد الليث منقطع.",
            "تاريخ الرسل والملوك للإمام الطبري رحمه الله (5/240)، والكامل في التاريخ لابن الأثير رحمه الله (3/62-63): «حتى إن السباع كانت تحمل أولادها». الدرجة: خبر تاريخي مشهور.",
            "البيان المغرب لابن عذاري رحمه الله (1/20): خوف الجند، والدعاء، والذئب يحمل جروه، و«كفوا عنهم حتى يرحلوا عنها». الدرجة: خبر تاريخي.",
-           "الصور تخيّل للأجواء، والأصوات أداء لنص الحوار المنقول."],
+           "الصور تخيّل للأجواء، والحوار منقول بصوت الراوي."],
   tags=["عقبة بن نافع رضي الله عنه", "القيروان", "عجائب من تاريخ المسلمين", "قصص تاريخية"]),
 ]
 
@@ -155,18 +155,6 @@ WHY = {
 }
 
 _ROLE = {f"{r['id']}_{n}": b[2] for r in REELS for n, b in enumerate(r["blocks"], 1) if len(b) > 2}
-CAST = {
-    "guard": ("Fenrir", "a suspicious patrol captain on a warship calling across the water to a strange ship"),
-    "captain": ("Orus", "a brave sailor in disguise, outwardly relaxed and friendly, hiding deadly tension"),
-    "asker": ("Enceladus", "an amazed man asking a survivor the question everyone wants answered, quietly urgent"),
-    "bunan": ("Sadaltager", "an old scholar of total inner calm, answering simply and sincerely, unaware that his answer is astonishing"),
-    "soldier": ("Enceladus", "an honest frightened soldier speaking to his commander at the edge of a dark forest"),
-    "uqba": ("Algenib", "a commander with a mighty deep voice calling out over a valley with certainty and mercy"),
-}
-CAST_DIRECTOR = ("# AUDIO PROFILE: {who}.\n## THE SCENE: one line of dialogue inside a gripping true story.\n"
-                 "### DIRECTOR'S NOTES\nStyle: real human acting, natural and restrained, spoken by an adult man, never chanted, never sung, no exaggeration.\n"
-                 "Language: clear classical Arabic (fusha), exactly as voweled.\nSay the line ONCE only. Read ONLY the transcript below. Do not read these notes aloud.")
-
 STORY = {
  "e01": dict(hero="بحّارة سفينة بيروت", wants="إيصال الطعام إلى مدينة محاصرة", question="ماذا يدبّرون؟ وهل تنطلي الحيلة؟", answer="e01_14", share="e01_15"),
  "e02": dict(hero="بنان الحمال رحمه الله", wants="أن يقول الحق ولا يخاف", question="بماذا كان يفكر والأسد يشمه؟", answer="e02_12", share="e02_15"),
@@ -210,12 +198,32 @@ q.CODEX_RULES = "\n".join([
 ])
 
 
+DIRECTION = """Warm, deep, clear male Arabic storyteller telling one friend a true story that still amazes him.
+{mood}
+Hook: the first line lands with energy and surprise. Reported speech is acted lightly with a small change of tone, same voice.
+Pace: medium and alive, never rushed, never sleepy. Leave about one full second of silence at every blank line.
+Close dry studio sound: no echo, no reverb, no music. Clear classical Arabic exactly as voweled. Never chant, never sing, never whisper."""
+MOOD = {"e01": "Mood: a daring trick at sea. Tension rises with every question from the enemy, then release and joy when the ship enters.",
+        "e02": "Mood: hushed awe before a lion. Slow the tension while the lion approaches, then calm wonder and a light smile at the scholar's answer.",
+        "e03": "Mood: mystery, then majesty. The call to the valley is loud, noble and merciful. Growing wonder as each animal comes out."}
+
+
+def voice_sheet(blocks):
+    """ورقة لوكيل المتصفح: ملف واحد لكل ريل، بالنموذج والصوت المقفولين في ops/locks.json."""
+    lk = json.loads((q.ROOT / "ops" / "locks.json").read_text(encoding="utf-8"))
+    out = [f"# ورقة الصوت: ثلاثة ريلز\n\nالنموذج `{lk['tts_model']}` والصوت `{lk['narrator_voice']}`. ثلاثة ملفات، ملف لكل ريل.\n"]
+    for r in REELS:
+        lines = [b["text"] for b in blocks if b["id"].startswith(r["id"] + "_")]
+        out.append(f"## {r['id']}\n\nاسم الملف: `{r['id']}.wav` · عدد الجمل: {len(lines)}\n\nتوجيه الأداء (خانة التعليمات):\n\n```text\n"
+                   + DIRECTION.format(mood=MOOD[r["id"]]) + "\n```\n\nالنص (خانة الكلام):\n\n```text\n" + "\n\n".join(lines) + "\n```\n")
+    return "\n".join(out)
+
+
 def finish():
-    """الكلمات الملوّنة، وأصوات الشخصيات، وبطاقة القصة، والصور التي فيها إنسان، ومحاولتان لكل جملة، ثم حراس النص."""
+    """الكلمات الملوّنة، وبطاقة القصة، والصور التي فيها إنسان، وورقة الصوت، ثم حراس النص."""
     strip = lambda t: re.sub(r"[^\u0621-\u063a\u0641-\u064a ]", "", t)  # noqa: E731
     load = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
     save = lambda p, d: p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")  # noqa: E731
-    cast = lambda i: dict(voice=CAST[_ROLE[i]][0], director=CAST_DIRECTOR.format(who=CAST[_ROLE[i]][1]))  # noqa: E731
     assert {f"{r['id']}{k}" for r in REELS for k, (_, m) in r["images"].items() if m == "grok"} == set(WHY), "كل صورة لجروك لها سبب في WHY"
     blocks = load(HERE / "blocks.json")
     for b in blocks:
@@ -223,15 +231,14 @@ def finish():
         if b["id"] in BREATH:
             b["breath"] = BREATH[b["id"]]
         if b["id"] in _ROLE:
-            b.update(voice=cast(b["id"])["voice"], speaker=_ROLE[b["id"]])
+            b.update(role="N", quoted=True)     # كلام منقول يقوله الراوي
     save(HERE / "blocks.json", blocks)
     save(HERE / "reels.json", [dict(r, punch=True, story=STORY[r["id"]]) for r in load(HERE / "reels.json")])
     human = re.compile(r"\b(man|men|hands?|arms?|sailors?|commander|guards|workers|crowds?|figures)\b")
     save(HERE / "figures.json", dict(note="كل صورة يظهر فيها إنسان أو يده: لا تُعرض مع كتابة فيها «ﷺ»",
                                      figures=[f"{r['id']}{k}" for r in REELS for k, (p, _) in r["images"].items() if human.search(p)]))
-    path = q.ROOT / "ops" / "voice" / "ajaib5.json"
-    base = [v for vs in load(path)["variants"].values() for v in vs]
-    save(path, dict(slug="ajaib5", variants={"t" + k: [dict(v, id=v["id"] + k, **(cast(v["id"]) if v["id"] in _ROLE else {})) for v in base] for k in "ab"}))
+    (q.ROOT / "ops" / "voice" / "ajaib5.json").unlink()     # الصوت من استوديو جوجل بورقة voice_sheet: خوادم جيت هاب مقفلة منذ 2026-12-28
+    (HERE / "voice_sheet.md").write_text(voice_sheet(blocks), encoding="utf-8")
     subprocess.run([sys.executable, str(q.ROOT / "tools" / "reel_story_gate.py"), str(HERE)], check=True)
 
 
