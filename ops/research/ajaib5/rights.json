@@ -11,14 +11,14 @@
   {
    "file": "clips/*",
    "license": "generated-by-us",
-   "tool": "تحريك جروك"
+   "tool": "حركة هجينة مجانية بأداة tools/hybrid_motion.py لـ34 لقطة، وتحريك جروك لخمس"
   }
  ],
  "voices": [
   {
    "file": "audio/*",
    "license": "generated-by-us",
-   "tool": "gemini-3.8-flash-tts بصوت Charon للراوي وأصوات CAST في build.py للشخصيات"
+   "tool": "gemini-3.8-flash-tts بصوت Charon وحده في الريلز الثلاثة"
   }
  ],
  "sfx": [
