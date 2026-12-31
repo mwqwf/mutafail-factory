@@ -92,6 +92,8 @@ def timeline(reel, blocks, work):
         voice.append((t, a))
         weights = np.array([len(re.sub(r"\W", "", HARAKAT.sub("", c))) + 1 for c in b["caption"]], float)
         cuts = t + d * np.concatenate([[0], np.cumsum(weights) / weights.sum()])
+        if b.get("cap_at"):                                 # بدايات مقيسة من الصوت نفسه (cut_voice.py)، كسوراً من زمن الكلام
+            cuts = t + d * np.array([0.0, *b["cap_at"][1:], 1.0])
         for i, c in enumerate(b["caption"]):
             end = cuts[i + 1] if i + 1 < len(b["caption"]) else t + d + GAP
             caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
