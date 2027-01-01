@@ -28,7 +28,7 @@ def wing(side, parent, feathers=True, span=4.4):
     v, f = [], []
     for k in range(13):
         q = k / 12; p = at(q); L = lerp(1.5, .7, q ** 1.5)
-        v += [p, p + Vector((.05 * s, -L * .5, .08)), p + Vector((.12 * s, -L, -.02))]
+        v += [p, p + Vector((.05 * s, -L * .5, -.16 if feathers else .08)), p + Vector((.12 * s, -L, -.42 if feathers else -.02))]
     for k in range(12):
         b = 3 * k
         for j in range(2):
@@ -137,10 +137,10 @@ def h02a(D):
     light("SUN", (0, 0, 80), 2.4, (.75, .85, 1), .2, (R(150), 0, 0)); obj(ball(13, 28, "sunball"), glow("sunball", (1, .78, .42), 9), (-40, 320, 86))
     g, pose, _ = flyer(); cl = clouds(12, ((-130, 130), (120, 260), (50, 110)), (9, 20), 5, (1, .86, .74), alpha=.6); sl = speedlines(30); bi = bird_flock(8, 3, .55)
     def up(t, u):
-        cy = -20 + 9 * t; y = cy + lerp(.9, 12.5, u ** .85); z = 41 + 2.6 * math.sin(u * 2.4) - 1.5 * (1 - u); x = 1.6 * math.sin(u * 3)
+        cy = -20 + 9 * t; y = cy + lerp(2.1, 9.5, u ** .9); z = 41 + 2.6 * math.sin(u * 2.4) - 1.5 * (1 - u); x = 1.6 * math.sin(u * 3)
         face(g, (x, y, z), (.12 * math.cos(u * 3), 1, .10 * math.cos(u * 2.4)), .22 * math.sin(u * 5 + .4)); pose(t, 1.1, 5.2, .12)
         cl(t, 2); sl(t, (0, y - 4, z)); bi(t, lambda i, t: ((-9 + 2.6 * i, y + 9 + 2 * (i % 3), z - 4 + .9 * (i % 4) + .3 * math.sin(t * 2 + i)), (.05, 1, .05)))
-        look((x * .5, cy, z - lerp(2.3, -.9, smooth(u, .1, .9))), (x * .8, cy + 10, z + lerp(1.6, -1.1, smooth(u, 0, .7))), 21, lerp(.16, -.12, u), shake=.10, t=t)
+        look((x * .5, cy, z - lerp(2.3, -2.6, smooth(u, .1, .9))), (x * .8, cy + 10, z + lerp(1.2, -1.9, smooth(u, 0, .8))), 21, lerp(.16, -.12, u), shake=.10, t=t)
     return up
 
 

@@ -267,22 +267,22 @@ def h01g(D):
 
 @shot
 def h01h(D):
-    S = sky((.10, .16, .30), (.9, .5, .25), power=.9); fog((.45, .30, .20), .0035)
+    S = sky((.10, .16, .30), (.9, .5, .25), power=.9); fog((.42, .36, .36), .0010)
     sun = light("SUN", (0, 0, 20), 4, (1, .7, .42), .02)
     mountains(); dam()
     dune = ground(sand(), 300, 120, .5, height=lambda x, y: 7 * math.exp(-((y + 6) / 9) ** 2) * (.7 + .3 * math.sin(x * .2)))
     top, hor = S["ramp"].elements[1], S["ramp"].elements[0]
     disc = obj(ball(1, 28, "sunball"), glow("sunball", (1, .66, .28), 10)); moon = obj(ball(1, 28, "moonball"), glow("moonball", (.75, .85, 1), 4))
     r = random.Random(5)
-    st = [obj(K._M("star", lambda: ball(1, 6, "star")), glow("star", (.9, .95, 1), 1.4, by_object=True), (r.uniform(-190, 190), 300, r.uniform(60, 260)), scale=r.uniform(.3, .9)) for _ in range(190)]
-    cl = clouds(8, ((-260, 60), (200, 260), (90, 170)), (16, 30), 3, alpha=.5)
+    st = [obj(K._M("star", lambda: ball(1, 6, "star")), glow("star", (.9, .95, 1), 1.4, by_object=True), (r.uniform(-240, 240), 300, r.uniform(170, 480)), scale=r.uniform(.3, .9)) for _ in range(190)]
+    cl = clouds(8, ((-260, 60), (230, 260), (270, 360)), (16, 26), 3, alpha=.5)
     def up(t, u):
-        a = u * 3.0 * TAU + .5; sx, sz = math.cos(a), math.sin(a)
-        disc.location = (sx * 90, 270, 60 + sz * 120); disc.scale = (11,) * 3; moon.location = (-sx * 90, 270, 60 - sz * 120); moon.scale = (7,) * 3
+        a = u * 2.0 * TAU + .9; sx, sz = math.cos(a), math.sin(a)
+        disc.location = (-sx * 120, 290, 170 + sz * 190); disc.scale = (17,) * 3; moon.location = (sx * 120, 290, 170 - sz * 190); moon.scale = (11,) * 3
         d = smooth(sz, -.25, .30); g = math.exp(-(sz / .28) ** 2)
-        v = Vector((-sx, .75, -max(.3, abs(sz)))) if sz > 0 else Vector((sx, .75, -max(.3, -sz)))
+        v = Vector((.42 * sx if sz > 0 else -.42 * sx, .8, -.45 - .4 * abs(sz)))
         sun.rotation_euler = v.to_track_quat("-Z", "Y").to_euler()
-        sun.data.energy = 4.6 * d + .9 * (1 - d); sun.data.color = (1, lerp(.82, .5, g), lerp(.66, .22, g)) if d > .4 else (.5, .62, 1)
+        sun.data.energy = 4.6 * d + 1.6 * (1 - d); sun.data.color = (1, lerp(.82, .5, g), lerp(.66, .22, g)) if d > .4 else (.5, .62, 1)
         top.color = (*(lerp(x, y, d) for x, y in zip((.012, .02, .06), (.16, .33, .62))), 1)
         hor.color = (*(lerp(lerp(x, y, d), z, g * .8) for x, y, z in zip((.04, .05, .11), (.66, .62, .55), (1.0, .42, .14))), 1)
         for o in st:
