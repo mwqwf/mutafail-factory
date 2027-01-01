@@ -612,16 +612,37 @@
   },
   {
    "name": "voice_first",
-   "stage": "المزج في كل ريل: المؤثرات تُفسح للكلام في تردداته، ثم يُقاس أنها لا تغطيه؛ وقياس لطخة الصوت (الصدى) (أمر المالك 2026-12-29)",
+   "stage": "المزج في كل ريل: المؤثرات تُفسح للكلام في تردداته، ثم يُقاس أنها لا تغطيه؛ وقياس لطخة الصوت (الصدى) (أمر المالك 2026-12-29)؛ ومنذ 2027-01-01 حدّ أدنى للسماع: يرفض المؤثر الذي لا يُسمع والريل الذي خلا من المؤثرات",
    "callers": [
     [
      "tools/mkreel_short.py",
      "voice_first.gate("
+    ],
+    [
+     "tools/mkreel_short.py",
+     "voice_first.absent("
     ]
    ],
    "phase": "late",
    "needs": "مسار الكلام ومسار المؤثرات بعد المزج",
    "earliest": "أثناء المزج نفسه"
+  },
+  {
+   "name": "reel_rules_gate",
+   "stage": "قبل أرشفة فيسبوك والختم: كل ريل، بأي أداة صُنعت صوره، خرج من مجمّع المصنع بمؤثرات مسموعة وكابشن ثلاث كلمات كحد أقصى (أمر المالك 2027-01-01)",
+   "callers": [
+    [
+     "tools/facebook_kit.py",
+     "reel_rules_gate.problems("
+    ],
+    [
+     "tools/stage_reels.sh",
+     "tools/reel_rules_gate.py"
+    ]
+   ],
+   "phase": "late",
+   "needs": "ملف <ريل>.timeline.json من tools/mkreel_short.py وفيه rules وبصمات الملفات",
+   "earliest": "داخل tools/mkreel_short.py نفسه: المزج والكابشن يُفحصان قبل أي ترميز"
   }
  ],
  "pending": [

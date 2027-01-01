@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import functools
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,6 +33,23 @@ import sfx_sounds  # noqa: E402
 
 SFX = HERE.parent / "assets" / "sfx"
 SR = 48000
+# مكتبة Soundza أولاً (أمر المالك 2027-01-01). ملفاتها في المستودع الخاص وحده: رخصتها تمنع نشرها ملفات منفردة.
+SOUNDZA = [Path(p) for p in (os.environ.get("SOUNDZA_DIR", ""), HERE.parent.parent / "yarmouk-media/sfx/soundza", Path.home() / "yarmouk-media/sfx/soundza") if p]
+
+
+@functools.lru_cache(maxsize=1)
+def soundza():
+    """(المجلد، {ملف: سطره})، وفارغ إن لم تُجلب بعد بـtools/soundza_fetch.py."""
+    for d in SOUNDZA:
+        if (d / "index.json").exists():
+            return d, json.loads((d / "index.json").read_text(encoding="utf-8"))["files"]
+    return None, {}
+
+
+def library_note():
+    d, t = soundza()
+    return f"✅ المؤثرات: Soundza أولاً، {len(t)} ملفاً، ثم مكتبة المصنع" if t else \
+        "⚠️ المؤثرات: مكتبة المصنع وحدها؛ Soundza لم تُجلب (tools/soundza_fetch.py، والمجلد sfx/soundza في مستودع الوسائط الخاص)"
 
 
 @functools.lru_cache(maxsize=1)
@@ -43,7 +61,8 @@ def _heard():
 def files(sound):
     """ملفات الصوت المقبولة، أوضحها مسموعاً أولاً."""
     ok = [f for f, e in sfx_sounds.table(str(SFX)).items() if e.get("sound") == sound and not e.get("ban")]
-    return sorted(ok, key=lambda f: (-_heard().get(f, {}).get("expected", 0), f))
+    first = sorted(f for f, e in soundza()[1].items() if e["sound"] == sound and not e.get("ban"))
+    return first + sorted(ok, key=lambda f: (-_heard().get(f, {}).get("expected", 0), f))
 
 
 def sheet_errors(sheet, blocks, reels):
@@ -110,7 +129,7 @@ def onset(name):
 @functools.lru_cache(maxsize=256)
 def load(name):
     import subprocess
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SFX / name), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str((soundza()[0] if name in soundza()[1] else SFX) / name), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32)
 
 

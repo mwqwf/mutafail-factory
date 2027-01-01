@@ -22,7 +22,10 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 
+import brand_font  # noqa: E402
+import caption_split  # noqa: E402
 import facebook_logo  # noqa: E402
+import reel_rules_gate  # noqa: E402
 import reel_sfx  # noqa: E402
 import voice_first  # noqa: E402
 import kb3d  # noqa: E402
@@ -82,6 +85,18 @@ def bare(t: str) -> str:
     return t.rstrip("،.: ")
 
 
+def spread(parts, a, t, lo, hi):
+    """بدايات القطع داخل سطرها: نصيب كل قطعة من حروفه على زمن الكلام المسموع وحده، فلا تسبق الكتابة السكتة."""
+    if len(parts) == 1:
+        return [lo]
+    n = SR // 100
+    x = a[max(0, int((lo - t) * SR)):int((hi - t) * SR)]
+    e = np.sqrt(np.mean(x[:len(x) // n * n].reshape(-1, n) ** 2, axis=1))
+    on = np.nonzero(e > 0.06 * e.max())[0]
+    w = np.cumsum([len(re.sub(r"\W", "", p)) + 1 for p in parts])
+    return [lo] + [lo + float(on[min(len(on) - 1, int(k / w[-1] * len(on)))]) / 100 for k in w[:-1]]
+
+
 def timeline(reel, blocks, work):
     """مواضع الكتل والصور وأسطر الكتابة بالثواني."""
     t, voice, caps, spans = 0.0, [], [], []
@@ -92,10 +107,15 @@ def timeline(reel, blocks, work):
         voice.append((t, a))
         weights = np.array([len(re.sub(r"\W", "", HARAKAT.sub("", c))) + 1 for c in b["caption"]], float)
         cuts = t + d * np.concatenate([[0], np.cumsum(weights) / weights.sum()])
+        if b.get("cap_at"):                                 # بدايات مقيسة من الصوت نفسه (cut_voice.py)، كسوراً من زمن الكلام
+            cuts = t + d * np.array([0.0, *b["cap_at"][1:], 1.0])
         for i, c in enumerate(b["caption"]):
             end = cuts[i + 1] if i + 1 < len(b["caption"]) else t + d + GAP
-            caps.append(dict(start=round(float(cuts[i]), 3), end=round(float(end), 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
-                             text=c, lines=b["caption"] if b["dhikr"] else [bare(c)]))
+            parts = [None] if b["dhikr"] else caption_split.split(bare(c))      # ثلاث كلمات كحد أقصى (أمر المالك 2027-01-01)
+            at = [float(cuts[i])] if b["dhikr"] else spread(parts, a, t, float(cuts[i]), float(cuts[i + 1]))
+            for p, s, e in zip(parts, at, at[1:] + [float(end)]):
+                caps.append(dict(start=round(s, 3), end=round(e, 3), i=i, dhikr=b["dhikr"], accent=b.get("accent", []),
+                                 text=c, lines=b["caption"] if b["dhikr"] else [p]))
         edges = [t + (d + rest) * i / len(b["imgs"]) for i in range(len(b["imgs"]) + 1)]
         if reel.get("story"):                               # القطع مع بداية العبارة لا في وسطها
             for i in range(1, len(edges) - 1):
@@ -169,7 +189,7 @@ def caption_png(cap, path):
     if cap["dhikr"]:
         size = 80
         while True:
-            f = font(AMIRI, size)
+            f = brand_font.font("long", size)
             rows = [(r, i == cap["i"]) for i, l in enumerate(cap["lines"]) for r in wrap(d, l, f, TEXT_W - 90)]
             if len(rows) * size * 1.55 <= 660 or size <= 58:
                 break
@@ -181,9 +201,9 @@ def caption_png(cap, path):
         for k, (r, on) in enumerate(rows):
             d.text((W / 2, top + 30 + lh * (k + 0.5)), r, font=f, fill=(255, 214, 110, 255) if on else (244, 240, 228, 255), **kw)
     else:
-        f = font(KUFI, 76, 800)
+        f = brand_font.font("caption", 100)
         rows = wrap(d, cap["lines"][0], f, TEXT_W)
-        lh, top = 120, TEXT_Y - 120 * len(rows) / 2
+        lh, top = 140, TEXT_Y - 140 * len(rows) / 2
         sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         for layer, st in ((ImageDraw.Draw(sh), 14), (d, 5)):
             for k, r in enumerate(rows):
@@ -255,7 +275,29 @@ def segment(work, im, dur, k, out, shot=None):
     return "still", [out, second]
 
 
-def mix(tl, voice, fx, out):
+def hits_of(events):
+    return [(x["t"], x["end"], x["sound"]) for x in events if not x.get("loop")]
+
+
+def effects(v, events, total):
+    """المؤثرات مُفسَحةً للكلام، وكل ضربة خفتت بعد الإفساح تُرفع حتى تُسمع (8 dB على الأكثر). ثم حارسا الإزعاج والغياب معاً."""
+    base = {id(x): x["db"] for x in events}
+    for _ in range(4):
+        fx = voice_first.clear(v, reel_sfx.track(events, total), SR)
+        hits = [x for x in events if not x.get("loop")]
+        weak = [(x, l) for x, l in zip(hits, voice_first.hit_levels(v, fx, hits_of(events), SR)) if l < voice_first.HIT_MIN + 1 and x["db"] < base[id(x)] + 8]
+        if not weak:
+            break
+        for x, l in weak:
+            x["db"] = min(base[id(x)] + 8, x["db"] + max(2, voice_first.HIT_MIN + 1 - l))
+    hits = hits_of(events)
+    lv = voice_first.hit_levels(v, fx, hits, SR)
+    ts = sorted([0.0, float(total), *(h[0] for h in hits)])
+    rules = dict(hits=[round(x, 1) for x in lv], all=round(voice_first._rms(fx) - voice_first._rms(v[np.abs(v) > 0.01]), 1), gap=round(max(np.diff(ts)), 1))
+    return fx, voice_first.gate(v, fx, SR) + voice_first.absent(v, fx, hits, SR), rules
+
+
+def mix(tl, voice, events, out):
     n = int(tl["total"] * SR)
     v = np.zeros(n, np.float32)
     for t, a in voice:
@@ -263,15 +305,17 @@ def mix(tl, voice, fx, out):
     v *= 0.12 / max(1e-6, np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)))
     raw = out.with_suffix(".raw.wav")
     p = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(raw)], stdin=sp.PIPE)
-    fx = voice_first.clear(v, fx, SR)                # الكلام أولاً (أمر المالك 2026-12-29)
-    for x in voice_first.gate(v, fx, SR):
-        raise SystemExit("⛔ " + x)
+    fx, bad, rules = effects(v, events, tl["total"])        # الكلام أولاً (2026-12-29)، والمؤثر مسموع (2027-01-01)
+    if bad:
+        p.stdin.close(); p.wait()
+        raise SystemExit("⛔ المؤثرات:\n" + "\n".join(bad))
     p.communicate(np.clip(v + fx, -1, 1).tobytes())
     m = run("ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-").stderr
     j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
     run("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I=%s:measured_TP=%s:measured_LRA=%s:"
         "measured_thresh=%s:offset=%s,alimiter=limit=0.84" % (j["input_i"], j["input_tp"], j["input_lra"], j["input_thresh"], j["target_offset"]),
         "-ar", SR, "-ac", 2, out)
+    return rules
 
 
 def logo(which, path):
@@ -290,6 +334,9 @@ def build(reel, blocks, sfx, work, starts, figures=None):
     bad = prophet_errors(reel, tl, figures)
     if bad:
         raise SystemExit("⛔ إيهام تصوير النبي ﷺ:\n" + "\n".join(bad))
+    long = [c["lines"][0] for c in tl["caps"] if not c["dhikr"] and caption_split.too_long(c["lines"][0])]
+    if long:
+        raise SystemExit("⛔ كابشن فوق ثلاث كلمات: " + " | ".join(long))
     cuts = shots(tl, work, starts)
     events, bad = reel_sfx.place(tl, voice, reel, blocks, sfx, cuts)      # قبل أي ترميز: ضربة بلا موضعها توقف هنا
     if bad:
@@ -303,7 +350,7 @@ def build(reel, blocks, sfx, work, starts, figures=None):
     (tmp / "list.txt").write_text("\n".join(names))
     tl["motion_seconds"] = round(sum(d for _, d in kinds), 2)
     tl["clip_seconds"] = round(sum(d for k, d in kinds if k == "clip"), 2)
-    mix(tl, voice, reel_sfx.track(events, tl["total"]), tmp / "mix.wav")
+    rules = mix(tl, voice, events, tmp / "mix.wav")
     tl["sfx"] = [dict(t=round(x["t"], 2), image=x["image"], sound=x["sound"], on=x.get("word") or x["what"]) for x in events if not x.get("loop")]
     inputs, chain, last = [], [], "0:v"
     for k, c in enumerate(tl["caps"]):
@@ -320,6 +367,9 @@ def build(reel, blocks, sfx, work, starts, figures=None):
         run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp / "list.txt", "-i", tmp / "mix.wav", "-i", tmp / f"logo_{which}.png",
             *inputs, "-filter_complex", ";".join(chain), "-map", "[v]", "-map", "1:a", "-c:v", "libx264", *enc, "-c:a", "aac",
             "-t", tl["total"], "-movflags", "+faststart", out)
+    words = lambda t: len([w for w in t.replace("ﷺ", "").split() if re.search(r"\w", w)]) if caption_split.too_long(t) else min(3, len(t.split()))  # noqa: E731
+    tl["rules"] = dict(rules, caption_words=max([words(c["lines"][0]) for c in tl["caps"] if not c["dhikr"]] or [0]), font=brand_font.path("caption")[1] and "ثمانية" or "بلكس",
+                       soundza=sum(x["file"] in reel_sfx.soundza()[1] for x in events), sha256=[reel_rules_gate.sha(work / "out" / w / (reel["id"] + ".mp4")) for w in ("youtube", "facebook")])
     (work / "out" / (reel["id"] + ".timeline.json")).write_text(json.dumps(tl, ensure_ascii=False, indent=1))
     print(f"✅ {reel['id']}: {tl['total']:.1f} ث، مقاطع حية {tl['clip_seconds']:.1f} ث", flush=True)
 
@@ -330,6 +380,7 @@ def main(argv):
     blocks, sfx = {b["id"]: b for b in load("blocks.json")}, load("sfx.json")
     starts = load("clip_starts.json") if (proj / "clip_starts.json").exists() else {}
     figures = load("figures.json")["figures"] if (proj / "figures.json").exists() else None
+    print(brand_font.note(), reel_sfx.library_note(), sep="\n", flush=True)
     bad = reel_sfx.sheet_errors(sfx, blocks, load("reels.json"))
     if bad:
         raise SystemExit("⛔ ورقة المؤثرات:\n" + "\n".join(bad))
