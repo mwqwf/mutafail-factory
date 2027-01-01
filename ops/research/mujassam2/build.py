@@ -165,7 +165,7 @@ def finish():
             b.update(role="N", quoted=True)
     save(HERE / "blocks.json", blocks)
     save(HERE / "reels.json", [dict(r, punch=True, story=STORY[r["id"]]) for r in load(HERE / "reels.json")])
-    save(HERE / "figures.json", dict(note="كل لقطة يظهر فيها إنسان: لا تُعرض مع كتابة فيها «ﷺ» أو «عليه السلام»", figures=["h01d", "h02a", "h02f", "h02g", "h02h", "h02j"]))
+    save(HERE / "figures.json", dict(note="كل لقطة يظهر فيها إنسان: لا تُعرض مع كتابة فيها «ﷺ» أو «عليه السلام»", figures=["h01d", "h01n", "h02a", "h02f", "h02g", "h02h", "h02j"]))
     for f in ("codex_job.json", "queue_items.json"):        # لا صور مولّدة هنا: اللقطات من scenes.py
         (HERE / f).unlink()
     (q.ROOT / "ops" / "voice" / "mujassam2.json").unlink()  # الصوت من استوديو جوجل: خوادم جيت هاب مقفلة
