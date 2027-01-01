@@ -8,7 +8,9 @@ export type MapProps = {base: string; layers: Layer[]; labels: Label[]; focus: [
 export const MapScene: React.FC<MapProps> = ({base, layers, labels, focus, zoom, seconds}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
   const z = interpolate(t, [0, seconds], zoom, {easing: Easing.inOut(Easing.cubic), extrapolateRight: 'clamp'});
-  const ox = (960 - focus[0]) * (z - 1), oy = (540 - focus[1]) * (z - 1);
+  // انزياح نحو المركز، محصور بحافة الصورة: موضع قريب من الطرف كان يكشف شريطاً أسود (حصن بابليون 2026-12-28)
+  const pull = (c: number, size: number) => Math.min(c * (z - 1), Math.max(-(size - c) * (z - 1), (size / 2 - c) * (z - 1)));
+  const ox = pull(focus[0], 1920), oy = pull(focus[1], 1080);
   return (
     <AbsoluteFill style={{background: '#0c0b09', overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `translate(${ox}px, ${oy}px) scale(${z})`, transformOrigin: `${focus[0]}px ${focus[1]}px`}}>
@@ -23,7 +25,7 @@ export const MapScene: React.FC<MapProps> = ({base, layers, labels, focus, zoom,
       </AbsoluteFill>
       {labels.map((lb, i) => {
         const s = spring({frame: f - Math.round(lb.start * fps), fps, config: {damping: 12, stiffness: 160}});
-        const x = 960 + (lb.x - 960) * z + ox, y = 540 + (lb.y - 540) * z + oy;
+        const x = focus[0] + (lb.x - focus[0]) * z + ox, y = focus[1] + (lb.y - focus[1]) * z + oy;   // المركز نفسه الذي تكبر منه الصورة
         return <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${s})`, opacity: s,
           direction: 'rtl', fontFamily: "\"Noto Kufi Arabic\", \"Amiri\", \"Noto Sans Arabic\", sans-serif", fontWeight: 800, fontSize: 52,
           color: '#fff', padding: '8px 26px', borderRadius: 40, background: 'rgba(20,18,16,0.78)',

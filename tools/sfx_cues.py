@@ -48,6 +48,9 @@ import wave
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voice_tempo  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SFX_DIR = os.path.join(os.path.dirname(HERE), 'assets', 'sfx')
@@ -206,7 +209,7 @@ class Times(dict):
     words: dict = {}
 
 
-def with_words(proj: str, blocks: list[dict], bt: dict, tempo: float = 1.05) -> Times:
+def with_words(proj: str, blocks: list[dict], bt: dict, tempo: float | None = None) -> Times:
     """يُرفق زمن كلّ كلمة. كان زمن المرساة يُقدَّر بترتيب الكلمة وحده، فتسبق الضربةُ كلمتها أو تتأخر بثانية وأكثر في
     الجمل ذات الوقفات الطويلة. kinetic.block_word_times يربط علامات الوقف بصمت الصوت نفسه."""
     out = Times(bt); out.words = {}
@@ -219,14 +222,15 @@ def with_words(proj: str, blocks: list[dict], bt: dict, tempo: float = 1.05) -> 
         if b['id'] in bt and os.path.exists(w):
             d, t0 = wav_dur(w), bt[b['id']][0]
             span = bt[b['id']][1] - t0
-            k = span / d if d else 1 / tempo
+            k = span / d if d else 1 / (tempo or voice_tempo.of(proj))
             out.words[b['id']] = [(x, t0 + a * k, t0 + z * k) for x, a, z in kinetic.block_word_times(b['text'], w, d)]
     return out
 
 
-def montage_times(proj: str, blocks: list[dict], gap: float = 0.30, tempo: float = 1.05) -> dict | None:
+def montage_times(proj: str, blocks: list[dict], gap: float = 0.30, tempo: float | None = None) -> dict | None:
     """أزمنة الكتل كما يحسبها mont_hybrid (FILM_BT) حين يكتمل الصوت، وإلا None.
     خيبر 2026-12-22: الفحص بلا تسريع 1.05 ولا وقفات hold أخطأ في الاتجاهين، فأجاز ما أسقطه المونتاج ورفض ما يجيزه."""
+    tempo = tempo or voice_tempo.of(proj)
     path = lambda i: os.path.join(proj, 'audio', i + '.wav')
     sj = os.path.join(proj, 'shots.json')
     blocks = [b for b in blocks if not b.get('reel_only')]
@@ -823,6 +827,7 @@ def render(sheet: dict, blocks: list[dict], bt: dict, voice: np.ndarray, out: st
         lv = float(c.get('level', EVENTS[ev][2])); gl = float(c.get('gap_level', min(lv + 8, GAP_MAX)))
         if v2 and kind == 'spot' and not c.get('_pause'):
             lv = max(lv, min(lv + SPOT_BOOST_V2, UNDER_MAX))
+        y = y[:n - i]                                          # تقريب العيّنات يزيد عينات على آخر الفيلم فيسقط المزج كله (بابليون 2026-12-28)
         seg = slice(i, i + len(y))
         under[seg] += y * 10 ** (lv / 20)
         gaps[seg] += y * 10 ** (gl / 20)

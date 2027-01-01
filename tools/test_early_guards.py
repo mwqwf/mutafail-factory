@@ -96,7 +96,7 @@ class Audit(Tmp):
     def test_motion_log_satisfies_the_real_guard(self):
         w(self.p / "shots.json", [{"id": "S1"}, {"id": "S2"}])
         w(self.p / "motion_classes.json", {"shots": [
-            {"id": "S1", "class": "body", "engine": "grok", "generation_id": "g1"},
+            {"id": "S1", "class": "body", "engine": "grok", "generation_id": "g1", "why": "يثب"},
             {"id": "S2", "class": "camera_ambient", "engine": "madar", "review": "بالعين"}]})
         m, errs = export_audit.motion(self.p, {"S1": (0, 2.0), "S2": (2.0, 2.0)}, 100)
         self.assertEqual(errs, [])

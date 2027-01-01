@@ -32,6 +32,13 @@ class MakeSubsTests(unittest.TestCase):
         # ترتيب الإشارات
         self.assertLess(vt.index("سُيُوفٌ"), vt.index("الرَّايَةِ"))
 
+    def test_film_times_win_over_durations(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "blocks.json").write_text(json.dumps([{"id": "d_001", "text": "أَ."}, {"id": "d_002", "text": "بَ."}], ensure_ascii=False), encoding="utf-8")
+        (d / "film_bt.json").write_text(json.dumps({"d_001": [0, 2.0], "d_002": [5.5, 7.25]}), encoding="utf-8")
+        _, srt = s.generate(str(d))
+        self.assertIn("00:00:05,500 --> 00:00:07,250", Path(srt).read_text(encoding="utf-8"))
+
     def test_empty_project_fails(self):
         d = Path(tempfile.mkdtemp())
         with self.assertRaises(ValueError):

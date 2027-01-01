@@ -136,7 +136,7 @@ def _publish_plan(root: Path, today=None) -> tuple[bool, str]:
     today = today or dt.datetime.now(dt.timezone.utc)
     if when:
         try:
-            y.check_long_film_cadence(when, hist)
+            y.check_long_film_cadence(when, hist, slug=y.project_slug(root))
         except SystemExit as e:
             return False, str(e.args[0] if e.args else e)
         msgs.append("موعد النشر %s يجتاز الوتيرة" % when)
@@ -145,7 +145,7 @@ def _publish_plan(root: Path, today=None) -> tuple[bool, str]:
         for i in range(0, 60):
             t = (today + dt.timedelta(days=i)).replace(hour=17, minute=0, second=0, microsecond=0)
             try:
-                y.check_long_film_cadence(t, hist)
+                y.check_long_film_cadence(t, hist, slug=y.project_slug(root))
                 first = t
                 break
             except SystemExit:

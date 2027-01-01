@@ -62,7 +62,7 @@ def motion(proj: Path, spans: dict, total: int, fps: int = FPS) -> tuple[list, l
             r = {}
         e = {"id": s["id"], "start_frame": at, "end_frame": end, "class": r.get("class")}
         if r.get("engine") == "grok":
-            e.update(kind="paid", generation_id=r.get("generation_id"))
+            e.update(kind="paid", generation_id=r.get("generation_id"), why=r.get("why"))
         else:
             e.update(kind="free", review=r.get("review"))
         out.append(e)
@@ -121,7 +121,7 @@ def _cadence(proj: Path):
     m = rd(proj / "publish.json")
     f = m.get("film") or {}
     at = m.get("publishAt") or m.get("publish_at") or f.get("publishAt") or f.get("publish_at")
-    y.check_long_film_cadence(at, y.long_film_history(y.project_channel(str(proj))))
+    y.check_long_film_cadence(at, y.long_film_history(y.project_channel(str(proj))), slug=y.project_slug(proj))
     return []
 
 

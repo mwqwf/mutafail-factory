@@ -1,0 +1,1225 @@
+{
+ "v": 2,
+ "key_blocks": [
+  "d_083"
+ ],
+ "cues": [
+  {
+   "id": "c001",
+   "block": "d_001",
+   "event": "footsteps",
+   "sound": "خطو_حجر",
+   "why": "خطوه وحده على بلاط الحصن",
+   "anchor": "دخل"
+  },
+  {
+   "id": "c002",
+   "block": "d_002",
+   "event": "impact",
+   "sound": "ارتطام_حجر",
+   "why": "الصخرة تُسند على الحافة",
+   "anchor": "بصخرة"
+  },
+  {
+   "id": "c003",
+   "block": "d_005",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "ثوب المحذِّر يمر به",
+   "anchor": "رجل"
+  },
+  {
+   "id": "c004",
+   "block": "d_006",
+   "event": "heartbeat",
+   "sound": "نبض",
+   "why": "التحذير يقع عليه",
+   "anchor": "تخرج"
+  },
+  {
+   "id": "c005",
+   "block": "d_007",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "يستدير عائدا",
+   "anchor": "رجع"
+  },
+  {
+   "id": "c006",
+   "block": "d_008",
+   "event": "debris",
+   "sound": "حصى_متساقط",
+   "why": "حصى يسقط من تحت الصخرة",
+   "anchor": "الصخرة",
+   "visual": "حجارة الشرفة"
+  },
+  {
+   "id": "c007",
+   "block": "d_009",
+   "event": "sword_draw",
+   "sound": "استلال",
+   "why": "السيف المجرد",
+   "anchor": "وسيفه"
+  },
+  {
+   "id": "c008",
+   "block": "d_010",
+   "event": "marching",
+   "sound": "مسير_جماعة",
+   "why": "مسير الجيش",
+   "anchor": "خرج",
+   "dur": 6
+  },
+  {
+   "id": "c009",
+   "block": "d_011",
+   "event": "horse_snort",
+   "sound": "نخير_خيل",
+   "why": "خيل الجيش القليل",
+   "anchor": "معه"
+  },
+  {
+   "id": "c010",
+   "block": "d_012",
+   "event": "sword_clash",
+   "sound": "صليل",
+   "why": "قتال الفرما",
+   "anchor": "قاتل",
+   "with": [
+    {
+     "event": "neigh",
+     "sound": "صهيل",
+     "lag": 0.3
+    }
+   ]
+  },
+  {
+   "id": "c011",
+   "block": "d_013",
+   "event": "boom",
+   "sound": "دوي",
+   "why": "ظهور الحصن لأول مرة",
+   "anchor": "حصن",
+   "with": [
+    {
+     "event": "eagle",
+     "sound": "صيحة_جارح",
+     "lag": 1.4
+    }
+   ]
+  },
+  {
+   "id": "c012",
+   "block": "d_014",
+   "event": "wade",
+   "sound": "خوض_ماء",
+   "why": "ماء النيل على الجدار",
+   "anchor": "بجداره",
+   "visual": "ماء النيل"
+  },
+  {
+   "id": "c013",
+   "block": "d_015",
+   "event": "gate",
+   "sound": "باب_خشب",
+   "why": "أبواب الخندق",
+   "anchor": "أبواب"
+  },
+  {
+   "id": "c014",
+   "block": "d_016",
+   "event": "hooves",
+   "sound": "خبب",
+   "why": "الحوافر التي ينتظرها الحسك",
+   "anchor": "حوافر"
+  },
+  {
+   "id": "c015",
+   "block": "d_017",
+   "event": "camels",
+   "sound": "رغاء_إبل",
+   "why": "قوافل الطريق",
+   "anchor": "طريق"
+  },
+  {
+   "id": "c016",
+   "block": "d_018",
+   "event": "footsteps",
+   "sound": "خطو_رمل",
+   "why": "الرجال يتفرقون على الرمل",
+   "anchor": "أصحابه"
+  },
+  {
+   "id": "c017",
+   "block": "d_018",
+   "event": "banner",
+   "sound": "خفق_راية",
+   "why": "الرايات الكثيرة",
+   "anchor": "أكثر",
+   "dur": 3
+  },
+  {
+   "id": "c018",
+   "block": "d_019",
+   "event": "crowd",
+   "sound": "صياح_رجال",
+   "why": "نداء الروم عبر الخندق",
+   "anchor": "فنادوه",
+   "dur": 2.5
+  },
+  {
+   "id": "c019",
+   "block": "d_021",
+   "event": "whoosh",
+   "sound": "حفيف_سريع",
+   "why": "انكشاف العدد",
+   "anchor": "واحد"
+  },
+  {
+   "id": "c020",
+   "block": "d_022",
+   "event": "quill",
+   "sound": "كتابة_ريشة",
+   "why": "كتاب المدد",
+   "anchor": "فكتب"
+  },
+  {
+   "id": "c021",
+   "block": "d_023",
+   "event": "marching",
+   "sound": "مسير_جماعة",
+   "why": "الصف عند أفواه الخندق",
+   "anchor": "فيصف",
+   "dur": 4
+  },
+  {
+   "id": "c022",
+   "block": "d_024",
+   "event": "shield",
+   "sound": "ضربة_ترس",
+   "why": "قتال متكرر",
+   "anchor": "قتال",
+   "with": [
+    {
+     "event": "sword_clash",
+     "sound": "صليل",
+     "lag": 0.3
+    }
+   ]
+  },
+  {
+   "id": "c023",
+   "block": "d_024",
+   "event": "arrows",
+   "sound": "رشقة_سهام",
+   "why": "الرشق من السور",
+   "anchor": "مساء"
+  },
+  {
+   "id": "c024",
+   "block": "d_025",
+   "event": "footsteps",
+   "sound": "خطو_حصى",
+   "why": "اللخمي يقترب",
+   "anchor": "لخم"
+  },
+  {
+   "id": "c025",
+   "block": "d_026",
+   "event": "leather",
+   "sound": "جلد_سرج",
+   "why": "السروج تُشد",
+   "anchor": "خيلا"
+  },
+  {
+   "id": "c026",
+   "block": "d_027",
+   "event": "hooves",
+   "sound": "خبب",
+   "why": "الخروج في الليل",
+   "anchor": "خمسمائة"
+  },
+  {
+   "id": "c027",
+   "block": "d_028",
+   "event": "gallop",
+   "sound": "عدو_خيل",
+   "why": "سيرهم خلف الجبل",
+   "anchor": "ساروا",
+   "dur": 3
+  },
+  {
+   "id": "c028",
+   "block": "d_029",
+   "event": "horse_snort",
+   "sound": "نخير_خيل",
+   "why": "الخيل في المغار",
+   "anchor": "مغارا"
+  },
+  {
+   "id": "c029",
+   "block": "d_030",
+   "event": "horse_snort",
+   "sound": "نخير_خيل",
+   "why": "الركوب بعد الصلاة",
+   "anchor": "ركبوا"
+  },
+  {
+   "id": "c030",
+   "block": "d_031",
+   "event": "marching",
+   "sound": "مسير_جماعة",
+   "why": "الصف يتقدم",
+   "anchor": "وغدا",
+   "dur": 4
+  },
+  {
+   "id": "c031",
+   "block": "d_032",
+   "event": "battle",
+   "sound": "التحام",
+   "why": "الالتحام",
+   "anchor": "والتقى",
+   "dur": 5
+  },
+  {
+   "id": "c032",
+   "block": "d_032",
+   "event": "sword_clash",
+   "sound": "صليل",
+   "why": "أول السيوف",
+   "anchor": "القوم",
+   "visual": "التروس والدروع تلتقي",
+   "with": [
+    {
+     "event": "shield",
+     "sound": "ضربة_ترس",
+     "lag": 0.3
+    },
+    {
+     "event": "armor",
+     "sound": "قعقعة_دروع",
+     "lag": 0.4
+    }
+   ]
+  },
+  {
+   "id": "c033",
+   "block": "d_033",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "دروع صف الروم",
+   "anchor": "ظهورهم",
+   "visual": "صف الروم بدروعهم"
+  },
+  {
+   "id": "c034",
+   "block": "d_034",
+   "event": "gallop",
+   "sound": "عدو_خيل",
+   "why": "انقضاض الخيل",
+   "anchor": "خرجت",
+   "dur": 5
+  },
+  {
+   "id": "c035",
+   "block": "d_034",
+   "event": "boom",
+   "sound": "هبة_ودوي",
+   "why": "ضربة الكمين",
+   "anchor": "الخلف",
+   "with": [
+    {
+     "event": "neigh",
+     "sound": "صهيل",
+     "lag": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c036",
+   "block": "d_035",
+   "event": "crowd",
+   "sound": "صياح_رجال",
+   "why": "تدافع المنهزمين",
+   "anchor": "فانهزموا",
+   "dur": 4
+  },
+  {
+   "id": "c037",
+   "block": "d_036",
+   "event": "gate",
+   "sound": "بوابة_حصن",
+   "why": "الباب يُغلق",
+   "anchor": "الباب"
+  },
+  {
+   "id": "c038",
+   "block": "d_037",
+   "event": "raven",
+   "sound": "نعيق",
+   "why": "سكون السهل",
+   "anchor": "السهل"
+  },
+  {
+   "id": "c039",
+   "block": "d_038",
+   "event": "leather",
+   "sound": "جلد_سرج",
+   "why": "الزبير يشد سرجه",
+   "anchor": "الغزو"
+  },
+  {
+   "id": "c040",
+   "block": "d_039",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "المجلس الهادئ",
+   "anchor": "عمر"
+  },
+  {
+   "id": "c041",
+   "block": "d_040",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "يده تدفع الولاية",
+   "anchor": "حاجة"
+  },
+  {
+   "id": "c042",
+   "block": "d_042",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "السلاح يُحمل",
+   "anchor": "وجدته",
+   "visual": "سلاح الزبير"
+  },
+  {
+   "id": "c043",
+   "block": "d_043",
+   "event": "page",
+   "sound": "تقليب_صفحات",
+   "why": "كتاب عمر",
+   "anchor": "وكتب"
+  },
+  {
+   "id": "c044",
+   "block": "d_044",
+   "event": "marching",
+   "sound": "مسير_جماعة",
+   "why": "المدد يسير",
+   "anchor": "ألف",
+   "dur": 5
+  },
+  {
+   "id": "c045",
+   "block": "d_044",
+   "event": "boom",
+   "sound": "دوي",
+   "why": "ثقل الوصف",
+   "anchor": "مقام"
+  },
+  {
+   "id": "c046",
+   "block": "d_045",
+   "event": "horse_snort",
+   "sound": "نخير_خيل",
+   "why": "فرسان المدد",
+   "anchor": "عبادة"
+  },
+  {
+   "id": "c047",
+   "block": "d_046",
+   "event": "fire",
+   "sound": "نار_موقدة",
+   "why": "نيران الجيش",
+   "anchor": "معك",
+   "dur": 5
+  },
+  {
+   "id": "c048",
+   "block": "d_047",
+   "event": "hooves",
+   "sound": "خبب",
+   "why": "الطواف بالخندق",
+   "anchor": "ركب"
+  },
+  {
+   "id": "c049",
+   "block": "d_048",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "الرجال بسلاحهم حول الخندق",
+   "anchor": "الرجال",
+   "visual": "سلاح الرجال"
+  },
+  {
+   "id": "c050",
+   "block": "d_049",
+   "event": "catapult",
+   "sound": "منجنيق",
+   "why": "الرمية الأولى",
+   "anchor": "المنجنيق",
+   "with": [
+    {
+     "event": "impact",
+     "sound": "ارتطام_حجر",
+     "lag": 1.3
+    }
+   ]
+  },
+  {
+   "id": "c051",
+   "block": "d_050",
+   "event": "gate",
+   "sound": "باب_خشب",
+   "why": "باب الحصن يُفتح له",
+   "anchor": "فدخل",
+   "visual": "باب الحصن نصف مفتوح"
+  },
+  {
+   "id": "c052",
+   "block": "d_051",
+   "event": "leather",
+   "sound": "جلد_سرج",
+   "why": "حزام سيفه وهو يعود",
+   "anchor": "رجع"
+  },
+  {
+   "id": "c053",
+   "block": "d_052",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "إشارته إلى أصحابه",
+   "anchor": "نفر"
+  },
+  {
+   "id": "c054",
+   "block": "d_054",
+   "event": "torch",
+   "sound": "نار_موقدة",
+   "why": "سراج القائد وهو يفكر",
+   "visual": "سراج نار بجواره",
+   "dur": 4
+  },
+  {
+   "id": "c055",
+   "block": "d_055",
+   "event": "torch",
+   "sound": "نار_موقدة",
+   "why": "مشعل الرسول على الدرج",
+   "anchor": "وأرسل",
+   "visual": "مشعل الرسول",
+   "dur": 3
+  },
+  {
+   "id": "c056",
+   "block": "d_056",
+   "event": "footsteps",
+   "sound": "خطو_حجر",
+   "why": "المرور تحت الصخرة",
+   "anchor": "فمشى"
+  },
+  {
+   "id": "c057",
+   "block": "d_057",
+   "event": "boom",
+   "sound": "هبة_ودوي",
+   "why": "النجاة",
+   "anchor": "وخرج",
+   "with": [
+    {
+     "event": "wind",
+     "sound": "ريح_قوية",
+     "lag": 0.3
+    }
+   ]
+  },
+  {
+   "id": "c058",
+   "block": "d_058",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "ينتظر وحده",
+   "anchor": "ضيوفا"
+  },
+  {
+   "id": "c059",
+   "block": "d_059",
+   "event": "horse_snort",
+   "sound": "نخير_خيل",
+   "why": "الفرس الواقف على حافة الخندق",
+   "anchor": "الخندق"
+  },
+  {
+   "id": "c060",
+   "block": "d_060",
+   "event": "neigh",
+   "sound": "صهيل",
+   "why": "صهيل الفرس نفسه وهو يلتفت",
+   "anchor": "علي"
+  },
+  {
+   "id": "c061",
+   "block": "d_062",
+   "event": "rope",
+   "sound": "حبل_مشدود",
+   "why": "حبال الجسر تُحل",
+   "anchor": "بقطع",
+   "visual": "حبال جسر المراكب"
+  },
+  {
+   "id": "c062",
+   "block": "d_063",
+   "event": "page",
+   "sound": "تقليب_صفحات",
+   "why": "رسالة المقوقس",
+   "anchor": "أحاط",
+   "visual": "رسالة المقوقس"
+  },
+  {
+   "id": "c063",
+   "block": "d_063",
+   "event": "wade",
+   "sound": "خوض_ماء",
+   "why": "النيل حولهم",
+   "anchor": "أسارى"
+  },
+  {
+   "id": "c064",
+   "block": "d_064",
+   "event": "torch",
+   "sound": "نار_موقدة",
+   "why": "نار المعسكر",
+   "anchor": "وليلتين",
+   "visual": "نار صغيرة في الليل",
+   "dur": 4
+  },
+  {
+   "id": "c065",
+   "block": "d_065",
+   "event": "footsteps",
+   "sound": "خطو_حصى",
+   "why": "الرسل يعودون",
+   "anchor": "رجعوا"
+  },
+  {
+   "id": "c066",
+   "block": "d_066",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "الجلوس على الأرض",
+   "anchor": "جلوسهم"
+  },
+  {
+   "id": "c067",
+   "block": "d_067",
+   "event": "rumble",
+   "sound": "هدير_أرض",
+   "why": "الجبال تُزال",
+   "anchor": "الجبال",
+   "dur": 4
+  },
+  {
+   "id": "c068",
+   "block": "d_068",
+   "event": "impact",
+   "sound": "ارتطام_خشب",
+   "why": "المقعد ينقلب",
+   "anchor": "أبوا",
+   "with": [
+    {
+     "event": "crowd",
+     "sound": "همهمة_جموع",
+     "lag": 0.3
+    }
+   ]
+  },
+  {
+   "id": "c069",
+   "block": "d_069",
+   "event": "horse_snort",
+   "sound": "نخير_خيل",
+   "why": "فرس عبادة",
+   "anchor": "وفرسه"
+  },
+  {
+   "id": "c070",
+   "block": "d_070",
+   "event": "gallop",
+   "sound": "عدو_خيل",
+   "why": "خيل الروم تخرج",
+   "anchor": "فخرجوا",
+   "dur": 4
+  },
+  {
+   "id": "c071",
+   "block": "d_071",
+   "event": "neigh",
+   "sound": "صهيل",
+   "why": "وثوبه على الفرس",
+   "anchor": "فرسه",
+   "with": [
+    {
+     "event": "leather",
+     "sound": "جلد_سرج",
+     "lag": 0.2
+    }
+   ]
+  },
+  {
+   "id": "c072",
+   "block": "d_072",
+   "event": "gallop",
+   "sound": "عدو_خيل",
+   "why": "المطاردة",
+   "anchor": "وحمل",
+   "dur": 5
+  },
+  {
+   "id": "c073",
+   "block": "d_072",
+   "event": "sword_draw",
+   "sound": "استلال",
+   "why": "سيف عبادة",
+   "anchor": "راجعين",
+   "with": [
+    {
+     "event": "boom",
+     "sound": "دوي",
+     "lag": 0.4
+    }
+   ]
+  },
+  {
+   "id": "c074",
+   "block": "d_073",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "المناطق والمتاع تسقط",
+   "anchor": "متاعهم",
+   "visual": "سلاح الفرسان ومتاعهم يسقط"
+  },
+  {
+   "id": "c075",
+   "block": "d_074",
+   "event": "hooves",
+   "sound": "خيل_عابرة",
+   "why": "يمر بالمتاع ولا يقف",
+   "anchor": "يلتفت"
+  },
+  {
+   "id": "c076",
+   "block": "d_075",
+   "event": "impact",
+   "sound": "ارتطام_حجر",
+   "why": "الحجارة حوله",
+   "anchor": "بالحجارة",
+   "visual": "الحجارة تضرب الترس",
+   "with": [
+    {
+     "event": "shield",
+     "sound": "ضربة_ترس",
+     "lag": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c077",
+   "block": "d_076",
+   "event": "hooves",
+   "sound": "خبب",
+   "why": "عودته هادئا",
+   "anchor": "فرجع"
+  },
+  {
+   "id": "c078",
+   "block": "d_077",
+   "event": "wade",
+   "sound": "خوض_ماء",
+   "why": "ماء النيل الهادئ",
+   "visual": "ماء النيل عند الغروب",
+   "level": -26
+  },
+  {
+   "id": "c079",
+   "block": "d_078",
+   "event": "banner",
+   "sound": "خفق_راية",
+   "why": "أعلى السور",
+   "anchor": "السور",
+   "dur": 3
+  },
+  {
+   "id": "c080",
+   "block": "d_079",
+   "event": "gate",
+   "sound": "باب_خشب",
+   "why": "الباب لا يتحرك",
+   "anchor": "أشهر"
+  },
+  {
+   "id": "c081",
+   "block": "d_080",
+   "event": "catapult",
+   "sound": "منجنيق",
+   "why": "رميات لم تفتح",
+   "anchor": "المنجنيق"
+  },
+  {
+   "id": "c082",
+   "block": "d_081",
+   "event": "fire",
+   "sound": "نار_موقدة",
+   "why": "سراج المعسكر",
+   "visual": "سراج نار في الليل",
+   "dur": 4
+  },
+  {
+   "id": "c083",
+   "block": "d_082",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "درعه وهو ينهض",
+   "anchor": "للطعن",
+   "visual": "درع الزبير"
+  },
+  {
+   "id": "c084",
+   "block": "d_085",
+   "event": "impact",
+   "sound": "ارتطام_خشب",
+   "why": "السلم على كتفه",
+   "anchor": "سلما",
+   "with": [
+    {
+     "event": "cloth",
+     "sound": "حفيف_ثوب",
+     "lag": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c085",
+   "block": "d_086",
+   "event": "dogs",
+   "sound": "نباح_بعيد",
+   "why": "ليل السوق",
+   "anchor": "السوق",
+   "visual": "ليل السوق خارج السور"
+  },
+  {
+   "id": "c086",
+   "block": "d_087",
+   "event": "leather",
+   "sound": "جلد_سرج",
+   "why": "أحزمة السيوف في الظلام",
+   "anchor": "أصحابه"
+  },
+  {
+   "id": "c087",
+   "block": "d_088",
+   "event": "wind",
+   "sound": "ريح_قوية",
+   "why": "علو السور",
+   "anchor": "أعلى",
+   "dur": 3
+  },
+  {
+   "id": "c088",
+   "block": "d_089",
+   "event": "rope",
+   "sound": "حبل_مشدود",
+   "why": "رباط الدرجة تحت قدمه",
+   "anchor": "قدمه",
+   "visual": "حبال السلم"
+  },
+  {
+   "id": "c089",
+   "block": "d_090",
+   "event": "sword_draw",
+   "sound": "استلال",
+   "why": "السيف في يده",
+   "anchor": "مجرد"
+  },
+  {
+   "id": "c090",
+   "block": "d_091",
+   "event": "breath",
+   "sound": "لهاث",
+   "why": "أنفاس الصعود",
+   "anchor": "تبتعد"
+  },
+  {
+   "id": "c091",
+   "block": "d_092",
+   "event": "leather",
+   "sound": "جلد_سرج",
+   "why": "غمد السيف يحتك وهو يصعد",
+   "anchor": "درجة"
+  },
+  {
+   "id": "c092",
+   "block": "d_093",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "درع الحارس يتحرك",
+   "anchor": "واحد",
+   "visual": "درع الحارس"
+  },
+  {
+   "id": "c093",
+   "block": "d_094",
+   "event": "boom",
+   "sound": "هبة_ودوي",
+   "why": "الذروة على رأس الحصن",
+   "anchor": "يكبر",
+   "with": [
+    {
+     "event": "wind",
+     "sound": "ريح_قوية",
+     "lag": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c094",
+   "block": "d_095",
+   "event": "cloth",
+   "sound": "حفيف_ثوب",
+   "why": "عباءته في ريح السور",
+   "anchor": "الحصن"
+  },
+  {
+   "id": "c095",
+   "block": "d_096",
+   "event": "crowd",
+   "sound": "صياح_رجال",
+   "why": "الجيش يجيب من الخارج",
+   "anchor": "فأجابه",
+   "dur": 5
+  },
+  {
+   "id": "c096",
+   "block": "d_097",
+   "event": "rope",
+   "sound": "حبل_مشدود",
+   "why": "السلم ينحني",
+   "anchor": "السلم",
+   "visual": "حبال السلم"
+  },
+  {
+   "id": "c097",
+   "block": "d_098",
+   "event": "breath",
+   "sound": "لهاث",
+   "why": "توقفهم",
+   "anchor": "ينكسر"
+  },
+  {
+   "id": "c098",
+   "block": "d_099",
+   "event": "armor",
+   "sound": "قعقعة_دروع",
+   "why": "المتسلقون فوق الشرفة",
+   "anchor": "ورجال",
+   "visual": "دروع الرجال فوق السور"
+  },
+  {
+   "id": "c099",
+   "block": "d_100",
+   "event": "whoosh",
+   "sound": "حفيف_سريع",
+   "why": "السلم الثاني يُرفع",
+   "anchor": "ثان"
+  },
+  {
+   "id": "c100",
+   "block": "d_101",
+   "event": "crowd",
+   "sound": "همهمة_جموع",
+   "why": "الحامية تحتهم",
+   "anchor": "والحامية",
+   "dur": 4
+  },
+  {
+   "id": "c101",
+   "block": "d_102",
+   "event": "crowd",
+   "sound": "صياح_رجال",
+   "why": "التكبير من الجهتين",
+   "anchor": "تكبير",
+   "dur": 3.5
+  },
+  {
+   "id": "c102",
+   "block": "d_104",
+   "event": "footsteps",
+   "sound": "خطو_حجر",
+   "why": "فرارهم على البلاط",
+   "anchor": "فهربوا",
+   "visual": "الدروع تُترك",
+   "with": [
+    {
+     "event": "armor",
+     "sound": "قعقعة_دروع",
+     "lag": 0.3
+    }
+   ]
+  },
+  {
+   "id": "c103",
+   "block": "d_105",
+   "event": "leather",
+   "sound": "جلد_سرج",
+   "why": "أحزمة السيوف وهم ينزلون",
+   "anchor": "وأصحابه"
+  },
+  {
+   "id": "c104",
+   "block": "d_106",
+   "event": "gate",
+   "sound": "باب_خشب",
+   "why": "أيديهم على المزلاج",
+   "anchor": "الخارج"
+  },
+  {
+   "id": "c105",
+   "block": "d_107",
+   "event": "gate",
+   "sound": "بوابة_حصن",
+   "why": "الباب يُفتح",
+   "anchor": "ففتحوه",
+   "with": [
+    {
+     "event": "boom",
+     "sound": "دوي",
+     "lag": 0.4
+    }
+   ]
+  },
+  {
+   "id": "c106",
+   "block": "d_108",
+   "event": "marching",
+   "sound": "مسير_جماعة",
+   "why": "سيل الداخلين",
+   "anchor": "المسلمون",
+   "dur": 5
+  },
+  {
+   "id": "c107",
+   "block": "d_109",
+   "event": "whoosh",
+   "sound": "حفيف_سريع",
+   "why": "النهاية المفاجئة",
+   "anchor": "أنهاها"
+  },
+  {
+   "id": "c108",
+   "block": "d_110",
+   "event": "footsteps",
+   "sound": "خطو_حجر",
+   "why": "نزوله إلى الرصيف",
+   "anchor": "الصلح"
+  },
+  {
+   "id": "c109",
+   "block": "d_111",
+   "event": "quill",
+   "sound": "كتابة_ريشة",
+   "why": "كتاب الأمان",
+   "anchor": "كتب"
+  },
+  {
+   "id": "c110",
+   "block": "d_112",
+   "event": "page",
+   "sound": "تقليب_صفحات",
+   "why": "الرق يُطوى",
+   "anchor": "ينتقص",
+   "visual": "كتاب الأمان"
+  },
+  {
+   "id": "c111",
+   "block": "d_114",
+   "event": "hooves",
+   "sound": "خبب",
+   "why": "البريد إلى المدينة",
+   "anchor": "وكتب"
+  },
+  {
+   "id": "c112",
+   "block": "d_115",
+   "event": "impact",
+   "sound": "ارتطام_خشب",
+   "why": "مزلاج الباب على البلاط",
+   "anchor": "بأيديهم"
+  },
+  {
+   "id": "c113",
+   "block": "d_116",
+   "event": "marching",
+   "sound": "مسير_جماعة",
+   "why": "المسير إلى الإسكندرية",
+   "anchor": "الطريق",
+   "dur": 3
+  },
+  {
+   "id": "c114",
+   "block": "d_117",
+   "event": "rope",
+   "sound": "حبل_مشدود",
+   "why": "حبال السلم القديم",
+   "anchor": "دار",
+   "visual": "حبال السلم"
+  },
+  {
+   "id": "c115",
+   "block": "d_118",
+   "event": "eagle",
+   "sound": "صيحة_جارح",
+   "why": "الأبراج القائمة",
+   "anchor": "أبراج"
+  },
+  {
+   "id": "c116",
+   "block": "d_119",
+   "event": "footsteps",
+   "sound": "خطو_رمل",
+   "why": "يمشي بعيدا",
+   "anchor": "خرج",
+   "dur": 4
+  },
+  {
+   "id": "c117",
+   "block": "d_119",
+   "event": "boom",
+   "sound": "دوي",
+   "why": "الختام",
+   "anchor": "بسلم"
+  }
+ ],
+ "ambience": [
+  {
+   "from": "d_001",
+   "event": "wind",
+   "sound": "ريح_خفيفة",
+   "why": "ممر الحصن المفتوح على النهار"
+  },
+  {
+   "from": "d_010",
+   "event": "desert",
+   "sound": "ريح_صحراء",
+   "why": "الطريق من الشام"
+  },
+  {
+   "from": "d_014",
+   "event": "river",
+   "sound": "جريان_نهر",
+   "why": "الحصن على النيل"
+  },
+  {
+   "from": "d_015",
+   "event": "wind",
+   "sound": "ريح_قوية",
+   "why": "الخندق المكشوف"
+  },
+  {
+   "from": "d_025",
+   "event": "night",
+   "sound": "ليل_بري",
+   "why": "ليلة الكمين"
+  },
+  {
+   "from": "d_031",
+   "event": "wind",
+   "sound": "ريح_قوية",
+   "why": "السهل عند الصبح"
+  },
+  {
+   "from": "d_038",
+   "event": "wind",
+   "sound": "ريح_خفيفة",
+   "why": "فناء في المدينة"
+  },
+  {
+   "from": "d_046",
+   "event": "night",
+   "sound": "ليل_صراصير",
+   "why": "نيران المعسكر"
+  },
+  {
+   "from": "d_047",
+   "event": "wind",
+   "sound": "ريح_قوية",
+   "why": "حول الخندق"
+  },
+  {
+   "from": "d_051",
+   "event": "wind",
+   "sound": "ريح_خفيفة",
+   "why": "داخل الحصن"
+  },
+  {
+   "from": "d_061",
+   "event": "river",
+   "sound": "جريان_نهر",
+   "why": "الجزيرة في النيل"
+  },
+  {
+   "from": "d_064",
+   "event": "night",
+   "sound": "ليل_صراصير",
+   "why": "ليل المعسكر"
+  },
+  {
+   "from": "d_065",
+   "event": "river",
+   "sound": "جريان_نهر",
+   "why": "سفينة المقوقس"
+  },
+  {
+   "from": "d_069",
+   "event": "wind",
+   "sound": "ريح_خفيفة",
+   "why": "الأرض المكشوفة"
+  },
+  {
+   "from": "d_077",
+   "event": "birds",
+   "sound": "عصافير_فجر",
+   "why": "النيل عند الغروب"
+  },
+  {
+   "from": "d_079",
+   "event": "wind",
+   "sound": "ريح_قوية",
+   "why": "الباب المهجور"
+  },
+  {
+   "from": "d_083",
+   "event": "night",
+   "sound": "ليل_بري",
+   "why": "ليلة السلم"
+  },
+  {
+   "from": "d_095",
+   "event": "wind",
+   "sound": "ريح_قوية",
+   "why": "أعلى السور"
+  },
+  {
+   "from": "d_111",
+   "event": "wind",
+   "sound": "ريح_خفيفة",
+   "why": "المجلس بعد الفتح"
+  },
+  {
+   "from": "d_117",
+   "event": "birds",
+   "sound": "عصافير_فجر",
+   "why": "دار الزبير الهادئة"
+  }
+ ]
+}

@@ -11,7 +11,8 @@ from envpaths import FP
 PROJ = os.path.abspath(sys.argv[1])
 SEC = json.load(open(sys.argv[2], encoding="utf-8"))
 GAP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.30
-TEMPO = 1.05
+import voice_tempo
+TEMPO = voice_tempo.of(PROJ)
 
 blocks = [b for b in json.load(open(os.path.join(PROJ, "blocks.json"), encoding="utf-8"))
           if not b.get("reel_only")]

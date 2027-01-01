@@ -108,6 +108,7 @@ def fill(proj: Path) -> int:
         rows[i]["clip_sha256"] = h
         if rows[i].get("engine") == "grok":
             rows[i]["generation_id"] = "grok-job:rehearsal/%s@%s" % (i, h[:16])
+            rows[i].setdefault("why", NOTE)
     for r in rows.values():
         if r.get("engine") != "grok" and not r.get("review"):
             r["review"] = NOTE

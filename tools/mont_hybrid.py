@@ -4,7 +4,7 @@
 الاستعمال: python tools/mont_hybrid.py <proj> [GAP]
 ⛔ لا موسيقى ولا آلات ولا أبواق نغمية: المؤثّرات طبيعية CC0، وطبقة المحيط إلزامية (أمر 2026-11-22).
 وصوتُ Kling لا يدخل إلا إن اجتاز sfx_gate (clips/<id>.ok). الارتطام الثقيل يُشتق إن غاب الحقل slam."""
-import json, os, sys, glob, random, subprocess as sp
+import hashlib, json, os, sys, glob, random, subprocess as sp
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cards, envpaths, film_checks, fill_plan, kb3d, kinetic, late_findings, look, sfx_auto, sfx_synth, transitions   # kinetic: الكتابة المتحرّكة (أمر المالك 2026-10-04)
@@ -79,12 +79,14 @@ def find(sid, dirs, exts):
 sil = os.path.join(WORK, 'sil.wav')
 sp.run([FF, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(GAP), sil], check=True)
 durs = {}
+import voice_tempo, voice_first
+TEMPO = voice_tempo.of(PROJ)                        # 1.0 = التسجيل كما هو (أمر المالك 2026-12-29)
 # لقطةٌ بلا كلام (تحوّل الراوي في الزلاقة): "hold": ثوانٍ و"blocks": [] ⇒ صمتٌ في مسار الصوت بطولها
 HOLD = {}
 for s in shots:
     if s.get('hold') and not s['blocks']:
         h = os.path.join(WORK, 'hold_%s.wav' % s['id'])
-        sp.run([FF, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '%.3f' % (float(s['hold']) * 1.05), h], check=True)
+        sp.run([FF, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '%.3f' % (float(s['hold']) * TEMPO), h], check=True)
         HOLD[s['id']] = h
 order, seen = [], set()
 for s in shots:
@@ -98,18 +100,18 @@ with open(os.path.join(WORK, 'alist.txt'), 'w', encoding='utf-8') as fh:
             fh.write("file '%s'\n" % x.replace('\\', '/')); continue
         a = P('audio', x + '.wav'); durs[x] = dur(a)
         fh.write("file '%s'\nfile '%s'\n" % (a.replace('\\', '/'), sil.replace('\\', '/')))
-span_of = lambda s: float(s['hold']) if s['id'] in HOLD else sum(durs[b] + GAP for b in s['blocks']) / 1.05
+span_of = lambda s: float(s['hold']) if s['id'] in HOLD else sum(durs[b] + GAP for b in s['blocks']) / TEMPO
 # ⭐ أمر المالك 2026-11-27 («كلّ مؤثّر في مكانه المناسب لا عشوائياً»): ورقة الإشارات <proj>/sfx_cues.json إلزامية للأفلام الجديدة
 #    (tools/sfx_cues.py). بدونها يتوقّف المونتاج؛ SFX_LEGACY=1 لإعادة تصيير فيلمٍ منشور قبل 2026-11-27 فقط.
 import sfx_cues
 CUES = sfx_cues.json.load(open(P('sfx_cues.json'), encoding='utf-8')) if os.path.exists(P('sfx_cues.json')) else None
 if CUES is None and os.environ.get('SFX_LEGACY') != '1':
     raise SystemExit('⛔ لا ورقة إشارات مؤثّرات (sfx_cues.json) — كلّ مؤثّر بحدثٍ مسمّى وسبب؛ المسودّة: python3 tools/sfx_cues.py draft <proj>')
-FILM_BT, _t = {}, 0.0                                # أزمنة الكتل في الفيلم بعد atempo=1.05
+FILM_BT, _t = {}, 0.0                                # أزمنة الكتل في الفيلم بعد سرعة الصوت TEMPO
 for x in order:
     d_ = dur(x) if x in HOLD.values() else durs[x]
     if x not in HOLD.values():
-        FILM_BT[x] = (_t / 1.05, (_t + d_) / 1.05)
+        FILM_BT[x] = (_t / TEMPO, (_t + d_) / TEMPO)
     _t += d_ + (0 if x in HOLD.values() else GAP)
 # أزمنة الكتل في الفيلم نفسه: للترجمة المحفورة ونسختي فيسبوك (tools/facebook_cut.py)، فلا تنحرف عند الوقفات
 json.dump({k: [round(a, 3), round(b, 3)] for k, (a, b) in FILM_BT.items()}, open(P('film_bt.json'), 'w', encoding='utf-8'))
@@ -159,12 +161,12 @@ if os.environ.get('MONT_CUES_ONLY') == '1':              # بعد الصوت م�
 late_findings.reset(PROJ)
 voice = os.path.join(WORK, 'voice.wav')
 # سلسلة معالجة الصوت: الافتراضية، أو ما اختاره مختبر الأصوات للفيلم (publish.json: voice_filter — الأرك 2026-10-04)
-VF = 'atempo=1.05,adeclick,dynaudnorm'
+VF = None
 try:
-    VF = json.load(open(P('publish.json'), encoding='utf-8')).get('voice_filter') or VF
+    VF = json.load(open(P('publish.json'), encoding='utf-8')).get('voice_filter')
 except (OSError, ValueError):
     pass
-assert VF.startswith('atempo=1.05,adeclick'), 'سلسلة الصوت يجب أن تبدأ بـatempo=1.05,adeclick (التوقيت ودرس الطقطقة)'
+VF = voice_tempo.chain(PROJ, VF)
 sp.run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(WORK, 'alist.txt'),
         '-filter:a', VF, '-ar', '48000', voice], check=True)
 VD = dur(voice); print('① الصوت %.2f د' % (VD / 60), flush=True)
@@ -238,7 +240,7 @@ def word_time(s, o):
     for bid in s['blocks']:
         plain = STRIP(txt[bid]); k = plain.find(STRIP(o['word']))
         if k >= 0:
-            return (t0 + durs[bid] * k / max(1, len(plain))) / 1.05 + float(o.get('lead', -0.15))
+            return (t0 + durs[bid] * k / max(1, len(plain))) / TEMPO + float(o.get('lead', -0.15))
         t0 += durs[bid] + GAP
     return float(o.get('at', 0))
 
@@ -468,8 +470,23 @@ silent = os.path.join(WORK, 'video_silent.mp4')
 _lk = {}
 LOOKS = [_lk.setdefault(sec, look.Look(sec)) for sec in SECS]
 LOOKS = [look.Exposed(a, b) for a, b in zip(LOOKS, look.exposures(clean, [s.get('file') or s['id'] for s in shots], FF))]
-nv = transitions.assemble(segs, NF, TP, silent, ENC, looks=LOOKS)
-nc = transitions.assemble(clean, NF, TP, os.path.join(WORK, 'video_clean.mp4'), ENC, looks=LOOKS)
+def assembled(parts, out):
+    """الوصل نفسه من اللقطات نفسها لا يُعاد: سقوط المزج بعده أو تبديل جملة صوت كان يكلّف ثماني دقائق (بابليون 2026-12-28)."""
+    key = hashlib.sha256(json.dumps([[(p, os.stat(p).st_size, os.stat(p).st_mtime_ns) for p in map(str, parts)], NF, TP, SECS,
+                                     hashlib.sha256(Path(look.__file__).read_bytes()).hexdigest()], default=str).encode()).hexdigest()
+    mark = out + '.key'
+    if os.path.exists(out) and os.path.exists(mark) and open(mark).read() == key:
+        return sum(NF)
+    if os.path.exists(mark):
+        os.remove(mark)
+    n_ = transitions.assemble(parts, NF, TP, out, ENC, looks=LOOKS)
+    open(mark, 'w').write(key)
+    return n_
+
+
+nv = assembled(segs, silent)
+# النسخة النظيفة لا يقرؤها إلا قصّ الريلز؛ فيلم بلا ريلز (reels_required: 0) لا يدفع ثمنها
+nc = nv if _pub.get('reels_required') == 0 else assembled(clean, os.path.join(WORK, 'video_clean.mp4'))
 assert nv == nc == sum(NF), 'عدد إطارات الفيلم لا يساوي مجموع اللقطات (%d، %d، %d)' % (nv, nc, sum(NF))
 
 # ③ المزج: الصوت + الرياح + المؤثّرات (−18dB تقريباً تحت الكلام)
@@ -547,7 +564,8 @@ if CUES is not None:
     print('③ب\' المؤثّرات بالإشارات: %d إشارة، بوّابة المزج سليمة، وجوّ %d مشهداً' % (len(CUES['cues']), len(CUES.get('ambience') or [1])), flush=True)
 inp = [FF, '-v', 'error', '-y', '-i', voice, '-f', 'lavfi', '-t', str(VD), '-i', 'anoisesrc=c=pink:r=48000', '-i', HITS]
 flt = ['[0:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[v][vsc]',
-       '[1:a]lowpass=520,highpass=60,volume=0.10[w]', '[2:a]aresample=48000,aformat=channel_layouts=mono[h]']
+       '[1:a]lowpass=520,highpass=60,volume=%s[w]' % ('0.10' if CUES is None else '0'),   # لا ضجيج ورديّ دائم تحت الكلام في وضع الإشارات
+       '[2:a]aresample=48000,aformat=channel_layouts=mono[h]']
 amb = ['[w]']
 for i, (st, d, f, vol) in enumerate(fx):
     inp += ['-stream_loop', '-1', '-i', f]
@@ -565,9 +583,29 @@ if CUES is None:
 else:                                              # الإشارات فوق فراش الجوّ: كلّ حدثٍ مسمّى يُسمع، والجوّ لا ينقطع
     inp += ['-i', STEM, '-i', AMB]                 # الجوّ مدكوكٌ في sfx_cues.ambience فلا يمرّ بالضاغط ثانيةً
     flt += ['[%d:a]aresample=48000,aformat=channel_layouts=mono[%s]' % (len(fx) + 3 + q, x) for q, x in enumerate(('st', 'sc'))]
-    flt.append('[v][amb2][h][st][sc]amix=inputs=5:duration=first:normalize=0[a]')
+    flt.append('[amb2][h][st][sc]amix=inputs=4:duration=first:normalize=0[a];[v]anullsink')
 raw = os.path.join(WORK, 'audio_mix.wav')
-sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
+if CUES is None:
+    sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', raw], check=True)
+else:                                              # ⭐ الكلام أولاً (أمر المالك 2026-12-29): كل ما سواه يُفسح له في تردداته لحظة نطقه
+    OTH = os.path.join(WORK, 'others.wav')
+    sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', OTH], check=True)
+    import sfx_audible                                       # درس بابليون (2027-01-01): الإفساح وحده أخفى 92 مؤثرًا من 117
+    _all, _st, _hh = sfx_cues._pcm(OTH), sfx_cues._pcm(STEM), sfx_cues._pcm(HITS)
+    _n = min(len(_vp), len(_all), len(_st), len(_hh))
+    _by = {b_['id']: b_ for b_ in blocks}
+    _hw = sfx_audible.windows([{'id': c_['id'], 't': sfx_cues.cue_window(c_, FILM_BT, _by)[0]}
+                               for c_ in CUES['cues'] if c_.get('event') != 'silence' and not c_.get('silence')], _n / 48000)
+    _ot, _ = sfx_audible.lift(_vp[:_n], _st[:_n] + _hh[:_n], _all[:_n] - _st[:_n] - _hh[:_n], _hw)
+    for _x in sfx_audible.hits_missing(_vp[:_n], _ot, _hw):
+        late_findings.add(PROJ, 'sfx_audible', _x)
+    sfx_cues.write_wav(OTH, _ot)
+    _n = min(len(_vp), len(_ot))
+    sfx_cues.write_wav(raw, (_vp[:_n] + _ot[:_n]) * 0.89)          # هامش للذروة؛ والجهارة يضبطها loudnorm بعده
+    _vg = voice_first.gate(_vp, _ot, 48000)
+    for _x in _vg:
+        late_findings.add(PROJ, 'voice_first', _x)
+    print('③ج الكلام أولاً: ' + ('⚠️ ' + ' · '.join(_vg) if _vg else 'لا مؤثّر يغطي الكلام'), flush=True)
 mixed = os.path.join(WORK, 'audio_final.m4a')
 LN = 'loudnorm=I=-14:TP=-1.0:LRA=11'
 if os.environ.get('MONT_MUTE_VOICE') == '1':                   # بلا كلام: لا تُرفع الرياح إلى جهارة الكلام

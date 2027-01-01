@@ -7,6 +7,9 @@
 import json, os, sys, subprocess as sp
 
 PROJ = os.path.abspath(sys.argv[1]); P = lambda *a: os.path.join(PROJ, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voice_tempo
+TEMPO = voice_tempo.of(PROJ)
 blocks = json.load(open(P('blocks.json'), encoding='utf-8'))
 shots = json.load(open(P('shots.json'), encoding='utf-8'))
 clip_of = {s['lipsync']: s['id'] for s in shots if s.get('lipsync')}
@@ -22,7 +25,7 @@ for b in blocks:
     av = P('clips', '%s_av.mp4' % sid) if sid else None
     cmark = P('clips', '%s_av.cut' % sid) if sid else None
     if av and os.path.exists(av) and not os.path.exists(cmark):
-        sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % (cut / 1.05), '-i', av, '-c:v', 'libx264', '-crf', '18',
+        sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % (cut / TEMPO), '-i', av, '-c:v', 'libx264', '-crf', '18',
                 '-preset', 'fast', '-c:a', 'aac', av + '.tmp.mp4'], check=True)
         os.replace(av + '.tmp.mp4', av); open(cmark, 'w').write(str(cut))
-        print(sid, '✂ مقطع الراوي من %.2f ث' % (cut / 1.05))
+        print(sid, '✂ مقطع الراوي من %.2f ث' % (cut / TEMPO))

@@ -15,6 +15,9 @@ import os
 import sys
 import wave
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voice_tempo  # noqa: E402
+
 LINKS = ('images', 'img', 'cards', 'map', 'audio', 'clips', 'anim')   # map: أصول خريطة المعركة الحيّة
 
 
@@ -37,7 +40,7 @@ def cut(proj: str, out: str, max_s: float = 90.0, pick: list | None = None) -> l
         miss = [b for s in keep for b in (s.get('blocks') or []) if not has(b)]
         if len(keep) != len(want) or miss:
             raise SystemExit('⛔ لقطاتٌ غير موجودة %s أو كتلٌ بلا صوت %s' % (sorted(want - {s['id'] for s in keep}), miss))
-        t = sum(float(s['hold']) if not s.get('blocks') else sum(wav_seconds(P('audio', b + '.wav')) for b in s['blocks']) / 1.05
+        t = sum(float(s['hold']) if not s.get('blocks') else sum(wav_seconds(P('audio', b + '.wav')) for b in s['blocks']) / voice_tempo.of(proj)
                 for s in keep)
     for s in ([] if pick else shots):
         bl = s.get('blocks') or []
@@ -45,7 +48,7 @@ def cut(proj: str, out: str, max_s: float = 90.0, pick: list | None = None) -> l
             continue
         if not all(has(b) for b in bl):
             break
-        d = float(s['hold']) if not bl else sum(wav_seconds(P('audio', b + '.wav')) for b in bl) / 1.05
+        d = float(s['hold']) if not bl else sum(wav_seconds(P('audio', b + '.wav')) for b in bl) / voice_tempo.of(proj)
         if keep and t + d > max_s:
             break
         keep.append(s); t += d

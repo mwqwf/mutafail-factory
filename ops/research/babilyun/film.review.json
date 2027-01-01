@@ -1,0 +1,1199 @@
+{
+ "sha256": "8978d956036847dd72e2eee692e6ff2abbb8f7a1f615554cc16c88a8476bcebe",
+ "format": "film",
+ "motion": [
+  {
+   "id": "S001",
+   "start_frame": 0,
+   "end_frame": 148,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S001@06b54833b9a1170a"
+  },
+  {
+   "id": "S002",
+   "start_frame": 148,
+   "end_frame": 165,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S002@61ad1500cf60529d"
+  },
+  {
+   "id": "S003",
+   "start_frame": 165,
+   "end_frame": 287,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S003@3c51b84de355ff57"
+  },
+  {
+   "id": "S004",
+   "start_frame": 287,
+   "end_frame": 304,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S004@3ad54f98e46235ae"
+  },
+  {
+   "id": "S005",
+   "start_frame": 304,
+   "end_frame": 439,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S005@924a57cd8e054598"
+  },
+  {
+   "id": "S006",
+   "start_frame": 439,
+   "end_frame": 457,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S006@f4423a90d3fba8cd"
+  },
+  {
+   "id": "S007",
+   "start_frame": 457,
+   "end_frame": 518,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S007@49db70c140776d9c"
+  },
+  {
+   "id": "S008",
+   "start_frame": 518,
+   "end_frame": 535,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S008@f53dfefc16dd73a3"
+  },
+  {
+   "id": "S009",
+   "start_frame": 535,
+   "end_frame": 584,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S010",
+   "start_frame": 584,
+   "end_frame": 663,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S011",
+   "start_frame": 663,
+   "end_frame": 681,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S011@d8aef8d1b83ff52a"
+  },
+  {
+   "id": "S012",
+   "start_frame": 681,
+   "end_frame": 783,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S012@fed93fe43308a817"
+  },
+  {
+   "id": "S013",
+   "start_frame": 783,
+   "end_frame": 892,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S013@9a6e4b5c3ff1d505"
+  },
+  {
+   "id": "S014",
+   "start_frame": 892,
+   "end_frame": 995,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S014@058481d06db183d9"
+  },
+  {
+   "id": "S015",
+   "start_frame": 995,
+   "end_frame": 1145,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S016",
+   "start_frame": 1145,
+   "end_frame": 1244,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S017",
+   "start_frame": 1244,
+   "end_frame": 1382,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S018",
+   "start_frame": 1382,
+   "end_frame": 1471,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S018@5d75b83f3b3d866d"
+  },
+  {
+   "id": "S019",
+   "start_frame": 1471,
+   "end_frame": 1489,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S020",
+   "start_frame": 1489,
+   "end_frame": 1612,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S021",
+   "start_frame": 1612,
+   "end_frame": 1746,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S022",
+   "start_frame": 1746,
+   "end_frame": 1889,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S023",
+   "start_frame": 1889,
+   "end_frame": 2031,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S024",
+   "start_frame": 2031,
+   "end_frame": 2177,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S024@860066bd6567e717"
+  },
+  {
+   "id": "S025",
+   "start_frame": 2177,
+   "end_frame": 2195,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S025@940234448aff8020"
+  },
+  {
+   "id": "S026",
+   "start_frame": 2195,
+   "end_frame": 2300,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S026@974ef284f7502424"
+  },
+  {
+   "id": "S027",
+   "start_frame": 2300,
+   "end_frame": 2388,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S027@d103bb456c86075d"
+  },
+  {
+   "id": "S028",
+   "start_frame": 2388,
+   "end_frame": 2476,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S029",
+   "start_frame": 2476,
+   "end_frame": 2494,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S030",
+   "start_frame": 2494,
+   "end_frame": 2644,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S030@4a2bfb08c94c2096"
+  },
+  {
+   "id": "S031",
+   "start_frame": 2644,
+   "end_frame": 2777,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S032",
+   "start_frame": 2777,
+   "end_frame": 2893,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S033",
+   "start_frame": 2893,
+   "end_frame": 3060,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S033@79f0b6b344c16967"
+  },
+  {
+   "id": "S034",
+   "start_frame": 3060,
+   "end_frame": 3238,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S034@30082034849ae03c"
+  },
+  {
+   "id": "S035",
+   "start_frame": 3238,
+   "end_frame": 3326,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S035@17343555dd31968e"
+  },
+  {
+   "id": "S036",
+   "start_frame": 3326,
+   "end_frame": 3344,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S036@5f21a074b7fc6721"
+  },
+  {
+   "id": "S037",
+   "start_frame": 3344,
+   "end_frame": 3407,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S038",
+   "start_frame": 3407,
+   "end_frame": 3500,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S039",
+   "start_frame": 3500,
+   "end_frame": 3616,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S040",
+   "start_frame": 3616,
+   "end_frame": 3738,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S040@c75661c4298968ff"
+  },
+  {
+   "id": "S041",
+   "start_frame": 3738,
+   "end_frame": 3810,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S041@defa02107c887ed1"
+  },
+  {
+   "id": "S042",
+   "start_frame": 3810,
+   "end_frame": 3832,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S042@aa1b7cef263a5993"
+  },
+  {
+   "id": "S043",
+   "start_frame": 3832,
+   "end_frame": 3972,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S044",
+   "start_frame": 3972,
+   "end_frame": 4101,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S044@2eec940d7e543e8d"
+  },
+  {
+   "id": "S045",
+   "start_frame": 4101,
+   "end_frame": 4124,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S045@4ee242e4807dfdc4"
+  },
+  {
+   "id": "S046",
+   "start_frame": 4124,
+   "end_frame": 4245,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S046@8475c9b679c4d308"
+  },
+  {
+   "id": "S047",
+   "start_frame": 4245,
+   "end_frame": 4295,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S047@7da39be4561e411c"
+  },
+  {
+   "id": "S048",
+   "start_frame": 4295,
+   "end_frame": 4312,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S048@d8d81039993d9755"
+  },
+  {
+   "id": "S049",
+   "start_frame": 4312,
+   "end_frame": 4449,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S050",
+   "start_frame": 4449,
+   "end_frame": 4606,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S050@723f3ae4098fa97d"
+  },
+  {
+   "id": "S051",
+   "start_frame": 4606,
+   "end_frame": 4744,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S052",
+   "start_frame": 4744,
+   "end_frame": 4928,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S052@6103ceafa822d066"
+  },
+  {
+   "id": "S053",
+   "start_frame": 4928,
+   "end_frame": 5030,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S053@e2bf0f4450176a59"
+  },
+  {
+   "id": "S054",
+   "start_frame": 5030,
+   "end_frame": 5115,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S054@0ca85645e3e8cec0"
+  },
+  {
+   "id": "S055",
+   "start_frame": 5115,
+   "end_frame": 5274,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S055@403c1724ae1acf12"
+  },
+  {
+   "id": "S056",
+   "start_frame": 5274,
+   "end_frame": 5366,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S056@f05fbe2cf0fe3cbd"
+  },
+  {
+   "id": "S057",
+   "start_frame": 5366,
+   "end_frame": 5383,
+   "class": "body",
+   "kind": "paid",
+   "generation_id": "grok-job:babilyun/S057@bb3afac093214141"
+  },
+  {
+   "id": "S058",
+   "start_frame": 5383,
+   "end_frame": 5530,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S059",
+   "start_frame": 5530,
+   "end_frame": 5667,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S060",
+   "start_frame": 5667,
+   "end_frame": 5804,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S061",
+   "start_frame": 5804,
+   "end_frame": 5868,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S062",
+   "start_frame": 5868,
+   "end_frame": 5938,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S063",
+   "start_frame": 5938,
+   "end_frame": 5955,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S064",
+   "start_frame": 5955,
+   "end_frame": 6127,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S065",
+   "start_frame": 6127,
+   "end_frame": 6221,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S066",
+   "start_frame": 6221,
+   "end_frame": 6317,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S067",
+   "start_frame": 6317,
+   "end_frame": 6407,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S068",
+   "start_frame": 6407,
+   "end_frame": 6549,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S069",
+   "start_frame": 6549,
+   "end_frame": 6650,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S070",
+   "start_frame": 6650,
+   "end_frame": 6774,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S071",
+   "start_frame": 6774,
+   "end_frame": 6801,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S072",
+   "start_frame": 6801,
+   "end_frame": 6842,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S073",
+   "start_frame": 6842,
+   "end_frame": 6860,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S074",
+   "start_frame": 6860,
+   "end_frame": 6984,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S075",
+   "start_frame": 6984,
+   "end_frame": 7075,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S076",
+   "start_frame": 7075,
+   "end_frame": 7178,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S077",
+   "start_frame": 7178,
+   "end_frame": 7283,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S078",
+   "start_frame": 7283,
+   "end_frame": 7426,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S079",
+   "start_frame": 7426,
+   "end_frame": 7611,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S080",
+   "start_frame": 7611,
+   "end_frame": 7778,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S081",
+   "start_frame": 7778,
+   "end_frame": 7965,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S082",
+   "start_frame": 7965,
+   "end_frame": 8091,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S083",
+   "start_frame": 8091,
+   "end_frame": 8253,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S084",
+   "start_frame": 8253,
+   "end_frame": 8414,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S085",
+   "start_frame": 8414,
+   "end_frame": 8622,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S086",
+   "start_frame": 8622,
+   "end_frame": 8725,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S087",
+   "start_frame": 8725,
+   "end_frame": 8737,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S088",
+   "start_frame": 8737,
+   "end_frame": 8880,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S089",
+   "start_frame": 8880,
+   "end_frame": 8976,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S090",
+   "start_frame": 8976,
+   "end_frame": 8989,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S091",
+   "start_frame": 8989,
+   "end_frame": 9126,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S092",
+   "start_frame": 9126,
+   "end_frame": 9239,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S093",
+   "start_frame": 9239,
+   "end_frame": 9322,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S094",
+   "start_frame": 9322,
+   "end_frame": 9415,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S095",
+   "start_frame": 9415,
+   "end_frame": 9428,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S096",
+   "start_frame": 9428,
+   "end_frame": 9584,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S097",
+   "start_frame": 9584,
+   "end_frame": 9744,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S098",
+   "start_frame": 9744,
+   "end_frame": 9860,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S099",
+   "start_frame": 9860,
+   "end_frame": 10001,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S100",
+   "start_frame": 10001,
+   "end_frame": 10129,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S101",
+   "start_frame": 10129,
+   "end_frame": 10255,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S102",
+   "start_frame": 10255,
+   "end_frame": 10268,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S103",
+   "start_frame": 10268,
+   "end_frame": 10377,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S104",
+   "start_frame": 10377,
+   "end_frame": 10465,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S105",
+   "start_frame": 10465,
+   "end_frame": 10571,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S106",
+   "start_frame": 10571,
+   "end_frame": 10652,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S107",
+   "start_frame": 10652,
+   "end_frame": 10807,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S108",
+   "start_frame": 10807,
+   "end_frame": 10904,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S109",
+   "start_frame": 10904,
+   "end_frame": 10997,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S110",
+   "start_frame": 10997,
+   "end_frame": 11009,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S111",
+   "start_frame": 11009,
+   "end_frame": 11091,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S112",
+   "start_frame": 11091,
+   "end_frame": 11208,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S113",
+   "start_frame": 11208,
+   "end_frame": 11231,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S114",
+   "start_frame": 11231,
+   "end_frame": 11372,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S115",
+   "start_frame": 11372,
+   "end_frame": 11507,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S116",
+   "start_frame": 11507,
+   "end_frame": 11519,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S117",
+   "start_frame": 11519,
+   "end_frame": 11717,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S118",
+   "start_frame": 11717,
+   "end_frame": 11744,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S119",
+   "start_frame": 11744,
+   "end_frame": 11890,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S120",
+   "start_frame": 11890,
+   "end_frame": 11977,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S121",
+   "start_frame": 11977,
+   "end_frame": 11990,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S122",
+   "start_frame": 11990,
+   "end_frame": 12054,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S123",
+   "start_frame": 12054,
+   "end_frame": 12191,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S124",
+   "start_frame": 12191,
+   "end_frame": 12335,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S125",
+   "start_frame": 12335,
+   "end_frame": 12428,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S126",
+   "start_frame": 12428,
+   "end_frame": 12614,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S127",
+   "start_frame": 12614,
+   "end_frame": 12748,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S128",
+   "start_frame": 12748,
+   "end_frame": 12853,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S129",
+   "start_frame": 12853,
+   "end_frame": 12877,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S130",
+   "start_frame": 12877,
+   "end_frame": 12900,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S131",
+   "start_frame": 12900,
+   "end_frame": 13017,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S132",
+   "start_frame": 13017,
+   "end_frame": 13123,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S133",
+   "start_frame": 13123,
+   "end_frame": 13185,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S134",
+   "start_frame": 13185,
+   "end_frame": 13207,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S135",
+   "start_frame": 13207,
+   "end_frame": 13265,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S136",
+   "start_frame": 13265,
+   "end_frame": 13423,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S137",
+   "start_frame": 13423,
+   "end_frame": 13598,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S138",
+   "start_frame": 13598,
+   "end_frame": 13824,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S139",
+   "start_frame": 13824,
+   "end_frame": 13956,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S140",
+   "start_frame": 13956,
+   "end_frame": 14139,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S141",
+   "start_frame": 14139,
+   "end_frame": 14279,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S142",
+   "start_frame": 14279,
+   "end_frame": 14472,
+   "class": "card",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S143",
+   "start_frame": 14472,
+   "end_frame": 14550,
+   "class": "map",
+   "kind": "free",
+   "review": null
+  },
+  {
+   "id": "S144",
+   "start_frame": 14550,
+   "end_frame": 14683,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S145",
+   "start_frame": 14683,
+   "end_frame": 14695,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S146",
+   "start_frame": 14695,
+   "end_frame": 14837,
+   "class": "camera_ambient",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S147",
+   "start_frame": 14837,
+   "end_frame": 15035,
+   "class": "body",
+   "kind": "free",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  }
+ ],
+ "free_motion_trial": {
+  "status": "passed",
+  "ref": "khaybar-madar-trial-2026-12-21",
+  "sample_passed": "6 من 11",
+  "approved_by": "المالك فوّض القرار 2026-12-21، والتجربة نفسها في ops/research/khaybar/madar_trial.md؛ وكل لقطة هنا تُراجع بالعين"
+ },
+ "branding_review": "شعار القناة في موضعه أعلى اليمين يركّبه الإخراج نفسه، ولا شعار آخر ولا علامة مائية",
+ "sfx_review": "117 مؤثرًا عوين إطار الفيلم عند كل واحد منها وسُجّل في av_sync_review.json. لم أسمعها بأذن؛ الدليل السمعي فحص النغم الآلي وبوابة المزج",
+ "mix_review": "قيس المزيج النهائي: جهارة -15.0 LUFS ومدى 4.7 LU وذروة -3.7 dBFS. فُرّغ المزيج كله بنموذج التعرف قبل إعادة فصل السلم (0.94 فأعلى)، ثم فُرّغت الجمل المعادة وجيرانها في المزيج الجديد: 0.99 فأعلى",
+ "face_review": "إطار من كل لقطة ثم إطار كل ثانيتين ونصف: المسلمون من ظهورهم أو ظلالًا بلا وجه، والوجه الظاهر للقائد الرومي وحده. لا امرأة ولا نبي ولا صليب",
+ "climax_review": "صعود السلم 7:16–8:24: القدم على الدرجة، فالسيف، فالصعود من ظهره، فالحارس الغافل، فالوقوف على رأس الحصن. بلا دم ولا جثة. والراوي فيه بالتسجيل المعاد المتمهّل",
+ "opening_review": "0–39 ث: صاحب العباءة يدخل الباب وحده، فالصخرة بين ذراعين فوقه، فأمر القائد، فالتحذير، فالاستدارة، فالصخرة على الحافة: خطر واحد مفهوم بلا مقدمة",
+ "thumbnail_review": "المصغّرات الثلاث في thumbnail_review.json مقروءة بعرض 160 بكسل",
+ "tv_review": {
+  "thumbnail": "الثلاث عوينت بالحجم الكامل وبعرض 160: النص والوجه داخل المنطقة الآمنة",
+  "scene": "عناوين الفصول والبطاقات وأسماء الخرائط كاملة داخل المنطقة الآمنة (tv_layout.json)، ومشاهد الليل 6:40–8:00 مقروءة بعد ضبط إضاءة كل لقطة"
+ }
+}

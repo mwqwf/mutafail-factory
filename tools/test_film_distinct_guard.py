@@ -242,6 +242,19 @@ class FilmDistinct(unittest.TestCase):
                            opening_form="وثيقة_مفتوحة")]
         self.blocked("D15", plan(), geo_recent)
 
+    def test_owner_exception_covers_named_era_only(self):
+        import locks
+        from unittest import mock
+        base = [dict(OLD, slug="a", format="تحليل_قرار", hero="نور الدين محمود", era="العصر الزنكي", theatre="مصر",
+                     thumbnail_class="مجلس_قرار", opening_form="لحظة_قرار", cta_position_pct=47, bridge_position_pct=42,
+                     duration_min=9.5)]
+        ex = {"key": "D14_era", "value": "العصر الزنكي", "slug": "one", "owner_decision": "نص المالك", "expires": "2999-01-01"}
+        with mock.patch.object(locks, "load", return_value={"exceptions": [ex]}):
+            self.blocked("D14", plan(era="العصر الزنكي", slug="other"), base)
+            self.blocked("D14", plan(era="العصر الزنكي", slug="one", theatre="مصر"), base)
+            self.blocked("D14", plan(era="العصر الزنكي", slug="one", hero="نور الدين محمود"), base)
+            g._rotation(plan(era="العصر الزنكي", slug="one"), base, dt.date(2026, 12, 28))
+
     def test_cta_and_bridge_position_repeat_blocked(self):
         recent = [dict(OLD, slug="a", format="تحليل_قرار", hero="نور الدين محمود",
                        era="العصر الزنكي", theatre="مصر", thumbnail_class="مجلس_قرار",

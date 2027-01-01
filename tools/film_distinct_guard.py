@@ -41,7 +41,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import format_structures as fs  # noqa: E402
-from yt_policy_guard import _content_words, _sentences, norm, sim  # noqa: E402
+from yt_policy_guard import _content_words, _sentences, norm, owner_exception, sim  # noqa: E402
 
 ROOT = HERE.parent
 REGISTRY = ROOT / "ops" / "state" / "film_registry.json"
@@ -235,6 +235,8 @@ def _rotation(plan: dict, recent: list[dict], today: dt.date) -> None:
                           % (plan["format"], f.get("slug")))
     # D14: البطل والعصر والمسرح لا تتكرر في آخر فيلمين، وخالد واحد من آخر ثلاثة قبل المراجعة
     for field, label in (("hero", "البطل"), ("era", "العصر"), ("theatre", "المسرح")):
+        if field == "era" and owner_exception(plan.get("slug"), "D14_era", plan["era"]):
+            continue   # قرار مالك مسمّى ومؤرّخ في ops/locks.json
         for f in last2:
             if _same_value(plan[field], f.get(field)):
                 raise Blocked("D14", "%s «%s» تكرر من آخر فيلمين بالقناة (%s)"

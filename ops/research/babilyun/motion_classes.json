@@ -1,0 +1,1314 @@
+{
+ "_وصف": "صنف حركة كل لقطة ومحرّكها ومراجعتها؛ يُبنى من motion.py. ما بلا clip_sha256 ينتظر مقطعه.",
+ "free_motion_trial": {
+  "status": "passed",
+  "ref": "khaybar-madar-trial-2026-12-21",
+  "sample_passed": "6 من 11",
+  "approved_by": "المالك فوّض القرار 2026-12-21، والتجربة نفسها في ops/research/khaybar/madar_trial.md؛ وكل لقطة هنا تُراجع بالعين"
+ },
+ "shots": [
+  {
+   "id": "S001",
+   "image": "I01",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: دَخَلَ عَمْرُو بْنُ الْعَاصِ رَضِيَ اللَّهُ عَنْهُ حِصْنَ عَدُوِّهِ… لِيُفَاوِضْ.",
+   "clip_sha256": "4cf779faf393a316fc5984bad52640ddab092441546d7d7d99e0edef55111cb4",
+   "generation_id": "grok-job:babilyun/S001@4cf779faf393a316"
+  },
+  {
+   "id": "S002",
+   "image": "I01",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "0812e603ccaf79376552f1ac858979757ca1a0bde408f3b8d2a1544d2d6b793a",
+   "generation_id": "grok-job:babilyun/S002@0812e603ccaf7937"
+  },
+  {
+   "id": "S003",
+   "image": "I02",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَفَوْقَ الْبَابِ رَجُلٌ يَنْتَظِرُ خُرُوجَهُ… بِصَخْرَةْ.",
+   "clip_sha256": "79f02cfc116396d2d86049c175cde41d1b9362948fa31676fa66fa9f6c5bd074",
+   "generation_id": "grok-job:babilyun/S003@79f02cfc116396d2"
+  },
+  {
+   "id": "S004",
+   "image": "I02",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "4cc919f92ea464d66e14124967d2970e9d97a383975114ec8475bf2df66882a9",
+   "generation_id": "grok-job:babilyun/S004@4cc919f92ea464d6"
+  },
+  {
+   "id": "S005",
+   "image": "I03",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: أَمَرَهُ صَاحِبُ الْحِصْنْ: إِذَا مَرَّ بِكَ… فَأَلْقِهَا عَلَيْهْ.",
+   "clip_sha256": "bbd4c14d91c5e14fc5fcd30be0d5e802b9a3a8bd9f655ea3c70c2ef9e4343e27",
+   "generation_id": "grok-job:babilyun/S005@bbd4c14d91c5e14f"
+  },
+  {
+   "id": "S006",
+   "image": "I03",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "e5f397732f13614f40636ae18f8ec337ad49566b52f0581c7434639e78d6d080",
+   "generation_id": "grok-job:babilyun/S006@e5f397732f13614f"
+  },
+  {
+   "id": "S007",
+   "image": "I04",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَمَشَى عَمْرٌو نَحْوَ الْبَابْ.",
+   "clip_sha256": "579277f4baba1fc638eb1b699c58d69c0a4d3da777d7ce2514e6499401d70bef",
+   "generation_id": "grok-job:babilyun/S007@579277f4baba1fc6"
+  },
+  {
+   "id": "S008",
+   "image": "I04",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "2d8a78f0fa617bcafa1c8c004dd1a88eaa99ec442f4f90b67cc254c29eb35a1e",
+   "generation_id": "grok-job:babilyun/S008@2d8a78f0fa617bca"
+  },
+  {
+   "id": "S009",
+   "image": "I05",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "462b80ba2e3beb1abb8fbcadad652989d4380b7acaf5c6c95d9e741b1201d13c",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S010",
+   "image": "I05",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "176043ba6c4037952069d0c3b4fc1a9629c70d433494ec785e9aa69715104d31",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S011",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "d8aef8d1b83ff52aa38f6ef921e282b407d3671a7aedb2a748a7c1a0f91a4d16",
+   "generation_id": "grok-job:babilyun/S011@d8aef8d1b83ff52a"
+  },
+  {
+   "id": "S012",
+   "image": "I06",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَلَمْ يَخْرُجْ… بَلْ رَجَعَ إِلَى صَاحِبِ الْحِصْنِ نَفْسِهْ!",
+   "clip_sha256": "efacda2ea5d9305d663d7c14f528530d04d690858e06f5d569b9daab0920e0e7",
+   "generation_id": "grok-job:babilyun/S012@efacda2ea5d9305d"
+  },
+  {
+   "id": "S013",
+   "image": "I07",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَمَاذَا قَالَ لَهُ، حَتَّى رُفِعَتِ الصَّخْرَةُ عَنْ رَأْسِهْ؟",
+   "clip_sha256": "7d2b936648f51316a7414d2e4f53b4b66650264f4bab42dd7fefaedb1f2d9422",
+   "generation_id": "grok-job:babilyun/S013@7d2b936648f51316"
+  },
+  {
+   "id": "S014",
+   "image": "I08",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَمَنِ الَّذِي سَيَصْعَدُ هَذَا السُّورَ وَسَيْفُهُ فِي يَدِهْ؟",
+   "clip_sha256": "ae5401bce106586de27300a62ea3739a3b609b9e77fe9b1ff379839a2b18f4db",
+   "generation_id": "grok-job:babilyun/S014@ae5401bce106586d"
+  },
+  {
+   "id": "S015",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S016",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S017",
+   "image": "M01",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S018",
+   "image": "I09",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: حَتَّى وَقَفَ أَمَامَهُ حِصْنُ بَابِلْيُونْ.",
+   "clip_sha256": "84d6b5d22d1dff5d8263bdaaf97143bd9dfb512c909946ded413167759b74104",
+   "generation_id": "grok-job:babilyun/S018@84d6b5d22d1dff5d"
+  },
+  {
+   "id": "S019",
+   "image": "I09",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S020",
+   "image": "M02",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S021",
+   "image": "I10",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S022",
+   "image": "I10",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S023",
+   "image": "M03",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S024",
+   "image": "I11",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَرَّقَ عَمْرٌو أَصْحَابَهُ، لِيَرَى الْعَدُوُّ أَنَّهُمْ أَكْثَرُ مِمَّا هُمْ.",
+   "clip_sha256": "da1eafb82592c6e3d44860efcc520cc47ffeb44c6996cc9b7c65f1150e179060",
+   "generation_id": "grok-job:babilyun/S024@da1eafb82592c6e3"
+  },
+  {
+   "id": "S025",
+   "image": "I11",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "2e0d8846a8bd5f967d159fbfeb92786b0b95aa733fbea073f0b58e4f653cf31a",
+   "generation_id": "grok-job:babilyun/S025@2e0d8846a8bd5f96"
+  },
+  {
+   "id": "S026",
+   "image": "I12",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَنَادَوْهُ مِنْ وَرَاءِ الْخَنْدَقْ: قَدْ رَأَيْنَا مَا صَنَعْتْ!",
+   "clip_sha256": "09ed1b96b38f0589fe03a4030225c90ebafc2f6a91b1fba527253548de3d6bae",
+   "generation_id": "grok-job:babilyun/S026@09ed1b96b38f0589"
+  },
+  {
+   "id": "S027",
+   "image": "I12",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَإِنَّمَا مَعَكَ مِنْ أَصْحَابِكَ كَذَا وَكَذَا.",
+   "clip_sha256": "ab827ef4c120a37ecee8865c45fda7a4d2a57feea7ad6f01135fa25fc5d5be2c",
+   "generation_id": "grok-job:babilyun/S027@ab827ef4c120a37e"
+  },
+  {
+   "id": "S028",
+   "image": "I13",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S029",
+   "image": "I13",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S030",
+   "image": "I14",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: انْكَشَفَتِ الْحِيلَةُ، فَكَتَبَ إِلَى عُمَرَ رَضِيَ اللَّهُ عَنْهُ يَطْلُبُ الْمَدَدْ.",
+   "clip_sha256": "946e9afd6167dc87dc7257993ddf7af522efd8c44af07b0c888402876bc848ff",
+   "generation_id": "grok-job:babilyun/S030@946e9afd6167dc87"
+  },
+  {
+   "id": "S031",
+   "image": "M10",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S032",
+   "image": "M10",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S033",
+   "image": "I16",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ثُمَّ جَاءَهُ رَجُلٌ مِنْ لَخْمٍ بِفِكْرَةٍ مِنْ وَرَاءِ الْجَبَلْ… فَهَلْ تَنْجَحْ؟",
+   "clip_sha256": "b26a5e8ad040d49e6714bed7f7764b6564b50fac18a2c8222ec315c6cfd25cd4",
+   "generation_id": "grok-job:babilyun/S033@b26a5e8ad040d49e"
+  },
+  {
+   "id": "S034",
+   "image": "I17",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: قَالَ: انْدُبْ مَعِي خَيْلًا، حَتَّى آتِيَ مِنْ وَرَائِهِمْ عِنْدَ الْقِتَالْ.",
+   "clip_sha256": "9a3b6bdc17b8d776c623732684de29d5921075c0dafb11b749f43fadeed1092e",
+   "generation_id": "grok-job:babilyun/S034@9a3b6bdc17b8d776"
+  },
+  {
+   "id": "S035",
+   "image": "I18",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَأَخْرَجَ مَعَهُ خَمْسَمِائَةِ فَارِسْ.",
+   "clip_sha256": "e24da5ba6069d423fe04b606c04f7b83405535adbc40c9ee4a6cc5fb82ff3253",
+   "generation_id": "grok-job:babilyun/S035@e24da5ba6069d423"
+  },
+  {
+   "id": "S036",
+   "image": "I18",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "9ca5ee602623d9888334ba278524b28eed4a2db1f077dd6a1a68849a614be526",
+   "generation_id": "grok-job:babilyun/S036@9ca5ee602623d988"
+  },
+  {
+   "id": "S037",
+   "image": "M04",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S038",
+   "image": "M04",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S039",
+   "image": "I19",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S040",
+   "image": "I20",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَغَدَا عَمْرٌو رَضِيَ اللَّهُ عَنْهُ عَلَى الْقِتَالِ مِنَ الْأَمَامْ.",
+   "clip_sha256": "23a3c9899b9d79f71734d659a9fee89797199a7bfd6a3dc4e9c97006d41bb903",
+   "generation_id": "grok-job:babilyun/S040@23a3c9899b9d79f7"
+  },
+  {
+   "id": "S041",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَالْتَقَى الْقَوْمُ حِينَ أَصْبَحُوا!",
+   "clip_sha256": "dae0cb9c533e5fbe6a200ba0df5940f0616fc555fba0b7c94d3d363ebbf9ae64",
+   "generation_id": "grok-job:babilyun/S041@dae0cb9c533e5fbe"
+  },
+  {
+   "id": "S042",
+   "image": "I21",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "165cb59e1165e80c00810b2eac6d240ff53e1d6621d6a93d2529ec5ae1159d41",
+   "generation_id": "grok-job:babilyun/S042@165cb59e1165e80c"
+  },
+  {
+   "id": "S043",
+   "image": "I22",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S044",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ثُمَّ خَرَجَتِ الْخَيْلُ مِنْ وَرَاءِ الْجَبَلِ، وَحَمَلَتْ عَلَيْهِمْ مِنَ الْخَلْفْ!",
+   "clip_sha256": "be6170bc76436610cc261086d7e817715fab6e234305291fc8d802e5faab6083",
+   "generation_id": "grok-job:babilyun/S044@be6170bc76436610"
+  },
+  {
+   "id": "S045",
+   "image": "I23",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "86e0fe4e5ae4db7e9302e8e35fa62ffab0a23707e70fb84cb9bb7fe5f0b3b4a5",
+   "generation_id": "grok-job:babilyun/S045@86e0fe4e5ae4db7e"
+  },
+  {
+   "id": "S046",
+   "image": "I24",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَانْهَزَمُوا يَتَدَافَعُونَ… حَتَّى دَخَلُوا الْحِصْنْ.",
+   "clip_sha256": "9df7f6fb894a2a14c2848bdf0789ad1e2f60e8b0d23448af5dda47a3d01e4c46",
+   "generation_id": "grok-job:babilyun/S046@9df7f6fb894a2a14"
+  },
+  {
+   "id": "S047",
+   "image": "I25",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَأُغْلِقَ الْبَابْ.",
+   "clip_sha256": "edd2d48ac94a9ea8471426f6f9a8db85d87a3a6885a36f5ef7ee8029bff41f18",
+   "generation_id": "grok-job:babilyun/S047@edd2d48ac94a9ea8"
+  },
+  {
+   "id": "S048",
+   "image": "I25",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "d4d72085628b2ee3b04447ccfcf912550c43abfe1a6d7b06033d71c819fc95de",
+   "generation_id": "grok-job:babilyun/S048@d4d72085628b2ee3"
+  },
+  {
+   "id": "S049",
+   "image": "I26",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S050",
+   "image": "I27",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَفِي الْمَدِينَةِ كَانَ الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ يُرِيدُ الْغَز",
+   "clip_sha256": "2413414fdd43d74148dfde3245878c025dd669f2d8bca3ae9f7bb5186c38434b",
+   "generation_id": "grok-job:babilyun/S050@2413414fdd43d741"
+  },
+  {
+   "id": "S051",
+   "image": "I28",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S052",
+   "image": "I29",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: قَالَ: لَا حَاجَةَ لِي فِيهَا… وَلَكِنِّي أَخْرُجُ مُجَاهِدًا، وَلِلْمُسْلِمِينَ مُعَاوِنً",
+   "clip_sha256": "b8070c8f42d778968b1ed85b2a63772e6882a4ddc1e9a95393662d73640bf50a",
+   "generation_id": "grok-job:babilyun/S052@b8070c8f42d77896"
+  },
+  {
+   "id": "S053",
+   "image": "I29",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: فَإِنْ وَجَدْتُ عَمْرًا قَدْ فَتَحَهَا، لَمْ أَعْرِضْ لِعَمَلِهْ…",
+   "clip_sha256": "a5b9897f591866d3a60e93bc3660070294db1c9a29aaa98414af6783e076f794",
+   "generation_id": "grok-job:babilyun/S053@a5b9897f591866d3"
+  },
+  {
+   "id": "S054",
+   "image": "I29",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَإِنْ وَجَدْتُهُ فِي جِهَادٍ، كُنْتُ مَعَهْ.",
+   "clip_sha256": "14fc2e693d6a5b9e06b7f3e3559dce98650d4c6ffd8b3165ee522203aa398b5d",
+   "generation_id": "grok-job:babilyun/S054@14fc2e693d6a5b9e"
+  },
+  {
+   "id": "S055",
+   "image": "I30",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: وَكَتَبَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ إِلَى عَمْرٍو: قَدْ أَمْدَدْتُكَ بِأَرْبَعَةِ آلَافِ",
+   "clip_sha256": "c632c2b6ee10f7340b18d6dd568ede77691e49ebd19932c91d1d2aa9bce47a82",
+   "generation_id": "grok-job:babilyun/S055@c632c2b6ee10f734"
+  },
+  {
+   "id": "S056",
+   "image": "I31",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: عَلَى كُلِّ أَلْفٍ مِنْهُمْ… رَجُلٌ مَقَامَ الْأَلْفْ.",
+   "clip_sha256": "fb936633e0f0e398fb9e8df4c6833bba8bb6913ecc19769680166c02bc0c5b35",
+   "generation_id": "grok-job:babilyun/S056@fb936633e0f0e398"
+  },
+  {
+   "id": "S057",
+   "image": "I31",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فعل يؤديه جسد وينطقه الراوي: ",
+   "clip_sha256": "f40d2a1b7421b77571b73f6d33da861d9f918c64bb6efd241840ad25fbe9dc50",
+   "generation_id": "grok-job:babilyun/S057@f40d2a1b7421b775"
+  },
+  {
+   "id": "S058",
+   "image": "I84",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S059",
+   "image": "I85",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S060",
+   "image": "M05",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S061",
+   "image": "M05",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S062",
+   "image": "I32",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "المنجنيق يرمي",
+   "clip_sha256": "93b5dec6fd71c392d0be694d9fed27addd9d37949396ec1b226b2a30a8d76dac",
+   "generation_id": "grok-job:babilyun/S062@93b5dec6fd71c392"
+  },
+  {
+   "id": "S063",
+   "image": "I32",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "المنجنيق يرمي",
+   "clip_sha256": "999a509ac8c28760bbad23231d8e31128ffbc66ffcf9105741e91e03fd6fcb0c",
+   "generation_id": "grok-job:babilyun/S063@999a509ac8c28760"
+  },
+  {
+   "id": "S064",
+   "image": "I33",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "94b5169d553e030df2587fda42f2c240e01008dd084fd5ccc41a4c5aec5dc1dc",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S065",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "dce2c3d7fa1b51266db54c300f8683bfcd6e78cf4afe02cb7b157e4ca1d43df3",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S066",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "e22f5fe8741723dea9df432ad1a0fb20a6fffd90dcc47eb2ac183130a3d7a268",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S067",
+   "image": "I34",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "502bff5f4ae8d3990183500de765ee6a87a1583b40a802e97abee23b40c45f77",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S068",
+   "image": "I35",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "وجه القائد وهو يدبّر",
+   "clip_sha256": "775d430419bc2a256e5a2fccbd60d8e1dcb283ac70040b4d749be0343d9659f5",
+   "generation_id": "grok-job:babilyun/S068@775d430419bc2a25"
+  },
+  {
+   "id": "S069",
+   "image": "I36",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "f901bc6061e5240a2d0ba4461a58686876fb1c60124a83464f6b4be43285cee1",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S070",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "عمرو رضي الله عنه يمشي تحت الصخرة",
+   "clip_sha256": "f11158163e197fac955d1e33ac7a490f23a4e765392594d80a479c4689954005",
+   "generation_id": "grok-job:babilyun/S070@f11158163e197fac"
+  },
+  {
+   "id": "S071",
+   "image": "I37",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "عمرو رضي الله عنه يمشي تحت الصخرة",
+   "clip_sha256": "68459ec339aea11842d91eb6f8954121a7655070ba45618822f38294e949a724",
+   "generation_id": "grok-job:babilyun/S071@68459ec339aea118"
+  },
+  {
+   "id": "S072",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "خروجه من الباب",
+   "clip_sha256": "8499f324e3a1f07224b3f42dac10684657625f6d2af43a80c8b6a9853d1d2992",
+   "generation_id": "grok-job:babilyun/S072@8499f324e3a1f072"
+  },
+  {
+   "id": "S073",
+   "image": "I38",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "خروجه من الباب",
+   "clip_sha256": "f377641f1e737c80a22d0210b26e4cf131e4ea3df310828eda59c5caec3c2f90",
+   "generation_id": "grok-job:babilyun/S073@f377641f1e737c80"
+  },
+  {
+   "id": "S074",
+   "image": "I39",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S075",
+   "image": "I40",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S076",
+   "image": "I40",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S077",
+   "image": "M06",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S078",
+   "image": "M06",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S079",
+   "image": "M06",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S080",
+   "image": "I42",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "2097c74de18706a5b7be977999d0a1c7effa9c8d666f50e53235731661e6e202",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S081",
+   "image": "I43",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "f711af110ccd288c36c785413e50d12ca7a36d43a6dc6e403648dee68e979f94",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S082",
+   "image": "I44",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S083",
+   "image": "I45",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S084",
+   "image": "I46",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "ba070744617c08c0d82ad5ec59da81baab2491858368f093f8a433cf9482c69d",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S085",
+   "image": "I47",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S086",
+   "image": "I48",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "5028abb7e09ddb78294ece7623519d32d1bd561cac1e4d29d5b6470b914eb7c6",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S087",
+   "image": "I48",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "ce2c13f9c0b78ea88995975bc0947613bd395e6f73960a698b3b312e3ffb861d",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S088",
+   "image": "I49",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "b175f2ada469875c1b54fbc6b9db080d2f5ab2444fc71c7ba8286e7c3ced9ac7",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S089",
+   "image": "I50",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "الحملة على الخيل الفارّة",
+   "clip_sha256": "ec2a771f8940d3a8cca38f48b3bd40ce15ab08b66f708c6193c115f31739265e",
+   "generation_id": "grok-job:babilyun/S089@ec2a771f8940d3a8"
+  },
+  {
+   "id": "S090",
+   "image": "I50",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "الحملة على الخيل الفارّة",
+   "clip_sha256": "4c4db73979a0618aa40d75578ae199d2edb6351f63faea184d0447a90c01f4e0",
+   "generation_id": "grok-job:babilyun/S090@4c4db73979a0618a"
+  },
+  {
+   "id": "S091",
+   "image": "I51",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "bd840da2724e5b4adbf8b0eefd906f46d714757adc3804669a2db6f3a664c5f0",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S092",
+   "image": "I52",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "الفارس لا يلتفت إلى المتاع",
+   "clip_sha256": "c1fac6f4cd21d3a38e543b8cc24000d3f50d0ed253c6faebc0f206f78d550ddc",
+   "generation_id": "grok-job:babilyun/S092@c1fac6f4cd21d3a3"
+  },
+  {
+   "id": "S093",
+   "image": "I53",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "الحجارة تسقط من السور",
+   "clip_sha256": "3f82fa4510f78e03a85a95ae4c6263fdcaf145772a0deb0a87dfd33d75395c10",
+   "generation_id": "grok-job:babilyun/S093@3f82fa4510f78e03"
+  },
+  {
+   "id": "S094",
+   "image": "I54",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S095",
+   "image": "I54",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S096",
+   "image": "I55",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S097",
+   "image": "I56",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S098",
+   "image": "I57",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S099",
+   "image": "I86",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S100",
+   "image": "I58",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "c2dc635531276dda557c253f336fd8d40e8b17f7a7217288249907ddb291863d",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S101",
+   "image": "I59",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S102",
+   "image": "I59",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S103",
+   "image": "I60",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S104",
+   "image": "I60",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S105",
+   "image": "I61",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "حمل السلم",
+   "clip_sha256": "f92be96e3428d42f74ddcf2c0b920d717871862d4b0ba6053e03b2b38155dadb",
+   "generation_id": "grok-job:babilyun/S105@f92be96e3428d42f"
+  },
+  {
+   "id": "S106",
+   "image": "M07",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S107",
+   "image": "I62",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "dfd77e5738ee13508b55a6cf8289974331a8f0d0a2b3ef389d1e4f80bb0d82ed",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S108",
+   "image": "I63",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S109",
+   "image": "I64",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "9795b4e5ead4c00dd46a7a73a6f2490dacdd04b561ca8be791e7b15d7aa0b3ef",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S110",
+   "image": "I64",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "0b86ac7c1f4b88cbfc124abecf9215adc5396a09da57bee10f67cacf3f88f25b",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S111",
+   "image": "I65",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "d6c03b927689f4e4be6064a94aa32c30cc643c7590a51cf26105004c79c8f90b",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S112",
+   "image": "I66",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "91125816b2f271b36d36aa4d48ff73df8d4f224e2028e0b54834211a24eabff3",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S113",
+   "image": "I66",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "66bc42e35e6ac434911fa7a379d64e0017ad523509e595b2bf4bdc00c21fb377",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S114",
+   "image": "I87",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S115",
+   "image": "I67",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "34d094e669c9aaaa3e3466a6a9d08d8eda191bdaa627efb43baac42dd8c2195e",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S116",
+   "image": "I67",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "5b40c1110d306a7d33fc7a0a649ac2124ef3194a8f84e6f4b5455ca23aec3cef",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S117",
+   "image": "I68",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "fafc7706f6def4a6b1740ab59933a0cd830ad502b9ba9ede26c028aa00d3cf3a",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S118",
+   "image": "I68",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "f27d806dbcf5e54eada678c64b96f246cf0ef0f771f5f73852a3542805f14511",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S119",
+   "image": "I93",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "425eaa32086b64136da39ffa06d49aaae8b8bd9f9771785a004f1e213a368f31",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S120",
+   "image": "I69",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "جواب المسلمين",
+   "clip_sha256": "c6e6e0e09ff5008be0a6378d60b739695b217e8cfc64ba1c93d916a95c5411bc",
+   "generation_id": "grok-job:babilyun/S120@c6e6e0e09ff5008b"
+  },
+  {
+   "id": "S121",
+   "image": "I69",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "جواب المسلمين",
+   "clip_sha256": "07e26dcb84f6858bed09639ebfccca35eb34b395fc35c0715882351bbdf1f6c1",
+   "generation_id": "grok-job:babilyun/S121@07e26dcb84f6858b"
+  },
+  {
+   "id": "S122",
+   "image": "I70",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "31ff53237a0ef4195385b03be2e645c0cbc6671cb83e7a9f026b80f87f125010",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S123",
+   "image": "I71",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "fb2d548a50284146aeae62524e5e5bc3399033fd642b54c53d868260a9471e92",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S124",
+   "image": "I88",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "e8e592e89656b3e2fbe67b2bcd50ce5416ce43e4f23e03fe3fc670d01bb1a25e",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S125",
+   "image": "M11",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S126",
+   "image": "I72",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S127",
+   "image": "I73",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "cec14049d46a891b1eee622cc22806abcc832a98e171ce9f1581f1b881722cd9",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S128",
+   "image": "I74",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "grok",
+   "why": "فزع القائد",
+   "clip_sha256": "b95bf04b0dd95e867528267613c79c0be3c23118af34bb5480245db75551af7d",
+   "generation_id": "grok-job:babilyun/S128@b95bf04b0dd95e86"
+  },
+  {
+   "id": "S129",
+   "image": "I75",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "9860bb09f9e22d739ba8c90133bf47583166aba3739848e2e24e72975d0fad2b",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S130",
+   "image": "I75",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "86c54819133542e06fc55810dd9a4899426a0deb63239533c1fdefa6acbb416b",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S131",
+   "image": "I76",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "b65b65320153c22047d123f12d4e05f698f51d309e1cfbe4d6a1fa11a70bdbf0",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S132",
+   "image": "I76",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "d2f482324da54b06afb8123d321d0f435d0833d23ba81015e957dbccc5a3fe05",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S133",
+   "image": "I77",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "e701480dbbce5504698b451546574e228e3045392dd5ae813f02881cf3c50445",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S134",
+   "image": "I77",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "3fcc330de34858a2608aa0863bbace2ecbcbe9e275edd4f6293ccfb6f7f8fae6",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S135",
+   "image": "I78",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "27897e8a9b055098602267388aee55db4d1a8cb42009b176577b939a607e62a5",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S136",
+   "image": "M08",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S137",
+   "image": "I79",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "64deaa485bb0b225b47de6cbf106233de51dc49b9cd1b2b008f2c8726a08a8d5",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S138",
+   "image": "I80",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "7d7b87e06968a6a6501959b29d53fbcbdcf33c3c7e06c4fd7a0282975a01f318",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S139",
+   "image": "I80",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "6ec70c63738c8f2d79215d0fb217b1025f079de0cc9f5a3c132ffce80e0e3d5b",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S140",
+   "image": "I90",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S141",
+   "image": "I91",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "077ce825633a87cdec5c490c08fa32b3d997511e1780508883eb4f4b2643ce23",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  },
+  {
+   "id": "S142",
+   "image": "C01",
+   "kind_now": "compare",
+   "class": "card",
+   "engine": null
+  },
+  {
+   "id": "S143",
+   "image": "M09",
+   "kind_now": "map",
+   "class": "map",
+   "engine": null
+  },
+  {
+   "id": "S144",
+   "image": "I81",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S145",
+   "image": "I81",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S146",
+   "image": "I82",
+   "kind_now": "kb3d",
+   "class": "camera_ambient",
+   "engine": "kb3d",
+   "review": "الوكيل 2026-12-28: الصورة بالحجم الكامل، وحركة كاميرا وعمق وحدها"
+  },
+  {
+   "id": "S147",
+   "image": "I83",
+   "kind_now": "live",
+   "class": "body",
+   "engine": "hybrid",
+   "clip_sha256": "d4a005be2a7daa4ea27c55e493e621a54b916775c2368b6ce1410a6535e89574",
+   "review": "الوكيل 2026-12-28: تحريك هجين بأمر المالك؛ إطارات المقطع كله بالعين، لا وجه مسلم ولا تشوّه ولا عنصر جديد"
+  }
+ ]
+}

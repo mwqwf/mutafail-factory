@@ -60,7 +60,7 @@ def depth_maps(proj):
         return
     t0 = time.time()
     pipe = pipeline("depth-estimation",
-                    model="depth-anything/Depth-Anything-V2-Small-hf", device=-1)
+                    model=os.environ.get("KB3D_DEPTH_MODEL") or "depth-anything/Depth-Anything-V2-Small-hf", device=-1)   # مجلد محلي حين تمنع الشبكة مصدره
     print(f"النموذج جاهز خلال {time.time()-t0:.0f} ث", flush=True)
     for i, f in enumerate(todo, 1):
         t = time.time()

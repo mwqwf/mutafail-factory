@@ -81,14 +81,11 @@ def hybrid_motion_allowed(meta, approval, report, media_name):
             and "https://youtu.be/" + film in reels[0].get("description", "")
             and not any(meta.get(k) or reels[0].get(k) for k in ("publicNow", "publishAt")))
 
-# ⭐ قاعدة لكل لقطة (اختيار المالك 2026-12-21، بعد دراسة مدار): تحلّ محلّ أرضية «75٪ مدفوع» الثابتة.
-# كل لقطة مجانية تحمل صنفها `class`، فتذهب إلى أرخص أداة تجتاز مراجعة العين:
-#   camera_ambient (كاميرا وأجواء: دخان، لهب، غبار، رايات) وlight_life (أشخاص أو خيل بحركة خفيفة)
-#     ⇐ مسموحة مجاناً (مدار) بشرط مراجعة عين مسمّاة `review`، وبعد تجربة مقارنة ناجحة مسجّلة في التقرير
-#     `free_motion_trial` = {"status": "passed", "ref": ...}.
-#   card وmap ⇐ مجانية دائماً (بطاقات النص والخرائط).
-#   body (حركة أجسام حقيقية: عدو، اقتحام، زحف) ⇐ مدفوعة دائماً، ولا تُقبل مجانية بحال.
-# سجلّ بلا أي `class` في لقطاته المجانية (الأفلام السابقة) يبقى على القاعدة القديمة 75٪.
+# ⭐ التحريك المفيد وحده (أمر المالك 2026-12-29: «كل ماقل تكلفته كان احسن حتى لو عدلنا قاعدة وحراس ال 75/100 اريد التحريك
+# المفيد لنا فقط لا المتكلف»): لا نسبة مدفوعة مطلوبة. 100٪ من الزمن متحرك، ولكل لقطة أرخص أداة تؤدي معناها:
+#   paid ⇐ فعل ينطقه الراوي ويفعله جسد أو وجه ولا تؤديه الأداة المجانية؛ يُكتب في `why`.
+#   camera_ambient وlight_life وbody (free) ⇐ بمراجعة عين مسمّاة `review`؛ والأوليان بعد تجربة `free_motion_trial` ناجحة.
+#   card وmap ⇐ مجانية دائماً.
 FREE_CLASSES = ("camera_ambient", "light_life", "card", "map")
 TRIAL_CLASSES = ("camera_ambient", "light_life")
 
@@ -102,12 +99,17 @@ def check_motion(frames, motion, allow_hybrid=False, trial=None):
             raise ValueError("فجوة أو تداخل في سجل الحركة")
         if shot["kind"] == "paid" and str(shot.get("generation_id") or "").strip():
             paid += stop - end
+            if per_shot and not str(shot.get("why") or "").strip():
+                raise ValueError("لقطة مدفوعة بلا سبب مكتوب (why): الفعل الذي ينطقه الراوي ويفعله جسد أو وجه")
         elif shot["kind"] != "free":
             raise ValueError("نوع الحركة أو مرجع التوليد المدفوع غير صالح")
         elif per_shot and not allow_hybrid:
             c = shot.get("class")
             if c == "body":
-                raise ValueError("لقطة حركة أجسام حقيقية مجانية: تبقى لجروك المدفوع")
+                if not str(shot.get("review") or "").strip():
+                    raise ValueError("لقطة أجسام مجانية بلا مراجعة عين مسمّاة")
+                end = stop
+                continue
             if c not in FREE_CLASSES:
                 raise ValueError("لقطة مجانية بلا صنف صالح (%s)" % c)
             if c in TRIAL_CLASSES:
@@ -118,8 +120,8 @@ def check_motion(frames, motion, allow_hybrid=False, trial=None):
         end = stop
     if end != frames:
         raise ValueError("تغطية الحركة أقل من 100%")
-    if not allow_hybrid and not per_shot and paid * 4 < frames * 3:
-        raise ValueError("تغطية الحركة أقل من 100% أو المدفوع أقل من 75%")
+    if not allow_hybrid and not per_shot and paid * 4 < frames * 3:      # لا أرضية للمدفوع، لكن المجاني يُصنَّف ويُراجَع بالعين
+        raise ValueError("لقطات مجانية بلا صنف (class) ولا مراجعة عين")
 
 FILM_SIZE = (3840, 2160)
 

@@ -1,0 +1,15 @@
+{
+  "worker": "Claude-babilyun",
+  "revision": "e7822535e8b6d6d7fa1e876b70a1945e080e035ad794f3c16d17ef5e957cf208",
+  "questions": [
+    "deviation_first",
+    "film_size",
+    "sources_where",
+    "preprod",
+    "studio_when",
+    "fp1",
+    "fp2",
+    "fp3"
+  ],
+  "at": "2026-12-29T13:12:04+00:00"
+}

@@ -16,7 +16,7 @@ import os
 from pathlib import Path
 
 LOGO = (1644, 136, 120)      # موضع الشعار في إطار 1920×1080: داخل قناع يوتيوب الرسمي للتلفاز (كان أعلاه فخرج منه)
-TEMPO = 1.05
+TEMPO = 1.05                 # يضبطه run من voice_tempo
 
 
 def spans(shots: list, durs: dict, gap: float) -> dict:
@@ -133,6 +133,9 @@ def run(proj, shots, blocks, durs, gap, bt, have, cue_times, hf: float) -> tuple
     import fp_cards
     import kinetic
     import media4k_guard
+    global TEMPO
+    import voice_tempo
+    TEMPO = voice_tempo.of(proj)
     root = Path(proj)
     errs = fp_cards.attach(str(proj), shots, blocks)
     sp_ = spans(shots, durs, gap)

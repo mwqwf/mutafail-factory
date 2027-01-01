@@ -1,0 +1,39 @@
+{
+ "inspector": "الوكيل (معاينة بالعين بالحجم الكامل وبعرض 160 بكسل)",
+ "inspected_at": "2026-12-28",
+ "items": [
+  {
+   "file": "thumb-a.jpg",
+   "hook": "رجل بعباءة من ظهره يخرج من الباب، وفوقه جندي رومي يدفع صخرة ضخمة إلى الحافة وقد بدأ الفتات يسقط",
+   "notes": "«انظر فوقك» قُرئ حرفًا حرفًا وبعرض 160؛ الوجه الظاهر للجندي الرومي وحده غاضبًا؛ لا دم ولا امرأة ولا صليب",
+   "passed": true,
+   "readable_at_160": true,
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  },
+  {
+   "file": "thumb-b.jpg",
+   "hook": "رجل بعمامة صفراء من ظهره على آخر درجات السلم وسيفه في يده، وحارس يطل عليه بمشعله مذعورًا",
+   "notes": "«درجة واحدة» قُرئ حرفًا حرفًا وبعرض 160؛ المتسلق من ظهره بلا وجه؛ الوجه الظاهر للحارس الرومي",
+   "passed": true,
+   "readable_at_160": true,
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  },
+  {
+   "file": "thumb-c.jpg",
+   "hook": "ضابط رومي يلتفت مذعورًا إلى خيل تنحدر من الجبل خلفه",
+   "notes": "«الخطر خلفهم» قُرئ حرفًا حرفًا وبعرض 160؛ الفرسان نقاط بعيدة تصغر عند 160 لكن الالتفات والذعر يُفهمان؛ الوجه الظاهر رومي",
+   "passed": true,
+   "readable_at_160": true,
+   "prohibitions_ok": true,
+   "no_logo": true,
+   "shows_opponent_face": true,
+   "opponent_face_not_dignified_muslim": true
+  }
+ ]
+}
