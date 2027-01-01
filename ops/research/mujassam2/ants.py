@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """لقطات h03: نملة سليمان عليه السلام. لا يظهر أحد من الجيش ولا راكب: سيقان خيل وغبار ورايات بلا كتابة وطير.
-ولا يظهر النبي بحال: خيمة خالية ونور. وحدة الطول هنا طول النملة تقريباً."""
+ولا يظهر النبي بحال: خيمة خالية بضوء نهار عادي، بلا شعاع يرمز إليه. وحدة الطول هنا طول النملة تقريباً."""
 from common import *  # noqa: F403
 
 
@@ -43,10 +43,10 @@ def hoof_leg(k=1.0, seed=0, color=((.34, .19, .10), (.20, .11, .06))):
     """ساق حصان ضخمة: حافر وشعر رسغ ووظيف وركبة. أصلها أسفل الحافر."""
     g = empty("hoofleg"); g.scale = (k,) * 3; sk = mat("horse%d" % (seed % 2), *color, .75, 0, .8, .25)
     obj(K._M("hoof", lambda: lathe([(.01, 0), (2.0, 0), (2.05, .25), (1.85, 1.1), (1.55, 1.9), (1.3, 2.15)], 26, "hoof")), mat("hoofm", (.13, .105, .09), (.07, .055, .05), .45, 0, 1.0, .3, (1, 1, 5)), (0, .2, 0), (-.12, 0, 0), (1, 1.12, 1), g)
-    obj(tube([(0, .1, 1.8), (0, -.35, 3.4), (0, -.25, 5.0), (0, 0, 9), (0, .15, 12.5), (0, .2, 14.5), (0, 0, 17), (0, -.3, 24), (0, -.6, 34)], [1.35, 1.10, 1.25, .92, 1.0, 1.45, 1.35, 2.1, 3.3], 18, "hleg"), sk, parent=g)
+    obj(tube([(0, .1, 1.8), (0, -.35, 3.4), (0, -.25, 5.0), (0, 0, 9), (0, .15, 12.5), (0, .2, 14.5), (0, 0, 17), (0, -.3, 24), (0, -.6, 34)], [1.40, 1.12, 1.30, .95, 1.0, 1.40, 1.35, 2.1, 3.3], 22, "hleg"), sk, parent=g)
     r = random.Random(seed); v, f = [], []
-    for i in range(150):       # شعر الرسغ
-        a = r.uniform(0, TAU); q = 1.28; p = Vector((q * math.cos(a), q * math.sin(a) - .1, r.uniform(2.0, 3.9))); d = Vector((math.cos(a) * .55, math.sin(a) * .55 - .25, -r.uniform(1.1, 1.9))); w = Vector((-math.sin(a), math.cos(a), 0)) * .11; b = len(v); v += [p - w, p + w, p + d * .6 + w * .7, p + d]; f += [(b, b + 1, b + 2, b + 3)]
+    for i in range(170):       # شعر الرسغ
+        a = r.uniform(0, TAU); q = 1.28; p = Vector((q * math.cos(a), q * math.sin(a) - .1, r.uniform(2.1, 3.3))); d = Vector((math.cos(a) * .55, math.sin(a) * .55 - .25, -r.uniform(.6, 1.2))); w = Vector((-math.sin(a), math.cos(a), 0)) * .11; b = len(v); v += [p - w, p + w, p + d * .6 + w * .7, p + d]; f += [(b, b + 1, b + 2, b + 3)]
     obj(mesh_from(v, f, "fet"), mat("fet", (.12, .07, .04), (.06, .035, .02), .9), parent=g); return g
 
 
@@ -133,7 +133,7 @@ def h03c(D):
 
 @shot
 def h03d(D):
-    sky((.12, .34, .68), (1.0, .78, .52), power=.95); fog((.92, .74, .52), .0035); light("SUN", (0, 0, 60), 5, (1, .84, .60), .012, (R(56), 0, R(-50)))
+    sky((.12, .34, .68), (1.0, .78, .52), power=.95); fog((.80, .78, .68), .0018); light("SUN", (0, 0, 60), 5, (1, .84, .60), .012, (R(56), 0, R(-50)))
     hf = lambda x, y: np.clip((np.abs(x - 7 * np.sin(y * .04)) - 15) / 26, 0, 1) ** .7 * 34 * (.35 + fbm(x, y, 4, 5, .03, True)) + 1.0 * (fbm(x, y, 3, 4, .08) - .5)  # noqa: E731
     terrain(hf, (-110, 110), (-70, 170), (190, 200), mat("valley", (.60, .44, .22), (.36, .38, .15), 1, 0, .05, .6, detail=12), True); r = random.Random(4)
     for i in range(46):
@@ -186,7 +186,7 @@ def h03g(D):
     valley(dens=.006); _, D1 = anthill((0, 11, 0), 1.25, 2, ((0, -1, .8), (-.75, -1, 1.5), (.8, -1, 1.3))); anthill((-11, 17, 0), 1.0, 3); anthill((11, 19, 0), 1.1, 4); A = [[ant(.72, grain=(i + j) % 3 == 0) for i in range(8)] for j in range(3)]; s0 = [Vector((-4.5, -7, 0)), Vector((-9.5, 1, 0)), Vector((9, 0, 0))]; eD = [D1[0], D1[1], D1[2]]; h, w, _ = ant(1.25); obj(ball(1, 22, "rockb"), stone(), (1.7, -.6, .05), (.1, .2, 0), (1.0, 1.2, .55)); wv = rings(7, (1, .76, .34), thick=.02)
     hp = lambda x, y: max(0, (1 - math.hypot(x, y - 11) / 6.3)) * 4.4  # noqa: E731
     def up(t, u):
-        k = smooth(u, .03, .12); h.location = (1.7, -.6, .55); h.rotation_euler = (.2, 0, R(20) + .5 * math.sin(t * 1.1)); w(t, 0, .45 + .10 * math.sin(t * 8), 2.0, .2 * math.sin(t * 2)); wv(t, (1.5, 0, 1.35), (0, 0, 1), 9, .42, k, .3)
+        k = smooth(u, .03, .12); h.location = (1.7, -.6, .55); h.rotation_euler = (.2, 0, R(20) + .5 * math.sin(t * 1.1)); w(t, 0, .45 + .10 * math.sin(t * 8), 2.0, .2 * math.sin(t * 2)); wv(t, (1.5, 0, 1.35), (0, 0, 1), 6.2, .42, k, .9)
         for j, L in enumerate(A):
             a, b = s0[j], eD[j]; d = b - a; n = d.length
             for i, (g, q, _) in enumerate(L):
@@ -256,7 +256,7 @@ def h03k(D):
             obj(ball(1, 20, "cush"), mat("cu%d" % (x > 0), *(((.14, .34, .30), (.08, .22, .2)) if x > 0 else ((.86, .58, .22), (.66, .4, .14))), .9, 0, 3, .2), (x, y, .55), scale=(1.1, 1.4, .55))
     for x in (-3.2, 3.2):
         obj(tube([(x, 9.5, 0), (x, 9.5, 7.0)], .14, 10), wood())
-    lp = [obj(ball(.32, 14, "lan"), glow("lan", (1, .55, .18), 4), (x, 5, 5.4)) for x in (-2.8, 2.8)]; [obj(tube([(x, 5, 5.7), (x, 5, 8.0)], .03, 5), iron()) for x in (-2.8, 2.8)]; light("POINT", (0, 4, 5), 260, (1, .58, .24), .6); light("AREA", (0, 10.5, 4), 900, (1, .78, .48), 5, target=(0, -2, 0)); sh = shaft((0, 13, 7), (0, -2, .3), 1.6, 4.0, (1, .80, .46), .8, .13); du = Swarm(80, "spark", lambda r: (r.uniform(-3, 3), r.uniform(-2, 10), r.uniform(.3, 6)), 6, .022, .1, .2, 9); anthill((-2.2, 24, 0), .7, 2); anthill((3.5, 29, 0), .9, 3); bi = bird_flock(6, 2, .5)
+    lp = [obj(ball(.32, 14, "lan"), glow("lan", (1, .55, .18), 4), (x, 5, 5.4)) for x in (-2.8, 2.8)]; [obj(tube([(x, 5, 5.7), (x, 5, 8.0)], .03, 5), iron()) for x in (-2.8, 2.8)]; light("POINT", (0, 4, 5), 260, (1, .58, .24), .6); light("AREA", (0, 10.5, 4), 900, (1, .78, .48), 5, target=(0, -2, 0)); du = Swarm(80, "spark", lambda r: (r.uniform(-3, 3), r.uniform(-2, 10), r.uniform(.3, 6)), 6, .022, .1, .2, 9); anthill((-2.2, 24, 0), .7, 2); anthill((3.5, 29, 0), .9, 3); bi = bird_flock(6, 2, .5)
     def up(t, u):
         du.update(t); bi(t, lambda i, t: ((-9 + 2.4 * t + 1.3 * i, 42, 9 + i % 3), (1, 0, 0)))
         for i, o in enumerate(lp):

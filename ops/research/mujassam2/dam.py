@@ -11,7 +11,7 @@ def mountains(seed=3, back=True):
         edge = GAP - 3 + 7 * (fbm(x, y, seed + 4, 3, .05) - .5)
         c = np.clip((np.abs(x) - edge) / 26, 0, 1)
         h = (c ** .55) * (78 + 52 * (n - .45)) + (n2 - .5) * 9 * c
-        return h * np.clip(1.25 - np.abs(y) / 190, .35, 1) + .5 * (n2 - .5) * (1 - c)
+        return h * np.clip(1.25 - np.abs(y) / 190, .35, 1) + (.5 * (n2 - .5) - 1.3) * (1 - c)
     return terrain(f, (-130, 130), (-120, 130), (170, 150))
 
 
@@ -201,7 +201,7 @@ def h01e(D):
 def h01f(D):
     sky((.015, .025, .07), (.30, .09, .04), power=.7, stars=.8); fog((.22, .07, .035), .004)
     light("SUN", (0, 0, 50), 1.4, (.55, .66, 1), .03, (R(50), 0, R(-9)))
-    mountains(); blocks_of(); heat("damiron", .55)
+    mountains(); blocks_of(); heat("damiron", .22)
     ground(mat("dark", (.15, .12, .11), (.07, .06, .055), 1, 0, .4, .8), 300, 90, .4)
     m = molten(); r = random.Random(6); S = []
     for i in range(9):      # ستائر نحاس تنحدر على وجه السد
@@ -227,7 +227,7 @@ def h01f(D):
         for i, l in enumerate(ls):
             l.location.z = TOP - min(TOP - 8, TOP * z * (.5 + .2 * i)); l.data.energy = 32000 * z * (1 + .1 * wob(t, i, 6))
         p = smooth(u, .55, 1); pool.scale = (max(.01, 1.5 * p),) * 2 + (1,)
-        heat("damiron", .55 + .7 * smooth(u, .2, .8)); em.update(t); sm.update(t, smooth(u, .5, .8))
+        heat("damiron", .22 + .45 * smooth(u, .3, .9)); em.update(t); sm.update(t, smooth(u, .5, .8))
         c = smooth(u, .05, .95)
         look((lerp(7, -7, c), lerp(-34, -58, c), lerp(48, 9, c)), (0, 0, lerp(54, 24, c)), 24, .02, shake=.06, t=t)
     return up
@@ -377,7 +377,7 @@ def h01m(D):
     night(.5, .004, 1.0); mountains(); dam()
     ground(mat("dark", (.12, .10, .10), (.06, .05, .05), 1, 0, .4, .8), 300, 90, .5)
     g, l, s = breach((2.0, 22.5), .85); r = random.Random(11); C = []
-    gm = glow("crack", (1, .26, .04), 5)
+    gm = glow("crack", (1, .46, .07), 4)
     for i in range(11):        # شقوق تنتشر من الثغرة على وجه السد
         a = TAU * i / 11 + r.uniform(-.2, .2); p = Vector((2.0, -3.85, 22.5)); pts = [p.copy()]
         for k in range(r.randint(9, 13)):

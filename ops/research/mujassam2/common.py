@@ -28,6 +28,22 @@ def stone(): return mat("stone", (.62, .50, .36), (.36, .28, .20), .95, 0, 2.2, 
 def rock(): return mat("rock", (.17, .15, .16), (.07, .065, .075), .95, 0, .12, .8)
 
 
+def tube(points, r=.05, n=8, name="tube"):
+    """أنبوب لا يلتوي عند المنعطفات: إطاره يُنقل مع الاتجاه بدل أن يُحسب من جديد (أنبوب العدة ينقبض عند انقلاب الاتجاه)."""
+    P = [Vector(p) for p in points]; v, f, side = [], [], None
+    for k, p in enumerate(P):
+        d = (P[min(k + 1, len(P) - 1)] - P[max(k - 1, 0)]).normalized()
+        if side is None:
+            side = d.cross(Vector((1, 0, 0)) if abs(d.x) < .8 else Vector((0, 1, 0))).normalized()
+        side = (side - d * side.dot(d)).normalized(); up = d.cross(side); rr = r[k] if isinstance(r, (list, tuple)) else r
+        v += [p + rr * (side * math.cos(TAU * i / n) + up * math.sin(TAU * i / n)) for i in range(n)]
+    for k in range(len(P) - 1):
+        for i in range(n):
+            j = (i + 1) % n; f.append((k * n + i, k * n + j, (k + 1) * n + j, (k + 1) * n + i))
+    f += [tuple(range(n))[::-1], tuple(range((len(P) - 1) * n, len(P) * n))]
+    return mesh_from(v, f, name, True)
+
+
 def fbm(x, y, seed=0, octaves=5, freq=.05, ridged=False):
     """ضجيج كسوري على مصفوفات numpy بين 0 و1 تقريباً."""
     rs = np.random.RandomState(seed)
@@ -83,8 +99,8 @@ def molten(name="molten", scale=(1.2, 1.2, .22), power=1.9):
     mp.name = "flow"; mp.inputs["Scale"].default_value = scale
     nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value, nz.inputs["Distortion"].default_value = 1.4, 3, .8
     e = rp.color_ramp.elements
-    e[0].position, e[0].color = .34, (.30, .012, .0, 1); e[1].position, e[1].color = .78, (1, .52, .07, 1)
-    k = e.new(.54); k.color = (.95, .11, .004, 1)
+    e[0].position, e[0].color = .34, (.55, .06, .0, 1); e[1].position, e[1].color = .74, (1, .74, .16, 1)
+    k = e.new(.54); k.color = (1, .33, .012, 1)
     em.name = "E"; em.inputs[1].default_value = power
     l.new(tc.outputs["Object"], mp.inputs[0]); l.new(mp.outputs[0], nz.inputs["Vector"]); l.new(nz.outputs["Fac"], rp.inputs[0])
     l.new(rp.outputs[0], em.inputs[0]); l.new(em.outputs[0], o.inputs[0])
