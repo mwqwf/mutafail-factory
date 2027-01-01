@@ -133,7 +133,7 @@ def h03c(D):
 
 @shot
 def h03d(D):
-    sky((.12, .34, .68), (1.0, .78, .52), power=.95); fog((.80, .78, .68), .0018); light("SUN", (0, 0, 60), 5, (1, .84, .60), .012, (R(56), 0, R(-50)))
+    sky((.12, .34, .68), (1.0, .78, .52), power=.95); fog((.80, .78, .68), .0018); light("SUN", (0, 0, 60), 5, (1, .84, .60), .012, (R(46), 0, R(-16)))
     hf = lambda x, y: np.clip((np.abs(x - 7 * np.sin(y * .04)) - 15) / 26, 0, 1) ** .7 * 34 * (.35 + fbm(x, y, 4, 5, .03, True)) + 1.0 * (fbm(x, y, 3, 4, .08) - .5)  # noqa: E731
     terrain(hf, (-110, 110), (-70, 170), (190, 200), mat("valley", (.60, .44, .22), (.36, .38, .15), 1, 0, .05, .6, detail=12), True); r = random.Random(4)
     for i in range(46):
@@ -143,7 +143,7 @@ def h03d(D):
         y = r.uniform(-60, 120); x = 7 * math.sin(y * .04) + r.choice((-1, 1)) * r.uniform(15, 27); q = r.uniform(.6, 1.6); obj(tv, leaf, (x, y, float(hf(np.array([x]), np.array([y]))[0]) + q * .6), scale=(q, q, q * 1.3))
     du = bigdust(80, ((-13, 13), (-6, 50), (0, 3)), 5.2, 3, rise=1.1, life=4); B = [banner(9, 2.4, 4.2, c, i) for i, c in enumerate(((.10, .34, .26), (.62, .13, .08), (.86, .62, .20), (.14, .24, .50)) * 4)]; p = [(r.uniform(-9, 9), r.uniform(-7, 22)) for _ in B]; bi = bird_flock(16, 5, .8)
     def up(t, u):
-        y = lerp(84, 44, u); du.update(t, 1, (7 * math.sin(y * .04), y, 0))
+        y = lerp(58, 14, u); du.update(t, 1, (7 * math.sin(y * .04), y, 0))
         for (g, f), (a, b) in zip(B, p):
             g.location = (7 * math.sin((y + b) * .04) + a, y + b - 4, .3); f(t)
         bi(t, lambda i, t: ((-14 + 2 * i, y - 8 + 3 * (i % 4), 22 + 1.5 * (i % 3)), (0, -1, -.05))); c = smooth(u); look((lerp(-13, -3, c), lerp(-62, -50, c), lerp(40, 27, c)), (2, lerp(10, 20, c), 2), 24, t=t)
@@ -154,7 +154,7 @@ def h03d(D):
 def h03e(D):
     valley(dens=.008); anthill((-3.4, 7, 0), .62, 2, ((.4, -1, 1.0),)); anthill((4.6, 9.5, 0), .70, 3, ((-.4, -1, .9),)); anthill((.6, 14, 0), .8, 4); h = hoof_leg(1.05, 1); T = D * .62; A = [ant(.55) for _ in range(9)]; r = random.Random(3); ps = [(r.uniform(-3.4, 3.4), r.uniform(-.5, 3.0), r.uniform(-2, 2)) for _ in A]
     ch = Swarm(70, "chunk", lambda r: (r.uniform(-2.4, 2.4), 4.6 + r.uniform(-2, 1), .1), 1.7, .22, 0, 0, 5, gravity=12, start=T, once=True, vel=lambda r: (r.uniform(-6, 6), r.uniform(-7, 2), r.uniform(3, 9)), color=mat("soil")); du = Swarm(44, "smoke", lambda r: (r.uniform(-2, 2), 4.6 + r.uniform(-2, 2), .3), 2.4, 1.5, 0, 0, 6, start=T, once=True, color=(.86, .66, .42), vel=lambda r: (r.uniform(-5, 5), r.uniform(-4, 3), r.uniform(.3, 1.6)))
-    jp = [(obj(K._M("jp", lambda: boxes([((0, 0, 0), (1, .8, .7))], .15, "jp")), stone(), scale=r.uniform(.08, .2)), r.uniform(-3, 3), r.uniform(-1.5, 2), r.random() * 3) for _ in range(40)]
+    jp = [(obj(K._M("jp", lambda: boxes([((0, 0, 0), (1, .8, .7))], .15, "jp")), mat("jpm", (.55, .36, .18), (.38, .23, .11), 1, 0, 2, .6), scale=r.uniform(.08, .2)), r.uniform(-3, 3), r.uniform(-1.5, 2), r.random() * 3) for _ in range(40)]
     def up(t, u):
         e = t - T; k = smooth(t, 0, T); z = lerp(11.5, .0, (t / T) ** 2.4) if e < 0 else 0; h.location = (0, 5 - .6 * (1 - k), z); h.rotation_euler = (.28 * (1 - k), 0, 0); ch.update(t); du.update(t)
         for (g, w, _), (x, y, a) in zip(A, ps):
@@ -183,17 +183,17 @@ def h03f(D):
 
 @shot
 def h03g(D):
-    valley(dens=.006); _, D1 = anthill((0, 11, 0), 1.25, 2, ((0, -1, .8), (-.75, -1, 1.5), (.8, -1, 1.3))); anthill((-11, 17, 0), 1.0, 3); anthill((11, 19, 0), 1.1, 4); A = [[ant(.72, grain=(i + j) % 3 == 0) for i in range(8)] for j in range(3)]; s0 = [Vector((-4.5, -7, 0)), Vector((-9.5, 1, 0)), Vector((9, 0, 0))]; eD = [D1[0], D1[1], D1[2]]; h, w, _ = ant(1.25); obj(ball(1, 22, "rockb"), stone(), (1.7, -.6, .05), (.1, .2, 0), (1.0, 1.2, .55)); wv = rings(7, (1, .76, .34), thick=.02)
+    valley(dens=.006); _, D1 = anthill((0, 11, 0), 1.25, 2, ((0, -1, .8), (-.75, -1, 1.5), (.8, -1, 1.3))); anthill((-11, 17, 0), 1.0, 3); anthill((11, 19, 0), 1.1, 4); A = [[ant(.72, grain=(i + j) % 3 == 0) for i in range(8)] for j in range(3)]; s0 = [Vector((-4.5, -7, 0)), Vector((-9.5, 1, 0)), Vector((9, 0, 0))]; eD = [D1[0], D1[1], D1[2]]; h, w, _ = ant(1.25); obj(ball(1, 22, "rockb"), stone(), (1.7, -.6, .05), (.1, .2, 0), (1.0, 1.2, .55)); wv = rings(6, (1, .76, .34), thick=.009)
     hp = lambda x, y: max(0, (1 - math.hypot(x, y - 11) / 6.3)) * 4.4  # noqa: E731
     def up(t, u):
-        k = smooth(u, .03, .12); h.location = (1.7, -.6, .55); h.rotation_euler = (.2, 0, R(20) + .5 * math.sin(t * 1.1)); w(t, 0, .45 + .10 * math.sin(t * 8), 2.0, .2 * math.sin(t * 2)); wv(t, (1.5, 0, 1.35), (0, 0, 1), 6.2, .42, k, .9)
+        k = smooth(u, .03, .12); h.location = (1.7, -.6, .55); h.rotation_euler = (.2, 0, R(20) + .5 * math.sin(t * 1.1)); w(t, 0, .45 + .10 * math.sin(t * 8), 2.0, .2 * math.sin(t * 2)); wv(t, (1.6, -.3, .45), (0, 0, 1), 7.5, .42, k, .1)
         for j, L in enumerate(A):
             a, b = s0[j], eD[j]; d = b - a; n = d.length
             for i, (g, q, _) in enumerate(L):
                 s = (t * 2.4 * (1 if u > .1 else .6) + (7 - i) * 1.35 - 2) / n; g.hide_render = not 0 <= s < .985; p = a.lerp(b, clamp(s)); z = hp(p.x, p.y); g.location = (p.x, p.y, z + .02); sl = min(.75, max(0, hp(p.x + d.x / n * .5, p.y + d.y / n * .5) - z) * 1.7); g.rotation_euler = (sl, 0, math.atan2(-d.x, d.y)); q(t, 1.5, 0, 1.2, 0, i + j)
                 for o in g.children_recursive:
                     o.hide_render = g.hide_render
-        c = smooth(u); look((lerp(4.0, -2.2, c), lerp(-5.2, -8.5, c), lerp(2.0, 5.2, c)), (lerp(.6, 0, c), lerp(3, 7, c), lerp(1.4, 1.5, c)), 23, t=t)
+        c = smooth(u); look((lerp(3.6, -1.2, c), lerp(-5.6, -7.6, c), lerp(3.2, 5.4, c)), (lerp(1.1, .7, c), lerp(2.5, 5.0, c), lerp(1.2, 1.1, c)), 23, t=t)
     return up
 
 
