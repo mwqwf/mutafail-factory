@@ -65,6 +65,11 @@ def main(work, only):
     blocks = {b["id"]: b for b in load("blocks.json")}
     for d in ("clips", "images"):
         (work / d).mkdir(exist_ok=True)
+    if "--silent" in only:                       # معاينة قبل الصوت: كل لقطة بمدتها المقدّرة
+        for shot, d in load("seconds.json").items():
+            if only == {"--silent"} or shot in only:
+                clip(work, shot, round(d * FPS))
+        return
     for r in load("reels.json"):
         if (work / "audio" / (r["blocks"][0] + ".wav")).exists():
             for shot, s, e in M.timeline(r, blocks, work)[0]["spans"]:

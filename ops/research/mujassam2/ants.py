@@ -256,7 +256,7 @@ def h03k(D):
             obj(ball(1, 20, "cush"), mat("cu%d" % (x > 0), *(((.14, .34, .30), (.08, .22, .2)) if x > 0 else ((.86, .58, .22), (.66, .4, .14))), .9, 0, 3, .2), (x, y, .55), scale=(1.1, 1.4, .55))
     for x in (-3.2, 3.2):
         obj(tube([(x, 9.5, 0), (x, 9.5, 7.0)], .14, 10), wood())
-    lp = [obj(ball(.32, 14, "lan"), glow("lan", (1, .55, .18), 4), (x, 5, 5.4)) for x in (-2.8, 2.8)]; [obj(tube([(x, 5, 5.7), (x, 5, 8.0)], .03, 5), iron()) for x in (-2.8, 2.8)]; light("POINT", (0, 4, 5), 260, (1, .58, .24), .6); light("AREA", (0, 10.5, 4), 900, (1, .78, .48), 5, target=(0, -2, 0)); du = Swarm(80, "spark", lambda r: (r.uniform(-3, 3), r.uniform(-2, 10), r.uniform(.3, 6)), 6, .022, .1, .2, 9); anthill((-2.2, 24, 0), .7, 2); anthill((3.5, 29, 0), .9, 3); bi = bird_flock(6, 2, .5)
+    lp = [obj(ball(.32, 14, "lan"), glow("lan", (1, .55, .18), 4), (x, 5, 5.4)) for x in (-2.8, 2.8)]; [obj(tube([(x, 5, 5.7), (x, 5, 8.0)], .03, 5), iron()) for x in (-2.8, 2.8)]; light("POINT", (0, 4, 5), 260, (1, .58, .24), .6); light("AREA", (0, 10.5, 4), 900, (1, .78, .48), 5, target=(0, -2, 0)); du = Swarm(80, "spark", lambda r: (r.uniform(-3, 3), r.uniform(5, 10), r.uniform(.3, 6)), 6, .018, .1, .2, 9); anthill((-2.2, 24, 0), .7, 2); anthill((3.5, 29, 0), .9, 3); bi = bird_flock(6, 2, .5)
     def up(t, u):
         du.update(t); bi(t, lambda i, t: ((-9 + 2.4 * t + 1.3 * i, 42, 9 + i % 3), (1, 0, 0)))
         for i, o in enumerate(lp):

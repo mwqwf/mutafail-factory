@@ -17,6 +17,7 @@
 `WORK` مجلد مؤقت، والصوت في مستودع الوسائط (`mujassam2/voice`).
 1. `build.py` النصوص والحراس.
 2. `render_all.py WORK [مهلة بالثواني]`: اللقطات الأربعون من `dam.py` و`wings.py` و`ants.py` بأربع عمليات، ويُستأنف من حيث وقف. مدده من `seconds.json` (مقدّرة قبل الصوت).
+   اللقطات المصيّرة محفوظة في `mujassam2/shots` بمستودع الوسائط: تُفكّ إطاراتها إلى `WORK/frames/<لقطة>/%04d.png` فلا يُعاد التصيير.
 3. `cut_voice.py VOICE WORK` يكتب `spoken.json`، ثم `finish.py WORK` يمدّ كل لقطة على مدتها المنطوقة.
 4. `sfx.py` (مواضع الفعل كسور من زمن اللقطة)، ثم `tools/mkreel_short.py`.
 
