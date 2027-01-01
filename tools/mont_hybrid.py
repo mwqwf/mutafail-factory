@@ -590,10 +590,18 @@ if CUES is None:
 else:                                              # ⭐ الكلام أولاً (أمر المالك 2026-12-29): كل ما سواه يُفسح له في تردداته لحظة نطقه
     OTH = os.path.join(WORK, 'others.wav')
     sp.run(inp + ['-filter_complex', ';'.join(flt), '-map', '[a]', '-c:a', 'pcm_s16le', '-ar', '48000', OTH], check=True)
-    _ot = voice_first.clear(_vp, sfx_cues._pcm(OTH), 48000)
+    import sfx_audible                                       # درس بابليون (2027-01-01): الإفساح وحده أخفى 92 مؤثرًا من 117
+    _all, _st, _hh = sfx_cues._pcm(OTH), sfx_cues._pcm(STEM), sfx_cues._pcm(HITS)
+    _n = min(len(_vp), len(_all), len(_st), len(_hh))
+    _by = {b_['id']: b_ for b_ in blocks}
+    _hw = sfx_audible.windows([{'id': c_['id'], 't': sfx_cues.cue_window(c_, FILM_BT, _by)[0]}
+                               for c_ in CUES['cues'] if c_.get('event') != 'silence' and not c_.get('silence')], _n / 48000)
+    _ot, _ = sfx_audible.lift(_vp[:_n], _st[:_n] + _hh[:_n], _all[:_n] - _st[:_n] - _hh[:_n], _hw)
+    for _x in sfx_audible.hits_missing(_vp[:_n], _ot, _hw):
+        late_findings.add(PROJ, 'sfx_audible', _x)
     sfx_cues.write_wav(OTH, _ot)
     _n = min(len(_vp), len(_ot))
-    sfx_cues.write_wav(raw, _vp[:_n] + _ot[:_n])
+    sfx_cues.write_wav(raw, (_vp[:_n] + _ot[:_n]) * 0.89)          # هامش للذروة؛ والجهارة يضبطها loudnorm بعده
     _vg = voice_first.gate(_vp, _ot, 48000)
     for _x in _vg:
         late_findings.add(PROJ, 'voice_first', _x)
