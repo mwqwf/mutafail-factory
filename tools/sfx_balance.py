@@ -17,7 +17,7 @@ import mkreel_short as mk  # noqa: E402
 import reel_sfx  # noqa: E402
 import voice_first as vf  # noqa: E402
 
-GOAL, STEP, ROUNDS, MOST, BIN = 0.024, 4.0, 10, 16.0, 0.05
+GOAL, STEP, ROUNDS, MOST, BIN = vf.SHARE_MAX * 0.8, 2.0, 10, 6.0, 0.05      # لا خفض فوق 6 dB: ما زاد عليه يُبدَّل صوته أو موضعه
 
 
 def bins(x):

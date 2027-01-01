@@ -20,6 +20,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import reel_rules_gate
 import spoken_language_guard
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +48,9 @@ def labels(project: Path) -> dict[str, str]:
 
 
 def build(project: Path, src: Path, kit: Path) -> None:
+    bad = reel_rules_gate.problems(project, src)          # لا ملف بلا مؤثرات مسموعة وكابشن قصير، بأي أداة صُنع
+    if bad:
+        raise SystemExit("⛔ " + "\n⛔ ".join(bad))
     pub, fb = load(project)
     lab = labels(project)
     text = [f"# نصوص منشورات {fb['title']}\n"]
