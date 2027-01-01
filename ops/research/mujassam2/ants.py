@@ -43,7 +43,7 @@ def hoof_leg(k=1.0, seed=0, color=((.34, .19, .10), (.20, .11, .06))):
     """ساق حصان ضخمة: حافر وشعر رسغ ووظيف وركبة. أصلها أسفل الحافر."""
     g = empty("hoofleg"); g.scale = (k,) * 3; sk = mat("horse%d" % (seed % 2), *color, .75, 0, .8, .25)
     obj(K._M("hoof", lambda: lathe([(.01, 0), (2.0, 0), (2.05, .25), (1.85, 1.1), (1.55, 1.9), (1.3, 2.15)], 26, "hoof")), mat("hoofm", (.13, .105, .09), (.07, .055, .05), .45, 0, 1.0, .3, (1, 1, 5)), (0, .2, 0), (-.12, 0, 0), (1, 1.12, 1), g)
-    obj(tube([(0, .1, 1.8), (0, -.35, 3.4), (0, -.25, 5.0), (0, 0, 9), (0, .15, 12.5), (0, .2, 14.5), (0, 0, 17), (0, -.3, 24), (0, -.6, 34)], [1.40, 1.12, 1.30, .95, 1.0, 1.40, 1.35, 2.1, 3.3], 22, "hleg"), sk, parent=g)
+    obj(tube([(0, .1, 1.8), (0, -.35, 3.4), (0, -.25, 5.0), (0, 0, 9), (0, .15, 12.5), (0, .2, 14.5), (0, 0, 17), (0, -.3, 24), (0, -.6, 34), (0, -.6, 75)], [1.40, 1.12, 1.30, .95, 1.0, 1.40, 1.35, 2.1, 3.0, 3.6], 22, "hleg"), sk, parent=g)
     r = random.Random(seed); v, f = [], []
     for i in range(170):       # شعر الرسغ
         a = r.uniform(0, TAU); q = 1.28; p = Vector((q * math.cos(a), q * math.sin(a) - .1, r.uniform(2.1, 3.3))); d = Vector((math.cos(a) * .55, math.sin(a) * .55 - .25, -r.uniform(.6, 1.2))); w = Vector((-math.sin(a), math.cos(a), 0)) * .11; b = len(v); v += [p - w, p + w, p + d * .6 + w * .7, p + d]; f += [(b, b + 1, b + 2, b + 3)]
@@ -87,7 +87,7 @@ def bigdust(n, area, size=5, seed=1, color=(.86, .66, .42), **k):
 
 @shot
 def h03a(D):
-    valley(dens=.010); g, walk, h = ant(1.0); obj(ball(1, 22, "rockb"), stone(), (0, 0, .10), (.1, .2, 0), (1.15, 1.35, .62)); g.location = (0, 0, .66); g.rotation_euler = (0, 0, R(-22))
+    valley(dens=.010); g, walk, h = ant(1.0); obj(ball(1, 22, "rockb"), stone(), (0, 0, .10), (.1, .2, 0), (1.15, 1.35, .62)); g.location = (0, 0, .66); g.rotation_euler = (0, 0, R(-78))
     L = [(hoof_leg(.95, i), (x, y, 0), ph) for i, (x, y, ph) in enumerate(((-6.5, 15, 0), (-1.2, 18, .45), (5.0, 15.5, .2), (10.5, 19, .7), (-12, 20, .55), (2.5, 26, .85)))]
     du = bigdust(34, ((-16, 16), (13, 30), (0, 2)), 3.6); ch = Swarm(50, "chunk", lambda r: (r.uniform(-9, 9), r.uniform(11, 16), .1), 1.2, .18, 0, 0, 5, gravity=12, vel=lambda r: (r.uniform(-3, 3), r.uniform(-6, 0), r.uniform(3, 8)), color=mat("soil"))
     def up(t, u):

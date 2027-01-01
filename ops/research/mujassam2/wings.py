@@ -271,7 +271,7 @@ def h02i(D):
     day((.16, .34, .62), (1.0, .78, .56), rot=(44, 0, -40), dens=.0022); cordoba(); g, pose, F = flyer(body=False); sl = speedlines(40, 6, box=((-3.4, 3.4), (-3, 9), (-3.4, 3.4))); cl = clouds(8, ((-50, 30), (-30, 60), (48, 62)), (4, 8), 6, alpha=.5); fm = K._M("feather", feather_mesh); r = random.Random(3); loose = [(obj(fm, fmat(), scale=(.05, .22, .25)), r.uniform(-1, 1), r.uniform(-1, 1), r.random()) for _ in range(14)]
     def up(t, u):
         c = smooth(u, .05, 1); k = u ** 2.1; tilt = lerp(.10, 1.05, smooth(u, .18, .62)); ro = .22 * math.sin(t * 2.3) * (1 + 1.5 * u) + .25 * smooth(u, .3, .8)
-        p = Vector((-16 + 3 * math.sin(t * .7), lerp(-62, -8, u), lerp(74, 9, k))); d = Vector((.05, math.cos(tilt), -math.sin(tilt)))
+        p = Vector((-16 + 3 * math.sin(t * .7), lerp(-62, -8, u), lerp(74, 13, k))); d = Vector((.05, math.cos(tilt), -math.sin(tilt)))
         sh = .03 + .22 * u; look(p, p + d * 10, 20, ro, shake=sh, t=t)      # بعين الطائر: جناحاه على طرفي الشاشة والأرض تصعد
         M = bpy.context.scene.camera.rotation_euler.to_matrix().to_4x4(); right, upv, fw = M.col[0].xyz, M.col[1].xyz, -M.col[2].xyz
         B = Matrix((right, fw, upv)).transposed().to_4x4(); g.rotation_euler = B.to_euler(); g.scale = (.52,) * 3; g.location = p + fw * 1.75 - upv * .62; pose(t, lerp(.5, 1.7, u), lerp(4, 13, u), .25); cl(t, 1)
@@ -321,28 +321,28 @@ def h02k(D):
             q = k / 9; obj(m, fmat("featherm2"), (s * (.05 + 1.15 * q), -.07, .16 + .1 * math.sin(q * 3)), (-math.pi / 2, s * .4 * q, 0), (.22, .6, 1), w)
     legs = [obj(tube([(0, 0, 0), (0, .05, -.38), (0, .16, -.40)], [.045, .03, .02], 8), gm, (s * .15, .05, -.72), parent=b) for s in (-1, 1)]
     du = Swarm(22, "smoke", lambda r: (r.uniform(-.6, .6), r.uniform(-.5, .5), .05), 1.4, .6, .3, 1.3, 4, color=(.78, .64, .44), start=D * .20, once=True); ring = obj(torus(1, .03, 50, 8), glow("tl", (1, .62, .15), 4), scale=.001)
-    # الجناحان بلا ذيل، على حامل
-    st = empty("stand", None, (0, 0, 0)); g, pose, _ = flyer(body=False); g.parent = st; g.location = (0, 0, 2.35); g.scale = (.62,) * 3; obj(tube([(0, .8, 0), (0, -1.0, 0)], .07, 10), wood(), parent=g); obj(tube([(0, .25, 0), (0, .2, 2.2)], [.09, .06], 8), wood(), parent=st); obj(boxes([((0, .2, .06), (1.5, .16, .12)), ((0, .2, .06), (.16, 1.3, .12))], .02), wood(), parent=st)
+    # الجناحان بلا ذيل معلّقين (الحامل يرسم صليباً)
+    st = empty("stand", None, (0, 0, 0)); g, pose, _ = flyer(body=False); g.parent = st; g.location = (0, 0, 2.35); g.scale = (.62,) * 3; obj(tube([(0, .8, 0), (0, -1.0, 0)], .07, 10), wood(), parent=g)
     ga = glow("gap", (1, .36, .08), 4); q0 = empty("gap", g, (0, -2.0, 0)); pts = [Vector(p) for p in ((-.16, .95, 0), (.16, .95, 0), (.95, -1.0, 0), (0, -1.4, 0), (-.95, -1.0, 0), (-.16, .95, 0))]
     for x, y in zip(pts, pts[1:]):
-        n = max(2, round((y - x).length / .27)); [obj(tube([x.lerp(y, (k + .15) / n), x.lerp(y, (k + .7) / n)], .032, 6), ga, parent=q0) for k in range(n)]
+        n = max(2, round((y - x).length / .27)); [obj(tube([x.lerp(y, (k + .15) / n), x.lerp(y, (k + .74) / n)], .060, 6), ga, parent=q0) for k in range(n)]
     def up(t, u):
         k = smooth(u, 0, .22); f = 1 - smooth(u, .20, .30); b.location = (lerp(-2.2, 0, k), lerp(1.6, 0, k), lerp(5.2, 1.14, k) + .05 * math.sin(t * 9) * f); b.rotation_euler = (lerp(-.1, .30, k) - .22 * smooth(u, .26, .34), 0, math.pi + R(-24) + .12 * math.sin(t * .8)); sp = lerp(.3, 1, smooth(u, .04, .16))
         for i, o in enumerate(tf):
             o.rotation_euler = (-math.pi / 2 - .45, (i - 4) * .20 * sp, 0); o.location.y = -.012 * abs(i - 4)
         fold = smooth(u, .25, .38)
         for w, s in wg:
-            w.rotation_euler = (0, s * (-.35 + .65 * math.sin(t * 11) * f + 1.0 * fold), -s * .5 * fold); w.scale = (lerp(1, .55, fold), 1, lerp(1, .8, fold))
+            w.rotation_euler = (0, s * (-.35 + .65 * math.sin(t * 11) * f + 1.0 * fold), -s * .5 * fold); w.scale = (lerp(1.45, .6, fold), 1, lerp(1.25, .85, fold))
         du.update(t); z = pop(u, .33, .42) * (1 - smooth(u, .50, .54)); ring.location = Vector((.28, .62, .12)); ring.scale = (max(.001, z * .95),) * 3; second = u >= .56
         for o in b.children_recursive + [b, ring]:
             o.hide_render = second
         for o in st.children_recursive:
             o.hide_render = not second
-        v = clamp((u - .56) / .44); g.rotation_euler = (R(68), 0, lerp(-.55, .25, smooth(v))); pose(t, .3, 2.4, .05); q0.scale = (max(.001, pop(v, .22, .42) * (1 + .05 * math.sin(t * 7))),) * 3
+        v = clamp((u - .56) / .44); g.rotation_euler = (R(74), .10 * math.sin(t * 1.6), lerp(-.65, .22, smooth(v))); pose(t, .3, 2.4, .05); q0.scale = (max(.001, pop(v, .22, .42) * (1 + .05 * math.sin(t * 7))),) * 3
         if not second:
             c = smooth(u / .56); look((lerp(-.8, .7, c), lerp(-6.4, -4.1, c), lerp(1.3, 1.7, c)), (0, 0, lerp(2.3, 1.15, c)), 25, t=t)
         else:
-            c = smooth(v); look((lerp(1.2, -.4, c), lerp(-6.4, -7.4, c), lerp(1.4, 1.9, c)), (0, 0, lerp(2.2, 1.85, c)), 24, t=t)
+            c = smooth(v); look((lerp(1.4, -.3, c), lerp(-5.6, -6.6, c), lerp(1.2, 1.7, c)), (0, 0, lerp(2.3, 1.75, c)), 24, lerp(-.12, .05, c), t=t)
     return up
 
 
@@ -365,7 +365,7 @@ def earth(loc, s):
 
 @shot
 def h02l(D):
-    sky((.0, .0, .003), (.0, .0, .004), power=.3, stars=2.2); light("SUN", (0, 0, 90), 6.5, (1, .96, .90), .004, (R(64), 0, R(-62))); light("SUN", (0, 0, 90), .25, (.4, .6, 1), .2, (R(30), 0, R(120))); moon_land(); earth((-44, 190, 92), 15)
+    sky((.0, .0, .003), (.0, .0, .004), power=.3, stars=2.2); light("SUN", (0, 0, 90), 6.5, (1, .96, .90), .05, (R(64), 0, R(-62))); light("SUN", (0, 0, 90), .25, (.4, .6, 1), .2, (R(30), 0, R(120))); moon_land(); earth((-44, 190, 92), 15)
     ring = [obj(tube([(17.6 * math.cos(a), 17.6 * math.sin(a), 3.3), (17.6 * math.cos(a + .05), 17.6 * math.sin(a + .05), 3.3)], .16, 6), glow("mark", (1, .66, .18), 4)) for a in (TAU * k / 72 for k in range(72))]
     def up(t, u):
         for k, o in enumerate(ring):
