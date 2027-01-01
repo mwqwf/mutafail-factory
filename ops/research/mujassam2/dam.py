@@ -66,14 +66,16 @@ def fireset(pts, size=1.0, power=900, seed=0):
 
 @shot
 def h01a(D):
-    night(1.3); mountains(); dam()
+    night(1.6); mountains(); blocks_of()      # ما خلف السد يدفعه: مع كل دفعة يلتهب ما بين الكتل وتهتز الأرض
+    seam = glow("seam", (1, .20, .02), 1.0); obj(boxes([((0, .25, TOP / 2 - .4), (2 * GAP + 18, 6.9, TOP - 1.2))], 0), seam)
     ground(mat("dark", (.12, .10, .10), (.06, .05, .05), 1, 0, .4, .8), 300, 90, .5)
-    f = fireset([(-13, -11, 0), (-5, -13, 0), (5, -13, 0), (13, -11, 0)], 1.5, 5000)
-    sm = redsmoke(26, ((-26, 26), (12, 26), (52, 66)), 9); em = embers(90, ((-24, 24), (-8, 14), (20, 66)), size=.22)
+    T = [D * k for k in (0, .36, .66, .90)]; gl = light("AREA", (0, -14, 24), 0, (1, .24, .05), 34, target=(0, 0, 30))
+    sm = redsmoke(54, ((-26, 26), (10, 24), (54, 64)), 8, color=(.95, .17, .05)); em = embers(150, ((-24, 24), (-10, 10), (10, 66)), size=.26, rise=6)
+    ch = [Swarm(40, "chunk", lambda r: (r.uniform(-16, 16), -4.4, r.uniform(14, 58)), 3.2, .5, 0, 0, 40 + i, gravity=13, start=a, once=True, vel=lambda r: (r.uniform(-2, 2), -r.uniform(2, 9), r.uniform(-1, 4)), color=iron()) for i, a in enumerate(T)]
     def up(t, u):
-        f(t); sm.update(t); em.update(t)
-        c = smooth(u, 0, 1)
-        look((lerp(3, -6, c), lerp(-25, -74, c), lerp(1.6, 15, c)), (0, 0, lerp(27, 33, c)), lerp(20, 27, c), .01, shake=.05, t=t)
+        q = max([math.exp(-(t - a) * 3.2) for a in T if t >= a], default=0); seam.node_tree.nodes["E"].inputs[1].default_value = .35 + 7 * q; gl.data.energy = 4000 + 26000 * q
+        sm.update(t); em.update(t); [c.update(t) for c in ch]; c = smooth(u, 0, 1)
+        look((lerp(3, -6, c), lerp(-25, -72, c), lerp(1.6, 13, c)), (0, 0, lerp(27, 33, c)), lerp(20, 27, c), .01, shake=.05 + 1.1 * q * q, t=t)
     return up
 
 
@@ -114,14 +116,14 @@ def h01c(D):
     light("AREA", (0, -60, 30), 30000, (1, .22, .06), 40, target=(0, 0, 30))
     ground(mat("dark", (.10, .07, .06), (.05, .035, .03), 1, 0, .4, .8), 300, 90, .5)
     r = random.Random(4); T = []
-    gm = glow("tip", (1, .42, .10), 5)
+    gm = glow("tip", (1, .36, .05), 1.5)
     for i in range(620):
         y = -14 - 100 * r.random() ** .8; x = r.uniform(-1, 1) * (GAP - 3 + .10 * abs(y)); s = r.uniform(.45, .85)
         T.append((obj(K._M("tip", lambda: lathe([(.03, -.5), (.34, -.1), (.28, .25), (.02, 1.1)], 8, "tip")), gm, (x, y, 3), scale=s), x, y, r.uniform(2.2, 5.5), r.random() * 9, s))
     obj(boxes([((x, y, z / 2 - .3), (.16, .16, z)) for o, x, y, z, p, s in T], 0, "sticks"), wood())
     for i in range(7):
         light("POINT", (r.uniform(-16, 16), -18 - 9 * i, 7), 3200, (1, .34, .08), 2)
-    sm = redsmoke(30, ((-24, 24), (-80, -8), (3, 9)), 7, color=(.30, .07, .03)); em = embers(150, ((-24, 24), (-80, 0), (4, 26)), size=.20)
+    sm = redsmoke(30, ((-24, 24), (-54, -8), (3, 9)), 7, color=(.30, .07, .03)); em = embers(150, ((-24, 24), (-58, 0), (4, 26)), size=.18)
     def up(t, u):
         for o, x, y, z, p, s in T:
             o.location = (x + .5 * math.sin(t * 1.9 + p), y + .4 * math.cos(t * 1.5 + p), z + .55 * abs(math.sin(t * 2.6 + p))); q = s * (1 + .25 * math.sin(t * 13 + p)); o.scale = (s, s, q)
@@ -255,7 +257,7 @@ def h01g(D):
             o.location = (x + s * 3 * a, -15 - 5 * a * a, 0); o.rotation_euler = (lerp(-.42, 1.35, k ** 2.2), s * .5 * a, 0)
         for i, (g, p) in enumerate(zip(pk, P)):
             e = t - T[i]; w = -1.2 * (1 - smooth(e, -.35, 0)) if e < 0 else -.9 * (1 - math.exp(-e * 5))
-            g.location = (p[0], -4.6 + w * 2.2, p[1]); g.rotation_euler = (w, 0, 0); g.hide_render = not -.5 < e < .75
+            g.location = (p[0], -4.6 + w * 2.2, p[1]); g.rotation_euler = (w, 0, 0); [setattr(o, 'hide_render', not -.5 < e < .75) for o in g.children]
             sp[i].update(t); fl[i].data.energy = 9000 * math.exp(-max(0, e) * 9) if e >= 0 else 0
         em.update(t); du.update(t); sh = max([math.exp(-(t - a) * 8) for a in T if t >= a], default=0)
         c = smooth(u)
