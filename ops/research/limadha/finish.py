@@ -70,6 +70,8 @@ def main(work, only):
             if only == {"--silent"} or shot in only:
                 clip(work, shot, round(d * FPS))
         return
+    spans = [x for r in load("reels.json") for x in M.timeline(r, blocks, work)[0]["spans"]]
+    (HERE / "spoken.json").write_text(json.dumps({k: round(e - s, 3) for k, s, e in spans}), encoding="utf-8")     # مدد اللقطات بوقفاتها، منها مواضع sfx.py
     for r in load("reels.json"):
         if (work / "audio" / (r["blocks"][0] + ".wav")).exists():
             for shot, s, e in M.timeline(r, blocks, work)[0]["spans"]:

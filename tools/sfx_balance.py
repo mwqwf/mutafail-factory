@@ -17,7 +17,7 @@ import mkreel_short as mk  # noqa: E402
 import reel_sfx  # noqa: E402
 import voice_first as vf  # noqa: E402
 
-GOAL, STEP, ROUNDS, MOST, BIN = vf.SHARE_MAX * 0.8, 2.0, 10, 6.0, 0.05      # لا خفض فوق 6 dB: ما زاد عليه يُبدَّل صوته أو موضعه
+GOAL, STEP, ROUNDS, MOST, BIN = vf.SHARE_MAX * 0.9, 3.0, 12, 6.0, 0.05      # لا خفض فوق 6 dB: ما زاد عليه يُبدَّل صوته أو موضعه
 
 
 def bins(x):
@@ -39,32 +39,39 @@ def reel(r, blocks, sheet, work, starts):
     ev, bad = reel_sfx.place(tl, voice, r, blocks, sheet, mk.shots(tl, work, starts))
     if bad:
         raise SystemExit("\n".join(bad))
+    first = mk.effects(v, ev, tl["total"])[1]
+    if not first:
+        print("✅", r["id"], "بلا خفض", flush=True); return {}
+                                         # يرفع الخافت كما يفعل التجميع، فيُقاس ما سيُسمع فعلاً
     base = [e["db"] for e in ev]
     solo = [reel_sfx.track([e], tl["total"]) for e in ev]                 # كل ضربة وحدها مرة واحدة، ثم يُجمع بالخفض
 
     def mixed():
         return sum(x * 10 ** (-trim.get(e["key"], 0) / 20) for e, x in zip(ev, solo))
 
-    def near():
-        m = vf.measure(v, vf.clear(v, mixed(), mk.SR), mk.SR)
+    def near(fx=None):
+        m = vf.measure(v, vf.clear(v, mixed(), mk.SR) if fx is None else fx, mk.SR)
         return {k: x for k, x in m.items() if k != "pauses"}
     parts = {}
     for a, b in vf.KEY_BANDS:                                             # طاقة كل ضربة في نطاق الحروف: المذنب بالقياس لا بالظن
         s = g.butter(4, [a, b], "band", fs=mk.SR, output="sos")
         parts["%d-%d" % (a, b)] = [bins(g.sosfilt(s, x)) for x in solo]
     for _ in range(ROUNDS):
-        m = near(); worst = max((x["near"], k) for k, x in m.items())
+        fx = vf.clear(v, mixed(), mk.SR); m = near(fx); worst = max((x["near"], k) for k, x in m.items())
         if worst[0] <= GOAL:
             break
-        guilty = set()
+        hits = [e for e in ev if not e.get("loop")]
+        full = {e["key"] for e, l in zip(hits, vf.hit_levels(v, fx, mk.hits_of(hits), mk.SR)) if l < vf.HIT_MIN + 1 + STEP}      # خفضها يُسكتها، فيعيدها التجميع: يُخفض ما حولها
+        votes = {}
         for k, x in m.items():
             for t in x["at"] if x["near"] > GOAL else []:
                 i, j = max(0, int(t / BIN) - 1), int(t / BIN) + 5
-                p = [(q[i:j].sum() * 10 ** (-trim.get(e["key"], 0) / 10), e["key"]) for e, q in zip(ev, parts[k]) if trim.get(e["key"], 0) < MOST]
-                guilty.add(max(p)[1])
-        if not guilty:
+                p = [(q[i:j].sum() * 10 ** (-trim.get(e["key"], 0) / 10), e["key"]) for e, q in zip(ev, parts[k]) if trim.get(e["key"], 0) < MOST and e["key"] not in full]
+                if p:
+                    votes[max(p)[1]] = votes.get(max(p)[1], 0) + 1
+        if not votes:
             break
-        for k in guilty:
+        for k in sorted(votes, key=votes.get, reverse=True)[:3]:          # الأكثر مزاحمة أولاً، فلا تخفت المؤثرات كلها
             trim[k] = trim.get(k, 0) + STEP
     for k in sorted(trim, key=trim.get, reverse=True):                    # يُردّ كل خفض لم يكن له أثر
         while trim[k] > 0:
@@ -75,8 +82,8 @@ def reel(r, blocks, sheet, work, starts):
     worst = max((x["near"], k) for k, x in near().items())
     for e, b in zip(ev, base):
         e["db"] = b - trim.get(e["key"], 0)
-    ok = not vf.gate(v, vf.clear(v, reel_sfx.track(ev, tl["total"]), mk.SR), mk.SR)
-    print("✅" if ok else "⛔", r["id"], worst, {k: f"{x} {sheet['images'][k.split('|')[0]][int(k.split('|')[1])]['sound']}" for k, x in trim.items()}, flush=True)
+    left = mk.effects(v, ev, tl["total"])[1]; ok = not left
+    print("\n".join(left), "✅" if ok else "⛔", r["id"], worst, {k: f"{x} {sheet['images'][k.split('|')[0]][int(k.split('|')[1])]['sound']}" for k, x in trim.items()}, flush=True)
     return trim
 
 
