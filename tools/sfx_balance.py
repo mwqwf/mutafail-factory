@@ -2,6 +2,7 @@
 """موازنة مؤثرات الريل قبل أي تصيير: يقيس حارس «الكلام أولًا» على المزج وحده، ويقترح خفض الضربة التي تزاحم الكلام بعينها.
 
     python3 tools/sfx_balance.py PROJECT WORK [e01 …]
+    python3 tools/sfx_balance.py --check PROJECT WORK [e01 …]     حكم حارسي التجميع في ثوانٍ قبل أي تركيب، بلا كتابة
 يكتب PROJECT/sfx_trim.json ‏{"الصورة|الترتيب": خفض بالديسيبل}، ويطبع ما خُفض. لا يرفع شيئًا ولا يغيّر حدّ الحارس.
 """
 import json
@@ -25,7 +26,7 @@ def bins(x):
     return (x[:n * w].reshape(-1, w).astype(np.float64) ** 2).sum(1)
 
 
-def reel(r, blocks, sheet, work, starts):
+def reel(r, blocks, sheet, work, starts, check=False):
     tl, voice = mk.timeline(r, blocks, work)
     n = int(tl["total"] * mk.SR)
     v = np.zeros(n, np.float32)
@@ -39,7 +40,11 @@ def reel(r, blocks, sheet, work, starts):
     ev, bad = reel_sfx.place(tl, voice, r, blocks, sheet, mk.shots(tl, work, starts))
     if bad:
         raise SystemExit("\n".join(bad))
-    first = mk.effects(v, ev, tl["total"])[1]
+    sheet_db = [e["db"] for e in ev]
+    first, rules = mk.effects(v, ev, tl["total"])[1:]
+    if check:
+        loud = [f"{e['t']:.1f} {e['sound']} {l:+.0f}" for e, l in zip([e for e in ev if not e.get("loop")], rules["hits"]) if l > 0]
+        print("⛔" if first else "✅", r["id"], "\n".join(first), ("أعلى من الكلام: " + "، ".join(loud)) if loud else "", flush=True); return {}
     if not first:
         print("✅", r["id"], "بلا خفض", flush=True); return {}
                                          # يرفع الخافت كما يفعل التجميع، فيُقاس ما سيُسمع فعلاً
@@ -80,25 +85,28 @@ def reel(r, blocks, sheet, work, starts):
                 trim[k] += STEP; break
     trim = {k: x for k, x in trim.items() if x > 0}
     worst = max((x["near"], k) for k, x in near().items())
-    for e, b in zip(ev, base):
+    for e, b in zip(ev, sheet_db):                                       # الحكم على الورقة كما سيقرؤها التجميع
         e["db"] = b - trim.get(e["key"], 0)
     left = mk.effects(v, ev, tl["total"])[1]; ok = not left
     print("\n".join(left), "✅" if ok else "⛔", r["id"], worst, {k: f"{x} {sheet['images'][k.split('|')[0]][int(k.split('|')[1])]['sound']}" for k, x in trim.items()}, flush=True)
-    return trim
+    return trim if ok else {}                                             # خفض لم ينفع لا يُحفظ: يُبدَّل الصوت أو موضعه
 
 
 def main(a):
+    check = a[:1] == ["--check"]; a = a[check:]
     proj, work, only = Path(a[0]), Path(a[1]).resolve(), set(a[2:])
     load = lambda n: json.loads((proj / n).read_text(encoding="utf-8"))  # noqa: E731
     blocks, sheet = {b["id"]: b for b in load("blocks.json")}, load("sfx.json")
     starts = load("clip_starts.json") if (proj / "clip_starts.json").exists() else {}
     p = proj / "sfx_trim.json"
     out = json.loads(p.read_text()) if p.exists() else {}
-    todo = [(r, blocks, sheet, work, starts) for r in load("reels.json") if not only or r["id"] in only]
+    todo = [(r, blocks, sheet, work, starts, check) for r in load("reels.json") if not only or r["id"] in only]
     with Pool(min(3, len(todo))) as pool:
         for d in pool.starmap(reel, todo):
             for k, x in d.items():
                 out[k] = round(out.get(k, 0) + x, 1)
+    if check:
+        return
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
