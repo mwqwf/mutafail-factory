@@ -12,7 +12,7 @@ while (todo or P) and time.time() < end:
             if p.returncode == 0: (work / "done" / s).touch()
             else: print("⛔", s, flush=True)
     while todo and len(P) < N:
-        s = todo.pop(0); P[s] = sp.Popen([sys.executable, str(HERE / (mod[s[:3]] + ".py")), str(work), s, "--threads", "1"], stdout=sp.DEVNULL, stderr=open(work / (s + ".log"), "w"))
+        s = todo.pop(0); P[s] = sp.Popen([sys.executable, str(HERE / (mod[s[:3]] + ".py")), str(work), s, "--threads", "1", "--samples", "2"], stdout=sp.DEVNULL, stderr=open(work / (s + ".log"), "w"))
     time.sleep(1)
 for p in P.values(): p.terminate(); p.wait()
 print(len([s for s in sec if (work / "done" / s).exists()]), "/", len(sec))
