@@ -1,0 +1,1211 @@
+[
+ {
+  "file": "images/d01a.jpg",
+  "prompt": "Jaw-dropping scale, very low angle from the bottom of a narrow valley: a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible, on a black horse, seen from directly behind with his head straight, small in the foreground, his army of warriors in plain sand-coloured wide robes over mail shirts, round leather shields and wound turbans that leave ears and neck visible, all seen from directly behind frozen around him, and above them one single colossal dark mountain fills the whole upper frame, its summit struck by a blazing shaft of sunlight through torn storm clouds, dust hanging in the air. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Jaw-dropping scale",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01b.jpg",
+  "prompt": "Tense close view from directly behind: head and shoulders of a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible, on a black horse, seen from directly behind with his head straight, one gloved hand raised to signal everyone to stop, thousands of warriors blurred around him standing suddenly still in golden dust, the mountain looming ahead. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Tense close view from directly behind: head and shoulders of a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01c.jpg",
+  "prompt": "Dawn over a green oasis with low mudbrick houses and thousands of palms seen from high above, one narrow beam of sunlight falling on a simple low mosque built of palm trunks and mudbrick, endless empty desert beyond, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Dawn over a green oasis with low mudbrick houses and thousands of palms seen from high above",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01d.jpg",
+  "prompt": "Vertigo-inducing aerial view: endless layers of desert dunes, then dark mountain ranges one behind the other fading to the horizon under a huge sunset sky, a tiny lonely caravan track crossing it, utterly empty, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Vertigo-inducing aerial view: endless layers of desert dunes",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01e.jpg",
+  "prompt": "Epic high aerial view: a small tight circle of warriors in plain sand-coloured wide robes over mail shirts, round leather shields and wound turbans that leave ears and neck visible, all seen from directly behind in the middle of a wide valley, and an enormous Sasanian Persian army: armoured horsemen with tall iron helmets and full mail veils hiding their faces, long lances, plain unmarked shields, a dark sea of thousands closing around them like a ring from every side, dust columns, low sun. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Epic high aerial view: a small tight circle of warriors in plain sand-coloured wide robes over mail shirts",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01f.jpg",
+  "prompt": "Thunderous low angle: a wall of an enormous Sasanian Persian army: armoured horsemen with tall iron helmets and full mail veils hiding their faces, long lances, plain unmarked shields, charging straight at the camera out of a dust storm, hooves throwing earth, low red sun behind them, no blood. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Thunderous low angle: a wall of an enormous Sasanian Persian army: armoured horsemen with tall iron helmets and full mail veils hiding their faces",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01g.jpg",
+  "prompt": "Desperate moment from directly behind a line of warriors in plain sand-coloured wide robes over mail shirts, round leather shields and wound turbans that leave ears and neck visible, all seen from directly behind, shoulder to shoulder, bracing behind their shields and pushed backward by a wall of dust and dark shapes, arrows stuck in the shields, no wound and no blood. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Desperate moment from directly behind a line of warriors in plain sand-coloured wide robes over mail shirts",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01h.jpg",
+  "prompt": "Inside a simple mosque of palm trunks and mudbrick: rows of men in plain wide robes and wound turbans sitting on the ground, all seen from directly behind, facing a front wall completely lost in strong white sunlight and floating dust, no pulpit figure visible, nobody visible inside the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Inside a simple mosque of palm trunks and mudbrick: rows of men in plain wide robes and wound turbans sitting on the ground",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01i.jpg",
+  "prompt": "Extreme close view of a man's strong hand gripping a plain wooden staff very tightly, patched coarse wool sleeve, dust in a hard ray of light, face out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Extreme close view of a man's strong hand gripping a plain wooden staff very tightly",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01j.jpg",
+  "prompt": "Exhilarating view skimming low over desert dunes at sunrise, a long ripple of sand racing away across the dunes toward far dark mountains as if a great voice had just passed, sand lifted into the light, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Exhilarating view skimming low over desert dunes at sunrise",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01k.jpg",
+  "prompt": "Inside the same palm-trunk mosque: rows of men in plain wide robes and wound turbans sitting on the ground, all seen from directly behind, some leaning toward each other in astonishment, only turbans and backs visible, bright light from the open side. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01k.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Inside the same palm-trunk mosque: rows of men in plain wide robes and wound turbans sitting on the ground",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01l.jpg",
+  "prompt": "A lone rider in a dusty wide cloak and wound turban seen from directly behind, galloping a brown horse toward an oasis of palms and low mudbrick houses, long trail of golden dust behind the hooves. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01l.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "A lone rider in a dusty wide cloak and wound turban seen from directly behind",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01m.jpg",
+  "prompt": "Dynamic view from directly behind: a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible, on a black horse, seen from directly behind with his head straight, galloping up the stony slope toward the foot of the colossal dark mountain, hundreds of warriors in plain sand-coloured wide robes over mail shirts, round leather shields and wound turbans that leave ears and neck visible, all seen from directly behind running with him, dust and sunbeams, nothing but bare stony ground in the foreground and bare rock all around: no village, no houses, no palm trees anywhere. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01m.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Dynamic view from directly behind: a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01n.jpg",
+  "prompt": "The camera stands at the very foot of the colossal dark mountain, inside its giant rock wall, and looks OUT over the plain: two towering dark cliff faces rise in the near foreground on the left and right edges to the top of the frame, and between them a solid line of warriors in plain sand-coloured wide robes over mail shirts, round leather shields and wound turbans that leave ears and neck visible, all seen from directly behind, standing shoulder to shoulder with the mountain at their backs, shields held in front. Far away on the open flat plain stands an enormous Sasanian Persian army: armoured horsemen with tall iron helmets and full mail veils hiding their faces, long lances, plain unmarked shields, small and stopped, under a wide empty bright sky with a flat horizon: no mountain, no hill behind the enemy, no village, no palm trees. It must read at a glance that the mountain protects the men from behind. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01n.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The camera stands at the very foot of the colossal dark mountain",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01o.jpg",
+  "prompt": "The great dark army scattering and riding away from the camera into a huge cloud of golden dust at sunset, abandoned plain shields and one iron helmet lying on the ground in front, no body and no blood. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01o.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "The great dark army scattering and riding away from the camera into a huge cloud of golden dust at sunset",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01p.jpg",
+  "prompt": "A very simple mudbrick room at night: a plain wooden staff leaning against the wall beside a folded patched wool cloak, one small clay oil lamp, a dish of bread and oil on a mat, a soft ray of moonlight, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01p.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "A very simple mudbrick room at night: a plain wooden staff leaning against the wall beside a folded patched wool cloak",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d01q.jpg",
+  "prompt": "Majestic final view: a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible, on a black horse, seen from directly behind with his head straight, standing his horse on a high rocky ledge of the colossal mountain, looking toward an endless desert horizon at sunrise, his army small in the valley far below. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 644, either the dry rocky mountains of southern Persia or an oasis of palm trees and low mudbrick houses; no domes, no minarets, no banners, no emblems, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d01q.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Majestic final view: a tall horseman in a dark green wide cloak and a white tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02a.jpg",
+  "prompt": "Empty stage before a miracle, camera twenty centimetres above the ground: a vast perfectly flat desert floor of hard dry cracked earth, large clear plates in the near foreground, running to a low far horizon placed at the middle of the frame, dark mountains far away, huge golden sky with a low burning sun on the right, long light across the cracks. The ground is completely empty: no animal, no person, no hole, no mound, no plant. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02a.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Empty stage before a miracle",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02b.jpg",
+  "prompt": "Overwhelming view: one hundred magnificent camels filling a golden valley from side to side, dust and low sun between them, one path open through their middle, no person. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02b.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Overwhelming view: one hundred magnificent camels filling a golden valley from side to side",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02c.jpg",
+  "prompt": "Breathtaking speed shot from directly behind and very low: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, galloping his bay mare across an open desert plain, sand exploding from the hooves toward the camera, long spear held low, mountains ahead. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02c.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Breathtaking speed shot from directly behind and very low: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02d.jpg",
+  "prompt": "Night outside a town of plain mudbrick and stone houses in a rocky valley: many horsemen with burning torches and wide cloaks, all seen from directly behind, spreading out in every direction into the dark mountains. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02d.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Night outside a town of plain mudbrick and stone houses in a rocky valley: many horsemen with burning torches and wide cloaks",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02e.jpg",
+  "prompt": "An endless empty desert road along the sea coast between dark mountains and glittering water, two fresh lines of camel footprints leading into a brilliant white-gold haze of light on the horizon, absolutely no person and no animal, no shape inside the light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02e.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "An endless empty desert road along the sea coast between dark mountains and glittering water",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02f.jpg",
+  "prompt": "Suspense at dusk: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, on foot, slipping out behind a black goat-hair tent, holding a long spear low so that its tip almost touches the sand, a saddled bay mare waiting behind a small hill. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02f.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Suspense at dusk: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02g.jpg",
+  "prompt": "Just after a fall, extreme low close view at sand level: one strong man's hand and the wide rust-red sleeve of his cloak pressed flat into the sand in the near foreground, fingers spread, dust still drifting around it, the rest of the man is outside the frame, no head and no face; a few steps behind, softly out of focus, his bay mare stands unhurt with loose reins against a golden sky. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02g.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Just after a fall",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02h.jpg",
+  "prompt": "Close dynamic view from directly behind the shoulder of a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, bent forward over the flying mane of his bay mare at full gallop, wind tearing at his cloak, empty shining horizon ahead. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02h.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close dynamic view from directly behind the shoulder of a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02i.jpg",
+  "prompt": "Seen from directly behind and a little above: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, riding his bay mare at the instant the hard ground gives way under her front half. Near the camera her rump, tail and two straight hind legs stand high and complete; beyond them her front half has dropped low, so her neck and mane are far below the level of her rump, and her front legs are completely hidden from view by her own body and by a ring of broken tilted plates of dry earth. Around her front a great burst of dust and flying crust shoots up, deep cracks race across the flat ground toward the camera. The rider leans far back in the saddle with his head straight ahead. The mare is calm and unhurt. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02i.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Seen from directly behind and a little above: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02j.jpg",
+  "prompt": "Awe: a gigantic straight column of pale dust like smoke rising from two holes in the hard desert floor high into a clear blue sky, a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, standing tiny in front of it beside his bay mare, looking up. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02j.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Awe: a gigantic straight column of pale dust like smoke rising from two holes in the hard desert floor high into a clear blue sky",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02k.jpg",
+  "prompt": "Close view of a dusty man's open palm receiving a small blank rolled piece of brown leather tied with a thin cord, no writing on it, strong sunlight, empty desert behind, faces out of frame. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02k.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Close view of a dusty man's open palm receiving a small blank rolled piece of brown leather tied with a thin cord",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02l.jpg",
+  "prompt": "Heroic: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, on his bay mare in the middle of a narrow mountain pass, one arm stretched out to the side to block the way, a group of distant riders in wide cloaks turning their horses around and leaving, their faces hidden by dust and distance. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02l.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Heroic: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02m.jpg",
+  "prompt": "Sunset silhouette: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, sitting still on his bay mare on a rocky hill like a guard, spear upright, below him only wild untouched rocky hills, a bare sandy shore and the shining sea: no road, no track, no path and no building anywhere. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02m.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "Sunset silhouette: a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ },
+ {
+  "file": "images/d02n.jpg",
+  "prompt": "a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible, seen from directly behind with his head straight, walking on foot toward a green oasis of palms with low mudbrick houses at sunrise, leading his bay mare by the reins, spear left behind stuck in the sand, golden light. Vertical 9:16 full-frame photograph, main subject in the middle third, calm uncluttered area in the lower third for a caption. Cinematic photoreal documentary still, one clear subject readable at a glance on a phone, strong contrast between subject and background, warm amber light against deep teal shadows, soft 35mm film grain, crisp micro-detail. Period details: year 622, Arabian desert and Red Sea coast, black goat-hair tents or low mudbrick houses only where asked, no domes, no minarets, no banners, no modern objects. Every person is an adult man in wide loose clothing seen from behind or with the face completely out of frame. No visible face, no women. No text, no letters, no numbers, no logo, no watermark. No crosses, no religious symbols, no weapons, no blood, no musical instruments.",
+  "size": [
+   1882,
+   3344
+  ],
+  "native": [
+   941,
+   1672
+  ],
+  "deliver": "raw/d02n.jpg",
+  "motion": "grok",
+  "accept": {
+   "must_show": "a tall Bedouin rider in a rust-red wide cloak and a dark brown tightly wound turban that leaves his ears and neck visible",
+   "must_not": [
+    "any visible human face",
+    "any woman or female figure",
+    "any prophet, companion or angel in any form",
+    "any text, letters, numbers, logos or watermarks",
+    "crosses or cross-like shapes",
+    "blood or an injured or suffering animal",
+    "musical instruments",
+    "extra fingers or fused hands",
+    "tight clothing"
+   ],
+   "review": [
+    "hands",
+    "protected_faces_hidden",
+    "no_women",
+    "no_crosses",
+    "no_text",
+    "era",
+    "artifacts"
+   ],
+   "max_attempts": 3,
+   "min_sharpness": 120
+  }
+ }
+]

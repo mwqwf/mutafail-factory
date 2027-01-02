@@ -99,7 +99,7 @@ jobs:
               assert isinstance(ft, str) and 0 < len(ft.strip()) <= 100; print('FILM_TITLE=' + ft.strip())
           rr = d.get('reels_redo')
           if rr:
-              assert isinstance(rr, list) and all(re.fullmatch(r'r\d\.mp4', x) for x in rr); print('REELS_REDO=' + ','.join(rr))
+              assert isinstance(rr, list) and all(re.fullmatch(r'[a-z]\d{1,2}\.mp4', x) for x in rr); print('REELS_REDO=' + ','.join(rr))
           rt = d.get('reel_titles')
           if rt:
               assert isinstance(rt, dict) and all(isinstance(k, str) and isinstance(v, str) and 0 < len(v.strip()) <= 100 for k, v in rt.items())

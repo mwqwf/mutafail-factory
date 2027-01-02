@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -19,6 +20,8 @@ class FacebookKit(unittest.TestCase):
         self.write({"b01": "aldhib"})
         (self.p / "publish.json").write_text(json.dumps({"slug": "x", "reels": [{"id": "b01", "file": "b01.mp4", "title": "ذئب تكلّم!", "description": "نص المنشور"}]}), encoding="utf-8")
         (self.src / "b01.mp4").write_bytes(b"v")
+        rules = dict(hits=[-7], all=-13, gap=4, caption_words=3, sha256=[hashlib.sha256(b"v").hexdigest()])
+        (self.src.parent / "b01.timeline.json").write_text(json.dumps({"rules": rules}), encoding="utf-8")
 
     def write(self, names):
         (self.p / "facebook.json").write_text(json.dumps({"title": "ريلز", "names": names}), encoding="utf-8")
@@ -28,6 +31,11 @@ class FacebookKit(unittest.TestCase):
         self.assertEqual(fk.problems(self.kit), [])
         self.assertTrue((self.kit / "fb_9x16_01_aldhib.mp4").exists())
         self.assertIn("نص المنشور", (self.kit / "texts.md").read_text(encoding="utf-8"))
+
+    def test_reel_built_outside_factory_stops(self):
+        (self.src / "b01.mp4").write_bytes(b"other")
+        with self.assertRaises(SystemExit):
+            fk.build(self.p, self.src, self.kit)
 
     def test_numeric_name_and_missing_texts_rejected(self):
         (self.kit / "01.mp4").write_bytes(b"v")

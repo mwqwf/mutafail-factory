@@ -94,7 +94,18 @@ REEL_PROMPT = """أمامك ريلز (فيديو قصير) عن التاريخ. 
 - voice: {kind: human|synthetic|unsure، emotion: ١–٥، pace: slow|medium|fast}.
 - music، sfx: true/false.
 - visual: ai_stills_camera_move|ai_animated|cartoon_or_anime|live_action|presenter|mixed.
-- why_viral: لماذا انتشر (حتى ثلاثة، بالعربية)."""
+- duration_s، first_sentence: الجملة الأولى حرفيّاً، first_image: ما في أوّل إطارٍ في سطر.
+- story_starts_s: ثانية بداية الحدث نفسه (بعد أيّ تحيّةٍ أو مقدّمةٍ أو وعد).
+- open_question: السؤال الذي يبقى مفتوحاً في ذهن المشاهد، وopened_s وanswered_s.
+- beats: كلُّ تحوّلٍ في القصّة (قائمة: s، what، kind: setup|threat|question|obstacle|reversal|reveal|emotion|lesson).
+- longest_flat_s: أطول مدّةٍ متّصلة بلا جديدٍ في الحدث.
+- dialogue_share: نسبة ما يُقال على لسان الشخصيّات من الكلام (٠–١)، وcharacter_voices: هل لها أصواتٌ غير الراوي.
+- hero: مَن يتابعه المشاهد، وwants: ماذا يريد أو يخشى. وstakes: ١–٥.
+- visual_matches_words: ١–٥ (هل يُرى ما يُقال لحظة قوله)، وcharacters_move: هل تتحرّك الشخصيّات فعلاً.
+- caption_style: شكل الترجمة على الشاشة في سطر.
+- dialect: فصحى سهلة|فصحى قويّة|عامّيّة، وhard_words: كلماتٌ قد لا يفهمها العامّة.
+- share_trigger: الجملة أو اللحظة التي قد يرسلها المشاهد لغيره، أو فارغ.
+- strengths وweaknesses: حتى ثلاثةٍ لكلٍّ، بالعربية، ممّا رأيته وسمعته، ولا تفترض أنّه نجح أو فشل."""
 
 THUMB_PROMPT = """أمامك مصغّراتُ أفلامٍ يوتيوب عن التاريخ، وقبل كلّ صورةٍ رقمُها وعنوانها ومشاهداتها.
 أجب بقائمة JSON وحدها، عنصرٌ لكلّ مصغّرةٍ بترتيبها بهذه المفاتيح:

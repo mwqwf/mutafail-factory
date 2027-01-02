@@ -14,7 +14,7 @@ permissions:
 jobs:
   listen:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -47,6 +47,15 @@ jobs:
             node tools/listen.js /tmp/listen 2 --keys /tmp/keys.json --model gemini-3.5-flash --batch "$B" && exit 0
           done
           exit 1
+      # المالك 2026-12-27: سُمع توجيه الأداء الإنجليزي في ريلز منشورة، وقد أجاز جيميناي تلك الكتل
+      - name: لا كلام إنجليزي في أي كتلة
+        if: env.SLUG != ''
+        run: |
+          set -o pipefail
+          sudo apt-get -qq install -y espeak-ng >/dev/null && pip install -q faster-whisper
+          python3 tools/spoken_language_guard.py /tmp/listen/spoken_language.json /tmp/listen/audio/*.wav --one-ear --model small | tee /tmp/spoken.txt || [ "${PIPESTATUS[0]}" = 1 ]
+          grep '^⛔' /tmp/spoken.txt | sed 's/^/::warning::كتلة لا تُختار: /' || true
+          gh release upload "$SLUG-voice" /tmp/listen/spoken_language.json --clobber
       - name: حفظ النتيجة
         if: always() && env.SLUG != ''
         run: test -f /tmp/listen/listen_results.json && gh release upload "$SLUG-voice" /tmp/listen/listen_results.json --clobber

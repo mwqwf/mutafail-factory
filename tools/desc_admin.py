@@ -4,6 +4,7 @@
 الاستعمال: python tools/desc_admin.py ops/desc/<ملف>.json
   {"mode": "dump"}  ← يطبع وصف كل فيديو طويلٍ عامّ (JSON سطراً سطراً) في سجلّ الشوط
      "public_only": true يحصره في العامّ (السجلّ مقروء للعموم فلا يُطبع وصف خاصّ)، و"match": [...] يحصره بعناوين فيها أحد الألفاظ
+  {"mode": "status", "channel": "hikayat", "ids": [...]}  ← قراءة خصوصية فيديوهات بأعيانها (channel افتراضها history)
   {"mode": "apply", "items": {"<videoId>": {"old_sha": "<sha256 الوصف الحالي>", "description": "..."}}}
   {"mode": "titles", "items": {"<videoId>": {"old_title": "...", "title": "..."}}}  ← العنوان وحده
   {"mode": "channel", "old_sha": "<sha256 وصف القناة الحالي>", "description": "..."}  ← وصف «لمحة» وحده
@@ -19,7 +20,7 @@ svc = build("youtube", "v3", credentials=Credentials(
     None, refresh_token=c["refresh_token"], client_id=c["client_id"],
     client_secret=c["client_secret"], token_uri="https://oauth2.googleapis.com/token",
     scopes=["https://www.googleapis.com/auth/youtube"]), cache_discovery=False)
-EXPECTED = "UCda-VgyvZwAH5_Pl1elVEnw"
+EXPECTED = {"history": "UCda-VgyvZwAH5_Pl1elVEnw", "hikayat": "UC7owFa1Z0P8vv5tSzhRYfPw"}[CMD.get("channel", "history")]
 ch = svc.channels().list(part="id,contentDetails", mine=True).execute()["items"][0]
 if ch["id"] != EXPECTED:
     raise SystemExit("⛔ تفويضٌ لقناةٍ أخرى: " + ch["id"])
@@ -50,6 +51,10 @@ if CMD.get("mode") == "dump":
             d = v["snippet"].get("description", "")
             print("DESC " + json.dumps({"id": v["id"], "title": v["snippet"]["title"],
                   "privacy": v["status"]["privacyStatus"], "sha": sha(d), "description": d}, ensure_ascii=False), flush=True)
+elif CMD.get("mode") == "status":
+    got = {v["id"]: v["status"]["privacyStatus"] for v in svc.videos().list(part="status", id=",".join(CMD["ids"])).execute()["items"]}
+    for vid in CMD["ids"]:
+        print("STATUS", vid, got.get(vid, "غير موجود"), flush=True)
 elif CMD.get("mode") == "apply":
     bad = []
     for vid, it in CMD["items"].items():
@@ -118,4 +123,4 @@ elif CMD.get("mode") == "channel":
         raise SystemExit("⛔ لم يثبت وصف القناة")
     print("✅ وصف القناة", len(cur), "←", len(new), flush=True)
 else:
-    raise SystemExit("⛔ mode: dump أو apply أو titles أو channel")
+    raise SystemExit("⛔ mode: dump أو status أو apply أو titles أو channel")

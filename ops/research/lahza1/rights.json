@@ -1,0 +1,33 @@
+{
+ "music": "none",
+ "images": [
+  {
+   "file": "images/*",
+   "license": "generated-by-us",
+   "tool": "كوديكس بأمر من المصنع"
+  }
+ ],
+ "clips": [
+  {
+   "file": "clips/*",
+   "license": "generated-by-us",
+   "tool": "تحريك جروك"
+  }
+ ],
+ "voices": [
+  {
+   "file": "audio/*",
+   "license": "generated-by-us",
+   "tool": "gemini-3.8-flash-tts بصوت Charon للراوي وأصوات CAST في build.py للشخصيات"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "assets/sfx/*",
+   "license": "cc0",
+   "source": "https://freesound.org",
+   "note": "كل ملف برابطه في assets/sfx/LICENSES.md، والمركّب بأداة المصنع"
+  }
+ ],
+ "fonts": []
+}
