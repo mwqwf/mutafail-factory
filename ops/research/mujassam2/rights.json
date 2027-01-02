@@ -1,0 +1,27 @@
+{
+ "music": "none",
+ "images": [],
+ "clips": [
+  {
+   "file": "clips/*",
+   "license": "generated-by-us",
+   "tool": "مجسمات مبنية ومصيّرة في الجلسة ببرنامج Blender بأداة scenes.py، بلا صور مولّدة ولا أصول خارجية"
+  }
+ ],
+ "voices": [
+  {
+   "file": "audio/*",
+   "license": "generated-by-us",
+   "tool": "gemini-3.8-flash-tts بصوت Charon وحده في الريلز الثلاثة"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "assets/sfx/*",
+   "license": "cc0",
+   "source": "https://freesound.org",
+   "note": "كل ملف برابطه في assets/sfx/LICENSES.md، والمركّب بأداة المصنع"
+  }
+ ],
+ "fonts": []
+}

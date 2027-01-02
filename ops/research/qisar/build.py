@@ -228,13 +228,14 @@ def main():
     for r in REELS:
         ids = []
         used = []
-        for n, (text, imgs) in enumerate(r["blocks"], 1):
+        for n, (text, imgs, *speaker) in enumerate(r["blocks"], 1):
             bid = f"{r['id']}_{n}"
             ids.append(bid)
             dhikr = text.startswith("[ذ]")
             full = [f"{r['id']}{i}" for i in imgs]
             used += full
-            blocks.append(dict(id=bid, role="N", voice="Charon", text=spoken(text), dhikr=dhikr, imgs=full,
+            # كتلة بلسان شخصية: كلام منقول من المصدر، ودورها يُعرّفه للحراس
+            blocks.append(dict(id=bid, role=f"Q:{speaker[0]}" if speaker else "N", voice="Charon", text=spoken(text), dhikr=dhikr, imgs=full,
                                caption=[p.strip() for p in text.replace("[ذ]", "").split("|")]))
             tone = ("slow down slightly and pronounce every word of this supplication distinctly" if dhikr
                     else "the opening line lands with energy and surprise" if n == 1 else "keep the momentum")
@@ -242,7 +243,7 @@ def main():
             script.append(f"[{bid}] N: {spoken(text)}")
         missing = {f"{r['id']}{k}" for k in r["images"]} ^ set(used)
         assert not missing, missing
-        full_script = " ".join(spoken(t) for t, _ in r["blocks"])
+        full_script = " ".join(spoken(b[0]) for b in r["blocks"])
         reels.append(dict(id=r["id"], event=r["event"], title=r["title"], structure=r["structure"], hook=blocks[-len(ids)]["text"],
                           blocks=ids, imgs=list(dict.fromkeys(used)), complete=True))
         desc = (r["desc"] + "\n\n" + CLOSING + "\n\nالمصادر:\n" + "\n".join("- " + s for s in r["sources"])
@@ -271,6 +272,10 @@ def main():
         t = " ".join(b["text"] for b in blocks if b["id"] in r["blocks"])
         print(r["id"], len(t), "حرفاً،", len(HARAKAT.sub("", t).split()), "كلمة،", len(r["imgs"]), "صور")
     print(len(items), "صورة؛ للتحريك:", sum(i["motion"] == "grok" for i in items))
+    # كل حراس النص والبيانات قبل أي صوت أو صورة، لا عند الرفع (أمر المالك 2026-12-24)
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[3] / "tools" / "reels_text_gate.py"), str(HERE)], check=True)
 
 
 if __name__ == "__main__":
